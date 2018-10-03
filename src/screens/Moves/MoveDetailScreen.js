@@ -66,7 +66,11 @@ export default class MoveDetailScreen extends React.Component {
     const { move } = this.props;
     return (
       <Container>
-        <KeyboardAvoidingView behavior="position" style={styles.container}>
+        <KeyboardAvoidingView
+          behavior="padding"
+          style={styles.container}
+          keyboardVerticalOffset={80}
+        >
           {this.props.move.isFetching ? (
             <ActivityIndicator
               animation={true}
@@ -141,10 +145,7 @@ export default class MoveDetailScreen extends React.Component {
                   title={"Balance Due: $" + move.data.move.balance_due}
                   icon="dollar"
                 >
-                  <MoneySection
-                    money={move.data.money}
-                    move={move.data.move}
-                  />
+                  <MoneySection money={move.data.money} move={move.data.move} />
                 </ExpandableCard>
               ) : null}
             </ScrollView>

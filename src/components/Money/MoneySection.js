@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, CheckBox, Input, Item } from "native-base";
+import { View } from "native-base";
 import MoveCost from "./MoveCost";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
@@ -30,7 +30,9 @@ export default class MoneySection extends React.Component {
     const { money } = this.props;
     const { move } = this.props;
     return (
-      <View style={{ flex: 1, flexDirection: "column" }}>
+      <View
+        style={{ flex: 1, flexDirection: "column" }}
+      >
         {/*Move cost section*/}
         {money.move_cost.move_cost != "" && money.move_cost.move_cost != 0 ? (
           <MoveCost money={money} />
@@ -73,20 +75,24 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
+        {/*Fuel section*/}
         {move.fuel_cost_selected &&
         money.fuel.fuel_cost != "" &&
         money.fuel.fuel_cost != 0 ? (
           <Fuel money={money} onChangeTextHandler={this.onChangeTextHandler} />
         ) : null}
 
+        {/*Insurance section*/}
         {money.insurance_selected &&
         money.insurance.insurance_cost != "" &&
         money.insurance.insurance_cost != 0 ? (
           <Insurance money={money} />
         ) : null}
 
+        {/*Taxes section*/}
         {money.taxes_selected ? <Taxes money={money} /> : null}
 
+        {/*Payment section*/}
         {money.desposit && money.desposit != "" && money.desposit != 0 ? (
           <Payment money={money} move={move} />
         ) : null}
