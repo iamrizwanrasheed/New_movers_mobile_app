@@ -1,16 +1,32 @@
 import { Alert } from "react-native";
 
-export const getFirstTodayIndex = (element) => {
-  let today= `${new Date().getDate()}/${new Date().getMonth()}/${new Date().getYear()} `
-  let moveDate = `${new Date(element.move_date).getDate()}/${new Date(element.move_date).getMonth()}/${new Date(element.move_date).getYear()} `
+export const getSymbol = type => {
+  if (type) {
+    switch (type.toLowerCase()) {
+      case "hourly":
+        return "h";
+      case "percent":
+        return "%";
+      default:
+        return " " + type;
+    }
+  }
+  return type;
+};
+
+export const getFirstTodayIndex = element => {
+  let today = `${new Date().getDate()}/${new Date().getMonth()}/${new Date().getYear()} `;
+  let moveDate = `${new Date(element.move_date).getDate()}/${new Date(
+    element.move_date
+  ).getMonth()}/${new Date(element.move_date).getYear()} `;
   return today == moveDate;
-}
+};
 
 export const getCommaSeparatedValues = (str1, str2, str3) => {
   results = [];
-  str1 ? results.push(str1) : null
-  str2 ? results.push(str2) : null
-  str3 ? results.push(str3) : null
+  str1 ? results.push(str1) : null;
+  str2 ? results.push(str2) : null;
+  str3 ? results.push(str3) : null;
   return results.join(", ");
 };
 

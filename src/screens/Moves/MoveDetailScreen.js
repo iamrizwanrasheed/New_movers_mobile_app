@@ -8,7 +8,7 @@ import {
   ActivityIndicator
 } from "react-native";
 import { Text, Fab, Icon, Container } from "native-base";
-import MoneySection from "../../components/MoneySection";
+import MoneySection from "../../components/Money/MoneySection";
 import ExpandableCard from "../../components/ExpandableCard";
 
 export default class MoveDetailScreen extends React.Component {
@@ -136,14 +136,14 @@ export default class MoveDetailScreen extends React.Component {
                   cupidatat non proident.
                 </Text>
               </ExpandableCard>
-              {move.data.how_much ? (
+              {move.data.money ? (
                 <ExpandableCard
                   title={"Balance Due: $" + move.data.move.balance_due}
                   icon="dollar"
                 >
                   <MoneySection
-                    money={move.data.how_much}
-                    balanceDue={move.data.move.balance_due}
+                    money={move.data.money}
+                    move={move.data.move}
                   />
                 </ExpandableCard>
               ) : null}
