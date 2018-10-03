@@ -34,7 +34,7 @@ export const getDataFailure = item => {
   };
 };
 
-export const movesAction = () => {
+export const movesAction = navigate => {
   return async dispatch => {
     dispatch(getData("MOVES"));
     AsyncStorage.getItem("access_token", (err, token) => {
@@ -50,6 +50,9 @@ export const movesAction = () => {
             );
           } else {
             dispatch(getDataError("MOVES", response.error));
+            AsyncStorage.removeItem("access_token", (err, token) => {
+              navigate("Login");
+            });
           }
         })
         .catch(err => {

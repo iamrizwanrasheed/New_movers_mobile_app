@@ -36,7 +36,8 @@ export default class MovesScreen extends React.Component {
   }
 
   componentDidMount() {
-    this.props.fetchMyMoves();
+    const { navigate } = this.props.navigation;
+    this.props.fetchMyMoves(navigate);
   }
 
   async componentWillMount() {
@@ -74,7 +75,7 @@ export default class MovesScreen extends React.Component {
     let mtime = new Date(moveTime);
     let diff = (now - mtime) / 100 / 60 / 60;
     if (diff >= 24) {
-      return "for over 24 hours"
+      return "for over 24 hours";
     }
     return null;
   }

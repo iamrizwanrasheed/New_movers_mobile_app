@@ -65,14 +65,14 @@ export default class ExpandableCard extends React.Component {
               />
               <Text style={styles.title}>{this.state.title}</Text>
             </CardItem>
-
-            <CardItem
-              style={styles.body}
-              onLayout={this._setMaxHeight.bind(this)}
-            >
-              {this.props.children}
-            </CardItem>
           </TouchableOpacity>
+
+          <CardItem
+            style={styles.body}
+            onLayout={this._setMaxHeight.bind(this)}
+          >
+            {this.props.children}
+          </CardItem>
         </Card>
       </Animated.View>
     );

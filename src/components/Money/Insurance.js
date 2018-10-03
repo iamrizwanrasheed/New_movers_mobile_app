@@ -1,6 +1,5 @@
 import React from "react";
 import { View, Text } from "native-base";
-import { getSymbol } from "../../utils/helperFunction";
 
 export const Insurance = props => {
   return (

@@ -1,5 +1,5 @@
 import React from "react";
-import { View } from "native-base";
+import { View, Button, Text } from "native-base";
 import MoveCost from "./MoveCost";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
@@ -14,11 +14,14 @@ export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      other_cost_description: "",
-      other_cost_amount: "",
-      packing_description: "",
-      packing_amount: ""
+      money: {},
+      move: {}
     };
+  }
+
+  componentDidMount() {
+    const { money, move } = this.props;
+    this.setState({ money: money, move: move });
   }
 
   onChangeTextHandler = (value, input) => {
@@ -26,27 +29,32 @@ export default class MoneySection extends React.Component {
   };
 
   render() {
-    console.log("state", this.state);
-    const { money } = this.props;
-    const { move } = this.props;
+    const { money } = this.state;
+    const { move } = this.state;
     return (
-      <View
-        style={{ flex: 1, flexDirection: "column" }}
-      >
+      <View style={{ flex: 1, flexDirection: "column" }}>
         {/*Move cost section*/}
-        {money.move_cost.move_cost != "" && money.move_cost.move_cost != 0 ? (
+        {money &&
+        move &&
+        move.move_cost &&
+        money.move_cost.move_cost != "" &&
+        money.move_cost.move_cost != 0 ? (
           <MoveCost money={money} />
         ) : null}
 
         {/*Discount section*/}
-        {move.discount_selected &&
+        {move &&
+        money &&
+        move.discount_selected &&
         money.discount.discount != "" &&
         money.discount.discount != 0 ? (
           <Discount money={money} />
         ) : null}
 
         {/*Packing section*/}
-        {move.packing_selected &&
+        {move &&
+        money &&
+        move.packing_selected &&
         money.packing_supplies.total_packing != "" &&
         money.packing_supplies.total_packing != 0 ? (
           <Packing
@@ -56,7 +64,9 @@ export default class MoneySection extends React.Component {
         ) : null}
 
         {/*Other cost section*/}
-        {move.other_cost_selected &&
+        {money &&
+        move &&
+        move.other_cost_selected &&
         money.other_cost.other_cost != "" &&
         money.other_cost.other_cost != 0 ? (
           <OtherCost
@@ -66,7 +76,9 @@ export default class MoneySection extends React.Component {
         ) : null}
 
         {/*Surcharge section*/}
-        {move.surchage_selected &&
+        {move &&
+        money &&
+        move.surchage_selected &&
         money.surcharge.surcharge != "" &&
         money.surcharge.surcharge != 0 ? (
           <Surcharge
@@ -76,26 +88,76 @@ export default class MoneySection extends React.Component {
         ) : null}
 
         {/*Fuel section*/}
-        {move.fuel_cost_selected &&
+        {move &&
+        money &&
+        move.fuel_cost_selected &&
         money.fuel.fuel_cost != "" &&
         money.fuel.fuel_cost != 0 ? (
           <Fuel money={money} onChangeTextHandler={this.onChangeTextHandler} />
         ) : null}
 
         {/*Insurance section*/}
-        {money.insurance_selected &&
+        {move &&
+        money &&
+        money.insurance_selected &&
         money.insurance.insurance_cost != "" &&
         money.insurance.insurance_cost != 0 ? (
           <Insurance money={money} />
         ) : null}
 
         {/*Taxes section*/}
-        {money.taxes_selected ? <Taxes money={money} /> : null}
+        {move && money && money.taxes_selected ? <Taxes money={money} /> : null}
 
         {/*Payment section*/}
-        {money.desposit && money.desposit != "" && money.desposit != 0 ? (
+        {move &&
+        money &&
+        money.desposit &&
+        money.desposit != "" &&
+        money.desposit != 0 ? (
           <Payment money={money} move={move} />
         ) : null}
+
+        {/*Actions*/}
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-around",
+            margin: 5
+          }}
+        >
+          <Button bordered dark>
+            <Text>Charge</Text>
+          </Button>
+
+          <Button bordered dark>
+            <Text>Type</Text>
+          </Button>
+
+          <Button bordered dark>
+            <Text>Payment</Text>
+          </Button>
+        </View>
+
+        {/*Total section*/}
+        <View
+          style={{
+            borderBottomColor: "gray",
+            borderBottomWidth: 1,
+            marginTop: 20
+          }}
+        />
+
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            marginTop: 5,
+          }}
+        >
+          <Text style={{ fontWeight: "bold", fontSize: 13 }}>Total</Text>
+
+          <Text style={{ fontWeight: "bold", fontSize: 13 }}>{move.total_cost}$</Text>
+        </View>
       </View>
     );
   }

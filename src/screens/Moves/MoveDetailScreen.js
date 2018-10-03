@@ -170,7 +170,7 @@ var styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f4f7f9",
-    padding: 5
+    padding: 5,
   },
   row: {
     // flex: 1,
