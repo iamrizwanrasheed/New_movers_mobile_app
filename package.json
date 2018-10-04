@@ -29,11 +29,14 @@
   },
   "jest": {
     "preset": "jest-expo",
-    "setupFiles": [
-      "./setupTests.js"
+    "verbose": true,
+    "testURL": "http://localhost/",
+    "setupTestFrameworkScriptFile": "<rootDir>__tests__/setup/setupEnzyme.js",
+    "testPathIgnorePatterns": [
+      "<rootDir>/__tests__/setup/"
     ],
     "transformIgnorePatterns": [
-      "node_modules/(?!react-native|expo|@expo|react-navigation|native-base-shoutem-theme|@shoutem/theme|@shoutem/animation|@shoutem/ui|tcomb-form-native|native-base)"
+      "node_modules/(?!react-native|expo|@expo|react-navigation|native-base-shoutem-theme|@shoutem/theme|@shoutem/animation|@shoutem/ui|native-base)"
     ]
   },
   "dependencies": {
@@ -41,7 +44,6 @@
     "native-base": "^2.8.0",
     "react": "16.3.1",
     "react-native": "~0.55.2",
-    "react-native-easy-grid": "^0.2.0",
     "react-native-elements": "^0.19.1",
     "react-navigation": "^2.16.0",
     "react-redux": "^5.0.7",

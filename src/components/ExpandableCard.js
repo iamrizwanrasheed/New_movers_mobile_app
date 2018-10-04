@@ -1,7 +1,7 @@
 import React from "react";
-import { Card, CardItem, View, Container, Content } from "native-base";
+import { Card, CardItem } from "native-base";
 import { StyleSheet, Text, TouchableOpacity, Animated } from "react-native";
-import { Icon } from "react-native-elements";
+import { FontAwesome } from "@expo/vector-icons";
 
 export default class ExpandableCard extends React.Component {
   constructor(props) {
@@ -56,12 +56,10 @@ export default class ExpandableCard extends React.Component {
               style={styles.titleContainer}
               onLayout={this._setMinHeight.bind(this)}
             >
-              <Icon
+              <FontAwesome
                 name={this.state.icon}
-                type="font-awesome"
                 size={16}
                 color="#7a7a7a"
-                iconStyle={{ padding: 10 }}
               />
               <Text style={styles.title}>{this.state.title}</Text>
             </CardItem>

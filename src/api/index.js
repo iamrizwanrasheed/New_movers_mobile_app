@@ -1,5 +1,6 @@
 import { API_KEY, API_URL } from "../constants/Api";
 
+// API for signin
 export const login = async data => {
   return await fetch(API_URL + "login", {
     method: "POST",
@@ -12,6 +13,7 @@ export const login = async data => {
     });
 };
 
+// API for gets moves records for specific token or user
 export const moves = token => {
   return fetch(
           API_URL + 'get_move_records', {
@@ -21,6 +23,7 @@ export const moves = token => {
       .then(response => response.json());
 };
 
+// API for gets moves records for specific token and move
 export const movedetails = (token, id) => {
   return fetch(API_URL + "get_move_details/" + id, {
     method: "GET",

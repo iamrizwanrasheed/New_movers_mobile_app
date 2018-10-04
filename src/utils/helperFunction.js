@@ -1,5 +1,7 @@
-import { Alert } from "react-native";
-
+/**
+ * Helper funtion to get symbol by "hourly" and "percent", the remaining type return itself
+ * @param {string} type
+ */
 export const getSymbol = type => {
   if (type) {
     switch (type.toLowerCase()) {
@@ -14,14 +16,23 @@ export const getSymbol = type => {
   return type;
 };
 
-export const getFirstTodayIndex = element => {
+/**
+ * Helper function returns true if move_date received is equal to TODAY date.
+ * @param {string} move_date
+ */
+export const getFirstTodayIndex = ({ move_date }) => {
   let today = `${new Date().getDate()}/${new Date().getMonth()}/${new Date().getYear()} `;
-  let moveDate = `${new Date(element.move_date).getDate()}/${new Date(
-    element.move_date
-  ).getMonth()}/${new Date(element.move_date).getYear()} `;
+  let moveDate = `${new Date(move_date).getDate()}/${new Date(move_date).getMonth()}/${new Date(move_date).getYear()}`;
   return today == moveDate;
 };
 
+/**
+ * Helper function to formatt comma separated value based on three parameters
+ * If the first one is null, then the result should be "str2, str3" and not ", str2, str3"
+ * @param {string} str1 
+ * @param {string} str2 
+ * @param {string} str3 
+ */
 export const getCommaSeparatedValues = (str1, str2, str3) => {
   results = [];
   str1 ? results.push(str1) : null;
@@ -30,13 +41,18 @@ export const getCommaSeparatedValues = (str1, str2, str3) => {
   return results.join(", ");
 };
 
+/**
+ * Helper function return formatted date 30 JUN 10:13
+ * @param {date} date 
+ */
 export const getFormattedDate = date => {
-  return `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(
-    date
-  )}`;
+  return `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}`;
 };
 
-// function to convert number of month to string
+/**
+ * Helper function to convert number of month to string
+ * @param {number} monthNumber 
+ */
 const getTextMonth = monthNumber => {
   switch (monthNumber) {
     case "01":
@@ -67,33 +83,35 @@ const getTextMonth = monthNumber => {
       return;
   }
 };
-// get Firstname from moves data
-export const getFirstname = date => {
-  return data.split(" ")[0];
-};
-// get Lastname from moves data
-export const getLastname = data => {
-  var str = data.split(" ")[1];
-  if (str) {
-    return String(str).charAt(0);
-  } else {
-    return "";
-  }
-};
-// get Day from moves data
+
+/**
+ * Helper function to get Day from ISOString date format
+ * @param {date} date 
+ */
 const getDay = date => {
   return date.split("T")[0].split("-")[2];
 };
 
+/**
+ * Helper function to get Month number from ISOString date format
+ * @param {date} date 
+ */
 const getMonth = date => {
   return getTextMonth(date.split("T")[0].split("-")[1]);
 };
 
-// get Time from moves data
+/**
+ * Helper function to get Hour from ISOString date format
+ * @param {date} date 
+ */
 const getHour = date => {
   return date.split("T")[1].split(":")[0];
 };
-// get Minute from moves data
+
+/**
+ * Helper function to get minute from ISOString date format
+ * @param {date} date 
+ */
 const getMinute = date => {
   return date.split("T")[1].split(":")[1];
 };

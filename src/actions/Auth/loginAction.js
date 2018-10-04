@@ -1,16 +1,22 @@
 import { AsyncStorage } from "react-native";
 import { login } from "../../api";
+import {
+  FETCHING_DATA,
+  FETCHING_DATA_SUCCESS,
+  FETCHING_DATA_ERROR,
+  FETCHING_DATA_FAILURE
+} from "../../constants/ActionType";
 
 export const getData = item => {
   return {
-    type: "FETCHING_DATA",
+    type: FETCHING_DATA,
     item
   };
 };
 
 export const getDataSuccess = (item, data = null) => {
   return {
-    type: "FETCHING_DATA_SUCCESS",
+    type: FETCHING_DATA_SUCCESS,
     item,
     data
   };
@@ -18,7 +24,7 @@ export const getDataSuccess = (item, data = null) => {
 
 export const getDataError = (item, error) => {
   return {
-    type: "FETCHING_DATA_ERROR",
+    type: FETCHING_DATA_ERROR,
     item,
     error
   };
@@ -26,7 +32,7 @@ export const getDataError = (item, error) => {
 
 export const getDataFailure = item => {
   return {
-    type: "FETCHING_DATA_FAILURE",
+    type: FETCHING_DATA_FAILURE,
     item
   };
 };
