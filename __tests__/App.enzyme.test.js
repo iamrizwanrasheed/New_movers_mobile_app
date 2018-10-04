@@ -1,4 +1,5 @@
 /**
+ * This config is needed, otherwise throws error
  * @jest-environment jsdom
  */
 import React from "react";
