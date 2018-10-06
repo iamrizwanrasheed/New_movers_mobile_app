@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Code coverage report for movers_mobile/src/utils/helperFunction.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="..\..\..\prettify.css" />
+    <link rel="stylesheet" href="..\..\..\base.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(..\..\..\sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+<body>
+<div class='wrapper'>
+  <div class='pad1'>
+    <h1>
+      <a href="..\..\..\index.html">All files</a> / <a href="index.html">movers_mobile/src/utils</a> helperFunction.js
+    </h1>
+    <div class='clearfix'>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">30.95% </span>
+        <span class="quiet">Statements</span>
+        <span class='fraction'>13/42</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">12.5% </span>
+        <span class="quiet">Branches</span>
+        <span class='fraction'>3/24</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">11.11% </span>
+        <span class="quiet">Functions</span>
+        <span class='fraction'>1/9</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">30.95% </span>
+        <span class="quiet">Lines</span>
+        <span class='fraction'>13/42</span>
+      </div>
+    </div>
+  </div>
+  <div class='status-line low'></div>
+<pre><table class="coverage">
+<tr><td class="line-count quiet">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118</td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
+ * Helper funtion to get symbol by "hourly" and "percent", the remaining type return itself
+ * @param {string} type
+ */
+export const getSymbol = type =&gt; {
+  if (type) {
+    switch (type.toLowerCase()) {
+<span class="branch-0 cbranch-no" title="branch not covered" >      case "hourly":</span>
+<span class="cstat-no" title="statement not covered" >        return "h";</span>
+      case "percent":
+        return "%";
+<span class="branch-2 cbranch-no" title="branch not covered" >      default:</span>
+<span class="cstat-no" title="statement not covered" >        return " " + type;</span>
+    }
+  }
+  return type;
+};
+&nbsp;
+/**
+ * Helper function returns true if move_date received is equal to TODAY date.
+ * @param {string} move_date
+ */
+export const getFirstTodayIndex = <span class="fstat-no" title="function not covered" >({</span> move_date }) =&gt; {
+  let today = <span class="cstat-no" title="statement not covered" >`${new Date().getDate()}/${new Date().getMonth()}/${new Date().getYear()} `;</span>
+  let moveDate = <span class="cstat-no" title="statement not covered" >`${new Date(move_date).getDate()}/${new Date(move_date).getMonth()}/${new Date(move_date).getYear()}`;</span>
+<span class="cstat-no" title="statement not covered" >  return today == moveDate;</span>
+};
+&nbsp;
+/**
+ * Helper function to formatt comma separated value based on three parameters
+ * If the first one is null, then the result should be "str2, str3" and not ", str2, str3"
+ * @param {string} str1 
+ * @param {string} str2 
+ * @param {string} str3 
+ */
+export const getCommaSeparatedValues = <span class="fstat-no" title="function not covered" >(s</span>tr1, str2, str3) =&gt; {
+<span class="cstat-no" title="statement not covered" >  results = [];</span>
+<span class="cstat-no" title="statement not covered" >  str1 ? results.push(str1) : null;</span>
+<span class="cstat-no" title="statement not covered" >  str2 ? results.push(str2) : null;</span>
+<span class="cstat-no" title="statement not covered" >  str3 ? results.push(str3) : null;</span>
+<span class="cstat-no" title="statement not covered" >  return results.join(", ");</span>
+};
+&nbsp;
+/**
+ * Helper function return formatted date 30 JUN 10:13
+ * @param {date} date 
+ */
+export const getFormattedDate = <span class="fstat-no" title="function not covered" >da</span>te =&gt; {
+<span class="cstat-no" title="statement not covered" >  return `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}`;</span>
+};
+&nbsp;
+/**
+ * Helper function to convert number of month to string
+ * @param {number} monthNumber 
+ */
+const getTextMonth = <span class="fstat-no" title="function not covered" >mo</span>nthNumber =&gt; {
+<span class="cstat-no" title="statement not covered" >  switch (monthNumber) {</span>
+    case "01":
+<span class="cstat-no" title="statement not covered" >      return "Jan";</span>
+    case "02":
+<span class="cstat-no" title="statement not covered" >      return "Feb";</span>
+    case "03":
+<span class="cstat-no" title="statement not covered" >      return "Mar";</span>
+    case "04":
+<span class="cstat-no" title="statement not covered" >      return "Apr";</span>
+    case "05":
+<span class="cstat-no" title="statement not covered" >      return "May";</span>
+    case "06":
+<span class="cstat-no" title="statement not covered" >      return "Jun";</span>
+    case "07":
+<span class="cstat-no" title="statement not covered" >      return "Jul";</span>
+    case "08":
+<span class="cstat-no" title="statement not covered" >      return "Aug";</span>
+    case "09":
+<span class="cstat-no" title="statement not covered" >      return "Sep";</span>
+    case "10":
+<span class="cstat-no" title="statement not covered" >      return "Oct";</span>
+    case "11":
+<span class="cstat-no" title="statement not covered" >      return "Nov";</span>
+    case "12":
+<span class="cstat-no" title="statement not covered" >      return "Dec";</span>
+    default:
+<span class="cstat-no" title="statement not covered" >      return;</span>
+  }
+};
+&nbsp;
+/**
+ * Helper function to get Day from ISOString date format
+ * @param {date} date 
+ */
+const getDay = <span class="fstat-no" title="function not covered" >da</span>te =&gt; {
+<span class="cstat-no" title="statement not covered" >  return date.split("T")[0].split("-")[2];</span>
+};
+&nbsp;
+/**
+ * Helper function to get Month number from ISOString date format
+ * @param {date} date 
+ */
+const getMonth = <span class="fstat-no" title="function not covered" >da</span>te =&gt; {
+<span class="cstat-no" title="statement not covered" >  return getTextMonth(date.split("T")[0].split("-")[1]);</span>
+};
+&nbsp;
+/**
+ * Helper function to get Hour from ISOString date format
+ * @param {date} date 
+ */
+const getHour = <span class="fstat-no" title="function not covered" >da</span>te =&gt; {
+<span class="cstat-no" title="statement not covered" >  return date.split("T")[1].split(":")[0];</span>
+};
+&nbsp;
+/**
+ * Helper function to get minute from ISOString date format
+ * @param {date} date 
+ */
+const getMinute = <span class="fstat-no" title="function not covered" >da</span>te =&gt; {
+<span class="cstat-no" title="statement not covered" >  return date.split("T")[1].split(":")[1];</span>
+};
+&nbsp;</pre></td></tr>
+</table></pre>
+<div class='push'></div><!-- for sticky footer -->
+</div><!-- /wrapper -->
+<div class='footer quiet pad2 space-top1 center small'>
+  Code coverage
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Sat Oct 06 2018 19:00:15 GMT-0400 (Paraguay Standard Time)
+</div>
+</div>
+<script src="..\..\..\prettify.js"></script>
+<script>
+window.onload = function () {
+        if (typeof prettyPrint === 'function') {
+            prettyPrint();
+        }
+};
+</script>
+<script src="..\..\..\sorter.js"></script>
+</body>
+</html>

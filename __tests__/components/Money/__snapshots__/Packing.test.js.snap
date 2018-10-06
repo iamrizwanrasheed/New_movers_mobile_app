@@ -1,0 +1,82 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<Packing /> Snapshot render the component 1`] = `
+<Styled(ViewNB)
+  style={
+    Object {
+      "flexDirection": "column",
+    }
+  }
+>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingTop": 10,
+      }
+    }
+  >
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 13,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      Packing
+    </Styled(Text)>
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 13,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      $
+      <Component />
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "padding": 5,
+      }
+    }
+  >
+    <Styled(Item)
+      regular={true}
+      style={
+        Object {
+          "flex": 2,
+        }
+      }
+    >
+      <Styled(Input)
+        defaultValue={false}
+        onChange={[Function]}
+        placeholder="Description"
+        placeholderTextColor="gray"
+      />
+    </Styled(Item)>
+    <Styled(Item)
+      regular={true}
+      style={
+        Object {
+          "flex": 1,
+        }
+      }
+    >
+      <Styled(Input)
+        defaultValue="$true"
+        onChange={[Function]}
+        placeholder="Amount"
+        placeholderTextColor="gray"
+      />
+    </Styled(Item)>
+  </Styled(ViewNB)>
+</Styled(ViewNB)>
+`;

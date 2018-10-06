@@ -1,0 +1,53 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<Taxes /> Snapshot render the component 1`] = `
+<Styled(ViewNB)
+  style={
+    Object {
+      "flexDirection": "row",
+      "justifyContent": "space-between",
+      "paddingTop": 5,
+    }
+  }
+>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+      }
+    }
+  >
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 13,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      Taxes
+    </Styled(Text)>
+    <Styled(Text)
+      style={
+        Object {
+          "color": "gray",
+          "fontSize": 13,
+          "marginLeft": 5,
+        }
+      }
+    >
+      GST/HST $24.64 + PST $8.82
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(Text)
+    style={
+      Object {
+        "fontSize": 13,
+        "fontWeight": "bold",
+      }
+    }
+  >
+    $33.46
+  </Styled(Text)>
+</Styled(ViewNB)>
+`;

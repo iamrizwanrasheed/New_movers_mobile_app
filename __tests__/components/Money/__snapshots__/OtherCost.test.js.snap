@@ -1,0 +1,116 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<OtherCost /> Snapshot render the component 1`] = `
+<Styled(ViewNB)
+  style={
+    Object {
+      "flexDirection": "column",
+    }
+  }
+>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingTop": 5,
+      }
+    }
+  >
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 13,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      Other Cost
+    </Styled(Text)>
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 13,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      $
+      0
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "padding": 5,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 2,
+          "flexDirection": "row",
+          "justifyContent": "space-around",
+          "marginTop": 15,
+        }
+      }
+    >
+      <Styled(CheckBox)
+        checked={false}
+      />
+      <Styled(Text)>
+        GST
+      </Styled(Text)>
+      <Styled(CheckBox)
+        checked={true}
+      />
+      <Styled(Text)>
+        PST
+      </Styled(Text)>
+    </Styled(ViewNB)>
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+        }
+      }
+    >
+      <Styled(Item)
+        regular={true}
+      >
+        <Styled(Input)
+          defaultValue="$0"
+          onChange={[Function]}
+          placeholder="Amount"
+          placeholderTextColor="gray"
+        />
+      </Styled(Item)>
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "padding": 5,
+      }
+    }
+  >
+    <Styled(Item)
+      regular={true}
+      style={
+        Object {
+          "flex": 1,
+        }
+      }
+    >
+      <Styled(Input)
+        onChange={[Function]}
+        placeholder="Description"
+        placeholderTextColor="gray"
+      />
+    </Styled(Item)>
+  </Styled(ViewNB)>
+</Styled(ViewNB)>
+`;

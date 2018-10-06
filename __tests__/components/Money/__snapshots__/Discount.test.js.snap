@@ -1,0 +1,59 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<Discount /> Snapshot render the component 1`] = `
+<Styled(ViewNB)
+  style={
+    Object {
+      "flexDirection": "row",
+      "justifyContent": "space-between",
+      "paddingTop": 10,
+    }
+  }
+>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+      }
+    }
+  >
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 13,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      Discount
+    </Styled(Text)>
+    <Styled(Text)
+      style={
+        Object {
+          "color": "gray",
+          "fontSize": 11,
+          "marginLeft": 5,
+        }
+      }
+    >
+      0
+      %
+       of Move Cost -
+       
+      test
+       discount
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(Text)
+    style={
+      Object {
+        "fontSize": 13,
+        "fontWeight": "bold",
+      }
+    }
+  >
+    -$
+    0
+  </Styled(Text)>
+</Styled(ViewNB)>
+`;

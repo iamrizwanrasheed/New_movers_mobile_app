@@ -1,0 +1,99 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<Fuel /> Snapshot render the component 1`] = `
+<Styled(ViewNB)
+  style={
+    Object {
+      "flexDirection": "column",
+    }
+  }
+>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "paddingTop": 5,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flexDirection": "row",
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "fontSize": 13,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        Fuel
+      </Styled(Text)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 11,
+            "marginLeft": 5,
+          }
+        }
+      >
+        0
+      </Styled(Text)>
+    </Styled(ViewNB)>
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 13,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      $
+      test
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "alignItems": "center",
+          "flex": 1,
+          "justifyContent": "center",
+        }
+      }
+    >
+      <Styled(Text)>
+        $
+        0
+      </Styled(Text)>
+    </Styled(ViewNB)>
+    <Styled(Item)
+      regular={true}
+      style={
+        Object {
+          "flex": 1,
+        }
+      }
+    >
+      <Styled(Input)
+        defaultValue="undefined km"
+        onChange={[Function]}
+        placeholder="kilometers"
+        placeholderTextColor="gray"
+      />
+    </Styled(Item)>
+  </Styled(ViewNB)>
+</Styled(ViewNB)>
+`;

@@ -1,0 +1,76 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<ExpandableCard /> Snapshot render the component 1`] = `
+<AnimatedComponent
+  style={
+    Array [
+      Object {
+        "backgroundColor": "transparent",
+        "margin": 2,
+      },
+      Object {
+        "height": 50,
+      },
+    ]
+  }
+>
+  <Styled(Card)
+    style={
+      Object {
+        "borderRadius": 4,
+        "height": "100%",
+      }
+    }
+    transparent={true}
+  >
+    <TouchableOpacity
+      activeOpacity={0.2}
+      onPress={[Function]}
+    >
+      <Styled(CardItem)
+        onLayout={[Function]}
+        style={
+          Object {
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
+            "flexDirection": "row",
+          }
+        }
+      >
+        <Icon
+          allowFontScaling={false}
+          color="#7a7a7a"
+          name="user"
+          size={16}
+        />
+        <Text
+          accessible={true}
+          allowFontScaling={true}
+          ellipsizeMode="tail"
+          style={
+            Object {
+              "color": "#2a2f43",
+              "flex": 1,
+              "fontWeight": "bold",
+              "padding": 10,
+            }
+          }
+        >
+          Customer name
+        </Text>
+      </Styled(CardItem)>
+    </TouchableOpacity>
+    <Styled(CardItem)
+      onLayout={[Function]}
+      style={
+        Object {
+          "borderTopLeftRadius": 4,
+          "borderTopRightRadius": 4,
+          "padding": 10,
+          "paddingTop": 0,
+        }
+      }
+    />
+  </Styled(Card)>
+</AnimatedComponent>
+`;

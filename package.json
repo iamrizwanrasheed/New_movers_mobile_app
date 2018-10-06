@@ -40,6 +40,7 @@
     ]
   },
   "dependencies": {
+    "enzyme-to-json": "^3.3.4",
     "expo": "^27.0.1",
     "native-base": "^2.8.0",
     "react": "16.3.1",
@@ -49,6 +50,7 @@
     "react-redux": "^5.0.7",
     "redux": "^4.0.0",
     "redux-logger": "^3.0.6",
+    "redux-mock-store": "^1.5.3",
     "redux-thunk": "^2.3.0",
     "whatwg-fetch": "^2.0.4"
   }
