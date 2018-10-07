@@ -1,0 +1,39 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`login_action getData 1`] = `
+Array [
+  Object {
+    "item": "LOGIN",
+    "type": "FETCHING_DATA",
+  },
+]
+`;
+
+exports[`login_action getDataError 1`] = `
+Array [
+  Object {
+    "error": "Invalid credentials",
+    "item": "LOGIN",
+    "type": "FETCHING_DATA_ERROR",
+  },
+]
+`;
+
+exports[`login_action getDataFailure 1`] = `
+Array [
+  Object {
+    "item": "LOGIN",
+    "type": "FETCHING_DATA_FAILURE",
+  },
+]
+`;
+
+exports[`login_action getDataSuccess 1`] = `
+Array [
+  Object {
+    "data": "ok",
+    "item": "LOGIN",
+    "type": "FETCHING_DATA_SUCCESS",
+  },
+]
+`;

@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`login_reducer getData 1`] = `
+Object {
+  "error": false,
+  "isFetching": true,
+}
+`;
+
+exports[`login_reducer getDataError 1`] = `
+Object {
+  "error": "Invalid crendentials",
+  "isFetching": false,
+}
+`;
+
+exports[`login_reducer getDataFailure 1`] = `
+Object {
+  "error": "Server Error",
+  "isFetching": false,
+}
+`;
+
+exports[`login_reducer getDataSuccess 1`] = `
+Object {
+  "error": false,
+  "isFetching": true,
+}
+`;
