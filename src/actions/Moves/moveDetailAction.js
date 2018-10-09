@@ -162,11 +162,14 @@ export const getPaymentStateDataSuccess = (item, data = null) => {
 export const setConfirmAction = move_record_id => {
   return dispatch => {
     AsyncStorage.getItem("access_token", (err, token) => {
+      console.log("move id", move_record_id, token);
       setConfirmAPI(token, move_record_id)
         .then(response => {
           console.log("setConfirmResponse", response);
           if (response.status == "ok") {
             dispatch(setConfirmDataSuccess("MOVEDETAIL", response));
+          } else {
+            dispatch(getDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {

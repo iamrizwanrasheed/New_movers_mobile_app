@@ -1,3 +1,7 @@
+import { Alert } from "react-native";
+
+let result;
+
 /**
  * Helper funtion to get symbol by "hourly" and "percent", the remaining type return itself
  * @param {string} type
@@ -22,16 +26,18 @@ export const getSymbol = type => {
  */
 export const getFirstTodayIndex = ({ move_date }) => {
   let today = `${new Date().getDate()}/${new Date().getMonth()}/${new Date().getYear()} `;
-  let moveDate = `${new Date(move_date).getDate()}/${new Date(move_date).getMonth()}/${new Date(move_date).getYear()}`;
+  let moveDate = `${new Date(move_date).getDate()}/${new Date(
+    move_date
+  ).getMonth()}/${new Date(move_date).getYear()}`;
   return today == moveDate;
 };
 
 /**
  * Helper function to formatt comma separated value based on three parameters
  * If the first one is null, then the result should be "str2, str3" and not ", str2, str3"
- * @param {string} str1 
- * @param {string} str2 
- * @param {string} str3 
+ * @param {string} str1
+ * @param {string} str2
+ * @param {string} str3
  */
 export const getCommaSeparatedValues = (str1, str2, str3) => {
   results = [];
@@ -43,15 +49,17 @@ export const getCommaSeparatedValues = (str1, str2, str3) => {
 
 /**
  * Helper function return formatted date 30 JUN 10:13
- * @param {date} date 
+ * @param {date} date
  */
 export const getFormattedDate = date => {
-  return `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}`;
+  return `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(
+    date
+  )}`;
 };
 
 /**
  * Helper function to convert number of month to string
- * @param {number} monthNumber 
+ * @param {number} monthNumber
  */
 const getTextMonth = monthNumber => {
   switch (monthNumber) {
@@ -85,8 +93,51 @@ const getTextMonth = monthNumber => {
 };
 
 /**
+ * Show alert with custom title, content and confirmation
+ * //TODO describe funtion
+ * @param {*} onPressOk
+ * @param {*} onPressCancel
+ * @param {*} alertTitle
+ * @param {*} alertContent
+ */
+export const showAlert = (
+  onPressOk,
+  onPressCancel,
+  alertTitle,
+  alertContent
+) => {
+  Alert.alert(
+    alertTitle,
+    alertContent,
+    [
+      { text: "Cancel", onPress: onPressCancel, style: "destructive" },
+      { text: "Accept", onPress: onPressOk }
+    ],
+    { cancelable: true }
+  );
+  return result;
+};
+
+/**
+ * Show single alert
+ * //TODO describe funtion
+ * @param {*} onPress
+ * @param {*} alertTitle
+ * @param {*} alertContent
+ */
+export const singleAlert = (onPress, alertTitle, alertContent) => {
+  Alert.alert(
+    alertTitle,
+    alertContent,
+    [{ text: "ENTER PAYMENT", onPress: onPress }],
+    { cancelable: false }
+  );
+  return result;
+};
+
+/**
  * Helper function to get Day from ISOString date format
- * @param {date} date 
+ * @param {date} date
  */
 const getDay = date => {
   return date.split("T")[0].split("-")[2];
@@ -94,7 +145,7 @@ const getDay = date => {
 
 /**
  * Helper function to get Month number from ISOString date format
- * @param {date} date 
+ * @param {date} date
  */
 const getMonth = date => {
   return getTextMonth(date.split("T")[0].split("-")[1]);
@@ -102,7 +153,7 @@ const getMonth = date => {
 
 /**
  * Helper function to get Hour from ISOString date format
- * @param {date} date 
+ * @param {date} date
  */
 const getHour = date => {
   return date.split("T")[1].split(":")[0];
@@ -110,7 +161,7 @@ const getHour = date => {
 
 /**
  * Helper function to get minute from ISOString date format
- * @param {date} date 
+ * @param {date} date
  */
 const getMinute = date => {
   return date.split("T")[1].split(":")[1];

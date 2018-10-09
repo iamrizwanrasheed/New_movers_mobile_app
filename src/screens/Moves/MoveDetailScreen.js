@@ -10,6 +10,7 @@ import {
 import { Text, Fab, Container } from "native-base";
 import MoneySection from "../../components/Money/MoneySection";
 import ExpandableCard from "../../components/ExpandableCard";
+import { showAlert, singleAlert } from "../../utils/helperFunction";
 
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
@@ -29,6 +30,7 @@ export default class MoveDetailScreen extends React.Component {
     const stageId = this.props.navigation.getParam("stageId");
     const color = this.props.navigation.getParam("color");
     this.setState({
+      moveRecordId: move_record_id,
       unconfirmed: unconfirmed,
       moveTime: moveTime,
       received: received,
@@ -44,32 +46,32 @@ export default class MoveDetailScreen extends React.Component {
       // move is book stage(1) and is started
       this.setState({
         actionColor: "#ea4335",
-        actionIcon: "stop",
-        isConfirm: true
+        actionName: "stop",
+        actionIcon: "stop"
       });
     } else if (stageId === 1 && isStop === 1) {
       console.log("move stopped");
       // move is book stage(1) and is stopped
       this.setState({
         actionColor: "#4285f4",
-        actionIcon: "share",
-        isStart: true
+        actionName: "submit",
+        actionIcon: "share"
       });
     } else if (stageId === 1 && received === 0) {
       console.log("move not confirm");
       // move is book stage(1) and need confirm
       this.setState({
         actionColor: "#34a853",
-        actionIcon: "check",
-        isStop: true
+        actionName: "confirm",
+        actionIcon: "check"
       });
     } else if (stageId === 1 && received === 1) {
       console.log("move is confirmed");
       // move is book stage(1) and is confirmed
       this.setState({
         actionColor: "#34a853",
-        actionIcon: "play",
-        isStop: true
+        actionName: "start",
+        actionIcon: "play"
       });
     } else if (stageId === 2) {
       // move is complete stage(2)
@@ -81,6 +83,170 @@ export default class MoveDetailScreen extends React.Component {
     }
     this.props.getMoveDetails(move_record_id);
   }
+
+  handleActionButton(actionName) {
+    switch (actionName) {
+      case "start":
+        this.startmoveHandleClick();
+        break;
+      case "stop":
+        this.stopHandleClick();
+        break;
+      case "submit":
+        this.completeHandleClick();
+        break;
+      case "confirm":
+        this.confirmHandleClick();
+        break;
+      default:
+        break;
+    }
+    console.log("action name", actionName);
+  }
+
+  // Confirm button click event
+  confirmHandleClick = () => {
+    const alertTitle = "Confirm this move?";
+    const alertContent = "This will confirm that you have received this move.";
+    showAlert(
+      () => this.onPressOk("confirm"),
+      this.onPressCancel("confirm"),
+      alertTitle,
+      alertContent
+    );
+  };
+
+  // Start Move button click event
+  startmoveHandleClick = () => {
+    const alertTitle = "Start this move?";
+    const alertContent = "A start time will be recorded on the move contract.";
+    showAlert(
+      () => this.onPressOk("start"),
+      this.onPressCancel("start"),
+      alertTitle,
+      alertContent
+    );
+  };
+
+  // Stop button click event
+  stopHandleClick = () => {
+    const alertTitle = "Stop this move?";
+    const alertContent = "A stop time will be recorded on the move contract.";
+    showAlert(
+      () => this.onPressOk("stop"),
+      this.onPressCancel("stop"),
+      alertTitle,
+      alertContent
+    );
+  };
+
+  completeHandleClick = () => {
+    const { payment } = this.props.move.data;
+    if (payment.status === "incomplete") {
+      // when payment is incomplete
+      const alertTitle = "Payment incomplete.";
+      const alertContent = "Balance due must be $0.00 to complete this move";
+      singleAlert(() => this.onPressOK("payment"), alertTitle, alertContent);
+    } else {
+      // when payment is complete
+      const alertTitle = "Complete this move?";
+      const alertContent =
+        "You will no longer be able to edit the move contract.";
+      showAlert(
+        () => this.onPressOk("complete"),
+        this.onPressCancel("complete"),
+        alertTitle,
+        alertContent
+      );
+    }
+  };
+
+  // alert OK click event
+  onPressOk = action => {
+    switch (action) {
+      case "confirm":
+        console.log("confirm onpressok");
+        this.setState({
+          actionColor: "#34a853",
+          actionIcon: "play",
+          actionName: "start"
+        });
+        this.props.navigation.setParams({ color: "#34a853" });
+        this.props.setConfirmAction(this.state.moveRecordId);
+        break;
+      case "start":
+        const start_time = this.getCurrentTime();
+        this.setState({
+          start_time: new Date().getTime(),
+          actionColor: "#ea4335",
+          actionIcon: "stop",
+          actionName: "stop"
+        });
+        this.props.navigation.setParams({
+          color: "#ea4335"
+        });
+        this.props.setCostHourlyStartAction(
+          this.state.moveRecordId,
+          start_time
+        );
+        break;
+      case "stop":
+        clearInterval(this._timer);
+        this.setState({
+          actionColor: "#4285f4",
+          actionIcon: "share",
+          actionName: "submit"
+        });
+        this.props.navigation.setParams({ color: "#4285f4" });
+        const stop_time_for_calculation = new Date().getTime();
+        const flow_hour = (
+          (stop_time_for_calculation - this.state.start_time) /
+          3600000
+        ).toFixed(2);
+        // const break_hour = (this.state.breakTime / 3600000).toFixed(1);
+        // // flow_hour = break_hour + total_hour
+        const total_hour = (
+          (stop_time_for_calculation - this.state.start_time) /
+          3600000
+        ).toFixed(1);
+        console.log("totalHour", (total_hour / 3600000).toFixed(1));
+        const stop_time = this.getCurrentTime();
+        this.props.setCostHourlyStopAction(this.state.moveRecordId, stop_time);
+        this.props.setCostHourlyTotalAction(
+          this.state.moveRecordId,
+          total_hour
+        );
+      case "complete":
+        this.setState({ actionColor: "#4285f4" });
+        this.props.navigation.setParams({ actionColor: "#4285f4" });
+        this.props.setCompleteStage(this.state.moveRecordId);
+      default:
+        return;
+    }
+  };
+
+  // get current time function
+  getCurrentTime = () => {
+    var date = new Date();
+    var hh = date.getHours();
+    var mm = date.getMinutes();
+
+    hh = hh < 10 ? "0" + hh : hh;
+    mm = mm < 10 ? "0" + mm : mm;
+
+    curr_time = hh + ":" + mm;
+    return curr_time;
+  };
+
+  // alert Cancel click event
+  onPressCancel = action => {
+    switch (action) {
+      case "confirm":
+        this.setState({ isConfirm: false });
+      case "start":
+        this.setState({ isStartmove: false });
+    }
+  };
 
   isGreaterThan24Hours(moveTime) {
     let now = new Date();
@@ -99,7 +265,8 @@ export default class MoveDetailScreen extends React.Component {
       moveTime,
       isComplete,
       actionColor,
-      actionIcon
+      actionIcon,
+      actionName
     } = this.state;
     return (
       <Container>
@@ -195,6 +362,7 @@ export default class MoveDetailScreen extends React.Component {
             containerStyle={{}}
             style={{ backgroundColor: actionColor }}
             position="bottomRight"
+            onPress={this.handleActionButton.bind(this, actionName)}
           >
             <FontAwesome name={actionIcon} />
           </Fab>

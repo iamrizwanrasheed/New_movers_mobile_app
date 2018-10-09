@@ -42,7 +42,7 @@ export const setConfirmAPI = (token, id) => {
 // API for driver to save START time in mobile phone
 export const setCostHourlyStartAPI = (token, id, start_time) => {
   return fetch(
-    API_URL + "set_cost_houly_start/" + id + "?start_time=" + start_time,
+    API_URL + "set_cost_hourly_start/" + id + "?start_time=" + start_time,
     {
       method: "GET",
       headers: getHeaders(token)
@@ -53,7 +53,7 @@ export const setCostHourlyStartAPI = (token, id, start_time) => {
 // access API for driver to save STOP time in database
 export const setCostHourlyStopAPI = (token, id, stop_time) => {
   return fetch(
-    API_URL + "set_cost_houly_stop/" + id + "?stop_time=" + stop_time,
+    API_URL + "set_cost_hourly_stop/" + id + "?stop_time=" + stop_time,
     {
       method: "GET",
       headers: getHeaders(token)
@@ -64,7 +64,7 @@ export const setCostHourlyStopAPI = (token, id, stop_time) => {
 // API for driver to sets TOTAL time in database
 export const setCostHourlyTotalAPI = (token, id, total_time) => {
   return fetch(
-    API_URL + "set_cost_houly_total/" + id + "?total_time=" + total_time,
+    API_URL + "set_cost_hourly_total/" + id + "?total_time=" + total_time,
     {
       method: "GET",
       headers: getHeaders(token)
@@ -75,7 +75,7 @@ export const setCostHourlyTotalAPI = (token, id, total_time) => {
 // API for driver to sets BREAK time in database
 export const setCostHourlyBreakAPI = (token, id, break_time) => {
   return fetch(
-    API_URL + "set_cost_houly_break/" + id + "?break_time=" + break_time,
+    API_URL + "set_cost_hourly_break/" + id + "?break_time=" + break_time,
     {
       method: "GET",
       headers: getHeaders(token)
