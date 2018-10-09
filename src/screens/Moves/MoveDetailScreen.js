@@ -10,17 +10,22 @@ import {
 import { Text, Fab, Container } from "native-base";
 import MoneySection from "../../components/Money/MoneySection";
 import ExpandableCard from "../../components/ExpandableCard";
-import { showAlert, singleAlert } from "../../utils/helperFunction";
+import {
+  showAlert,
+  singleAlert,
+  getCurrentTime
+} from "../../utils/helperFunction";
 
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      unconfirmed: null
+      alert: null
     };
   }
 
   componentDidMount() {
+    let message;
     const move_record_id = this.props.navigation.getParam("id");
     const unconfirmed = this.props.navigation.getParam("unconfirmed");
     const moveTime = this.props.navigation.getParam("moveTime");
@@ -29,18 +34,32 @@ export default class MoveDetailScreen extends React.Component {
     const isStop = this.props.navigation.getParam("isStop");
     const stageId = this.props.navigation.getParam("stageId");
     const color = this.props.navigation.getParam("color");
+    const invoiceSent = this.props.navigation.getParam("invoiceSent");
+    const invoiceAccepted = this.props.navigation.getParam("invoiceAccepted");
+    const payment = this.props.navigation.getParam("payment");
     this.setState({
       moveRecordId: move_record_id,
-      unconfirmed: unconfirmed,
       moveTime: moveTime,
       received: received,
       stageId: stageId,
+      payment: payment,
+      invoiceSent: invoiceSent,
+      invoiceAccepted: invoiceAccepted,
       color: color,
       isConfirm: false,
       isStart: false,
       isStop: false,
       isComplete: false
     });
+    //Show which alert
+    if (unconfirmed && unconfirmed != "") {
+      message =
+        " Unconfirmed by " +
+        unconfirmed +
+        " " +
+        this.isGreaterThan24Hours(moveTime);
+    }
+
     if (stageId === 1 && isStart === 1) {
       console.log("move started");
       // move is book stage(1) and is started
@@ -52,6 +71,14 @@ export default class MoveDetailScreen extends React.Component {
     } else if (stageId === 1 && isStop === 1) {
       console.log("move stopped");
       // move is book stage(1) and is stopped
+      let isNotPay = payment ? null : ", Payment required";
+      let isInvoiceSent = invoiceSent === 1 ? "Invoice sent" : null;
+      let isInvoiceAccepted = invoiceAccepted === 1 ? "Invoice accepted" : "";
+      if (invoiceAccepted === 1) {
+        message = (message + ", " || "") + isInvoiceAccepted + (isNotPay || "");
+      } else if (invoiceSent === 1) {
+        message = (message + ", " || "") + isInvoiceSent + (isNotPay || "");
+      }
       this.setState({
         actionColor: "#4285f4",
         actionName: "submit",
@@ -75,13 +102,13 @@ export default class MoveDetailScreen extends React.Component {
       });
     } else if (stageId === 2) {
       // move is complete stage(2)
-      console.log("this is complete");
       this.setState({ isComplete: true });
     } else {
       alert("server error!");
       return null;
     }
     this.props.getMoveDetails(move_record_id);
+    this.setState({ alert: message });
   }
 
   handleActionButton(actionName) {
@@ -175,7 +202,7 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setConfirmAction(this.state.moveRecordId);
         break;
       case "start":
-        const start_time = this.getCurrentTime();
+        const start_time = getCurrentTime();
         this.setState({
           start_time: new Date().getTime(),
           actionColor: "#ea4335",
@@ -191,7 +218,6 @@ export default class MoveDetailScreen extends React.Component {
         );
         break;
       case "stop":
-        clearInterval(this._timer);
         this.setState({
           actionColor: "#4285f4",
           actionIcon: "share",
@@ -210,7 +236,7 @@ export default class MoveDetailScreen extends React.Component {
           3600000
         ).toFixed(1);
         console.log("totalHour", (total_hour / 3600000).toFixed(1));
-        const stop_time = this.getCurrentTime();
+        const stop_time = getCurrentTime();
         this.props.setCostHourlyStopAction(this.state.moveRecordId, stop_time);
         this.props.setCostHourlyTotalAction(
           this.state.moveRecordId,
@@ -223,19 +249,6 @@ export default class MoveDetailScreen extends React.Component {
       default:
         return;
     }
-  };
-
-  // get current time function
-  getCurrentTime = () => {
-    var date = new Date();
-    var hh = date.getHours();
-    var mm = date.getMinutes();
-
-    hh = hh < 10 ? "0" + hh : hh;
-    mm = mm < 10 ? "0" + mm : mm;
-
-    curr_time = hh + ":" + mm;
-    return curr_time;
   };
 
   // alert Cancel click event
@@ -261,7 +274,7 @@ export default class MoveDetailScreen extends React.Component {
   render() {
     const { move } = this.props;
     const {
-      unconfirmed,
+      alert,
       moveTime,
       isComplete,
       actionColor,
@@ -284,11 +297,10 @@ export default class MoveDetailScreen extends React.Component {
             />
           ) : (
             <ScrollView>
-              {unconfirmed && unconfirmed != "" ? (
+              {alert ? (
                 <Text style={styles.cardConfirmationText}>
                   <Ionicons name="md-warning" size={15} color="#F44336" />
-                  {" Unconfirmed by " + unconfirmed}{" "}
-                  {this.isGreaterThan24Hours(moveTime)}
+                  {alert}
                 </Text>
               ) : null}
               <ExpandableCard title="Customer Name" icon="user">

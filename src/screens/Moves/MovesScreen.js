@@ -121,7 +121,10 @@ export default class MovesScreen extends React.Component {
                         received: move.received,
                         stageId: move.stage_id,
                         isStart: move.is_start_app,
-                        isStop: move.is_stop_app
+                        isStop: move.is_stop_app,
+                        invoiceSent: move.invoice_sent,
+                        invoiceAccepted: move.invoice_accepted,
+                        payment: move.payment
                       })
                     }
                   >

@@ -21,6 +21,21 @@ export const getSymbol = type => {
 };
 
 /**
+ * Get current time in hh:mm format
+ */
+export const getCurrentTime = () => {
+  var date = new Date();
+  var hh = date.getHours();
+  var mm = date.getMinutes();
+
+  hh = hh < 10 ? "0" + hh : hh;
+  mm = mm < 10 ? "0" + mm : mm;
+
+  curr_time = hh + ":" + mm;
+  return curr_time;
+};
+
+/**
  * Helper function returns true if move_date received is equal to TODAY date.
  * @param {string} move_date
  */
