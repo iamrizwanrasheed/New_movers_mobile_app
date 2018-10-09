@@ -119,7 +119,9 @@ export default class MovesScreen extends React.Component {
                         unconfirmed: move.unconfirmed,
                         moveTime: move.move_time,
                         received: move.received,
-                        stageId: move.stage_id
+                        stageId: move.stage_id,
+                        isStart: move.is_start_app,
+                        isStop: move.is_stop_app
                       })
                     }
                   >

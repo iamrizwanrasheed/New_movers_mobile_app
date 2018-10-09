@@ -1,5 +1,5 @@
 import React from "react";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import {
   StyleSheet,
   ScrollView,
@@ -7,7 +7,7 @@ import {
   KeyboardAvoidingView,
   ActivityIndicator
 } from "react-native";
-import { Text, Fab, Icon, Container } from "native-base";
+import { Text, Fab, Container } from "native-base";
 import MoneySection from "../../components/Money/MoneySection";
 import ExpandableCard from "../../components/ExpandableCard";
 
@@ -24,6 +24,8 @@ export default class MoveDetailScreen extends React.Component {
     const unconfirmed = this.props.navigation.getParam("unconfirmed");
     const moveTime = this.props.navigation.getParam("moveTime");
     const received = this.props.navigation.getParam("received");
+    const isStart = this.props.navigation.getParam("isStart");
+    const isStop = this.props.navigation.getParam("isStop");
     const stageId = this.props.navigation.getParam("stageId");
     const color = this.props.navigation.getParam("color");
     this.setState({
@@ -31,20 +33,48 @@ export default class MoveDetailScreen extends React.Component {
       moveTime: moveTime,
       received: received,
       stageId: stageId,
-      color: color
+      color: color,
+      isConfirm: false,
+      isStart: false,
+      isStop: false,
+      isComplete: false
     });
-    if (stageId === 1 && received === 0) {
-      console.log("this is confirm");
+    if (stageId === 1 && isStart === 1) {
+      console.log("move started");
+      // move is book stage(1) and is started
+      this.setState({
+        actionColor: "#ea4335",
+        actionIcon: "stop",
+        isConfirm: true
+      });
+    } else if (stageId === 1 && isStop === 1) {
+      console.log("move stopped");
+      // move is book stage(1) and is stopped
+      this.setState({
+        actionColor: "#4285f4",
+        actionIcon: "share",
+        isStart: true
+      });
+    } else if (stageId === 1 && received === 0) {
+      console.log("move not confirm");
       // move is book stage(1) and need confirm
-      this.setState({ actionColor: "#fbbc05" });
+      this.setState({
+        actionColor: "#34a853",
+        actionIcon: "check",
+        isStop: true
+      });
     } else if (stageId === 1 && received === 1) {
-      console.log("this is start");
-      // move is book stage(1) and confirmed
-      this.setState({ actionColor: "#34a853" });
+      console.log("move is confirmed");
+      // move is book stage(1) and is confirmed
+      this.setState({
+        actionColor: "#34a853",
+        actionIcon: "play",
+        isStop: true
+      });
     } else if (stageId === 2) {
       // move is complete stage(2)
       console.log("this is complete");
-      this.setState({ isComplete: true, actionColor: "#4285f4" });
+      this.setState({ isComplete: true });
     } else {
       alert("server error!");
       return null;
@@ -64,6 +94,13 @@ export default class MoveDetailScreen extends React.Component {
 
   render() {
     const { move } = this.props;
+    const {
+      unconfirmed,
+      moveTime,
+      isComplete,
+      actionColor,
+      actionIcon
+    } = this.state;
     return (
       <Container>
         <KeyboardAvoidingView
@@ -80,11 +117,11 @@ export default class MoveDetailScreen extends React.Component {
             />
           ) : (
             <ScrollView>
-              {this.state.unconfirmed && this.state.unconfirmed != "" ? (
+              {unconfirmed && unconfirmed != "" ? (
                 <Text style={styles.cardConfirmationText}>
                   <Ionicons name="md-warning" size={15} color="#F44336" />
-                  {" Unconfirmed by " + this.state.unconfirmed}{" "}
-                  {this.isGreaterThan24Hours(this.state.moveTime)}
+                  {" Unconfirmed by " + unconfirmed}{" "}
+                  {this.isGreaterThan24Hours(moveTime)}
                 </Text>
               ) : null}
               <ExpandableCard title="Customer Name" icon="user">
@@ -151,16 +188,17 @@ export default class MoveDetailScreen extends React.Component {
             </ScrollView>
           )}
         </KeyboardAvoidingView>
-        <Fab
-          active={false}
-          direction="up"
-          containerStyle={{}}
-          style={{ backgroundColor: this.state.actionColor }}
-          position="bottomRight"
-          onPress={() => this.setState({ active: !this.state.active })}
-        >
-          <Icon name="share" />
-        </Fab>
+        {!isComplete && (
+          <Fab
+            active={false}
+            direction="up"
+            containerStyle={{}}
+            style={{ backgroundColor: actionColor }}
+            position="bottomRight"
+          >
+            <FontAwesome name={actionIcon} />
+          </Fab>
+        )}
       </Container>
     );
   }
@@ -170,7 +208,7 @@ var styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f4f7f9",
-    padding: 5,
+    padding: 5
   },
   row: {
     // flex: 1,
