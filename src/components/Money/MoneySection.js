@@ -36,7 +36,7 @@ export default class MoneySection extends React.Component {
         {/*Move cost section*/}
         {money &&
         move &&
-        move.move_cost &&
+        money.move_cost &&
         money.move_cost.move_cost != "" &&
         money.move_cost.move_cost != 0 ? (
           <MoveCost money={money} />

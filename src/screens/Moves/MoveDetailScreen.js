@@ -71,14 +71,6 @@ export default class MoveDetailScreen extends React.Component {
     } else if (stageId === 1 && isStop === 1) {
       console.log("move stopped");
       // move is book stage(1) and is stopped
-      let isNotPay = payment ? null : ", Payment required";
-      let isInvoiceSent = invoiceSent === 1 ? "Invoice sent" : null;
-      let isInvoiceAccepted = invoiceAccepted === 1 ? "Invoice accepted" : "";
-      if (invoiceAccepted === 1) {
-        message = (message + ", " || "") + isInvoiceAccepted + (isNotPay || "");
-      } else if (invoiceSent === 1) {
-        message = (message + ", " || "") + isInvoiceSent + (isNotPay || "");
-      }
       this.setState({
         actionColor: "#4285f4",
         actionName: "submit",
@@ -108,6 +100,17 @@ export default class MoveDetailScreen extends React.Component {
       return null;
     }
     this.props.getMoveDetails(move_record_id);
+    // show payment required, invoice sent and invoice accepted message as required
+    let isNotPay = payment ? null : ", Payment required";
+    let isInvoiceSent = invoiceSent === 1 ? "Invoice sent" : null;
+    let isInvoiceAccepted = invoiceAccepted === 1 ? "Invoice accepted" : "";
+    if (invoiceAccepted === 1) {
+      message = message ? message + ", " : null;
+      message = (message || "") + isInvoiceAccepted + (isNotPay || "");
+    } else if (invoiceSent === 1) {
+      message = message ? message + ", " : null;
+      message = (message || "") + isInvoiceSent + (isNotPay || "");
+    }
     this.setState({ alert: message });
   }
 
@@ -268,7 +271,7 @@ export default class MoveDetailScreen extends React.Component {
     if (diff >= 24) {
       return "for over 24 hours";
     }
-    return null;
+    return "";
   }
 
   render() {
