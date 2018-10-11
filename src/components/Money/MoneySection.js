@@ -9,13 +9,17 @@ import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
+import TimePicker from "./TimePicker";
 
 export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       money: {},
-      move: {}
+      move: {},
+      startTime: "",
+      stopTime: "",
+      breakTime: ""
     };
   }
 
@@ -24,13 +28,13 @@ export default class MoneySection extends React.Component {
     this.setState({ money: money, move: move });
   }
 
-  onChangeTextHandler = (value, input) => {
-    this.setState({ [input]: value });
+  _handleDatePicked = (type, date) => {
+    let time = `${date.getHours()}:${date.getMinutes()} hs`;
+    this.setState({ [type]: time });
   };
 
   render() {
-    const { money } = this.state;
-    const { move } = this.state;
+    const { money, move, startTime, stopTime, breakTime } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column" }}>
         {/*Move cost section*/}
@@ -42,13 +46,73 @@ export default class MoneySection extends React.Component {
           <MoveCost money={money} />
         ) : null}
 
-        {/*Discount section*/}
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-around",
+            margin: 5
+          }}
+        >
+          <TimePicker
+            title={"Start"}
+            type={"startTime"}
+            value={startTime}
+            _handleDatePicked={this._handleDatePicked}
+          />
+          <TimePicker
+            title={"Stop"}
+            type={"stopTime"}
+            value={stopTime}
+            _handleDatePicked={this._handleDatePicked}
+          />
+          <TimePicker
+            title={"Break"}
+            type={"breakTime"}
+            value={breakTime}
+            _handleDatePicked={this._handleDatePicked}
+          />
+        </View>
+
+        {/*Discount 1 section*/}
         {move &&
         money &&
         move.discount_selected &&
         money.discount.discount != "" &&
         money.discount.discount != 0 ? (
-          <Discount money={money} />
+          <Discount
+            amount={money.discount.amount}
+            notes={money.discount.notes}
+            discountType={money.discount.discount_type}
+            discount={money.discount.discount}
+          />
+        ) : null}
+
+        {/*Discount 2 section*/}
+        {move &&
+        money &&
+        move.discount2_selected &&
+        money.discount.discount2 != "" &&
+        money.discount.discount2 != 0 ? (
+          <Discount
+            amount={money.discount.amount2}
+            notes={money.discount.notes2}
+            discountType={money.discount.discount_type2}
+            discount={money.discount.discount2}
+          />
+        ) : null}
+
+        {/*Discount 3 section*/}
+        {move &&
+        money &&
+        move.discount3_selected &&
+        money.discount.discount3 != "" &&
+        money.discount.discount3 != 0 ? (
+          <Discount
+            amount={money.discount.amount3}
+            notes={money.discount.notes3}
+            discountType={money.discount.discount_type3}
+            discount={money.discount.discount3}
+          />
         ) : null}
 
         {/*Packing section*/}
@@ -151,12 +215,14 @@ export default class MoneySection extends React.Component {
           style={{
             flexDirection: "row",
             justifyContent: "space-between",
-            marginTop: 5,
+            marginTop: 5
           }}
         >
           <Text style={{ fontWeight: "bold", fontSize: 13 }}>Total</Text>
 
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>{move.total_cost}$</Text>
+          <Text style={{ fontWeight: "bold", fontSize: 13 }}>
+            {move.total_cost}$
+          </Text>
         </View>
       </View>
     );

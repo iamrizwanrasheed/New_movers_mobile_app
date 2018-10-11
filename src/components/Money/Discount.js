@@ -3,6 +3,7 @@ import { View, Text } from "native-base";
 import { getSymbol } from "../../utils/helperFunction";
 
 export const Discount = props => {
+  const { amount, notes, discountType, discount } = props;
   return (
     <View
       style={{
@@ -14,14 +15,13 @@ export const Discount = props => {
       <View style={{ flexDirection: "row" }}>
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>Discount</Text>
         <Text style={{ fontSize: 11, color: "gray", marginLeft: 5 }}>
-          {props.money.discount.amount}
-          {getSymbol(props.money.discount.discount_type)} of Move Cost -{" "}
-          {props.money.discount.notes} discount
+          {amount}
+          {getSymbol(discountType)} of Move Cost - {discount.notes} discount
         </Text>
       </View>
       <Text style={{ fontWeight: "bold", fontSize: 13 }}>
         -$
-        {props.money.discount.discount}
+        {discount}
       </Text>
     </View>
   );

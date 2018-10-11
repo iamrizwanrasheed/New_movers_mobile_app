@@ -32,7 +32,8 @@ export default class MoveDetailScreen extends React.Component {
     const received = this.props.navigation.getParam("received");
     const isStart = this.props.navigation.getParam("isStart");
     const isStop = this.props.navigation.getParam("isStop");
-    const stageId = this.props.navigation.getParam("stageId");
+    const stage = this.props.navigation.getParam("stage");
+    const subStage = this.props.navigation.getParam("subStage");
     const color = this.props.navigation.getParam("color");
     const invoiceSent = this.props.navigation.getParam("invoiceSent");
     const invoiceAccepted = this.props.navigation.getParam("invoiceAccepted");
@@ -41,7 +42,8 @@ export default class MoveDetailScreen extends React.Component {
       moveRecordId: move_record_id,
       moveTime: moveTime,
       received: received,
-      stageId: stageId,
+      stage: stage,
+      subStage: subStage,
       payment: payment,
       invoiceSent: invoiceSent,
       invoiceAccepted: invoiceAccepted,
@@ -60,7 +62,7 @@ export default class MoveDetailScreen extends React.Component {
         this.isGreaterThan24Hours(moveTime);
     }
 
-    if (stageId === 1 && isStart === 1) {
+    if (stage === "Booked" && subStage == "Start") {
       console.log("move started");
       // move is book stage(1) and is started
       this.setState({
@@ -68,15 +70,25 @@ export default class MoveDetailScreen extends React.Component {
         actionName: "stop",
         actionIcon: "stop"
       });
-    } else if (stageId === 1 && isStop === 1) {
+    } else if ((stage === "Booked" || stage == null) && subStage == "Stop") {
       console.log("move stopped");
+      let isInvoiceSent =
+        invoiceSent === 1 ? "Invoice has not been accepted" : null;
+      let isInvoiceAccepted = invoiceAccepted === 1 ? "Invoice accepted" : "";
+      if (invoiceAccepted === 1) {
+        message = message ? message + ", " : null;
+        message = (message || "") + isInvoiceAccepted + ", Payment required";
+      } else if (invoiceSent === 1) {
+        message = message ? message + ", " : null;
+        message = (message || "") + isInvoiceSent + ", Payment required";
+      }
       // move is book stage(1) and is stopped
       this.setState({
         actionColor: "#4285f4",
         actionName: "submit",
         actionIcon: "share"
       });
-    } else if (stageId === 1 && received === 0) {
+    } else if ((stage === "Booked" || stage == null) && received === 0) {
       console.log("move not confirm");
       // move is book stage(1) and need confirm
       this.setState({
@@ -84,7 +96,7 @@ export default class MoveDetailScreen extends React.Component {
         actionName: "confirm",
         actionIcon: "check"
       });
-    } else if (stageId === 1 && received === 1) {
+    } else if ((stage === "Booked" || stage == null) && received === 1) {
       console.log("move is confirmed");
       // move is book stage(1) and is confirmed
       this.setState({
@@ -92,7 +104,7 @@ export default class MoveDetailScreen extends React.Component {
         actionName: "start",
         actionIcon: "play"
       });
-    } else if (stageId === 2) {
+    } else if (stage === "Complete") {
       // move is complete stage(2)
       this.setState({ isComplete: true });
     } else {
@@ -100,16 +112,12 @@ export default class MoveDetailScreen extends React.Component {
       return null;
     }
     this.props.getMoveDetails(move_record_id);
-    // show payment required, invoice sent and invoice accepted message as required
-    let isNotPay = payment ? null : ", Payment required";
-    let isInvoiceSent = invoiceSent === 1 ? "Invoice sent" : null;
-    let isInvoiceAccepted = invoiceAccepted === 1 ? "Invoice accepted" : "";
-    if (invoiceAccepted === 1) {
-      message = message ? message + ", " : null;
-      message = (message || "") + isInvoiceAccepted + (isNotPay || "");
-    } else if (invoiceSent === 1) {
-      message = message ? message + ", " : null;
-      message = (message || "") + isInvoiceSent + (isNotPay || "");
+
+    if (subStage == "Payment") {
+      message = "Unposted";
+    }
+    if (subStage === "Post") {
+      message = "";
     }
     this.setState({ alert: message });
   }
