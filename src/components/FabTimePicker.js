@@ -1,14 +1,13 @@
 import React from "react";
-import { View, Text, Button } from "native-base";
+import { View, Fab } from "native-base";
 import DateTimePicker from "react-native-modal-datetime-picker";
+import { Ionicons, FontAwesome } from "@expo/vector-icons";
 
 export default class FabTimePicker extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       timePickerVisible: false,
-      timePickerValue: props.value,
-      title: props.title,
       type: props.type
     };
   }
@@ -24,31 +23,20 @@ export default class FabTimePicker extends React.Component {
     this._hideDateTimePicker();
   };
 
-  componentWillReceiveProps(nextProps) {
-    console.log("props:", this.props.value);
-    console.log("nexprops:", nextProps.value);
-    if (nextProps.value != this.props.value) {
-      this.setState({ timePickerValue: nextProps.value });
-    }
-  }
-
   render() {
-    const { type, timePickerValue, title, timePickerVisible } = this.state;
+    const { type, timePickerVisible } = this.state;
     return (
       <View>
         <Fab
           active={false}
           direction="up"
           containerStyle={{}}
-          style={{ backgroundColor: actionColor }}
+          style={{ backgroundColor: this.props.backgroundColor }}
           position="bottomRight"
-          onPress={this.handleActionButton.bind(this, actionName)}
+          onPress={this._showDateTimePicker}
         >
-          <FontAwesome name={actionIcon} />
+          <FontAwesome name={this.props.icon} />
         </Fab>
-        <Button bordered dark onPress={this._showDateTimePicker}>
-          <Text>{timePickerValue ? timePickerValue : title}</Text>{" "}
-        </Button>
         <DateTimePicker
           mode="time"
           is24Hour={false}

@@ -11,11 +11,8 @@ import {
 import { Text, Fab, Container } from "native-base";
 import MoneySection from "../../components/Money/MoneySection";
 import ExpandableCard from "../../components/ExpandableCard";
-import {
-  showAlert,
-  singleAlert,
-  getCurrentTime
-} from "../../utils/helperFunction";
+import { showAlert, singleAlert } from "../../utils/helperFunction";
+import FabTimePicker from "../../components/FabTimePicker";
 
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
@@ -121,6 +118,11 @@ export default class MoveDetailScreen extends React.Component {
     this.setState({ alert: message });
   }
 
+  _handleDatePicked = (type, date) => {
+    console.log("handle data picker move detail screen", type, date);
+    this.handleActionButton(type, date);
+  };
+
   handleActionButton(actionName, time) {
     console.log("action name", actionName);
     switch (actionName) {
@@ -220,20 +222,15 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setConfirmAction(this.state.move.move.id);
         break;
       case "start":
-        // const start_time = time;
-        // this.setState({
-        //   start_time: new Date().getTime(),
-        //   actionColor: "#ea4335",
-        //   actionIcon: "stop",
-        //   actionName: "stop"
-        // });
-        // this.props.navigation.setParams({
-        //   color: "#ea4335"
-        // });
-        // this.props.setCostHourlyStartAction(
-        //   this.state.moveRecordId,
-        //   start_time
-        // );
+        const start_time = time;
+        this.setState({
+          actionColor: "#ea4335",
+          actionIcon: "stop",
+          actionName: "stop"
+        });
+        this.props.navigation.setParams({
+          color: "#ea4335"
+        });
         time = `${date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
@@ -272,7 +269,7 @@ export default class MoveDetailScreen extends React.Component {
           console.log(this.props.move.data.money);
           newMoveCost = this.recalculateMoveCost(
             this.props.move.data.money.move_cost.hourly_rate,
-            diff,
+            timeDiff,
             this.props.move.data.money.move_cost.travel,
             timeBreak
           );
@@ -330,7 +327,7 @@ export default class MoveDetailScreen extends React.Component {
           console.log(this.props.move.data.money);
           newMoveCost = this.recalculateMoveCost(
             this.props.move.data.money.move_cost.hourly_rate,
-            diff,
+            timeDiff,
             this.props.move.data.money.move_cost.travel,
             timeBreak
           );
@@ -485,7 +482,18 @@ export default class MoveDetailScreen extends React.Component {
             </ScrollView>
           )}
         </KeyboardAvoidingView>
-        {!isComplete && (
+
+        {actionName === "start" ||
+          (actionName === "stop" ? (
+            <FabTimePicker
+              type={actionName}
+              backgroundColor={actionColor}
+              icon={actionIcon}
+              _handleDatePicked={this._handleDatePicked.bind(this)}
+            />
+          ) : null)}
+
+        {!isComplete && (actionName !== "start" || actionName !== "stop") ? (
           <Fab
             active={false}
             direction="up"
@@ -496,7 +504,7 @@ export default class MoveDetailScreen extends React.Component {
           >
             <FontAwesome name={actionIcon} />
           </Fab>
-        )}
+        ) : null}
       </Container>
     );
   }
