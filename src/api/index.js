@@ -15,12 +15,10 @@ export const login = async data => {
 
 // API for gets moves records for specific token or user
 export const moves = token => {
-  return fetch(
-          API_URL + 'get_move_records', {
-              method: 'GET',
-              headers: getHeaders(token)
-          })
-      .then(response => response.json());
+  return fetch(API_URL + "get_move_records", {
+    method: "GET",
+    headers: getHeaders(token)
+  }).then(response => response.json());
 };
 
 // API for gets moves records for specific token and move
@@ -40,14 +38,29 @@ export const setConfirmAPI = (token, id) => {
 };
 
 // API for driver to save START time in mobile phone
-export const setCostHourlyStartAPI = (token, id, start_time) => {
-  return fetch(
-    API_URL + "set_cost_hourly_start/" + id + "?start_time=" + start_time,
-    {
-      method: "GET",
+export const updateMoveDetails = (token, id, time, param) => {
+  //If start time received 
+  if (time && param === "start") {
+    return fetch(
+      API_URL + "update_move_details/" + id + "?start=" + start_time,
+      {
+        method: "PUT",
+        headers: getHeaders(token)
+      }
+    ).then(response => response.json());
+  }
+  //If start time received 
+  if (time && param === "stop") {
+    return fetch(API_URL + "update_move_details/" + id + "?stop=" + stop_time, {
+      method: "PUT",
       headers: getHeaders(token)
-    }
-  ).then(response => response.json());
+    }).then(response => response.json());
+  }
+  //If not passed start neigther stop time
+  return fetch(API_URL + "update_move_details/" + id, {
+    method: "PUT",
+    headers: getHeaders(token)
+  }).then(response => response.json());
 };
 
 // access API for driver to save STOP time in database

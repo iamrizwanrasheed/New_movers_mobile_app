@@ -1,5 +1,6 @@
 import React from "react";
 import { Ionicons, FontAwesome } from "@expo/vector-icons";
+import { getTimeDiff, tConv24 } from "../../utils/helperFunction";
 import {
   StyleSheet,
   ScrollView,
@@ -30,16 +31,14 @@ export default class MoveDetailScreen extends React.Component {
     const unconfirmed = this.props.navigation.getParam("unconfirmed");
     const moveTime = this.props.navigation.getParam("moveTime");
     const received = this.props.navigation.getParam("received");
-    const isStart = this.props.navigation.getParam("isStart");
-    const isStop = this.props.navigation.getParam("isStop");
     const stage = this.props.navigation.getParam("stage");
     const subStage = this.props.navigation.getParam("subStage");
     const color = this.props.navigation.getParam("color");
     const invoiceSent = this.props.navigation.getParam("invoiceSent");
     const invoiceAccepted = this.props.navigation.getParam("invoiceAccepted");
     const payment = this.props.navigation.getParam("payment");
+    console.log("MOVE", this.props.move);
     this.setState({
-      moveRecordId: move_record_id,
       moveTime: moveTime,
       received: received,
       stage: stage,
@@ -122,13 +121,14 @@ export default class MoveDetailScreen extends React.Component {
     this.setState({ alert: message });
   }
 
-  handleActionButton(actionName) {
+  handleActionButton(actionName, time) {
+    console.log("action name", actionName);
     switch (actionName) {
       case "start":
-        this.startmoveHandleClick();
+        this.startmoveHandleClick(time);
         break;
       case "stop":
-        this.stopHandleClick();
+        this.stopHandleClick(time);
         break;
       case "submit":
         this.completeHandleClick();
@@ -139,7 +139,6 @@ export default class MoveDetailScreen extends React.Component {
       default:
         break;
     }
-    console.log("action name", actionName);
   }
 
   // Confirm button click event
@@ -155,11 +154,11 @@ export default class MoveDetailScreen extends React.Component {
   };
 
   // Start Move button click event
-  startmoveHandleClick = () => {
+  startmoveHandleClick = date => {
     const alertTitle = "Start this move?";
     const alertContent = "A start time will be recorded on the move contract.";
     showAlert(
-      () => this.onPressOk("start"),
+      () => this.onPressOk("start", date),
       this.onPressCancel("start"),
       alertTitle,
       alertContent
@@ -167,11 +166,11 @@ export default class MoveDetailScreen extends React.Component {
   };
 
   // Stop button click event
-  stopHandleClick = () => {
+  stopHandleClick = date => {
     const alertTitle = "Stop this move?";
     const alertContent = "A stop time will be recorded on the move contract.";
     showAlert(
-      () => this.onPressOk("stop"),
+      () => this.onPressOk("stop", date),
       this.onPressCancel("stop"),
       alertTitle,
       alertContent
@@ -200,7 +199,15 @@ export default class MoveDetailScreen extends React.Component {
   };
 
   // alert OK click event
-  onPressOk = action => {
+  onPressOk = (action, date) => {
+    console.log("onPressok", action, date);
+    let time;
+    let timeConverted;
+    let timeStart;
+    let timeStop;
+    let timeBreak;
+    let timeDiff;
+    let newMoveCost;
     switch (action) {
       case "confirm":
         console.log("confirm onpressok");
@@ -210,22 +217,72 @@ export default class MoveDetailScreen extends React.Component {
           actionName: "start"
         });
         this.props.navigation.setParams({ color: "#34a853" });
-        this.props.setConfirmAction(this.state.moveRecordId);
+        this.props.setConfirmAction(this.state.move.move.id);
         break;
       case "start":
-        const start_time = getCurrentTime();
-        this.setState({
-          start_time: new Date().getTime(),
-          actionColor: "#ea4335",
-          actionIcon: "stop",
-          actionName: "stop"
-        });
-        this.props.navigation.setParams({
-          color: "#ea4335"
-        });
+        // const start_time = time;
+        // this.setState({
+        //   start_time: new Date().getTime(),
+        //   actionColor: "#ea4335",
+        //   actionIcon: "stop",
+        //   actionName: "stop"
+        // });
+        // this.props.navigation.setParams({
+        //   color: "#ea4335"
+        // });
+        // this.props.setCostHourlyStartAction(
+        //   this.state.moveRecordId,
+        //   start_time
+        // );
+        time = `${date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+          date.getMinutes()} hs`;
+        timeConverted = tConv24(time);
+        console.log("date picked after", timeConverted);
+        timeStart = 0;
+        timeStop = 0;
+        console.log("move", this.props.move.data);
+        timeBreak = this.props.move.data.money.move_cost.breaks
+          ? this.props.move.data.money.move_cost.breaks
+          : 0;
+        console.log("time break", timeBreak);
+
+        timeStart = timeConverted;
+        timeStop = this.props.move.data.money.stop_time;
+        timeBreak = this.props.move.data.money.move_cost.breaks;
+
+        console.log("timeStart", timeStart);
+        console.log("timeStop", timeStop);
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        console.log("timediff", timeDiff);
+        console.log(
+          "cost type",
+          this.props.move.data.money.move_cost.cost_type
+        );
+        newMoveCost = this.props.move.data.money.move_cost.move_cost;
+        console.log("previous move");
+        if (
+          this.props.move.data.money.move_cost.cost_type &&
+          this.props.move.data.money.move_cost.cost_type != "" &&
+          this.props.move.data.money.move_cost.cost_type === "Hourly"
+        ) {
+          console.log(
+            "inside new move cost recalculation",
+            this.props.move.data.money.move_cost.hourly_rate
+          );
+          console.log(this.props.move.data.money);
+          newMoveCost = this.recalculateMoveCost(
+            this.props.move.data.money.move_cost.hourly_rate,
+            diff,
+            this.props.move.data.money.move_cost.travel,
+            timeBreak
+          );
+          // ;
+          console.log("new move cost", newMoveCost);
+        }
         this.props.setCostHourlyStartAction(
-          this.state.moveRecordId,
-          start_time
+          this.props.move,
+          newMoveCost,
+          timeStart
         );
         break;
       case "stop":
@@ -235,23 +292,55 @@ export default class MoveDetailScreen extends React.Component {
           actionName: "submit"
         });
         this.props.navigation.setParams({ color: "#4285f4" });
-        const stop_time_for_calculation = new Date().getTime();
-        const flow_hour = (
-          (stop_time_for_calculation - this.state.start_time) /
-          3600000
-        ).toFixed(2);
-        // const break_hour = (this.state.breakTime / 3600000).toFixed(1);
-        // // flow_hour = break_hour + total_hour
-        const total_hour = (
-          (stop_time_for_calculation - this.state.start_time) /
-          3600000
-        ).toFixed(1);
-        console.log("totalHour", (total_hour / 3600000).toFixed(1));
-        const stop_time = getCurrentTime();
-        this.props.setCostHourlyStopAction(this.state.moveRecordId, stop_time);
-        this.props.setCostHourlyTotalAction(
-          this.state.moveRecordId,
-          total_hour
+        time = `${date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+          date.getMinutes()} hs`;
+        timeConverted = tConv24(time);
+        console.log("date picked after", timeConverted);
+        timeStart = 0;
+        timeStop = 0;
+        console.log("move", this.props.move.data);
+        timeBreak = this.props.move.data.money.move_cost.breaks
+          ? this.props.move.data.money.move_cost.breaks
+          : 0;
+        console.log("time break", timeBreak);
+
+        timeStart = this.props.move.data.money.stop_time;
+        timeStop = timeConverted;
+        timeBreak = this.props.move.data.money.move_cost.breaks;
+
+        console.log("timeStart", timeStart);
+        console.log("timeStop", timeStop);
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        console.log("timediff", timeDiff);
+        console.log(
+          "cost type",
+          this.props.move.data.money.move_cost.cost_type
+        );
+        newMoveCost = this.props.move.data.money.move_cost.move_cost;
+        console.log("previous move");
+        if (
+          this.props.move.data.money.move_cost.cost_type &&
+          this.props.move.data.money.move_cost.cost_type != "" &&
+          this.props.move.data.money.move_cost.cost_type === "Hourly"
+        ) {
+          console.log(
+            "inside new move cost recalculation",
+            this.props.move.data.money.move_cost.hourly_rate
+          );
+          console.log(this.props.move.data.money);
+          newMoveCost = this.recalculateMoveCost(
+            this.props.move.data.money.move_cost.hourly_rate,
+            diff,
+            this.props.move.data.money.move_cost.travel,
+            timeBreak
+          );
+          // ;
+          console.log("new move cost", newMoveCost);
+        }
+        this.props.setCostHourlyStopAction(
+          this.props.move,
+          newMoveCost,
+          timeStop
         );
       case "complete":
         this.setState({ actionColor: "#4285f4" });
@@ -282,11 +371,25 @@ export default class MoveDetailScreen extends React.Component {
     return "";
   }
 
+  recalculateMoveCost(hourlyRate, startStopDiffTime, travelTime, breakTime) {
+    breakTimeHours = breakTime.split(":")[0];
+    breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
+    breakTime = parseFloat(breakTimeHours + "." + breakTimeMinutes);
+
+    travelTimeHours = travelTime.split(":")[0];
+    travelTimeMinutes = (travelTime.split(":")[1] * 100) / 60;
+    travelTime = parseFloat(travelTimeHours + "." + travelTimeMinutes);
+    return (
+      Math.round(
+        hourlyRate * (startStopDiffTime - breakTime + travelTime) * 100
+      ) / 100
+    );
+  }
+
   render() {
     const { move } = this.props;
     const {
       alert,
-      moveTime,
       isComplete,
       actionColor,
       actionIcon,
@@ -372,7 +475,11 @@ export default class MoveDetailScreen extends React.Component {
                   title={"Balance Due: $" + move.data.move.balance_due}
                   icon="dollar"
                 >
-                  <MoneySection money={move.data.money} move={move.data.move} />
+                  <MoneySection
+                    money={move.data.money}
+                    move={move.data.move}
+                    handleActionButton={this.handleActionButton.bind(this)}
+                  />
                 </ExpandableCard>
               ) : null}
             </ScrollView>

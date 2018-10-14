@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, Button } from "native-base";
 import DateTimePicker from "react-native-modal-datetime-picker";
 
-export default class TimePicker extends React.Component {
+export default class ButtonTimePicker extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -25,13 +25,15 @@ export default class TimePicker extends React.Component {
   };
 
   componentWillReceiveProps(nextProps) {
+    console.log("props:", this.props.value);
+    console.log("nexprops:", nextProps.value);
     if (nextProps.value != this.props.value) {
       this.setState({ timePickerValue: nextProps.value });
     }
   }
 
   render() {
-    const { title, type, timePickerValue, timePickerVisible } = this.state;
+    const { type, timePickerValue, title, timePickerVisible } = this.state;
     return (
       <View>
         <Button bordered dark onPress={this._showDateTimePicker}>
@@ -39,6 +41,7 @@ export default class TimePicker extends React.Component {
         </Button>
         <DateTimePicker
           mode="time"
+          is24Hour={false}
           isVisible={timePickerVisible}
           onConfirm={this._handleDatePicked.bind(this, type)}
           onCancel={this._hideDateTimePicker}

@@ -28,33 +28,16 @@ const mapDispatchToProps = dispatch => {
       setCostHourlyStartAction,
       dispatch
     ),
-    setCostHourlyStartDataInit: bindActionCreators(
-      setCostHourlyStartDataInit,
-      dispatch
-    ),
-    setConfirmDataInit: bindActionCreators(setConfirmDataInit, dispatch),
     setCostHourlyStopAction: bindActionCreators(
       setCostHourlyStopAction,
-      dispatch
-    ),
-    setCostHourlyStopDataInit: bindActionCreators(
-      setCostHourlyStopDataInit,
       dispatch
     ),
     setCostHourlyTotalAction: bindActionCreators(
       setCostHourlyTotalAction,
       dispatch
     ),
-    setCostHourlyTotalDataInit: bindActionCreators(
-      setCostHourlyTotalDataInit,
-      dispatch
-    ),
     setCostHourlyBreakAction: bindActionCreators(
       setCostHourlyBreakAction,
-      dispatch
-    ),
-    setCostHourlyBreakDataInit: bindActionCreators(
-      setCostHourlyBreakDataInit,
       dispatch
     ),
     setCompleteStage: bindActionCreators(setCompleteStage, dispatch),

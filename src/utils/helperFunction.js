@@ -21,6 +21,42 @@ export const getSymbol = type => {
 };
 
 /**
+ * Get diff in hours by timeEnd and timeStart
+ * @param {*} timeStart
+ * @param {*} timeEnd
+ */
+export const getTimeDiff = (timeStart, timeEnd) => {
+  let currentDate =
+    new Date().getMonth() +
+    "/" +
+    new Date().getDate() +
+    "/" +
+    new Date().getYear();
+  timeStart = new Date(currentDate + " " + timeStart);
+  timeEnd = new Date(currentDate + " " + timeEnd);
+  let diff = (timeEnd - timeStart) / 60000;
+
+  let minutes = diff % 60;
+  let diffMinutes = Math.round((minutes * 100) / 60);
+  let hours = (diff - minutes) / 60;
+  return parseFloat(hours + "." + diffMinutes);
+};
+
+/**
+ * Convert time to AM, PM
+ * @param {*} time24
+ */
+export const tConv24 = time24 => {
+  let ts = time24;
+  let H = +ts.substr(0, 2);
+  let h = H % 12 || 12;
+  h = h < 10 ? "0" + h : h; // leading 0 at the left for 1 digit hours
+  let ampm = H < 12 ? " AM" : " PM";
+  ts = h + ts.substr(2, 3) + ampm;
+  return ts;
+};
+
+/**
  * Get current time in hh:mm format
  */
 export const getCurrentTime = () => {

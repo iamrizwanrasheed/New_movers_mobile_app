@@ -83,47 +83,36 @@ export const setConfirmDataInit = item => {
   };
 };
 
-export const setCostHourlyStartDataSuccess = (item, data = null) => {
+export const setCostHourlyStartDataSuccess = (
+  item,
+  move,
+  newMoveCost,
+  timeStart
+) => {
   return {
     type: SET_COST_HOURLY_START_DATA_SUCCESS,
     item,
-    data
-  };
-};
-export const setCostHourlyStartDataInit = item => {
-  return {
-    type: SET_COST_HOURLY_START_DATA_INIT,
-    item
+    move,
+    newMoveCost,
+    timeStart
   };
 };
 
-export const setCostHourlyStopDataSuccess = (item, data = null) => {
+export const setCostHourlyStopDataSuccess = (
+  item,
+  move,
+  newMoveCost,
+  timeStop
+) => {
   return {
     type: SET_COST_HOURLY_STOP_DATA_SUCCESS,
     item,
-    data
-  };
-};
-export const setCostHourlyStopDataInit = item => {
-  return {
-    type: SET_COST_HOURLY_STOP_DATA_INIT,
-    item
+    move,
+    newMoveCost,
+    timeStop
   };
 };
 
-export const setCostHourlyTotalDataSuccess = (item, data = null) => {
-  return {
-    type: SET_COST_HOURLY_TOTAL_DATA_SUCCESS,
-    item,
-    data
-  };
-};
-export const setCostHourlyTotalDataInit = item => {
-  return {
-    type: SET_COST_HOURLY_TOTAL_DATA_INIT,
-    item
-  };
-};
 export const setCostHourlyBreakDataSuccess = (item, data = null) => {
   return {
     type: SET_COST_HOURLY_BREAK_DATA_SUCCESS,
@@ -181,44 +170,97 @@ export const setConfirmAction = move_record_id => {
 };
 
 // update cost hourly start time
-export const setCostHourlyStartAction = (move_record_id, start_time) => {
-  console.log("setCostHourlyStartID", move_record_id, start_time);
+// export const setCostHourlyStartAction = (move_record_id, start_time) => {
+//   console.log("setCostHourlyStartID", move_record_id, start_time);
+//   return dispatch => {
+//     AsyncStorage.getItem("access_token", (err, token) => {
+//       console.log("token from costhourly start");
+//       dispatch(setCostHourlyStartDataSuccess("MOVEDETAIL", move));
+//       // setCostHourlyStartAPI(token, move_record_id, start_time, "start")
+//       //   .then(response => {
+//       //     console.log("setCostHourlyStartResponse", response);
+//       //     if (response.status == "ok") {
+//       //       dispatch(setCostHourlyStartDataSuccess("MOVEDETAIL", response));
+//       //     }
+//       //   })
+//       //   .catch(err => {
+//       //     console.log(err);
+//       //     dispatch(getDataFailure("MOVEDETAIL"));
+//       //   });
+//     });
+//   };
+// };
+
+export const setCostHourlyStartAction = (move, newMoveCost, timeStart) => {
+  console.log("setCostHourlyStartID", move, newMoveCost, timeStart);
   return dispatch => {
     AsyncStorage.getItem("access_token", (err, token) => {
-      setCostHourlyStartAPI(token, move_record_id, start_time)
-        .then(response => {
-          console.log("setCostHourlyStartResponse", response);
-          if (response.status == "ok") {
-            dispatch(setCostHourlyStartDataSuccess("MOVEDETAIL", response));
-          }
-        })
-        .catch(err => {
-          console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
-        });
+      console.log("token from costhourly start", token);
+      dispatch(
+        setCostHourlyStartDataSuccess(
+          "MOVEDETAIL",
+          move,
+          newMoveCost,
+          timeStart
+        )
+      );
+      // setCostHourlyStartAPI(token, move_record_id, start_time, "start")
+      //   .then(response => {
+      //     console.log("setCostHourlyStartResponse", response);
+      //     if (response.status == "ok") {
+      //       dispatch(setCostHourlyStartDataSuccess("MOVEDETAIL", response));
+      //     }
+      //   })
+      //   .catch(err => {
+      //     console.log(err);
+      //     dispatch(getDataFailure("MOVEDETAIL"));
+      //   });
+    });
+  };
+};
+
+export const setCostHourlyStopAction = (move, newMoveCost, timeStop) => {
+  console.log("setCostHourlyStopID", move, newMoveCost, timeStop);
+  return dispatch => {
+    AsyncStorage.getItem("access_token", (err, token) => {
+      console.log("token from costhourly start", token);
+      dispatch(
+        setCostHourlyStopDataSuccess("MOVEDETAIL", move, newMoveCost, timeStop)
+      );
+      // setCostHourlyStartAPI(token, move_record_id, start_time, "start")
+      //   .then(response => {
+      //     console.log("setCostHourlyStartResponse", response);
+      //     if (response.status == "ok") {
+      //       dispatch(setCostHourlyStartDataSuccess("MOVEDETAIL", response));
+      //     }
+      //   })
+      //   .catch(err => {
+      //     console.log(err);
+      //     dispatch(getDataFailure("MOVEDETAIL"));
+      //   });
     });
   };
 };
 
 // update cost hourly stop time
-export const setCostHourlyStopAction = (move_record_id, stop_time) => {
-  // console.log("setConfirmRestponseID", move_record_id);
-  return dispatch => {
-    AsyncStorage.getItem("access_token", (err, token) => {
-      setCostHourlyStopAPI(token, move_record_id, stop_time)
-        .then(response => {
-          console.log("setCostHourlyStopResponse", response);
-          if (response.status == "ok") {
-            dispatch(setCostHourlyStopDataSuccess("MOVEDETAIL", response));
-          }
-        })
-        .catch(err => {
-          console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
-        });
-    });
-  };
-};
+// export const setCostHourlyStopAction = (move_record_id, stop_time) => {
+//   // console.log("setConfirmRestponseID", move_record_id);
+//   return dispatch => {
+//     AsyncStorage.getItem("access_token", (err, token) => {
+//       setCostHourlyStopAPI(token, move_record_id, stop_time)
+//         .then(response => {
+//           console.log("setCostHourlyStopResponse", response);
+//           if (response.status == "ok") {
+//             dispatch(setCostHourlyStopDataSuccess("MOVEDETAIL", response));
+//           }
+//         })
+//         .catch(err => {
+//           console.log(err);
+//           dispatch(getDataFailure("MOVEDETAIL"));
+//         });
+//     });
+//   };
+// };
 
 // update cost hourly total time
 export const setCostHourlyTotalAction = (move_record_id, total_time) => {

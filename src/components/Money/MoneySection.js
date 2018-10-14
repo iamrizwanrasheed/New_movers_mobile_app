@@ -9,7 +9,7 @@ import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
-import TimePicker from "./TimePicker";
+import ButtonTimePicker from "../ButtonTimePicker";
 
 export default class MoneySection extends React.Component {
   constructor(props) {
@@ -17,9 +17,7 @@ export default class MoneySection extends React.Component {
     this.state = {
       money: {},
       move: {},
-      startTime: "",
-      stopTime: "",
-      breakTime: ""
+      breakTimeVisible: false
     };
   }
 
@@ -29,23 +27,29 @@ export default class MoneySection extends React.Component {
   }
 
   _handleDatePicked = (type, date) => {
-    let time = `${date.getHours()}:${date.getMinutes()} hs`;
-    this.setState({ [type]: time });
+    console.log("handle data picker money section", type, date);
+    this.props.handleActionButton(type, date);
   };
 
+  componentWillReceiveProps(nextProps) {
+    console.log("props:", this.props.money);
+    console.log("nexprops:", nextProps.move);
+    if (
+      nextProps.money != this.props.money ||
+      nextProps.move != this.props.move
+    ) {
+      this.setState({ money: nextProps.money, move: nextProps.move });
+    }
+  }
+
   render() {
-    const { money, move, startTime, stopTime, breakTime } = this.state;
+    const { money, move } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column" }}>
         {/*Move cost section*/}
-        {money &&
-        move &&
-        money.move_cost &&
-        money.move_cost.move_cost != "" &&
-        money.move_cost.move_cost != 0 ? (
-          <MoveCost money={money} />
-        ) : null}
+        {money && move && money.move_cost ? <MoveCost money={money} /> : null}
 
+        {/*Time pickers*/}
         <View
           style={{
             flexDirection: "row",
@@ -53,24 +57,29 @@ export default class MoneySection extends React.Component {
             margin: 5
           }}
         >
-          <TimePicker
+          <ButtonTimePicker
             title={"Start"}
-            type={"startTime"}
-            value={startTime}
+            type={"start"}
+            value={money.start_time}
             _handleDatePicked={this._handleDatePicked}
           />
-          <TimePicker
+          <ButtonTimePicker
             title={"Stop"}
-            type={"stopTime"}
-            value={stopTime}
+            type={"stop"}
+            value={money.stop_time}
             _handleDatePicked={this._handleDatePicked}
           />
-          <TimePicker
-            title={"Break"}
-            type={"breakTime"}
-            value={breakTime}
-            _handleDatePicked={this._handleDatePicked}
-          />
+
+          {money.move_cost && (
+            <ButtonTimePicker
+              title={"Break"}
+              type={"break"}
+              value={money.move_cost.breaks}
+              _handleDatePicked={this._handleDatePicked}
+            >
+              <Text>Break</Text>
+            </ButtonTimePicker>
+          )}
         </View>
 
         {/*Discount 1 section*/}
