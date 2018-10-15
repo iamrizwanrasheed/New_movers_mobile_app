@@ -20,13 +20,11 @@ export default class ButtonTimePicker extends React.Component {
   _hideDateTimePicker = () => this.setState({ timePickerVisible: false });
 
   _handleDatePicked = (type, date) => {
-    this.props._handleDatePicked(type, date);
+    this.props.handleActionButton(type, date);
     this._hideDateTimePicker();
   };
 
   componentWillReceiveProps(nextProps) {
-    console.log("props:", this.props.value);
-    console.log("nexprops:", nextProps.value);
     if (nextProps.value != this.props.value) {
       this.setState({ timePickerValue: nextProps.value });
     }

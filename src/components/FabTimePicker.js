@@ -19,9 +19,15 @@ export default class FabTimePicker extends React.Component {
   _hideDateTimePicker = () => this.setState({ timePickerVisible: false });
 
   _handleDatePicked = (type, date) => {
-    this.props._handleDatePicked(type, date);
+    this.props.handleActionButton(type, date);
     this._hideDateTimePicker();
   };
+
+  componentWillReceiveProps(nextProps) {
+    if (nextProps.type != this.props.type) {
+      this.setState({ type: nextProps.type });
+    }
+  }
 
   render() {
     const { type, timePickerVisible } = this.state;

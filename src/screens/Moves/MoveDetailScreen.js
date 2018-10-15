@@ -34,7 +34,6 @@ export default class MoveDetailScreen extends React.Component {
     const invoiceSent = this.props.navigation.getParam("invoiceSent");
     const invoiceAccepted = this.props.navigation.getParam("invoiceAccepted");
     const payment = this.props.navigation.getParam("payment");
-    console.log("MOVE", this.props.move);
     this.setState({
       moveTime: moveTime,
       received: received,
@@ -58,7 +57,7 @@ export default class MoveDetailScreen extends React.Component {
         this.isGreaterThan24Hours(moveTime);
     }
 
-    if (stage === "Booked" && subStage == "Start") {
+    if ((stage === "Book" || stage == null) && subStage == "Start") {
       console.log("move started");
       // move is book stage(1) and is started
       this.setState({
@@ -66,7 +65,7 @@ export default class MoveDetailScreen extends React.Component {
         actionName: "stop",
         actionIcon: "stop"
       });
-    } else if ((stage === "Booked" || stage == null) && subStage == "Stop") {
+    } else if ((stage === "Book" || stage == null) && subStage == "Stop") {
       console.log("move stopped");
       let isInvoiceSent =
         invoiceSent === 1 ? "Invoice has not been accepted" : null;
@@ -84,7 +83,7 @@ export default class MoveDetailScreen extends React.Component {
         actionName: "submit",
         actionIcon: "share"
       });
-    } else if ((stage === "Booked" || stage == null) && received === 0) {
+    } else if ((stage === "Book" || stage == null) && received === 0) {
       console.log("move not confirm");
       // move is book stage(1) and need confirm
       this.setState({
@@ -92,7 +91,7 @@ export default class MoveDetailScreen extends React.Component {
         actionName: "confirm",
         actionIcon: "check"
       });
-    } else if ((stage === "Booked" || stage == null) && received === 1) {
+    } else if ((stage === "Book" || stage == null) && received === 1) {
       console.log("move is confirmed");
       // move is book stage(1) and is confirmed
       this.setState({
@@ -117,11 +116,6 @@ export default class MoveDetailScreen extends React.Component {
     }
     this.setState({ alert: message });
   }
-
-  _handleDatePicked = (type, date) => {
-    console.log("handle data picker move detail screen", type, date);
-    this.handleActionButton(type, date);
-  };
 
   handleActionButton(actionName, time) {
     console.log("action name", actionName);
@@ -222,6 +216,9 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setConfirmAction(this.state.move.move.id);
         break;
       case "start":
+        console.log(
+          "change ac  tionname, actionicon and action color for stop"
+        );
         const start_time = time;
         this.setState({
           actionColor: "#ea4335",
@@ -387,11 +384,13 @@ export default class MoveDetailScreen extends React.Component {
     const { move } = this.props;
     const {
       alert,
+      subStage,
       isComplete,
       actionColor,
       actionIcon,
       actionName
     } = this.state;
+    console.log("action name", actionName);
     return (
       <Container>
         <KeyboardAvoidingView
@@ -483,17 +482,20 @@ export default class MoveDetailScreen extends React.Component {
           )}
         </KeyboardAvoidingView>
 
-        {actionName === "start" ||
-          (actionName === "stop" ? (
-            <FabTimePicker
-              type={actionName}
-              backgroundColor={actionColor}
-              icon={actionIcon}
-              _handleDatePicked={this._handleDatePicked.bind(this)}
-            />
-          ) : null)}
+        {actionName === "start" || actionName === "stop" ? (
+          <FabTimePicker
+            type={actionName}
+            backgroundColor={actionColor}
+            icon={actionIcon}
+            handleActionButton={this.handleActionButton.bind(this)}
+          />
+        ) : null}
 
-        {!isComplete && (actionName !== "start" || actionName !== "stop") ? (
+        {!isComplete &&
+        (subStage !== "Payment" &&
+          subStage !== "Post" &&
+          actionName !== "start" &&
+          actionName !== "stop") ? (
           <Fab
             active={false}
             direction="up"

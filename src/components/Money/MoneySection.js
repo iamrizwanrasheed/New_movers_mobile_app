@@ -26,14 +26,7 @@ export default class MoneySection extends React.Component {
     this.setState({ money: money, move: move });
   }
 
-  _handleDatePicked = (type, date) => {
-    console.log("handle data picker money section", type, date);
-    this.props.handleActionButton(type, date);
-  };
-
   componentWillReceiveProps(nextProps) {
-    console.log("props:", this.props.money);
-    console.log("nexprops:", nextProps.move);
     if (
       nextProps.money != this.props.money ||
       nextProps.move != this.props.move
@@ -61,13 +54,13 @@ export default class MoneySection extends React.Component {
             title={"Start"}
             type={"start"}
             value={money.start_time}
-            _handleDatePicked={this._handleDatePicked}
+            handleActionButton={this.props.handleActionButton}
           />
           <ButtonTimePicker
             title={"Stop"}
             type={"stop"}
             value={money.stop_time}
-            _handleDatePicked={this._handleDatePicked}
+            handleActionButton={this.props.handleActionButton}
           />
 
           {money.move_cost && (
@@ -75,7 +68,7 @@ export default class MoneySection extends React.Component {
               title={"Break"}
               type={"break"}
               value={money.move_cost.breaks}
-              _handleDatePicked={this._handleDatePicked}
+              handleActionButton={this.props.handleActionButton}
             >
               <Text>Break</Text>
             </ButtonTimePicker>
@@ -172,14 +165,14 @@ export default class MoneySection extends React.Component {
         {/*Insurance section*/}
         {move &&
         money &&
-        money.insurance_selected &&
+        move.insurance_selected &&
         money.insurance.insurance_cost != "" &&
         money.insurance.insurance_cost != 0 ? (
           <Insurance money={money} />
         ) : null}
 
         {/*Taxes section*/}
-        {move && money && money.taxes_selected ? <Taxes money={money} /> : null}
+        {move && money && move.taxes_selected ? <Taxes money={money} /> : null}
 
         {/*Payment section*/}
         {move &&
