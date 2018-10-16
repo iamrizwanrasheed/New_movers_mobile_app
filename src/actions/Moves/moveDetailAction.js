@@ -28,7 +28,8 @@ import {
   setCostHourlyTotalAPI,
   setCostHourlyBreakAPI,
   setCompleteStageAPI,
-  getPaymentStateAPI
+  getPaymentStateAPI,
+  updateMoveDetails
 } from "../../api";
 import { AsyncStorage } from "react-native";
 
@@ -196,25 +197,25 @@ export const setCostHourlyStartAction = (move, newMoveCost, timeStart) => {
   return dispatch => {
     AsyncStorage.getItem("access_token", (err, token) => {
       console.log("token from costhourly start", token);
-      dispatch(
-        setCostHourlyStartDataSuccess(
-          "MOVEDETAIL",
-          move,
-          newMoveCost,
-          timeStart
-        )
-      );
-      // setCostHourlyStartAPI(token, move_record_id, start_time, "start")
-      //   .then(response => {
-      //     console.log("setCostHourlyStartResponse", response);
-      //     if (response.status == "ok") {
-      //       dispatch(setCostHourlyStartDataSuccess("MOVEDETAIL", response));
-      //     }
-      //   })
-      //   .catch(err => {
-      //     console.log(err);
-      //     dispatch(getDataFailure("MOVEDETAIL"));
-      //   });
+
+      updateMoveDetails(token, move.data.money.move_cost.id, timeStart, "start")
+        .then(response => {
+          console.log("setCostHourlyStartResponse", response);
+          if (response.status == "ok") {
+            dispatch(
+              setCostHourlyStartDataSuccess(
+                "MOVEDETAIL",
+                move,
+                newMoveCost,
+                timeStart
+              )
+            );
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          dispatch(getDataFailure("MOVEDETAIL"));
+        });
     });
   };
 };
@@ -224,20 +225,25 @@ export const setCostHourlyStopAction = (move, newMoveCost, timeStop) => {
   return dispatch => {
     AsyncStorage.getItem("access_token", (err, token) => {
       console.log("token from costhourly start", token);
-      dispatch(
-        setCostHourlyStopDataSuccess("MOVEDETAIL", move, newMoveCost, timeStop)
-      );
-      // setCostHourlyStartAPI(token, move_record_id, start_time, "start")
-      //   .then(response => {
-      //     console.log("setCostHourlyStartResponse", response);
-      //     if (response.status == "ok") {
-      //       dispatch(setCostHourlyStartDataSuccess("MOVEDETAIL", response));
-      //     }
-      //   })
-      //   .catch(err => {
-      //     console.log(err);
-      //     dispatch(getDataFailure("MOVEDETAIL"));
-      //   });
+
+      updateMoveDetails(token, move.data.money.move_cost.id, timeStop, "stop")
+        .then(response => {
+          console.log("setCostHourlyStartResponse", response);
+          if (response.status == "ok") {
+            dispatch(
+              setCostHourlyStopDataSuccess(
+                "MOVEDETAIL",
+                move,
+                newMoveCost,
+                timeStop
+              )
+            );
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          dispatch(getDataFailure("MOVEDETAIL"));
+        });
     });
   };
 };

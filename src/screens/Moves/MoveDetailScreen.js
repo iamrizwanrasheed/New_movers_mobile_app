@@ -50,11 +50,9 @@ export default class MoveDetailScreen extends React.Component {
     });
     //Show which alert
     if (unconfirmed && unconfirmed != "") {
-      message =
-        " Unconfirmed by " +
-        unconfirmed +
-        " " +
-        this.isGreaterThan24Hours(moveTime);
+      message = " Unconfirmed by " + unconfirmed;
+      // " " +
+      // this.isGreaterThan24Hours(moveTime);
     }
 
     if ((stage === "Book" || stage == null) && subStage == "Start") {
@@ -213,7 +211,7 @@ export default class MoveDetailScreen extends React.Component {
           actionName: "start"
         });
         this.props.navigation.setParams({ color: "#34a853" });
-        this.props.setConfirmAction(this.state.move.move.id);
+        this.props.setConfirmAction(this.props.move.data.move.id);
         break;
       case "start":
         console.log(
@@ -298,7 +296,7 @@ export default class MoveDetailScreen extends React.Component {
           : 0;
         console.log("time break", timeBreak);
 
-        timeStart = this.props.move.data.money.stop_time;
+        timeStart = this.props.move.data.money.start_time;
         timeStop = timeConverted;
         timeBreak = this.props.move.data.money.move_cost.breaks;
 

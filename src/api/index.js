@@ -1,4 +1,5 @@
 import { API_KEY, API_URL } from "../constants/Api";
+import FormData from "form-data";
 
 // API for signin
 export const login = async data => {
@@ -31,7 +32,7 @@ export const movedetails = (token, id) => {
 
 // API for driver to save CONFIRM STATUS in database
 export const setConfirmAPI = (token, id) => {
-  return fetch(API_URL + "set_confirm_move/" + id, {
+  return fetch(API_URL + "set_confirm_move/" + id + "/receive_pending", {
     method: "GET",
     headers: getHeaders(token)
   }).then(response => response.json());
@@ -39,21 +40,25 @@ export const setConfirmAPI = (token, id) => {
 
 // API for driver to save START time in mobile phone
 export const updateMoveDetails = (token, id, time, param) => {
-  //If start time received 
+  //If start time received
+  let formData = new FormData();
   if (time && param === "start") {
-    return fetch(
-      API_URL + "update_move_details/" + id + "?start=" + start_time,
-      {
-        method: "PUT",
-        headers: getHeaders(token)
-      }
-    ).then(response => response.json());
-  }
-  //If start time received 
-  if (time && param === "stop") {
-    return fetch(API_URL + "update_move_details/" + id + "?stop=" + stop_time, {
+    let formKey = "cost_hourly[" + id + "][start]";
+    formData.append(formKey, time);
+    return fetch(API_URL + "update_move_details/" + id, {
       method: "PUT",
-      headers: getHeaders(token)
+      body: formData,
+      headers: getHeadersForm(token)
+    }).then(response => response.json());
+  }
+  //If start time received
+  if (time && param === "stop") {
+    let formKey = "cost_hourly[" + id + "][stop]";
+    formData.append(formKey, time);
+    return fetch(API_URL + "update_move_details/" + id, {
+      method: "PUT",
+      body: formData,
+      headers: getHeadersForm(token)
     }).then(response => response.json());
   }
   //If not passed start neigther stop time
@@ -141,6 +146,18 @@ getHeaders = token => {
   return {
     Accept: "application/json",
     "Content-Type": "application/json",
+    "Api-Key": API_KEY,
+    Authorization: "Token token=" + token,
+    "Cache-Control": "no-cache, no-store, must-revalidate",
+    Pragma: "no-cache",
+    Expires: 0
+  };
+};
+
+getHeadersForm = token => {
+  return {
+    Accept: "application/json",
+    "Content-Type": "multipart/form-data",
     "Api-Key": API_KEY,
     Authorization: "Token token=" + token,
     "Cache-Control": "no-cache, no-store, must-revalidate",

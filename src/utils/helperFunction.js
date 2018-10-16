@@ -37,7 +37,8 @@ export const getTimeDiff = (timeStart, timeEnd) => {
   let diff = (timeEnd - timeStart) / 60000;
 
   let minutes = diff % 60;
-  let diffMinutes = Math.round((minutes * 100) / 60);
+  let diffMinutes = (Math.round((minutes * 100) / 60) / 10).toString();
+  diffMinutes = diffMinutes.replace(/[.]/g, "");
   let hours = (diff - minutes) / 60;
   return parseFloat(hours + "." + diffMinutes);
 };
