@@ -20,7 +20,8 @@ import {
   StyleSheet,
   ActivityIndicator,
   Image,
-  TouchableOpacity
+  TouchableOpacity,
+  RefreshControl
 } from "react-native";
 import {
   getFormattedDate,
@@ -81,9 +82,18 @@ export default class MovesScreen extends React.Component {
   }
 
   render() {
+    const { navigate } = this.props.navigation;
     return (
       <Container>
-        <Content padder>
+        <Content
+          padder
+          refreshControl={
+            <RefreshControl
+              refreshing={this.props.moves.isFetching}
+              onRefresh={() => this.props.fetchMyMoves(navigate)}
+            />
+          }
+        >
           {this.props.moves.isFetching && (
             <ActivityIndicator
               animating={true}

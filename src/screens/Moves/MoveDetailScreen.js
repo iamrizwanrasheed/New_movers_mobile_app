@@ -40,7 +40,7 @@ export default class MoveDetailScreen extends React.Component {
       } = nextProps.move.data.move;
       let message;
 
-      console.log("componenwillreceive props, settting navigations params");
+      console.log("componenwillreceive props, settting navigations params", color);
       this.props.navigation.setParams({
         color: color
       });
@@ -277,7 +277,7 @@ export default class MoveDetailScreen extends React.Component {
           );
         }
         this.props.setCostHourlyStopAction(
-          this.props.move,
+          this.props.move.data.money.move_cost.id,
           newMoveCost,
           timeStop
         );
