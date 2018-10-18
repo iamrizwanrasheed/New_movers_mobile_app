@@ -25,9 +25,7 @@ const initialState = {
 };
 
 export default (moveDetailsReducer = (state = initialState, action) => {
-  let newMoveCost;
-  let timeStart;
-  let move;
+  let data;
   if (action.item == "MOVEDETAIL") {
     switch (action.type) {
       case FETCHING_DATA:
@@ -56,52 +54,50 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           isFetching: false
         };
       case SET_CONFIRM_DATA_SUCCESS:
+        console.log("state when confirm", state);
+        data = {
+          ...state.data,
+          move: action.response.move
+        };
         return {
           ...state,
-          confirmResult: action.data
+          data: data
         };
+
       case SET_COST_HOURLY_START_DATA_SUCCESS:
-        newMoveCost = action.newMoveCost;
-        timeStart = action.timeStart;
-        move = {
-          ...action.move,
-          data: {
-            ...action.move.data,
-            money: {
-              ...action.move.data.money,
-              start_time: timeStart,
-              move_cost: {
-                ...action.move.data.money.move_cost,
-                move_cost: newMoveCost
-              }
+        data = {
+          ...state.data,
+          sub_stage: action.subStage,
+          money: {
+            ...state.data.money,
+            start_time: action.timeStart,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.newMoveCost
             }
           }
         };
         return {
           ...state,
-          data: move.data
+          data: data
         };
 
       case SET_COST_HOURLY_STOP_DATA_SUCCESS:
-        newMoveCost = action.newMoveCost;
-        timeStop = action.timeStop;
-        move = {
-          ...action.move,
-          data: {
-            ...action.move.data,
-            money: {
-              ...action.move.data.money,
-              stop_time: timeStop,
-              move_cost: {
-                ...action.move.data.money.move_cost,
-                move_cost: newMoveCost
-              }
+        data = {
+          ...state.data,
+          sub_stage: action.subStage,
+          money: {
+            ...state.data.money,
+            stop_time: action.timeStop,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.newMoveCost
             }
           }
         };
         return {
           ...state,
-          data: move.data
+          data: data
         };
 
       case SET_COST_HOURLY_TOTAL_DATA_SUCCESS:

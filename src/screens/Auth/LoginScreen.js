@@ -8,14 +8,7 @@ import {
   KeyboardAvoidingView
 } from "react-native";
 
-import {
-  Content,
-  Form,
-  Item,
-  Input,
-  Button,
-  Text
-} from "native-base";
+import { Content, Form, Item, Input, Button, Text } from "native-base";
 
 const window = Dimensions.get("window");
 

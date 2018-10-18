@@ -3,11 +3,15 @@ import MovesContainer from "../containers/Moves/MovesContainer.js";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer.js";
 import LoginContainer from "../containers/Auth/LoginContainer.js";
 import SideBar from "../components/SideBar/SideBar.js";
-import { createDrawerNavigator, createStackNavigator, createTabNavigator } from "react-navigation";
+import {
+  createDrawerNavigator,
+  createStackNavigator,
+  createTabNavigator
+} from "react-navigation";
 
 const MovesStack = createStackNavigator(
   {
-    Moves: { screen: MovesContainer,  },
+    Moves: { screen: MovesContainer },
     MoveDetail: { screen: MoveDetailContainer }
   },
   {
@@ -27,7 +31,7 @@ export const LoginStack = createStackNavigator(
 export const LoggedInRouter = createDrawerNavigator(
   {
     Moves: { screen: MovesStack },
-    Login: { screen: LoginStack },
+    Login: { screen: LoginStack }
   },
   {
     contentComponent: props => <SideBar {...props} />

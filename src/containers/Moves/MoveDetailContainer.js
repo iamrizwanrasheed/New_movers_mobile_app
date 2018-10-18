@@ -3,15 +3,9 @@ import { bindActionCreators } from "redux";
 import {
   moveDetailsAction,
   setConfirmAction,
-  setConfirmDataInit,
   setCostHourlyStartAction,
-  setCostHourlyStartDataInit,
   setCostHourlyStopAction,
-  setCostHourlyStopDataInit,
-  setCostHourlyTotalAction,
-  setCostHourlyTotalDataInit,
   setCostHourlyBreakAction,
-  setCostHourlyBreakDataInit,
   setCompleteStage,
   getPaymentState
 } from "../../actions/Moves/moveDetailAction";
@@ -30,10 +24,6 @@ const mapDispatchToProps = dispatch => {
     ),
     setCostHourlyStopAction: bindActionCreators(
       setCostHourlyStopAction,
-      dispatch
-    ),
-    setCostHourlyTotalAction: bindActionCreators(
-      setCostHourlyTotalAction,
       dispatch
     ),
     setCostHourlyBreakAction: bindActionCreators(

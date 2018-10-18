@@ -9,9 +9,9 @@ import {
   ActivityIndicator
 } from "react-native";
 import { Text, Fab, Container } from "native-base";
+import { showAlert, singleAlert } from "../../utils/helperFunction";
 import MoneySection from "../../components/Money/MoneySection";
 import ExpandableCard from "../../components/ExpandableCard";
-import { showAlert, singleAlert } from "../../utils/helperFunction";
 import FabTimePicker from "../../components/FabTimePicker";
 
 export default class MoveDetailScreen extends React.Component {
@@ -23,96 +23,100 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   componentDidMount() {
-    let message;
-    const move_record_id = this.props.navigation.getParam("id");
-    const unconfirmed = this.props.navigation.getParam("unconfirmed");
-    const moveTime = this.props.navigation.getParam("moveTime");
-    const received = this.props.navigation.getParam("received");
-    const stage = this.props.navigation.getParam("stage");
-    const subStage = this.props.navigation.getParam("subStage");
-    const color = this.props.navigation.getParam("color");
-    const invoiceSent = this.props.navigation.getParam("invoiceSent");
-    const invoiceAccepted = this.props.navigation.getParam("invoiceAccepted");
-    const payment = this.props.navigation.getParam("payment");
-    this.setState({
-      moveTime: moveTime,
-      received: received,
-      stage: stage,
-      subStage: subStage,
-      payment: payment,
-      invoiceSent: invoiceSent,
-      invoiceAccepted: invoiceAccepted,
-      color: color,
-      isConfirm: false,
-      isStart: false,
-      isStop: false,
-      isComplete: false
-    });
-    //Show which alert
-    if (unconfirmed && unconfirmed != "") {
-      message = " Unconfirmed by " + unconfirmed;
-      // " " +
-      // this.isGreaterThan24Hours(moveTime);
-    }
+    const moveRecordId = this.props.navigation.getParam("id");
+    this.props.getMoveDetails(moveRecordId);
+  }
 
-    if ((stage === "Book" || stage == null) && subStage == "Start") {
-      console.log("move started");
-      // move is book stage(1) and is started
-      this.setState({
-        actionColor: "#ea4335",
-        actionName: "stop",
-        actionIcon: "stop"
+  componentWillReceiveProps(nextProps) {
+    if (
+      !nextProps.move.isFetching &&
+      nextProps.move.data != this.props.move.data
+    ) {
+      const { stage, sub_stage, color } = nextProps.move.data;
+      const {
+        invoice_accepted,
+        invoice_sent,
+        received
+      } = nextProps.move.data.move;
+      let message;
+
+      console.log("componenwillreceive props, settting navigations params");
+      this.props.navigation.setParams({
+        color: color
       });
-    } else if ((stage === "Book" || stage == null) && subStage == "Stop") {
-      console.log("move stopped");
-      let isInvoiceSent =
-        invoiceSent === 1 ? "Invoice has not been accepted" : null;
-      let isInvoiceAccepted = invoiceAccepted === 1 ? "Invoice accepted" : "";
-      if (invoiceAccepted === 1) {
-        message = message ? message + ", " : null;
-        message = (message || "") + isInvoiceAccepted + ", Payment required";
-      } else if (invoiceSent === 1) {
-        message = message ? message + ", " : null;
-        message = (message || "") + isInvoiceSent + ", Payment required";
+
+      //Show Unconfirmed by message if "unconfirmed" property has values
+      if (
+        nextProps.move.data.unconfirmed &&
+        nextProps.move.data.unconfirmed != ""
+      ) {
+        message = " Unconfirmed by " + nextProps.move.data.unconfirmed;
       }
-      // move is book stage(1) and is stopped
-      this.setState({
-        actionColor: "#4285f4",
-        actionName: "submit",
-        actionIcon: "share"
-      });
-    } else if ((stage === "Book" || stage == null) && received === 0) {
-      console.log("move not confirm");
-      // move is book stage(1) and need confirm
-      this.setState({
-        actionColor: "#34a853",
-        actionName: "confirm",
-        actionIcon: "check"
-      });
-    } else if ((stage === "Book" || stage == null) && received === 1) {
-      console.log("move is confirmed");
-      // move is book stage(1) and is confirmed
-      this.setState({
-        actionColor: "#34a853",
-        actionName: "start",
-        actionIcon: "play"
-      });
-    } else if (stage === "Complete") {
-      // move is complete stage(2)
-      this.setState({ isComplete: true });
-    } else {
-      alert("server error!");
-      return null;
-    }
-    this.props.getMoveDetails(move_record_id);
 
-    if (subStage == "Payment") {
-      message = "Unposted";
+      //Conditions checking stage, substage, received, invoice sent and invoice accepted
+      if ((stage === "Book" || stage == null) && sub_stage == "Start") {
+        // move is book stage(1) and is started
+        console.log("move started");
+        this.setState({
+          actionColor: "#ea4335",
+          actionName: "stop",
+          actionIcon: "stop"
+        });
+      } else if ((stage === "Book" || stage == null) && sub_stage == "Stop") {
+        // move is book stage(1) and is stopped
+        console.log("move stopped");
+
+        let isInvoiceSent = invoice_sent
+          ? "Invoice has not been accepted"
+          : null;
+        let isInvoiceAccepted = invoice_accepted ? "Invoice accepted" : "";
+        if (invoice_accepted) {
+          message = message ? message + ", " : null;
+          message = (message || "") + isInvoiceAccepted + ", Payment required";
+        } else if (invoice_sent) {
+          message = message ? message + ", " : null;
+          message = (message || "") + isInvoiceSent + ", Payment required";
+        }
+        this.setState({
+          actionColor: "#4285f4",
+          actionName: "submit",
+          actionIcon: "share"
+        });
+      } else if ((stage === "Book" || stage == null) && !received) {
+        // move is book stage(1) and need confirm
+        console.log("move not confirm");
+        this.setState({
+          actionColor: "#34a853",
+          actionName: "confirm",
+          actionIcon: "check"
+        });
+      } else if ((stage === "Book" || stage == null) && received) {
+        // move is book stage(1) and is confirmed
+        console.log("move is confirmed");
+        this.setState({
+          actionColor: "#34a853",
+          actionName: "start",
+          actionIcon: "play"
+        });
+      } else if (stage === "Complete") {
+        // move is complete stage(2)
+        this.setState({ isComplete: true });
+      } else {
+        console.log(
+          "conditions not match! stilll remain to check substage payment and post"
+        );
+      }
+
+      if (sub_stage == "Payment") {
+        message = "Unposted";
+      }
+      if (sub_stage === "Post") {
+        message = "";
+      }
+      this.setState({
+        alert: message
+      });
     }
-    if (subStage === "Post") {
-      message = "";
-    }
-    this.setState({ alert: message });
   }
 
   handleActionButton(actionName, time) {
@@ -203,131 +207,74 @@ export default class MoveDetailScreen extends React.Component {
     let timeDiff;
     let newMoveCost;
     switch (action) {
+      //When confirm, start action and update the response, with received_pending=true
       case "confirm":
-        console.log("confirm onpressok");
-        this.setState({
-          actionColor: "#34a853",
-          actionIcon: "play",
-          actionName: "start"
-        });
-        this.props.navigation.setParams({ color: "#34a853" });
         this.props.setConfirmAction(this.props.move.data.move.id);
         break;
+      //When confirm, update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
       case "start":
-        console.log(
-          "change ac  tionname, actionicon and action color for stop"
-        );
-        const start_time = time;
-        this.setState({
-          actionColor: "#ea4335",
-          actionIcon: "stop",
-          actionName: "stop"
-        });
-        this.props.navigation.setParams({
-          color: "#ea4335"
-        });
-        time = `${date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+        time = `${(date.getHours() < 10 ? "0" : "") +
+          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
-        console.log("date picked after", timeConverted);
         timeStart = 0;
         timeStop = 0;
-        console.log("move", this.props.move.data);
         timeBreak = this.props.move.data.money.move_cost.breaks
           ? this.props.move.data.money.move_cost.breaks
           : 0;
-        console.log("time break", timeBreak);
 
         timeStart = timeConverted;
         timeStop = this.props.move.data.money.stop_time;
         timeBreak = this.props.move.data.money.move_cost.breaks;
 
-        console.log("timeStart", timeStart);
-        console.log("timeStop", timeStop);
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        console.log("timediff", timeDiff);
-        console.log(
-          "cost type",
-          this.props.move.data.money.move_cost.cost_type
-        );
         newMoveCost = this.props.move.data.money.move_cost.move_cost;
-        console.log("previous move");
         if (
           this.props.move.data.money.move_cost.cost_type &&
           this.props.move.data.money.move_cost.cost_type != "" &&
           this.props.move.data.money.move_cost.cost_type === "Hourly"
         ) {
-          console.log(
-            "inside new move cost recalculation",
-            this.props.move.data.money.move_cost.hourly_rate
-          );
-          console.log(this.props.move.data.money);
           newMoveCost = this.recalculateMoveCost(
             this.props.move.data.money.move_cost.hourly_rate,
             timeDiff,
             this.props.move.data.money.move_cost.travel,
             timeBreak
           );
-          // ;
-          console.log("new move cost", newMoveCost);
         }
         this.props.setCostHourlyStartAction(
-          this.props.move,
+          this.props.move.data.money.move_cost.id,
           newMoveCost,
           timeStart
         );
         break;
       case "stop":
-        this.setState({
-          actionColor: "#4285f4",
-          actionIcon: "share",
-          actionName: "submit"
-        });
-        this.props.navigation.setParams({ color: "#4285f4" });
-        time = `${date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+        time = `${(date.getHours() < 10 ? "0" : "") +
+          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
-        console.log("date picked after", timeConverted);
         timeStart = 0;
         timeStop = 0;
-        console.log("move", this.props.move.data);
         timeBreak = this.props.move.data.money.move_cost.breaks
           ? this.props.move.data.money.move_cost.breaks
           : 0;
-        console.log("time break", timeBreak);
 
         timeStart = this.props.move.data.money.start_time;
         timeStop = timeConverted;
         timeBreak = this.props.move.data.money.move_cost.breaks;
 
-        console.log("timeStart", timeStart);
-        console.log("timeStop", timeStop);
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        console.log("timediff", timeDiff);
-        console.log(
-          "cost type",
-          this.props.move.data.money.move_cost.cost_type
-        );
         newMoveCost = this.props.move.data.money.move_cost.move_cost;
-        console.log("previous move");
         if (
           this.props.move.data.money.move_cost.cost_type &&
           this.props.move.data.money.move_cost.cost_type != "" &&
           this.props.move.data.money.move_cost.cost_type === "Hourly"
         ) {
-          console.log(
-            "inside new move cost recalculation",
-            this.props.move.data.money.move_cost.hourly_rate
-          );
-          console.log(this.props.move.data.money);
           newMoveCost = this.recalculateMoveCost(
             this.props.move.data.money.move_cost.hourly_rate,
             timeDiff,
             this.props.move.data.money.move_cost.travel,
             timeBreak
           );
-          // ;
-          console.log("new move cost", newMoveCost);
         }
         this.props.setCostHourlyStopAction(
           this.props.move,
@@ -335,9 +282,7 @@ export default class MoveDetailScreen extends React.Component {
           timeStop
         );
       case "complete":
-        this.setState({ actionColor: "#4285f4" });
-        this.props.navigation.setParams({ actionColor: "#4285f4" });
-        this.props.setCompleteStage(this.state.moveRecordId);
+        this.props.setCompleteStage(this.props.move.data.move.id);
       default:
         return;
     }
@@ -364,12 +309,12 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   recalculateMoveCost(hourlyRate, startStopDiffTime, travelTime, breakTime) {
-    breakTimeHours = breakTime.split(":")[0];
-    breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
+    let breakTimeHours = breakTime.split(":")[0];
+    let breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
     breakTime = parseFloat(breakTimeHours + "." + breakTimeMinutes);
 
-    travelTimeHours = travelTime.split(":")[0];
-    travelTimeMinutes = (travelTime.split(":")[1] * 100) / 60;
+    let travelTimeHours = travelTime.split(":")[0];
+    let travelTimeMinutes = (travelTime.split(":")[1] * 100) / 60;
     travelTime = parseFloat(travelTimeHours + "." + travelTimeMinutes);
     return (
       Math.round(
@@ -382,13 +327,11 @@ export default class MoveDetailScreen extends React.Component {
     const { move } = this.props;
     const {
       alert,
-      subStage,
       isComplete,
       actionColor,
       actionIcon,
       actionName
     } = this.state;
-    console.log("action name", actionName);
     return (
       <Container>
         <KeyboardAvoidingView
@@ -396,7 +339,7 @@ export default class MoveDetailScreen extends React.Component {
           style={styles.container}
           keyboardVerticalOffset={80}
         >
-          {this.props.move.isFetching ? (
+          {move.isFetching ? (
             <ActivityIndicator
               animation={true}
               color={this.props.navigation.getParam("color")}
@@ -480,7 +423,8 @@ export default class MoveDetailScreen extends React.Component {
           )}
         </KeyboardAvoidingView>
 
-        {actionName === "start" || actionName === "stop" ? (
+        {!move.isFetching &&
+        (actionName === "start" || actionName === "stop") ? (
           <FabTimePicker
             type={actionName}
             backgroundColor={actionColor}
@@ -489,11 +433,12 @@ export default class MoveDetailScreen extends React.Component {
           />
         ) : null}
 
-        {!isComplete &&
-        (subStage !== "Payment" &&
-          subStage !== "Post" &&
-          actionName !== "start" &&
-          actionName !== "stop") ? (
+        {!move.isFetching &&
+        (!isComplete &&
+          (move.data.sub_stage !== "Payment" &&
+            move.data.sub_stage !== "Post" &&
+            actionName !== "start" &&
+            actionName !== "stop")) ? (
           <Fab
             active={false}
             direction="up"
@@ -734,7 +679,8 @@ var styles = StyleSheet.create({
 
 MoveDetailScreen.navigationOptions = ({ navigation }) => {
   return {
-    title: navigation.getParam("clientName") + " " + navigation.getParam("id"),
+    title:
+      navigation.getParam("clientName") + " - " + navigation.getParam("id"),
     headerTintColor: "#fff",
     headerStyle: {
       backgroundColor: navigation.getParam("color")

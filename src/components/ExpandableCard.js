@@ -56,11 +56,7 @@ export default class ExpandableCard extends React.Component {
               style={styles.titleContainer}
               onLayout={this._setMinHeight.bind(this)}
             >
-              <FontAwesome
-                name={this.state.icon}
-                size={16}
-                color="#7a7a7a"
-              />
+              <FontAwesome name={this.state.icon} size={16} color="#7a7a7a" />
               <Text style={styles.title}>{this.state.title}</Text>
             </CardItem>
           </TouchableOpacity>
