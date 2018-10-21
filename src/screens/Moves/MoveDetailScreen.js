@@ -8,7 +8,7 @@ import {
   KeyboardAvoidingView,
   ActivityIndicator
 } from "react-native";
-import { Text, Fab, Container } from "native-base";
+import { Text, Fab, Container, View } from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import MoneySection from "../../components/Money/MoneySection";
 import ExpandableCard from "../../components/ExpandableCard";
@@ -18,7 +18,11 @@ export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      alert: null
+      alert: null,
+      packingSupplies: {},
+      otherCost: {},
+      surcharge: {},
+      fuel: {}
     };
   }
 
@@ -40,7 +44,10 @@ export default class MoveDetailScreen extends React.Component {
       } = nextProps.move.data.move;
       let message;
 
-      console.log("componenwillreceive props, settting navigations params", color);
+      console.log(
+        "componenwillreceive props, settting navigations params",
+        color
+      );
       this.props.navigation.setParams({
         color: color
       });
@@ -196,6 +203,172 @@ export default class MoveDetailScreen extends React.Component {
     }
   };
 
+  onChangeTextHandler(value, type) {
+    console.log("onchangetexthandler", value, type);
+    /** Packing */
+    if (type == "packing_description") {
+      let fieldsToUpdate = [
+        {
+          fieldId: `packing[${
+            this.props.move.data.money.move_cost.id
+          }][packing_details]`,
+          value: value
+        },
+        {
+          fieldId: `cost_hourly[${
+            this.props.move.data.money.move_cost.id
+          }][start]`,
+          value: this.props.move.data.money.move_cost.start
+        }
+      ];
+
+      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      this.setState({
+        packingSupplies: { ...this.state.packingSupplies, description: value }
+      });
+    }
+
+    if (type == "packing_amount") {
+      value = value.replace("$", "");
+
+      let fieldsToUpdate = [
+        {
+          fieldId: `packing[${this.props.move.data.money.move_cost.id}][other]`,
+          value: value
+        },
+        {
+          fieldId: `cost_hourly[${
+            this.props.move.data.money.move_cost.id
+          }][start]`,
+          value: this.props.move.data.money.move_cost.start
+        },
+        {
+          fieldId: `packing[${
+            this.props.move.data.money.move_cost.id
+          }][total_packing]`,
+          value: value
+        }
+      ];
+      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      this.setState({
+        packingSupplies: { ...this.state.packingSupplies, amount: value }
+      });
+    }
+
+    /** Other Cost */
+    if (type == "other_cost_description") {
+      let fieldsToUpdate = [
+        {
+          fieldId: `other_cost[${
+            this.props.move.data.money.move_cost.id
+          }][description]`,
+          value: value
+        },
+        {
+          fieldId: `cost_hourly[${
+            this.props.move.data.money.move_cost.id
+          }][start]`,
+          value: this.props.move.data.money.move_cost.start
+        }
+      ];
+      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      this.setState({
+        otherCost: { ...this.state.otherCost, description: value }
+      });
+    }
+
+    if (type == "other_cost_amount") {
+      value = value.replace("$", "");
+      console.log("other cost amount", value);
+      let fieldsToUpdate = [
+        {
+          fieldId: `other_cost[${
+            this.props.move.data.money.move_cost.id
+          }][other_cost]`,
+          value: value
+        },
+        {
+          fieldId: `cost_hourly[${
+            this.props.move.data.money.move_cost.id
+          }][start]`,
+          value: this.props.move.data.money.move_cost.start
+        }
+      ];
+      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      this.setState({
+        otherCost: { ...this.state.otherCost, amount: value }
+      });
+    }
+
+    /** Surcharge */
+    if (type == "surcharge_description") {
+      let fieldsToUpdate = [
+        {
+          fieldId: `surcharge[${
+            this.props.move.data.money.move_cost.id
+          }][description]`,
+          value: value
+        },
+        {
+          fieldId: `cost_hourly[${
+            this.props.move.data.money.move_cost.id
+          }][start]`,
+          value: this.props.move.data.money.move_cost.start
+        }
+      ];
+
+      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      this.setState({
+        surcharge: { ...this.state.surcharge, description: value }
+      });
+    }
+
+    if (type == "surcharge_amount") {
+      value = value.replace("$", "");
+      let fieldsToUpdate = [
+        {
+          fieldId: `surcharge[${
+            this.props.move.data.money.move_cost.id
+          }][surcharge]`,
+          value: value
+        },
+        {
+          fieldId: `cost_hourly[${
+            this.props.move.data.money.move_cost.id
+          }][start]`,
+          value: this.props.move.data.money.move_cost.start
+        }
+      ];
+      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      this.setState({
+        surcharge: { ...this.state.surcharge, amount: value }
+      });
+    }
+
+    /** Fuel */
+    if (type == "fuel_kilometers") {
+      value = value.replace("km", "");
+      let fieldsToUpdate = [
+        {
+          fieldId: `fuel_cost[${
+            this.props.move.data.money.move_cost.id
+          }][kilometers]`,
+          value: value
+        },
+        {
+          fieldId: `cost_hourly[${
+            this.props.move.data.money.move_cost.id
+          }][start]`,
+          value: this.props.move.data.money.move_cost.start
+        }
+      ];
+      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      this.setState({
+        fuel: { ...this.state.fuel, kilometers: value }
+      });
+    }
+  }
+
   // alert OK click event
   onPressOk = (action, date) => {
     console.log("onPressok", action, date);
@@ -242,6 +415,7 @@ export default class MoveDetailScreen extends React.Component {
           );
         }
         this.props.setCostHourlyStartAction(
+          this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
           newMoveCost,
           timeStart
@@ -277,6 +451,7 @@ export default class MoveDetailScreen extends React.Component {
           );
         }
         this.props.setCostHourlyStopAction(
+          this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
           newMoveCost,
           timeStop
@@ -298,7 +473,7 @@ export default class MoveDetailScreen extends React.Component {
     }
   };
 
-  isGreaterThan24Hours(moveTime) {
+  isGreaterThan24Hours = moveTime => {
     let now = new Date();
     let mtime = new Date(moveTime);
     let diff = (now - mtime) / 100 / 60 / 60;
@@ -306,9 +481,14 @@ export default class MoveDetailScreen extends React.Component {
       return "for over 24 hours";
     }
     return "";
-  }
+  };
 
-  recalculateMoveCost(hourlyRate, startStopDiffTime, travelTime, breakTime) {
+  recalculateMoveCost = (
+    hourlyRate,
+    startStopDiffTime,
+    travelTime,
+    breakTime
+  ) => {
     let breakTimeHours = breakTime.split(":")[0];
     let breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
     breakTime = parseFloat(breakTimeHours + "." + breakTimeMinutes);
@@ -321,9 +501,10 @@ export default class MoveDetailScreen extends React.Component {
         hourlyRate * (startStopDiffTime - breakTime + travelTime) * 100
       ) / 100
     );
-  }
+  };
 
-  render() {
+  render = () => {
+    console.log("this.state", this.state);
     const { move } = this.props;
     const {
       alert,
@@ -416,6 +597,7 @@ export default class MoveDetailScreen extends React.Component {
                     money={move.data.money}
                     move={move.data.move}
                     handleActionButton={this.handleActionButton.bind(this)}
+                    onChangeTextHandler={this.onChangeTextHandler.bind(this)}
                   />
                 </ExpandableCard>
               ) : null}
@@ -452,7 +634,7 @@ export default class MoveDetailScreen extends React.Component {
         ) : null}
       </Container>
     );
-  }
+  };
 }
 
 var styles = StyleSheet.create({

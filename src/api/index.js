@@ -39,32 +39,18 @@ export const setConfirmAPI = (token, id) => {
 };
 
 // API for driver to save START time in mobile phone
-export const updateMoveDetails = (token, id, time, param) => {
+
+export const updateMoveDetails = (token, moveId, fieldsToUpdate) => {
   //If start time received
   let formData = new FormData();
-  if (time && param === "start") {
-    let formKey = "cost_hourly[" + id + "][start]";
-    formData.append(formKey, time);
-    return fetch(API_URL + "update_move_details/" + id, {
-      method: "PUT",
-      body: formData,
-      headers: getHeadersForm(token)
-    }).then(response => response.json());
-  }
-  //If start time received
-  if (time && param === "stop") {
-    let formKey = "cost_hourly[" + id + "][stop]";
-    formData.append(formKey, time);
-    return fetch(API_URL + "update_move_details/" + id, {
-      method: "PUT",
-      body: formData,
-      headers: getHeadersForm(token)
-    }).then(response => response.json());
-  }
-  //If not passed start neigther stop time
-  return fetch(API_URL + "update_move_details/" + id, {
+  fieldsToUpdate.forEach((obj) => {
+    formData.append(obj.fieldId, obj.value);
+  })
+  
+  return fetch(API_URL + "update_move_details/" + moveId, {
     method: "PUT",
-    headers: getHeaders(token)
+    body: formData,
+    headers: getHeadersForm(token)
   }).then(response => response.json());
 };
 

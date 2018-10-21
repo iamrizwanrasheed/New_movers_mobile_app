@@ -7,7 +7,8 @@ import {
   setCostHourlyStopAction,
   setCostHourlyBreakAction,
   setCompleteStage,
-  getPaymentState
+  getPaymentState,
+  updateCharges
 } from "../../actions/Moves/moveDetailAction";
 import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
 
@@ -17,6 +18,7 @@ const mapStateToProps = state => {
 const mapDispatchToProps = dispatch => {
   return {
     getMoveDetails: bindActionCreators(moveDetailsAction, dispatch),
+    updateCharges: bindActionCreators(updateCharges, dispatch),
     setConfirmAction: bindActionCreators(setConfirmAction, dispatch),
     setCostHourlyStartAction: bindActionCreators(
       setCostHourlyStartAction,

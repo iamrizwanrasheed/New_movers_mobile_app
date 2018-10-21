@@ -94,14 +94,6 @@ export default class MovesScreen extends React.Component {
             />
           }
         >
-          {this.props.moves.isFetching && (
-            <ActivityIndicator
-              animating={true}
-              color="#e87d7d"
-              style={{ padding: 20 }}
-              size="large"
-            />
-          )}
           {this.props.moves.data &&
             !this.props.moves.isFetching &&
             this.props.moves.data.length == 0 && (

@@ -14,7 +14,10 @@ export const Packing = props => {
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>Packing</Text>
 
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>
-          ${props.money.packing_supplies.total_packing}
+          $
+          {props.money.packing_supplies.total_packing
+            ? props.money.packing_supplies.total_packing
+            : 0}
         </Text>
       </View>
       <View
@@ -27,7 +30,11 @@ export const Packing = props => {
           <Input
             placeholder="Description"
             placeholderTextColor="gray"
-            defaultValue={props.money.packing_supplies.packing_details}
+            defaultValue={
+              props.money.packing_supplies.packing_details
+                ? props.money.packing_supplies.packing_details
+                : ""
+            }
             onChange={event => {
               props.onChangeTextHandler(
                 event.nativeEvent.text,
@@ -40,7 +47,11 @@ export const Packing = props => {
           <Input
             placeholder="Amount"
             placeholderTextColor="gray"
-            defaultValue={`$${props.money.packing_supplies.total_packing}`}
+            defaultValue={`$${
+              props.money.packing_supplies.other
+                ? props.money.packing_supplies.other
+                : 0
+            }`}
             onChange={event => {
               props.onChangeTextHandler(
                 event.nativeEvent.text,

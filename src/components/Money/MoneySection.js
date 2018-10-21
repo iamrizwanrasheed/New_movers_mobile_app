@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Button, Text } from "native-base";
+import { StyleSheet, TouchableOpacity } from "react-native";
+import { View, Button, Text, ListItem, CheckBox, Body } from "native-base";
 import MoveCost from "./MoveCost";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
@@ -10,6 +11,7 @@ import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
 import ButtonTimePicker from "../ButtonTimePicker";
+import Modal from "react-native-modal";
 
 export default class MoneySection extends React.Component {
   constructor(props) {
@@ -17,7 +19,8 @@ export default class MoneySection extends React.Component {
     this.state = {
       money: {},
       move: {},
-      breakTimeVisible: false
+      breakTimeVisible: false,
+      modalVisible: false,
     };
   }
 
@@ -34,6 +37,46 @@ export default class MoneySection extends React.Component {
       this.setState({ money: nextProps.money, move: nextProps.move });
     }
   }
+
+  openModal() {
+    this.setState({ modalVisible: true });
+  }
+
+  closeModal() {
+    this.setState({ modalVisible: false });
+  }
+
+  renderModalContent = () => (
+    <View style={{ padding: 5 }}>
+      {!this.state.move.packing_selected && (
+        <ListItem>
+          <CheckBox checked={true} />
+          <Body>
+            <Text>Packing Supplies</Text>
+          </Body>
+        </ListItem>
+      )}
+      {!this.state.move.other_cost_selected && (
+        <ListItem>
+          <CheckBox checked={true} />
+          <Body>
+            <Text>Other Cost</Text>
+          </Body>
+        </ListItem>
+      )}
+      {!this.state.move.surchage_selected && (
+        <ListItem>
+          <CheckBox checked={true} />
+          <Body>
+            <Text>Surchage</Text>
+          </Body>
+        </ListItem>
+      )}
+      <TouchableOpacity onPress={this.closeModal.bind(this)}>
+        <Text>Close</Text>
+      </TouchableOpacity>
+    </View>
+  );
 
   render() {
     const { money, move } = this.state;
@@ -118,14 +161,10 @@ export default class MoneySection extends React.Component {
         ) : null}
 
         {/*Packing section*/}
-        {move &&
-        money &&
-        move.packing_selected &&
-        money.packing_supplies.total_packing != "" &&
-        money.packing_supplies.total_packing != 0 ? (
+        {move && money && move.packing_selected ? (
           <Packing
             money={money}
-            onChangeTextHandler={this.onChangeTextHandler}
+            onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
 
@@ -137,7 +176,7 @@ export default class MoneySection extends React.Component {
         money.other_cost.other_cost != 0 ? (
           <OtherCost
             money={money}
-            onChangeTextHandler={this.onChangeTextHandler}
+            onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
 
@@ -149,7 +188,7 @@ export default class MoneySection extends React.Component {
         money.surcharge.surcharge != 0 ? (
           <Surcharge
             money={money}
-            onChangeTextHandler={this.onChangeTextHandler}
+            onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
 
@@ -159,7 +198,7 @@ export default class MoneySection extends React.Component {
         move.fuel_cost_selected &&
         money.fuel.fuel_cost != "" &&
         money.fuel.fuel_cost != 0 ? (
-          <Fuel money={money} onChangeTextHandler={this.onChangeTextHandler} />
+          <Fuel money={money} onChangeTextHandler={this.props.onChangeTextHandler} />
         ) : null}
 
         {/*Insurance section*/}
@@ -191,7 +230,7 @@ export default class MoneySection extends React.Component {
             margin: 5
           }}
         >
-          <Button bordered dark>
+          <Button bordered dark onPress={this.openModal.bind(this)}>
             <Text>Charge</Text>
           </Button>
 
@@ -226,7 +265,25 @@ export default class MoneySection extends React.Component {
             {move.total_cost}$
           </Text>
         </View>
+
+        {/**MODAL FOR ADD CHARGE**/}
+        <View style={{ flex: 1, justifyContent: "center" }}>
+          <Modal isVisible={this.state.modalVisible} style={styles.modal}>
+            <View style={{ flex: 1 }}>{this.renderModalContent()}</View>
+          </Modal>
+        </View>
       </View>
     );
   }
 }
+
+var styles = StyleSheet.create({
+  modal: {
+    backgroundColor: "white",
+    alignSelf: "center",
+    flex: 0,
+    margin: 200, // This is the important style you need to set
+    height: 200,
+    width: 200
+  }
+});

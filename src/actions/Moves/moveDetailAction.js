@@ -150,17 +150,49 @@ export const setConfirmAction = move_record_id => {
   };
 };
 
+export const updateCharges = (moveId, fieldsToUpdate) => {
+  return dispatch => {
+    AsyncStorage.getItem("access_token", (err, token) => {
+      updateMoveDetails(token, moveId, fieldsToUpdate)
+        .then(response => {
+          console.log("updateChargesID", response);
+          if (response.status == "ok") {
+            console.log("update move detail");
+            // dispatch(
+            //   setCostHourlyStartDataSuccess(
+            //     "MOVEDETAIL",
+            //     newMoveCost,
+            //     timeStart,
+            //     "Start"
+            //   )
+            // );
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          dispatch(getDataFailure("MOVEDETAIL"));
+        });
+    });
+  };
+};
+
 export const setCostHourlyStartAction = (
+  moveId,
   moveCostId,
   newMoveCost,
   timeStart
 ) => {
-  console.log("setCostHourlyStartID", newMoveCost, timeStart);
+  console.log("setCostHourlyStartID", moveId, newMoveCost, timeStart);
   return dispatch => {
     AsyncStorage.getItem("access_token", (err, token) => {
       console.log("token from costhourly start", token);
-
-      updateMoveDetails(token, moveCostId, timeStart, "start")
+      let fieldsToUpdate = [
+        {
+          fieldId: "cost_hourly[" + moveCostId + "][start]",
+          value: timeStart
+        }
+      ];
+      updateMoveDetails(token, moveId, fieldsToUpdate)
         .then(response => {
           console.log("setCostHourlyStartResponse", response);
           if (response.status == "ok") {
@@ -182,13 +214,23 @@ export const setCostHourlyStartAction = (
   };
 };
 
-export const setCostHourlyStopAction = (moveCostId, newMoveCost, timeStop) => {
+export const setCostHourlyStopAction = (
+  moveId,
+  moveCostId,
+  newMoveCost,
+  timeStop
+) => {
   console.log("setCostHourlyStopID", newMoveCost, timeStop);
   return dispatch => {
     AsyncStorage.getItem("access_token", (err, token) => {
-      console.log("token from costhourly start", token);
-
-      updateMoveDetails(token, moveCostId, timeStop, "stop")
+      console.log("token from costhourly stop", token);
+      let fieldsToUpdate = [
+        {
+          fieldId: "cost_hourly[" + moveCostId + "][stop]",
+          value: timeStop
+        }
+      ];
+      updateMoveDetails(token, moveId, fieldsToUpdate)
         .then(response => {
           console.log("setCostHourlyStartResponse", response);
           if (response.status == "ok") {
@@ -210,11 +252,23 @@ export const setCostHourlyStopAction = (moveCostId, newMoveCost, timeStop) => {
   };
 };
 
-export const setCostHourlyBreakAction = (move, newMoveCost, timeBreak) => {
-  console.log("setCostHourlyBreakID", move, newMoveCost, timeStop);
+export const setCostHourlyBreakAction = (
+  moveId,
+  moveCostId,
+  newMoveCost,
+  timeBreak
+) => {
+  console.log("setCostHourlyBreakID", move, newMoveCost, timeBreak);
+
   return dispatch => {
     AsyncStorage.getItem("access_token", (err, token) => {
-      updateMoveDetails(token, move.data.money.move_cost.id, timeStop, "break")
+      let fieldsToUpdate = [
+        {
+          fieldId: "cost_hourly[" + moveCostId + "][break]",
+          value: timeStop
+        }
+      ];
+      updateMoveDetails(token, moveId, fieldsToUpdate)
         .then(response => {
           console.log("setCostHourlyBreakResponse", response);
           if (response.status == "ok") {
