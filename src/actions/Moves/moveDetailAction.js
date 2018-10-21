@@ -8,8 +8,10 @@ import {
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
   SET_COST_HOURLY_BREAK_DATA_SUCCESS,
   SET_COMPLETE_STAGE_DATA_SUCCESS,
-  SET_COMPLETE_STAGE_DATA_INIT,
-  GET_PAYMENT_STATE_DATA_SUCCESS
+  GET_PAYMENT_STATE_DATA_SUCCESS,
+  SET_PACKING_AMOUNT_DATA_SUCCESS,
+  SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
+  SET_SURCHARGE_AMOUNT_DATA_SUCCESS
 } from "../../constants/ActionType";
 import {
   movedetails,
@@ -71,6 +73,8 @@ export const setConfirmDataSuccess = (item, response) => {
 export const setCostHourlyStartDataSuccess = (
   item,
   newMoveCost,
+  newTotalCost,
+  newBalanceDue,
   timeStart,
   subStage
 ) => {
@@ -78,6 +82,8 @@ export const setCostHourlyStartDataSuccess = (
     type: SET_COST_HOURLY_START_DATA_SUCCESS,
     item,
     newMoveCost,
+    newTotalCost,
+    newBalanceDue,
     timeStart,
     subStage
   };
@@ -86,6 +92,8 @@ export const setCostHourlyStartDataSuccess = (
 export const setCostHourlyStopDataSuccess = (
   item,
   newMoveCost,
+  newTotalCost,
+  newBalanceDue,
   timeStop,
   subStage
 ) => {
@@ -93,6 +101,8 @@ export const setCostHourlyStopDataSuccess = (
     type: SET_COST_HOURLY_STOP_DATA_SUCCESS,
     item,
     newMoveCost,
+    newTotalCost,
+    newBalanceDue,
     timeStop,
     subStage
   };
@@ -100,16 +110,63 @@ export const setCostHourlyStopDataSuccess = (
 
 export const setCostHourlyBreakDataSuccess = (
   item,
-  move,
   newMoveCost,
-  timeStop
+  newTotalCost,
+  newBalanceDue,
+  timeBreak
 ) => {
   return {
     type: SET_COST_HOURLY_BREAK_DATA_SUCCESS,
     item,
-    move,
     newMoveCost,
-    timeStop
+    newTotalCost,
+    newBalanceDue,
+    timeBreak
+  };
+};
+
+export const setPackingAmountDataSuccess = (
+  item,
+  newPackingCost,
+  newTotalCost,
+  newBalanceDue
+) => {
+  return {
+    type: SET_PACKING_AMOUNT_DATA_SUCCESS,
+    item,
+    newPackingCost,
+    newTotalCost,
+    newBalanceDue
+  };
+};
+
+export const setOtherCostAmountDataSuccess = (
+  item,
+  newOtherCost,
+  newTotalCost,
+  newBalanceDue
+) => {
+  return {
+    type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
+    item,
+    newOtherCost,
+    newTotalCost,
+    newBalanceDue
+  };
+};
+
+export const setSurchargeCostAmountDataSuccess = (
+  item,
+  newSurchargeCost,
+  newTotalCost,
+  newBalanceDue
+) => {
+  return {
+    type: SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
+    item,
+    newSurchargeCost,
+    newTotalCost,
+    newBalanceDue
   };
 };
 
@@ -158,14 +215,99 @@ export const updateCharges = (moveId, fieldsToUpdate) => {
           console.log("updateChargesID", response);
           if (response.status == "ok") {
             console.log("update move detail");
-            // dispatch(
-            //   setCostHourlyStartDataSuccess(
-            //     "MOVEDETAIL",
-            //     newMoveCost,
-            //     timeStart,
-            //     "Start"
-            //   )
-            // );
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          dispatch(getDataFailure("MOVEDETAIL"));
+        });
+    });
+  };
+};
+
+export const updatePackingAmount = (
+  moveId,
+  fieldsToUpdate,
+  newPackingCost,
+  newTotalCost,
+  newBalanceDue
+) => {
+  return dispatch => {
+    AsyncStorage.getItem("access_token", (err, token) => {
+      updateMoveDetails(token, moveId, fieldsToUpdate)
+        .then(response => {
+          console.log("updateMoveDetails response:", response);
+          if (response.status == "ok") {
+            dispatch(
+              setPackingAmountDataSuccess(
+                "MOVEDETAIL",
+                newPackingCost,
+                newTotalCost,
+                newBalanceDue
+              )
+            );
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          dispatch(getDataFailure("MOVEDETAIL"));
+        });
+    });
+  };
+};
+
+export const updateOtherCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  newOtherCost,
+  newTotalCost,
+  newBalanceDue
+) => {
+  return dispatch => {
+    AsyncStorage.getItem("access_token", (err, token) => {
+      updateMoveDetails(token, moveId, fieldsToUpdate)
+        .then(response => {
+          console.log("updateMoveDetails response:", response);
+          if (response.status == "ok") {
+            dispatch(
+              setOtherCostAmountDataSuccess(
+                "MOVEDETAIL",
+                newOtherCost,
+                newTotalCost,
+                newBalanceDue
+              )
+            );
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          dispatch(getDataFailure("MOVEDETAIL"));
+        });
+    });
+  };
+};
+
+export const updateSurchargeCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  newSurchargeCost,
+  newTotalCost,
+  newBalanceDue
+) => {
+  return dispatch => {
+    AsyncStorage.getItem("access_token", (err, token) => {
+      updateMoveDetails(token, moveId, fieldsToUpdate)
+        .then(response => {
+          console.log("updateMoveDetails response:", response);
+          if (response.status == "ok") {
+            dispatch(
+              setSurchargeCostAmountDataSuccess(
+                "MOVEDETAIL",
+                newSurchargeCost,
+                newTotalCost,
+                newBalanceDue
+              )
+            );
           }
         })
         .catch(err => {
@@ -180,6 +322,8 @@ export const setCostHourlyStartAction = (
   moveId,
   moveCostId,
   newMoveCost,
+  newTotalCost,
+  newBalanceDue,
   timeStart
 ) => {
   console.log("setCostHourlyStartID", moveId, newMoveCost, timeStart);
@@ -200,6 +344,8 @@ export const setCostHourlyStartAction = (
               setCostHourlyStartDataSuccess(
                 "MOVEDETAIL",
                 newMoveCost,
+                newTotalCost,
+                newBalanceDue,
                 timeStart,
                 "Start"
               )
@@ -218,6 +364,8 @@ export const setCostHourlyStopAction = (
   moveId,
   moveCostId,
   newMoveCost,
+  newTotalCost,
+  newBalanceDue,
   timeStop
 ) => {
   console.log("setCostHourlyStopID", newMoveCost, timeStop);
@@ -238,6 +386,8 @@ export const setCostHourlyStopAction = (
               setCostHourlyStopDataSuccess(
                 "MOVEDETAIL",
                 newMoveCost,
+                newTotalCost,
+                newBalanceDue,
                 timeStop,
                 "Stop"
               )
@@ -256,6 +406,8 @@ export const setCostHourlyBreakAction = (
   moveId,
   moveCostId,
   newMoveCost,
+  newTotalCost,
+  newBalanceDue,
   timeBreak
 ) => {
   console.log("setCostHourlyBreakID", move, newMoveCost, timeBreak);
@@ -276,6 +428,8 @@ export const setCostHourlyBreakAction = (
               setCostHourlyBreakDataSuccess(
                 "MOVEDETAIL",
                 newMoveCost,
+                newTotalCost,
+                newBalanceDue,
                 timeBreak
               )
             );

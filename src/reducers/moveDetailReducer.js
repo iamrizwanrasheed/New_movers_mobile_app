@@ -6,7 +6,9 @@ import {
   SET_COST_HOURLY_BREAK_DATA_SUCCESS,
   SET_COMPLETE_STAGE_DATA_SUCCESS,
   GET_PAYMENT_STATE_DATA_SUCCESS,
-  UPDATE_MOVE_DETAIL_SUCCESS,
+  SET_PACKING_AMOUNT_DATA_SUCCESS,
+  SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
+  SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_FAILURE,
@@ -76,6 +78,33 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.move_cost,
               move_cost: action.newMoveCost
             }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue
+          }
+        };
+        return {
+          ...state,
+          data: data
+        };
+
+      case SET_COST_HOURLY_BREAK_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            stop_time: action.timeStop,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.newMoveCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue
           }
         };
         return {
@@ -94,6 +123,11 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.move_cost,
               move_cost: action.newMoveCost
             }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue
           }
         };
         return {
@@ -101,16 +135,67 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           data: data
         };
 
-      case SET_COST_HOURLY_TOTAL_DATA_SUCCESS:
+      case SET_PACKING_AMOUNT_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            packing_supplies: {
+              ...state.data.money.packing_supplies,
+              total_packing: action.newPackingCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue
+          }
+        };
         return {
           ...state,
-          costHourlyTotalResult: action.data
+          data: data
         };
 
-      case SET_COST_HOURLY_BREAK_DATA_SUCCESS:
+      case SET_OTHER_COST_AMOUNT_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            other_cost: {
+              ...state.data.money.other_cost,
+              other_cost: action.newOtherCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue
+          }
+        };
         return {
           ...state,
-          costHourlyBreakResult: action.data
+          data: data
+        };
+
+      case SET_SURCHARGE_AMOUNT_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            surcharge: {
+              ...state.data.money.surcharge,
+              surcharge: action.newSurchargeCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue
+          }
+        };
+        return {
+          ...state,
+          data: data
         };
 
       case SET_COMPLETE_STAGE_DATA_SUCCESS:

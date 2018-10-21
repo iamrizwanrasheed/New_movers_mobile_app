@@ -20,7 +20,7 @@ export default class MoneySection extends React.Component {
       money: {},
       move: {},
       breakTimeVisible: false,
-      modalVisible: false,
+      modalVisible: false
     };
   }
 
@@ -169,11 +169,7 @@ export default class MoneySection extends React.Component {
         ) : null}
 
         {/*Other cost section*/}
-        {money &&
-        move &&
-        move.other_cost_selected &&
-        money.other_cost.other_cost != "" &&
-        money.other_cost.other_cost != 0 ? (
+        {money && move && move.other_cost_selected ? (
           <OtherCost
             money={money}
             onChangeTextHandler={this.props.onChangeTextHandler}
@@ -181,11 +177,7 @@ export default class MoneySection extends React.Component {
         ) : null}
 
         {/*Surcharge section*/}
-        {move &&
-        money &&
-        move.surchage_selected &&
-        money.surcharge.surcharge != "" &&
-        money.surcharge.surcharge != 0 ? (
+        {move && money && move.surchage_selected ? (
           <Surcharge
             money={money}
             onChangeTextHandler={this.props.onChangeTextHandler}
@@ -198,7 +190,10 @@ export default class MoneySection extends React.Component {
         move.fuel_cost_selected &&
         money.fuel.fuel_cost != "" &&
         money.fuel.fuel_cost != 0 ? (
-          <Fuel money={money} onChangeTextHandler={this.props.onChangeTextHandler} />
+          <Fuel
+            money={money}
+            onChangeTextHandler={this.props.onChangeTextHandler}
+          />
         ) : null}
 
         {/*Insurance section*/}

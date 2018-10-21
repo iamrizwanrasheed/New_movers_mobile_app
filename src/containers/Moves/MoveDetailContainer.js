@@ -8,7 +8,10 @@ import {
   setCostHourlyBreakAction,
   setCompleteStage,
   getPaymentState,
-  updateCharges
+  updateCharges,
+  updatePackingAmount,
+  updateOtherCostAmount,
+  updateSurchargeCostAmount
 } from "../../actions/Moves/moveDetailAction";
 import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
 
@@ -19,6 +22,12 @@ const mapDispatchToProps = dispatch => {
   return {
     getMoveDetails: bindActionCreators(moveDetailsAction, dispatch),
     updateCharges: bindActionCreators(updateCharges, dispatch),
+    updatePackingAmount: bindActionCreators(updatePackingAmount, dispatch),
+    updateOtherCostAmount: bindActionCreators(updateOtherCostAmount, dispatch),
+    updateSurchargeCostAmount: bindActionCreators(
+      updateSurchargeCostAmount,
+      dispatch
+    ),
     setConfirmAction: bindActionCreators(setConfirmAction, dispatch),
     setCostHourlyStartAction: bindActionCreators(
       setCostHourlyStartAction,
