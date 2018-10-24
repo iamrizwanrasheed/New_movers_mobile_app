@@ -76,6 +76,7 @@ export const setCostHourlyStartDataSuccess = (
   newTotalCost,
   newBalanceDue,
   timeStart,
+  response,
   subStage
 ) => {
   return {
@@ -85,7 +86,8 @@ export const setCostHourlyStartDataSuccess = (
     newTotalCost,
     newBalanceDue,
     timeStart,
-    subStage
+    subStage,
+    response
   };
 };
 
@@ -95,6 +97,7 @@ export const setCostHourlyStopDataSuccess = (
   newTotalCost,
   newBalanceDue,
   timeStop,
+  response,
   subStage
 ) => {
   return {
@@ -104,7 +107,8 @@ export const setCostHourlyStopDataSuccess = (
     newTotalCost,
     newBalanceDue,
     timeStop,
-    subStage
+    subStage,
+    response
   };
 };
 
@@ -347,6 +351,7 @@ export const setCostHourlyStartAction = (
                 newTotalCost,
                 newBalanceDue,
                 timeStart,
+                response.data,
                 "Start"
               )
             );
@@ -389,6 +394,7 @@ export const setCostHourlyStopAction = (
                 newTotalCost,
                 newBalanceDue,
                 timeStop,
+                response.data,
                 "Stop"
               )
             );
@@ -430,7 +436,7 @@ export const setCostHourlyBreakAction = (
                 newMoveCost,
                 newTotalCost,
                 newBalanceDue,
-                timeBreak
+                timeBreak,
               )
             );
           }

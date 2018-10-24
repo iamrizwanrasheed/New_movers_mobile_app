@@ -24,6 +24,7 @@ export default class MoveDetailScreen extends React.Component {
       surcharge: {},
       fuel: {}
     };
+    this.timeout = 0;
   }
 
   componentDidMount() {
@@ -213,16 +214,12 @@ export default class MoveDetailScreen extends React.Component {
             this.props.move.data.money.move_cost.id
           }][packing_details]`,
           value: value
-        },
-        {
-          fieldId: `cost_hourly[${
-            this.props.move.data.money.move_cost.id
-          }][start]`,
-          value: this.props.move.data.money.move_cost.start
         }
       ];
-
-      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      }, 1000);
       this.setState({
         packingSupplies: { ...this.state.packingSupplies, description: value }
       });
@@ -237,12 +234,6 @@ export default class MoveDetailScreen extends React.Component {
         {
           fieldId: `packing[${this.props.move.data.money.move_cost.id}][other]`,
           value: value
-        },
-        {
-          fieldId: `cost_hourly[${
-            this.props.move.data.money.move_cost.id
-          }][start]`,
-          value: this.props.move.data.money.move_cost.start
         },
         {
           fieldId: `packing[${
@@ -265,13 +256,16 @@ export default class MoveDetailScreen extends React.Component {
         parseFloat(this.props.move.data.move.total_cost) +
         parseFloat(newTotalCost);
 
-      this.props.updatePackingAmount(
-        this.props.move.data.move.id,
-        fieldsToUpdate,
-        value,
-        newTotalCost.toFixed(2),
-        newBalanceDue.toFixed(2)
-      );
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updatePackingAmount(
+          this.props.move.data.move.id,
+          fieldsToUpdate,
+          value,
+          newTotalCost.toFixed(2),
+          newBalanceDue.toFixed(2)
+        );
+      }, 1000);
       this.setState({
         packingSupplies: { ...this.state.packingSupplies, amount: value }
       });
@@ -285,15 +279,14 @@ export default class MoveDetailScreen extends React.Component {
             this.props.move.data.money.move_cost.id
           }][description]`,
           value: value
-        },
-        {
-          fieldId: `cost_hourly[${
-            this.props.move.data.money.move_cost.id
-          }][start]`,
-          value: this.props.move.data.money.move_cost.start
         }
       ];
-      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      }, 1000);
+
       this.setState({
         otherCost: { ...this.state.otherCost, description: value }
       });
@@ -309,12 +302,6 @@ export default class MoveDetailScreen extends React.Component {
             this.props.move.data.money.move_cost.id
           }][other_cost]`,
           value: value
-        },
-        {
-          fieldId: `cost_hourly[${
-            this.props.move.data.money.move_cost.id
-          }][start]`,
-          value: this.props.move.data.money.move_cost.start
         }
       ];
 
@@ -331,13 +318,17 @@ export default class MoveDetailScreen extends React.Component {
         parseFloat(this.props.move.data.move.total_cost) +
         parseFloat(newTotalCost);
       console.log("New total cost", newTotalCost);
-      this.props.updateOtherCostAmount(
-        this.props.move.data.move.id,
-        fieldsToUpdate,
-        value,
-        newTotalCost.toFixed(2),
-        newBalanceDue.toFixed(2)
-      );
+
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateOtherCostAmount(
+          this.props.move.data.move.id,
+          fieldsToUpdate,
+          value,
+          newTotalCost.toFixed(2),
+          newBalanceDue.toFixed(2)
+        );
+      }, 1000);
 
       this.setState({
         otherCost: { ...this.state.otherCost, amount: value }
@@ -352,16 +343,13 @@ export default class MoveDetailScreen extends React.Component {
             this.props.move.data.money.move_cost.id
           }][description]`,
           value: value
-        },
-        {
-          fieldId: `cost_hourly[${
-            this.props.move.data.money.move_cost.id
-          }][start]`,
-          value: this.props.move.data.money.move_cost.start
         }
       ];
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      }, 1000);
 
-      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
       this.setState({
         surcharge: { ...this.state.surcharge, description: value }
       });
@@ -377,12 +365,6 @@ export default class MoveDetailScreen extends React.Component {
             this.props.move.data.money.move_cost.id
           }][surcharge]`,
           value: value
-        },
-        {
-          fieldId: `cost_hourly[${
-            this.props.move.data.money.move_cost.id
-          }][start]`,
-          value: this.props.move.data.money.move_cost.start
         }
       ];
 
@@ -398,14 +380,20 @@ export default class MoveDetailScreen extends React.Component {
         parseFloat(this.props.move.data.move.balance_due) -
         parseFloat(this.props.move.data.move.total_cost) +
         parseFloat(newTotalCost);
+
       console.log("New total cost", newTotalCost);
-      this.props.updateSurchargeCostAmount(
-        this.props.move.data.move.id,
-        fieldsToUpdate,
-        value,
-        newTotalCost.toFixed(2),
-        newBalanceDue.toFixed(2)
-      );
+
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateSurchargeCostAmount(
+          this.props.move.data.move.id,
+          fieldsToUpdate,
+          value,
+          newTotalCost.toFixed(2),
+          newBalanceDue.toFixed(2)
+        );
+      }, 1000);
+
       this.setState({
         surcharge: { ...this.state.surcharge, amount: value }
       });
@@ -421,15 +409,13 @@ export default class MoveDetailScreen extends React.Component {
             this.props.move.data.money.move_cost.id
           }][kilometers]`,
           value: value
-        },
-        {
-          fieldId: `cost_hourly[${
-            this.props.move.data.money.move_cost.id
-          }][start]`,
-          value: this.props.move.data.money.move_cost.start
         }
       ];
-      this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+      }, 1000);
+
       this.setState({
         fuel: { ...this.state.fuel, kilometers: value }
       });
@@ -611,7 +597,7 @@ export default class MoveDetailScreen extends React.Component {
   };
 
   render = () => {
-    console.log("this.state", this.state);
+    console.log("this.props", this.props);
     const { move } = this.props;
     const {
       alert,

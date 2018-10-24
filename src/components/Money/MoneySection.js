@@ -20,7 +20,10 @@ export default class MoneySection extends React.Component {
       money: {},
       move: {},
       breakTimeVisible: false,
-      modalVisible: false
+      modalVisible: false,
+      packingSelected: false,
+      otherCostSelected: false,
+      surchargeSelected: false
     };
   }
 
@@ -44,36 +47,66 @@ export default class MoneySection extends React.Component {
 
   closeModal() {
     this.setState({ modalVisible: false });
+    let selectedCharges = [];
+    if (this.state.packingSelected) {
+      let fieldId = "move_record[packing_selected]";
+      selectedCharges.push(fieldId);
+    }
+
+    if (this.state.otherCostSelected) {
+      let fieldId = "move_record[other_cost_selected]";
+      selectedCharges.push(fieldId);
+    }
+
+    if (this.state.surchargeSelected) {
+      let fieldId = "move_record[surcharge_selected]";
+      selectedCharges.push(fieldId);
+    }
+
+    console.log("selected charges", selectedCharges);
+  }
+
+  onCheck(charge) {
+    console.log("on check", charge);
+    if (charge == "packingSelected") {
+      this.setState({ packingSelected: !this.state.packingSelected });
+    }
+    if (charge == "otherCostSelected") {
+      this.setState({ otherCostSelected: !this.state.otherCostSelected });
+    }
+    if (charge == "surchargeSelected") {
+      this.setState({ surchargeSelected: !this.state.surchargeSelected });
+    }
   }
 
   renderModalContent = () => (
     <View style={{ padding: 5 }}>
       {!this.state.move.packing_selected && (
-        <ListItem>
-          <CheckBox checked={true} />
+        <ListItem onPress={this.onCheck.bind(this, "packingSelected")}>
+          <CheckBox checked={this.state.packingSelected} />
           <Body>
             <Text>Packing Supplies</Text>
           </Body>
         </ListItem>
       )}
       {!this.state.move.other_cost_selected && (
-        <ListItem>
-          <CheckBox checked={true} />
+        <ListItem onPress={this.onCheck.bind(this, "otherCostSelected")}>
+          <CheckBox checked={this.state.otherCostSelected} />
           <Body>
             <Text>Other Cost</Text>
           </Body>
         </ListItem>
       )}
       {!this.state.move.surchage_selected && (
-        <ListItem>
-          <CheckBox checked={true} />
+        <ListItem onPress={this.onCheck.bind(this, "surchargeSelected")}>
+          <CheckBox checked={this.state.surchargeSelected} />
           <Body>
             <Text>Surchage</Text>
           </Body>
         </ListItem>
       )}
       <TouchableOpacity onPress={this.closeModal.bind(this)}>
-        <Text>Close</Text>
+        <Text>Accept</Text>
       </TouchableOpacity>
     </View>
   );

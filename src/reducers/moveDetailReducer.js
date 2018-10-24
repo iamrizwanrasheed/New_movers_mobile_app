@@ -60,6 +60,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         console.log("state when confirm", state);
         data = {
           ...state.data,
+          color: action.response.color,
           move: action.response.move
         };
         return {
@@ -71,6 +72,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         data = {
           ...state.data,
           sub_stage: action.subStage,
+          color: action.response.color,
           money: {
             ...state.data.money,
             start_time: action.timeStart,
@@ -93,6 +95,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
       case SET_COST_HOURLY_BREAK_DATA_SUCCESS:
         data = {
           ...state.data,
+          color: action.response.color,
           money: {
             ...state.data.money,
             stop_time: action.timeStop,
@@ -116,6 +119,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         data = {
           ...state.data,
           sub_stage: action.subStage,
+          color: action.response.color,
           money: {
             ...state.data.money,
             stop_time: action.timeStop,
