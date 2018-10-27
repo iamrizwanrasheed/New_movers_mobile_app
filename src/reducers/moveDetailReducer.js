@@ -2,22 +2,26 @@ import {
   SET_CONFIRM_DATA_SUCCESS,
   SET_COST_HOURLY_START_DATA_SUCCESS,
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
-  SET_COST_HOURLY_TOTAL_DATA_SUCCESS,
   SET_COST_HOURLY_BREAK_DATA_SUCCESS,
   SET_COMPLETE_STAGE_DATA_SUCCESS,
   GET_PAYMENT_STATE_DATA_SUCCESS,
   SET_PACKING_AMOUNT_DATA_SUCCESS,
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
+  SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_FAILURE,
-  FETCHING_DATA_ERROR
+  FETCHING_DATA_ERROR,
+  UPDATING_DATA,
+  UPDATING_DATA_FAILURE,
+  UPDATING_DATA_ERROR
 } from "../constants/ActionType";
 
 const initialState = {
   data: [],
   isFetching: false,
+  updating: false,
   error: false,
   confirmResult: null,
   costHourlyStartResult: null,
@@ -56,6 +60,25 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           error: "Server Error",
           isFetching: false
         };
+      case UPDATING_DATA:
+        return {
+          ...state,
+          updating: true
+        };
+
+      case UPDATING_DATA_FAILURE:
+        return {
+          ...state,
+          error: "Server Error",
+          updating: false
+        };
+      case UPDATING_DATA_ERROR:
+        return {
+          ...state,
+          error: action.error,
+          updating: false
+        };
+
       case SET_CONFIRM_DATA_SUCCESS:
         console.log("state when confirm", state);
         data = {
@@ -65,7 +88,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
         return {
           ...state,
-          data: data
+          data: data,
+          updating: false
         };
 
       case SET_COST_HOURLY_START_DATA_SUCCESS:
@@ -89,7 +113,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
         return {
           ...state,
-          data: data
+          data: data,
+          updating: false
         };
 
       case SET_COST_HOURLY_BREAK_DATA_SUCCESS:
@@ -112,7 +137,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
         return {
           ...state,
-          data: data
+          data: data,
+          updating: false
         };
 
       case SET_COST_HOURLY_STOP_DATA_SUCCESS:
@@ -136,7 +162,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
         return {
           ...state,
-          data: data
+          data: data,
+          updating: false
         };
 
       case SET_PACKING_AMOUNT_DATA_SUCCESS:
@@ -157,7 +184,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
         return {
           ...state,
-          data: data
+          data: data,
+          updating: false
         };
 
       case SET_OTHER_COST_AMOUNT_DATA_SUCCESS:
@@ -178,7 +206,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
         return {
           ...state,
-          data: data
+          data: data,
+          updating: false
         };
 
       case SET_SURCHARGE_AMOUNT_DATA_SUCCESS:
@@ -199,7 +228,30 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
         return {
           ...state,
-          data: data
+          data: data,
+          updating: false
+        };
+
+      case SET_FUEL_COST_AMOUNT_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.newFuelCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue
+          }
+        };
+        return {
+          ...state,
+          data: data,
+          updating: false
         };
 
       case SET_COMPLETE_STAGE_DATA_SUCCESS:

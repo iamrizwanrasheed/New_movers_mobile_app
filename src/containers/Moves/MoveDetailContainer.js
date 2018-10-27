@@ -11,7 +11,8 @@ import {
   updateCharges,
   updatePackingAmount,
   updateOtherCostAmount,
-  updateSurchargeCostAmount
+  updateSurchargeCostAmount,
+  updateFuelCostAmount
 } from "../../actions/Moves/moveDetailAction";
 import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
 
@@ -28,6 +29,7 @@ const mapDispatchToProps = dispatch => {
       updateSurchargeCostAmount,
       dispatch
     ),
+    updateFuelCostAmount: bindActionCreators(updateFuelCostAmount, dispatch),
     setConfirmAction: bindActionCreators(setConfirmAction, dispatch),
     setCostHourlyStartAction: bindActionCreators(
       setCostHourlyStartAction,
@@ -42,7 +44,6 @@ const mapDispatchToProps = dispatch => {
       dispatch
     ),
     setCompleteStage: bindActionCreators(setCompleteStage, dispatch),
-    getPaymentState: bindActionCreators(getPaymentState, dispatch)
   };
 };
 

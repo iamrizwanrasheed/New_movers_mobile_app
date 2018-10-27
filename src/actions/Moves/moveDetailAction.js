@@ -3,6 +3,7 @@ import {
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_ERROR,
   FETCHING_DATA_FAILURE,
+  UPDATING_DATA,
   SET_CONFIRM_DATA_SUCCESS,
   SET_COST_HOURLY_START_DATA_SUCCESS,
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
@@ -11,16 +12,15 @@ import {
   GET_PAYMENT_STATE_DATA_SUCCESS,
   SET_PACKING_AMOUNT_DATA_SUCCESS,
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
-  SET_SURCHARGE_AMOUNT_DATA_SUCCESS
+  SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
+  SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
+  UPDATING_DATA_ERROR,
+  UPDATING_DATA_FAILURE
 } from "../../constants/ActionType";
 import {
   movedetails,
-  mymails,
-  staffs,
-  compose,
   setConfirmAPI,
   setCompleteStageAPI,
-  getPaymentStateAPI,
   updateMoveDetails
 } from "../../api";
 import { AsyncStorage } from "react-native";
@@ -52,6 +52,28 @@ export const getDataFailure = item => {
   return {
     type: FETCHING_DATA_FAILURE,
     item
+  };
+};
+
+export const updateData = item => {
+  return {
+    type: UPDATING_DATA,
+    item
+  };
+};
+
+export const updateDataFailure = item => {
+  return {
+    type: UPDATING_DATA_FAILURE,
+    item
+  };
+};
+
+export const updateDataError = (item, error) => {
+  return {
+    type: UPDATING_DATA_ERROR,
+    item,
+    error
   };
 };
 
@@ -174,6 +196,21 @@ export const setSurchargeCostAmountDataSuccess = (
   };
 };
 
+export const setFuelCostAmountDataSuccess = (
+  item,
+  newFuelCost,
+  newTotalCost,
+  newBalanceDue
+) => {
+  return {
+    type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
+    item,
+    newFuelCost,
+    newTotalCost,
+    newBalanceDue
+  };
+};
+
 export const setCompleteStageDataSuccess = (item, data = null) => {
   return {
     type: SET_COMPLETE_STAGE_DATA_SUCCESS,
@@ -213,17 +250,20 @@ export const setConfirmAction = move_record_id => {
 
 export const updateCharges = (moveId, fieldsToUpdate) => {
   return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
       updateMoveDetails(token, moveId, fieldsToUpdate)
         .then(response => {
           console.log("updateChargesID", response);
           if (response.status == "ok") {
-            console.log("update move detail");
+            dispatch(updateChargesSuccess("MOVEDETAIL"));
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });
   };
@@ -237,6 +277,7 @@ export const updatePackingAmount = (
   newBalanceDue
 ) => {
   return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
       updateMoveDetails(token, moveId, fieldsToUpdate)
         .then(response => {
@@ -250,11 +291,13 @@ export const updatePackingAmount = (
                 newBalanceDue
               )
             );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });
   };
@@ -268,6 +311,7 @@ export const updateOtherCostAmount = (
   newBalanceDue
 ) => {
   return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
       updateMoveDetails(token, moveId, fieldsToUpdate)
         .then(response => {
@@ -281,11 +325,13 @@ export const updateOtherCostAmount = (
                 newBalanceDue
               )
             );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });
   };
@@ -299,6 +345,7 @@ export const updateSurchargeCostAmount = (
   newBalanceDue
 ) => {
   return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
       updateMoveDetails(token, moveId, fieldsToUpdate)
         .then(response => {
@@ -312,11 +359,47 @@ export const updateSurchargeCostAmount = (
                 newBalanceDue
               )
             );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure("MOVEDETAIL"));
+        });
+    });
+  };
+};
+
+export const updateFuelCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  newFuelCost,
+  newTotalCost,
+  newBalanceDue
+) => {
+  return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
+    AsyncStorage.getItem("access_token", (err, token) => {
+      updateMoveDetails(token, moveId, fieldsToUpdate)
+        .then(response => {
+          console.log("updateMoveDetails response:", response);
+          if (response.status == "ok") {
+            dispatch(
+              setFuelCostAmountDataSuccess(
+                "MOVEDETAIL",
+                newFuelCost,
+                newTotalCost,
+                newBalanceDue
+              )
+            );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });
   };
@@ -332,6 +415,7 @@ export const setCostHourlyStartAction = (
 ) => {
   console.log("setCostHourlyStartID", moveId, newMoveCost, timeStart);
   return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
       console.log("token from costhourly start", token);
       let fieldsToUpdate = [
@@ -355,11 +439,13 @@ export const setCostHourlyStartAction = (
                 "Start"
               )
             );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });
   };
@@ -375,6 +461,7 @@ export const setCostHourlyStopAction = (
 ) => {
   console.log("setCostHourlyStopID", newMoveCost, timeStop);
   return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
       console.log("token from costhourly stop", token);
       let fieldsToUpdate = [
@@ -398,11 +485,13 @@ export const setCostHourlyStopAction = (
                 "Stop"
               )
             );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });
   };
@@ -419,6 +508,7 @@ export const setCostHourlyBreakAction = (
   console.log("setCostHourlyBreakID", move, newMoveCost, timeBreak);
 
   return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
       let fieldsToUpdate = [
         {
@@ -436,14 +526,16 @@ export const setCostHourlyBreakAction = (
                 newMoveCost,
                 newTotalCost,
                 newBalanceDue,
-                timeBreak,
+                timeBreak
               )
             );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });
   };
@@ -462,84 +554,6 @@ export const setCompleteStage = move_record_id => {
         .catch(err => {
           console.log(err);
           dispatch(getDataFailure("MOVEDETAIL"));
-        });
-    });
-  };
-};
-
-export const getPaymentState = move_record_id => {
-  return dispatch => {
-    AsyncStorage.getItem("access_token", (err, token) => {
-      getPaymentStateAPI(token, move_record_id)
-        .then(response => {
-          console.log("getPayment:", response);
-          if (response.status == "complete") {
-            dispatch(getPaymentStateDataSuccess("MOVEDETAIL", response));
-          }
-        })
-        .catch(err => {
-          console.log("getPaymenterr", err);
-          dispatch(getDataFailure("MOVEDETAIL"));
-        });
-    });
-  };
-};
-
-export const myMailsAction = id => {
-  return dispatch => {
-    dispatch(getData("MAILS"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      mymails(token, id)
-        .then(response => {
-          console.log("response123", response);
-          if (response.status == "ok") {
-            dispatch(getDataSuccess("MAILS", response));
-          }
-        })
-        .catch(err => {
-          console.log("erorororor", err);
-          dispatch(getDataFailure("MAILS"));
-        });
-    });
-  };
-};
-
-export const getStaffsAction = () => {
-  return dispatch => {
-    dispatch(getData("STAFFS"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      staffs(token)
-        .then(response => {
-          console.log(response);
-          if (response.status == "ok") {
-            dispatch(getDataSuccess("STAFFS", response.staffs));
-          }
-        })
-        .catch(err => {
-          console.log(err);
-          dispatch(getDataFailure("STAFFS"));
-        });
-    });
-  };
-};
-
-export const composeAction = data => {
-  return dispatch => {
-    dispatch(getData("COMPOSE"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      compose(
-        token,
-        data
-      )
-        .then(response => {
-          console.log(response);
-          if (response.status == "ok") {
-            dispatch(getDataSuccess("COMPOSE", response));
-          }
-        })
-        .catch(err => {
-          console.log(err);
-          dispatch(getDataFailure("COMPOSE"));
         });
     });
   };

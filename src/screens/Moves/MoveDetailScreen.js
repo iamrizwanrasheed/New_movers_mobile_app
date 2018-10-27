@@ -13,6 +13,7 @@ import { showAlert, singleAlert } from "../../utils/helperFunction";
 import MoneySection from "../../components/Money/MoneySection";
 import ExpandableCard from "../../components/ExpandableCard";
 import FabTimePicker from "../../components/FabTimePicker";
+import Spinner from "react-native-loading-spinner-overlay";
 
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
@@ -22,8 +23,9 @@ export default class MoveDetailScreen extends React.Component {
       packingSupplies: {},
       otherCost: {},
       surcharge: {},
-      fuel: {}
+      fuel: {},
     };
+    //Timeout to wait N seconds after each onChangeText to submit to API
     this.timeout = 0;
   }
 
@@ -220,9 +222,6 @@ export default class MoveDetailScreen extends React.Component {
       this.timeout = setTimeout(() => {
         this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
       }, 1000);
-      this.setState({
-        packingSupplies: { ...this.state.packingSupplies, description: value }
-      });
     }
 
     if (type == "packing_amount") {
@@ -266,9 +265,6 @@ export default class MoveDetailScreen extends React.Component {
           newBalanceDue.toFixed(2)
         );
       }, 1000);
-      this.setState({
-        packingSupplies: { ...this.state.packingSupplies, amount: value }
-      });
     }
 
     /** Other Cost */
@@ -286,10 +282,6 @@ export default class MoveDetailScreen extends React.Component {
       this.timeout = setTimeout(() => {
         this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
       }, 1000);
-
-      this.setState({
-        otherCost: { ...this.state.otherCost, description: value }
-      });
     }
 
     if (type == "other_cost_amount") {
@@ -329,10 +321,6 @@ export default class MoveDetailScreen extends React.Component {
           newBalanceDue.toFixed(2)
         );
       }, 1000);
-
-      this.setState({
-        otherCost: { ...this.state.otherCost, amount: value }
-      });
     }
 
     /** Surcharge */
@@ -349,10 +337,6 @@ export default class MoveDetailScreen extends React.Component {
       this.timeout = setTimeout(() => {
         this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
       }, 1000);
-
-      this.setState({
-        surcharge: { ...this.state.surcharge, description: value }
-      });
     }
 
     if (type == "surcharge_amount") {
@@ -393,10 +377,6 @@ export default class MoveDetailScreen extends React.Component {
           newBalanceDue.toFixed(2)
         );
       }, 1000);
-
-      this.setState({
-        surcharge: { ...this.state.surcharge, amount: value }
-      });
     }
 
     /** Fuel */
@@ -411,14 +391,38 @@ export default class MoveDetailScreen extends React.Component {
           value: value
         }
       ];
+
+      let newFuelcost = parseFloat(this.props.move.data.money.fuel.fuel_cost);
+
+      //Fuel cost recalculation only when the type is $/Km
+      if (this.props.move.data.money.fuel.fuel_type === "$/Km") {
+        newFuelcost =
+          parseFloat(value) * this.props.move.data.money.fuel.amount;
+      }
+
+      let newTotalCost =
+        parseFloat(this.props.move.data.move.total_cost) -
+        parseFloat(
+          this.props.move.data.money.fuel.fuel_cost
+            ? this.props.move.data.money.fuel.fuel_cost
+            : 0
+        ) +
+        parseFloat(newFuelcost);
+      let newBalanceDue =
+        parseFloat(this.props.move.data.move.balance_due) -
+        parseFloat(this.props.move.data.move.total_cost) +
+        parseFloat(newTotalCost);
+
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
-        this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+        this.props.updateFuelCostAmount(
+          this.props.move.data.move.id,
+          fieldsToUpdate,
+          newFuelcost.toFixed(2),
+          newTotalCost.toFixed(2),
+          newBalanceDue.toFixed(2)
+        );
       }, 1000);
-
-      this.setState({
-        fuel: { ...this.state.fuel, kilometers: value }
-      });
     }
   }
 
@@ -597,7 +601,8 @@ export default class MoveDetailScreen extends React.Component {
   };
 
   render = () => {
-    console.log("this.props", this.props);
+    console.log("this.props move detail screen", this.props);
+    console.log("this state movedetail screen", this.state);
     const { move } = this.props;
     const {
       alert,
@@ -725,6 +730,12 @@ export default class MoveDetailScreen extends React.Component {
             <FontAwesome name={actionIcon} />
           </Fab>
         ) : null}
+
+        <Spinner
+          visible={move.updating}
+          textContent={"Updating costs..."}
+          textStyle={styles.spinnerTextStyle}
+        />
       </Container>
     );
   };
@@ -949,6 +960,9 @@ var styles = StyleSheet.create({
   },
   dollarIcon: {
     flexDirection: "row"
+  },
+  spinnerTextStyle: {
+    color: "#FFF"
   }
 });
 
