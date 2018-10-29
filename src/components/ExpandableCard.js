@@ -14,6 +14,27 @@ export default class ExpandableCard extends React.Component {
     };
   }
 
+  componentWillReceiveProps(nextProps) {
+    if (nextProps.title != this.props.title) {
+      this.state = {
+        title: nextProps.title
+      };
+    }
+    // console.log(
+    //   "component will receive props on Expandable Card",
+    //   nextProps.children
+    // );
+    // this.setState({
+    //   title: nextProps.title,
+    //   icon: nextProps.icon
+    // });
+    // let finalValue = this.state.maxHeight + 100;
+    // this.state.animation.setValue(this.state.maxHeight);
+    // Animated.spring(this.state.animation, {
+    //   toValue: finalValue
+    // }).start();
+  }
+
   toggle() {
     let initialValue = this.state.expanded
         ? this.state.maxHeight + this.state.minHeight

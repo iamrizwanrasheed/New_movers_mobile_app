@@ -19,11 +19,7 @@ export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      alert: null,
-      packingSupplies: {},
-      otherCost: {},
-      surcharge: {},
-      fuel: {},
+      alert: null
     };
     //Timeout to wait N seconds after each onChangeText to submit to API
     this.timeout = 0;
@@ -138,6 +134,9 @@ export default class MoveDetailScreen extends React.Component {
       case "stop":
         this.stopHandleClick(time);
         break;
+      case "break":
+        this.breakHandleClick(time);
+        break;
       case "submit":
         this.completeHandleClick();
         break;
@@ -168,6 +167,18 @@ export default class MoveDetailScreen extends React.Component {
     showAlert(
       () => this.onPressOk("start", date),
       this.onPressCancel("start"),
+      alertTitle,
+      alertContent
+    );
+  };
+
+  // Start Move button click event
+  breakHandleClick = date => {
+    const alertTitle = "Break this move?";
+    const alertContent = "A break time will be recorded on the move contract.";
+    showAlert(
+      () => this.onPressOk("break", date),
+      this.onPressCancel("break"),
       alertTitle,
       alertContent
     );
@@ -496,10 +507,13 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
           newMoveCost,
-          newTotalCost,
-          newBalanceDue,
+          newTotalCost.toFixed(2),
+          newBalanceDue.toFixed(2),
           timeStart
         );
+        break;
+      case "break":
+        console.log("INSIDE BREAK ON PRESS", date)
         break;
       case "stop":
         time = `${(date.getHours() < 10 ? "0" : "") +
@@ -549,8 +563,8 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
           newMoveCost,
-          newTotalCost,
-          newBalanceDue,
+          newTotalCost.toFixed(2),
+          newBalanceDue.toFixed(2),
           timeStop
         );
       case "complete":
@@ -567,6 +581,8 @@ export default class MoveDetailScreen extends React.Component {
         this.setState({ isConfirm: false });
       case "start":
         this.setState({ isStartmove: false });
+      default:
+        return;
     }
   };
 
@@ -603,7 +619,7 @@ export default class MoveDetailScreen extends React.Component {
   render = () => {
     console.log("this.props move detail screen", this.props);
     console.log("this state movedetail screen", this.state);
-    const { move } = this.props;
+    const { move, updateCostsSelected } = this.props;
     const {
       alert,
       isComplete,
@@ -696,6 +712,7 @@ export default class MoveDetailScreen extends React.Component {
                     move={move.data.move}
                     handleActionButton={this.handleActionButton.bind(this)}
                     onChangeTextHandler={this.onChangeTextHandler.bind(this)}
+                    updateCostsSelected={updateCostsSelected}
                   />
                 </ExpandableCard>
               ) : null}
