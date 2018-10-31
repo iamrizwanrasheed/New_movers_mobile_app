@@ -8,7 +8,7 @@ export default class ButtonTimePicker extends React.Component {
     this.state = {
       timePickerVisible: false,
       timePickerValue: props.value,
-      is24Hour: props.forma,
+      is24Hour: props.is24Hour,
       title: props.title,
       type: props.type
     };
