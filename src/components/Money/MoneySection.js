@@ -1,6 +1,16 @@
 import React from "react";
 import { StyleSheet, TouchableOpacity } from "react-native";
-import { View, Button, Text, ListItem, CheckBox, Body } from "native-base";
+import {
+  View,
+  Button,
+  Text,
+  ListItem,
+  CheckBox,
+  Body,
+  Form,
+  Item,
+  Input
+} from "native-base";
 import MoveCost from "./MoveCost";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
@@ -17,9 +27,8 @@ export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      money: {},
-      move: {},
-      breakTimeVisible: false,
+      money: props.money,
+      move: props.move,
       modalVisible: false,
       packingSelected: false,
       otherCostSelected: false,
@@ -27,17 +36,15 @@ export default class MoneySection extends React.Component {
     };
   }
 
-  componentDidMount() {
-    const { money, move } = this.props;
-    this.setState({ money: money, move: move });
-  }
-
   componentWillReceiveProps(nextProps) {
     if (
       nextProps.money != this.props.money ||
       nextProps.move != this.props.move
     ) {
-      this.setState({ money: nextProps.money, move: nextProps.move });
+      this.setState({
+        money: nextProps.money,
+        move: nextProps.move
+      });
     }
   }
 
@@ -49,21 +56,33 @@ export default class MoneySection extends React.Component {
     this.setState({ modalVisible: false });
     let selectedCharges = [];
     if (this.state.packingSelected) {
-      let fieldId = "move_record[packing_selected]";
-      selectedCharges.push(fieldId);
+      let field = {
+        fieldId: "move_record[packing_selected]",
+        value: true
+      };
+      selectedCharges.push(field);
     }
 
     if (this.state.otherCostSelected) {
-      let fieldId = "move_record[other_cost_selected]";
-      selectedCharges.push(fieldId);
+      let field = {
+        fieldId: "move_record[other_cost_selected]",
+        value: true
+      };
+      selectedCharges.push(field);
     }
 
     if (this.state.surchargeSelected) {
-      let fieldId = "move_record[surcharge_selected]";
-      selectedCharges.push(fieldId);
+      let field = {
+        fieldId: "move_record[surcharge_selected]",
+        value: true
+      };
+      selectedCharges.push(field);
     }
-
     console.log("selected charges", selectedCharges);
+    this.props.updateCostsSelected(
+      this.state.money.move_cost.id,
+      selectedCharges
+    );
   }
 
   onCheck(charge) {
@@ -129,26 +148,26 @@ export default class MoneySection extends React.Component {
           <ButtonTimePicker
             title={"Start"}
             type={"start"}
+            is24Hour={false}
             value={money.start_time}
             handleActionButton={this.props.handleActionButton}
           />
+
           <ButtonTimePicker
             title={"Stop"}
             type={"stop"}
+            is24Hour={false}
             value={money.stop_time}
             handleActionButton={this.props.handleActionButton}
           />
 
-          {money.move_cost && (
-            <ButtonTimePicker
-              title={"Break"}
-              type={"break"}
-              value={money.move_cost.breaks}
-              handleActionButton={this.props.handleActionButton}
-            >
-              <Text>Break</Text>
-            </ButtonTimePicker>
-          )}
+          <ButtonTimePicker
+            title={"Break"}
+            type={"break"}
+            is24Hour={true}
+            value={money.move_cost.breaks}
+            handleActionButton={this.props.handleActionButton}
+          />
         </View>
 
         {/*Discount 1 section*/}
@@ -258,7 +277,8 @@ export default class MoneySection extends React.Component {
             margin: 5
           }}
         >
-          <Button bordered dark onPress={this.openModal.bind(this)}>
+          {/* <Button bordered dark onPress={this.openModal.bind(this)}> */}
+          <Button bordered dark>
             <Text>Charge</Text>
           </Button>
 

@@ -9,6 +9,7 @@ import {
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
+  SET_COSTS_SELECTED_SUCCESS,
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_FAILURE,
@@ -120,13 +121,12 @@ export default (moveDetailsReducer = (state = initialState, action) => {
       case SET_COST_HOURLY_BREAK_DATA_SUCCESS:
         data = {
           ...state.data,
-          color: action.response.color,
           money: {
             ...state.data.money,
-            stop_time: action.timeStop,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.newMoveCost
+              move_cost: action.newMoveCost,
+              breaks: action.timeBreak
             }
           },
           move: {
@@ -160,6 +160,49 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             balance_due: action.newBalanceDue
           }
         };
+        return {
+          ...state,
+          data: data,
+          updating: false
+        };
+
+      case SET_COSTS_SELECTED_SUCCESS:
+        if (action.fieldsSelected.length > 0) {
+          action.fieldsSelected.forEach(field => {
+            if (field.fieldId == "move_record[packing_selected]") {
+              data = {
+                ...state.data,
+                move: {
+                  ...state.data.move,
+                  packing_selected: true
+                }
+              };
+            }
+            if (field.fieldId == "move_record[other_cost_selected]") {
+              data = {
+                ...state.data,
+                move: {
+                  ...state.data.move,
+                  other_cost_selected: true
+                }
+              };
+            }
+            if (field.fieldId == "move_record[surcharge_selected]") {
+              data = {
+                ...state.data,
+                move: {
+                  ...state.data.move,
+                  surchage_selected: true
+                }
+              };
+            }
+          });
+        } else {
+          data = {
+            ...state.data
+          };
+        }
+
         return {
           ...state,
           data: data,

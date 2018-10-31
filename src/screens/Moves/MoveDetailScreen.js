@@ -407,7 +407,7 @@ export default class MoveDetailScreen extends React.Component {
 
       //Fuel cost recalculation only when the type is $/Km
       if (this.props.move.data.money.fuel.fuel_type === "$/Km") {
-        newFuelcost =
+        newFuelcosmayorest =
           parseFloat(value) * this.props.move.data.money.fuel.amount;
       }
 
@@ -513,7 +513,54 @@ export default class MoveDetailScreen extends React.Component {
         );
         break;
       case "break":
-        console.log("INSIDE BREAK ON PRESS", date)
+        console.log("INSIDE BREAK ON PRESS", date);
+        time = `${(date.getHours() < 10 ? "0" : "") +
+          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+          date.getMinutes()}`;
+        console.log("time", time);
+
+        timeStart = this.props.move.data.money.move_cost.start;
+        timeStop = this.props.move.data.money.move_cost.stop;
+        timeBreak = time;
+
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        newMoveCost = this.props.move.data.money.move_cost.move_cost;
+        if (
+          this.props.move.data.money.move_cost.cost_type &&
+          this.props.move.data.money.move_cost.cost_type != "" &&
+          this.props.move.data.money.move_cost.cost_type === "Hourly"
+        ) {
+          newMoveCost = this.recalculateMoveCost(
+            this.props.move.data.money.move_cost.hourly_rate,
+            timeDiff,
+            this.props.move.data.money.move_cost.travel,
+            timeBreak
+          );
+        }
+        newTotalCost =
+          parseFloat(this.props.move.data.move.total_cost) -
+          parseFloat(
+            this.props.move.data.money.move_cost.move_cost
+              ? this.props.move.data.money.move_cost.move_cost
+              : 0
+          ) +
+          parseFloat(newMoveCost);
+        newBalanceDue =
+          parseFloat(this.props.move.data.move.balance_due) -
+          parseFloat(this.props.move.data.move.total_cost) +
+          parseFloat(newTotalCost);
+
+        console.log("newMoveCost inside break", newMoveCost);
+        console.log("newTotalCost inside break", newTotalCost);
+        console.log("newbalanceDue inside break", newBalanceDue);
+        this.props.setCostHourlyBreakAction(
+          this.props.move.data.move.id,
+          this.props.move.data.money.move_cost.id,
+          newMoveCost,
+          newTotalCost.toFixed(2),
+          newBalanceDue.toFixed(2),
+          timeBreak
+        );
         break;
       case "stop":
         time = `${(date.getHours() < 10 ? "0" : "") +
@@ -605,10 +652,12 @@ export default class MoveDetailScreen extends React.Component {
     let breakTimeHours = breakTime.split(":")[0];
     let breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
     breakTime = parseFloat(breakTimeHours + "." + breakTimeMinutes);
+    console.log("break time inside recalculate move cost", breakTime);
 
     let travelTimeHours = travelTime.split(":")[0];
     let travelTimeMinutes = (travelTime.split(":")[1] * 100) / 60;
     travelTime = parseFloat(travelTimeHours + "." + travelTimeMinutes);
+    console.log("travel time inside recalculate move cost", travelTime);
     return (
       Math.round(
         hourlyRate * (startStopDiffTime - breakTime + travelTime) * 100
