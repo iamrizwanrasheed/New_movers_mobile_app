@@ -13,6 +13,7 @@ import { showAlert, singleAlert } from "../../utils/helperFunction";
 import MoneySection from "../../components/Money/MoneySection";
 import WhoSection from "../../components/Who/WhoSection";
 import WhatSection from "../../components/What/WhatSection";
+import WhereSection from "../../components/Where/WhereSection";
 import WhenSection from "../../components/When/WhenSection";
 import HowSection from "../../components/How/HowSection";
 import ExpandableCard from "../../components/ExpandableCard";
@@ -702,33 +703,74 @@ export default class MoveDetailScreen extends React.Component {
                   {alert}
                 </Text>
               ) : null}
-              <ExpandableCard title="Who" icon="user">
-                <WhoSection who={move.data.who} />
-              </ExpandableCard>
-              <ExpandableCard title="What" icon="suitcase">
-                <WhatSection what={move.data.what} />
-              </ExpandableCard>
-              <ExpandableCard title="Where - TODO" icon="location-arrow">
-                <Text>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                  laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-                  irure dolor in reprehenderit in voluptate velit esse cillum
-                  dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                  cupidatat non proident.
-                </Text>
-              </ExpandableCard>
-              <ExpandableCard title="When" icon="clock-o">
-                <WhenSection when={move.data.when} />
-              </ExpandableCard>
-              <ExpandableCard title="How" icon="truck">
-                <HowSection how={move.data.how} />
-              </ExpandableCard>
+
+              {move.data.who ? (
+                <ExpandableCard
+                  title="Who"
+                  icon="user"
+                  info={move.data.who.name}
+                >
+                  <WhoSection who={move.data.who} />
+                </ExpandableCard>
+              ) : null}
+
+              {move.data.what ? (
+                <ExpandableCard
+                  title="What"
+                  icon="suitcase"
+                  info={
+                    move.data.what.cargo_type +
+                    " | " +
+                    move.data.what.descriptor
+                  }
+                >
+                  <WhatSection what={move.data.what} />
+                </ExpandableCard>
+              ) : null}
+
+              {move.data.where ? (
+                <ExpandableCard
+                  title="Where - TODO"
+                  icon="location-arrow"
+                  info={
+                    move.data.where.location_from.locale +
+                    " | " +
+                    move.data.where.location_to.locale
+                  }
+                >
+                  <WhereSection where={move.data.where} />
+                </ExpandableCard>
+              ) : null}
+
+              {move.data.when ? (
+                <ExpandableCard
+                  title="When"
+                  icon="clock-o"
+                  info={move.data.when.details.estimation_time}
+                >
+                  <WhenSection when={move.data.when} />
+                </ExpandableCard>
+              ) : null}
+
+              {move.data.how ? (
+                <ExpandableCard
+                  title="How"
+                  icon="truck"
+                  info={
+                    move.data.how.truck.truck.description +
+                    " | " +
+                    move.data.how.truck.user.name
+                  }
+                >
+                  <HowSection how={move.data.how} />
+                </ExpandableCard>
+              ) : null}
+
               {move.data.money ? (
                 <ExpandableCard
-                  title={"Balance Due: $" + move.data.move.balance_due}
+                  title={"Money"}
                   icon="dollar"
+                  info={"Balance Due: $" + move.data.move.balance_due}
                 >
                   <MoneySection
                     money={move.data.money}

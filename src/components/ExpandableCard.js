@@ -9,16 +9,17 @@ export default class ExpandableCard extends React.Component {
     this.state = {
       title: props.title,
       icon: props.icon,
+      info: props.info,
       expanded: false,
       animation: new Animated.Value(50)
     };
   }
 
   componentWillReceiveProps(nextProps) {
-    if (nextProps.title != this.props.title) {
-      this.state = {
-        title: nextProps.title
-      };
+    if (nextProps.info != this.props.info) {
+      this.setState({
+        info: nextProps.info
+      });
     }
     // console.log(
     //   "component will receive props on Expandable Card",
@@ -79,6 +80,9 @@ export default class ExpandableCard extends React.Component {
             >
               <FontAwesome name={this.state.icon} size={16} color="#7a7a7a" />
               <Text style={styles.title}>{this.state.title}</Text>
+              {this.state.info ? (
+                <Text style={{ fontWeight: "bold" }}>{this.state.info}</Text>
+              ) : null}
             </CardItem>
           </TouchableOpacity>
 
