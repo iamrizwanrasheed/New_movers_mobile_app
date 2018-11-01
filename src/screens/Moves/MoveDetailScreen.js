@@ -11,6 +11,10 @@ import {
 import { Text, Fab, Container, View } from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import MoneySection from "../../components/Money/MoneySection";
+import WhoSection from "../../components/Who/WhoSection";
+import WhatSection from "../../components/What/WhatSection";
+import WhenSection from "../../components/When/WhenSection";
+import HowSection from "../../components/How/HowSection";
 import ExpandableCard from "../../components/ExpandableCard";
 import FabTimePicker from "../../components/FabTimePicker";
 import Spinner from "react-native-loading-spinner-overlay";
@@ -698,27 +702,13 @@ export default class MoveDetailScreen extends React.Component {
                   {alert}
                 </Text>
               ) : null}
-              <ExpandableCard title="Customer Name" icon="user">
-                <Text>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                </Text>
+              <ExpandableCard title="Who" icon="user">
+                <WhoSection who={move.data.who} />
               </ExpandableCard>
-              <ExpandableCard title="Cargo Type | Descriptor" icon="suitcase">
-                <Text>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                  laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-                  irure dolor in reprehenderit in voluptate velit esse cillum
-                  dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                  cupidatat non proident, sunt in culpa qui officia deserunt
-                  mollit anim id est laborum.
-                </Text>
+              <ExpandableCard title="What" icon="suitcase">
+                <WhatSection what={move.data.what} />
               </ExpandableCard>
-              <ExpandableCard
-                title="Neighbourhood | Neighbourhood"
-                icon="location-arrow"
-              >
+              <ExpandableCard title="Where - TODO" icon="location-arrow">
                 <Text>
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
                   do eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -729,27 +719,11 @@ export default class MoveDetailScreen extends React.Component {
                   cupidatat non proident.
                 </Text>
               </ExpandableCard>
-              <ExpandableCard title="Date | time" icon="clock-o">
-                <Text>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                  laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-                  irure dolor in reprehenderit in voluptate velit esse cillum
-                  dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                  cupidatat non proident.
-                </Text>
+              <ExpandableCard title="When" icon="clock-o">
+                <WhenSection when={move.data.when} />
               </ExpandableCard>
-              <ExpandableCard title="Truck | Driver" icon="truck">
-                <Text>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                  laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-                  irure dolor in reprehenderit in voluptate velit esse cillum
-                  dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                  cupidatat non proident.
-                </Text>
+              <ExpandableCard title="How" icon="truck">
+                <HowSection how={move.data.how} />
               </ExpandableCard>
               {move.data.money ? (
                 <ExpandableCard
