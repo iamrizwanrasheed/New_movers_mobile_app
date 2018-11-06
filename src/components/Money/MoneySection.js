@@ -1,16 +1,6 @@
 import React from "react";
 import { StyleSheet, TouchableOpacity } from "react-native";
-import {
-  View,
-  Button,
-  Text,
-  ListItem,
-  CheckBox,
-  Body,
-  Form,
-  Item,
-  Input
-} from "native-base";
+import { View, Button, Text, ListItem, CheckBox, Body } from "native-base";
 import MoveCost from "./MoveCost";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
@@ -54,6 +44,9 @@ export default class MoneySection extends React.Component {
 
   closeModal() {
     this.setState({ modalVisible: false });
+  }
+
+  acceptModal() {
     let selectedCharges = [];
     let newTotalCost = parseFloat(this.state.move.total_cost);
 
@@ -107,6 +100,7 @@ export default class MoneySection extends React.Component {
       newTotalCost,
       newBalanceDue
     );
+    this.closeModal();
   }
 
   onCheck(charge) {
@@ -123,7 +117,7 @@ export default class MoneySection extends React.Component {
   }
 
   renderModalContent = () => (
-    <View style={{ padding: 5 }}>
+    <View style={{ flex: 1, padding: 5 }}>
       {!this.state.move.packing_selected && (
         <ListItem onPress={this.onCheck.bind(this, "packingSelected")}>
           <CheckBox checked={this.state.packingSelected} />
@@ -148,9 +142,32 @@ export default class MoneySection extends React.Component {
           </Body>
         </ListItem>
       )}
-      <TouchableOpacity onPress={this.closeModal.bind(this)}>
-        <Text>Accept</Text>
-      </TouchableOpacity>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-around",
+          position: "absolute",
+          padding: 10,
+          left: 0,
+          right: 0,
+          bottom: 0
+        }}
+      >
+        <Button
+          style={{ height: 30 }}
+          onPress={this.acceptModal.bind(this)}
+          disabled={
+            !this.state.packingSelected &&
+            !this.state.surchargeSelected &&
+            !this.state.otherCostSelected
+          }
+        >
+          <Text style={{ fontSize: 13 }}>Accept</Text>
+        </Button>
+        <Button style={{ height: 30 }} onPress={this.closeModal.bind(this)}>
+          <Text style={{ fontSize: 13 }}>Cancel</Text>
+        </Button>
+      </View>
     </View>
   );
 
@@ -342,11 +359,9 @@ export default class MoneySection extends React.Component {
         </View>
 
         {/**MODAL FOR ADD CHARGE**/}
-        <View style={{ flex: 1, justifyContent: "center" }}>
-          <Modal isVisible={this.state.modalVisible} style={styles.modal}>
-            <View style={{ flex: 1 }}>{this.renderModalContent()}</View>
-          </Modal>
-        </View>
+        <Modal isVisible={this.state.modalVisible} style={styles.modal}>
+          {this.renderModalContent()}
+        </Modal>
       </View>
     );
   }
@@ -356,7 +371,7 @@ var styles = StyleSheet.create({
   modal: {
     backgroundColor: "white",
     alignSelf: "center",
-    flex: 0,
+    flex: 1,
     margin: 200, // This is the important style you need to set
     height: 200,
     width: 200
