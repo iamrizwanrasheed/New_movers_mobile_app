@@ -55,12 +55,19 @@ export default class MoneySection extends React.Component {
   closeModal() {
     this.setState({ modalVisible: false });
     let selectedCharges = [];
+    let newTotalCost = parseFloat(this.state.move.total_cost);
+
     if (this.state.packingSelected) {
       let field = {
         fieldId: "move_record[packing_selected]",
         value: true
       };
       selectedCharges.push(field);
+      newTotalCost += parseFloat(
+        this.state.money.packing_supplies.total_packing
+          ? this.state.money.packing_supplies.total_packing
+          : 0
+      );
     }
 
     if (this.state.otherCostSelected) {
@@ -69,19 +76,36 @@ export default class MoneySection extends React.Component {
         value: true
       };
       selectedCharges.push(field);
+      newTotalCost += parseFloat(
+        this.state.money.other_cost.other_cost
+          ? this.state.money.other_cost.other_cost
+          : 0
+      );
     }
 
     if (this.state.surchargeSelected) {
       let field = {
-        fieldId: "move_record[surcharge_selected]",
+        fieldId: "move_record[surchage_selected]",
         value: true
       };
       selectedCharges.push(field);
+      newTotalCost += parseFloat(
+        this.state.money.surcharge.surcharge
+          ? this.state.money.surcharge.surcharge
+          : 0
+      );
     }
+
+    let newBalanceDue =
+      parseFloat(this.state.move.balance_due) -
+      parseFloat(this.state.move.total_cost) +
+      parseFloat(newTotalCost);
     console.log("selected charges", selectedCharges);
     this.props.updateCostsSelected(
-      this.state.money.move_cost.id,
-      selectedCharges
+      this.state.move.id,
+      selectedCharges,
+      newTotalCost,
+      newBalanceDue
     );
   }
 
@@ -277,10 +301,13 @@ export default class MoneySection extends React.Component {
             margin: 5
           }}
         >
-          {/* <Button bordered dark onPress={this.openModal.bind(this)}> */}
-          <Button bordered dark>
-            <Text>Charge</Text>
-          </Button>
+          {!move.packing_selected ||
+          !move.other_cost_selected ||
+          !move.surchage_selected ? (
+            <Button bordered dark onPress={this.openModal.bind(this)}>
+              <Text>Charge</Text>
+            </Button>
+          ) : null}
 
           <Button bordered dark>
             <Text>Type</Text>

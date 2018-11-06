@@ -168,30 +168,38 @@ export default (moveDetailsReducer = (state = initialState, action) => {
 
       case SET_COSTS_SELECTED_SUCCESS:
         if (action.fieldsSelected.length > 0) {
+          data = {
+            ...state.data,
+            move: {
+              ...state.data.move,
+              total_cost: action.newTotalCost,
+              balance_due: action.newBalanceDue
+            }
+          };
           action.fieldsSelected.forEach(field => {
             if (field.fieldId == "move_record[packing_selected]") {
               data = {
-                ...state.data,
+                ...data,
                 move: {
-                  ...state.data.move,
+                  ...data.move,
                   packing_selected: true
                 }
               };
             }
             if (field.fieldId == "move_record[other_cost_selected]") {
               data = {
-                ...state.data,
+                ...data,
                 move: {
-                  ...state.data.move,
+                  ...data.move,
                   other_cost_selected: true
                 }
               };
             }
-            if (field.fieldId == "move_record[surcharge_selected]") {
+            if (field.fieldId == "move_record[surchage_selected]") {
               data = {
-                ...state.data,
+                ...data,
                 move: {
-                  ...state.data.move,
+                  ...data.move,
                   surchage_selected: true
                 }
               };

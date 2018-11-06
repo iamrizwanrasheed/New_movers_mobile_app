@@ -18,7 +18,6 @@ import {
 } from "native-base";
 import {
   StyleSheet,
-  ActivityIndicator,
   Image,
   TouchableOpacity,
   RefreshControl

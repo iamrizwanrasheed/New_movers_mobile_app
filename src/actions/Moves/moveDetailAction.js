@@ -94,11 +94,13 @@ export const setConfirmDataSuccess = (item, response) => {
   };
 };
 
-export const setCostsSelectedSuccess = (item, fieldsSelected) => {
+export const setCostsSelectedSuccess = (item, fieldsSelected, newTotalCost, newBalanceDue) => {
   return {
     type: SET_COSTS_SELECTED_SUCCESS,
     item,
-    fieldsSelected
+    fieldsSelected,
+    newTotalCost,
+    newBalanceDue
   };
 };
 
@@ -260,7 +262,7 @@ export const setConfirmAction = move_record_id => {
   };
 };
 
-export const updateCostsSelected = (moveId, fieldsToUpdate) => {
+export const updateCostsSelected = (moveId, fieldsToUpdate, newTotalCost, newBalanceDue) => {
   return dispatch => {
     dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
@@ -268,7 +270,7 @@ export const updateCostsSelected = (moveId, fieldsToUpdate) => {
         .then(response => {
           console.log("updateCostSelected", response);
           if (response.status == "ok") {
-            dispatch(setCostsSelectedSuccess("MOVEDETAIL", fieldsToUpdate));
+            dispatch(setCostsSelectedSuccess("MOVEDETAIL", fieldsToUpdate, newTotalCost, newBalanceDue));
           } else {
             dispatch(updateDataError("MOVEDETAIL", response.error));
           }

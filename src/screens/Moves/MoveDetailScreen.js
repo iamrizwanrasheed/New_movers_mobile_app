@@ -709,6 +709,7 @@ export default class MoveDetailScreen extends React.Component {
                   title="Who"
                   icon="user"
                   info={move.data.who.name}
+                  move={move.data.move}
                 >
                   <WhoSection who={move.data.who} />
                 </ExpandableCard>
@@ -723,6 +724,7 @@ export default class MoveDetailScreen extends React.Component {
                     " | " +
                     move.data.what.descriptor
                   }
+                  move={move.data.move}
                 >
                   <WhatSection what={move.data.what} />
                 </ExpandableCard>
@@ -737,6 +739,7 @@ export default class MoveDetailScreen extends React.Component {
                     " | " +
                     move.data.where.location_to.locale
                   }
+                  move={move.data.move}
                 >
                   <WhereSection where={move.data.where} />
                 </ExpandableCard>
@@ -747,6 +750,7 @@ export default class MoveDetailScreen extends React.Component {
                   title="When"
                   icon="clock-o"
                   info={move.data.when.details.estimation_time}
+                  move={move.data.move}
                 >
                   <WhenSection when={move.data.when} />
                 </ExpandableCard>
@@ -761,6 +765,7 @@ export default class MoveDetailScreen extends React.Component {
                     " | " +
                     move.data.how.truck.user.name
                   }
+                  move={move.data.move}
                 >
                   <HowSection how={move.data.how} />
                 </ExpandableCard>
@@ -771,6 +776,7 @@ export default class MoveDetailScreen extends React.Component {
                   title={"Money"}
                   icon="dollar"
                   info={"Balance Due: $" + move.data.move.balance_due}
+                  move={move.data.move}
                 >
                   <MoneySection
                     money={move.data.money}

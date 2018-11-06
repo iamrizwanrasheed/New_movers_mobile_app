@@ -21,19 +21,36 @@ export default class ExpandableCard extends React.Component {
         info: nextProps.info
       });
     }
-    // console.log(
-    //   "component will receive props on Expandable Card",
-    //   nextProps.children
-    // );
-    // this.setState({
-    //   title: nextProps.title,
-    //   icon: nextProps.icon
-    // });
-    // let finalValue = this.state.maxHeight + 100;
-    // this.state.animation.setValue(this.state.maxHeight);
-    // Animated.spring(this.state.animation, {
-    //   toValue: finalValue
-    // }).start();
+
+    if (
+      (nextProps.move.packing_selected != this.props.move.packing_selected ||
+        nextProps.move.other_cost_selected !=
+          this.props.move.other_cost_selected ||
+        nextProps.move.surchage_selected !=
+          this.props.move.surchage_selected) &&
+      nextProps.title == "Money"
+    ) {
+      this.toggle()
+      // console.log("Added or removed packing selected on Expandable Card");
+      // // this.toggle();
+      // let finalValue = this.state.maxHeight + 200;
+      // this.state.animation.setValue(this.state.maxHeight);
+      // Animated.spring(this.state.animation, {
+      //   toValue: finalValue
+      // }).start();
+      // }
+    }
+    // this.toggle();
+    //   console.log(
+    //     "component will receive props on Expandable Card",
+    //     nextProps.children
+    //   );
+    //   let finalValue = this.state.maxHeight + 1000;
+    //   this.state.animation.setValue(this.state.maxHeight);
+    //   Animated.spring(this.state.animation, {
+    //     toValue: finalValue
+    //   }).start();
+    // }
   }
 
   toggle() {
