@@ -109,6 +109,14 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
               discount3: action.newDiscount3Cost
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.newFuelCost
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.newInsuranceCost
             }
           },
           move: {
@@ -138,6 +146,14 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
               discount3: action.newDiscount3Cost
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.newFuelCost
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.newInsuranceCost
             }
           },
           move: {
@@ -169,6 +185,14 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
               discount3: action.newDiscount3Cost
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.newFuelCost
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.newInsuranceCost
             }
           },
           move: {

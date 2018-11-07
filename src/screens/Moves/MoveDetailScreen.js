@@ -444,13 +444,6 @@ export default class MoveDetailScreen extends React.Component {
     let timeStop;
     let timeBreak;
     let timeDiff;
-    let newMoveCost;
-    let newDiscount1Cost;
-    let newDiscount2Cost;
-    let newDiscount3Cost;
-    let newTotalCost;
-    let newBalanceDue;
-    let moveCostHourlyRate;
     let travel;
     let allCost;
     switch (action) {
@@ -495,7 +488,15 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.move.discount3_selected,
           this.props.move.data.money.discount.amount3,
           this.props.move.data.money.discount.discount_type3,
-          this.props.move.data.money.discount.discount3
+          this.props.move.data.money.discount.discount3,
+
+          this.props.move.data.money.fuel.fuel_cost,
+          this.props.move.data.money.fuel.fuel_type,
+          this.props.move.data.money.fuel.amount,
+
+          this.props.move.data.money.insurance.insurance_cost,
+          this.props.move.data.money.insurance.insurance_type,
+          this.props.move.data.money.insurance.amount
         );
 
         this.props.setCostHourlyStartAction(
@@ -505,6 +506,8 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
           allCost["newDiscount3Cost"],
+          allCost["newFuelCost"],
+          allCost["newInsuranceCost"],
           allCost["newTotalCost"].toFixed(2),
           allCost["newBalanceDue"].toFixed(2),
           timeStart
@@ -544,7 +547,15 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.move.discount3_selected,
           this.props.move.data.money.discount.amount3,
           this.props.move.data.money.discount.discount_type3,
-          this.props.move.data.money.discount.discount3
+          this.props.move.data.money.discount.discount3,
+
+          this.props.move.data.money.fuel.fuel_cost,
+          this.props.move.data.money.fuel.fuel_type,
+          this.props.move.data.money.fuel.amount,
+
+          this.props.move.data.money.insurance.insurance_cost,
+          this.props.move.data.money.insurance.insurance_type,
+          this.props.move.data.money.insurance.amount
         );
 
         this.props.setCostHourlyBreakAction(
@@ -554,6 +565,8 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
           allCost["newDiscount3Cost"],
+          allCost["newFuelCost"],
+          allCost["newInsuranceCost"],
           allCost["newTotalCost"].toFixed(2),
           allCost["newBalanceDue"].toFixed(2),
           timeBreak
@@ -595,7 +608,15 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.move.discount3_selected,
           this.props.move.data.money.discount.amount3,
           this.props.move.data.money.discount.discount_type3,
-          this.props.move.data.money.discount.discount3
+          this.props.move.data.money.discount.discount3,
+
+          this.props.move.data.money.fuel.fuel_cost,
+          this.props.move.data.money.fuel.fuel_type,
+          this.props.move.data.money.fuel.amount,
+
+          this.props.move.data.money.insurance.insurance_cost,
+          this.props.move.data.money.insurance.insurance_type,
+          this.props.move.data.money.insurance.amount
         );
 
         this.props.setCostHourlyStopAction(
@@ -605,6 +626,8 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
           allCost["newDiscount3Cost"],
+          allCost["newFuelCost"],
+          allCost["newInsuranceCost"],
           allCost["newTotalCost"].toFixed(2),
           allCost["newBalanceDue"].toFixed(2),
           timeStop

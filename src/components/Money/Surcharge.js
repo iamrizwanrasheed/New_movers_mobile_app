@@ -24,42 +24,7 @@ export const Surcharge = props => {
           padding: 5
         }}
       >
-        <View
-          style={{
-            flex: 2,
-            flexDirection: "row",
-            justifyContent: "space-around",
-            marginTop: 15
-          }}
-        >
-          <CheckBox checked={props.money.surcharge.gst} />
-          <Text style={{ marginLeft: 20 }}>GST</Text>
-          <CheckBox checked={props.money.surcharge.pst} />
-          <Text style={{ marginLeft: 20 }}>PST</Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Item regular>
-            <Input
-              placeholder="Amount"
-              placeholderTextColor="gray"
-              defaultValue={`$${props.money.surcharge.surcharge}`}
-              onChange={event => {
-                props.onChangeTextHandler(
-                  event.nativeEvent.text,
-                  "surcharge_amount"
-                );
-              }}
-            />
-          </Item>
-        </View>
-      </View>
-      <View
-        style={{
-          flexDirection: "row",
-          padding: 5
-        }}
-      >
-        <Item regular style={{ flex: 1 }}>
+        <Item regular style={{ flex: 2 }}>
           <Input
             placeholder="Description"
             placeholderTextColor="gray"
@@ -68,6 +33,19 @@ export const Surcharge = props => {
               props.onChangeTextHandler(
                 event.nativeEvent.text,
                 "surcharge_description"
+              );
+            }}
+          />
+        </Item>
+        <Item regular style={{ flex: 1 }}>
+          <Input
+            placeholder="Amount"
+            placeholderTextColor="gray"
+            defaultValue={`$${props.money.surcharge.surcharge}`}
+            onChange={event => {
+              props.onChangeTextHandler(
+                event.nativeEvent.text,
+                "surcharge_amount"
               );
             }}
           />

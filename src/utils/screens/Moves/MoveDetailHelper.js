@@ -122,8 +122,24 @@ export const recalculateAllCosts = (
   discount3Selected,
   discount3Amount,
   discount3Type,
-  discount3
+  discount3,
+  fuelCost,
+  fuelType,
+  fuelAmount,
+  insuranceCost,
+  insuranceType,
+  insuranceAmount
 ) => {
+  let newMoveCost;
+  let newTotalCost;
+  let newBalanceDue;
+  let totalHours;
+  let newDiscount1Cost;
+  let newDiscount2Cost;
+  let newDiscount3Cost;
+  let newFuelCost;
+  let newInsuranceCost;
+
   newMoveCost = oldMoveCost;
   if (moveCostType && moveCostType === "Hourly") {
     newMoveCost = recalculateMoveCost(
@@ -208,6 +224,23 @@ export const recalculateAllCosts = (
     newTotalCost = newTotalCost + parseFloat(discount3) - newDiscount3Cost;
   }
 
+  //Fuel cost recalculation
+  newFuelCost = parseFloat(fuelCost);
+  if (fuelType === "% of Move Cost") {
+    newFuelCost = ((parseFloat(fuelAmount) * newMoveCost) / 100).toFixed(2);
+    newTotalCost = newTotalCost - parseFloat(fuelCost) + newFuelCost;
+  }
+
+  //Insurance cost recalculation
+  newInsuranceCost = parseFloat(insuranceCost);
+  if (insuranceType === "% of Move Cost") {
+    newInsuranceCost = (
+      (parseFloat(insuranceAmount) * newMoveCost) /
+      100
+    ).toFixed(2);
+    newTotalCost = newTotalCost - parseFloat(insuranceCost) + newInsuranceCost;
+  }
+
   //Total cost recalculation
   newTotalCost = getTotalCost(newTotalCost, oldMoveCost, newMoveCost);
 
@@ -219,6 +252,8 @@ export const recalculateAllCosts = (
     newBalanceDue,
     newDiscount1Cost,
     newDiscount2Cost,
-    newDiscount3Cost
+    newDiscount3Cost,
+    newFuelCost,
+    newInsuranceCost
   };
 };

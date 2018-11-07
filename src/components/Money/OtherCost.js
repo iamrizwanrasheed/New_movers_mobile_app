@@ -24,42 +24,7 @@ export const OtherCost = props => {
           padding: 5
         }}
       >
-        <View
-          style={{
-            flex: 2,
-            flexDirection: "row",
-            justifyContent: "space-around",
-            marginTop: 15
-          }}
-        >
-          <CheckBox checked={props.money.other_cost.gst} />
-          <Text>GST</Text>
-          <CheckBox checked={props.money.other_cost.pst} />
-          <Text>PST</Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Item regular>
-            <Input
-              placeholder="Amount"
-              placeholderTextColor="gray"
-              defaultValue={`$${props.money.other_cost.other_cost}`}
-              onChange={event => {
-                props.onChangeTextHandler(
-                  event.nativeEvent.text,
-                  "other_cost_amount"
-                );
-              }}
-            />
-          </Item>
-        </View>
-      </View>
-      <View
-        style={{
-          flexDirection: "row",
-          padding: 5
-        }}
-      >
-        <Item regular style={{ flex: 1 }}>
+        <Item regular style={{ flex: 2 }}>
           <Input
             placeholder="Description"
             placeholderTextColor="gray"
@@ -68,6 +33,19 @@ export const OtherCost = props => {
               props.onChangeTextHandler(
                 event.nativeEvent.text,
                 "other_cost_description"
+              );
+            }}
+          />
+        </Item>
+        <Item regular style={{ flex: 1 }}>
+          <Input
+            placeholder="Amount"
+            placeholderTextColor="gray"
+            defaultValue={`$${props.money.other_cost.other_cost}`}
+            onChange={event => {
+              props.onChangeTextHandler(
+                event.nativeEvent.text,
+                "other_cost_amount"
               );
             }}
           />
