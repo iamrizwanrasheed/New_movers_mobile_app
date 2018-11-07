@@ -81,7 +81,6 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
 
       case SET_CONFIRM_DATA_SUCCESS:
-        console.log("state when confirm", state);
         data = {
           ...state.data,
           color: action.response.color,
@@ -100,10 +99,16 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           color: action.response.color,
           money: {
             ...state.data.money,
-            start_time: action.timeStart,
             move_cost: {
               ...state.data.money.move_cost,
+              start: action.timeStart,
               move_cost: action.newMoveCost
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.newDiscount1Cost,
+              discount2: action.newDiscount2Cost,
+              discount3: action.newDiscount3Cost
             }
           },
           move: {
@@ -127,6 +132,12 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.move_cost,
               move_cost: action.newMoveCost,
               breaks: action.timeBreak
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.newDiscount1Cost,
+              discount2: action.newDiscount2Cost,
+              discount3: action.newDiscount3Cost
             }
           },
           move: {
@@ -148,10 +159,16 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           color: action.response.color,
           money: {
             ...state.data.money,
-            stop_time: action.timeStop,
             move_cost: {
               ...state.data.money.move_cost,
+              stop: action.timeStop,
               move_cost: action.newMoveCost
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.newDiscount1Cost,
+              discount2: action.newDiscount2Cost,
+              discount3: action.newDiscount3Cost
             }
           },
           move: {
@@ -167,49 +184,43 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
 
       case SET_COSTS_SELECTED_SUCCESS:
-        if (action.fieldsSelected.length > 0) {
-          data = {
-            ...state.data,
-            move: {
-              ...state.data.move,
-              total_cost: action.newTotalCost,
-              balance_due: action.newBalanceDue
-            }
-          };
-          action.fieldsSelected.forEach(field => {
-            if (field.fieldId == "move_record[packing_selected]") {
-              data = {
-                ...data,
-                move: {
-                  ...data.move,
-                  packing_selected: true
-                }
-              };
-            }
-            if (field.fieldId == "move_record[other_cost_selected]") {
-              data = {
-                ...data,
-                move: {
-                  ...data.move,
-                  other_cost_selected: true
-                }
-              };
-            }
-            if (field.fieldId == "move_record[surchage_selected]") {
-              data = {
-                ...data,
-                move: {
-                  ...data.move,
-                  surchage_selected: true
-                }
-              };
-            }
-          });
-        } else {
-          data = {
-            ...state.data
-          };
-        }
+        data = {
+          ...state.data,
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue
+          }
+        };
+        action.fieldsSelected.forEach(field => {
+          if (field.fieldId == "move_record[packing_selected]") {
+            data = {
+              ...data,
+              move: {
+                ...data.move,
+                packing_selected: true
+              }
+            };
+          }
+          if (field.fieldId == "move_record[other_cost_selected]") {
+            data = {
+              ...data,
+              move: {
+                ...data.move,
+                other_cost_selected: true
+              }
+            };
+          }
+          if (field.fieldId == "move_record[surchage_selected]") {
+            data = {
+              ...data,
+              move: {
+                ...data.move,
+                surchage_selected: true
+              }
+            };
+          }
+        });
 
         return {
           ...state,

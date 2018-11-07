@@ -94,7 +94,12 @@ export const setConfirmDataSuccess = (item, response) => {
   };
 };
 
-export const setCostsSelectedSuccess = (item, fieldsSelected, newTotalCost, newBalanceDue) => {
+export const setCostsSelectedSuccess = (
+  item,
+  fieldsSelected,
+  newTotalCost,
+  newBalanceDue
+) => {
   return {
     type: SET_COSTS_SELECTED_SUCCESS,
     item,
@@ -107,6 +112,9 @@ export const setCostsSelectedSuccess = (item, fieldsSelected, newTotalCost, newB
 export const setCostHourlyStartDataSuccess = (
   item,
   newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
   newTotalCost,
   newBalanceDue,
   timeStart,
@@ -117,6 +125,9 @@ export const setCostHourlyStartDataSuccess = (
     type: SET_COST_HOURLY_START_DATA_SUCCESS,
     item,
     newMoveCost,
+    newDiscount1Cost,
+    newDiscount2Cost,
+    newDiscount3Cost,
     newTotalCost,
     newBalanceDue,
     timeStart,
@@ -128,6 +139,9 @@ export const setCostHourlyStartDataSuccess = (
 export const setCostHourlyStopDataSuccess = (
   item,
   newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
   newTotalCost,
   newBalanceDue,
   timeStop,
@@ -138,6 +152,9 @@ export const setCostHourlyStopDataSuccess = (
     type: SET_COST_HOURLY_STOP_DATA_SUCCESS,
     item,
     newMoveCost,
+    newDiscount1Cost,
+    newDiscount2Cost,
+    newDiscount3Cost,
     newTotalCost,
     newBalanceDue,
     timeStop,
@@ -149,6 +166,9 @@ export const setCostHourlyStopDataSuccess = (
 export const setCostHourlyBreakDataSuccess = (
   item,
   newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
   newTotalCost,
   newBalanceDue,
   timeBreak,
@@ -158,6 +178,9 @@ export const setCostHourlyBreakDataSuccess = (
     type: SET_COST_HOURLY_BREAK_DATA_SUCCESS,
     item,
     newMoveCost,
+    newDiscount1Cost,
+    newDiscount2Cost,
+    newDiscount3Cost,
     newTotalCost,
     newBalanceDue,
     timeBreak,
@@ -262,7 +285,12 @@ export const setConfirmAction = move_record_id => {
   };
 };
 
-export const updateCostsSelected = (moveId, fieldsToUpdate, newTotalCost, newBalanceDue) => {
+export const updateCostsSelected = (
+  moveId,
+  fieldsToUpdate,
+  newTotalCost,
+  newBalanceDue
+) => {
   return dispatch => {
     dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
@@ -270,7 +298,14 @@ export const updateCostsSelected = (moveId, fieldsToUpdate, newTotalCost, newBal
         .then(response => {
           console.log("updateCostSelected", response);
           if (response.status == "ok") {
-            dispatch(setCostsSelectedSuccess("MOVEDETAIL", fieldsToUpdate, newTotalCost, newBalanceDue));
+            dispatch(
+              setCostsSelectedSuccess(
+                "MOVEDETAIL",
+                fieldsToUpdate,
+                newTotalCost,
+                newBalanceDue
+              )
+            );
           } else {
             dispatch(updateDataError("MOVEDETAIL", response.error));
           }
@@ -444,6 +479,9 @@ export const setCostHourlyStartAction = (
   moveId,
   moveCostId,
   newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
   newTotalCost,
   newBalanceDue,
   timeStart
@@ -467,6 +505,9 @@ export const setCostHourlyStartAction = (
               setCostHourlyStartDataSuccess(
                 "MOVEDETAIL",
                 newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
                 newTotalCost,
                 newBalanceDue,
                 timeStart,
@@ -490,6 +531,9 @@ export const setCostHourlyStopAction = (
   moveId,
   moveCostId,
   newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
   newTotalCost,
   newBalanceDue,
   timeStop
@@ -513,6 +557,9 @@ export const setCostHourlyStopAction = (
               setCostHourlyStopDataSuccess(
                 "MOVEDETAIL",
                 newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
                 newTotalCost,
                 newBalanceDue,
                 timeStop,
@@ -536,6 +583,9 @@ export const setCostHourlyBreakAction = (
   moveId,
   moveCostId,
   newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
   newTotalCost,
   newBalanceDue,
   timeBreak
@@ -565,6 +615,9 @@ export const setCostHourlyBreakAction = (
               setCostHourlyBreakDataSuccess(
                 "MOVEDETAIL",
                 newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
                 newTotalCost,
                 newBalanceDue,
                 timeBreak,

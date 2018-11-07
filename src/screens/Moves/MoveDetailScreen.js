@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { Text, Fab, Container, View } from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
+import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
 import MoneySection from "../../components/Money/MoneySection";
 import WhoSection from "../../components/Who/WhoSection";
 import WhatSection from "../../components/What/WhatSection";
@@ -40,18 +41,13 @@ export default class MoveDetailScreen extends React.Component {
       !nextProps.move.isFetching &&
       nextProps.move.data != this.props.move.data
     ) {
+      let message;
       const { stage, sub_stage, color } = nextProps.move.data;
       const {
         invoice_accepted,
         invoice_sent,
         received
       } = nextProps.move.data.move;
-      let message;
-
-      console.log(
-        "componenwillreceive props, settting navigations params",
-        color
-      );
       this.props.navigation.setParams({
         color: color
       });
@@ -66,24 +62,24 @@ export default class MoveDetailScreen extends React.Component {
 
       //Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage == null) && sub_stage == "Start") {
-        // move is book stage(1) and is started
-        console.log("move started");
+        // Move is Booked and is Started, extra check stage == null because some exceptions
         this.setState({
           actionColor: "#ea4335",
           actionName: "stop",
           actionIcon: "stop"
         });
       } else if ((stage === "Book" || stage == null) && sub_stage == "Stop") {
-        // move is book stage(1) and is stopped
-        console.log("move stopped");
-
+        // Move is Booked and is Stoped, extra check stage == null because some exceptions
         let isInvoiceSent = invoice_sent
           ? "Invoice has not been accepted"
           : null;
         let isInvoiceAccepted = invoice_accepted ? "Invoice accepted" : "";
+
+        // If Invoice accepted, show Invoice accepted message before Payment required
         if (invoice_accepted) {
           message = message ? message + ", " : null;
           message = (message || "") + isInvoiceAccepted + ", Payment required";
+          // REVIEW CONDITIONS
         } else if (invoice_sent) {
           message = message ? message + ", " : null;
           message = (message || "") + isInvoiceSent + ", Payment required";
@@ -94,23 +90,21 @@ export default class MoveDetailScreen extends React.Component {
           actionIcon: "share"
         });
       } else if ((stage === "Book" || stage == null) && !received) {
-        // move is book stage(1) and need confirm
-        console.log("move not confirm");
+        // Move is Booked and need Confirm
         this.setState({
           actionColor: "#34a853",
           actionName: "confirm",
           actionIcon: "check"
         });
       } else if ((stage === "Book" || stage == null) && received) {
-        // move is book stage(1) and is confirmed
-        console.log("move is confirmed");
+        // Move is Booked and is confirmed
         this.setState({
           actionColor: "#34a853",
           actionName: "start",
           actionIcon: "play"
         });
       } else if (stage === "Complete") {
-        // move is complete stage(2)
+        // move is Completed
         this.setState({ isComplete: true });
       } else {
         console.log(
@@ -118,6 +112,7 @@ export default class MoveDetailScreen extends React.Component {
         );
       }
 
+      // Check for substage Payment and Post and overwrite all message built with the following
       if (sub_stage == "Payment") {
         message = "Unposted";
       }
@@ -130,17 +125,29 @@ export default class MoveDetailScreen extends React.Component {
     }
   }
 
+  /**
+   * Handle start, stop, break complete and confirm buttons
+   * @param {*} actionName (start, stop, break, submit, confirm)
+   * @param {*} time (hh:mm:ss format)
+   */
   handleActionButton(actionName, time) {
-    console.log("action name", actionName);
+    let alertTitle;
+    let alertContent;
     switch (actionName) {
       case "start":
-        this.startmoveHandleClick(time);
+        alertTitle = "Start this move?";
+        alertContent = "A start time will be recorded on the move contract.";
+        this.moveHandleClick(time, "start", alertTitle, alertContent);
         break;
       case "stop":
-        this.stopHandleClick(time);
+        alertTitle = "Stop this move?";
+        alertContent = "A stop time will be recorded on the move contract.";
+        this.moveHandleClick(time, "stop", alertTitle, alertContent);
         break;
       case "break":
-        this.breakHandleClick(time);
+        alertTitle = "Update break time for this move?";
+        alertContent = "A break time will be recorded on the move contract.";
+        this.moveHandleClick(time, "break", alertTitle, alertContent);
         break;
       case "submit":
         this.completeHandleClick();
@@ -153,7 +160,21 @@ export default class MoveDetailScreen extends React.Component {
     }
   }
 
-  // Confirm button click event
+  /**
+   * Generic move handleclick,
+   */
+  moveHandleClick = (date, type, title, content) => {
+    showAlert(
+      () => this.onPressOk(type, date),
+      this.onPressCancel(type),
+      title,
+      content
+    );
+  };
+
+  /**
+   * Show confirm dialog for each action buttons
+   */
   confirmHandleClick = () => {
     const alertTitle = "Confirm this move?";
     const alertContent = "This will confirm that you have received this move.";
@@ -165,42 +186,9 @@ export default class MoveDetailScreen extends React.Component {
     );
   };
 
-  // Start Move button click event
-  startmoveHandleClick = date => {
-    const alertTitle = "Start this move?";
-    const alertContent = "A start time will be recorded on the move contract.";
-    showAlert(
-      () => this.onPressOk("start", date),
-      this.onPressCancel("start"),
-      alertTitle,
-      alertContent
-    );
-  };
-
-  // Start Move button click event
-  breakHandleClick = date => {
-    const alertTitle = "Break this move?";
-    const alertContent = "A break time will be recorded on the move contract.";
-    showAlert(
-      () => this.onPressOk("break", date),
-      this.onPressCancel("break"),
-      alertTitle,
-      alertContent
-    );
-  };
-
-  // Stop button click event
-  stopHandleClick = date => {
-    const alertTitle = "Stop this move?";
-    const alertContent = "A stop time will be recorded on the move contract.";
-    showAlert(
-      () => this.onPressOk("stop", date),
-      this.onPressCancel("stop"),
-      alertTitle,
-      alertContent
-    );
-  };
-
+  /**
+   * Show complete handle click
+   */
   completeHandleClick = () => {
     const { payment } = this.props.move.data;
     if (payment.status === "incomplete") {
@@ -222,8 +210,13 @@ export default class MoveDetailScreen extends React.Component {
     }
   };
 
+  /**
+   * Catch all text change for packing_supplies, other_cost and other_costs
+   * description and amount
+   * @param {*} value
+   * @param {*} type
+   */
   onChangeTextHandler(value, type) {
-    console.log("onchangetexthandler", value, type);
     /** Packing */
     if (type == "packing_description") {
       let fieldsToUpdate = [
@@ -257,7 +250,6 @@ export default class MoveDetailScreen extends React.Component {
           value: value
         }
       ];
-      console.log("previosu total cost", this.props.move.data.move.total_cost);
       let newTotalCost =
         parseFloat(this.props.move.data.move.total_cost) -
         parseFloat(
@@ -381,8 +373,6 @@ export default class MoveDetailScreen extends React.Component {
         parseFloat(this.props.move.data.move.total_cost) +
         parseFloat(newTotalCost);
 
-      console.log("New total cost", newTotalCost);
-
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateSurchargeCostAmount(
@@ -412,7 +402,7 @@ export default class MoveDetailScreen extends React.Component {
 
       //Fuel cost recalculation only when the type is $/Km
       if (this.props.move.data.money.fuel.fuel_type === "$/Km") {
-        newFuelcosmayorest =
+        newFuelcost =
           parseFloat(value) * this.props.move.data.money.fuel.amount;
       }
 
@@ -442,9 +432,12 @@ export default class MoveDetailScreen extends React.Component {
     }
   }
 
-  // alert OK click event
+  /**
+   * Manage onPressOk, start, stop, break
+   * @param {*} action
+   * @param {*} date
+   */
   onPressOk = (action, date) => {
-    console.log("onPressok", action, date);
     let time;
     let timeConverted;
     let timeStart;
@@ -452,118 +445,117 @@ export default class MoveDetailScreen extends React.Component {
     let timeBreak;
     let timeDiff;
     let newMoveCost;
+    let newDiscount1Cost;
+    let newDiscount2Cost;
+    let newDiscount3Cost;
     let newTotalCost;
     let newBalanceDue;
+    let moveCostHourlyRate;
+    let travel;
+    let allCost;
     switch (action) {
       //When confirm, start action and update the response, with received_pending=true
       case "confirm":
         this.props.setConfirmAction(this.props.move.data.move.id);
         break;
-      //When confirm, update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
+      //When confirm,   update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
       case "start":
         time = `${(date.getHours() < 10 ? "0" : "") +
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
-        console.log("time", time);
         timeConverted = tConv24(time);
-        console.log("timeCopnverted", timeConverted);
-        timeStart = 0;
-        timeStop = 0;
+        timeStart = timeConverted;
         timeBreak = this.props.move.data.money.move_cost.breaks
           ? this.props.move.data.money.move_cost.breaks
-          : 0;
-
-        timeStart = timeConverted;
+          : "0:0";
         timeStop = this.props.move.data.money.stop_time;
-        timeBreak = this.props.move.data.money.move_cost.breaks;
-
+        travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        newMoveCost = this.props.move.data.money.move_cost.move_cost;
-        if (
-          this.props.move.data.money.move_cost.cost_type &&
-          this.props.move.data.money.move_cost.cost_type != "" &&
-          this.props.move.data.money.move_cost.cost_type === "Hourly"
-        ) {
-          newMoveCost = this.recalculateMoveCost(
-            this.props.move.data.money.move_cost.hourly_rate,
-            timeDiff,
-            this.props.move.data.money.move_cost.travel,
-            timeBreak
-          );
-        }
-        newTotalCost =
-          parseFloat(this.props.move.data.move.total_cost) -
-          parseFloat(
-            this.props.move.data.money.move_cost.move_cost
-              ? this.props.move.data.money.move_cost.move_cost
-              : 0
-          ) +
-          parseFloat(newMoveCost);
-        newBalanceDue =
-          parseFloat(this.props.move.data.move.balance_due) -
-          parseFloat(this.props.move.data.move.total_cost) +
-          parseFloat(newTotalCost);
+        moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
 
-        console.log("new move cost", newMoveCost);
-        console.log("new total cost", newTotalCost);
-        console.log("new balance cost", newBalanceDue);
-        console.log("timeStart", timeStart);
+        allCost = recalculateAllCosts(
+          this.props.move.data.money.move_cost.move_cost,
+          this.props.move.data.money.move_cost.cost_type,
+          this.props.move.data.move.total_cost,
+          this.props.move.data.move.balance_due,
+          timeBreak,
+          travel,
+          timeDiff,
+          moveCostHourlyRate,
+          this.props.move.data.move.discount_selected,
+          this.props.move.data.money.discount.amount,
+          this.props.move.data.money.discount.discount_type,
+          this.props.move.data.money.discount.discount,
+
+          this.props.move.data.move.discount2_selected,
+          this.props.move.data.money.discount.amount2,
+          this.props.move.data.money.discount.discount_type2,
+          this.props.move.data.money.discount.discount2,
+
+          this.props.move.data.move.discount3_selected,
+          this.props.move.data.money.discount.amount3,
+          this.props.move.data.money.discount.discount_type3,
+          this.props.move.data.money.discount.discount3
+        );
+
         this.props.setCostHourlyStartAction(
           this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
-          newMoveCost,
-          newTotalCost.toFixed(2),
-          newBalanceDue.toFixed(2),
+          allCost["newMoveCost"].toFixed(2),
+          allCost["newDiscount1Cost"],
+          allCost["newDiscount2Cost"],
+          allCost["newDiscount3Cost"],
+          allCost["newTotalCost"].toFixed(2),
+          allCost["newBalanceDue"].toFixed(2),
           timeStart
         );
         break;
       case "break":
-        console.log("INSIDE BREAK ON PRESS", date);
         time = `${(date.getHours() < 10 ? "0" : "") +
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()}`;
-        console.log("time", time);
 
         timeStart = this.props.move.data.money.move_cost.start;
         timeStop = this.props.move.data.money.move_cost.stop;
         timeBreak = time;
-
+        travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        newMoveCost = this.props.move.data.money.move_cost.move_cost;
-        if (
-          this.props.move.data.money.move_cost.cost_type &&
-          this.props.move.data.money.move_cost.cost_type != "" &&
-          this.props.move.data.money.move_cost.cost_type === "Hourly"
-        ) {
-          newMoveCost = this.recalculateMoveCost(
-            this.props.move.data.money.move_cost.hourly_rate,
-            timeDiff,
-            this.props.move.data.money.move_cost.travel,
-            timeBreak
-          );
-        }
-        newTotalCost =
-          parseFloat(this.props.move.data.move.total_cost) -
-          parseFloat(
-            this.props.move.data.money.move_cost.move_cost
-              ? this.props.move.data.money.move_cost.move_cost
-              : 0
-          ) +
-          parseFloat(newMoveCost);
-        newBalanceDue =
-          parseFloat(this.props.move.data.move.balance_due) -
-          parseFloat(this.props.move.data.move.total_cost) +
-          parseFloat(newTotalCost);
+        moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
 
-        console.log("newMoveCost inside break", newMoveCost);
-        console.log("newTotalCost inside break", newTotalCost);
-        console.log("newbalanceDue inside break", newBalanceDue);
+        allCost = recalculateAllCosts(
+          this.props.move.data.money.move_cost.move_cost,
+          this.props.move.data.money.move_cost.cost_type,
+          this.props.move.data.move.total_cost,
+          this.props.move.data.move.balance_due,
+          timeBreak,
+          travel,
+          timeDiff,
+          moveCostHourlyRate,
+          this.props.move.data.move.discount_selected,
+          this.props.move.data.money.discount.amount,
+          this.props.move.data.money.discount.discount_type,
+          this.props.move.data.money.discount.discount,
+
+          this.props.move.data.move.discount2_selected,
+          this.props.move.data.money.discount.amount2,
+          this.props.move.data.money.discount.discount_type2,
+          this.props.move.data.money.discount.discount2,
+
+          this.props.move.data.move.discount3_selected,
+          this.props.move.data.money.discount.amount3,
+          this.props.move.data.money.discount.discount_type3,
+          this.props.move.data.money.discount.discount3
+        );
+
         this.props.setCostHourlyBreakAction(
           this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
-          newMoveCost,
-          newTotalCost.toFixed(2),
-          newBalanceDue.toFixed(2),
+          allCost["newMoveCost"].toFixed(2),
+          allCost["newDiscount1Cost"],
+          allCost["newDiscount2Cost"],
+          allCost["newDiscount3Cost"],
+          allCost["newTotalCost"].toFixed(2),
+          allCost["newBalanceDue"].toFixed(2),
           timeBreak
         );
         break;
@@ -572,51 +564,49 @@ export default class MoveDetailScreen extends React.Component {
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
-        timeStart = 0;
-        timeStop = 0;
+        timeStart = this.props.move.data.money.move_cost.start;
         timeBreak = this.props.move.data.money.move_cost.breaks
           ? this.props.move.data.money.move_cost.breaks
-          : 0;
-
-        timeStart = this.props.move.data.money.start_time;
+          : "0:0";
         timeStop = timeConverted;
-        timeBreak = this.props.move.data.money.move_cost.breaks;
-
+        travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        newMoveCost = this.props.move.data.money.move_cost.move_cost;
-        if (
-          this.props.move.data.money.move_cost.cost_type &&
-          this.props.move.data.money.move_cost.cost_type != "" &&
-          this.props.move.data.money.move_cost.cost_type === "Hourly"
-        ) {
-          newMoveCost = this.recalculateMoveCost(
-            this.props.move.data.money.move_cost.hourly_rate,
-            timeDiff,
-            this.props.move.data.money.move_cost.travel,
-            timeBreak
-          );
-        }
+        moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
 
-        newTotalCost =
-          parseFloat(this.props.move.data.move.total_cost) -
-          parseFloat(
-            this.props.move.data.money.move_cost.move_cost
-              ? this.props.move.data.money.move_cost.move_cost
-              : 0
-          ) +
-          parseFloat(newMoveCost);
-        newBalanceDue =
-          parseFloat(this.props.move.data.move.balance_due) -
-          parseFloat(this.props.move.data.move.total_cost) +
-          parseFloat(newTotalCost);
+        allCost = recalculateAllCosts(
+          this.props.move.data.money.move_cost.move_cost,
+          this.props.move.data.money.move_cost.cost_type,
+          this.props.move.data.move.total_cost,
+          this.props.move.data.move.balance_due,
+          timeBreak,
+          travel,
+          timeDiff,
+          moveCostHourlyRate,
+          this.props.move.data.move.discount_selected,
+          this.props.move.data.money.discount.amount,
+          this.props.move.data.money.discount.discount_type,
+          this.props.move.data.money.discount.discount,
 
-        console.log(newMoveCost, newTotalCost, newBalanceDue);
+          this.props.move.data.move.discount2_selected,
+          this.props.move.data.money.discount.amount2,
+          this.props.move.data.money.discount.discount_type2,
+          this.props.move.data.money.discount.discount2,
+
+          this.props.move.data.move.discount3_selected,
+          this.props.move.data.money.discount.amount3,
+          this.props.move.data.money.discount.discount_type3,
+          this.props.move.data.money.discount.discount3
+        );
+
         this.props.setCostHourlyStopAction(
           this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
-          newMoveCost,
-          newTotalCost.toFixed(2),
-          newBalanceDue.toFixed(2),
+          allCost["newMoveCost"].toFixed(2),
+          allCost["newDiscount1Cost"],
+          allCost["newDiscount2Cost"],
+          allCost["newDiscount3Cost"],
+          allCost["newTotalCost"].toFixed(2),
+          allCost["newBalanceDue"].toFixed(2),
           timeStop
         );
       case "complete":
@@ -638,41 +628,7 @@ export default class MoveDetailScreen extends React.Component {
     }
   };
 
-  isGreaterThan24Hours = moveTime => {
-    let now = new Date();
-    let mtime = new Date(moveTime);
-    let diff = (now - mtime) / 100 / 60 / 60;
-    if (diff >= 24) {
-      return "for over 24 hours";
-    }
-    return "";
-  };
-
-  recalculateMoveCost = (
-    hourlyRate,
-    startStopDiffTime,
-    travelTime,
-    breakTime
-  ) => {
-    let breakTimeHours = breakTime.split(":")[0];
-    let breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
-    breakTime = parseFloat(breakTimeHours + "." + breakTimeMinutes);
-    console.log("break time inside recalculate move cost", breakTime);
-
-    let travelTimeHours = travelTime.split(":")[0];
-    let travelTimeMinutes = (travelTime.split(":")[1] * 100) / 60;
-    travelTime = parseFloat(travelTimeHours + "." + travelTimeMinutes);
-    console.log("travel time inside recalculate move cost", travelTime);
-    return (
-      Math.round(
-        hourlyRate * (startStopDiffTime - breakTime + travelTime) * 100
-      ) / 100
-    );
-  };
-
   render = () => {
-    console.log("this.props move detail screen", this.props);
-    console.log("this state movedetail screen", this.state);
     const { move, updateCostsSelected } = this.props;
     const {
       alert,

@@ -44,7 +44,7 @@ const mapDispatchToProps = dispatch => {
       setCostHourlyBreakAction,
       dispatch
     ),
-    setCompleteStage: bindActionCreators(setCompleteStage, dispatch),
+    setCompleteStage: bindActionCreators(setCompleteStage, dispatch)
   };
 };
 
