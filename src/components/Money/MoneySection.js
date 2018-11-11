@@ -19,6 +19,9 @@ export default class MoneySection extends React.Component {
     this.state = {
       money: props.money,
       move: props.move,
+      totalTaxes: props.totalTaxes,
+      totalCost: props.totalCost,
+      balanceDue: props.balanceDue,
       modalVisible: false,
       packingSelected: false,
       otherCostSelected: false,
@@ -29,11 +32,15 @@ export default class MoneySection extends React.Component {
   componentWillReceiveProps(nextProps) {
     if (
       nextProps.money != this.props.money ||
-      nextProps.move != this.props.move
+      nextProps.move != this.props.move ||
+      nextProps.totalCost != this.props.totalCost
     ) {
       this.setState({
         money: nextProps.money,
-        move: nextProps.move
+        move: nextProps.move,
+        totalTaxes: nextProps.totalTaxes,
+        totalCost: nextProps.totalCost,
+        balanceDue: nextProps.balanceDue
       });
     }
   }
@@ -48,7 +55,7 @@ export default class MoneySection extends React.Component {
 
   acceptModal() {
     let selectedCharges = [];
-    let newTotalCost = parseFloat(this.state.move.total_cost);
+    let newTotalCost = parseFloat(this.state.totalCost);
 
     if (this.state.packingSelected) {
       let field = {
@@ -90,8 +97,8 @@ export default class MoneySection extends React.Component {
     }
 
     let newBalanceDue =
-      parseFloat(this.state.move.balance_due) -
-      parseFloat(this.state.move.total_cost) +
+      parseFloat(this.state.balanceDue) -
+      parseFloat(this.state.totalCost) +
       parseFloat(newTotalCost);
     console.log("selected charges", selectedCharges);
     this.props.updateCostsSelected(
@@ -172,7 +179,7 @@ export default class MoneySection extends React.Component {
   );
 
   render() {
-    const { money, move } = this.state;
+    const { money, move, totalTaxes, totalCost, balanceDue } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column" }}>
         {/*Move cost section*/}
@@ -299,7 +306,7 @@ export default class MoneySection extends React.Component {
         ) : null}
 
         {/*Taxes section*/}
-        {move && money && move.taxes_selected ? <Taxes money={money} /> : null}
+        {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}
 
         {/*Payment section*/}
         {move &&
@@ -307,7 +314,7 @@ export default class MoneySection extends React.Component {
         money.desposit &&
         money.desposit != "" &&
         money.desposit != 0 ? (
-          <Payment money={money} move={move} />
+          <Payment money={money} move={move} balanceDue={balanceDue} />
         ) : null}
 
         {/*Actions*/}
@@ -353,9 +360,7 @@ export default class MoneySection extends React.Component {
         >
           <Text style={{ fontWeight: "bold", fontSize: 13 }}>Total</Text>
 
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>
-            {move.total_cost}$
-          </Text>
+          <Text style={{ fontWeight: "bold", fontSize: 13 }}>{totalCost}$</Text>
         </View>
 
         {/**MODAL FOR ADD CHARGE**/}

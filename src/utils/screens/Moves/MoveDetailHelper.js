@@ -257,3 +257,81 @@ export const recalculateAllCosts = (
     newInsuranceCost
   };
 };
+
+export const calculateTotalCost = money => {
+  console.log("money", money);
+  let totalCost = 0;
+  if (money.move_cost) {
+    totalCost += parseFloat(money.move_cost.move_cost);
+  }
+  console.log("total cost after move cost", totalCost);
+  if (money.discount) {
+    totalCost -= parseFloat(money.discount.discount || 0);
+    totalCost -= parseFloat(money.discount.discount2 || 0);
+    totalCost -= parseFloat(money.discount.discount3 || 0);
+  }
+  console.log("total cost after discounts", totalCost);
+  if (money.packing_supplies.total_packing != "") {
+    totalCost += parseFloat(money.packing_supplies.total_packing);
+  }
+  console.log("total cost after packing", totalCost);
+  if (money.other_cost.other_cost != 0) {
+    totalCost += parseFloat(money.other_cost.other_cost);
+  }
+  console.log("total cost after other cost", totalCost);
+  if (money.surcharge.surcharge != 0) {
+    totalCost += parseFloat(money.surcharge.surcharge);
+  }
+  console.log("total cost after surcharge", totalCost);
+  if (money.fuel.fuel_cost != 0) {
+    totalCost += parseFloat(money.fuel.fuel_cost);
+  }
+  console.log("total cost after fuel", totalCost);
+  if (money.insurance.insurance_cost != 0) {
+    totalCost += parseFloat(money.insurance.insurance_cost);
+  }
+  console.log("total cost after insurance", totalCost);
+  if (money.ferries.ferry_cost != 0) {
+    totalCost + parseFloat(money.ferries.ferry_cost);
+  }
+  console.log("total cost after ferries cost", totalCost);
+  return totalCost;
+};
+
+export const calculateTaxes = (taxes, where, money) => {
+  let taxCost = 0;
+  taxes.forEach(province => {
+    let whereProvince = where.location_to.province;
+    if (whereProvince == province.description) {
+      console.log("province match");
+      console.log("province", province);
+      console.log("where provine", whereProvince);
+      let taxType = province.tax_type;
+      console.log("tax type:", taxType);
+      let gstHstPercent = province.gst_hst_percent;
+      let pstPercent = province.pst_percent;
+      console.log(gstHstPercent, pstPercent);
+      console.log("taxCost ");
+      //If PST calculate percentage by packing supplies
+      if (
+        (taxType == "PST" || taxType == "GST + PST") &&
+        money.packing_supplies.total_packing != ""
+      ) {
+        taxCost += (money.packing_supplies.total_packing * pstPercent) / 100;
+        console.log("total packing", money.packing_supplies.total_packing);
+        console.log("pstpercent", pstPercent);
+        console.log("taxCost after PST");
+      }
+
+      let totalCost = calculateTotalCost(money);
+      //If these types then incremnet the taxtCost with these values
+      if (taxType == "GST" || taxType == "GST + PST" || taxType == "HST") {
+        taxCost += (totalCost * gstHstPercent) / 100;
+        console.log("total cost", totalCost);
+        console.log("gsthstpercent", gstHstPercent);
+        console.log("taxCost after final calculation", taxCost);
+      }
+    }
+  });
+  return taxCost;
+};

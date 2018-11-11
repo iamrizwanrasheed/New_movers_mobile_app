@@ -2,6 +2,10 @@ import React from "react";
 import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import { getTimeDiff, tConv24 } from "../../utils/helperFunction";
 import {
+  calculateTaxes,
+  calculateTotalCost
+} from "../../utils/screens/Moves/MoveDetailHelper";
+import {
   StyleSheet,
   ScrollView,
   Dimensions,
@@ -25,7 +29,10 @@ export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      alert: null
+      alert: null,
+      totalTaxes: 0,
+      totalCost: 0,
+      balanceDue: 0
     };
     //Timeout to wait N seconds after each onChangeText to submit to API
     this.timeout = 0;
@@ -41,6 +48,33 @@ export default class MoveDetailScreen extends React.Component {
       !nextProps.move.isFetching &&
       nextProps.move.data != this.props.move.data
     ) {
+      let totalTaxes = calculateTaxes(
+        nextProps.move.data.province_taxes,
+        nextProps.move.data.where,
+        nextProps.move.data.money
+      );
+      let totalCost = calculateTotalCost(nextProps.move.data.money);
+      let totalCostWithTaxes = parseFloat(
+        totalCost + (totalTaxes != "" ? totalTaxes : 0)
+      );
+      let balanceDue =
+        totalCostWithTaxes -
+        parseFloat(
+          nextProps.move.data.move.payment != ""
+            ? nextProps.move.data.move.payment
+            : 0
+        ) -
+        parseFloat(
+          nextProps.move.data.move.deposit != ""
+            ? nextProps.move.data.move.deposit
+            : 0
+        );
+      this.setState({
+        totalTaxes: totalTaxes.toFixed(2),
+        totalCost: totalCostWithTaxes.toFixed(2),
+        balanceDue: balanceDue.toFixed(2)
+      });
+      // this.props.updateTaxes(totalTaxes);
       let message;
       const { stage, sub_stage, color } = nextProps.move.data;
       const {
@@ -250,27 +284,13 @@ export default class MoveDetailScreen extends React.Component {
           value: value
         }
       ];
-      let newTotalCost =
-        parseFloat(this.props.move.data.move.total_cost) -
-        parseFloat(
-          this.props.move.data.money.packing_supplies.total_packing
-            ? this.props.move.data.money.packing_supplies.total_packing
-            : 0
-        ) +
-        parseFloat(value);
-      let newBalanceDue =
-        parseFloat(this.props.move.data.move.balance_due) -
-        parseFloat(this.props.move.data.move.total_cost) +
-        parseFloat(newTotalCost);
 
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updatePackingAmount(
           this.props.move.data.move.id,
           fieldsToUpdate,
-          value,
-          newTotalCost.toFixed(2),
-          newBalanceDue.toFixed(2)
+          value
         );
       }, 1000);
     }
@@ -305,28 +325,12 @@ export default class MoveDetailScreen extends React.Component {
         }
       ];
 
-      let newTotalCost =
-        parseFloat(this.props.move.data.move.total_cost) -
-        parseFloat(
-          this.props.move.data.money.other_cost.other_cost
-            ? this.props.move.data.money.other_cost.other_cost
-            : 0
-        ) +
-        parseFloat(value);
-      let newBalanceDue =
-        parseFloat(this.props.move.data.move.balance_due) -
-        parseFloat(this.props.move.data.move.total_cost) +
-        parseFloat(newTotalCost);
-      console.log("New total cost", newTotalCost);
-
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateOtherCostAmount(
           this.props.move.data.move.id,
           fieldsToUpdate,
-          value,
-          newTotalCost.toFixed(2),
-          newBalanceDue.toFixed(2)
+          value
         );
       }, 1000);
     }
@@ -360,19 +364,6 @@ export default class MoveDetailScreen extends React.Component {
         }
       ];
 
-      let newTotalCost =
-        parseFloat(this.props.move.data.move.total_cost) -
-        parseFloat(
-          this.props.move.data.money.surcharge.surcharge
-            ? this.props.move.data.money.surcharge.surcharge
-            : 0
-        ) +
-        parseFloat(value);
-      let newBalanceDue =
-        parseFloat(this.props.move.data.move.balance_due) -
-        parseFloat(this.props.move.data.move.total_cost) +
-        parseFloat(newTotalCost);
-
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateSurchargeCostAmount(
@@ -402,31 +393,15 @@ export default class MoveDetailScreen extends React.Component {
 
       //Fuel cost recalculation only when the type is $/Km
       if (this.props.move.data.money.fuel.fuel_type === "$/Km") {
-        newFuelcost =
-          parseFloat(value) * this.props.move.data.money.fuel.amount;
+        newFuelcost = parseFloat(value) * this.props.move.data.money.fuel.amount;
       }
-
-      let newTotalCost =
-        parseFloat(this.props.move.data.move.total_cost) -
-        parseFloat(
-          this.props.move.data.money.fuel.fuel_cost
-            ? this.props.move.data.money.fuel.fuel_cost
-            : 0
-        ) +
-        parseFloat(newFuelcost);
-      let newBalanceDue =
-        parseFloat(this.props.move.data.move.balance_due) -
-        parseFloat(this.props.move.data.move.total_cost) +
-        parseFloat(newTotalCost);
 
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateFuelCostAmount(
           this.props.move.data.move.id,
           fieldsToUpdate,
-          newFuelcost.toFixed(2),
-          newTotalCost.toFixed(2),
-          newBalanceDue.toFixed(2)
+          newFuelcost.toFixed(2)
         );
       }, 1000);
     }
@@ -658,7 +633,10 @@ export default class MoveDetailScreen extends React.Component {
       isComplete,
       actionColor,
       actionIcon,
-      actionName
+      actionName,
+      totalTaxes,
+      totalCost,
+      balanceDue
     } = this.state;
     return (
       <Container>
@@ -754,12 +732,15 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title={"Money"}
                   icon="dollar"
-                  info={"Balance Due: $" + move.data.move.balance_due}
+                  info={"Balance Due: $" + balanceDue}
                   move={move.data.move}
                 >
                   <MoneySection
                     money={move.data.money}
                     move={move.data.move}
+                    totalTaxes={totalTaxes}
+                    totalCost={totalCost}
+                    balanceDue={balanceDue}
                     handleActionButton={this.handleActionButton.bind(this)}
                     onChangeTextHandler={this.onChangeTextHandler.bind(this)}
                     updateCostsSelected={updateCostsSelected}

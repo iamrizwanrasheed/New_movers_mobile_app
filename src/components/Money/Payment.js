@@ -13,7 +13,7 @@ export const Payment = props => {
       <View style={{ flexDirection: "row" }}>
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>Payment</Text>
         <Text style={{ fontSize: 11, color: "gray", marginLeft: 5 }}>
-          Deposit: ${props.money.desposit} - Due: ${props.move.balance_due}
+          Deposit: ${props.money.desposit} - Due: ${props.balanceDue}
         </Text>
       </View>
     </View>

@@ -261,11 +261,6 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.packing_supplies,
               total_packing: action.newPackingCost
             }
-          },
-          move: {
-            ...state.data.move,
-            total_cost: action.newTotalCost,
-            balance_due: action.newBalanceDue
           }
         };
         return {
@@ -283,11 +278,6 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.other_cost,
               other_cost: action.newOtherCost
             }
-          },
-          move: {
-            ...state.data.move,
-            total_cost: action.newTotalCost,
-            balance_due: action.newBalanceDue
           }
         };
         return {
@@ -305,11 +295,6 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.surcharge,
               surcharge: action.newSurchargeCost
             }
-          },
-          move: {
-            ...state.data.move,
-            total_cost: action.newTotalCost,
-            balance_due: action.newBalanceDue
           }
         };
         return {
@@ -327,11 +312,6 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.fuel,
               fuel_cost: action.newFuelCost
             }
-          },
-          move: {
-            ...state.data.move,
-            total_cost: action.newTotalCost,
-            balance_due: action.newBalanceDue
           }
         };
         return {

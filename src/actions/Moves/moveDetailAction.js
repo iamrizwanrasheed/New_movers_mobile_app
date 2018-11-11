@@ -78,14 +78,6 @@ export const updateDataError = (item, error) => {
   };
 };
 
-export const toggleStaff = id => {
-  return {
-    type: "TOGGLE_DATA",
-    item: "STAFFS",
-    id
-  };
-};
-
 export const setConfirmDataSuccess = (item, response) => {
   return {
     type: SET_CONFIRM_DATA_SUCCESS,
@@ -200,63 +192,38 @@ export const setCostHourlyBreakDataSuccess = (
   };
 };
 
-export const setPackingAmountDataSuccess = (
-  item,
-  newPackingCost,
-  newTotalCost,
-  newBalanceDue
-) => {
+export const setPackingAmountDataSuccess = (item, newPackingCost) => {
   return {
     type: SET_PACKING_AMOUNT_DATA_SUCCESS,
     item,
-    newPackingCost,
-    newTotalCost,
-    newBalanceDue
+    newPackingCost
   };
 };
 
-export const setOtherCostAmountDataSuccess = (
-  item,
-  newOtherCost,
-  newTotalCost,
-  newBalanceDue
-) => {
+export const setOtherCostAmountDataSuccess = (item, newOtherCost) => {
   return {
     type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
     item,
-    newOtherCost,
-    newTotalCost,
-    newBalanceDue
+    newOtherCost
   };
 };
 
-export const setSurchargeCostAmountDataSuccess = (
-  item,
-  newSurchargeCost,
-  newTotalCost,
-  newBalanceDue
-) => {
+export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost) => {
   return {
     type: SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
     item,
-    newSurchargeCost,
-    newTotalCost,
-    newBalanceDue
+    newSurchargeCost
   };
 };
 
 export const setFuelCostAmountDataSuccess = (
   item,
-  newFuelCost,
-  newTotalCost,
-  newBalanceDue
+  newFuelCost
 ) => {
   return {
     type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
     item,
-    newFuelCost,
-    newTotalCost,
-    newBalanceDue
+    newFuelCost
   };
 };
 
@@ -351,13 +318,7 @@ export const updateCharges = (moveId, fieldsToUpdate) => {
   };
 };
 
-export const updatePackingAmount = (
-  moveId,
-  fieldsToUpdate,
-  newPackingCost,
-  newTotalCost,
-  newBalanceDue
-) => {
+export const updatePackingAmount = (moveId, fieldsToUpdate, newPackingCost) => {
   return dispatch => {
     dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
@@ -365,14 +326,7 @@ export const updatePackingAmount = (
         .then(response => {
           console.log("updateMoveDetails response:", response);
           if (response.status == "ok") {
-            dispatch(
-              setPackingAmountDataSuccess(
-                "MOVEDETAIL",
-                newPackingCost,
-                newTotalCost,
-                newBalanceDue
-              )
-            );
+            dispatch(setPackingAmountDataSuccess("MOVEDETAIL", newPackingCost));
           } else {
             dispatch(updateDataError("MOVEDETAIL", response.error));
           }
@@ -385,13 +339,7 @@ export const updatePackingAmount = (
   };
 };
 
-export const updateOtherCostAmount = (
-  moveId,
-  fieldsToUpdate,
-  newOtherCost,
-  newTotalCost,
-  newBalanceDue
-) => {
+export const updateOtherCostAmount = (moveId, fieldsToUpdate, newOtherCost) => {
   return dispatch => {
     dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
@@ -399,14 +347,7 @@ export const updateOtherCostAmount = (
         .then(response => {
           console.log("updateMoveDetails response:", response);
           if (response.status == "ok") {
-            dispatch(
-              setOtherCostAmountDataSuccess(
-                "MOVEDETAIL",
-                newOtherCost,
-                newTotalCost,
-                newBalanceDue
-              )
-            );
+            dispatch(setOtherCostAmountDataSuccess("MOVEDETAIL", newOtherCost));
           } else {
             dispatch(updateDataError("MOVEDETAIL", response.error));
           }
@@ -422,9 +363,7 @@ export const updateOtherCostAmount = (
 export const updateSurchargeCostAmount = (
   moveId,
   fieldsToUpdate,
-  newSurchargeCost,
-  newTotalCost,
-  newBalanceDue
+  newSurchargeCost
 ) => {
   return dispatch => {
     dispatch(updateData("MOVEDETAIL"));
@@ -434,12 +373,7 @@ export const updateSurchargeCostAmount = (
           console.log("updateMoveDetails response:", response);
           if (response.status == "ok") {
             dispatch(
-              setSurchargeCostAmountDataSuccess(
-                "MOVEDETAIL",
-                newSurchargeCost,
-                newTotalCost,
-                newBalanceDue
-              )
+              setSurchargeCostAmountDataSuccess("MOVEDETAIL", newSurchargeCost)
             );
           } else {
             dispatch(updateDataError("MOVEDETAIL", response.error));
@@ -453,13 +387,7 @@ export const updateSurchargeCostAmount = (
   };
 };
 
-export const updateFuelCostAmount = (
-  moveId,
-  fieldsToUpdate,
-  newFuelCost,
-  newTotalCost,
-  newBalanceDue
-) => {
+export const updateFuelCostAmount = (moveId, fieldsToUpdate, newFuelCost) => {
   return dispatch => {
     dispatch(updateData("MOVEDETAIL"));
     AsyncStorage.getItem("access_token", (err, token) => {
@@ -467,14 +395,7 @@ export const updateFuelCostAmount = (
         .then(response => {
           console.log("updateMoveDetails response:", response);
           if (response.status == "ok") {
-            dispatch(
-              setFuelCostAmountDataSuccess(
-                "MOVEDETAIL",
-                newFuelCost,
-                newTotalCost,
-                newBalanceDue
-              )
-            );
+            dispatch(setFuelCostAmountDataSuccess("MOVEDETAIL", newFuelCost));
           } else {
             dispatch(updateDataError("MOVEDETAIL", response.error));
           }
