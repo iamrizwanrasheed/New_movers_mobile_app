@@ -1,5 +1,5 @@
 import React from "react";
-import { Card, CardItem } from "native-base";
+import { Card, CardItem, View } from "native-base";
 import { StyleSheet, Text, TouchableOpacity, Animated } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 
@@ -30,27 +30,8 @@ export default class ExpandableCard extends React.Component {
           this.props.move.surchage_selected) &&
       nextProps.title == "Money"
     ) {
-      this.toggle()
-      // console.log("Added or removed packing selected on Expandable Card");
-      // // this.toggle();
-      // let finalValue = this.state.maxHeight + 200;
-      // this.state.animation.setValue(this.state.maxHeight);
-      // Animated.spring(this.state.animation, {
-      //   toValue: finalValue
-      // }).start();
-      // }
+      this.toggle();
     }
-    // this.toggle();
-    //   console.log(
-    //     "component will receive props on Expandable Card",
-    //     nextProps.children
-    //   );
-    //   let finalValue = this.state.maxHeight + 1000;
-    //   this.state.animation.setValue(this.state.maxHeight);
-    //   Animated.spring(this.state.animation, {
-    //     toValue: finalValue
-    //   }).start();
-    // }
   }
 
   toggle() {
@@ -90,24 +71,43 @@ export default class ExpandableCard extends React.Component {
         style={[styles.container, { height: this.state.animation }]}
       >
         <Card transparent style={{ height: "100%", borderRadius: 4 }}>
+          {/*Card Header container*/}
           <TouchableOpacity onPress={this.toggle.bind(this)}>
             <CardItem
-              style={styles.titleContainer}
+              style={styles.cardHeaderContainer}
               onLayout={this._setMinHeight.bind(this)}
             >
-              <FontAwesome name={this.state.icon} size={16} color="#7a7a7a" />
-              <Text style={styles.title}>{this.state.title}</Text>
-              {this.state.info ? (
-                <Text style={{ fontWeight: "bold" }}>{this.state.info}</Text>
-              ) : null}
+              {/*Title container*/}
+              <View style={styles.titleContainer}>
+                <FontAwesome name={this.state.icon} size={16} color="#7a7a7a" />
+                <Text style={styles.title}>{this.state.title}</Text>
+                {this.state.info && !this.state.expanded ? (
+                  <Text style={{ fontWeight: "bold" }}>{this.state.info}</Text>
+                ) : null}
+              </View>
+
+              {/*Alerts container*/}
+              <View style={styles.alertContainer}>
+                {React.Children.map(this.props.children, (child, i) => {
+                  // Ignore the second child
+                  if (i == 0) return;
+                  return child;
+                })}
+                <Text style={{ flex: 1 }} />
+              </View>
             </CardItem>
           </TouchableOpacity>
 
+          {/*Card Body*/}
           <CardItem
             style={styles.body}
             onLayout={this._setMaxHeight.bind(this)}
           >
-            {this.props.children}
+            {React.Children.map(this.props.children, (child, i) => {
+              // Ignore the first child
+              if (i > 0) return;
+              return child;
+            })}
           </CardItem>
         </Card>
       </Animated.View>
@@ -120,14 +120,21 @@ var styles = StyleSheet.create({
     backgroundColor: "transparent",
     margin: 2
   },
+  cardHeaderContainer: {
+    flexDirection: "column"
+  },
   titleContainer: {
     flexDirection: "row",
+    padding: 5,
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4
   },
+  alertContainer: {
+    flexDirection: "row"
+  },
   title: {
     flex: 1,
-    padding: 10,
+    marginLeft: 10,
     color: "#2a2f43",
     fontWeight: "bold"
   },

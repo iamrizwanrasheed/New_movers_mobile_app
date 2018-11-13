@@ -258,47 +258,57 @@ export const recalculateAllCosts = (
   };
 };
 
-export const calculateTotalCost = money => {
+export const calculateTotalCost = (money, move) => {
   console.log("money", money);
   let totalCost = 0;
-  if (money.move_cost) {
+  if (money.move_cost && money.move_cost != "") {
     totalCost += parseFloat(money.move_cost.move_cost);
   }
   console.log("total cost after move cost", totalCost);
-  if (money.discount) {
-    totalCost -= parseFloat(money.discount.discount || 0);
-    totalCost -= parseFloat(money.discount.discount2 || 0);
-    totalCost -= parseFloat(money.discount.discount3 || 0);
+  if (move.discount_selected) {
+    totalCost -= parseFloat(
+      money.discount.discount != "" ? money.discount.discount : 0
+    );
+  }
+  if (move.discount2_selected) {
+    totalCost -= parseFloat(
+      money.discount.discount2 != "" ? money.discount.discount2 : 0
+    );
+  }
+  if (move.discount3_selected) {
+    totalCost -= parseFloat(
+      money.discount.discount3 != "" ? money.discount.discount3 : 0
+    );
   }
   console.log("total cost after discounts", totalCost);
-  if (money.packing_supplies.total_packing != "") {
+  if (move.packing_selected && money.packing_supplies.total_packing != "") {
     totalCost += parseFloat(money.packing_supplies.total_packing);
   }
   console.log("total cost after packing", totalCost);
-  if (money.other_cost.other_cost != 0) {
+  if (move.other_cost_selected && money.other_cost.other_cost != 0) {
     totalCost += parseFloat(money.other_cost.other_cost);
   }
   console.log("total cost after other cost", totalCost);
-  if (money.surcharge.surcharge != 0) {
+  if (move.surchage_selected && money.surcharge.surcharge != 0) {
     totalCost += parseFloat(money.surcharge.surcharge);
   }
   console.log("total cost after surcharge", totalCost);
-  if (money.fuel.fuel_cost != 0) {
+  if (move.fuel_cost_selected && money.fuel.fuel_cost != 0) {
     totalCost += parseFloat(money.fuel.fuel_cost);
   }
   console.log("total cost after fuel", totalCost);
-  if (money.insurance.insurance_cost != 0) {
+  if (move.insurance_selected && money.insurance.insurance_cost != 0) {
     totalCost += parseFloat(money.insurance.insurance_cost);
   }
   console.log("total cost after insurance", totalCost);
-  if (money.ferries.ferry_cost != 0) {
+  if (move.ferries_selected && money.ferries.ferry_cost != 0) {
     totalCost + parseFloat(money.ferries.ferry_cost);
   }
   console.log("total cost after ferries cost", totalCost);
   return totalCost;
 };
 
-export const calculateTaxes = (taxes, where, money) => {
+export const calculateTaxes = (taxes, where, money, move) => {
   let taxCost = 0;
   taxes.forEach(province => {
     let whereProvince = where.location_to.province;
@@ -308,13 +318,15 @@ export const calculateTaxes = (taxes, where, money) => {
       console.log("where provine", whereProvince);
       let taxType = province.tax_type;
       console.log("tax type:", taxType);
-      let gstHstPercent = province.gst_hst_percent;
-      let pstPercent = province.pst_percent;
+      let gstHstPercent =
+        province.gst_hst_percent != "" ? province.gst_hst_percent : 0;
+      let pstPercent = province.pst_percent != "" ? province.pst_percent : 0;
       console.log(gstHstPercent, pstPercent);
       console.log("taxCost ");
       //If PST calculate percentage by packing supplies
       if (
         (taxType == "PST" || taxType == "GST + PST") &&
+        move.packing_selected &&
         money.packing_supplies.total_packing != ""
       ) {
         taxCost += (money.packing_supplies.total_packing * pstPercent) / 100;
@@ -323,7 +335,7 @@ export const calculateTaxes = (taxes, where, money) => {
         console.log("taxCost after PST");
       }
 
-      let totalCost = calculateTotalCost(money);
+      let totalCost = calculateTotalCost(money, move);
       //If these types then incremnet the taxtCost with these values
       if (taxType == "GST" || taxType == "GST + PST" || taxType == "HST") {
         taxCost += (totalCost * gstHstPercent) / 100;

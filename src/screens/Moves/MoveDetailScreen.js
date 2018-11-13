@@ -12,7 +12,7 @@ import {
   KeyboardAvoidingView,
   ActivityIndicator
 } from "react-native";
-import { Text, Fab, Container, View } from "native-base";
+import { Text, Fab, Container, Badge } from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
 import MoneySection from "../../components/Money/MoneySection";
@@ -51,9 +51,13 @@ export default class MoveDetailScreen extends React.Component {
       let totalTaxes = calculateTaxes(
         nextProps.move.data.province_taxes,
         nextProps.move.data.where,
-        nextProps.move.data.money
+        nextProps.move.data.money,
+        nextProps.move.data.move
       );
-      let totalCost = calculateTotalCost(nextProps.move.data.money);
+      let totalCost = calculateTotalCost(
+        nextProps.move.data.money,
+        nextProps.move.data.move
+      );
       let totalCostWithTaxes = parseFloat(
         totalCost + (totalTaxes != "" ? totalTaxes : 0)
       );
@@ -393,7 +397,8 @@ export default class MoveDetailScreen extends React.Component {
 
       //Fuel cost recalculation only when the type is $/Km
       if (this.props.move.data.money.fuel.fuel_type === "$/Km") {
-        newFuelcost = parseFloat(value) * this.props.move.data.money.fuel.amount;
+        newFuelcost =
+          parseFloat(value) * this.props.move.data.money.fuel.amount;
       }
 
       if (this.timeout) clearTimeout(this.timeout);
@@ -614,6 +619,65 @@ export default class MoveDetailScreen extends React.Component {
     }
   };
 
+  renderBadge(item, importance) {
+    if (importance === "text_danger") {
+      return (
+        <Badge danger style={{ scaleX: 0.8, scaleY: 0.8 }}>
+          <Text>{item}</Text>
+        </Badge>
+      );
+    } else if (importance === "text_warning") {
+      return (
+        <Badge warning style={{ scaleX: 0.8, scaleY: 0.8 }}>
+          <Text>{item}</Text>
+        </Badge>
+      );
+    } else {
+      return (
+        <Badge info style={{ scaleX: 0.8, scaleY: 0.8 }}>
+          <Text>{item}</Text>
+        </Badge>
+      );
+    }
+  }
+
+  renderAlerts = (section, data) => {
+    if (section === "who") {
+      let item = data.move_type_alert;
+      let importance = data.move_type_alert_importance;
+      console.log("who section alerts");
+      console.log("item", item);
+      console.log("importance", importance);
+      if (item != "" && importance != "") {
+        return this.renderBadge(item, importance);
+      }
+    } else if (section === "what") {
+      let item = data.cargo_alert_id;
+      let importance = data.cargo_alert_importance;
+      if (item != "" && importance != "") {
+        return this.renderBadge(item, importance);
+      }
+    } else if (section === "where") {
+      let item = data.access_alert_id;
+      let importance = data.access_alert_importance;
+      if (item != "" && importance != "") {
+        return this.renderBadge(item, importance);
+      }
+    } else if (section === "when") {
+      let item = data.details.time_alert_id;
+      let importance = data.details.time_alert_importance;
+      if (item != "" && importance != "") {
+        return this.renderBadge(item, importance);
+      }
+    } else if (section === "how") {
+      let item = data.truck.equipment_alert_id;
+      let importance = data.truck.equipment_alert_importance;
+      if (item != "" && importance != "") {
+        return this.renderBadge(item, importance);
+      }
+    }
+  };
+
   // alert Cancel click event
   onPressCancel = action => {
     switch (action) {
@@ -669,6 +733,7 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <WhoSection who={move.data.who} />
+                  {this.renderAlerts("who", move.data.who)}
                 </ExpandableCard>
               ) : null}
 
@@ -684,6 +749,7 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <WhatSection what={move.data.what} />
+                  {this.renderAlerts("what", move.data.what)}
                 </ExpandableCard>
               ) : null}
 
@@ -699,6 +765,8 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <WhereSection where={move.data.where} />
+                  {this.renderAlerts("where", move.data.where.location_from)}
+                  {this.renderAlerts("where", move.data.where.location_to)}
                 </ExpandableCard>
               ) : null}
 
@@ -710,6 +778,7 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <WhenSection when={move.data.when} />
+                  {this.renderAlerts("when", move.data.when)}
                 </ExpandableCard>
               ) : null}
 
@@ -725,6 +794,7 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <HowSection how={move.data.how} />
+                  {this.renderAlerts("how", move.data.how)}
                 </ExpandableCard>
               ) : null}
 
