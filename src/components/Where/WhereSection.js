@@ -1,43 +1,13 @@
 import React from "react";
-import { StyleSheet } from "react-native";
-import { View, Text, Body, Button } from "native-base";
-import getDirections from "react-native-google-maps-directions";
-import Geocoder from "react-native-geocoding";
-import openMap from "react-native-open-maps";
-import { GOOGLE_API_KEY } from "../../constants/Api";
+import { StyleSheet, Linking } from "react-native";
+import { View, Text, Button } from "native-base";
 
 export default class WhereSection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      where: props.where,
-      fromLocation: null,
-      toLocation: null
+      where: props.where
     };
-  }
-
-  async componentDidMount() {
-    Geocoder.init(GOOGLE_API_KEY);
-    let fromFullAddress = `${this.state.where.location_from.street}, 
-      ${this.state.where.location_from.city}, 
-      ${this.state.where.location_from.province}`;
-
-    let toFullAddress = `${this.state.where.location_to.street}, 
-      ${this.state.where.location_to.city}, 
-      ${this.state.where.location_to.province}`;
-
-    let fromLocation = await this.getLocation(fromFullAddress);
-    console.log("from location", fromLocation);
-    this.setState({ fromFullAddress, fromLocation });
-    let toLocation = await this.getLocation(toFullAddress);
-    console.log("to location", toLocation);
-    this.setState({ toFullAddress, toLocation });
-  }
-
-  getLocation(address) {
-    return Geocoder.from(address)
-      .then(json => json.results[0].geometry.location)
-      .catch(error => console.warn(error));
   }
 
   componentWillReceiveProps(nextProps) {
@@ -48,43 +18,60 @@ export default class WhereSection extends React.Component {
     }
   }
 
-  handleGetDirections = () => {
-    let fromLocation = this.state.fromLocation;
-    let toLocation = this.state.toLocation;
-    if (fromLocation && toLocation) {
-      let source = { latitude: fromLocation.lat, longitude: fromLocation.lng };
-      let destination = { latitude: toLocation.lat, longitude: toLocation.lng };
-      const data = {
-        source: source,
-        destination: destination,
-        params: [
-          {
-            key: "travelmode",
-            value: "driving" // may be "walking", "bicycling" or "transit" as well
-          },
-          {
-            key: "dir_action",
-            value: "navigate" // this instantly initializes navigation using the given travel mode
-          }
-        ]
-      };
-      getDirections(data);
+  openMaps = type => {
+    let srcStreetNumber;
+    let srcCity;
+    let srcProvince;
+    let destStreetNumber;
+    let destCity;
+    let destProvince;
+
+    switch (type) {
+      case "from_to":
+        srcStreetNumber = this.state.where.location_from.street;
+        srcCity = this.state.where.location_from.city;
+        srcProvince = this.state.where.location_from.province;
+
+        destStreetNumber = this.state.where.location_to.street;
+        destCity = this.state.where.location_to.city;
+        destProvince = this.state.where.location_to.province;
+        if (
+          srcStreetNumber &&
+          srcCity &&
+          srcProvince &&
+          destStreetNumber &&
+          destCity &&
+          destProvince
+        ) {
+          Linking.openURL(
+            `https://www.google.com/maps/dir/?api=1&origin=${srcStreetNumber}+${srcCity}%2c+${srcProvince}&destination=${destStreetNumber}+${destCity}%2c+${destProvince}`
+          );
+        }
+        break;
+      case "start":
+        srcStreetNumber = this.state.where.location_from.street;
+        srcCity = this.state.where.location_from.city;
+        srcProvince = this.state.where.location_from.province;
+        if (srcStreetNumber && srcCity && srcProvince) {
+          Linking.openURL(
+            `https://www.google.com/maps/dir/?api=1&origin=&destination=${srcStreetNumber}+${srcCity}%2c+${srcProvince}`
+          );
+        }
+        break;
+      case "stop":
+        destStreetNumber = this.state.where.location_to.street;
+        destCity = this.state.where.location_to.city;
+        destProvince = this.state.where.location_to.province;
+        if (destStreetNumber && destCity && destProvince) {
+          Linking.openURL(
+            `https://www.google.com/maps/dir/?api=1&origin=&destination=${destStreetNumber}+${destCity}%2c+${destProvince}`
+          );
+        }
+        break;
+      default:
+        break;
     }
   };
-
-  handleStartAddress() {
-    let fromLocation = this.state.fromLocation;
-    if (fromLocation) {
-      openMap({ latitude: fromLocation.lat, longitude: fromLocation.lng });
-    }
-  }
-
-  handleStopAddress() {
-    let toLocation = this.state.toLocation;
-    if (toLocation) {
-      openMap({ latitude: toLocation.lat, longitude: toLocation.lng });
-    }
-  }
 
   render() {
     const { where } = this.state;
@@ -240,7 +227,7 @@ export default class WhereSection extends React.Component {
               borderRadius: 100,
               backgroundColor: "#4285f4"
             }}
-            onPress={this.handleStartAddress.bind(this)}
+            onPress={this.openMaps.bind(this, "start")}
           >
             <Text style={{ fontSize: 8 }}>Start Address</Text>
           </Button>
@@ -252,7 +239,7 @@ export default class WhereSection extends React.Component {
               borderRadius: 100,
               backgroundColor: "#4285f4"
             }}
-            onPress={this.handleStopAddress.bind(this)}
+            onPress={this.openMaps.bind(this, "stop")}
           >
             <Text style={{ fontSize: 8 }}>Stop Address</Text>
           </Button>
@@ -264,7 +251,7 @@ export default class WhereSection extends React.Component {
               borderRadius: 100,
               backgroundColor: "#4285f4"
             }}
-            onPress={this.handleGetDirections.bind(this)}
+            onPress={this.openMaps.bind(this, "from_to")}
           >
             <Text style={{ fontSize: 8 }}>Trip</Text>
           </Button>
