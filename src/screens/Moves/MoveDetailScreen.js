@@ -61,14 +61,19 @@ export default class MoveDetailScreen extends React.Component {
       let totalCostWithTaxes = parseFloat(
         totalCost + (totalTaxes != "" ? totalTaxes : 0)
       );
+      console.log("total cost with taxes", totalCostWithTaxes);
+      console.log("payment", nextProps.move.data.move.payment);
+      console.log("deposit", nextProps.move.data.move.deposit);
       let balanceDue =
         totalCostWithTaxes -
         parseFloat(
+          nextProps.move.data.move.payment &&
           nextProps.move.data.move.payment != ""
             ? nextProps.move.data.move.payment
             : 0
         ) -
         parseFloat(
+          nextProps.move.data.move.deposit &&
           nextProps.move.data.move.deposit != ""
             ? nextProps.move.data.move.deposit
             : 0
