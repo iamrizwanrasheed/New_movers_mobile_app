@@ -5,6 +5,9 @@
       "image": "./src/images/splash.png"
     },
     "slug": "movers_mobile",
-    "name": "movers_mobile"
+    "name": "movers_mobile",
+    "android": {
+      "package": "com.oomovers.mymoves"
+    }
   }
 }

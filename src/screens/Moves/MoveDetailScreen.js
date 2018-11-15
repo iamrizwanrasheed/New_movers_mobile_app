@@ -12,7 +12,7 @@ import {
   KeyboardAvoidingView,
   ActivityIndicator
 } from "react-native";
-import { Text, Fab, Container, Badge } from "native-base";
+import { Text, View, Fab, Container, Badge } from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
 import MoneySection from "../../components/Money/MoneySection";
@@ -61,9 +61,6 @@ export default class MoveDetailScreen extends React.Component {
       let totalCostWithTaxes = parseFloat(
         totalCost + (totalTaxes != "" ? totalTaxes : 0)
       );
-      console.log("total cost with taxes", totalCostWithTaxes);
-      console.log("payment", nextProps.move.data.move.payment);
-      console.log("deposit", nextProps.move.data.move.deposit);
       let balanceDue =
         totalCostWithTaxes -
         parseFloat(
@@ -279,8 +276,6 @@ export default class MoveDetailScreen extends React.Component {
     if (type == "packing_amount") {
       value = value.replace("$", "");
       value = value ? value : 0;
-      console.log("value", value);
-
       let fieldsToUpdate = [
         {
           fieldId: `packing[${this.props.move.data.money.move_cost.id}][other]`,
@@ -324,7 +319,6 @@ export default class MoveDetailScreen extends React.Component {
     if (type == "other_cost_amount") {
       value = value.replace("$", "");
       value = value ? value : 0;
-      console.log("other cost amount", value);
       let fieldsToUpdate = [
         {
           fieldId: `other_cost[${
@@ -627,20 +621,26 @@ export default class MoveDetailScreen extends React.Component {
   renderBadge(item, importance) {
     if (importance === "text_danger") {
       return (
-        <Badge danger style={{ scaleX: 0.8, scaleY: 0.8 }}>
-          <Text>{item}</Text>
+        <Badge danger style={styles.badgeContainer}>
+          <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
     } else if (importance === "text_warning") {
       return (
-        <Badge warning style={{ scaleX: 0.8, scaleY: 0.8 }}>
-          <Text>{item}</Text>
+        <Badge warning style={styles.badgeContainer}>
+          <Text style={styles.badgeText}>{item}</Text>
+        </Badge>
+      );
+    } else if (importance === "text_info") {
+      return (
+        <Badge success style={styles.badgeContainer}>
+          <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
     } else {
       return (
-        <Badge info style={{ scaleX: 0.8, scaleY: 0.8 }}>
-          <Text>{item}</Text>
+        <Badge style={[styles.badgeContainer, { backgroundColor: "#7a7a7a" }]}>
+          <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
     }
@@ -650,34 +650,31 @@ export default class MoveDetailScreen extends React.Component {
     if (section === "who") {
       let item = data.move_type_alert;
       let importance = data.move_type_alert_importance;
-      console.log("who section alerts");
-      console.log("item", item);
-      console.log("importance", importance);
-      if (item != "" && importance != "") {
+      if (item != "") {
         return this.renderBadge(item, importance);
       }
     } else if (section === "what") {
       let item = data.cargo_alert_id;
       let importance = data.cargo_alert_importance;
-      if (item != "" && importance != "") {
+      if (item != "") {
         return this.renderBadge(item, importance);
       }
     } else if (section === "where") {
       let item = data.access_alert_id;
       let importance = data.access_alert_importance;
-      if (item != "" && importance != "") {
+      if (item != "") {
         return this.renderBadge(item, importance);
       }
     } else if (section === "when") {
       let item = data.details.time_alert_id;
       let importance = data.details.time_alert_importance;
-      if (item != "" && importance != "") {
+      if (item != "") {
         return this.renderBadge(item, importance);
       }
     } else if (section === "how") {
       let item = data.truck.equipment_alert_id;
       let importance = data.truck.equipment_alert_importance;
-      if (item != "" && importance != "") {
+      if (item != "") {
         return this.renderBadge(item, importance);
       }
     }
@@ -794,7 +791,9 @@ export default class MoveDetailScreen extends React.Component {
                   info={
                     move.data.how.truck.truck.description +
                     " | " +
-                    move.data.how.truck.user.name
+                    (move.data.how.truck.user
+                      ? move.data.how.truck.user.name
+                      : "")
                   }
                   move={move.data.move}
                 >
@@ -822,6 +821,9 @@ export default class MoveDetailScreen extends React.Component {
                   />
                 </ExpandableCard>
               ) : null}
+
+              {/*Empty space to prevent overlap FAB button with the last card*/}
+              <View style={{ height: 100 }} />
             </ScrollView>
           )}
         </KeyboardAvoidingView>
@@ -895,6 +897,12 @@ var styles = StyleSheet.create({
     paddingLeft: 16,
     paddingRight: 16
   },
+  badgeContainer: {
+    marginRight: 8,
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  badgeText: { fontSize: 10 },
   label: {
     fontSize: 13,
     fontWeight: "100",
