@@ -12,7 +12,12 @@ export const Discount = props => {
         paddingTop: 10
       }}
     >
-      <View style={{ flexDirection: "row" }}>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "baseline"
+        }}
+      >
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>Discount</Text>
         <Text style={{ fontSize: 11, color: "gray", marginLeft: 5 }}>
           {amount}

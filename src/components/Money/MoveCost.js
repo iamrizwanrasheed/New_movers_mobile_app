@@ -5,7 +5,7 @@ import { getSymbol } from "../../utils/helperFunction";
 export const MoveCost = props => {
   return (
     <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-      <View style={{ flexDirection: "row" }}>
+      <View style={{ flexDirection: "row", alignItems: "baseline" }}>
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>Move cost</Text>
         <Text style={{ fontSize: 11, color: "gray", marginLeft: 5 }}>
           ${props.money.move_cost.hourly_rate}/

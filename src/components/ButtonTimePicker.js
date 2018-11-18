@@ -41,8 +41,14 @@ export default class ButtonTimePicker extends React.Component {
     } = this.state;
     return (
       <View>
-        <Button bordered dark onPress={this._showDateTimePicker}>
-          <Text>{timePickerValue ? timePickerValue : title}</Text>
+        <Button
+          bordered
+          onPress={this._showDateTimePicker}
+          style={{ borderColor: "#bdbdbd" }}
+        >
+          <Text style={{ color: "black" }}>
+            {timePickerValue ? timePickerValue : title}
+          </Text>
         </Button>
         <DateTimePicker
           mode="time"

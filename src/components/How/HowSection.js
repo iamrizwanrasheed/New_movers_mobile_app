@@ -30,7 +30,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Truck</Text>
-            <Text>{how.truck.truck.description}</Text>
+            <Text style={styles.text}>{how.truck.truck.description}</Text>
           </View>
         ) : null}
 
@@ -43,7 +43,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Truck Size</Text>
-            <Text>{how.truck.truck.size}</Text>
+            <Text style={styles.text}>{how.truck.truck.size}</Text>
           </View>
         ) : null}
 
@@ -56,7 +56,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Notes</Text>
-            <Text>{how.equipment_note}</Text>
+            <Text style={styles.text}>{how.equipment_note}</Text>
           </View>
         ) : null}
 
@@ -69,7 +69,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Movers</Text>
-            <Text>{how.truck.number_man_id}</Text>
+            <Text style={styles.text}>{how.truck.number_man_id}</Text>
           </View>
         ) : null}
 
@@ -82,7 +82,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Driver</Text>
-            <Text>{how.truck.user.name}</Text>
+            <Text style={styles.text}>{how.truck.user.name}</Text>
           </View>
         ) : null}
 
@@ -95,7 +95,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Helper 1</Text>
-            <Text>{how.truck.mover2.name}</Text>
+            <Text style={styles.text}>{how.truck.mover2.name}</Text>
           </View>
         ) : null}
 
@@ -108,7 +108,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Helper 2</Text>
-            <Text>{how.truck.mover3.name}</Text>
+            <Text style={styles.text}>{how.truck.mover3.name}</Text>
           </View>
         ) : null}
 
@@ -121,7 +121,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Helper 3</Text>
-            <Text>{how.truck.mover4.name}</Text>
+            <Text style={styles.text}>{how.truck.mover4.name}</Text>
           </View>
         ) : null}
 
@@ -134,7 +134,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Helper 4</Text>
-            <Text>{how.truck.mover5.name}</Text>
+            <Text style={styles.text}>{how.truck.mover5.name}</Text>
           </View>
         ) : null}
 
@@ -147,7 +147,7 @@ export default class HowSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Helper 5</Text>
-            <Text>{how.truck.mover6.name}</Text>
+            <Text style={styles.text}>{how.truck.mover6.name}</Text>
           </View>
         ) : null}
       </View>
@@ -157,6 +157,11 @@ export default class HowSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
+    flex: 1,
     color: "gray"
+  },
+  text: {
+    flex: 2,
+    textAlign: "right"
   }
 });

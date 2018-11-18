@@ -30,7 +30,7 @@ export default class WhenSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Estimation time</Text>
-            <Text>{when.details.estimation_time}</Text>
+            <Text style={styles.text}>{when.details.estimation_time}</Text>
           </View>
         ) : null}
 
@@ -43,7 +43,7 @@ export default class WhenSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Date and Time</Text>
-            <Text>
+            <Text style={styles.text}>
               {when.date} {when.time}
             </Text>
           </View>
@@ -58,7 +58,7 @@ export default class WhenSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Range</Text>
-            <Text>{when.details.time_range}</Text>
+            <Text style={styles.text}>{when.details.time_range}</Text>
           </View>
         ) : null}
 
@@ -71,7 +71,7 @@ export default class WhenSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Notes</Text>
-            <Text>{when.note}</Text>
+            <Text style={styles.text}>{when.note}</Text>
           </View>
         ) : null}
       </View>
@@ -81,6 +81,11 @@ export default class WhenSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
+    flex: 1,
     color: "gray"
+  },
+  text: {
+    flex: 2,
+    textAlign: "right"
   }
 });

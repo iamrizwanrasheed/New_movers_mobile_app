@@ -88,7 +88,7 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Address</Text>
-            <Text>
+            <Text style={styles.text}>
               #{where.location_from.no} {where.location_from.street}{" "}
               {where.location_from.apartment} {where.location_from.building}
             </Text>
@@ -104,7 +104,7 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Location</Text>
-            <Text>
+            <Text style={styles.text}>
               {where.location_from.city} {where.location_from.locale}{" "}
               {where.location_from.province}
             </Text>
@@ -120,7 +120,7 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Entry Code</Text>
-            <Text>{where.location_from.entry_number}</Text>
+            <Text style={styles.text}>{where.location_from.entry_number}</Text>
           </View>
         ) : null}
 
@@ -133,7 +133,9 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Access Details</Text>
-            <Text>{where.location_from.access_details}</Text>
+            <Text style={styles.text}>
+              {where.location_from.access_details}
+            </Text>
           </View>
         ) : null}
 
@@ -148,7 +150,7 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Address</Text>
-            <Text>
+            <Text style={styles.text}>
               #{where.location_to.no} {where.location_to.street}{" "}
               {where.location_to.apartment} {where.location_to.building}
             </Text>
@@ -164,7 +166,7 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Location</Text>
-            <Text>
+            <Text style={styles.text}>
               {where.location_to.city} {where.location_to.locale}{" "}
               {where.location_to.province}
             </Text>
@@ -180,7 +182,7 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Entry Code</Text>
-            <Text>{where.location_to.entry_number}</Text>
+            <Text style={styles.text}>{where.location_to.entry_number}</Text>
           </View>
         ) : null}
 
@@ -193,7 +195,7 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Access Details</Text>
-            <Text>{where.location_to.access_details}</Text>
+            <Text style={styles.text}>{where.location_to.access_details}</Text>
           </View>
         ) : null}
 
@@ -206,7 +208,7 @@ export default class WhereSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Notes</Text>
-            <Text>{where.location_notes}</Text>
+            <Text style={styles.text}>{where.location_notes}</Text>
           </View>
         ) : null}
 
@@ -263,6 +265,11 @@ export default class WhereSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
+    flex: 1,
     color: "gray"
+  },
+  text: {
+    flex: 2,
+    textAlign: "right"
   }
 });

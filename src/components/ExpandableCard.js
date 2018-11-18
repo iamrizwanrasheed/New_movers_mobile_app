@@ -118,14 +118,15 @@ export default class ExpandableCard extends React.Component {
 var styles = StyleSheet.create({
   container: {
     backgroundColor: "transparent",
-    margin: 2
   },
   cardHeaderContainer: {
-    flexDirection: "column"
+    flexDirection: "column",
   },
   titleContainer: {
     flexDirection: "row",
-    padding: 5,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 3,
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4
   },

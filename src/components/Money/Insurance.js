@@ -10,7 +10,7 @@ export const Insurance = props => {
         paddingTop: 5
       }}
     >
-      <View style={{ flexDirection: "row" }}>
+      <View style={{ flexDirection: "row", alignItems: "baseline" }}>
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>Insurance</Text>
         <Text style={{ fontSize: 11, color: "gray", marginLeft: 5 }}>
           {props.money.insurance.amount}

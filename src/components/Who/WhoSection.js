@@ -31,7 +31,7 @@ export default class WhoSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Customer Name</Text>
-            <Text>{who.name}</Text>
+            <Text style={styles.text}>{who.name}</Text>
           </View>
         ) : null}
 
@@ -44,7 +44,7 @@ export default class WhoSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Home Phone</Text>
-            <Text>{who.home_phone}</Text>
+            <Text style={styles.text}>{who.home_phone}</Text>
           </View>
         ) : null}
 
@@ -57,7 +57,7 @@ export default class WhoSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Cell Phone</Text>
-            <Text>{who.cell_phone}</Text>
+            <Text style={styles.text}>{who.cell_phone}</Text>
           </View>
         ) : null}
 
@@ -70,7 +70,7 @@ export default class WhoSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Work Phone</Text>
-            <Text>{who.work_phone}</Text>
+            <Text style={styles.text}>{who.work_phone}</Text>
           </View>
         ) : null}
 
@@ -83,7 +83,7 @@ export default class WhoSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Email</Text>
-            <Text>{who.email}</Text>
+            <Text style={styles.text}>{who.email}</Text>
           </View>
         ) : null}
 
@@ -96,7 +96,7 @@ export default class WhoSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Move Type</Text>
-            <Text>{who.move_type}</Text>
+            <Text style={styles.text}>{who.move_type}</Text>
           </View>
         ) : null}
       </View>
@@ -106,6 +106,11 @@ export default class WhoSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
+    flex: 1,
     color: "gray"
+  },
+  text: {
+    flex: 2,
+    textAlign: "right"
   }
 });

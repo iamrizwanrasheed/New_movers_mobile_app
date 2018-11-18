@@ -757,7 +757,7 @@ export default class MoveDetailScreen extends React.Component {
 
               {move.data.where ? (
                 <ExpandableCard
-                  title="Where - TODO"
+                  title="Where"
                   icon="location-arrow"
                   info={
                     move.data.where.location_from.locale +

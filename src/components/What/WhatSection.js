@@ -30,7 +30,7 @@ export default class WhatSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Cargo Type</Text>
-            <Text>{what.cargo_type}</Text>
+            <Text style={styles.text}>{what.cargo_type}</Text>
           </View>
         ) : null}
 
@@ -43,7 +43,7 @@ export default class WhatSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Descriptor</Text>
-            <Text>{what.descriptor}</Text>
+            <Text style={styles.text}>{what.descriptor}</Text>
           </View>
         ) : null}
 
@@ -56,7 +56,7 @@ export default class WhatSection extends React.Component {
             }}
           >
             <Text style={styles.label}>#Rooms</Text>
-            <Text>{what.cargo_room}</Text>
+            <Text style={styles.text}>{what.cargo_room}</Text>
           </View>
         ) : null}
 
@@ -69,7 +69,7 @@ export default class WhatSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Weight</Text>
-            <Text>{what.cargo_weight}</Text>
+            <Text style={styles.text}>{what.cargo_weight}</Text>
           </View>
         ) : null}
 
@@ -82,7 +82,7 @@ export default class WhatSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Volume</Text>
-            <Text>{what.cargo_cubic}</Text>
+            <Text style={styles.text}>{what.cargo_cubic}</Text>
           </View>
         ) : null}
 
@@ -95,7 +95,7 @@ export default class WhatSection extends React.Component {
             }}
           >
             <Text style={styles.label}>Notes</Text>
-            <Text>{what.cargo_note}</Text>
+            <Text style={styles.text}>{what.cargo_note}</Text>
           </View>
         ) : null}
       </View>
@@ -105,6 +105,11 @@ export default class WhatSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
+    flex: 1,
     color: "gray"
+  },
+  text: {
+    flex: 2,
+    textAlign: "right",
   }
 });
