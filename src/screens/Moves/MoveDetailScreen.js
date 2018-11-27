@@ -12,7 +12,17 @@ import {
   KeyboardAvoidingView,
   ActivityIndicator
 } from "react-native";
-import { Text, View, Fab, Container, Badge } from "native-base";
+import {
+  Text,
+  View,
+  Fab,
+  Container,
+  Badge,
+  ListItem,
+  CheckBox,
+  Body,
+  Button
+} from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
 import MoneySection from "../../components/Money/MoneySection";
@@ -24,12 +34,16 @@ import HowSection from "../../components/How/HowSection";
 import ExpandableCard from "../../components/ExpandableCard";
 import FabTimePicker from "../../components/FabTimePicker";
 import Spinner from "react-native-loading-spinner-overlay";
+import Modal from "react-native-modal";
 
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       alert: null,
+      isStopMove: false,
+      payNow: false,
+      reviewRequest: false,
       totalTaxes: 0,
       totalCost: 0,
       balanceDue: 0
@@ -180,9 +194,10 @@ export default class MoveDetailScreen extends React.Component {
         this.moveHandleClick(time, "start", alertTitle, alertContent);
         break;
       case "stop":
-        alertTitle = "Stop this move?";
-        alertContent = "A stop time will be recorded on the move contract.";
-        this.moveHandleClick(time, "stop", alertTitle, alertContent);
+        this.openStopModal(time);
+        // alertTitle = "Stop this move?";
+        // alertContent = "A stop time will be recorded on the move contract.";
+        // this.moveHandleClick(time, "stop", alertTitle, alertContent);
         break;
       case "break":
         alertTitle = "Update break time for this move?";
@@ -552,6 +567,7 @@ export default class MoveDetailScreen extends React.Component {
         );
         break;
       case "stop":
+        console.log("stop on press ok");
         time = `${(date.getHours() < 10 ? "0" : "") +
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
@@ -691,6 +707,67 @@ export default class MoveDetailScreen extends React.Component {
         return;
     }
   };
+
+  onCheck(option) {
+    if (option == "payNow") {
+      this.setState({ payNow: !this.state.payNow });
+    }
+    if (option == "reviewRequest") {
+      this.setState({ reviewRequest: !this.state.reviewRequest });
+    }
+  }
+
+  openStopModal(date) {
+    this.setState({ isStopMove: true, stopMoveTime: date });
+  }
+
+  closeModal() {
+    this.setState({ isStopMove: false });
+  }
+
+  acceptStopModal() {
+    this.onPressOk("stop", this.state.stopMoveTime);
+    this.closeModal();
+  }
+
+  renderStopMoveModal = () => (
+    <View style={{ flex: 1, padding: 5 }}>
+      <Text>Stop this move?</Text>
+      <ListItem onPress={this.onCheck.bind(this, "payNow")}>
+        <CheckBox checked={this.state.payNow} />
+        <Body>
+          <Text>Pay now!</Text>
+        </Body>
+      </ListItem>
+      <ListItem onPress={this.onCheck.bind(this, "reviewRequest")}>
+        <CheckBox checked={this.state.reviewRequest} />
+        <Body>
+          <Text>Send review request</Text>
+        </Body>
+      </ListItem>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-around",
+          position: "absolute",
+          padding: 10,
+          left: 0,
+          right: 0,
+          bottom: 0
+        }}
+      >
+        <Button
+          style={{ height: 30 }}
+          onPress={this.acceptStopModal.bind(this)}
+        >
+          <Text style={{ fontSize: 13 }}>Accept</Text>
+        </Button>
+        <Button style={{ height: 30 }} onPress={this.closeModal.bind(this)}>
+          <Text style={{ fontSize: 13 }}>Cancel</Text>
+        </Button>
+      </View>
+    </View>
+  );
 
   render = () => {
     const { move, updateCostsSelected } = this.props;
@@ -861,6 +938,9 @@ export default class MoveDetailScreen extends React.Component {
           textContent={"Updating costs..."}
           textStyle={styles.spinnerTextStyle}
         />
+        <Modal isVisible={this.state.isStopMove} style={styles.modal}>
+          {this.renderStopMoveModal()}
+        </Modal>
       </Container>
     );
   };
@@ -871,6 +951,14 @@ var styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f4f7f9",
     padding: 5
+  },
+  modal: {
+    backgroundColor: "white",
+    alignSelf: "center",
+    flex: 1,
+    margin: 200, // This is the important style you need to set
+    height: 200,
+    width: 200
   },
   row: {
     // flex: 1,

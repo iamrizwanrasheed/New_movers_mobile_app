@@ -56,7 +56,7 @@ exports[`<Packing /> Snapshot render the component 1`] = `
       }
     >
       <Styled(Input)
-        defaultValue={false}
+        defaultValue=""
         onChange={[Function]}
         placeholder="Description"
         placeholderTextColor="gray"
@@ -71,7 +71,7 @@ exports[`<Packing /> Snapshot render the component 1`] = `
       }
     >
       <Styled(Input)
-        defaultValue="$true"
+        defaultValue="$0"
         onChange={[Function]}
         placeholder="Amount"
         placeholderTextColor="gray"

@@ -13,6 +13,7 @@ exports[`<Payment /> Snapshot render the component 1`] = `
   <Styled(ViewNB)
     style={
       Object {
+        "alignItems": "baseline",
         "flexDirection": "row",
       }
     }
@@ -38,7 +39,6 @@ exports[`<Payment /> Snapshot render the component 1`] = `
     >
       Deposit: $
        - Due: $
-      0
     </Styled(Text)>
   </Styled(ViewNB)>
 </Styled(ViewNB)>

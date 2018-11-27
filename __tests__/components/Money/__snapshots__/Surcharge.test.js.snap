@@ -46,64 +46,20 @@ exports[`<Surcharge /> Snapshot render the component 1`] = `
       }
     }
   >
-    <Styled(ViewNB)
+    <Styled(Item)
+      regular={true}
       style={
         Object {
           "flex": 2,
-          "flexDirection": "row",
-          "justifyContent": "space-around",
-          "marginTop": 15,
         }
       }
     >
-      <Styled(CheckBox) />
-      <Styled(Text)
-        style={
-          Object {
-            "marginLeft": 20,
-          }
-        }
-      >
-        GST
-      </Styled(Text)>
-      <Styled(CheckBox) />
-      <Styled(Text)
-        style={
-          Object {
-            "marginLeft": 20,
-          }
-        }
-      >
-        PST
-      </Styled(Text)>
-    </Styled(ViewNB)>
-    <Styled(ViewNB)
-      style={
-        Object {
-          "flex": 1,
-        }
-      }
-    >
-      <Styled(Item)
-        regular={true}
-      >
-        <Styled(Input)
-          defaultValue="$undefined"
-          onChange={[Function]}
-          placeholder="Amount"
-          placeholderTextColor="gray"
-        />
-      </Styled(Item)>
-    </Styled(ViewNB)>
-  </Styled(ViewNB)>
-  <Styled(ViewNB)
-    style={
-      Object {
-        "flexDirection": "row",
-        "padding": 5,
-      }
-    }
-  >
+      <Styled(Input)
+        onChange={[Function]}
+        placeholder="Description"
+        placeholderTextColor="gray"
+      />
+    </Styled(Item)>
     <Styled(Item)
       regular={true}
       style={
@@ -113,8 +69,9 @@ exports[`<Surcharge /> Snapshot render the component 1`] = `
       }
     >
       <Styled(Input)
+        defaultValue="$undefined"
         onChange={[Function]}
-        placeholder="Description"
+        placeholder="Amount"
         placeholderTextColor="gray"
       />
     </Styled(Item)>

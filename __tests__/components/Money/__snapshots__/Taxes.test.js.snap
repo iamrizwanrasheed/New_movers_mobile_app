@@ -13,6 +13,7 @@ exports[`<Taxes /> Snapshot render the component 1`] = `
   <Styled(ViewNB)
     style={
       Object {
+        "alignItems": "baseline",
         "flexDirection": "row",
       }
     }
@@ -31,7 +32,7 @@ exports[`<Taxes /> Snapshot render the component 1`] = `
       style={
         Object {
           "color": "gray",
-          "fontSize": 13,
+          "fontSize": 11,
           "marginLeft": 5,
         }
       }
@@ -47,7 +48,7 @@ exports[`<Taxes /> Snapshot render the component 1`] = `
       }
     }
   >
-    $33.46
+    $
   </Styled(Text)>
 </Styled(ViewNB)>
 `;

@@ -20,6 +20,7 @@ exports[`<Fuel /> Snapshot render the component 1`] = `
     <Styled(ViewNB)
       style={
         Object {
+          "alignItems": "baseline",
           "flexDirection": "row",
         }
       }

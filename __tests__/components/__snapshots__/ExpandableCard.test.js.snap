@@ -6,7 +6,6 @@ exports[`<ExpandableCard /> Snapshot render the component 1`] = `
     Array [
       Object {
         "backgroundColor": "transparent",
-        "margin": 2,
       },
       Object {
         "height": 50,
@@ -31,33 +30,62 @@ exports[`<ExpandableCard /> Snapshot render the component 1`] = `
         onLayout={[Function]}
         style={
           Object {
-            "borderTopLeftRadius": 4,
-            "borderTopRightRadius": 4,
-            "flexDirection": "row",
+            "flexDirection": "column",
           }
         }
       >
-        <Icon
-          allowFontScaling={false}
-          color="#7a7a7a"
-          name="user"
-          size={16}
-        />
-        <Text
-          accessible={true}
-          allowFontScaling={true}
-          ellipsizeMode="tail"
+        <Styled(ViewNB)
           style={
             Object {
-              "color": "#2a2f43",
-              "flex": 1,
-              "fontWeight": "bold",
-              "padding": 10,
+              "alignItems": "center",
+              "borderTopLeftRadius": 4,
+              "borderTopRightRadius": 4,
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "padding": 3,
             }
           }
         >
-          Customer name
-        </Text>
+          <Icon
+            allowFontScaling={false}
+            color="#7a7a7a"
+            name="user"
+            size={16}
+          />
+          <Text
+            accessible={true}
+            allowFontScaling={true}
+            ellipsizeMode="tail"
+            style={
+              Object {
+                "color": "#2a2f43",
+                "flex": 1,
+                "fontWeight": "bold",
+                "marginLeft": 10,
+              }
+            }
+          >
+            Customer name
+          </Text>
+        </Styled(ViewNB)>
+        <Styled(ViewNB)
+          style={
+            Object {
+              "flexDirection": "row",
+            }
+          }
+        >
+          <Text
+            accessible={true}
+            allowFontScaling={true}
+            ellipsizeMode="tail"
+            style={
+              Object {
+                "flex": 1,
+              }
+            }
+          />
+        </Styled(ViewNB)>
       </Styled(CardItem)>
     </TouchableOpacity>
     <Styled(CardItem)
