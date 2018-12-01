@@ -140,14 +140,14 @@ export const recalculateAllCosts = (
   let newFuelCost;
   let newInsuranceCost;
 
-  newMoveCost = oldMoveCost;
+  newMoveCost = oldMoveCost || 0.0;
   if (moveCostType && moveCostType === "Hourly") {
     newMoveCost = recalculateMoveCost(
       moveCostHourlyRate,
       timeDiff,
       travel,
       timeBreak
-    );
+    ).toFixed(2);
   }
 
   newTotalCost = parseFloat(oldTotalCost);
@@ -242,10 +242,10 @@ export const recalculateAllCosts = (
   }
 
   //Total cost recalculation
-  newTotalCost = getTotalCost(newTotalCost, oldMoveCost, newMoveCost);
+  newTotalCost = getTotalCost(newTotalCost, oldMoveCost, newMoveCost).toFixed(2);
 
   //Balance due cost recalculation
-  newBalanceDue = getBalanceDue(oldBalanceDue, oldTotalCost, newTotalCost);
+  newBalanceDue = getBalanceDue(oldBalanceDue, oldTotalCost, newTotalCost).toFixed(2);
   return {
     newMoveCost,
     newTotalCost,

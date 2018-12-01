@@ -496,14 +496,14 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setCostHourlyStartAction(
           this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
-          allCost["newMoveCost"].toFixed(2),
+          allCost["newMoveCost"],
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
           allCost["newDiscount3Cost"],
           allCost["newFuelCost"],
           allCost["newInsuranceCost"],
-          allCost["newTotalCost"].toFixed(2),
-          allCost["newBalanceDue"].toFixed(2),
+          allCost["newTotalCost"],
+          allCost["newBalanceDue"],
           timeStart
         );
         break;
@@ -613,19 +613,20 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.money.insurance.insurance_type,
           this.props.move.data.money.insurance.amount
         );
-
+        console.log("ALLCOST", allCost);
         this.props.setCostHourlyStopAction(
           this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
-          allCost["newMoveCost"].toFixed(2),
+          allCost["newMoveCost"],
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
           allCost["newDiscount3Cost"],
           allCost["newFuelCost"],
           allCost["newInsuranceCost"],
-          allCost["newTotalCost"].toFixed(2),
-          allCost["newBalanceDue"].toFixed(2),
-          timeStop
+          allCost["newTotalCost"],
+          allCost["newBalanceDue"],
+          timeStop,
+          this.state.payNow
         );
       case "complete":
         this.props.setCompleteStage(this.props.move.data.move.id);
@@ -712,9 +713,6 @@ export default class MoveDetailScreen extends React.Component {
     if (option == "payNow") {
       this.setState({ payNow: !this.state.payNow });
     }
-    if (option == "reviewRequest") {
-      this.setState({ reviewRequest: !this.state.reviewRequest });
-    }
   }
 
   openStopModal(date) {
@@ -736,13 +734,7 @@ export default class MoveDetailScreen extends React.Component {
       <ListItem onPress={this.onCheck.bind(this, "payNow")}>
         <CheckBox checked={this.state.payNow} />
         <Body>
-          <Text>Pay now!</Text>
-        </Body>
-      </ListItem>
-      <ListItem onPress={this.onCheck.bind(this, "reviewRequest")}>
-        <CheckBox checked={this.state.reviewRequest} />
-        <Body>
-          <Text>Send review request</Text>
+          <Text>Pay now mail</Text>
         </Body>
       </ListItem>
       <View
@@ -889,6 +881,7 @@ export default class MoveDetailScreen extends React.Component {
                   <MoneySection
                     money={move.data.money}
                     move={move.data.move}
+                    isComplete={isComplete}
                     totalTaxes={totalTaxes}
                     totalCost={totalCost}
                     balanceDue={balanceDue}

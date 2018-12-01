@@ -19,6 +19,7 @@ export default class MoneySection extends React.Component {
     this.state = {
       money: props.money,
       move: props.move,
+      isComplete: props.isComplete,
       totalTaxes: props.totalTaxes,
       totalCost: props.totalCost,
       balanceDue: props.balanceDue,
@@ -33,11 +34,13 @@ export default class MoneySection extends React.Component {
     if (
       nextProps.money != this.props.money ||
       nextProps.move != this.props.move ||
-      nextProps.totalCost != this.props.totalCost
+      nextProps.totalCost != this.props.totalCost ||
+      nextProps.isComplete != this.props.isComplete
     ) {
       this.setState({
         money: nextProps.money,
         move: nextProps.move,
+        isComplete: nextProps.isComplete,
         totalTaxes: nextProps.totalTaxes,
         totalCost: nextProps.totalCost,
         balanceDue: nextProps.balanceDue
@@ -179,7 +182,7 @@ export default class MoneySection extends React.Component {
   );
 
   render() {
-    const { money, move, totalTaxes, totalCost, balanceDue } = this.state;
+    const { money, move, isComplete, totalTaxes, totalCost, balanceDue } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column" }}>
         {/*Move cost section*/}
@@ -196,6 +199,7 @@ export default class MoneySection extends React.Component {
           <ButtonTimePicker
             title={"Start"}
             type={"start"}
+            isComplete={isComplete}
             is24Hour={false}
             value={money.move_cost.start}
             handleActionButton={this.props.handleActionButton}
@@ -204,6 +208,7 @@ export default class MoneySection extends React.Component {
           <ButtonTimePicker
             title={"Stop"}
             type={"stop"}
+            isComplete={isComplete}
             is24Hour={false}
             value={money.move_cost.stop}
             handleActionButton={this.props.handleActionButton}
@@ -212,6 +217,7 @@ export default class MoneySection extends React.Component {
           <ButtonTimePicker
             title={"Break"}
             type={"break"}
+            isComplete={isComplete}
             is24Hour={true}
             value={money.move_cost.breaks}
             handleActionButton={this.props.handleActionButton}
@@ -264,6 +270,7 @@ export default class MoneySection extends React.Component {
         {move && money && move.packing_selected ? (
           <Packing
             money={money}
+            isComplete={isComplete}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -272,6 +279,7 @@ export default class MoneySection extends React.Component {
         {money && move && move.other_cost_selected ? (
           <OtherCost
             money={money}
+            isComplete={isComplete}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -280,6 +288,7 @@ export default class MoneySection extends React.Component {
         {move && money && move.surchage_selected ? (
           <Surcharge
             money={money}
+            isComplete={isComplete}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}

@@ -216,10 +216,7 @@ export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost) => {
   };
 };
 
-export const setFuelCostAmountDataSuccess = (
-  item,
-  newFuelCost
-) => {
+export const setFuelCostAmountDataSuccess = (item, newFuelCost) => {
   return {
     type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
     item,
@@ -475,7 +472,8 @@ export const setCostHourlyStopAction = (
   newInsuranceCost,
   newTotalCost,
   newBalanceDue,
-  timeStop
+  timeStop,
+  payNow
 ) => {
   console.log("setCostHourlyStopID", newMoveCost, timeStop);
   return dispatch => {
@@ -488,6 +486,14 @@ export const setCostHourlyStopAction = (
           value: timeStop
         }
       ];
+      console.log("PAYNOW", payNow);
+      if (payNow) {
+        fieldsToUpdate.push({
+          fieldId: "send_pay_now_mail",
+          value: payNow
+        });
+      }
+      console.log("FIELDS TO UPDATE", fieldsToUpdate);
       updateMoveDetails(token, moveId, fieldsToUpdate)
         .then(response => {
           console.log("setCostHourlyStartResponse", response);
