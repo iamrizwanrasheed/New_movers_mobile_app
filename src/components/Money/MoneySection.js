@@ -1,6 +1,16 @@
 import React from "react";
-import { StyleSheet, TouchableOpacity } from "react-native";
-import { View, Button, Text, ListItem, CheckBox, Body } from "native-base";
+import { StyleSheet } from "react-native";
+import {
+  View,
+  Button,
+  Text,
+  ListItem,
+  CheckBox,
+  Radio,
+  Body,
+  Left,
+  Right
+} from "native-base";
 import MoveCost from "./MoveCost";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
@@ -23,10 +33,12 @@ export default class MoneySection extends React.Component {
       totalTaxes: props.totalTaxes,
       totalCost: props.totalCost,
       balanceDue: props.balanceDue,
-      modalVisible: false,
+      addChargeModalVisible: false,
+      paymentTypeModalVisible: false,
       packingSelected: false,
       otherCostSelected: false,
-      surchargeSelected: false
+      surchargeSelected: false,
+      paymentType: props.payment.type_payment
     };
   }
 
@@ -48,15 +60,36 @@ export default class MoneySection extends React.Component {
     }
   }
 
-  openModal() {
-    this.setState({ modalVisible: true });
+  openPaymentTypeModal() {
+    this.setState({ paymentTypeModalVisible: true });
   }
 
-  closeModal() {
-    this.setState({ modalVisible: false });
+  closePaymentTypeModal() {
+    this.setState({ paymentTypeModalVisible: false });
   }
 
-  acceptModal() {
+  acceptPaymentTypeModal() {
+    this.props.updatePaymentType(
+      this.state.move.id,
+      this.state.money.move_cost.id,
+      this.state.paymentType
+    );
+    this.closePaymentTypeModal();
+  }
+
+  onPaymentTypeCheck(paymentType) {
+    this.setState({ paymentType: paymentType });
+  }
+
+  openAddChargeModal() {
+    this.setState({ addChargeModalVisible: true });
+  }
+
+  closeAddChargeModal() {
+    this.setState({ addChargeModalVisible: false });
+  }
+
+  acceptChargeModal() {
     let selectedCharges = [];
     let newTotalCost = parseFloat(this.state.totalCost);
 
@@ -110,10 +143,10 @@ export default class MoneySection extends React.Component {
       newTotalCost,
       newBalanceDue
     );
-    this.closeModal();
+    this.closeAddChargeModal();
   }
 
-  onCheck(charge) {
+  onChargeCheck(charge) {
     console.log("on check", charge);
     if (charge == "packingSelected") {
       this.setState({ packingSelected: !this.state.packingSelected });
@@ -126,10 +159,10 @@ export default class MoneySection extends React.Component {
     }
   }
 
-  renderModalContent = () => (
+  renderAddChargeModal = () => (
     <View style={{ flex: 1, padding: 5 }}>
       {!this.state.move.packing_selected && (
-        <ListItem onPress={this.onCheck.bind(this, "packingSelected")}>
+        <ListItem onPress={this.onChargeCheck.bind(this, "packingSelected")}>
           <CheckBox checked={this.state.packingSelected} />
           <Body>
             <Text>Packing Supplies</Text>
@@ -137,7 +170,7 @@ export default class MoneySection extends React.Component {
         </ListItem>
       )}
       {!this.state.move.other_cost_selected && (
-        <ListItem onPress={this.onCheck.bind(this, "otherCostSelected")}>
+        <ListItem onPress={this.onChargeCheck.bind(this, "otherCostSelected")}>
           <CheckBox checked={this.state.otherCostSelected} />
           <Body>
             <Text>Other Cost</Text>
@@ -145,7 +178,7 @@ export default class MoneySection extends React.Component {
         </ListItem>
       )}
       {!this.state.move.surchage_selected && (
-        <ListItem onPress={this.onCheck.bind(this, "surchargeSelected")}>
+        <ListItem onPress={this.onChargeCheck.bind(this, "surchargeSelected")}>
           <CheckBox checked={this.state.surchargeSelected} />
           <Body>
             <Text>Surchage</Text>
@@ -165,7 +198,7 @@ export default class MoneySection extends React.Component {
       >
         <Button
           style={{ height: 30 }}
-          onPress={this.acceptModal.bind(this)}
+          onPress={this.acceptChargeModal.bind(this)}
           disabled={
             !this.state.packingSelected &&
             !this.state.surchargeSelected &&
@@ -174,7 +207,80 @@ export default class MoneySection extends React.Component {
         >
           <Text style={{ fontSize: 13 }}>Accept</Text>
         </Button>
-        <Button style={{ height: 30 }} onPress={this.closeModal.bind(this)}>
+        <Button
+          style={{ height: 30 }}
+          onPress={this.closeAddChargeModal.bind(this)}
+        >
+          <Text style={{ fontSize: 13 }}>Cancel</Text>
+        </Button>
+      </View>
+    </View>
+  );
+
+  renderPaymentTypeModal = () => (
+    <View style={{ flex: 1, padding: 5 }}>
+      <Text>Select a payment type</Text>
+      <ListItem onPress={this.onPaymentTypeCheck.bind(this, "Cash")}>
+        <Left>
+          <Text>Cash</Text>
+        </Left>
+        <Right>
+          <Radio selected={this.state.paymentType == "Cash"} />
+        </Right>
+      </ListItem>
+      <ListItem onPress={this.onPaymentTypeCheck.bind(this, "Credit")}>
+        <Left>
+          <Text>Credit</Text>
+        </Left>
+        <Right>
+          <Radio selected={this.state.paymentType == "Credit"} />
+        </Right>
+      </ListItem>
+      <ListItem onPress={this.onPaymentTypeCheck.bind(this, "Debit")}>
+        <Left>
+          <Text>Debit</Text>
+        </Left>
+        <Right>
+          <Radio selected={this.state.paymentType == "Debit"} />
+        </Right>
+      </ListItem>
+      <ListItem onPress={this.onPaymentTypeCheck.bind(this, "Interact")}>
+        <Left>
+          <Text>Interact</Text>
+        </Left>
+        <Right>
+          <Radio selected={this.state.paymentType == "Interact"} />
+        </Right>
+      </ListItem>
+      <ListItem onPress={this.onPaymentTypeCheck.bind(this, "Invoice")}>
+        <Left>
+          <Text>Invoice</Text>
+        </Left>
+        <Right>
+          <Radio selected={this.state.paymentType == "Invoice"} />
+        </Right>
+      </ListItem>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-around",
+          position: "absolute",
+          padding: 10,
+          left: 0,
+          right: 0,
+          bottom: 0
+        }}
+      >
+        <Button
+          style={{ height: 30 }}
+          onPress={this.acceptPaymentTypeModal.bind(this)}
+        >
+          <Text style={{ fontSize: 13 }}>Accept</Text>
+        </Button>
+        <Button
+          style={{ height: 30 }}
+          onPress={this.closePaymentTypeModal.bind(this)}
+        >
           <Text style={{ fontSize: 13 }}>Cancel</Text>
         </Button>
       </View>
@@ -182,7 +288,15 @@ export default class MoneySection extends React.Component {
   );
 
   render() {
-    const { money, move, isComplete, totalTaxes, totalCost, balanceDue } = this.state;
+    const {
+      money,
+      move,
+      isComplete,
+      totalTaxes,
+      totalCost,
+      balanceDue,
+      paymentType
+    } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column" }}>
         {/*Move cost section*/}
@@ -337,13 +451,13 @@ export default class MoneySection extends React.Component {
           {!move.packing_selected ||
           !move.other_cost_selected ||
           !move.surchage_selected ? (
-            <Button bordered dark onPress={this.openModal.bind(this)}>
+            <Button bordered dark onPress={this.openAddChargeModal.bind(this)}>
               <Text>Charge</Text>
             </Button>
           ) : null}
 
-          <Button bordered dark>
-            <Text>Type</Text>
+          <Button bordered dark onPress={this.openPaymentTypeModal.bind(this)}>
+            <Text>{paymentType ? paymentType : "Type"}</Text>
           </Button>
 
           <Button bordered dark>
@@ -373,8 +487,19 @@ export default class MoneySection extends React.Component {
         </View>
 
         {/**MODAL FOR ADD CHARGE**/}
-        <Modal isVisible={this.state.modalVisible} style={styles.modal}>
-          {this.renderModalContent()}
+        <Modal
+          isVisible={this.state.addChargeModalVisible}
+          style={styles.modal}
+        >
+          {this.renderAddChargeModal()}
+        </Modal>
+
+        {/**MODAL FOR PAYMENT**/}
+        <Modal
+          isVisible={this.state.paymentTypeModalVisible}
+          style={styles.paymentTypeModal}
+        >
+          {this.renderPaymentTypeModal()}
         </Modal>
       </View>
     );
@@ -389,5 +514,9 @@ var styles = StyleSheet.create({
     margin: 200, // This is the important style you need to set
     height: 200,
     width: 200
+  },
+  paymentTypeModal: {
+    backgroundColor: "white",
+    flex: 1
   }
 });

@@ -41,7 +41,8 @@ export default class MoveDetailScreen extends React.Component {
     super(props);
     this.state = {
       alert: null,
-      isStopMove: false,
+      isStopMoveModal: false,
+      paymentTypeModal: false,
       payNow: false,
       reviewRequest: false,
       totalTaxes: 0,
@@ -716,16 +717,27 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   openStopModal(date) {
-    this.setState({ isStopMove: true, stopMoveTime: date });
+    this.setState({ isStopMoveModal: true, stopMoveTime: date });
   }
 
-  closeModal() {
-    this.setState({ isStopMove: false });
+  closeStopModal() {
+    this.setState({ isStopMoveModal: false });
+  }
+
+  openPaymentTypeModal() {
+    this.setState({ paymentTypeModal: true });
+  }
+
+  closePaymentTypeModal() {
+    this.setState({ paymentTypeModal: false });
   }
 
   acceptStopModal() {
-    this.onPressOk("stop", this.state.stopMoveTime);
-    this.closeModal();
+    this.closeStopModal();
+  }
+
+  acceptPaymentTypeModal() {
+    this.closePaymentTypeModal();
   }
 
   renderStopMoveModal = () => (
@@ -754,7 +766,7 @@ export default class MoveDetailScreen extends React.Component {
         >
           <Text style={{ fontSize: 13 }}>Accept</Text>
         </Button>
-        <Button style={{ height: 30 }} onPress={this.closeModal.bind(this)}>
+        <Button style={{ height: 30 }} onPress={this.closeStopModal.bind(this)}>
           <Text style={{ fontSize: 13 }}>Cancel</Text>
         </Button>
       </View>
@@ -762,7 +774,7 @@ export default class MoveDetailScreen extends React.Component {
   );
 
   render = () => {
-    const { move, updateCostsSelected } = this.props;
+    const { move, updateCostsSelected, updatePaymentType } = this.props;
     const {
       alert,
       isComplete,
@@ -881,12 +893,14 @@ export default class MoveDetailScreen extends React.Component {
                   <MoneySection
                     money={move.data.money}
                     move={move.data.move}
+                    payment={move.data.payment}
                     isComplete={isComplete}
                     totalTaxes={totalTaxes}
                     totalCost={totalCost}
                     balanceDue={balanceDue}
                     handleActionButton={this.handleActionButton.bind(this)}
                     onChangeTextHandler={this.onChangeTextHandler.bind(this)}
+                    updatePaymentType={updatePaymentType}
                     updateCostsSelected={updateCostsSelected}
                   />
                 </ExpandableCard>
@@ -931,7 +945,7 @@ export default class MoveDetailScreen extends React.Component {
           textContent={"Updating costs..."}
           textStyle={styles.spinnerTextStyle}
         />
-        <Modal isVisible={this.state.isStopMove} style={styles.modal}>
+        <Modal isVisible={this.state.isStopMoveModal} style={styles.modal}>
           {this.renderStopMoveModal()}
         </Modal>
       </Container>

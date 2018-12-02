@@ -15,6 +15,7 @@ import {
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
+  SET_PAYMENT_TYPE_DATA_SUCCESS,
   UPDATING_DATA_ERROR,
   UPDATING_DATA_FAILURE
 } from "../../constants/ActionType";
@@ -75,6 +76,13 @@ export const updateDataError = (item, error) => {
     type: UPDATING_DATA_ERROR,
     item,
     error
+  };
+};
+
+export const setPaymentTypeDataSuccess = item => {
+  return {
+    type: SET_PAYMENT_TYPE_DATA_SUCCESS,
+    item
   };
 };
 
@@ -393,6 +401,34 @@ export const updateFuelCostAmount = (moveId, fieldsToUpdate, newFuelCost) => {
           console.log("updateMoveDetails response:", response);
           if (response.status == "ok") {
             dispatch(setFuelCostAmountDataSuccess("MOVEDETAIL", newFuelCost));
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          dispatch(updateDataFailure("MOVEDETAIL"));
+        });
+    });
+  };
+};
+
+export const updatePaymentType = (moveId, moveCostId, value) => {
+  return dispatch => {
+    dispatch(updateData("MOVEDETAIL"));
+    AsyncStorage.getItem("access_token", (err, token) => {
+      console.log("token from costhourly start", token);
+      let fieldsToUpdate = [
+        {
+          fieldId: `payment[${moveCostId}][type_payment]`,
+          value: value
+        }
+      ];
+      updateMoveDetails(token, moveId, fieldsToUpdate)
+        .then(response => {
+          console.log("setPaymentType", response);
+          if (response.status == "ok") {
+            dispatch(setPaymentTypeDataSuccess("MOVEDETAIL"));
           } else {
             dispatch(updateDataError("MOVEDETAIL", response.error));
           }
