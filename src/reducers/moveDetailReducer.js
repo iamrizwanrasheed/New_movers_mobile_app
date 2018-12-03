@@ -11,6 +11,7 @@ import {
   SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
+  SET_PAYMENT_AMOUNT_DATA_SUCCESS,
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_FAILURE,
@@ -321,16 +322,30 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false
         };
 
-      case SET_COMPLETE_STAGE_DATA_SUCCESS:
-        return {
-          ...state,
-          completeStageResult: action.data
-        };
-
       case SET_PAYMENT_TYPE_DATA_SUCCESS:
         return {
           ...state,
           updating: false
+        };
+
+      case SET_PAYMENT_AMOUNT_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          move: {
+            ...state.data.move,
+            payment: action.newPayment
+          }
+        };
+        return {
+          ...state,
+          data: data,
+          updating: false
+        };
+
+      case SET_COMPLETE_STAGE_DATA_SUCCESS:
+        return {
+          ...state,
+          completeStageResult: action.data
         };
 
       case GET_PAYMENT_STATE_DATA_SUCCESS:

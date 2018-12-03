@@ -242,10 +242,16 @@ export const recalculateAllCosts = (
   }
 
   //Total cost recalculation
-  newTotalCost = getTotalCost(newTotalCost, oldMoveCost, newMoveCost).toFixed(2);
+  newTotalCost = getTotalCost(newTotalCost, oldMoveCost, newMoveCost).toFixed(
+    2
+  );
 
   //Balance due cost recalculation
-  newBalanceDue = getBalanceDue(oldBalanceDue, oldTotalCost, newTotalCost).toFixed(2);
+  newBalanceDue = getBalanceDue(
+    oldBalanceDue,
+    oldTotalCost,
+    newTotalCost
+  ).toFixed(2);
   return {
     newMoveCost,
     newTotalCost,
@@ -259,7 +265,6 @@ export const recalculateAllCosts = (
 };
 
 export const calculateTotalCost = (money, move) => {
-  console.log("money", money);
   let totalCost = 0;
   if (money.move_cost && money.move_cost != "") {
     totalCost += parseFloat(money.move_cost.move_cost);
@@ -292,7 +297,6 @@ export const calculateTotalCost = (money, move) => {
   ) {
     totalCost += parseFloat(money.packing_supplies.total_packing);
   }
-
   if (
     move.other_cost_selected &&
     money.other_cost.other_cost &&
@@ -322,13 +326,12 @@ export const calculateTotalCost = (money, move) => {
   ) {
     totalCost += parseFloat(money.insurance.insurance_cost);
   }
-
   if (
     move.ferries_selected &&
     money.ferries.ferry_cost &&
     money.ferries.ferry_cost != ""
   ) {
-    totalCost + parseFloat(money.ferries.ferry_cost);
+    totalCost += parseFloat(money.ferries.ferry_cost);
   }
   return totalCost;
 };

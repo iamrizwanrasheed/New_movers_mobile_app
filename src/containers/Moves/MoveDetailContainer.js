@@ -10,6 +10,7 @@ import {
   updateCostsSelected,
   updateCharges,
   updatePaymentType,
+  updatePaymentAmount,
   updatePackingAmount,
   updateOtherCostAmount,
   updateSurchargeCostAmount,
@@ -25,6 +26,7 @@ const mapDispatchToProps = dispatch => {
     getMoveDetails: bindActionCreators(moveDetailsAction, dispatch),
     updateCharges: bindActionCreators(updateCharges, dispatch),
     updatePaymentType: bindActionCreators(updatePaymentType, dispatch),
+    updatePaymentAmount: bindActionCreators(updatePaymentAmount, dispatch),
     updatePackingAmount: bindActionCreators(updatePackingAmount, dispatch),
     updateOtherCostAmount: bindActionCreators(updateOtherCostAmount, dispatch),
     updateSurchargeCostAmount: bindActionCreators(

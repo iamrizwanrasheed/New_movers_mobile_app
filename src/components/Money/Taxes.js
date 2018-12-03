@@ -31,7 +31,7 @@ export default class Taxes extends React.Component {
         <View style={{ flexDirection: "row", alignItems: "baseline" }}>
           <Text style={{ fontWeight: "bold", fontSize: 13 }}>Taxes</Text>
           <Text style={{ fontSize: 11, color: "gray", marginLeft: 5 }}>
-            GST/HST $24.64 + PST $8.82
+            
           </Text>
         </View>
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>${taxesCost}</Text>

@@ -206,6 +206,7 @@ export default class MoveDetailScreen extends React.Component {
         this.moveHandleClick(time, "break", alertTitle, alertContent);
         break;
       case "submit":
+        console.log("SUBMTI PRESSED");
         this.completeHandleClick();
         break;
       case "confirm":
@@ -246,12 +247,17 @@ export default class MoveDetailScreen extends React.Component {
    * Show complete handle click
    */
   completeHandleClick = () => {
-    const { payment } = this.props.move.data;
-    if (payment.status === "incomplete") {
+    const { balanceDue } = this.state;
+    console.log("inside complete handle click", balanceDue);
+    if (balanceDue > 0.0) {
       // when payment is incomplete
       const alertTitle = "Payment incomplete.";
       const alertContent = "Balance due must be $0.00 to complete this move";
-      singleAlert(() => this.onPressOK("payment"), alertTitle, alertContent);
+      singleAlert(
+        () => this.onPressCancel("payment"),
+        alertTitle,
+        alertContent
+      );
     } else {
       // when payment is complete
       const alertTitle = "Complete this move?";
@@ -388,9 +394,7 @@ export default class MoveDetailScreen extends React.Component {
         this.props.updateSurchargeCostAmount(
           this.props.move.data.move.id,
           fieldsToUpdate,
-          value,
-          newTotalCost.toFixed(2),
-          newBalanceDue.toFixed(2)
+          value
         );
       }, 1000);
     }
@@ -423,6 +427,17 @@ export default class MoveDetailScreen extends React.Component {
           fieldsToUpdate,
           newFuelcost.toFixed(2)
         );
+      }, 1000);
+    }
+
+    /** Payment amount */
+    if (type == "payment_amount") {
+      console.log("payment amount", value);
+      value = value.replace("$", "");
+      value = value ? value : 0;
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updatePaymentAmount(this.props.move.data.move.id, value);
       }, 1000);
     }
   }
@@ -630,6 +645,7 @@ export default class MoveDetailScreen extends React.Component {
           this.state.payNow
         );
       case "complete":
+        console.log("onpress ok complete");
         this.props.setCompleteStage(this.props.move.data.move.id);
       default:
         return;
@@ -774,7 +790,12 @@ export default class MoveDetailScreen extends React.Component {
   );
 
   render = () => {
-    const { move, updateCostsSelected, updatePaymentType } = this.props;
+    const {
+      move,
+      updateCostsSelected,
+      updatePaymentType,
+      updatePaymentAmount
+    } = this.props;
     const {
       alert,
       isComplete,
@@ -901,6 +922,7 @@ export default class MoveDetailScreen extends React.Component {
                     handleActionButton={this.handleActionButton.bind(this)}
                     onChangeTextHandler={this.onChangeTextHandler.bind(this)}
                     updatePaymentType={updatePaymentType}
+                    updatePaymentAmount={updatePaymentAmount}
                     updateCostsSelected={updateCostsSelected}
                   />
                 </ExpandableCard>

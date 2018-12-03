@@ -9,9 +9,12 @@ import {
   Radio,
   Body,
   Left,
-  Right
+  Right,
+  Item,
+  Input
 } from "native-base";
 import MoveCost from "./MoveCost";
+import Ferries from "./Ferries";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
 import Taxes from "./Taxes";
@@ -29,6 +32,7 @@ export default class MoneySection extends React.Component {
     this.state = {
       money: props.money,
       move: props.move,
+      payment: props.payment,
       isComplete: props.isComplete,
       totalTaxes: props.totalTaxes,
       totalCost: props.totalCost,
@@ -46,12 +50,14 @@ export default class MoneySection extends React.Component {
     if (
       nextProps.money != this.props.money ||
       nextProps.move != this.props.move ||
+      nextProps.payment != this.props.payment ||
       nextProps.totalCost != this.props.totalCost ||
       nextProps.isComplete != this.props.isComplete
     ) {
       this.setState({
         money: nextProps.money,
         move: nextProps.move,
+        payment: nextProps.payment,
         isComplete: nextProps.isComplete,
         totalTaxes: nextProps.totalTaxes,
         totalCost: nextProps.totalCost,
@@ -428,16 +434,24 @@ export default class MoneySection extends React.Component {
           <Insurance money={money} />
         ) : null}
 
+        {/*Ferries section*/}
+        {move &&
+        money &&
+        move.ferries_selected &&
+        money.ferries.ferry_cost != "" &&
+        money.ferries.ferry_cost != 0 ? (
+          <Ferries money={money} />
+        ) : null}
+
         {/*Taxes section*/}
         {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}
 
         {/*Payment section*/}
-        {move &&
-        money &&
-        money.desposit &&
-        money.desposit != "" &&
-        money.desposit != 0 ? (
-          <Payment money={money} move={move} balanceDue={balanceDue} />
+        {(move &&
+          money &&
+          (move.desposit && move.desposit != "" && move.desposit != 0)) ||
+        (move.payment && move.payment != "" && move.payment != 0) ? (
+          <Payment money={money} balanceDue={balanceDue} />
         ) : null}
 
         {/*Actions*/}
@@ -451,18 +465,40 @@ export default class MoneySection extends React.Component {
           {!move.packing_selected ||
           !move.other_cost_selected ||
           !move.surchage_selected ? (
-            <Button bordered dark onPress={this.openAddChargeModal.bind(this)}>
+            <Button
+              bordered
+              dark
+              onPress={this.openAddChargeModal.bind(this)}
+              style={{ height: 50, width: 100, marginRight: 5 }}
+            >
               <Text>Charge</Text>
             </Button>
           ) : null}
 
-          <Button bordered dark onPress={this.openPaymentTypeModal.bind(this)}>
+          <Button
+            bordered
+            dark
+            onPress={this.openPaymentTypeModal.bind(this)}
+            style={{ height: 50, width: 100, marginRight: 5 }}
+          >
             <Text>{paymentType ? paymentType : "Type"}</Text>
           </Button>
 
-          <Button bordered dark>
-            <Text>Payment</Text>
-          </Button>
+          <Item regular style={{ height: 50, width: 100 }}>
+            <Input
+              bordered
+              dark
+              placeholder="Payment"
+              placeholderTextColor="gray"
+              editable={!isComplete}
+              onChange={event => {
+                this.props.onChangeTextHandler(
+                  event.nativeEvent.text,
+                  "payment_amount"
+                );
+              }}
+            />
+          </Item>
         </View>
 
         {/*Total section*/}
