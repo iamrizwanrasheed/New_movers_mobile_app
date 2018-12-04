@@ -572,14 +572,14 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setCostHourlyBreakAction(
           this.props.move.data.move.id,
           this.props.move.data.money.move_cost.id,
-          allCost["newMoveCost"].toFixed(2),
+          allCost["newMoveCost"],
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
           allCost["newDiscount3Cost"],
           allCost["newFuelCost"],
           allCost["newInsuranceCost"],
-          allCost["newTotalCost"].toFixed(2),
-          allCost["newBalanceDue"].toFixed(2),
+          allCost["newTotalCost"],
+          allCost["newBalanceDue"],
           timeBreak
         );
         break;
