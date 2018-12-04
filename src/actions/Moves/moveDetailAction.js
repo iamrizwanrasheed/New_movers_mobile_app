@@ -241,11 +241,11 @@ export const setFuelCostAmountDataSuccess = (item, newFuelCost) => {
   };
 };
 
-export const setCompleteStageDataSuccess = (item, data = null) => {
+export const setCompleteStageDataSuccess = (item, response) => {
   return {
     type: SET_COMPLETE_STAGE_DATA_SUCCESS,
     item,
-    data
+    response
   };
 };
 
@@ -668,7 +668,7 @@ export const setCompleteStage = move_record_id => {
         .then(response => {
           console.log("setStageState", response);
           if (response.status == "ok") {
-            dispatch(setCompleteStageDataSuccess("MOVEDETAIL", response));
+            dispatch(setCompleteStageDataSuccess("MOVEDETAIL", response.data));
           }
         })
         .catch(err => {

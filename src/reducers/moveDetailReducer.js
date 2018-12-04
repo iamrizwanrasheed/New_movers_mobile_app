@@ -343,9 +343,14 @@ export default (moveDetailsReducer = (state = initialState, action) => {
         };
 
       case SET_COMPLETE_STAGE_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          stage: "Complete",
+          color: action.response.color
+        };
         return {
           ...state,
-          completeStageResult: action.data
+          data: data
         };
 
       case GET_PAYMENT_STATE_DATA_SUCCESS:

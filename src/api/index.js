@@ -56,9 +56,12 @@ export const updateMoveDetails = (token, moveId, fieldsToUpdate) => {
 
 // API to save complete stage
 export const setCompleteStageAPI = (token, id) => {
-  return fetch(API_URL + "set_complete_stage/" + id, {
-    method: "GET",
-    headers: getHeaders(token)
+  let formData = new FormData();
+  formData.append("stage_name", "Complete");
+  return fetch(API_URL + "update_move_stage/" + id, {
+    method: "POST",
+    body: formData, 
+    headers: getHeadersForm(token)
   }).then(response => response.json());
 };
 

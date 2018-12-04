@@ -41,6 +41,7 @@ export default class MoveDetailScreen extends React.Component {
     super(props);
     this.state = {
       alert: null,
+      isComplete: false,
       isStopMoveModal: false,
       paymentTypeModal: false,
       payNow: false,
@@ -644,9 +645,11 @@ export default class MoveDetailScreen extends React.Component {
           timeStop,
           this.state.payNow
         );
+        break;
       case "complete":
         console.log("onpress ok complete");
         this.props.setCompleteStage(this.props.move.data.move.id);
+        break;
       default:
         return;
     }
@@ -719,8 +722,10 @@ export default class MoveDetailScreen extends React.Component {
     switch (action) {
       case "confirm":
         this.setState({ isConfirm: false });
+        break
       case "start":
         this.setState({ isStartmove: false });
+        break
       default:
         return;
     }
@@ -749,6 +754,7 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   acceptStopModal() {
+    this.onPressOk("stop", this.state.stopMoveTime);
     this.closeStopModal();
   }
 
