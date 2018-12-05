@@ -31,7 +31,10 @@ export default class ButtonTimePicker extends React.Component {
       nextProps.value != this.props.value ||
       nextProps.isComplete != this.props.isComplete
     ) {
-      this.setState({ timePickerValue: nextProps.value });
+      this.setState({
+        timePickerValue: nextProps.value,
+        isComplete: nextProps.isComplete
+      });
     }
   }
 

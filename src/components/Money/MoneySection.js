@@ -421,6 +421,7 @@ export default class MoneySection extends React.Component {
         money.fuel.fuel_cost != 0 ? (
           <Fuel
             money={money}
+            isComplete={isComplete}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}

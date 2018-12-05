@@ -1,52 +1,71 @@
 import React from "react";
 import { View, Text, Item, Input } from "native-base";
 
-export const Fuel = props => {
-  return (
-    <View style={{ flexDirection: "column" }}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          paddingTop: 5
-        }}
-      >
-        <View style={{ flexDirection: "row", alignItems: "baseline" }}>
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>Fuel</Text>
-          <Text style={{ fontSize: 11, color: "gray", marginLeft: 5 }}>
-            {props.money.fuel.fuel_type}
-          </Text>
-        </View>
-        <Text style={{ fontWeight: "bold", fontSize: 13 }}>
-          ${props.money.fuel.fuel_cost}
-        </Text>
-      </View>
-      <View style={{ flexDirection: "row" }}>
+export default class Fuel extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      isComplete: props.isComplete,
+      onChangeTextHandler: props.onChangeTextHandler,
+      money: props.money
+    };
+  }
+
+  componentWillReceiveProps(nextProps) {
+    if (
+      nextProps.isComplete != this.props.isComplete ||
+      nextProps.money != this.props.money
+    ) {
+      this.setState({
+        isComplete: nextProps.isComplete,
+        money: nextProps.money
+      });
+    }
+  }
+  render() {
+    const { isComplete, money, onChangeTextHandler } = this.state;
+    return (
+      <View style={{ flexDirection: "column" }}>
         <View
           style={{
-            flex: 1,
-            justifyContent: "center",
-            alignItems: "center"
+            flexDirection: "row",
+            justifyContent: "space-between",
+            paddingTop: 5
           }}
         >
-          <Text>${props.money.fuel.amount}</Text>
+          <View style={{ flexDirection: "row", alignItems: "baseline" }}>
+            <Text style={{ fontWeight: "bold", fontSize: 13 }}>Fuel</Text>
+            <Text style={{ fontSize: 11, color: "gray", marginLeft: 5 }}>
+              {money.fuel.fuel_type}
+            </Text>
+          </View>
+          <Text style={{ fontWeight: "bold", fontSize: 13 }}>
+            ${money.fuel.fuel_cost}
+          </Text>
         </View>
-        <Item regular style={{ flex: 1 }}>
-          <Input
-            placeholder="kilometers"
-            placeholderTextColor="gray"
-            defaultValue={`${props.money.fuel.kilometers} km`}
-            onChange={event => {
-              props.onChangeTextHandler(
-                event.nativeEvent.text,
-                "fuel_kilometers"
-              );
+        <View style={{ flexDirection: "row" }}>
+          <View
+            style={{
+              flex: 1,
+              justifyContent: "center",
+              alignItems: "center"
             }}
-          />
-        </Item>
+          >
+            <Text>${money.fuel.amount}</Text>
+          </View>
+          <Item regular style={{ flex: 1 }}>
+            <Input
+              placeholder="kilometers"
+              placeholderTextColor="gray"
+              editable={!isComplete}
+              defaultValue={`${money.fuel.kilometers} km`}
+              onChange={event => {
+                onChangeTextHandler(event.nativeEvent.text, "fuel_kilometers");
+              }}
+            />
+          </Item>
+        </View>
       </View>
-    </View>
-  );
-};
-
-export default Fuel;
+    );
+  }
+}

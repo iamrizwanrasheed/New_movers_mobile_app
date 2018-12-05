@@ -12,8 +12,11 @@ export default class Packing extends React.Component {
   }
 
   componentWillReceiveProps(nextProps) {
-    if (nextProps.isComplete != this.props.isComplete) {
-      this.setState({ isComplete: isComplete });
+    if (
+      nextProps.isComplete != this.props.isComplete ||
+      nextProps.money != this.props.money
+    ) {
+      this.setState({ isComplete: nextProps.isComplete, money: nextProps.money });
     }
   }
 
