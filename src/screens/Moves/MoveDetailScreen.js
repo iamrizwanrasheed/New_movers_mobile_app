@@ -456,6 +456,7 @@ export default class MoveDetailScreen extends React.Component {
     let timeBreak;
     let timeDiff;
     let travel;
+    let estimationTime;
     let allCost;
     switch (action) {
       //When confirm, start action and update the response, with received_pending=true
@@ -474,7 +475,11 @@ export default class MoveDetailScreen extends React.Component {
           : "0:0";
         timeStop = this.props.move.data.money.stop_time;
         travel = this.props.move.data.money.move_cost.travel;
+        estimationTime = this.props.move.data.when.details.estimation_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        console.log("time start", timeStart);
+        console.log("time stop", timeStop);
+        console.log("time diff", timeDiff);
         moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
@@ -482,9 +487,11 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.money.move_cost.cost_type,
           this.props.move.data.move.total_cost,
           this.props.move.data.move.balance_due,
+          timeStop,
           timeBreak,
           travel,
           timeDiff,
+          estimationTime,
           moveCostHourlyRate,
           this.props.move.data.move.discount_selected,
           this.props.move.data.money.discount.amount,
@@ -534,6 +541,7 @@ export default class MoveDetailScreen extends React.Component {
         timeBreak = time;
         travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        estimationTime = this.props.move.data.when.details.estimation_time;
         moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
@@ -541,9 +549,11 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.money.move_cost.cost_type,
           this.props.move.data.move.total_cost,
           this.props.move.data.move.balance_due,
+          timeStop,
           timeBreak,
           travel,
           timeDiff,
+          estimationTime,
           moveCostHourlyRate,
           this.props.move.data.move.discount_selected,
           this.props.move.data.money.discount.amount,
@@ -596,6 +606,7 @@ export default class MoveDetailScreen extends React.Component {
         timeStop = timeConverted;
         travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        estimationTime = this.props.move.data.when.details.estimation_time;
         moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
@@ -603,9 +614,11 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.money.move_cost.cost_type,
           this.props.move.data.move.total_cost,
           this.props.move.data.move.balance_due,
+          timeStop,
           timeBreak,
           travel,
           timeDiff,
+          estimationTime,
           moveCostHourlyRate,
           this.props.move.data.move.discount_selected,
           this.props.move.data.money.discount.amount,
@@ -722,10 +735,10 @@ export default class MoveDetailScreen extends React.Component {
     switch (action) {
       case "confirm":
         this.setState({ isConfirm: false });
-        break
+        break;
       case "start":
         this.setState({ isStartmove: false });
-        break
+        break;
       default:
         return;
     }

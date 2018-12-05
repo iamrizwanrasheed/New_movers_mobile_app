@@ -5,7 +5,9 @@ export const recalculateMoveCost = (
   hourlyRate,
   startStopDiffTime,
   travelTime,
-  breakTime
+  breakTime,
+  timeStop,
+  estimationTime
 ) => {
   let breakTimeHours = breakTime.split(":")[0];
   let breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
@@ -13,10 +15,21 @@ export const recalculateMoveCost = (
 
   let travelTimeHours = travelTime.split(":")[0];
   let travelTimeMinutes = (travelTime.split(":")[1] * 100) / 60;
+
+  let estimationTimeHours = estimationTime.split(":")[0];
+  let estimationTimeMinutes = (estimationTime.split(":")[1] * 100) / 60;
   travelTime = parseFloat(travelTimeHours + "." + travelTimeMinutes);
+  estimationTime = timeStop
+    ? 0
+    : parseFloat(estimationTimeHours + "." + estimationTimeMinutes);
+  console.log("travel time", travelTime);
+  console.log("break time", breakTime);
+  console.log("estimation time", estimationTime);
   return (
     Math.round(
-      hourlyRate * (startStopDiffTime - breakTime + travelTime) * 100
+      hourlyRate *
+        (startStopDiffTime - breakTime + travelTime + estimationTime) *
+        100
     ) / 100
   );
 };
@@ -107,9 +120,11 @@ export const recalculateAllCosts = (
   moveCostType,
   oldTotalCost,
   oldBalanceDue,
+  timeStop,
   timeBreak,
   travel,
   timeDiff,
+  estimationTime,
   moveCostHourlyRate,
   discount1Selected,
   discount1Amount,
@@ -141,16 +156,25 @@ export const recalculateAllCosts = (
   let newInsuranceCost;
 
   newMoveCost = oldMoveCost || 0.0;
+  console.log("OLD MOVE COST", oldMoveCost);
+  console.log("NEW MOVE COST", newMoveCost);
+  console.log("MOVE COST HOURLY", moveCostHourlyRate);
+  console.log("time diff", timeDiff);
+  console.log("time break", timeBreak);
   if (moveCostType && moveCostType === "Hourly") {
     newMoveCost = recalculateMoveCost(
       moveCostHourlyRate,
       timeDiff,
       travel,
-      timeBreak
+      timeBreak,
+      timeStop,
+      estimationTime
     ).toFixed(2);
+    console.log("NEW MOVE COST", newMoveCost);
   }
 
   newTotalCost = parseFloat(oldTotalCost);
+  console.log("NEW MOVE COST", newMoveCost);
 
   //Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   totalHours = getTotalHours(timeBreak, travel, timeDiff);
