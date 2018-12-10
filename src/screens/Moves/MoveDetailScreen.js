@@ -125,6 +125,7 @@ export default class MoveDetailScreen extends React.Component {
           actionIcon: "stop"
         });
       } else if ((stage === "Book" || stage == null) && sub_stage == "Stop") {
+        console.log("SUBMITED");
         // Move is Booked and is Stoped, extra check stage == null because some exceptions
         let isInvoiceSent = invoice_sent
           ? "Invoice has not been accepted"
@@ -852,7 +853,7 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title="Who"
                   icon="user"
-                  info={move.data.who.name}
+                  info={move.data.who.name != "" ? move.data.who.name : ""}
                   move={move.data.move}
                 >
                   <WhoSection who={move.data.who} />
@@ -865,10 +866,12 @@ export default class MoveDetailScreen extends React.Component {
                   title="What"
                   icon="suitcase"
                   info={
-                    move.data.what.cargo_type +
+                    (move.data.what.cargo_type != ""
+                      ? move.data.what.cargo_type
+                      : "") +
                     (move.data.what.descriptor != ""
                       ? " | " + move.data.what.descriptor
-                      : null)
+                      : "")
                   }
                   move={move.data.move}
                 >
@@ -882,10 +885,12 @@ export default class MoveDetailScreen extends React.Component {
                   title="Where"
                   icon="location-arrow"
                   info={
-                    move.data.where.location_from.locale +
+                    (move.data.where.location_from.locale != ""
+                      ? move.data.where.location_from.locale
+                      : "") +
                     (move.data.where.location_to.locale != ""
                       ? " | " + move.data.where.location_to.locale
-                      : null)
+                      : "")
                   }
                   move={move.data.move}
                 >
@@ -902,7 +907,7 @@ export default class MoveDetailScreen extends React.Component {
                   info={
                     move.data.when.details.estimation_time != ""
                       ? "Est: " + move.data.when.details.estimation_time
-                      : null
+                      : ""
                   }
                   move={move.data.move}
                 >
@@ -916,10 +921,12 @@ export default class MoveDetailScreen extends React.Component {
                   title="How"
                   icon="truck"
                   info={
-                    move.data.how.truck.truck.description +
+                    (move.data.how.truck.truck.description != ""
+                      ? move.data.how.truck.truck.description
+                      : "") +
                     (move.data.how.truck.user
                       ? " | " + move.data.how.truck.user.name
-                      : null)
+                      : "")
                   }
                   move={move.data.move}
                 >
@@ -939,6 +946,7 @@ export default class MoveDetailScreen extends React.Component {
                     money={move.data.money}
                     move={move.data.move}
                     payment={move.data.payment}
+                    actionName={actionName}
                     isComplete={isComplete}
                     totalTaxes={totalTaxes}
                     totalCost={totalCost}

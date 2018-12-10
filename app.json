@@ -8,6 +8,8 @@
     "name": "movers_mobile",
     "android": {
       "package": "com.oomovers.mymoves"
-    }
+    },
+    "version": "0.1.0",
+    "description": ""
   }
 }

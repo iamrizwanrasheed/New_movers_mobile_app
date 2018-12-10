@@ -6,7 +6,7 @@ export default class ButtonTimePicker extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      isComplete: props.isComplete,
+      isEditable: props.isEditable,
       timePickerVisible: false,
       timePickerValue: props.value,
       is24Hour: props.is24Hour,
@@ -29,11 +29,11 @@ export default class ButtonTimePicker extends React.Component {
   componentWillReceiveProps(nextProps) {
     if (
       nextProps.value != this.props.value ||
-      nextProps.isComplete != this.props.isComplete
+      nextProps.isEditable != this.props.isEditable
     ) {
       this.setState({
         timePickerValue: nextProps.value,
-        isComplete: nextProps.isComplete
+        isEditable: nextProps.isEditable
       });
     }
   }
@@ -41,7 +41,7 @@ export default class ButtonTimePicker extends React.Component {
   render() {
     const {
       type,
-      isComplete,
+      isEditable,
       timePickerValue,
       title,
       is24Hour,
@@ -51,7 +51,7 @@ export default class ButtonTimePicker extends React.Component {
       <View>
         <Button
           bordered
-          onPress={!isComplete ? this._showDateTimePicker : null}
+          onPress={isEditable ? this._showDateTimePicker : null}
           style={{ borderColor: "#bdbdbd" }}
         >
           <Text style={{ color: "black" }}>

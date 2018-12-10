@@ -20,11 +20,13 @@ export default class WhereSection extends React.Component {
 
   openMaps = type => {
     let srcNo;
+    let srcProvince;
     let srcStreetNumber;
     let srcCity;
     let destNo;
     let destStreetNumber;
     let destCity;
+    let destProvince;
 
     switch (type) {
       case "from_to":

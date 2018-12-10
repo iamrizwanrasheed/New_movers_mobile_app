@@ -33,6 +33,7 @@ export default class MoneySection extends React.Component {
       money: props.money,
       move: props.move,
       payment: props.payment,
+      actionName: props.actionName,
       isComplete: props.isComplete,
       totalTaxes: props.totalTaxes,
       totalCost: props.totalCost,
@@ -52,12 +53,14 @@ export default class MoneySection extends React.Component {
       nextProps.move != this.props.move ||
       nextProps.payment != this.props.payment ||
       nextProps.totalCost != this.props.totalCost ||
-      nextProps.isComplete != this.props.isComplete
+      nextProps.isComplete != this.props.isComplete ||
+      nextProps.actionName != this.props.actionName
     ) {
       this.setState({
         money: nextProps.money,
         move: nextProps.move,
         payment: nextProps.payment,
+        actionName: nextProps.actionName,
         isComplete: nextProps.isComplete,
         totalTaxes: nextProps.totalTaxes,
         totalCost: nextProps.totalCost,
@@ -297,6 +300,7 @@ export default class MoneySection extends React.Component {
     const {
       money,
       move,
+      actionName,
       isComplete,
       totalTaxes,
       totalCost,
@@ -319,7 +323,13 @@ export default class MoneySection extends React.Component {
           <ButtonTimePicker
             title={"Start"}
             type={"start"}
-            isComplete={isComplete}
+            isEditable={
+              actionName == "start" ||
+              actionName == "stop" ||
+              actionName == "submit"
+                ? true
+                : false
+            }
             is24Hour={false}
             value={money.move_cost.start}
             handleActionButton={this.props.handleActionButton}
@@ -328,7 +338,12 @@ export default class MoneySection extends React.Component {
           <ButtonTimePicker
             title={"Stop"}
             type={"stop"}
-            isComplete={isComplete}
+            isEditable={
+              actionName == "stop" ||
+              actionName == "submit"
+                ? true
+                : false
+            }
             is24Hour={false}
             value={money.move_cost.stop}
             handleActionButton={this.props.handleActionButton}
@@ -337,7 +352,12 @@ export default class MoneySection extends React.Component {
           <ButtonTimePicker
             title={"Break"}
             type={"break"}
-            isComplete={isComplete}
+            isEditable={
+              actionName == "stop" ||
+              actionName == "submit"
+                ? true
+                : false
+            }
             is24Hour={true}
             value={money.move_cost.breaks}
             handleActionButton={this.props.handleActionButton}
