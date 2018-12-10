@@ -671,17 +671,17 @@ export default class MoveDetailScreen extends React.Component {
   renderBadge(item, importance) {
     if (importance === "text_danger") {
       return (
-        <Badge danger style={styles.badgeContainer}>
+        <Badge style={[styles.badgeContainer, { backgroundColor: "#ea4335" }]}>
           <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
     } else if (importance === "text_warning") {
       return (
-        <Badge warning style={styles.badgeContainer}>
+        <Badge style={[styles.badgeContainer, { backgroundColor: "#fbbc05" }]}>
           <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
-    } else if (importance === "text_info") {
+    } else if (importance === "text_success") {
       return (
         <Badge success style={styles.badgeContainer}>
           <Text style={styles.badgeText}>{item}</Text>
@@ -689,8 +689,8 @@ export default class MoveDetailScreen extends React.Component {
       );
     } else {
       return (
-        <Badge style={[styles.badgeContainer, { backgroundColor: "#7a7a7a" }]}>
-          <Text style={styles.badgeText}>{item}</Text>
+        <Badge style={[styles.badgeContainer, { backgroundColor: "#cecece" }]}>
+          <Text style={[styles.badgeText, { color: "black" }]}>{item}</Text>
         </Badge>
       );
     }
@@ -866,8 +866,9 @@ export default class MoveDetailScreen extends React.Component {
                   icon="suitcase"
                   info={
                     move.data.what.cargo_type +
-                    " | " +
-                    move.data.what.descriptor
+                    (move.data.what.descriptor != ""
+                      ? " | " + move.data.what.descriptor
+                      : null)
                   }
                   move={move.data.move}
                 >
@@ -882,8 +883,9 @@ export default class MoveDetailScreen extends React.Component {
                   icon="location-arrow"
                   info={
                     move.data.where.location_from.locale +
-                    " | " +
-                    move.data.where.location_to.locale
+                    (move.data.where.location_to.locale != ""
+                      ? " | " + move.data.where.location_to.locale
+                      : null)
                   }
                   move={move.data.move}
                 >
@@ -897,7 +899,11 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title="When"
                   icon="clock-o"
-                  info={move.data.when.details.estimation_time}
+                  info={
+                    move.data.when.details.estimation_time != ""
+                      ? "Est: " + move.data.when.details.estimation_time
+                      : null
+                  }
                   move={move.data.move}
                 >
                   <WhenSection when={move.data.when} />
@@ -911,10 +917,9 @@ export default class MoveDetailScreen extends React.Component {
                   icon="truck"
                   info={
                     move.data.how.truck.truck.description +
-                    " | " +
                     (move.data.how.truck.user
-                      ? move.data.how.truck.user.name
-                      : "")
+                      ? " | " + move.data.how.truck.user.name
+                      : null)
                   }
                   move={move.data.move}
                 >

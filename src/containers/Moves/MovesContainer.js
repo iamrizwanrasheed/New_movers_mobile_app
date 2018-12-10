@@ -1,20 +1,16 @@
-import { connect } from "react-redux";
-import { bindActionCreators } from "redux";
-import { movesAction } from "../../actions/Moves/movesAction";
-import MovesScreen from "../../screens/Moves/MovesScreen";
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import { movesAction } from '../../actions/Moves/movesAction';
+import MovesScreen from '../../screens/Moves/MovesScreen';
 
-const mapStateToProps = state => {
-  return { moves: state.moves };
-};
-const mapDispatchToProps = dispatch => {
-  return {
-    fetchMyMoves: bindActionCreators(movesAction, dispatch)
-  };
-};
+const mapStateToProps = state => ({ moves: state.moves });
+const mapDispatchToProps = dispatch => ({
+  fetchMyMoves: bindActionCreators(movesAction, dispatch),
+});
 
 const MovesContainer = connect(
   mapStateToProps,
-  mapDispatchToProps
+  mapDispatchToProps,
 )(MovesScreen);
 
 export default MovesContainer;

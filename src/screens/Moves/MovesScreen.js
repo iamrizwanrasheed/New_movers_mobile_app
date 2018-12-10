@@ -1,7 +1,7 @@
-import React from "react";
-import { Ionicons } from "@expo/vector-icons";
-import Expo from "expo";
-import { Font } from "expo";
+import React from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import Expo from 'expo';
+import { Font } from 'expo';
 import {
   Container,
   Header,
@@ -14,24 +14,24 @@ import {
   Text,
   Card,
   View,
-  CardItem
-} from "native-base";
+  CardItem,
+} from 'native-base';
 import {
   StyleSheet,
   Image,
   TouchableOpacity,
-  RefreshControl
-} from "react-native";
+  RefreshControl,
+} from 'react-native';
 import {
   getFormattedDate,
-  getCommaSeparatedValues
-} from "../../utils/helperFunction";
+  getCommaSeparatedValues,
+} from '../../utils/helperFunction';
 
 export default class MovesScreen extends React.Component {
   constructor() {
     super();
     this.state = {
-      todayAlreadyPresent: false
+      todayAlreadyPresent: false,
     };
   }
 
@@ -42,8 +42,8 @@ export default class MovesScreen extends React.Component {
 
   async componentWillMount() {
     await Font.loadAsync({
-      "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
-      "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
+      'roboto-regular': require('../../assets/fonts/Roboto-Regular.ttf'),
+      'roboto-bold': require('../../assets/fonts/Roboto-Bold.ttf'),
     });
     this.setState({ fontLoaded: true });
   }
@@ -54,15 +54,16 @@ export default class MovesScreen extends React.Component {
       return (
         <View>
           <Text style={styles.todayDividerText}>
-            Today:{" "}
-            {`${new Date().getDate()} ${new Date().toLocaleString("en-us", {
-              month: "long"
+            Today:
+            {' '}
+            {`${new Date().getDate()} ${new Date().toLocaleString('en-us', {
+              month: 'long',
             })}`}
           </Text>
           <View
             style={{
-              borderBottomColor: "gray",
-              borderBottomWidth: 1
+              borderBottomColor: 'gray',
+              borderBottomWidth: 1,
             }}
           />
         </View>
@@ -71,11 +72,11 @@ export default class MovesScreen extends React.Component {
   }
 
   isGreaterThan24Hours(moveTime) {
-    let now = new Date();
-    let mtime = new Date(moveTime);
-    let diff = (now - mtime) / 100 / 60 / 60;
+    const now = new Date();
+    const mtime = new Date(moveTime);
+    const diff = (now - mtime) / 100 / 60 / 60;
     if (diff >= 24) {
-      return "for over 24 hours";
+      return 'for over 24 hours';
     }
     return null;
   }
@@ -86,131 +87,136 @@ export default class MovesScreen extends React.Component {
       <Container>
         <Content
           padder
-          refreshControl={
+          refreshControl={(
             <RefreshControl
               refreshing={this.props.moves.isFetching}
               onRefresh={() => this.props.fetchMyMoves(navigate)}
             />
-          }
+)}
         >
-          {this.props.moves.data &&
-            !this.props.moves.isFetching &&
-            this.props.moves.data.length == 0 && (
+          {this.props.moves.data
+            && !this.props.moves.isFetching
+            && this.props.moves.data.length == 0 && (
               <View style={styles.emptyListContainer}>
                 <Text style={styles.emptyListMessage}>
                   There are no moves assigned to you!
                 </Text>
               </View>
-            )}
-          {this.props.moves.data &&
-            !this.props.moves.isFetching &&
-            this.props.moves.data.length > 0 &&
-            this.state.fontLoaded &&
-            this.props.moves.data.map((move, idx) => {
-              return (
-                <View key={move.id}>
-                  {this.renderTodayDivider(idx)}
-                  <TouchableOpacity
-                    onPress={() =>
-                      this.props.navigation.navigate("MoveDetail", {
-                        id: move.id,
-                        contractName: move.contract_name,
-                        color: move.color,
-                        clientName: move.client_name,
-                        unconfirmed: move.unconfirmed,
-                        moveTime: move.move_time,
-                        received: move.received,
-                        stage: move.stage,
-                        subStage: move.sub_stage,
-                        isStart: move.is_start_app,
-                        isStop: move.is_stop_app,
-                        invoiceSent: move.invoice_sent,
-                        invoiceAccepted: move.invoice_accepted,
-                        payment: move.payment
-                      })
+          )}
+          {this.props.moves.data
+            && !this.props.moves.isFetching
+            && this.props.moves.data.length > 0
+            && this.state.fontLoaded
+            && this.props.moves.data.map((move, idx) => (
+              <View key={move.id}>
+                {this.renderTodayDivider(idx)}
+                <TouchableOpacity
+                  onPress={() => this.props.navigation.navigate('MoveDetail', {
+                    id: move.id,
+                    contractName: move.contract_name,
+                    color: move.color,
+                    clientName: move.client_name,
+                    unconfirmed: move.unconfirmed,
+                    moveTime: move.move_time,
+                    received: move.received,
+                    stage: move.stage,
+                    subStage: move.sub_stage,
+                    isStart: move.is_start_app,
+                    isStop: move.is_stop_app,
+                    invoiceSent: move.invoice_sent,
+                    invoiceAccepted: move.invoice_accepted,
+                    payment: move.payment,
+                  })
                     }
+                >
+                  <Card
+                    pointerEvents="none"
+                    button
+                    style={{ borderRadius: 4 }}
                   >
-                    <Card
-                      pointerEvents="none"
-                      button
-                      style={{ borderRadius: 4 }}
+                    <CardItem
+                      header
+                      style={{
+                        backgroundColor: move.color,
+                        height: 40,
+                        borderTopLeftRadius: 4,
+                        borderTopRightRadius: 4,
+                        padding: 2,
+                      }}
                     >
-                      <CardItem
-                        header
-                        style={{
-                          backgroundColor: move.color,
-                          height: 40,
-                          borderTopLeftRadius: 4,
-                          borderTopRightRadius: 4,
-                          padding: 2
-                        }}
-                      >
-                        <Text style={styles.cardHeaderText}>
-                          {getFormattedDate(move.move_date)} |{" "}
-                          {move.client_name}
-                        </Text>
-                      </CardItem>
+                      <Text style={styles.cardHeaderText}>
+                        {getFormattedDate(move.move_time)}
+                        {' '}
+|
+                        {' '}
+                        {move.client_name}
+                      </Text>
+                    </CardItem>
 
-                      <CardItem
-                        style={{
-                          paddingTop: 5,
-                          borderBottomLeftRadius: 4,
-                          borderBottomRightRadius: 4
-                        }}
-                      >
-                        <Body>
-                          {move.unconfirmed ? (
-                            <Text style={styles.cardConfirmationText}>
-                              <Ionicons
-                                name="md-warning"
-                                size={15}
-                                color="#F44336"
-                              />
-                              {" Unconfirmed by " + move.unconfirmed}{" "}
-                              {this.isGreaterThan24Hours(move.move_time)}
-                            </Text>
-                          ) : null}
-
-                          <Text style={styles.cardBasicInfo}>
-                            {move.truck_name}, {move.estimation_time} hs
+                    <CardItem
+                      style={{
+                        paddingTop: 5,
+                        borderBottomLeftRadius: 4,
+                        borderBottomRightRadius: 4,
+                      }}
+                    >
+                      <Body>
+                        {move.unconfirmed ? (
+                          <Text style={styles.cardConfirmationText}>
+                            <Ionicons
+                              name="md-warning"
+                              size={15}
+                              color="#F44336"
+                            />
+                            {` Unconfirmed by ${move.unconfirmed}`}
+                            {' '}
+                            {this.isGreaterThan24Hours(move.move_time)}
                           </Text>
-                          {move.driver ||
-                          move.mover_2_name ||
-                          move.mover_3_name ? (
+                        ) : null}
+
+                        <Text style={styles.cardBasicInfo}>
+                          {move.truck_name}
+,
+                          {' '}
+                          {move.estimation_time != '' ? `${move.estimation_time} hours` : ' '}
+                        </Text>
+                        {move.driver
+                          || move.mover_2_name
+                          || move.mover_3_name ? (
                             <Text style={styles.cardCollaborators}>
                               {getCommaSeparatedValues(
-                                move.driver,
+                                move.lead_name,
                                 move.mover_2_name,
-                                move.mover_3_name
+                                move.mover_3_name,
                               )}
                             </Text>
                           ) : null}
 
-                          {move.move_type_alert_id ||
-                          move.move_source_alert_id ||
-                          move.cargo_alert_id ||
-                          move.contract_stage_alert_id ? (
+                        {move.move_type_alert_id
+                          || move.move_source_alert_id
+                          || move.cargo_alert_id
+                          || move.contract_stage_alert_id ? (
                             <Text style={styles.cardFooterText}>
                               <Ionicons
                                 name="md-alert"
                                 size={15}
                                 color="#F44336"
-                              />{" "}
+                              />
+                              {' '}
                               {getCommaSeparatedValues(
                                 move.move_type_alert_id,
                                 move.move_source_alert_id,
                                 move.cargo_alert_id,
-                                move.contract_stage_alert_id
+                                move.contract_stage_alert_id,
                               )}
                             </Text>
                           ) : null}
-                        </Body>
-                      </CardItem>
-                    </Card>
-                  </TouchableOpacity>
-                </View>
-              );
-            })}
+                      </Body>
+                    </CardItem>
+                  </Card>
+                </TouchableOpacity>
+              </View>
+            ))}
         </Content>
       </Container>
     );
@@ -219,75 +225,73 @@ export default class MovesScreen extends React.Component {
 
 const styles = StyleSheet.create({
   cardHeaderText: {
-    color: "white",
-    fontFamily: "roboto-bold"
+    color: 'white',
+    fontFamily: 'roboto-bold',
   },
   cardFooterText: {
     fontSize: 13,
-    color: "#7a7a7a",
-    marginTop: 7
+    color: '#7a7a7a',
+    marginTop: 7,
   },
   cardConfirmationText: {
-    fontFamily: "roboto-bold",
+    fontFamily: 'roboto-bold',
     fontSize: 13,
-    color: "#7a7a7a",
-    fontWeight: "bold",
-    marginBottom: 7
+    color: '#7a7a7a',
+    fontWeight: 'bold',
+    marginBottom: 7,
   },
   cardBasicInfo: {
-    color: "black",
-    fontFamily: "roboto-regular"
+    color: 'black',
+    fontFamily: 'roboto-regular',
   },
   cardCollaborators: {
-    color: "black",
-    fontFamily: "roboto-regular"
+    color: 'black',
+    fontFamily: 'roboto-regular',
   },
   todayDividerText: {
-    color: "gray",
+    color: 'gray',
     fontSize: 12,
-    alignSelf: "center"
+    alignSelf: 'center',
   },
   emptyListContainer: {
     flex: 1,
-    justifyContent: "center"
+    justifyContent: 'center',
   },
   emptyListMessage: {
-    textAlign: "center",
-    marginTop: "50%",
-    color: "gray"
-  }
+    textAlign: 'center',
+    marginTop: '50%',
+    color: 'gray',
+  },
 });
 
-MovesScreen.navigationOptions = ({ navigation }) => {
-  return {
-    header: (
-      <Header
-        style={{
-          paddingTop: Expo.Constants.statusBarHeight,
-          backgroundColor: "white",
-          height: 80
-        }}
-      >
-        <Left style={{ flex: 1 }}>
-          <Button transparent onPress={() => navigation.openDrawer()}>
-            <Icon name="menu" style={{ color: "gray" }} />
-          </Button>
-        </Left>
-        <Body style={{ flex: 2 }}>
-          <Image
-            source={require("../../images/logo.png")}
-            style={{ width: 138, height: "100%", resizeMode: "contain" }}
+MovesScreen.navigationOptions = ({ navigation }) => ({
+  header: (
+    <Header
+      style={{
+        paddingTop: Expo.Constants.statusBarHeight,
+        backgroundColor: 'white',
+        height: 80,
+      }}
+    >
+      <Left style={{ flex: 1 }}>
+        <Button transparent onPress={() => navigation.openDrawer()}>
+          <Icon name="menu" style={{ color: 'gray' }} />
+        </Button>
+      </Left>
+      <Body style={{ flex: 2 }}>
+        <Image
+          source={require('../../images/logo.png')}
+          style={{ width: 138, height: '100%', resizeMode: 'contain' }}
+        />
+      </Body>
+      <Right style={{ flex: 1 }}>
+        <Button transparent>
+          <Icon
+            name="ios-notifications-outline"
+            style={{ color: 'gray', fontSize: 26 }}
           />
-        </Body>
-        <Right style={{ flex: 1 }}>
-          <Button transparent>
-            <Icon
-              name="ios-notifications-outline"
-              style={{ color: "gray", fontSize: 26 }}
-            />
-          </Button>
-        </Right>
-      </Header>
-    )
-  };
-};
+        </Button>
+      </Right>
+    </Header>
+  ),
+});

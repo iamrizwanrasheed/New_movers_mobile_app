@@ -19,52 +19,54 @@ export default class WhereSection extends React.Component {
   }
 
   openMaps = type => {
+    let srcNo;
     let srcStreetNumber;
     let srcCity;
-    let srcProvince;
+    let destNo;
     let destStreetNumber;
     let destCity;
-    let destProvince;
 
     switch (type) {
       case "from_to":
+        console.log("from_to");
+        srcNo = this.state.where.location_from.no;
         srcStreetNumber = this.state.where.location_from.street;
         srcCity = this.state.where.location_from.city;
-        srcProvince = this.state.where.location_from.province;
-
+        
+        destNo = this.state.where.location_to.no;
         destStreetNumber = this.state.where.location_to.street;
         destCity = this.state.where.location_to.city;
-        destProvince = this.state.where.location_to.province;
         if (
           srcStreetNumber &&
           srcCity &&
-          srcProvince &&
+          srcNo &&
           destStreetNumber &&
           destCity &&
-          destProvince
+          destNo
         ) {
+          console.log(`https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`)
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&origin=${srcStreetNumber}+${srcCity}%2c+${srcProvince}&destination=${destStreetNumber}+${destCity}%2c+${destProvince}`
+            `https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
           );
         }
         break;
       case "start":
+        srcNo = this.state.where.location_from.no;
         srcStreetNumber = this.state.where.location_from.street;
         srcCity = this.state.where.location_from.city;
-        srcProvince = this.state.where.location_from.province;
-        if (srcStreetNumber && srcCity && srcProvince) {
+        if ((srcStreetNumber && srcCity, srcNo)) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&origin=&destination=${srcStreetNumber}+${srcCity}%2c+${srcProvince}`
+            `https://www.google.com/maps/dir/?api=1&destination=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}`
           );
         }
         break;
       case "stop":
+        destNo = this.state.where.location_to.no;
         destStreetNumber = this.state.where.location_to.street;
         destCity = this.state.where.location_to.city;
-        destProvince = this.state.where.location_to.province;
-        if (destStreetNumber && destCity && destProvince) {
+        if (destStreetNumber && destCity && destNo) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&origin=&destination=${destStreetNumber}+${destCity}%2c+${destProvince}`
+            `https://www.google.com/maps/dir/?api=1&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
           );
         }
         break;

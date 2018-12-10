@@ -1,18 +1,18 @@
-import React from "react";
-import { AsyncStorage } from "react-native";
-import { LoggedInRouter, LoggedOutRouter } from "./Navigators";
+import React from 'react';
+import { AsyncStorage } from 'react-native';
+import { LoggedInRouter, LoggedOutRouter } from './Navigators';
 
 export default class AppNavigator extends React.Component {
   constructor() {
     super();
     this.state = {
-      token: ""
+      token: '',
     };
   }
 
   async componentDidMount() {
-    const token = await AsyncStorage.getItem("access_token");
-    this.setState({ token: token });
+    const token = await AsyncStorage.getItem('access_token');
+    this.setState({ token });
   }
 
   render() {
@@ -20,8 +20,7 @@ export default class AppNavigator extends React.Component {
     // AsyncStorage.clear();
     if (token) {
       return <LoggedInRouter />;
-    } else {
-      return <LoggedOutRouter />;
     }
+    return <LoggedOutRouter />;
   }
 }

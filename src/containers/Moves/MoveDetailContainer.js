@@ -1,5 +1,5 @@
-import { connect } from "react-redux";
-import { bindActionCreators } from "redux";
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
 import {
   moveDetailsAction,
   setConfirmAction,
@@ -14,47 +14,43 @@ import {
   updatePackingAmount,
   updateOtherCostAmount,
   updateSurchargeCostAmount,
-  updateFuelCostAmount
-} from "../../actions/Moves/moveDetailAction";
-import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
+  updateFuelCostAmount,
+} from '../../actions/Moves/moveDetailAction';
+import MoveDetailScreen from '../../screens/Moves/MoveDetailScreen';
 
-const mapStateToProps = state => {
-  return { move: state.moveDetail };
-};
-const mapDispatchToProps = dispatch => {
-  return {
-    getMoveDetails: bindActionCreators(moveDetailsAction, dispatch),
-    updateCharges: bindActionCreators(updateCharges, dispatch),
-    updatePaymentType: bindActionCreators(updatePaymentType, dispatch),
-    updatePaymentAmount: bindActionCreators(updatePaymentAmount, dispatch),
-    updatePackingAmount: bindActionCreators(updatePackingAmount, dispatch),
-    updateOtherCostAmount: bindActionCreators(updateOtherCostAmount, dispatch),
-    updateSurchargeCostAmount: bindActionCreators(
-      updateSurchargeCostAmount,
-      dispatch
-    ),
-    updateFuelCostAmount: bindActionCreators(updateFuelCostAmount, dispatch),
-    updateCostsSelected: bindActionCreators(updateCostsSelected, dispatch),
-    setConfirmAction: bindActionCreators(setConfirmAction, dispatch),
-    setCostHourlyStartAction: bindActionCreators(
-      setCostHourlyStartAction,
-      dispatch
-    ),
-    setCostHourlyStopAction: bindActionCreators(
-      setCostHourlyStopAction,
-      dispatch
-    ),
-    setCostHourlyBreakAction: bindActionCreators(
-      setCostHourlyBreakAction,
-      dispatch
-    ),
-    setCompleteStage: bindActionCreators(setCompleteStage, dispatch)
-  };
-};
+const mapStateToProps = state => ({ move: state.moveDetail });
+const mapDispatchToProps = dispatch => ({
+  getMoveDetails: bindActionCreators(moveDetailsAction, dispatch),
+  updateCharges: bindActionCreators(updateCharges, dispatch),
+  updatePaymentType: bindActionCreators(updatePaymentType, dispatch),
+  updatePaymentAmount: bindActionCreators(updatePaymentAmount, dispatch),
+  updatePackingAmount: bindActionCreators(updatePackingAmount, dispatch),
+  updateOtherCostAmount: bindActionCreators(updateOtherCostAmount, dispatch),
+  updateSurchargeCostAmount: bindActionCreators(
+    updateSurchargeCostAmount,
+    dispatch,
+  ),
+  updateFuelCostAmount: bindActionCreators(updateFuelCostAmount, dispatch),
+  updateCostsSelected: bindActionCreators(updateCostsSelected, dispatch),
+  setConfirmAction: bindActionCreators(setConfirmAction, dispatch),
+  setCostHourlyStartAction: bindActionCreators(
+    setCostHourlyStartAction,
+    dispatch,
+  ),
+  setCostHourlyStopAction: bindActionCreators(
+    setCostHourlyStopAction,
+    dispatch,
+  ),
+  setCostHourlyBreakAction: bindActionCreators(
+    setCostHourlyBreakAction,
+    dispatch,
+  ),
+  setCompleteStage: bindActionCreators(setCompleteStage, dispatch),
+});
 
 const MoveDetailContainer = connect(
   mapStateToProps,
-  mapDispatchToProps
+  mapDispatchToProps,
 )(MoveDetailScreen);
 
 export default MoveDetailContainer;

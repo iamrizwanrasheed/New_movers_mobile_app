@@ -1,21 +1,18 @@
-import React from "react";
-import { ImageBackground, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { Container, Content, Text, List, ListItem } from "native-base";
-import { AsyncStorage } from "react-native";
+import React from 'react';
+import { ImageBackground, View, AsyncStorage } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import {
+  Container, Content, Text, List, ListItem,
+} from 'native-base';
 
 const routes = [
-  { route: "Moves", icon: "md-filing" },
-  { route: "Logout", icon: "md-log-out" }
+  { route: 'Moves', icon: 'md-filing' },
+  { route: 'Logout', icon: 'md-log-out' },
 ];
 export default class SideBar extends React.Component {
-  constructor() {
-    super();
-  }
-
   logout() {
     AsyncStorage.clear();
-    this.props.navigation.navigate("Login");
+    this.props.navigation.navigate('Login');
   }
 
   render() {
@@ -26,34 +23,31 @@ export default class SideBar extends React.Component {
             style={{
               flex: 1,
               height: 100,
-              paddingTop: 20
+              paddingTop: 20,
             }}
           >
             <ImageBackground
-              source={require("../../images/logo_dark.png")}
+              source={require('../../images/logo_dark.png')}
               style={{
-                height: "100%"
+                height: '100%',
               }}
             />
           </View>
           <View style={{ flex: 1, paddingTop: 10 }}>
             <List
               dataArray={routes}
-              renderRow={data => {
-                return (
-                  <ListItem
-                    button
-                    onPress={() =>
-                      data.route == "Logout"
-                        ? this.logout()
-                        : this.props.navigation.navigate(data.route)
+              renderRow={data => (
+                <ListItem
+                  button
+                  onPress={() => (data.route == 'Logout'
+                    ? this.logout()
+                    : this.props.navigation.navigate(data.route))
                     }
-                  >
-                    <Ionicons name={data.icon} size={20} color="gray" />
-                    <Text style={{ marginLeft: 5 }}>{data.route}</Text>
-                  </ListItem>
-                );
-              }}
+                >
+                  <Ionicons name={data.icon} size={20} color="gray" />
+                  <Text style={{ marginLeft: 5 }}>{data.route}</Text>
+                </ListItem>
+              )}
             />
           </View>
         </Content>
