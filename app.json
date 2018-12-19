@@ -2,7 +2,7 @@
   "expo": {
     "sdkVersion": "27.0.0",
     "splash": {
-      "image": "./src/images/splash.png"
+      "image": "./src/images/logo.png"
     },
     "slug": "movers_mobile",
     "name": "movers_mobile",

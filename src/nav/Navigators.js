@@ -4,6 +4,7 @@ import {
   createStackNavigator,
 } from 'react-navigation';
 import MovesContainer from '../containers/Moves/MovesContainer';
+import PastMovesContainer from '../containers/Moves/PastMovesContainer';
 import MoveDetailContainer from '../containers/Moves/MoveDetailContainer';
 import LoginContainer from '../containers/Auth/LoginContainer';
 import SideBar from '../components/SideBar/SideBar';
@@ -15,6 +16,16 @@ const MovesStack = createStackNavigator(
   },
   {
     initialRouteName: 'Moves',
+  },
+);
+
+const PastMovesStack = createStackNavigator(
+  {
+    PastMoves: { screen: PastMovesContainer },
+    MoveDetail: { screen: MoveDetailContainer },
+  },
+  {
+    initialRouteName: 'PastMoves',
   },
 );
 
@@ -30,6 +41,7 @@ export const LoginStack = createStackNavigator(
 export const LoggedInRouter = createDrawerNavigator(
   {
     Moves: { screen: MovesStack },
+    PastMoves: { screen: PastMovesStack },
     Login: { screen: LoginStack },
   },
   {
@@ -41,6 +53,7 @@ export const LoggedOutRouter = createStackNavigator(
   {
     Login: { screen: LoginStack },
     Moves: { screen: LoggedInRouter },
+    PastMoves: { screen: LoggedInRouter },
   },
   {
     headerMode: 'none',

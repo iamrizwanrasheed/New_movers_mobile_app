@@ -6,8 +6,9 @@ import {
 } from 'native-base';
 
 const routes = [
-  { route: 'Moves', icon: 'md-filing' },
-  { route: 'Logout', icon: 'md-log-out' },
+  { route: 'Moves', title: 'Upcoming Moves', icon: 'md-filing' },
+  { route: 'PastMoves', title: 'Past Moves', icon: 'md-filing' },
+  { route: 'Logout', title: 'Logout', icon: 'md-log-out' },
 ];
 export default class SideBar extends React.Component {
   logout() {
@@ -42,10 +43,10 @@ export default class SideBar extends React.Component {
                   onPress={() => (data.route == 'Logout'
                     ? this.logout()
                     : this.props.navigation.navigate(data.route))
-                    }
+                  }
                 >
                   <Ionicons name={data.icon} size={20} color="gray" />
-                  <Text style={{ marginLeft: 5 }}>{data.route}</Text>
+                  <Text style={{ marginLeft: 5 }}>{data.title}</Text>
                 </ListItem>
               )}
             />

@@ -37,6 +37,7 @@ export default class MovesScreen extends React.Component {
 
   componentDidMount() {
     const { navigate } = this.props.navigation;
+    console.log('this.props.navigation', this.props.navigation);
     this.props.fetchMyMoves(navigate);
   }
 
@@ -127,13 +128,9 @@ export default class MovesScreen extends React.Component {
                     invoiceAccepted: move.invoice_accepted,
                     payment: move.payment,
                   })
-                    }
+                  }
                 >
-                  <Card
-                    pointerEvents="none"
-                    button
-                    style={{ borderRadius: 4 }}
-                  >
+                  <Card pointerEvents="none" button style={{ borderRadius: 4 }}>
                     <CardItem
                       header
                       style={{
@@ -178,38 +175,40 @@ export default class MovesScreen extends React.Component {
                           {move.truck_name}
 ,
                           {' '}
-                          {move.estimation_time != '' ? `${move.estimation_time} hours` : ' '}
+                          {move.estimation_time != ''
+                            ? `${move.estimation_time} hours`
+                            : ' '}
                         </Text>
                         {move.driver
-                          || move.mover_2_name
-                          || move.mover_3_name ? (
-                            <Text style={styles.cardCollaborators}>
-                              {getCommaSeparatedValues(
-                                move.lead_name,
-                                move.mover_2_name,
-                                move.mover_3_name,
-                              )}
-                            </Text>
+                        || move.mover_2_name
+                        || move.mover_3_name ? (
+                          <Text style={styles.cardCollaborators}>
+                            {getCommaSeparatedValues(
+                              move.lead_name,
+                              move.mover_2_name,
+                              move.mover_3_name,
+                            )}
+                          </Text>
                           ) : null}
 
                         {move.move_type_alert_id
-                          || move.move_source_alert_id
-                          || move.cargo_alert_id
-                          || move.contract_stage_alert_id ? (
-                            <Text style={styles.cardFooterText}>
-                              <Ionicons
-                                name="md-alert"
-                                size={15}
-                                color="#F44336"
-                              />
-                              {' '}
-                              {getCommaSeparatedValues(
-                                move.move_type_alert_id,
-                                move.move_source_alert_id,
-                                move.cargo_alert_id,
-                                move.contract_stage_alert_id,
-                              )}
-                            </Text>
+                        || move.move_source_alert_id
+                        || move.cargo_alert_id
+                        || move.contract_stage_alert_id ? (
+                          <Text style={styles.cardFooterText}>
+                            <Ionicons
+                              name="md-alert"
+                              size={15}
+                              color="#F44336"
+                            />
+                            {' '}
+                            {getCommaSeparatedValues(
+                              move.move_type_alert_id,
+                              move.move_source_alert_id,
+                              move.cargo_alert_id,
+                              move.contract_stage_alert_id,
+                            )}
+                          </Text>
                           ) : null}
                       </Body>
                     </CardItem>
@@ -279,10 +278,14 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
         </Button>
       </Left>
       <Body style={{ flex: 2 }}>
-        <Image
-          source={require('../../images/logo.png')}
-          style={{ width: 138, height: '100%', resizeMode: 'contain' }}
-        />
+        {navigation.state.routeName == 'Moves' ? (
+          <Image
+            source={require('../../images/logo.png')}
+            style={{ width: 138, height: '100%', resizeMode: 'contain' }}
+          />
+        ) : (
+          <Text style={{ fontSize: 20, color: 'gray', fontWeight: 'bold' }}>Past Moves</Text>
+        )}
       </Body>
       <Right style={{ flex: 1 }}>
         <Button transparent>
