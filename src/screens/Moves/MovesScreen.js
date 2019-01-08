@@ -194,7 +194,12 @@ export default class MovesScreen extends React.Component {
                         {move.move_type_alert_id
                         || move.move_source_alert_id
                         || move.cargo_alert_id
-                        || move.contract_stage_alert_id ? (
+                        || move.contract_stage_alert_id
+                        || move.start_access_alert_id
+                        || move.stop_access_alert_id
+                        || move.equipment_alert_id
+                        || move.time_alert_id
+                        || move.payment_alert_id ? (
                           <Text style={styles.cardFooterText}>
                             <Ionicons
                               name="md-alert"
@@ -207,6 +212,11 @@ export default class MovesScreen extends React.Component {
                               move.move_source_alert_id,
                               move.cargo_alert_id,
                               move.contract_stage_alert_id,
+                              move.start_access_alert_id,
+                              move.stop_access_alert_id,
+                              move.equipment_alert_id,
+                              move.time_alert_id,
+                              move.payment_alert_id,
                             )}
                           </Text>
                           ) : null}
@@ -284,7 +294,9 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
             style={{ width: 138, height: '100%', resizeMode: 'contain' }}
           />
         ) : (
-          <Text style={{ fontSize: 20, color: 'gray', fontWeight: 'bold' }}>Past Moves</Text>
+          <Text style={{ fontSize: 20, color: 'gray', fontWeight: 'bold' }}>
+            Past Moves
+          </Text>
         )}
       </Body>
       <Right style={{ flex: 1 }}>

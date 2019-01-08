@@ -16,7 +16,7 @@
     "jest-expo": "~27.0.0",
     "prettier": "^1.14.3",
     "react-dom": "^16.5.2",
-    "react-native-scripts": "1.14.0",
+    "react-native-scripts": "^2.0.1",
     "react-test-renderer": "16.3.1"
   },
   "main": "./node_modules/react-native-scripts/build/bin/crna-entry.js",
@@ -41,10 +41,10 @@
   },
   "dependencies": {
     "enzyme-to-json": "^3.3.4",
-    "expo": "^27.0.1",
-    "native-base": "^2.8.0",
+    "expo": "^30.0.0",
+    "native-base": "2.8.2",
     "react": "16.3.1",
-    "react-native": "~0.55.2",
+    "react-native": "https://github.com/expo/react-native/archive/sdk-30.0.0.tar.gz",
     "react-native-elements": "^0.19.1",
     "react-native-geocoding": "^0.3.0",
     "react-native-google-maps-directions": "^2.0.0",
