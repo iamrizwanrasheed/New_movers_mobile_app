@@ -22,7 +22,7 @@ export default class WhoSection extends React.Component {
     const { who } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: 'column' }}>
-        {/*Discount 1 section */}
+        {/* Discount 1 section */}
         {who && who.name ? (
           <View
             style={{
@@ -108,9 +108,11 @@ var styles = StyleSheet.create({
   label: {
     flex: 1,
     color: 'gray',
+    fontSize: 14,
   },
   text: {
     flex: 2,
     textAlign: 'right',
+    fontSize: 14,
   },
 });

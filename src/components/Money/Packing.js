@@ -1,5 +1,7 @@
-import React from "react";
-import { View, Text, Item, Input } from "native-base";
+import React from 'react';
+import {
+  View, Text, Item, Input,
+} from 'native-base';
 
 export default class Packing extends React.Component {
   constructor(props) {
@@ -7,33 +9,36 @@ export default class Packing extends React.Component {
     this.state = {
       isComplete: props.isComplete,
       onChangeTextHandler: props.onChangeTextHandler,
-      money: props.money
+      money: props.money,
     };
   }
 
   componentWillReceiveProps(nextProps) {
     if (
-      nextProps.isComplete != this.props.isComplete ||
-      nextProps.money != this.props.money
+      nextProps.isComplete != this.props.isComplete
+      || nextProps.money != this.props.money
     ) {
-      this.setState({ isComplete: nextProps.isComplete, money: nextProps.money });
+      this.setState({
+        isComplete: nextProps.isComplete,
+        money: nextProps.money,
+      });
     }
   }
 
   render() {
     const { isComplete, money, onChangeTextHandler } = this.state;
     return (
-      <View style={{ flexDirection: "column" }}>
+      <View style={{ flexDirection: 'column' }}>
         <View
           style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            paddingTop: 10
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            paddingTop: 10,
           }}
         >
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>Packing</Text>
+          <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Packing</Text>
 
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>
+          <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
             $
             {money.packing_supplies.total_packing
               ? money.packing_supplies.total_packing
@@ -42,11 +47,11 @@ export default class Packing extends React.Component {
         </View>
         <View
           style={{
-            flexDirection: "row",
-            padding: 5
+            flexDirection: 'row',
+            padding: 5,
           }}
         >
-          <Item regular style={{ flex: 2 }}>
+          <Item regular style={{ flex: 2, borderRadius: 5 }}>
             <Input
               placeholder="Description"
               placeholderTextColor="gray"
@@ -54,17 +59,17 @@ export default class Packing extends React.Component {
               defaultValue={
                 money.packing_supplies.packing_details
                   ? money.packing_supplies.packing_details
-                  : ""
+                  : ''
               }
-              onChange={event => {
+              onChange={(event) => {
                 onChangeTextHandler(
                   event.nativeEvent.text,
-                  "packing_description"
+                  'packing_description',
                 );
               }}
             />
           </Item>
-          <Item regular style={{ flex: 1 }}>
+          <Item regular style={{ flex: 1, borderRadius: 5 }}>
             <Input
               placeholder="Amount"
               placeholderTextColor="gray"
@@ -72,8 +77,8 @@ export default class Packing extends React.Component {
               defaultValue={`$${
                 money.packing_supplies.other ? money.packing_supplies.other : 0
               }`}
-              onChange={event => {
-                onChangeTextHandler(event.nativeEvent.text, "packing_amount");
+              onChange={(event) => {
+                onChangeTextHandler(event.nativeEvent.text, 'packing_amount');
               }}
             />
           </Item>

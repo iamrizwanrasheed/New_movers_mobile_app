@@ -1,5 +1,7 @@
-import React from "react";
-import { View, Text, Item, Input, CheckBox } from "native-base";
+import React from 'react';
+import {
+  View, Text, Item, Input, CheckBox,
+} from 'native-base';
 
 export default class Surcharge extends React.Component {
   constructor(props) {
@@ -7,18 +9,18 @@ export default class Surcharge extends React.Component {
     this.state = {
       isComplete: props.isComplete,
       onChangeTextHandler: props.onChangeTextHandler,
-      money: props.money
+      money: props.money,
     };
   }
 
   componentWillReceiveProps(nextProps) {
     if (
-      nextProps.isComplete != this.props.isComplete ||
-      nextProps.money != this.props.money
+      nextProps.isComplete != this.props.isComplete
+      || nextProps.money != this.props.money
     ) {
       this.setState({
         isComplete: nextProps.isComplete,
-        money: nextProps.money
+        money: nextProps.money,
       });
     }
   }
@@ -26,49 +28,50 @@ export default class Surcharge extends React.Component {
   render() {
     const { money, isComplete, onChangeTextHandler } = this.state;
     return (
-      <View style={{ flexDirection: "column" }}>
+      <View style={{ flexDirection: 'column' }}>
         <View
           style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            paddingTop: 5
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            paddingTop: 5,
           }}
         >
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>Surcharge</Text>
+          <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Surcharge</Text>
 
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>
-            ${money.surcharge.surcharge}
+          <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
+            $
+            {money.surcharge.surcharge}
           </Text>
         </View>
 
         <View
           style={{
-            flexDirection: "row",
-            padding: 5
+            flexDirection: 'row',
+            padding: 5,
           }}
         >
-          <Item regular style={{ flex: 2 }}>
+          <Item regular style={{ flex: 2, borderRadius: 5 }}>
             <Input
               placeholder="Description"
               placeholderTextColor="gray"
               editable={!isComplete}
               defaultValue={money.surcharge.description}
-              onChange={event => {
+              onChange={(event) => {
                 onChangeTextHandler(
                   event.nativeEvent.text,
-                  "surcharge_description"
+                  'surcharge_description',
                 );
               }}
             />
           </Item>
-          <Item regular style={{ flex: 1 }}>
+          <Item regular style={{ flex: 1, borderRadius: 5 }}>
             <Input
               placeholder="Amount"
               placeholderTextColor="gray"
               editable={!isComplete}
               defaultValue={`$${money.surcharge.surcharge}`}
-              onChange={event => {
-                onChangeTextHandler(event.nativeEvent.text, "surcharge_amount");
+              onChange={(event) => {
+                onChangeTextHandler(event.nativeEvent.text, 'surcharge_amount');
               }}
             />
           </Item>

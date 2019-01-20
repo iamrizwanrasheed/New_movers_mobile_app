@@ -6,6 +6,9 @@ import {
   calculateTotalCost
 } from "../../utils/screens/Moves/MoveDetailHelper";
 import {
+  getFormattedDate,
+} from '../../utils/helperFunction';
+import {
   StyleSheet,
   ScrollView,
   Dimensions,
@@ -1249,7 +1252,7 @@ var styles = StyleSheet.create({
 MoveDetailScreen.navigationOptions = ({ navigation }) => {
   return {
     title:
-      navigation.getParam("clientName") + " - " + navigation.getParam("id"),
+      getFormattedDate(navigation.getParam('moveTime')) + ' | ' + navigation.getParam("clientName"),
     headerTintColor: "#fff",
     headerStyle: {
       backgroundColor: navigation.getParam("color")

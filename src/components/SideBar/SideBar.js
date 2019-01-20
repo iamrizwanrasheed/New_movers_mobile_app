@@ -1,14 +1,29 @@
 import React from 'react';
 import { ImageBackground, View, AsyncStorage } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, FontAwesome, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   Container, Content, Text, List, ListItem,
 } from 'native-base';
 
 const routes = [
-  { route: 'Moves', title: 'Upcoming Moves', icon: 'md-filing' },
-  { route: 'PastMoves', title: 'Past Moves', icon: 'md-filing' },
-  { route: 'Logout', title: 'Logout', icon: 'md-log-out' },
+  {
+    route: 'Moves',
+    title: 'Upcoming Moves',
+    icon: 'truck',
+    iconType: 'MaterialCommunityIcons',
+  },
+  {
+    route: 'PastMoves',
+    title: 'Past Moves',
+    icon: 'truck',
+    iconType: 'FontAwesome',
+  },
+  {
+    route: 'Logout',
+    title: 'Logout',
+    icon: 'md-log-out',
+    iconType: 'Ionicons',
+  },
 ];
 export default class SideBar extends React.Component {
   logout() {
@@ -45,7 +60,17 @@ export default class SideBar extends React.Component {
                     : this.props.navigation.navigate(data.route))
                   }
                 >
-                  <Ionicons name={data.icon} size={20} color="gray" />
+                  {data.iconType === 'Ionicons' && (
+                    <Ionicons name={data.icon} size={20} color="gray" />
+                  )}
+
+                  {data.iconType === 'MaterialCommunityIcons' && (
+                    <MaterialCommunityIcons name={data.icon} size={20} color="gray" />
+                  )}
+
+                  {data.iconType === 'FontAwesome' && (
+                    <FontAwesome name={data.icon} size={20} color="gray" />
+                  )}
                   <Text style={{ marginLeft: 5 }}>{data.title}</Text>
                 </ListItem>
               )}

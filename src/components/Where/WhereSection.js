@@ -270,10 +270,12 @@ export default class WhereSection extends React.Component {
 var styles = StyleSheet.create({
   label: {
     flex: 1,
-    color: "gray"
+    color: "gray",
+    fontSize: 14
   },
   text: {
     flex: 2,
-    textAlign: "right"
+    textAlign: "right",
+    fontSize: 14
   }
 });

@@ -317,7 +317,7 @@ export default class MoneySection extends React.Component {
           style={{
             flexDirection: "row",
             justifyContent: "space-around",
-            margin: 5
+            margin: 5,
           }}
         >
           <ButtonTimePicker
@@ -490,7 +490,7 @@ export default class MoneySection extends React.Component {
               bordered
               dark
               onPress={this.openAddChargeModal.bind(this)}
-              style={{ height: 50, width: 100, marginRight: 5 }}
+              style={{ height: 50, width: 100, marginRight: 5, borderRadius: 5 }}
             >
               <Text>Charge</Text>
             </Button>
@@ -500,12 +500,12 @@ export default class MoneySection extends React.Component {
             bordered
             dark
             onPress={this.openPaymentTypeModal.bind(this)}
-            style={{ height: 50, width: 100, marginRight: 5 }}
+            style={{ height: 50, width: 100, marginRight: 5, borderRadius: 5 }}
           >
             <Text>{paymentType ? paymentType : "Type"}</Text>
           </Button>
 
-          <Item regular style={{ height: 50, width: 100 }}>
+          <Item regular style={{ height: 50, width: 100, borderRadius: 5 }}>
             <Input
               bordered
               dark

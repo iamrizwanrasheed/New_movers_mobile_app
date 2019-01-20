@@ -52,7 +52,14 @@ export default class ButtonTimePicker extends React.Component {
         <Button
           bordered
           onPress={isEditable ? this._showDateTimePicker : null}
-          style={{ borderColor: "#bdbdbd" }}
+          style={{
+            borderColor: "#bdbdbd",
+            width: 95,
+            height: 45,
+            borderRadius: 5,
+            alignItems: "center",
+            justifyContent: "center"
+          }}
         >
           <Text style={{ color: "black" }}>
             {timePickerValue ? timePickerValue : title}

@@ -1,19 +1,19 @@
-import React from "react";
-import { StyleSheet } from "react-native";
-import { View, Text, Body } from "native-base";
+import React from 'react';
+import { StyleSheet } from 'react-native';
+import { View, Text, Body } from 'native-base';
 
 export default class WhenSection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      when: props.when
+      when: props.when,
     };
   }
 
   componentWillReceiveProps(nextProps) {
     if (nextProps.when != this.props.when) {
       this.setState({
-        when: nextProps.when
+        when: nextProps.when,
       });
     }
   }
@@ -21,12 +21,12 @@ export default class WhenSection extends React.Component {
   render() {
     const { when } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: "column" }}>
+      <View style={{ flex: 1, flexDirection: 'column' }}>
         {when && when.details && when.details.estimation_time ? (
           <View
             style={{
-              flexDirection: "row",
-              justifyContent: "space-between"
+              flexDirection: 'row',
+              justifyContent: 'space-between',
             }}
           >
             <Text style={styles.label}>Estimation time</Text>
@@ -37,14 +37,16 @@ export default class WhenSection extends React.Component {
         {when && when.date && when.time ? (
           <View
             style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginTop: 5
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: 5,
             }}
           >
             <Text style={styles.label}>Date and Time</Text>
             <Text style={styles.text}>
-              {when.date} {when.time}
+              {when.date} 
+{' '}
+{when.time}
             </Text>
           </View>
         ) : null}
@@ -52,9 +54,9 @@ export default class WhenSection extends React.Component {
         {when && when.details && when.details.time_range ? (
           <View
             style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginTop: 5
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: 5,
             }}
           >
             <Text style={styles.label}>Range</Text>
@@ -65,9 +67,9 @@ export default class WhenSection extends React.Component {
         {when && when.note ? (
           <View
             style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginTop: 5
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: 5,
             }}
           >
             <Text style={styles.label}>Notes</Text>
@@ -82,10 +84,12 @@ export default class WhenSection extends React.Component {
 var styles = StyleSheet.create({
   label: {
     flex: 1,
-    color: "gray"
+    color: 'gray',
+    fontSize: 14,
   },
   text: {
     flex: 2,
-    textAlign: "right"
-  }
+    textAlign: 'right',
+    fontSize: 14,
+  },
 });

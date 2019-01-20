@@ -1,7 +1,9 @@
-import React from "react";
-import { Card, CardItem, View } from "native-base";
-import { StyleSheet, Text, TouchableOpacity, Animated } from "react-native";
-import { FontAwesome } from "@expo/vector-icons";
+import React from 'react';
+import { Card, CardItem, View } from 'native-base';
+import {
+  StyleSheet, Text, TouchableOpacity, Animated,
+} from 'react-native';
+import { FontAwesome } from '@expo/vector-icons';
 
 export default class ExpandableCard extends React.Component {
   constructor(props) {
@@ -11,57 +13,59 @@ export default class ExpandableCard extends React.Component {
       icon: props.icon,
       info: props.info,
       expanded: false,
-      animation: new Animated.Value(50)
+      animation: new Animated.Value(50),
     };
   }
 
   componentWillReceiveProps(nextProps) {
     if (nextProps.info != this.props.info) {
       this.setState({
-        info: nextProps.info
+        info: nextProps.info,
       });
     }
 
     if (
-      (nextProps.move.packing_selected != this.props.move.packing_selected ||
-        nextProps.move.other_cost_selected !=
-          this.props.move.other_cost_selected ||
-        nextProps.move.surchage_selected !=
-          this.props.move.surchage_selected) &&
-      nextProps.title == "Money"
+      (nextProps.move.packing_selected != this.props.move.packing_selected
+        || nextProps.move.other_cost_selected
+          != this.props.move.other_cost_selected
+        || nextProps.move.surchage_selected
+          != this.props.move.surchage_selected)
+      && nextProps.title == 'Money'
     ) {
       this.toggle();
     }
   }
 
   toggle() {
-    let initialValue = this.state.expanded
-        ? this.state.maxHeight + this.state.minHeight
-        : this.state.minHeight,
-      finalValue = this.state.expanded
-        ? this.state.minHeight
-        : this.state.maxHeight + this.state.minHeight;
+    const initialValue = this.state.expanded
+      ? this.state.maxHeight + this.state.minHeight
+      : this.state.minHeight;
+
+
+    const finalValue = this.state.expanded
+      ? this.state.minHeight
+      : this.state.maxHeight + this.state.minHeight;
 
     this.setState({
-      expanded: !this.state.expanded
+      expanded: !this.state.expanded,
     });
 
     this.state.animation.setValue(initialValue);
     Animated.spring(this.state.animation, {
-      toValue: finalValue
+      toValue: finalValue,
     }).start();
   }
 
   _setMaxHeight(event) {
     this.setState({
-      maxHeight: event.nativeEvent.layout.height
+      maxHeight: event.nativeEvent.layout.height,
     });
   }
 
   _setMinHeight(event) {
     this.setState({
       minHeight: event.nativeEvent.layout.height,
-      animation: new Animated.Value(event.nativeEvent.layout.height)
+      animation: new Animated.Value(event.nativeEvent.layout.height),
     });
   }
 
@@ -70,23 +74,23 @@ export default class ExpandableCard extends React.Component {
       <Animated.View
         style={[styles.container, { height: this.state.animation }]}
       >
-        <Card transparent style={{ height: "100%", borderRadius: 4 }}>
-          {/*Card Header container*/}
+        <Card transparent style={{ height: '100%', borderRadius: 4 }}>
+          {/* Card Header container */}
           <TouchableOpacity onPress={this.toggle.bind(this)}>
             <CardItem
               style={styles.cardHeaderContainer}
               onLayout={this._setMinHeight.bind(this)}
             >
-              {/*Title container*/}
+              {/* Title container */}
               <View style={styles.titleContainer}>
                 <FontAwesome name={this.state.icon} size={16} color="#7a7a7a" />
                 <Text style={styles.title}>{this.state.title}</Text>
                 {this.state.info && !this.state.expanded ? (
-                  <Text style={{ fontWeight: "bold" }}>{this.state.info}</Text>
+                  <Text style={{ fontWeight: 'bold' }}>{this.state.info}</Text>
                 ) : null}
               </View>
 
-              {/*Alerts container*/}
+              {/* Alerts container */}
               <View style={styles.alertContainer}>
                 {React.Children.map(this.props.children, (child, i) => {
                   // Ignore the second child
@@ -98,7 +102,7 @@ export default class ExpandableCard extends React.Component {
             </CardItem>
           </TouchableOpacity>
 
-          {/*Card Body*/}
+          {/* Card Body */}
           <CardItem
             style={styles.body}
             onLayout={this._setMaxHeight.bind(this)}
@@ -117,37 +121,38 @@ export default class ExpandableCard extends React.Component {
 
 var styles = StyleSheet.create({
   container: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
+    marginTop: 8,
   },
   cardHeaderContainer: {
-    flexDirection: "column",
+    flexDirection: 'column',
   },
   titleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     padding: 3,
     borderTopLeftRadius: 4,
-    borderTopRightRadius: 4
+    borderTopRightRadius: 4,
   },
   alertContainer: {
-    flexDirection: "row"
+    flexDirection: 'row',
   },
   title: {
     flex: 1,
     marginLeft: 10,
-    color: "#2a2f43",
-    fontWeight: "bold"
+    color: '#2a2f43',
+    fontWeight: 'bold',
   },
   button: {},
   buttonImage: {
     width: 30,
-    height: 25
+    height: 25,
   },
   body: {
     padding: 10,
     paddingTop: 0,
     borderTopLeftRadius: 4,
-    borderTopRightRadius: 4
-  }
+    borderTopRightRadius: 4,
+  },
 });

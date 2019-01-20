@@ -1,9 +1,8 @@
-import React from "react";
-import { View, Text } from "native-base";
-import { getSymbol } from "../../utils/helperFunction";
+import React from 'react';
+import { View, Text } from 'native-base';
+import { getSymbol } from '../../utils/helperFunction';
 
-export const MoveCost = props => {
-  return (
+export const MoveCost = (props) => (
     <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
       <View style={{ flexDirection: "row", alignItems: "baseline" }}>
         <Text style={{ fontWeight: "bold", fontSize: 13 }}>Move cost</Text>
@@ -17,6 +16,5 @@ export const MoveCost = props => {
       </Text>
     </View>
   );
-};
 
 export default MoveCost;
