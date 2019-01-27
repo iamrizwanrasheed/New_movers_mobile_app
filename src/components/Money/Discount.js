@@ -21,7 +21,7 @@ export const Discount = (props) => {
         }}
       >
         <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Discount</Text>
-        <Text style={{ fontSize: 11, color: 'gray', marginLeft: 5 }}>
+        <Text style={{ fontSize: 13, color: 'gray', marginLeft: 5 }}>
           {amount}
           {getSymbol(discountType)}
           {' '}
@@ -30,7 +30,7 @@ of Move Cost -
           {discount.notes}
           {' '}
 discount
-                </Text>
+        </Text>
       </View>
       <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
         -$

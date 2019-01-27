@@ -30,12 +30,12 @@ export default class Taxes extends React.Component {
       >
         <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
           <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Taxes</Text>
-          <Text style={{ fontSize: 11, color: 'gray', marginLeft: 5 }} />
+          <Text style={{ fontSize: 13, color: 'gray', marginLeft: 5 }} />
         </View>
         <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
 $
           {taxesCost}
-                </Text>
+        </Text>
       </View>
     );
   }

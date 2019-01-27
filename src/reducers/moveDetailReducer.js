@@ -18,8 +18,8 @@ import {
   FETCHING_DATA_ERROR,
   UPDATING_DATA,
   UPDATING_DATA_FAILURE,
-  UPDATING_DATA_ERROR
-} from "../constants/ActionType";
+  UPDATING_DATA_ERROR,
+} from '../constants/ActionType';
 
 const initialState = {
   data: [],
@@ -31,67 +31,67 @@ const initialState = {
   costHourlyStopResult: null,
   costHourlyTotalResult: null,
   costHourlyBreakResult: null,
-  payment: null
+  payment: null,
 };
 
 export default (moveDetailsReducer = (state = initialState, action) => {
   let data;
-  if (action.item == "MOVEDETAIL") {
+  if (action.item == 'MOVEDETAIL') {
     switch (action.type) {
       case FETCHING_DATA:
         return {
           ...state,
           data: [],
-          isFetching: true
+          isFetching: true,
         };
       case FETCHING_DATA_SUCCESS:
         return {
           ...state,
           data: action.data,
           isFetching: false,
-          error: null
+          error: null,
         };
       case FETCHING_DATA_ERROR:
         return {
           ...state,
           error: action.error,
-          isFetching: false
+          isFetching: false,
         };
       case FETCHING_DATA_FAILURE:
         return {
           ...state,
-          error: "Server Error",
-          isFetching: false
+          error: 'Server Error',
+          isFetching: false,
         };
       case UPDATING_DATA:
         return {
           ...state,
-          updating: true
+          updating: true,
         };
 
       case UPDATING_DATA_FAILURE:
         return {
           ...state,
-          error: "Server Error",
-          updating: false
+          error: 'Server Error',
+          updating: false,
         };
       case UPDATING_DATA_ERROR:
         return {
           ...state,
           error: action.error,
-          updating: false
+          updating: false,
         };
 
       case SET_CONFIRM_DATA_SUCCESS:
         data = {
           ...state.data,
           color: action.response.color,
-          move: action.response.move
+          move: action.response.move,
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_COST_HOURLY_START_DATA_SUCCESS:
@@ -104,33 +104,33 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               start: action.timeStart,
-              move_cost: action.newMoveCost
+              move_cost: action.newMoveCost,
             },
             discount: {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost
+              fuel_cost: action.newFuelCost,
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.newInsuranceCost
-            }
+              insurance_cost: action.newInsuranceCost,
+            },
           },
           move: {
             ...state.data.move,
             total_cost: action.newTotalCost,
-            balance_due: action.newBalanceDue
-          }
+            balance_due: action.newBalanceDue,
+          },
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_COST_HOURLY_BREAK_DATA_SUCCESS:
@@ -141,33 +141,33 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               move_cost: action.newMoveCost,
-              breaks: action.timeBreak
+              breaks: action.timeBreak,
             },
             discount: {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost
+              fuel_cost: action.newFuelCost,
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.newInsuranceCost
-            }
+              insurance_cost: action.newInsuranceCost,
+            },
           },
           move: {
             ...state.data.move,
             total_cost: action.newTotalCost,
-            balance_due: action.newBalanceDue
-          }
+            balance_due: action.newBalanceDue,
+          },
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_COST_HOURLY_STOP_DATA_SUCCESS:
@@ -180,33 +180,33 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               stop: action.timeStop,
-              move_cost: action.newMoveCost
+              move_cost: action.newMoveCost,
             },
             discount: {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost
+              fuel_cost: action.newFuelCost,
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.newInsuranceCost
-            }
+              insurance_cost: action.newInsuranceCost,
+            },
           },
           move: {
             ...state.data.move,
             total_cost: action.newTotalCost,
-            balance_due: action.newBalanceDue
-          }
+            balance_due: action.newBalanceDue,
+          },
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_COSTS_SELECTED_SUCCESS:
@@ -215,43 +215,43 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           move: {
             ...state.data.move,
             total_cost: action.newTotalCost,
-            balance_due: action.newBalanceDue
-          }
+            balance_due: action.newBalanceDue,
+          },
         };
-        action.fieldsSelected.forEach(field => {
-          if (field.fieldId == "move_record[packing_selected]") {
+        action.fieldsSelected.forEach((field) => {
+          if (field.fieldId == 'move_record[packing_selected]') {
             data = {
               ...data,
               move: {
                 ...data.move,
-                packing_selected: true
-              }
+                packing_selected: field.value,
+              },
             };
           }
-          if (field.fieldId == "move_record[other_cost_selected]") {
+          if (field.fieldId == 'move_record[other_cost_selected]') {
             data = {
               ...data,
               move: {
                 ...data.move,
-                other_cost_selected: true
-              }
+                other_cost_selected: field.value,
+              },
             };
           }
-          if (field.fieldId == "move_record[surchage_selected]") {
+          if (field.fieldId == 'move_record[surchage_selected]') {
             data = {
               ...data,
               move: {
                 ...data.move,
-                surchage_selected: true
-              }
+                surchage_selected: field.value,
+              },
             };
           }
         });
 
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_PACKING_AMOUNT_DATA_SUCCESS:
@@ -261,14 +261,14 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             ...state.data.money,
             packing_supplies: {
               ...state.data.money.packing_supplies,
-              total_packing: action.newPackingCost
-            }
-          }
+              total_packing: action.newPackingCost,
+            },
+          },
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_OTHER_COST_AMOUNT_DATA_SUCCESS:
@@ -278,14 +278,14 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             ...state.data.money,
             other_cost: {
               ...state.data.money.other_cost,
-              other_cost: action.newOtherCost
-            }
-          }
+              other_cost: action.newOtherCost,
+            },
+          },
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_SURCHARGE_AMOUNT_DATA_SUCCESS:
@@ -295,14 +295,14 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             ...state.data.money,
             surcharge: {
               ...state.data.money.surcharge,
-              surcharge: action.newSurchargeCost
-            }
-          }
+              surcharge: action.newSurchargeCost,
+            },
+          },
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_FUEL_COST_AMOUNT_DATA_SUCCESS:
@@ -312,20 +312,20 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             ...state.data.money,
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost
-            }
-          }
+              fuel_cost: action.newFuelCost,
+            },
+          },
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_PAYMENT_TYPE_DATA_SUCCESS:
         return {
           ...state,
-          updating: false
+          updating: false,
         };
 
       case SET_PAYMENT_AMOUNT_DATA_SUCCESS:
@@ -333,30 +333,30 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           ...state.data,
           move: {
             ...state.data.move,
-            payment: action.newPayment
-          }
+            payment: action.newPayment,
+          },
         };
         return {
           ...state,
-          data: data,
-          updating: false
+          data,
+          updating: false,
         };
 
       case SET_COMPLETE_STAGE_DATA_SUCCESS:
         data = {
           ...state.data,
-          stage: "Complete",
-          color: action.response.color
+          stage: 'Complete',
+          color: action.response.color,
         };
         return {
           ...state,
-          data: data
+          data,
         };
 
       case GET_PAYMENT_STATE_DATA_SUCCESS:
         return {
           ...state,
-          payment: action.data
+          payment: action.data,
         };
       default:
         return state;

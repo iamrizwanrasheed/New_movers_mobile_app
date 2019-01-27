@@ -64,7 +64,7 @@ export default class OtherCost extends React.Component {
               }}
             />
           </Item>
-          <Item regular style={{ flex: 1,borderRadius: 5 }}>
+          <Item regular style={{ flex: 1, borderRadius: 5 }}>
             <Input
               placeholder="Amount"
               placeholderTextColor="gray"

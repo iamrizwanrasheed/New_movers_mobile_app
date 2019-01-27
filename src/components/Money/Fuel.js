@@ -1,6 +1,6 @@
 import React from 'react';
 import {
- View, Text, Item, Input 
+  View, Text, Item, Input,
 } from 'native-base';
 
 export default class Fuel extends React.Component {
@@ -38,13 +38,13 @@ export default class Fuel extends React.Component {
         >
           <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
             <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Fuel</Text>
-            <Text style={{ fontSize: 11, color: 'gray', marginLeft: 5 }}>
+            <Text style={{ fontSize: 13, color: 'gray', marginLeft: 5 }}>
               {money.fuel.fuel_type}
             </Text>
           </View>
           <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
             $
-{money.fuel.fuel_cost}
+            {money.fuel.fuel_cost}
           </Text>
         </View>
         <View style={{ flexDirection: 'row' }}>
@@ -57,15 +57,15 @@ export default class Fuel extends React.Component {
           >
             <Text>
 $
-{money.fuel.amount}
-</Text>
+              {money.fuel.amount}
+            </Text>
           </View>
           <Item regular style={{ flex: 1, borderRadius: 5 }}>
             <Input
               placeholder="kilometers"
               placeholderTextColor="gray"
               editable={!isComplete}
-              defaultValue={`${money.fuel.kilometers} km`}
+              defaultValue={`${money.fuel.kilometers || 0} km`}
               onChange={(event) => {
                 onChangeTextHandler(event.nativeEvent.text, 'fuel_kilometers');
               }}
