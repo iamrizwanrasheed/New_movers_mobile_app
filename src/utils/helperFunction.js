@@ -26,7 +26,8 @@ export const getSymbol = (type) => {
  * @param {*} timeEnd
  */
 export const getTimeDiff = (timeStart, timeEnd) => {
-  const currentDate = `${new Date().getMonth()
+  // Add get month + 1 , getMonth range (0 - 11)
+  const currentDate = `${new Date().getMonth() + 1
   }/${
     new Date().getDate()
   }/${

@@ -610,6 +610,9 @@ export default class MoveDetailScreen extends React.Component {
         timeStop = timeConverted;
         travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        console.log("time start", timeStart);
+        console.log("time stop", timeStop);
+        console.log("time diff", timeDiff);
         estimationTime = this.props.move.data.when.details.estimation_time;
         moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
 
