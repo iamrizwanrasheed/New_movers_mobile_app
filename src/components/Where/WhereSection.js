@@ -87,7 +87,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -103,7 +102,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -119,7 +117,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -132,7 +129,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -149,7 +145,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -165,7 +160,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -181,7 +175,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -194,7 +187,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -207,7 +199,6 @@ export default class WhereSection extends React.Component {
           <View
             style={{
               flexDirection: "row",
-              justifyContent: "space-between",
               marginTop: 5
             }}
           >
@@ -269,13 +260,13 @@ export default class WhereSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
-    flex: 1,
-    color: "gray",
-    fontSize: 14
+    color: 'gray',
+    fontSize: 14,
+    width: 80,
   },
   text: {
-    flex: 2,
-    textAlign: "right",
-    fontSize: 14
-  }
+    textAlign: 'right',
+    marginLeft: 8,
+    fontSize: 14,
+  },
 });

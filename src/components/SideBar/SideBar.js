@@ -69,7 +69,7 @@ export default class SideBar extends React.Component {
                   )}
 
                   {data.iconType === 'FontAwesome' && (
-                    <FontAwesome name={data.icon} size={20} color="gray" />
+                    <FontAwesome name={data.icon} size={18} color="gray" />
                   )}
                   <Text style={{ marginLeft: 5 }}>{data.title}</Text>
                 </ListItem>

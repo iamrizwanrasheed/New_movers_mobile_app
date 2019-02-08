@@ -287,18 +287,27 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
           <Icon name="menu" style={{ color: 'gray' }} />
         </Button>
       </Left>
-      <Body style={{ flex: 2 }}>
-        {navigation.state.routeName == 'Moves' ? (
+      {navigation.state.routeName == 'Moves' ? (
+        <Body style={{ flex: 2 }}>
           <Image
             source={require('../../images/logo.png')}
             style={{ width: 138, height: '100%', resizeMode: 'contain' }}
           />
-        ) : (
-          <Text style={{ fontSize: 20, color: 'gray', fontWeight: 'bold' }}>
+        </Body>
+      ) : (
+        <Body style={{ flex: 4 }}>
+          <Text
+            style={{
+              fontSize: 20,
+              color: 'gray',
+              fontWeight: 'bold',
+              alignItems: 'flex-start',
+            }}
+          >
             Past Moves
           </Text>
-        )}
-      </Body>
+        </Body>
+      )}
       <Right style={{ flex: 1 }}>
         <Button transparent>
           <Icon

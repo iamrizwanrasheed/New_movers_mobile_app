@@ -11,7 +11,7 @@ export const Discount = (props) => {
       style={{
         flexDirection: 'row',
         justifyContent: 'space-between',
-        paddingTop: 10,
+        paddingTop: 15,
       }}
     >
       <View

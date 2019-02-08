@@ -26,7 +26,6 @@ export default class WhenSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
             }}
           >
             <Text style={styles.label}>Estimation time</Text>
@@ -38,15 +37,14 @@ export default class WhenSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
               marginTop: 5,
             }}
           >
             <Text style={styles.label}>Date and Time</Text>
             <Text style={styles.text}>
-              {when.date} 
-{' '}
-{when.time}
+              {when.date}
+              {' '}
+              {when.time}
             </Text>
           </View>
         ) : null}
@@ -55,7 +53,6 @@ export default class WhenSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
               marginTop: 5,
             }}
           >
@@ -68,7 +65,6 @@ export default class WhenSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
               marginTop: 5,
             }}
           >
@@ -83,13 +79,13 @@ export default class WhenSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
-    flex: 1,
     color: 'gray',
     fontSize: 14,
+    width: 80,
   },
   text: {
-    flex: 2,
     textAlign: 'right',
+    marginLeft: 8,
     fontSize: 14,
   },
 });

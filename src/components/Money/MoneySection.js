@@ -25,6 +25,7 @@ import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
 import ButtonTimePicker from "../ButtonTimePicker";
 import Modal from "react-native-modal";
+import { gray } from "ansi-colors";
 
 export default class MoneySection extends React.Component {
   constructor(props) {
@@ -466,7 +467,9 @@ export default class MoneySection extends React.Component {
               height: 50,
               width: 95,
               justifyContent: "center",
-              borderRadius: 5
+              borderRadius: 5,
+              borderColor: "#D3D3D3",
+              marginRight: 4
             }}
           >
             <Text uppercase={false}>+ Charge</Text>
@@ -480,7 +483,8 @@ export default class MoneySection extends React.Component {
               height: 50,
               width: 95,
               justifyContent: "center",
-              borderRadius: 5
+              borderRadius: 5,
+              borderColor: "#D3D3D3"
             }}
           >
             <Text uppercase={false}>{paymentType ? paymentType : "Type"}</Text>

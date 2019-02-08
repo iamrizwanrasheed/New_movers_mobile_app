@@ -22,12 +22,10 @@ export default class WhoSection extends React.Component {
     const { who } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: 'column' }}>
-        {/* Discount 1 section */}
         {who && who.name ? (
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
             }}
           >
             <Text style={styles.label}>Customer</Text>
@@ -39,7 +37,6 @@ export default class WhoSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
               marginTop: 5,
             }}
           >
@@ -52,7 +49,6 @@ export default class WhoSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
               marginTop: 5,
             }}
           >
@@ -65,7 +61,6 @@ export default class WhoSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
               marginTop: 5,
             }}
           >
@@ -78,7 +73,6 @@ export default class WhoSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
               marginTop: 5,
             }}
           >
@@ -91,7 +85,6 @@ export default class WhoSection extends React.Component {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'space-between',
               marginTop: 5,
             }}
           >
@@ -106,13 +99,13 @@ export default class WhoSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
-    flex: 1,
     color: 'gray',
     fontSize: 14,
+    width: 80,
   },
   text: {
-    flex: 2,
     textAlign: 'right',
+    marginLeft: 8,
     fontSize: 14,
   },
 });

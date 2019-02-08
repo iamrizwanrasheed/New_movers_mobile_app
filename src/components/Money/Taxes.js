@@ -25,7 +25,7 @@ export default class Taxes extends React.Component {
         style={{
           flexDirection: 'row',
           justifyContent: 'space-between',
-          paddingTop: 5,
+          paddingTop: 15,
         }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>

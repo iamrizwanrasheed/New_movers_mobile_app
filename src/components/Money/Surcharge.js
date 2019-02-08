@@ -33,7 +33,7 @@ export default class Surcharge extends React.Component {
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
-            paddingTop: 5,
+            paddingTop: 15,
           }}
         >
           <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Surcharge</Text>
@@ -47,10 +47,11 @@ export default class Surcharge extends React.Component {
         <View
           style={{
             flexDirection: 'row',
-            padding: 5,
+            justifyContent: 'space-around',
+            margin: 5,
           }}
         >
-          <Item regular style={{ flex: 2, borderRadius: 5 }}>
+          <Item regular style={{ flex: 2, borderRadius: 5, marginRight: 4 }}>
             <Input
               placeholder="Description"
               placeholderTextColor="gray"

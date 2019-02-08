@@ -33,7 +33,7 @@ export default class Packing extends React.Component {
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
-            paddingTop: 10,
+            paddingTop: 15,
           }}
         >
           <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Packing</Text>
@@ -48,10 +48,11 @@ export default class Packing extends React.Component {
         <View
           style={{
             flexDirection: 'row',
-            padding: 5,
+            justifyContent: 'space-around',
+            margin: 5,
           }}
         >
-          <Item regular style={{ flex: 2, borderRadius: 5 }}>
+          <Item regular style={{ flex: 2, borderRadius: 5, marginRight: 4 }}>
             <Input
               placeholder="Description"
               placeholderTextColor="gray"
@@ -74,6 +75,7 @@ export default class Packing extends React.Component {
               placeholder="Amount"
               placeholderTextColor="gray"
               editable={!isComplete}
+              style={{ width: 95 }}
               defaultValue={`$${
                 money.packing_supplies.other ? money.packing_supplies.other : 0
               }`}
