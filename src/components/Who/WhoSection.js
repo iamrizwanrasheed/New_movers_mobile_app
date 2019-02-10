@@ -21,7 +21,7 @@ export default class WhoSection extends React.Component {
   render() {
     const { who } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: 'column' }}>
+      <View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}>
         {who && who.name ? (
           <View
             style={{

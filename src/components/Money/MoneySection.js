@@ -294,7 +294,7 @@ export default class MoneySection extends React.Component {
       paymentType
     } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: "column" }}>
+      <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Move cost section*/}
         {money && move && money.move_cost ? <MoveCost money={money} /> : null}
 

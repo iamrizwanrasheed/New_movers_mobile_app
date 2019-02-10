@@ -6,6 +6,7 @@ import {
 import MovesContainer from '../containers/Moves/MovesContainer';
 import PastMovesContainer from '../containers/Moves/PastMovesContainer';
 import MoveDetailContainer from '../containers/Moves/MoveDetailContainer';
+import ChatContainer from '../containers/Moves/ChatContainer';
 import LoginContainer from '../containers/Auth/LoginContainer';
 import SideBar from '../components/SideBar/SideBar';
 
@@ -13,6 +14,7 @@ const MovesStack = createStackNavigator(
   {
     Moves: { screen: MovesContainer },
     MoveDetail: { screen: MoveDetailContainer },
+    Chat: { screen: ChatContainer },
   },
   {
     initialRouteName: 'Moves',
@@ -23,6 +25,7 @@ const PastMovesStack = createStackNavigator(
   {
     PastMoves: { screen: PastMovesContainer },
     MoveDetail: { screen: MoveDetailContainer },
+    Chat: { screen: ChatContainer },
   },
   {
     initialRouteName: 'PastMoves',

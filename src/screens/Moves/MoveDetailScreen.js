@@ -5,9 +5,7 @@ import {
   calculateTaxes,
   calculateTotalCost
 } from "../../utils/screens/Moves/MoveDetailHelper";
-import {
-  getFormattedDate,
-} from '../../utils/helperFunction';
+import { getFormattedDate } from "../../utils/helperFunction";
 import {
   StyleSheet,
   ScrollView,
@@ -24,7 +22,8 @@ import {
   ListItem,
   CheckBox,
   Body,
-  Button
+  Button,
+  Icon
 } from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
@@ -84,13 +83,13 @@ export default class MoveDetailScreen extends React.Component {
         totalCostWithTaxes -
         parseFloat(
           nextProps.move.data.move.payment &&
-          nextProps.move.data.move.payment != ""
+            nextProps.move.data.move.payment != ""
             ? nextProps.move.data.move.payment
             : 0
         ) -
         parseFloat(
           nextProps.move.data.move.deposit &&
-          nextProps.move.data.move.deposit != ""
+            nextProps.move.data.move.deposit != ""
             ? nextProps.move.data.move.deposit
             : 0
         );
@@ -128,7 +127,6 @@ export default class MoveDetailScreen extends React.Component {
           actionIcon: "stop"
         });
       } else if ((stage === "Book" || stage == null) && sub_stage == "Stop") {
-        console.log("SUBMITED");
         // Move is Booked and is Stoped, extra check stage == null because some exceptions
         let isInvoiceSent = invoice_sent
           ? "Invoice has not been accepted"
@@ -437,7 +435,6 @@ export default class MoveDetailScreen extends React.Component {
 
     /** Payment amount */
     if (type == "payment_amount") {
-      console.log("payment amount", value);
       value = value.replace("$", "");
       value = value ? value : 0;
       if (this.timeout) clearTimeout(this.timeout);
@@ -703,38 +700,10 @@ export default class MoveDetailScreen extends React.Component {
     }
   }
 
-  renderAlerts = (section, data) => {
-    if (section === "who") {
-      let item = data.move_type_alert;
-      let importance = data.move_type_alert_importance;
+  renderAlerts = (item, importance) => {
       if (item != "") {
         return this.renderBadge(item, importance);
       }
-    } else if (section === "what") {
-      let item = data.cargo_alert_id;
-      let importance = data.cargo_alert_importance;
-      if (item != "") {
-        return this.renderBadge(item, importance);
-      }
-    } else if (section === "where") {
-      let item = data.access_alert_id;
-      let importance = data.access_alert_importance;
-      if (item != "") {
-        return this.renderBadge(item, importance);
-      }
-    } else if (section === "when") {
-      let item = data.details.time_alert_id;
-      let importance = data.details.time_alert_importance;
-      if (item != "") {
-        return this.renderBadge(item, importance);
-      }
-    } else if (section === "how") {
-      let item = data.truck.equipment_alert_id;
-      let importance = data.truck.equipment_alert_importance;
-      if (item != "") {
-        return this.renderBadge(item, importance);
-      }
-    }
   };
 
   // alert Cancel click event
@@ -816,6 +785,7 @@ export default class MoveDetailScreen extends React.Component {
   );
 
   render = () => {
+    console.log("PROPS DATA", this.props)
     const {
       move,
       updateCostsSelected,
@@ -863,7 +833,8 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <WhoSection who={move.data.who} />
-                  {this.renderAlerts("who", move.data.who)}
+                  {this.renderAlerts(move.data.who.move_type_alert, move.data.who.move_type_alert_importance)}
+                  {this.renderAlerts(move.data.who.move_source_alert, move.data.who.move_source_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
@@ -882,7 +853,7 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <WhatSection what={move.data.what} />
-                  {this.renderAlerts("what", move.data.what)}
+                  {this.renderAlerts(move.data.what.cargo_alert_id, move.data.what.cargo_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
@@ -901,8 +872,8 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <WhereSection where={move.data.where} />
-                  {this.renderAlerts("where", move.data.where.location_from)}
-                  {this.renderAlerts("where", move.data.where.location_to)}
+                  {this.renderAlerts(move.data.where.location_from.access_alert_id, move.data.where.location_from.access_alert_importance)}
+                  {this.renderAlerts(move.data.where.location_to.access_alert_id, move.data.where.location_to.access_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
@@ -918,7 +889,7 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <WhenSection when={move.data.when} />
-                  {this.renderAlerts("when", move.data.when)}
+                  {this.renderAlerts(move.data.when.details.time_alert_id, move.data.when.details.time_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
@@ -937,7 +908,7 @@ export default class MoveDetailScreen extends React.Component {
                   move={move.data.move}
                 >
                   <HowSection how={move.data.how} />
-                  {this.renderAlerts("how", move.data.how)}
+                  {this.renderAlerts(move.data.how.truck.equipment_alert_id, move.data.how.equipment_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
@@ -1255,10 +1226,23 @@ var styles = StyleSheet.create({
 MoveDetailScreen.navigationOptions = ({ navigation }) => {
   return {
     title:
-      getFormattedDate(navigation.getParam('moveTime')) + ' | ' + navigation.getParam("clientName"),
+      getFormattedDate(navigation.getParam("moveTime")) +
+      " | " +
+      navigation.getParam("clientName"),
     headerTintColor: "#fff",
     headerStyle: {
       backgroundColor: navigation.getParam("color")
-    }
+    },
+    headerRight: (
+      <Button transparent
+        onPress={() => navigation.navigate('Chat', {
+          color: navigation.getParam("color"),
+        })}>
+        <Icon
+          name="md-chatbubbles"
+          style={{ color: 'white', fontSize: 26, marginTop: 15 }}
+        />
+    </Button>
+    ),
   };
 };

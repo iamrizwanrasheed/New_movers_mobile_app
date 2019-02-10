@@ -21,7 +21,7 @@ export default class WhatSection extends React.Component {
   render() {
     const { what } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: 'column' }}>
+      <View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}>
         {what && what.cargo_type ? (
           <View
             style={{

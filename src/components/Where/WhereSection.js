@@ -80,7 +80,7 @@ export default class WhereSection extends React.Component {
   render() {
     const { where } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: "column" }}>
+      <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Location from*/}
         <Text style={{ fontWeight: "bold" }}>Start</Text>
         {where && where.location_from ? (

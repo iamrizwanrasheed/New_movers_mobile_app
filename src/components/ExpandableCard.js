@@ -74,7 +74,7 @@ export default class ExpandableCard extends React.Component {
       <Animated.View
         style={[styles.container, { height: this.state.animation }]}
       >
-        <Card transparent style={{ height: '100%', borderRadius: 4 }}>
+        <Card style={{ height: '100%', borderRadius: 4 }}>
           {/* Card Header container */}
           <TouchableOpacity onPress={this.toggle.bind(this)}>
             <CardItem
@@ -121,19 +121,20 @@ export default class ExpandableCard extends React.Component {
 
 var styles = StyleSheet.create({
   container: {
-    backgroundColor: 'transparent',
     marginTop: 8,
   },
   cardHeaderContainer: {
     flexDirection: 'column',
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+    borderBottomLeftRadius: 4,
+    borderBottomRightRadius: 4,
   },
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 3,
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
   },
   alertContainer: {
     flexDirection: 'row',
@@ -152,7 +153,7 @@ var styles = StyleSheet.create({
   body: {
     padding: 10,
     paddingTop: 0,
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
+    borderBottomLeftRadius: 4,
+    borderBottomRightRadius: 4,
   },
 });

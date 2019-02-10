@@ -21,7 +21,7 @@ export default class HowSection extends React.Component {
   render() {
     const { how } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: 'column' }}>
+      <View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}>
         {how && how.truck && how.truck.truck && how.truck.truck.description ? (
           <View
             style={{
