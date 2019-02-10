@@ -274,48 +274,46 @@ const styles = StyleSheet.create({
 });
 
 MovesScreen.navigationOptions = ({ navigation }) => ({
-  header: (
-    <Header
-      style={{
-        paddingTop: Expo.Constants.statusBarHeight,
-        backgroundColor: 'white',
-        height: 80,
-      }}
-    >
-      <Left style={{ flex: 1 }}>
-        <Button transparent onPress={() => navigation.openDrawer()}>
-          <Icon name="menu" style={{ color: 'gray' }} />
-        </Button>
-      </Left>
+  headerTitle: (
+    <Body>
       {navigation.state.routeName == 'Moves' ? (
-        <Body style={{ flex: 2 }}>
+        <View style={{ flex: 1, alignItems: 'center' }}>
           <Image
             source={require('../../images/logo.png')}
-            style={{ width: 138, height: '100%', resizeMode: 'contain' }}
-          />
-        </Body>
-      ) : (
-        <Body style={{ flex: 4 }}>
-          <Text
             style={{
-              fontSize: 20,
-              color: 'gray',
-              fontWeight: 'bold',
-              alignItems: 'flex-start',
+              width: 138, height: '100%', resizeMode: 'contain',
             }}
-          >
-            Past Moves
-          </Text>
-        </Body>
-      )}
-      <Right style={{ flex: 1 }}>
-        <Button transparent>
-          <Icon
-            name="ios-notifications-outline"
-            style={{ color: 'gray', fontSize: 26 }}
           />
-        </Button>
-      </Right>
-    </Header>
+        </View>
+      ) : (
+        <Text
+          style={{
+            fontSize: 20,
+            color: 'gray',
+            fontWeight: 'bold',
+            marginLeft: 10,
+            alignSelf: 'flex-start',
+          }}
+        >
+            Past Moves
+        </Text>
+      )}
+    </Body>),
+  headerLeft: (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Button transparent onPress={() => navigation.openDrawer()}>
+        <Icon name="menu" style={{ color: 'gray', fontSize: 26 }} />
+      </Button>
+    </View>
+  ),
+  headerRight: (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Button transparent>
+        <Icon
+          name="ios-notifications-outline"
+          style={{ color: 'gray', fontSize: 26 }}
+        />
+      </Button>
+    </View>
   ),
 });
