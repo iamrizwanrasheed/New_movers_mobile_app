@@ -6,6 +6,7 @@
     },
     "slug": "oomovers",
     "name": "bookamove",
+    "icon": "./src/images/Icon.png",
     "android": {
       "package": "com.oomovers.mymoves"
     },

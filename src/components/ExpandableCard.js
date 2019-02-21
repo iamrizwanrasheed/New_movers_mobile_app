@@ -74,7 +74,7 @@ export default class ExpandableCard extends React.Component {
       <Animated.View
         style={[styles.container, { height: this.state.animation }]}
       >
-        <Card style={{ height: '100%', borderRadius: 4 }}>
+        <Card style={{ height: '100%', borderRadius: 4, elevation: 2 }}>
           {/* Card Header container */}
           <TouchableOpacity onPress={this.toggle.bind(this)}>
             <CardItem

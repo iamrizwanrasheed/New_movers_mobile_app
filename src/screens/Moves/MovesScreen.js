@@ -130,7 +130,7 @@ export default class MovesScreen extends React.Component {
                   })
                   }
                 >
-                  <Card pointerEvents="none" button style={{ borderRadius: 4 }}>
+                  <Card pointerEvents="none" button style={{ borderRadius: 4, elevation: 2 }}>
                     <CardItem
                       header
                       style={{
