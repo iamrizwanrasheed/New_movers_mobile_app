@@ -167,7 +167,7 @@ export default class MovesScreen extends React.Component {
                             />
                             {` Unconfirmed by ${move.unconfirmed}`}
                             {' '}
-                            {this.isGreaterThan24Hours(move.move_time)}
+                            {this.isGreaterThan24Hours(move.book_date)}
                           </Text>
                         ) : null}
 
