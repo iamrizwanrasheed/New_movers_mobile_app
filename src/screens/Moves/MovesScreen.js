@@ -75,7 +75,7 @@ export default class MovesScreen extends React.Component {
   isGreaterThan24Hours(moveTime) {
     const now = new Date();
     const mtime = new Date(moveTime);
-    const diff = (now - mtime) / 100 / 60 / 60;
+    const diff = (now - mtime) / 1000 / 60 / 60;
     if (diff >= 24) {
       return 'for over 24 hours';
     }

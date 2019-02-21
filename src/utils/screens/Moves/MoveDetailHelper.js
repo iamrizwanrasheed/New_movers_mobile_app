@@ -11,17 +11,17 @@ export const recalculateMoveCost = (
 ) => {
   const breakTimeHours = breakTime.split(':')[0];
   const breakTimeMinutes = (breakTime.split(':')[1] * 100) / 60;
-  breakTime = parseFloat(`${breakTimeHours  }.${  breakTimeMinutes}`);
+  breakTime = parseFloat(`${breakTimeHours }.${breakTimeMinutes}`);
 
   const travelTimeHours = travelTime.split(':')[0];
   const travelTimeMinutes = (travelTime.split(':')[1] * 100) / 60;
 
   const estimationTimeHours = estimationTime.split(':')[0];
   const estimationTimeMinutes = (estimationTime.split(':')[1] * 100) / 60;
-  travelTime = parseFloat(`${travelTimeHours  }.${  travelTimeMinutes}`);
+  travelTime = parseFloat(`${travelTimeHours}.${travelTimeMinutes}`);
   estimationTime = timeStop
     ? 0
-    : parseFloat(`${estimationTimeHours  }.${  estimationTimeMinutes}`);
+    : parseFloat(`${estimationTimeHours }.${estimationTimeMinutes}`);
   console.log('travel time', travelTime);
   console.log('break time', breakTime);
   console.log('estimation time', estimationTime);
@@ -40,11 +40,11 @@ export const recalculateMoveCost = (
 export const getTotalHours = (timeBreak, travel, timeDiff) => {
   const breakTimeHours = timeBreak.split(':')[0];
   const breakTimeMinutes = (timeBreak.split(':')[1] * 100) / 60;
-  const breakTime = parseFloat(`${breakTimeHours  }.${  breakTimeMinutes}`);
+  const breakTime = parseFloat(`${breakTimeHours}.${breakTimeMinutes}`);
 
   const travelTimeHours = travel.split(':')[0];
   const travelTimeMinutes = (travel.split(':')[1] * 100) / 60;
-  const travelTime = parseFloat(`${travelTimeHours  }.${  travelTimeMinutes}`);
+  const travelTime = parseFloat(`${travelTimeHours }.${travelTimeMinutes}`);
 
   totalHours = timeDiff - breakTime + travelTime;
   return totalHours;
@@ -57,7 +57,7 @@ export const getTotalHours = (timeBreak, travel, timeDiff) => {
 export const isGreaterThan24Hours = (moveTime) => {
   const now = new Date();
   const mtime = new Date(moveTime);
-  const diff = (now - mtime) / 100 / 60 / 60;
+  const diff = (now - mtime) / 1000 / 60 / 60;
   if (diff >= 24) {
     return 'for over 24 hours';
   }
@@ -68,7 +68,7 @@ export const isGreaterThan24Hours = (moveTime) => {
  * Return total cost calculation
  */
 export const getTotalCost = (newTotalCost, oldMoveCost, newMoveCost) => {
-  newTotalCost =    newTotalCost
+  newTotalCost = newTotalCost
     - parseFloat(oldMoveCost || 0)
     + parseFloat(newMoveCost);
   return newTotalCost;
@@ -78,7 +78,7 @@ export const getTotalCost = (newTotalCost, oldMoveCost, newMoveCost) => {
  * Return balance cost calculation
  */
 export const getBalanceDue = (balanceDue, oldTotalCost, newTotalCost) => {
-  newBalanceDue =    parseFloat(balanceDue)
+  newBalanceDue = parseFloat(balanceDue)
     - parseFloat(oldTotalCost)
     + parseFloat(newTotalCost);
   return newBalanceDue;
@@ -366,7 +366,7 @@ export const calculateTaxes = (taxes, where, money, move) => {
     const whereProvince = where.location_to.province;
     if (whereProvince == province.description) {
       const taxType = province.tax_type;
-      const gstHstPercent =        province.gst_hst_percent != '' ? province.gst_hst_percent : 0;
+      const gstHstPercent = province.gst_hst_percent != '' ? province.gst_hst_percent : 0;
       const pstPercent = province.pst_percent != '' ? province.pst_percent : 0;
       // If PST calculate percentage by packing supplies
       if (

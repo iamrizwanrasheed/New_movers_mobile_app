@@ -5,7 +5,7 @@
       "image": "./src/images/logo.png"
     },
     "slug": "oomovers",
-    "name": "OO Movers",
+    "name": "bookamove",
     "android": {
       "package": "com.oomovers.mymoves"
     },
