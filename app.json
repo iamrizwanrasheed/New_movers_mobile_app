@@ -4,8 +4,8 @@
     "splash": {
       "image": "./src/images/logo.png"
     },
-    "slug": "movers_mobile",
-    "name": "movers_mobile",
+    "slug": "oomovers",
+    "name": "OO Movers",
     "android": {
       "package": "com.oomovers.mymoves"
     },

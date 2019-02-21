@@ -265,7 +265,8 @@ var styles = StyleSheet.create({
     width: 80,
   },
   text: {
-    textAlign: 'right',
+    flex: 1,
+    textAlign: 'left',
     marginLeft: 8,
     fontSize: 14,
   },
