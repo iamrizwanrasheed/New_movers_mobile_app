@@ -21,6 +21,7 @@ export default class AppNavigator extends React.Component {
     if (token) {
       return <LoggedInRouter />;
     }
+    console.log('GOING TO LOGGEDOUT ');
     return <LoggedOutRouter />;
   }
 }

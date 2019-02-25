@@ -26,7 +26,7 @@ export default (loginReducer = (state = initialState, action) => {
       case 'FETCHING_DATA_FAILURE':
         return {
           ...state,
-          error: 'Server Error',
+          error: action.reason,
           isFetching: false,
         };
       default:

@@ -16,6 +16,7 @@ export default class LoginScreen extends React.Component {
   constructor() {
     super();
     this.state = {
+      company: "",
       email: "",
       password: "",
       errors: []
@@ -24,9 +25,11 @@ export default class LoginScreen extends React.Component {
 
   async componentDidMount() {
     this.props.error = null;
+    const company = this.props.navigation.getParam("company");
     const current_email = await AsyncStorage.getItem("current_email");
     const current_password = await AsyncStorage.getItem("current_password");
     this.setState({
+      company: company,
       email: current_email,
       password: current_password
     });
@@ -38,7 +41,7 @@ export default class LoginScreen extends React.Component {
       email: this.state.email,
       password: this.state.password
     };
-    this.props.signIn(credentials, navigate);
+    this.props.signIn(credentials, this.state.company, navigate);
   };
 
   render() {
@@ -114,7 +117,7 @@ const styles = StyleSheet.create({
     backgroundColor: "white"
   },
   image: {
-    width: 250,
+    width: 230,
     height: 27,
     alignSelf: "center",
     marginBottom: 32
@@ -138,3 +141,12 @@ const styles = StyleSheet.create({
     fontSize: 20
   }
 });
+
+LoginScreen.navigationOptions = ({ navigation }) => {
+  return {
+    title:
+      navigation.getParam("company"),
+    headerTintColor: "grey"
+  };
+};
+

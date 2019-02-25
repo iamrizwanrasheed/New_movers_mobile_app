@@ -4,12 +4,15 @@
     "splash": {
       "image": "./src/images/logo.png"
     },
-    "slug": "oomovers",
+    "slug": "bookamove",
     "name": "bookamove",
     "icon": "./src/images/Icon.png",
     "android": {
       "package": "com.bookamove",
-      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"]
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
     "ios": {
       "bundleIdentifier": "com.bookamove"

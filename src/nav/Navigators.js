@@ -7,6 +7,7 @@ import MovesContainer from '../containers/Moves/MovesContainer';
 import PastMovesContainer from '../containers/Moves/PastMovesContainer';
 import MoveDetailContainer from '../containers/Moves/MoveDetailContainer';
 import ChatContainer from '../containers/Moves/ChatContainer';
+import LoginCompanyScreen from '../screens/Auth/LoginCompanyScreen';
 import LoginContainer from '../containers/Auth/LoginContainer';
 import SideBar from '../components/SideBar/SideBar';
 
@@ -35,9 +36,10 @@ const PastMovesStack = createStackNavigator(
 export const LoginStack = createStackNavigator(
   {
     Login: { screen: LoginContainer },
+    LoginCompany: { screen: LoginCompanyScreen },
   },
   {
-    headerMode: 'none',
+    initialRouteName: 'LoginCompany',
   },
 );
 
@@ -54,12 +56,12 @@ export const LoggedInRouter = createDrawerNavigator(
 
 export const LoggedOutRouter = createStackNavigator(
   {
-    Login: { screen: LoginStack },
+    LoginStack: { screen: LoginStack },
     Moves: { screen: LoggedInRouter },
     PastMoves: { screen: LoggedInRouter },
   },
   {
     headerMode: 'none',
-    initialRouteName: 'Login',
+    initialRouteName: 'LoginStack',
   },
 );
