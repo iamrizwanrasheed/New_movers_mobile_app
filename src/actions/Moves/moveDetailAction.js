@@ -1,3 +1,4 @@
+import { AsyncStorage } from 'react-native';
 import {
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
@@ -18,105 +19,82 @@ import {
   SET_PAYMENT_TYPE_DATA_SUCCESS,
   SET_PAYMENT_AMOUNT_DATA_SUCCESS,
   UPDATING_DATA_ERROR,
-  UPDATING_DATA_FAILURE
-} from "../../constants/ActionType";
+  UPDATING_DATA_FAILURE,
+} from '../../constants/ActionType';
 import {
   movedetails,
   setConfirmAPI,
   setCompleteStageAPI,
-  updateMoveDetails
-} from "../../api";
-import { AsyncStorage } from "react-native";
+  updateMoveDetails,
+} from '../../api';
 
-export const getData = item => {
-  return {
-    type: FETCHING_DATA,
-    item
-  };
-};
+export const getData = item => ({
+  type: FETCHING_DATA,
+  item,
+});
 
-export const getDataSuccess = (item, data = null) => {
-  return {
-    type: FETCHING_DATA_SUCCESS,
-    item,
-    data
-  };
-};
+export const getDataSuccess = (item, data = null) => ({
+  type: FETCHING_DATA_SUCCESS,
+  item,
+  data,
+});
 
-export const getDataError = (item, error) => {
-  return {
-    type: FETCHING_DATA_ERROR,
-    item,
-    error
-  };
-};
+export const getDataError = (item, error) => ({
+  type: FETCHING_DATA_ERROR,
+  item,
+  error,
+});
 
-export const getDataFailure = item => {
-  return {
-    type: FETCHING_DATA_FAILURE,
-    item
-  };
-};
+export const getDataFailure = item => ({
+  type: FETCHING_DATA_FAILURE,
+  item,
+});
 
-export const updateData = item => {
-  return {
-    type: UPDATING_DATA,
-    item
-  };
-};
+export const updateData = item => ({
+  type: UPDATING_DATA,
+  item,
+});
 
-export const updateDataFailure = item => {
-  return {
-    type: UPDATING_DATA_FAILURE,
-    item
-  };
-};
+export const updateDataFailure = item => ({
+  type: UPDATING_DATA_FAILURE,
+  item,
+});
 
-export const updateDataError = (item, error) => {
-  return {
-    type: UPDATING_DATA_ERROR,
-    item,
-    error
-  };
-};
+export const updateDataError = (item, error) => ({
+  type: UPDATING_DATA_ERROR,
+  item,
+  error,
+});
 
-export const setPaymentTypeDataSuccess = item => {
-  return {
-    type: SET_PAYMENT_TYPE_DATA_SUCCESS,
-    item
-  };
-};
+export const setPaymentTypeDataSuccess = item => ({
+  type: SET_PAYMENT_TYPE_DATA_SUCCESS,
+  item,
+});
 
-export const setPaymentAmountDataSuccess = (item, newPayment) => {
-  return {
-    type: SET_PAYMENT_AMOUNT_DATA_SUCCESS,
-    item,
-    newPayment
-  };
-};
+export const setPaymentAmountDataSuccess = (item, newPayment) => ({
+  type: SET_PAYMENT_AMOUNT_DATA_SUCCESS,
+  item,
+  newPayment,
+});
 
-export const setConfirmDataSuccess = (item, response) => {
-  return {
-    type: SET_CONFIRM_DATA_SUCCESS,
-    item,
-    response
-  };
-};
+export const setConfirmDataSuccess = (item, response) => ({
+  type: SET_CONFIRM_DATA_SUCCESS,
+  item,
+  response,
+});
 
 export const setCostsSelectedSuccess = (
   item,
   fieldsSelected,
   newTotalCost,
-  newBalanceDue
-) => {
-  return {
-    type: SET_COSTS_SELECTED_SUCCESS,
-    item,
-    fieldsSelected,
-    newTotalCost,
-    newBalanceDue
-  };
-};
+  newBalanceDue,
+) => ({
+  type: SET_COSTS_SELECTED_SUCCESS,
+  item,
+  fieldsSelected,
+  newTotalCost,
+  newBalanceDue,
+});
 
 export const setCostHourlyStartDataSuccess = (
   item,
@@ -130,24 +108,22 @@ export const setCostHourlyStartDataSuccess = (
   newBalanceDue,
   timeStart,
   response,
-  subStage
-) => {
-  return {
-    type: SET_COST_HOURLY_START_DATA_SUCCESS,
-    item,
-    newMoveCost,
-    newDiscount1Cost,
-    newDiscount2Cost,
-    newDiscount3Cost,
-    newFuelCost,
-    newInsuranceCost,
-    newTotalCost,
-    newBalanceDue,
-    timeStart,
-    subStage,
-    response
-  };
-};
+  subStage,
+) => ({
+  type: SET_COST_HOURLY_START_DATA_SUCCESS,
+  item,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  newBalanceDue,
+  timeStart,
+  subStage,
+  response,
+});
 
 export const setCostHourlyStopDataSuccess = (
   item,
@@ -161,24 +137,22 @@ export const setCostHourlyStopDataSuccess = (
   newBalanceDue,
   timeStop,
   response,
-  subStage
-) => {
-  return {
-    type: SET_COST_HOURLY_STOP_DATA_SUCCESS,
-    item,
-    newMoveCost,
-    newDiscount1Cost,
-    newDiscount2Cost,
-    newDiscount3Cost,
-    newFuelCost,
-    newInsuranceCost,
-    newTotalCost,
-    newBalanceDue,
-    timeStop,
-    subStage,
-    response
-  };
-};
+  subStage,
+) => ({
+  type: SET_COST_HOURLY_STOP_DATA_SUCCESS,
+  item,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  newBalanceDue,
+  timeStop,
+  subStage,
+  response,
+});
 
 export const setCostHourlyBreakDataSuccess = (
   item,
@@ -191,291 +165,289 @@ export const setCostHourlyBreakDataSuccess = (
   newTotalCost,
   newBalanceDue,
   timeBreak,
-  response
-) => {
-  return {
-    type: SET_COST_HOURLY_BREAK_DATA_SUCCESS,
-    item,
-    newMoveCost,
-    newDiscount1Cost,
-    newDiscount2Cost,
-    newDiscount3Cost,
-    newFuelCost,
-    newInsuranceCost,
-    newTotalCost,
-    newBalanceDue,
-    timeBreak,
-    response
-  };
-};
+  response,
+) => ({
+  type: SET_COST_HOURLY_BREAK_DATA_SUCCESS,
+  item,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  newBalanceDue,
+  timeBreak,
+  response,
+});
 
-export const setPackingAmountDataSuccess = (item, newPackingCost) => {
-  return {
-    type: SET_PACKING_AMOUNT_DATA_SUCCESS,
-    item,
-    newPackingCost
-  };
-};
+export const setPackingAmountDataSuccess = (item, newPackingCost) => ({
+  type: SET_PACKING_AMOUNT_DATA_SUCCESS,
+  item,
+  newPackingCost,
+});
 
-export const setOtherCostAmountDataSuccess = (item, newOtherCost) => {
-  return {
-    type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
-    item,
-    newOtherCost
-  };
-};
+export const setOtherCostAmountDataSuccess = (item, newOtherCost) => ({
+  type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
+  item,
+  newOtherCost,
+});
 
-export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost) => {
-  return {
-    type: SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
-    item,
-    newSurchargeCost
-  };
-};
+export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost) => ({
+  type: SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
+  item,
+  newSurchargeCost,
+});
 
-export const setFuelCostAmountDataSuccess = (item, newFuelCost) => {
-  return {
-    type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
-    item,
-    newFuelCost
-  };
-};
+export const setFuelCostAmountDataSuccess = (item, newFuelCost) => ({
+  type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
+  item,
+  newFuelCost,
+});
 
-export const setCompleteStageDataSuccess = (item, response) => {
-  return {
-    type: SET_COMPLETE_STAGE_DATA_SUCCESS,
-    item,
-    response
-  };
-};
+export const setCompleteStageDataSuccess = (item, response) => ({
+  type: SET_COMPLETE_STAGE_DATA_SUCCESS,
+  item,
+  response,
+});
 
-export const getPaymentStateDataSuccess = (item, data = null) => {
-  return {
-    type: GET_PAYMENT_STATE_DATA_SUCCESS,
-    item,
-    data
-  };
-};
+export const getPaymentStateDataSuccess = (item, data = null) => ({
+  type: GET_PAYMENT_STATE_DATA_SUCCESS,
+  item,
+  data,
+});
 
-export const setConfirmAction = move_record_id => {
-  return dispatch => {
-    AsyncStorage.getItem("access_token", (err, token) => {
-      setConfirmAPI(token, move_record_id)
-        .then(response => {
-          console.log("setConfirmResponse", response);
-          if (response.status == "ok") {
-            console.log("dispatching CONFIRMDATASUSCCCESS");
-            dispatch(setConfirmDataSuccess("MOVEDETAIL", response.data));
+export const setConfirmAction = move_record_id => (dispatch) => {
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      setConfirmAPI(token, company, move_record_id)
+        .then((response) => {
+          console.log('setConfirmResponse', response);
+          if (response.status == 'ok') {
+            console.log('dispatching CONFIRMDATASUSCCCESS');
+            dispatch(setConfirmDataSuccess('MOVEDETAIL', response.data));
           } else {
-            dispatch(getDataError("MOVEDETAIL", response.error));
+            dispatch(getDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(getDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
 export const updateCostsSelected = (
   moveId,
   fieldsToUpdate,
   newTotalCost,
-  newBalanceDue
-) => {
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("updateCostSelected", response);
-          if (response.status == "ok") {
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateCostSelected', response);
+          if (response.status == 'ok') {
             dispatch(
               setCostsSelectedSuccess(
-                "MOVEDETAIL",
+                'MOVEDETAIL',
                 fieldsToUpdate,
                 newTotalCost,
-                newBalanceDue
-              )
+                newBalanceDue,
+              ),
             );
           } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
+            dispatch(updateDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
-export const updateCharges = (moveId, fieldsToUpdate) => {
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("updateChargesID", response);
-          if (response.status == "ok") {
-            dispatch(updateChargesSuccess("MOVEDETAIL"));
+export const updateCharges = (moveId, fieldsToUpdate) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateChargesID', response);
+          if (response.status == 'ok') {
+            dispatch(updateChargesSuccess('MOVEDETAIL'));
           } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
+            dispatch(updateDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
-export const updatePackingAmount = (moveId, fieldsToUpdate, newPackingCost) => {
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("updateMoveDetails response:", response);
-          if (response.status == "ok") {
-            dispatch(setPackingAmountDataSuccess("MOVEDETAIL", newPackingCost));
+export const updatePackingAmount = (
+  moveId,
+  fieldsToUpdate,
+  newPackingCost,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveDetails response:', response);
+          if (response.status == 'ok') {
+            dispatch(setPackingAmountDataSuccess('MOVEDETAIL', newPackingCost));
           } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
+            dispatch(updateDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
-export const updateOtherCostAmount = (moveId, fieldsToUpdate, newOtherCost) => {
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("updateMoveDetails response:", response);
-          if (response.status == "ok") {
-            dispatch(setOtherCostAmountDataSuccess("MOVEDETAIL", newOtherCost));
+export const updateOtherCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  newOtherCost,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveDetails response:', response);
+          if (response.status == 'ok') {
+            dispatch(setOtherCostAmountDataSuccess('MOVEDETAIL', newOtherCost));
           } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
+            dispatch(updateDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
 export const updateSurchargeCostAmount = (
   moveId,
   fieldsToUpdate,
-  newSurchargeCost
-) => {
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("updateMoveDetails response:", response);
-          if (response.status == "ok") {
+  newSurchargeCost,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveDetails response:', response);
+          if (response.status == 'ok') {
             dispatch(
-              setSurchargeCostAmountDataSuccess("MOVEDETAIL", newSurchargeCost)
+              setSurchargeCostAmountDataSuccess('MOVEDETAIL', newSurchargeCost),
             );
           } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
+            dispatch(updateDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
-export const updateFuelCostAmount = (moveId, fieldsToUpdate, newFuelCost) => {
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("updateMoveDetails response:", response);
-          if (response.status == "ok") {
-            dispatch(setFuelCostAmountDataSuccess("MOVEDETAIL", newFuelCost));
+export const updateFuelCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  newFuelCost,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveDetails response:', response);
+          if (response.status == 'ok') {
+            dispatch(setFuelCostAmountDataSuccess('MOVEDETAIL', newFuelCost));
           } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
+            dispatch(updateDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
-export const updatePaymentType = (moveId, moveCostId, value) => {
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      console.log("token from costhourly start", token);
-      let fieldsToUpdate = [
+export const updatePaymentType = (moveId, moveCostId, value) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      console.log('token from costhourly start', token);
+      const fieldsToUpdate = [
         {
           fieldId: `payment[${moveCostId}][type_payment]`,
-          value: value
-        }
+          value,
+        },
       ];
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("setPaymentType", response);
-          if (response.status == "ok") {
-            dispatch(setPaymentTypeDataSuccess("MOVEDETAIL"));
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('setPaymentType', response);
+          if (response.status == 'ok') {
+            dispatch(setPaymentTypeDataSuccess('MOVEDETAIL'));
           } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
+            dispatch(updateDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
-export const updatePaymentAmount = (moveId, value) => {
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      console.log("token from costhourly start", token);
-      let fieldsToUpdate = [
+export const updatePaymentAmount = (moveId, value) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      console.log('token from costhourly start', token);
+      const fieldsToUpdate = [
         {
-          fieldId: "move_record[payment]",
-          value: value
-        }
+          fieldId: 'move_record[payment]',
+          value,
+        },
       ];
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("setPaymentAmount", response);
-          if (response.status == "ok") {
-            dispatch(setPaymentAmountDataSuccess("MOVEDETAIL", value));
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('setPaymentAmount', response);
+          if (response.status == 'ok') {
+            dispatch(setPaymentAmountDataSuccess('MOVEDETAIL', value));
           } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
+            dispatch(updateDataError('MOVEDETAIL', response.error));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
+          dispatch(updateDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
 export const setCostHourlyStartAction = (
@@ -489,47 +461,49 @@ export const setCostHourlyStartAction = (
   newInsuranceCost,
   newTotalCost,
   newBalanceDue,
-  timeStart
+  timeStart,
 ) => {
-  console.log("setCostHourlyStartID", moveId, newMoveCost, timeStart);
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      console.log("token from costhourly start", token);
-      let fieldsToUpdate = [
-        {
-          fieldId: "cost_hourly[" + moveCostId + "][start]",
-          value: timeStart
-        }
-      ];
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("setCostHourlyStartResponse", response);
-          if (response.status == "ok") {
-            dispatch(
-              setCostHourlyStartDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newTotalCost,
-                newBalanceDue,
-                timeStart,
-                response.data,
-                "Start"
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
+  console.log('setCostHourlyStartID', moveId, newMoveCost, timeStart);
+  return (dispatch) => {
+    dispatch(updateData('MOVEDETAIL'));
+    AsyncStorage.getItem('access_token', (err, token) => {
+      AsyncStorage.getItem('company', (err, company) => {
+        console.log('token from costhourly start', token);
+        const fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${moveCostId}][start]`,
+            value: timeStart,
+          },
+        ];
+        updateMoveDetails(token, company, moveId, fieldsToUpdate)
+          .then((response) => {
+            console.log('setCostHourlyStartResponse', response);
+            if (response.status == 'ok') {
+              dispatch(
+                setCostHourlyStartDataSuccess(
+                  'MOVEDETAIL',
+                  newMoveCost,
+                  newDiscount1Cost,
+                  newDiscount2Cost,
+                  newDiscount3Cost,
+                  newFuelCost,
+                  newInsuranceCost,
+                  newTotalCost,
+                  newBalanceDue,
+                  timeStart,
+                  response.data,
+                  'Start',
+                ),
+              );
+            } else {
+              dispatch(updateDataError('MOVEDETAIL', response.error));
+            }
+          })
+          .catch((err) => {
+            console.log(err);
+            dispatch(updateDataFailure('MOVEDETAIL'));
+          });
+      });
     });
   };
 };
@@ -546,55 +520,57 @@ export const setCostHourlyStopAction = (
   newTotalCost,
   newBalanceDue,
   timeStop,
-  payNow
+  payNow,
 ) => {
-  console.log("setCostHourlyStopID", newMoveCost, timeStop);
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      console.log("token from costhourly stop", token);
-      let fieldsToUpdate = [
-        {
-          fieldId: "cost_hourly[" + moveCostId + "][stop]",
-          value: timeStop
+  console.log('setCostHourlyStopID', newMoveCost, timeStop);
+  return (dispatch) => {
+    dispatch(updateData('MOVEDETAIL'));
+    AsyncStorage.getItem('access_token', (err, token) => {
+      AsyncStorage.getItem('company', (err, company) => {
+        console.log('token from costhourly stop', token);
+        const fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${moveCostId}][stop]`,
+            value: timeStop,
+          },
+        ];
+        console.log('PAYNOW', payNow);
+        if (payNow) {
+          fieldsToUpdate.push({
+            fieldId: 'send_pay_now_mail',
+            value: payNow,
+          });
         }
-      ];
-      console.log("PAYNOW", payNow);
-      if (payNow) {
-        fieldsToUpdate.push({
-          fieldId: "send_pay_now_mail",
-          value: payNow
-        });
-      }
-      console.log("FIELDS TO UPDATE", fieldsToUpdate);
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("setCostHourlyStartResponse", response);
-          if (response.status == "ok") {
-            dispatch(
-              setCostHourlyStopDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newTotalCost,
-                newBalanceDue,
-                timeStop,
-                response.data,
-                "Stop"
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
+        console.log('FIELDS TO UPDATE', fieldsToUpdate);
+        updateMoveDetails(token, company, moveId, fieldsToUpdate)
+          .then((response) => {
+            console.log('setCostHourlyStartResponse', response);
+            if (response.status == 'ok') {
+              dispatch(
+                setCostHourlyStopDataSuccess(
+                  'MOVEDETAIL',
+                  newMoveCost,
+                  newDiscount1Cost,
+                  newDiscount2Cost,
+                  newDiscount3Cost,
+                  newFuelCost,
+                  newInsuranceCost,
+                  newTotalCost,
+                  newBalanceDue,
+                  timeStop,
+                  response.data,
+                  'Stop',
+                ),
+              );
+            } else {
+              dispatch(updateDataError('MOVEDETAIL', response.error));
+            }
+          })
+          .catch((err) => {
+            console.log(err);
+            dispatch(updateDataFailure('MOVEDETAIL'));
+          });
+      });
     });
   };
 };
@@ -610,91 +586,93 @@ export const setCostHourlyBreakAction = (
   newInsuranceCost,
   newTotalCost,
   newBalanceDue,
-  timeBreak
+  timeBreak,
 ) => {
   console.log(
-    "setCostHourlyBreakID",
+    'setCostHourlyBreakID',
     moveId,
     moveCostId,
     newMoveCost,
-    timeBreak
+    timeBreak,
   );
 
-  return dispatch => {
-    dispatch(updateData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      let fieldsToUpdate = [
-        {
-          fieldId: "cost_hourly[" + moveCostId + "][breaks]",
-          value: timeBreak
-        }
-      ];
-      updateMoveDetails(token, moveId, fieldsToUpdate)
-        .then(response => {
-          console.log("setCostHourlyBreakResponse", response);
-          if (response.status == "ok") {
-            dispatch(
-              setCostHourlyBreakDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newTotalCost,
-                newBalanceDue,
-                timeBreak,
-                response.data,
-                "Stop"
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          console.log(err);
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
+  return (dispatch) => {
+    dispatch(updateData('MOVEDETAIL'));
+    AsyncStorage.getItem('access_token', (err, token) => {
+      AsyncStorage.getItem('company', (err, company) => {
+        const fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${moveCostId}][breaks]`,
+            value: timeBreak,
+          },
+        ];
+        updateMoveDetails(token, company, moveId, fieldsToUpdate)
+          .then((response) => {
+            console.log('setCostHourlyBreakResponse', response);
+            if (response.status == 'ok') {
+              dispatch(
+                setCostHourlyBreakDataSuccess(
+                  'MOVEDETAIL',
+                  newMoveCost,
+                  newDiscount1Cost,
+                  newDiscount2Cost,
+                  newDiscount3Cost,
+                  newFuelCost,
+                  newInsuranceCost,
+                  newTotalCost,
+                  newBalanceDue,
+                  timeBreak,
+                  response.data,
+                  'Stop',
+                ),
+              );
+            } else {
+              dispatch(updateDataError('MOVEDETAIL', response.error));
+            }
+          })
+          .catch((err) => {
+            console.log(err);
+            dispatch(updateDataFailure('MOVEDETAIL'));
+          });
+      });
     });
   };
 };
 
-export const setCompleteStage = move_record_id => {
-  return dispatch => {
-    AsyncStorage.getItem("access_token", (err, token) => {
-      setCompleteStageAPI(token, move_record_id)
-        .then(response => {
-          console.log("setStageState", response);
-          if (response.status == "ok") {
-            dispatch(setCompleteStageDataSuccess("MOVEDETAIL", response.data));
+export const setCompleteStage = move_record_id => (dispatch) => {
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      setCompleteStageAPI(token, company, move_record_id)
+        .then((response) => {
+          console.log('setStageState', response);
+          if (response.status == 'ok') {
+            dispatch(setCompleteStageDataSuccess('MOVEDETAIL', response.data));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(getDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };
 
-export const moveDetailsAction = id => {
-  return dispatch => {
-    dispatch(getData("MOVEDETAIL"));
-    AsyncStorage.getItem("access_token", (err, token) => {
-      movedetails(token, id)
-        .then(response => {
-          console.log("response", response);
-          if (response.status == "ok") {
-            console.log("response is ok");
-            dispatch(getDataSuccess("MOVEDETAIL", response.data));
+export const moveDetailsAction = id => (dispatch) => {
+  dispatch(getData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      movedetails(token, company, id)
+        .then((response) => {
+          console.log('response', response);
+          if (response.status == 'ok') {
+            console.log('response is ok');
+            dispatch(getDataSuccess('MOVEDETAIL', response.data));
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.log(err);
-          dispatch(getDataFailure("MOVEDETAIL"));
+          dispatch(getDataFailure('MOVEDETAIL'));
         });
     });
-  };
+  });
 };

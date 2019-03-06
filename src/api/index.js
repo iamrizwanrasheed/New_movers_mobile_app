@@ -1,5 +1,7 @@
 import FormData from 'form-data';
 import { API_OOMOVERS_URL, API_OOMOVERS_KEY } from '../constants/ApiOomovers';
+import { API_TEST1_URL, API_TEST1_KEY } from '../constants/ApiTest1';
+import { API_TEST2_URL, API_TEST2_KEY } from '../constants/ApiTest2';
 
 // API for signin
 export const login = async (data, company) => {
@@ -9,67 +11,190 @@ export const login = async (data, company) => {
       headers: getHeaders(undefined, API_OOMOVERS_KEY),
       body: JSON.stringify(data),
     });
+    const loginResponseJson = await loginRespone.json();
+    return loginResponseJson;
+  }
+  if (company === 'test1') {
+    const loginRespone = await fetch(`${API_TEST1_URL}login`, {
+      method: 'POST',
+      headers: getHeaders(undefined, API_TEST1_KEY),
+      body: JSON.stringify(data),
+    });
+    const loginResponseJson = await loginRespone.json();
+    return loginResponseJson;
+  }
+  if (company === 'test2') {
+    const loginRespone = await fetch(`${API_TEST2_URL}login`, {
+      method: 'POST',
+      headers: getHeaders(undefined, API_TEST2_KEY),
+      body: JSON.stringify(data),
+    });
 
     const loginResponseJson = await loginRespone.json();
-    console.log('LOGIN REPSONSE JSON', loginResponseJson);
     return loginResponseJson;
   }
   return Promise.reject('Invalid company');
 };
 
 // API for gets moves records for specific token or user
-export const moves = token =>
-  fetch(`${API_OOMOVERS_URL}get_move_records`, {
-    method: 'GET',
-    headers: getHeaders(token, API_OOMOVERS_KEY),
-  }).then(response => response.json());
+export const moves = (token, company) => {
+  if (company === 'oomovers') {
+    fetch(`${API_OOMOVERS_URL}get_move_records`, {
+      method: 'GET',
+      headers: getHeaders(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+  if (company == 'test1') {
+    fetch(`${API_TEST1_URL}get_move_records`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test2') {
+    fetch(`${API_TEST2_URL}get_move_records`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+  return Promise.reject('Invalid company');
+};
 
 // API for gets pasts moves records for specific token or user
-export const pastMoves = token =>
-  fetch(`${API_OOMOVERS_URL}get_move_records?mode=past`, {
-    method: 'GET',
-    headers: getHeaders(token, API_OOMOVERS_KEY),
-  }).then(response => response.json());
+export const pastMoves = (token, company) => {
+  if (company === 'oomovers') {
+    fetch(`${API_OOMOVERS_URL}get_move_records?mode=past`, {
+      method: 'GET',
+      headers: getHeaders(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+  if (company == 'test1') {
+    fetch(`${API_TEST1_URL}get_move_records?mode=past`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test2') {
+    fetch(`${API_TEST2_URL}get_move_records?mode=past`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+  return Promise.reject('Invalid company');
+};
 
 // API for gets moves records for specific token and move
-export const movedetails = (token, id) =>
-  fetch(`${API_OOMOVERS_URL}get_move_details/${id}`, {
-    method: 'GET',
-    headers: getHeaders(token, API_OOMOVERS_KEY),
-  }).then(response => response.json());
+export const movedetails = (token, company, id) => {
+  if (company == 'oomovers') {
+    fetch(`${API_OOMOVERS_URL}get_move_details/${id}`, {
+      method: 'GET',
+      headers: getHeaders(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+  if (company == 'test1') {
+    fetch(`${API_TEST1_URL}get_move_details/${id}`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+  if (company == 'test2') {
+    fetch(`${API_TEST2_URL}get_move_details/${id}`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+  return Promise.reject('Invalid company');
+};
 
 // API for driver to save CONFIRM STATUS in database
-export const setConfirmAPI = (token, id) =>
-  fetch(`${API_OOMOVERS_URL}set_confirm_move/${id}/receive_pending`, {
-    method: 'GET',
-    headers: getHeaders(token, API_OOMOVERS_KEY),
-  }).then(response => response.json());
+export const setConfirmAPI = (token, company, id) => {
+  if (company == 'oomovers') {
+    fetch(`${API_OOMOVERS_URL}set_confirm_move/${id}/receive_pending`, {
+      method: 'GET',
+      headers: getHeaders(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+  if (company == 'test1') {
+    fetch(`${API_TEST1_URL}set_confirm_move/${id}/receive_pending`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test2') {
+    fetch(`${API_TEST2_URL}set_confirm_move/${id}/receive_pending`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+  return Promise.reject('Invalid company');
+};
 
 // API for driver to save START time in mobile phone
 
-export const updateMoveDetails = (token, moveId, fieldsToUpdate) => {
+export const updateMoveDetails = (token, company, moveId, fieldsToUpdate) => {
   // If start time received
   const formData = new FormData();
   fieldsToUpdate.forEach((obj) => {
     formData.append(obj.fieldId, obj.value);
   });
 
-  return fetch(`${API_OOMOVERS_URL}update_move_details/${moveId}`, {
-    method: 'PUT',
-    body: formData,
-    headers: getHeadersForm(token, API_OOMOVERS_KEY),
-  }).then(response => response.json());
+  if (company == 'oomovers') {
+    return fetch(`${API_OOMOVERS_URL}update_move_details/${moveId}`, {
+      method: 'PUT',
+      body: formData,
+      headers: getHeadersForm(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test1') {
+    return fetch(`${API_TEST1_URL}update_move_details/${moveId}`, {
+      method: 'PUT',
+      body: formData,
+      headers: getHeadersForm(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test2') {
+    return fetch(`${API_TEST2_URL}update_move_details/${moveId}`, {
+      method: 'PUT',
+      body: formData,
+      headers: getHeadersForm(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+  return Promise.reject('Invalid company');
 };
 
 // API to save complete stage
-export const setCompleteStageAPI = (token, id) => {
+export const setCompleteStageAPI = (token, company, id) => {
   const formData = new FormData();
   formData.append('stage_name', 'Complete');
-  return fetch(`${API_OOMOVERS_URL}update_move_stage/${id}`, {
-    method: 'POST',
-    body: formData,
-    headers: getHeadersForm(token, API_OOMOVERS_KEY),
-  }).then(response => response.json());
+  if (company == 'oomovers') {
+    return fetch(`${API_OOMOVERS_URL}update_move_stage/${id}`, {
+      method: 'POST',
+      body: formData,
+      headers: getHeadersForm(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test1') {
+    return fetch(`${API_TEST1_URL}update_move_stage/${id}`, {
+      method: 'POST',
+      body: formData,
+      headers: getHeadersForm(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test2') {
+    return fetch(`${API_TEST2_URL}update_move_stage/${id}`, {
+      method: 'POST',
+      body: formData,
+      headers: getHeadersForm(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+
+  return Promise.reject('Invalid company');
 };
 
 // API to get payment state

@@ -35,7 +35,6 @@ export const loginAction = (credentials, company, navigate) => async (dispatch) 
 
   login(credentials, company)
     .then(async (response) => {
-      console.log('login respsonse', response);
       if (response.status == 'ok') {
         dispatch(getDataSuccess('LOGIN'));
         try {
@@ -53,6 +52,7 @@ export const loginAction = (credentials, company, navigate) => async (dispatch) 
       }
     })
     .catch((err) => {
+      console.log('ERRO ON LOGIN', err);
       dispatch(getDataFailure('LOGIN', err));
     });
 };
