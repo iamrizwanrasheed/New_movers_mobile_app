@@ -38,21 +38,23 @@ export const login = async (data, company) => {
 
 // API for gets moves records for specific token or user
 export const moves = (token, company) => {
+  console.log("company" ,company)
   if (company === 'oomovers') {
-    fetch(`${API_OOMOVERS_URL}get_move_records`, {
+    console.log("fetch url" ,`${API_OOMOVERS_URL}get_move_records`)
+    return fetch(`${API_OOMOVERS_URL}get_move_records`, {
       method: 'GET',
       headers: getHeaders(token, API_OOMOVERS_KEY),
     }).then(response => response.json());
   }
   if (company == 'test1') {
-    fetch(`${API_TEST1_URL}get_move_records`, {
+    return fetch(`${API_TEST1_URL}get_move_records`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST1_KEY),
     }).then(response => response.json());
   }
 
   if (company == 'test2') {
-    fetch(`${API_TEST2_URL}get_move_records`, {
+    return fetch(`${API_TEST2_URL}get_move_records`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST2_KEY),
     }).then(response => response.json());
@@ -63,20 +65,20 @@ export const moves = (token, company) => {
 // API for gets pasts moves records for specific token or user
 export const pastMoves = (token, company) => {
   if (company === 'oomovers') {
-    fetch(`${API_OOMOVERS_URL}get_move_records?mode=past`, {
+    return fetch(`${API_OOMOVERS_URL}get_move_records?mode=past`, {
       method: 'GET',
       headers: getHeaders(token, API_OOMOVERS_KEY),
     }).then(response => response.json());
   }
   if (company == 'test1') {
-    fetch(`${API_TEST1_URL}get_move_records?mode=past`, {
+    return fetch(`${API_TEST1_URL}get_move_records?mode=past`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST1_KEY),
     }).then(response => response.json());
   }
 
   if (company == 'test2') {
-    fetch(`${API_TEST2_URL}get_move_records?mode=past`, {
+    return fetch(`${API_TEST2_URL}get_move_records?mode=past`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST2_KEY),
     }).then(response => response.json());
@@ -87,19 +89,19 @@ export const pastMoves = (token, company) => {
 // API for gets moves records for specific token and move
 export const movedetails = (token, company, id) => {
   if (company == 'oomovers') {
-    fetch(`${API_OOMOVERS_URL}get_move_details/${id}`, {
+    return fetch(`${API_OOMOVERS_URL}get_move_details/${id}`, {
       method: 'GET',
       headers: getHeaders(token, API_OOMOVERS_KEY),
     }).then(response => response.json());
   }
   if (company == 'test1') {
-    fetch(`${API_TEST1_URL}get_move_details/${id}`, {
+    return fetch(`${API_TEST1_URL}get_move_details/${id}`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST1_KEY),
     }).then(response => response.json());
   }
   if (company == 'test2') {
-    fetch(`${API_TEST2_URL}get_move_details/${id}`, {
+    return fetch(`${API_TEST2_URL}get_move_details/${id}`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST2_KEY),
     }).then(response => response.json());
@@ -110,20 +112,20 @@ export const movedetails = (token, company, id) => {
 // API for driver to save CONFIRM STATUS in database
 export const setConfirmAPI = (token, company, id) => {
   if (company == 'oomovers') {
-    fetch(`${API_OOMOVERS_URL}set_confirm_move/${id}/receive_pending`, {
+    return fetch(`${API_OOMOVERS_URL}set_confirm_move/${id}/receive_pending`, {
       method: 'GET',
       headers: getHeaders(token, API_OOMOVERS_KEY),
     }).then(response => response.json());
   }
   if (company == 'test1') {
-    fetch(`${API_TEST1_URL}set_confirm_move/${id}/receive_pending`, {
+    return fetch(`${API_TEST1_URL}set_confirm_move/${id}/receive_pending`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST1_KEY),
     }).then(response => response.json());
   }
 
   if (company == 'test2') {
-    fetch(`${API_TEST2_URL}set_confirm_move/${id}/receive_pending`, {
+    return fetch(`${API_TEST2_URL}set_confirm_move/${id}/receive_pending`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST2_KEY),
     }).then(response => response.json());
