@@ -53,6 +53,7 @@ export default class ExpandableCard extends React.Component {
     this.state.animation.setValue(initialValue);
     Animated.spring(this.state.animation, {
       toValue: finalValue,
+      friction: 10
     }).start();
   }
 

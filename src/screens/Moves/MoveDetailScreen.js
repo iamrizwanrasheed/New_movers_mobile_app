@@ -129,9 +129,9 @@ export default class MoveDetailScreen extends React.Component {
       } else if ((stage === "Book" || stage == null) && sub_stage == "Stop") {
         // Move is Booked and is Stoped, extra check stage == null because some exceptions
         let isInvoiceSent = invoice_sent
-          ? "Invoice has not been accepted"
+          ? " Invoice has not been accepted"
           : null;
-        let isInvoiceAccepted = invoice_accepted ? "Invoice accepted" : "";
+        let isInvoiceAccepted = invoice_accepted ? " Invoice accepted" : "";
 
         // If Invoice accepted, show Invoice accepted message before Payment required
         if (invoice_accepted) {
