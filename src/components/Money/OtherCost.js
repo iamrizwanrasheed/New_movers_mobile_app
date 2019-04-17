@@ -40,7 +40,7 @@ export default class OtherCost extends React.Component {
 
           <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
             $
-            {money.other_cost.other_cost}
+            {money.other_cost.other_cost ? money.other_cost.other_cost : 0}
           </Text>
         </View>
 
@@ -70,7 +70,7 @@ export default class OtherCost extends React.Component {
               placeholder="Amount"
               placeholderTextColor="gray"
               editable={!isComplete}
-              defaultValue={`$${money.other_cost.other_cost}`}
+              defaultValue={`$${money.other_cost.other_cost ? money.other_cost.other_cost : 0}`}
               onChange={(event) => {
                 onChangeTextHandler(
                   event.nativeEvent.text,

@@ -40,7 +40,7 @@ export default class Surcharge extends React.Component {
 
           <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
             $
-            {money.surcharge.surcharge}
+            {money.surcharge.surcharge ? money.surcharge.surcharge : 0}
           </Text>
         </View>
 
@@ -70,7 +70,7 @@ export default class Surcharge extends React.Component {
               placeholder="Amount"
               placeholderTextColor="gray"
               editable={!isComplete}
-              defaultValue={`$${money.surcharge.surcharge}`}
+              defaultValue={`$${money.surcharge.surcharge ? money.surcharge.surcharge : 0}`}
               onChange={(event) => {
                 onChangeTextHandler(event.nativeEvent.text, 'surcharge_amount');
               }}

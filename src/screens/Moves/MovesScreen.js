@@ -21,6 +21,7 @@ import {
   Image,
   TouchableOpacity,
   RefreshControl,
+  Platform
 } from 'react-native';
 import {
   getFormattedDate,
@@ -133,13 +134,7 @@ export default class MovesScreen extends React.Component {
                   <Card pointerEvents="none" button style={{ borderRadius: 4, elevation: 2 }}>
                     <CardItem
                       header
-                      style={{
-                        backgroundColor: move.color,
-                        height: 40,
-                        borderTopLeftRadius: 4,
-                        borderTopRightRadius: 4,
-                        padding: 2,
-                      }}
+                      style={[Platform.OS === 'ios' ? styles.cardItemIOS : styles.cardItemAndroid, {backgroundColor: move.color,}]}
                     >
                       <Text style={styles.cardHeaderText}>
                         {getFormattedDate(move.move_time)}
@@ -256,6 +251,17 @@ const styles = StyleSheet.create({
   cardCollaborators: {
     color: 'black',
     fontFamily: 'roboto-regular',
+  },
+  cardItemIOS: {
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+    padding: 2,
+  },
+  cardItemAndroid: {
+    height: 40,
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+    padding: 2,
   },
   todayDividerText: {
     color: 'gray',

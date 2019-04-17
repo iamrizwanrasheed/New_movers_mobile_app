@@ -12,12 +12,13 @@ export const Insurance = props => (
     <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
       <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Insurance</Text>
       <Text style={{ fontSize: 13, color: 'gray', marginLeft: 5 }}>
-        {props.money.insurance.amount}
+        {props.money.insurance.amount}$
+        {' '}
         {props.money.insurance.insurance_type}
         {' '}
--
+        &#183;
         {' '}
-        {props.money.insurance.description}
+        {props.money.insurance.valuation}
       </Text>
     </View>
     <Text style={{ fontWeight: 'bold', fontSize: 13 }}>

@@ -311,8 +311,8 @@ export default class MoneySection extends React.Component {
             type={"start"}
             isEditable={
               actionName == "start" ||
-              actionName == "stop" ||
-              actionName == "submit"
+                actionName == "stop" ||
+                actionName == "submit"
                 ? true
                 : false
             }
@@ -346,45 +346,45 @@ export default class MoneySection extends React.Component {
 
         {/*Discount 1 section*/}
         {move &&
-        money &&
-        move.discount_selected &&
-        money.discount.discount != "" &&
-        money.discount.discount != 0 ? (
-          <Discount
-            amount={money.discount.amount}
-            notes={money.discount.notes}
-            discountType={money.discount.discount_type}
-            discount={money.discount.discount}
-          />
-        ) : null}
+          money &&
+          move.discount_selected &&
+          money.discount.discount != "" &&
+          money.discount.discount != 0 ? (
+            <Discount
+              amount={money.discount.amount}
+              notes={money.discount.notes}
+              discountType={money.discount.discount_type}
+              discount={money.discount.discount}
+            />
+          ) : null}
 
         {/*Discount 2 section*/}
         {move &&
-        money &&
-        move.discount2_selected &&
-        money.discount.discount2 != "" &&
-        money.discount.discount2 != 0 ? (
-          <Discount
-            amount={money.discount.amount2}
-            notes={money.discount.notes2}
-            discountType={money.discount.discount_type2}
-            discount={money.discount.discount2}
-          />
-        ) : null}
+          money &&
+          move.discount2_selected &&
+          money.discount.discount2 != "" &&
+          money.discount.discount2 != 0 ? (
+            <Discount
+              amount={money.discount.amount2}
+              notes={money.discount.notes2}
+              discountType={money.discount.discount_type2}
+              discount={money.discount.discount2}
+            />
+          ) : null}
 
         {/*Discount 3 section*/}
         {move &&
-        money &&
-        move.discount3_selected &&
-        money.discount.discount3 != "" &&
-        money.discount.discount3 != 0 ? (
-          <Discount
-            amount={money.discount.amount3}
-            notes={money.discount.notes3}
-            discountType={money.discount.discount_type3}
-            discount={money.discount.discount3}
-          />
-        ) : null}
+          money &&
+          move.discount3_selected &&
+          money.discount.discount3 != "" &&
+          money.discount.discount3 != 0 ? (
+            <Discount
+              amount={money.discount.amount3}
+              notes={money.discount.notes3}
+              discountType={money.discount.discount_type3}
+              discount={money.discount.discount3}
+            />
+          ) : null}
 
         {/*Packing section*/}
         {move && money && move.packing_selected ? (
@@ -424,21 +424,21 @@ export default class MoneySection extends React.Component {
 
         {/*Insurance section*/}
         {move &&
-        money &&
-        move.insurance_selected &&
-        money.insurance.insurance_cost != "" &&
-        money.insurance.insurance_cost != 0 ? (
-          <Insurance money={money} />
-        ) : null}
+          money &&
+          move.insurance_selected &&
+          money.insurance.insurance_cost != "" &&
+          money.insurance.insurance_cost != 0 ? (
+            <Insurance money={money} />
+          ) : null}
 
         {/*Ferries section*/}
         {move &&
-        money &&
-        move.ferries_selected &&
-        money.ferries.ferry_cost != "" &&
-        money.ferries.ferry_cost != 0 ? (
-          <Ferries money={money} />
-        ) : null}
+          money &&
+          move.ferries_selected &&
+          money.ferries.ferry_cost != "" &&
+          money.ferries.ferry_cost != 0 ? (
+            <Ferries money={money} />
+          ) : null}
 
         {/*Taxes section*/}
         {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}
@@ -446,10 +446,10 @@ export default class MoneySection extends React.Component {
         {/*Payment section*/}
         {(move &&
           money &&
-          (move.desposit && move.desposit != "" && move.desposit != 0)) ||
-        (move.payment && move.payment != "" && move.payment != 0) ? (
+          // (move.desposit && move.desposit != "" && move.desposit != 0)) ||
+          // (move.payment && move.payment != "" && move.payment != 0) ? (
           <Payment money={money} balanceDue={balanceDue} />
-        ) : null}
+        )}
 
         {/*Actions*/}
         <View

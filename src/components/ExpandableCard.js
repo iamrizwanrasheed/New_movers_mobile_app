@@ -122,6 +122,7 @@ export default class ExpandableCard extends React.Component {
 var styles = StyleSheet.create({
   container: {
     marginTop: 8,
+    overflow: 'hidden'
   },
   cardHeaderContainer: {
     flexDirection: 'column',
