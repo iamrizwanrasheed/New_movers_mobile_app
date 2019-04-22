@@ -73,6 +73,8 @@ export default class ButtonTimePicker extends React.Component {
           isVisible={timePickerVisible}
           onConfirm={this._handleDatePicked.bind(this, type)}
           onCancel={this._hideDateTimePicker}
+          datePickerModeAndroid={type == "break" ? "spinner" : "default"}
+          hideTitleContainerIOS={true}
         />
       </View>
     );
