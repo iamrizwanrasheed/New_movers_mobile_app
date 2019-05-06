@@ -6,13 +6,14 @@ exports[`<Discount /> Snapshot render the component 1`] = `
     Object {
       "flexDirection": "row",
       "justifyContent": "space-between",
-      "paddingTop": 10,
+      "paddingTop": 15,
     }
   }
 >
   <Styled(ViewNB)
     style={
       Object {
+        "alignItems": "baseline",
         "flexDirection": "row",
       }
     }
@@ -31,17 +32,17 @@ exports[`<Discount /> Snapshot render the component 1`] = `
       style={
         Object {
           "color": "gray",
-          "fontSize": 11,
+          "fontSize": 13,
           "marginLeft": 5,
         }
       }
     >
       0
-      %
-       of Move Cost -
        
-      test
-       discount
+      of Move Cost -
+       
+       
+      discount
     </Styled(Text)>
   </Styled(ViewNB)>
   <Styled(Text)

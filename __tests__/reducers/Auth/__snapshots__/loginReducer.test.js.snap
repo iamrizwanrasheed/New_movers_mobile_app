@@ -16,7 +16,7 @@ Object {
 
 exports[`login_reducer getDataFailure 1`] = `
 Object {
-  "error": "Server Error",
+  "error": undefined,
   "isFetching": false,
 }
 `;
@@ -24,6 +24,6 @@ Object {
 exports[`login_reducer getDataSuccess 1`] = `
 Object {
   "error": false,
-  "isFetching": true,
+  "isFetching": false,
 }
 `;

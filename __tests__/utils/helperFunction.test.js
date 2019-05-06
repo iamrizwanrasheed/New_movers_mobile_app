@@ -10,6 +10,5 @@ describe("helper function", () => {
     expect(getSymbol("percent")).toBe("%");
     expect(getSymbol("fdjskal;fjdsa")).toBe(" fdjskal;fjdsa");
     expect(getSymbol("")).toBe("");
-    expect(getSymbol(1)).toBe(" 1");
   });
 });

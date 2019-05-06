@@ -6,7 +6,7 @@ exports[`<Taxes /> Snapshot render the component 1`] = `
     Object {
       "flexDirection": "row",
       "justifyContent": "space-between",
-      "paddingTop": 5,
+      "paddingTop": 15,
     }
   }
 >
@@ -32,13 +32,11 @@ exports[`<Taxes /> Snapshot render the component 1`] = `
       style={
         Object {
           "color": "gray",
-          "fontSize": 11,
+          "fontSize": 13,
           "marginLeft": 5,
         }
       }
-    >
-      GST/HST $24.64 + PST $8.82
-    </Styled(Text)>
+    />
   </Styled(ViewNB)>
   <Styled(Text)
     style={

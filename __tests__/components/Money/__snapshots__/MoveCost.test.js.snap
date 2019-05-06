@@ -31,7 +31,7 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
       style={
         Object {
           "color": "gray",
-          "fontSize": 11,
+          "fontSize": 13,
           "marginLeft": 5,
         }
       }

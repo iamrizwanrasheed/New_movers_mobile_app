@@ -23,6 +23,7 @@ exports[`login_action getDataFailure 1`] = `
 Array [
   Object {
     "item": "LOGIN",
+    "reason": undefined,
     "type": "FETCHING_DATA_FAILURE",
   },
 ]

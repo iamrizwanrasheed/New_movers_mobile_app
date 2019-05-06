@@ -13,7 +13,7 @@ exports[`<Fuel /> Snapshot render the component 1`] = `
       Object {
         "flexDirection": "row",
         "justifyContent": "space-between",
-        "paddingTop": 5,
+        "paddingTop": 15,
       }
     }
   >
@@ -39,7 +39,7 @@ exports[`<Fuel /> Snapshot render the component 1`] = `
         style={
           Object {
             "color": "gray",
-            "fontSize": 11,
+            "fontSize": 13,
             "marginLeft": 5,
           }
         }
@@ -84,12 +84,14 @@ exports[`<Fuel /> Snapshot render the component 1`] = `
       regular={true}
       style={
         Object {
+          "borderRadius": 5,
           "flex": 1,
         }
       }
     >
       <Styled(Input)
-        defaultValue="undefined km"
+        defaultValue="0 km"
+        editable={true}
         onChange={[Function]}
         placeholder="kilometers"
         placeholderTextColor="gray"

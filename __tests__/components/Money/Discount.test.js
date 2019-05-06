@@ -8,20 +8,18 @@ import Discount from "../../../src/components/Money/Discount";
 import { shallow } from "enzyme";
 
 describe("<Discount />", () => {
-  let money;
+  let data;
   beforeAll(() => {
-    money = {
-      discount: {
-        amount: "0",
-        notes: "test",
-        discount: "0",
-        discount_type: "percent"
-      }
+    data = {
+      amount: "0",
+      notes: "test",
+      discount: "0",
+      discount_type: "percent"
     };
   });
   describe("Snapshot", () => {
     test("render the component", () => {
-      const wrapper = shallow(<Discount money={money} />);
+      const wrapper = shallow(<Discount amount={data.amount} notes={data.notes} discount={data.discount} discount_type={data.discount_type} />);
       expect(toJson(wrapper)).toMatchSnapshot();
     });
   });

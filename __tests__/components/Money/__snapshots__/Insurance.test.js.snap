@@ -6,7 +6,7 @@ exports[`<Insurance /> Snapshot render the component 1`] = `
     Object {
       "flexDirection": "row",
       "justifyContent": "space-between",
-      "paddingTop": 5,
+      "paddingTop": 15,
     }
   }
 >
@@ -32,12 +32,15 @@ exports[`<Insurance /> Snapshot render the component 1`] = `
       style={
         Object {
           "color": "gray",
-          "fontSize": 11,
+          "fontSize": 13,
           "marginLeft": 5,
         }
       }
     >
-       -
+      $
+       
+       
+      ·
        
     </Styled(Text)>
   </Styled(ViewNB)>

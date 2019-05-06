@@ -13,7 +13,7 @@
     "eslint-plugin-prettier": "^2.6.2",
     "eslint-plugin-react": "^7.11.1",
     "eslint-plugin-react-native": "^3.3.0",
-    "jest-expo": "~27.0.0",
+    "jest-expo": "^30.0.0",
     "prettier": "^1.14.3",
     "react-dom": "^16.5.2",
     "react-native-scripts": "^2.0.1",
@@ -33,7 +33,8 @@
     "testURL": "http://localhost/",
     "setupTestFrameworkScriptFile": "<rootDir>__tests__/setup/setupEnzyme.js",
     "testPathIgnorePatterns": [
-      "<rootDir>/__tests__/setup/"
+      "<rootDir>/__tests__/setup/",
+      "<rootDir>/(build|docs|node_modules)/"
     ],
     "transformIgnorePatterns": [
       "node_modules/(?!react-native|expo|@expo|react-navigation|native-base-shoutem-theme|@shoutem/theme|@shoutem/animation|@shoutem/ui|native-base)"

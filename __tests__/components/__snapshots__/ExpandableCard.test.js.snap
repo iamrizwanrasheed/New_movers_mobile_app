@@ -5,7 +5,8 @@ exports[`<ExpandableCard /> Snapshot render the component 1`] = `
   style={
     Array [
       Object {
-        "backgroundColor": "transparent",
+        "marginTop": 8,
+        "overflow": "hidden",
       },
       Object {
         "height": 50,
@@ -17,10 +18,10 @@ exports[`<ExpandableCard /> Snapshot render the component 1`] = `
     style={
       Object {
         "borderRadius": 4,
+        "elevation": 2,
         "height": "100%",
       }
     }
-    transparent={true}
   >
     <TouchableOpacity
       activeOpacity={0.2}
@@ -30,6 +31,10 @@ exports[`<ExpandableCard /> Snapshot render the component 1`] = `
         onLayout={[Function]}
         style={
           Object {
+            "borderBottomLeftRadius": 4,
+            "borderBottomRightRadius": 4,
+            "borderTopLeftRadius": 4,
+            "borderTopRightRadius": 4,
             "flexDirection": "column",
           }
         }
@@ -38,8 +43,6 @@ exports[`<ExpandableCard /> Snapshot render the component 1`] = `
           style={
             Object {
               "alignItems": "center",
-              "borderTopLeftRadius": 4,
-              "borderTopRightRadius": 4,
               "flexDirection": "row",
               "justifyContent": "center",
               "padding": 3,
@@ -92,8 +95,8 @@ exports[`<ExpandableCard /> Snapshot render the component 1`] = `
       onLayout={[Function]}
       style={
         Object {
-          "borderTopLeftRadius": 4,
-          "borderTopRightRadius": 4,
+          "borderBottomLeftRadius": 4,
+          "borderBottomRightRadius": 4,
           "padding": 10,
           "paddingTop": 0,
         }

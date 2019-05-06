@@ -13,7 +13,7 @@ exports[`<Surcharge /> Snapshot render the component 1`] = `
       Object {
         "flexDirection": "row",
         "justifyContent": "space-between",
-        "paddingTop": 5,
+        "paddingTop": 15,
       }
     }
   >
@@ -36,13 +36,15 @@ exports[`<Surcharge /> Snapshot render the component 1`] = `
       }
     >
       $
+      0
     </Styled(Text)>
   </Styled(ViewNB)>
   <Styled(ViewNB)
     style={
       Object {
         "flexDirection": "row",
-        "padding": 5,
+        "justifyContent": "space-around",
+        "margin": 5,
       }
     }
   >
@@ -50,11 +52,14 @@ exports[`<Surcharge /> Snapshot render the component 1`] = `
       regular={true}
       style={
         Object {
+          "borderRadius": 5,
           "flex": 2,
+          "marginRight": 4,
         }
       }
     >
       <Styled(Input)
+        editable={true}
         onChange={[Function]}
         placeholder="Description"
         placeholderTextColor="gray"
@@ -64,12 +69,14 @@ exports[`<Surcharge /> Snapshot render the component 1`] = `
       regular={true}
       style={
         Object {
+          "borderRadius": 5,
           "flex": 1,
         }
       }
     >
       <Styled(Input)
-        defaultValue="$undefined"
+        defaultValue="$0"
+        editable={true}
         onChange={[Function]}
         placeholder="Amount"
         placeholderTextColor="gray"

@@ -45,7 +45,7 @@ export const loginAction = (credentials, company, navigate) => async (dispatch) 
           await AsyncStorage.setItem('current_username', response.user.name);
           navigate('Moves');
         } catch (e) {
-          console.log('ERORR LOCAL STORAGE');
+          console.log('ERORR LOCAL STORAGE', e);
         }
       } else {
         dispatch(getDataError('LOGIN', response.error));
