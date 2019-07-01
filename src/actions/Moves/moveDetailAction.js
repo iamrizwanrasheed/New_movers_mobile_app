@@ -658,6 +658,7 @@ export const setCompleteStage = move_record_id => (dispatch) => {
 };
 
 export const moveDetailsAction = id => (dispatch) => {
+  console.log("MOVE DETAIL ID", id)
   dispatch(getData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {

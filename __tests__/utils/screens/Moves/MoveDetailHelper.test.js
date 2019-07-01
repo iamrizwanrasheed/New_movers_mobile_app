@@ -26,6 +26,7 @@ describe("recalculateMoveCost", () => {
     var expected = 600
     expect(recalculateMoveCost(data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
+
   test("with no timeStop, case 2", () => {
     var data = {
       hourlyRate: 50,
@@ -64,6 +65,59 @@ describe("recalculateMoveCost", () => {
     var expected = 500
     expect(recalculateMoveCost(data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
+});
+
+
+describe("recalculateAllCosts", () => {
+  test("case 1", () => {
+    var data = {
+      oldMoveCost: 100,
+      moveCostType: 'Hourly',
+      oldTotalCost: 200,
+      oldBalanceDue: 200,
+      timeStop: "12:00",
+      timeBreak: "01:00",
+      travel: "01:00",
+      timeDiff: "1:00",
+      estimationTime: "2:00",
+      moveCostHourlyRate: "100",
+      discount1Selected: true,
+      discount1Amount: "10",
+      discount1Type: "Hourly",
+      discount1: "5",
+      discount2Selected: false,
+      discount2Amount: 0,
+      discount2Type: "",
+      discount2: "",
+      discount3Selected: false,
+      discount3Amount: 0,
+      discount3Type: "",
+      discount3: "",
+      fuelCost: 100,
+      fuelType: "Hourly",
+      fuelAmount: 200,
+      insuranceCost: 0,
+      insuranceType: "",
+      insuranceAmount: "",
+    }
+
+    var expected = { 
+        newBalanceDue: "NaN", 
+        newDiscount1Cost: 0, 
+        newDiscount2Cost: 0, 
+        newDiscount3Cost: 100, 
+        newFuelCost: 100, 
+        newInsuranceCost: 0, 
+        newMoveCost: "NaN", 
+        newTotalCost: "NaN" 
+      }
+    expect(recalculateAllCosts(data.oldMoveCost, data.moveCostType, data.oldTotalCost, data.oldBalanceDue, data.timeStop,
+      data.timeBreak, data.travel, data.timeDiff, data.estimationTime, data.moveCostHourlyRate,
+      data.discount1Selected, data.discount1Amount, data.discount1, data.discount2Selected,
+      data.discount2Amount, data.discount2Type, data.discount2, data.discount3Selected, data.discount3Amount, data.discount3Type,
+      data.discount3, data.fuelCost, data.fuelCost, data.fuelType, data.fuelAmount, data.insuranceCost, data.insuranceType, data.insuranceAmount
+    )).toEqual(expected);
+  })
 });
 
 describe("getTotalHours", () => {
@@ -141,28 +195,17 @@ describe("getTotalCost", () => {
 });
 
 
-// describe("getBalanceDue", () => {
-//   test("case 1", () => {
-//     var data = {
-//       balanceDue: 100, 
-//       oldTotalCost: 50, 
-//       newTotalCost: 100
-//     }
+describe("getBalanceDue", () => {
+  test("case 1", () => {
+    var data = {
+      balanceDue: 100,
+      oldTotalCost: 50,
+      newTotalCost: 100
+    }
 
-//     var expected = 150
-//     expect(getBalanceDue(data.balanceDue, data.oldTotalCost, data.newTotalCost)).toBe(expected)
-//   });
-
-//   test("case 2", () => {
-//     var data = {
-//       balanceDue: 100, 
-//       oldTotalCost: '', 
-//       newTotalCost: 100
-//     }
-
-//     var expected = 200
-//     expect(getBalanceDue(data.balanceDue, data.oldTotalCost, data.newTotalCost)).toBe(expected)
-//   });
-// });
+    var expected = 150
+    expect(getBalanceDue(data.balanceDue, data.oldTotalCost, data.newTotalCost)).toBe(expected)
+  });
+});
 
 

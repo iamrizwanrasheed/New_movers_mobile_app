@@ -11,7 +11,8 @@ import {
   ScrollView,
   Dimensions,
   KeyboardAvoidingView,
-  ActivityIndicator
+  ActivityIndicator,
+  AsyncStorage
 } from "react-native";
 import {
   Text,
@@ -56,9 +57,17 @@ export default class MoveDetailScreen extends React.Component {
     this.timeout = 0;
   }
 
-  componentDidMount() {
+  async componentDidMount() {
     const moveRecordId = this.props.navigation.getParam("id");
     this.props.getMoveDetails(moveRecordId);
+    alert(JSON.stringify('Helo'))
+    try {
+      let permissions = await AsyncStorage.getItem('permissions')
+      permissions = JSON.parse(permissions).map((permission) => permission.key)
+      this.setState({ permissions })
+    } catch (error) {
+      alert(error)
+    }
   }
 
   componentWillReceiveProps(nextProps) {
@@ -189,8 +198,6 @@ export default class MoveDetailScreen extends React.Component {
    * @param {*} time (hh:mm:ss format)
    */
   handleActionButton(actionName, time) {
-    console.log("action name", actionName)
-    console.log("action time", time)
     let alertTitle;
     let alertContent;
     switch (actionName) {
@@ -201,9 +208,6 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "stop":
         this.openStopModal(time);
-        // alertTitle = "Stop this move?";
-        // alertContent = "A stop time will be recorded on the move contract.";
-        // this.moveHandleClick(time, "stop", alertTitle, alertContent);
         break;
       case "break":
         alertTitle = "Update break time for this move?";
@@ -340,6 +344,8 @@ export default class MoveDetailScreen extends React.Component {
       ];
 
       if (this.timeout) clearTimeout(this.timeout);
+      // Update charges with mounted fieldsToUpdate Form
+      // setTimeout required to fix iOS issue
       this.timeout = setTimeout(() => {
         this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
       }, 1000);
@@ -791,7 +797,6 @@ export default class MoveDetailScreen extends React.Component {
   );
 
   render = () => {
-    console.log("this state", this.state.isStopMoveModal)
     const {
       move,
       updateCostsSelected,
@@ -799,6 +804,7 @@ export default class MoveDetailScreen extends React.Component {
       updatePaymentAmount
     } = this.props;
     const {
+      permissions,
       alert,
       isComplete,
       actionColor,
@@ -918,7 +924,7 @@ export default class MoveDetailScreen extends React.Component {
                   </ExpandableCard>
                 ) : null}
 
-                {move.data.money ? (
+                {move.data.money && permissions && permissions.includes('view_how_much') ? (
                   <ExpandableCard
                     title={"Money"}
                     icon="dollar"

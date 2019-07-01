@@ -1,13 +1,10 @@
 import React from 'react';
-import { Ionicons } from '@expo/vector-icons';
 import Expo from 'expo';
+import { Ionicons } from '@expo/vector-icons';
 import { Font } from 'expo';
 import {
   Container,
-  Header,
-  Left,
   Icon,
-  Right,
   Button,
   Body,
   Content,
@@ -21,7 +18,8 @@ import {
   Image,
   TouchableOpacity,
   RefreshControl,
-  Platform
+  Platform,
+  AsyncStorage
 } from 'react-native';
 import {
   getFormattedDate,
@@ -31,37 +29,47 @@ import {
 export default class MovesScreen extends React.Component {
   constructor() {
     super();
-    this.state = {
-      todayAlreadyPresent: false,
-    };
   }
 
-  componentDidMount() {
+  async componentDidMount() {
     const { navigate } = this.props.navigation;
-    console.log('this.props.navigation', this.props.navigation);
+    // Fetch moves from action, dispatching Actions
     this.props.fetchMyMoves(navigate);
   }
 
+
+  /**
+   * Load async Fonts
+   */
   async componentWillMount() {
     await Font.loadAsync({
       'roboto-regular': require('../../assets/fonts/Roboto-Regular.ttf'),
       'roboto-bold': require('../../assets/fonts/Roboto-Bold.ttf'),
     });
+    // Set fontLoaded to true when Fonts is loaded
     this.setState({ fontLoaded: true });
   }
 
+
+  /**
+   * This function returns the Today: Date() divider if 
+   * it index is 0
+   * @param {*} idx 
+   */
   renderTodayDivider(idx) {
     const { firstTodayIndex } = this.props.moves;
     if (idx == firstTodayIndex) {
       return (
         <View>
           <Text style={styles.todayDividerText}>
+            {/*TODO: Find a best way to solve this*/}
             Today:
             {' '}
             {`${new Date().getDate()} ${new Date().toLocaleString('en-us', {
               month: 'long',
             })}`}
           </Text>
+          {/* Set styles into styles.borderLineSeparator */}
           <View
             style={{
               borderBottomColor: 'gray',
@@ -73,6 +81,11 @@ export default class MovesScreen extends React.Component {
     }
   }
 
+  /**
+   * This function return 'for over 24 hours' if the diff between Today and moveTime
+   * is greater than 24 hour
+   * @param {*} moveTime 
+   */
   isGreaterThan24Hours(moveTime) {
     const now = new Date();
     const mtime = new Date(moveTime);
@@ -94,8 +107,9 @@ export default class MovesScreen extends React.Component {
               refreshing={this.props.moves.isFetching}
               onRefresh={() => this.props.fetchMyMoves(navigate)}
             />
-)}
+          )}
         >
+          {/* TODO: Create a new component: Empty row to receive a string props */}
           {this.props.moves.data
             && !this.props.moves.isFetching
             && this.props.moves.data.length == 0 && (
@@ -104,7 +118,8 @@ export default class MovesScreen extends React.Component {
                   There are no moves assigned to you!
                 </Text>
               </View>
-          )}
+            )}
+            
           {this.props.moves.data
             && !this.props.moves.isFetching
             && this.props.moves.data.length > 0
@@ -131,20 +146,22 @@ export default class MovesScreen extends React.Component {
                   })
                   }
                 >
+                  {/* TODO: Set styles inside styles.cardList */}
                   <Card pointerEvents="none" button style={{ borderRadius: 4, elevation: 2 }}>
                     <CardItem
                       header
-                      style={[Platform.OS === 'ios' ? styles.cardItemIOS : styles.cardItemAndroid, {backgroundColor: move.color,}]}
+                      style={[Platform.OS === 'ios' ? styles.cardItemIOS : styles.cardItemAndroid, { backgroundColor: move.color, }]}
                     >
                       <Text style={styles.cardHeaderText}>
                         {getFormattedDate(move.move_time)}
                         {' '}
-|
+                        |
                         {' '}
                         {move.client_name}
                       </Text>
                     </CardItem>
-
+                    
+                    {/* TODO: Set styles inside styles.cardList */}
                     <CardItem
                       style={{
                         paddingTop: 5,
@@ -168,52 +185,52 @@ export default class MovesScreen extends React.Component {
 
                         <Text style={styles.cardBasicInfo}>
                           {move.truck_name}
-,
+                          ,
                           {' '}
                           {move.estimation_time != ''
                             ? `${move.estimation_time} hours`
                             : ' '}
                         </Text>
                         {move.driver
-                        || move.mover_2_name
-                        || move.mover_3_name ? (
-                          <Text style={styles.cardCollaborators}>
-                            {getCommaSeparatedValues(
-                              move.lead_name,
-                              move.mover_2_name,
-                              move.mover_3_name,
-                            )}
-                          </Text>
+                          || move.mover_2_name
+                          || move.mover_3_name ? (
+                            <Text style={styles.cardCollaborators}>
+                              {getCommaSeparatedValues(
+                                move.lead_name,
+                                move.mover_2_name,
+                                move.mover_3_name,
+                              )}
+                            </Text>
                           ) : null}
 
                         {move.move_type_alert_id
-                        || move.move_source_alert_id
-                        || move.cargo_alert_id
-                        || move.contract_stage_alert_id
-                        || move.start_access_alert_id
-                        || move.stop_access_alert_id
-                        || move.equipment_alert_id
-                        || move.time_alert_id
-                        || move.payment_alert_id ? (
-                          <Text style={styles.cardFooterText}>
-                            <Ionicons
-                              name="md-alert"
-                              size={15}
-                              color="#F44336"
-                            />
-                            {' '}
-                            {getCommaSeparatedValues(
-                              move.move_type_alert_id,
-                              move.move_source_alert_id,
-                              move.cargo_alert_id,
-                              move.contract_stage_alert_id,
-                              move.start_access_alert_id,
-                              move.stop_access_alert_id,
-                              move.equipment_alert_id,
-                              move.time_alert_id,
-                              move.payment_alert_id,
-                            )}
-                          </Text>
+                          || move.move_source_alert_id
+                          || move.cargo_alert_id
+                          || move.contract_stage_alert_id
+                          || move.start_access_alert_id
+                          || move.stop_access_alert_id
+                          || move.equipment_alert_id
+                          || move.time_alert_id
+                          || move.payment_alert_id ? (
+                            <Text style={styles.cardFooterText}>
+                              <Ionicons
+                                name="md-alert"
+                                size={15}
+                                color="#F44336"
+                              />
+                              {' '}
+                              {getCommaSeparatedValues(
+                                move.move_type_alert_id,
+                                move.move_source_alert_id,
+                                move.cargo_alert_id,
+                                move.contract_stage_alert_id,
+                                move.start_access_alert_id,
+                                move.stop_access_alert_id,
+                                move.equipment_alert_id,
+                                move.time_alert_id,
+                                move.payment_alert_id,
+                              )}
+                            </Text>
                           ) : null}
                       </Body>
                     </CardItem>
@@ -292,18 +309,18 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
           />
         </View>
       ) : (
-        <Text
-          style={{
-            fontSize: 20,
-            color: 'gray',
-            fontWeight: 'bold',
-            marginLeft: 10,
-            alignSelf: 'flex-start',
-          }}
-        >
+          <Text
+            style={{
+              fontSize: 20,
+              color: 'gray',
+              fontWeight: 'bold',
+              marginLeft: 10,
+              alignSelf: 'flex-start',
+            }}
+          >
             Past Moves
         </Text>
-      )}
+        )}
     </Body>),
   headerLeft: (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
