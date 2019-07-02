@@ -60,7 +60,6 @@ export default class MoveDetailScreen extends React.Component {
   async componentDidMount() {
     const moveRecordId = this.props.navigation.getParam("id");
     this.props.getMoveDetails(moveRecordId);
-    alert(JSON.stringify('Helo'))
     try {
       let permissions = await AsyncStorage.getItem('permissions')
       permissions = JSON.parse(permissions).map((permission) => permission.key)
