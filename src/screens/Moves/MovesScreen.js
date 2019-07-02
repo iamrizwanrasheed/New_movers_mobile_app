@@ -29,6 +29,9 @@ import {
 export default class MovesScreen extends React.Component {
   constructor() {
     super();
+    this.state = {
+      fontLoaded: false
+    }
   }
 
   async componentDidMount() {
@@ -119,7 +122,7 @@ export default class MovesScreen extends React.Component {
                 </Text>
               </View>
             )}
-            
+
           {this.props.moves.data
             && !this.props.moves.isFetching
             && this.props.moves.data.length > 0
@@ -160,7 +163,7 @@ export default class MovesScreen extends React.Component {
                         {move.client_name}
                       </Text>
                     </CardItem>
-                    
+
                     {/* TODO: Set styles inside styles.cardList */}
                     <CardItem
                       style={{
