@@ -101,6 +101,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           color: action.response.color,
           money: {
             ...state.data.money,
+            start_time: action.timeStart,
             move_cost: {
               ...state.data.money.move_cost,
               start: action.timeStart,
@@ -177,6 +178,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           color: action.response.color,
           money: {
             ...state.data.money,
+            stop_time: action.timeStop,
             move_cost: {
               ...state.data.money.move_cost,
               stop: action.timeStop,

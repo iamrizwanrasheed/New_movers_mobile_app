@@ -462,6 +462,7 @@ export const setCostHourlyStartAction = (
   newTotalCost,
   newBalanceDue,
   timeStart,
+  subStage
 ) => {
   console.log('setCostHourlyStartID', moveId, newMoveCost, timeStart);
   return (dispatch) => {
@@ -492,7 +493,7 @@ export const setCostHourlyStartAction = (
                   newBalanceDue,
                   timeStart,
                   response.data,
-                  'Start',
+                  subStage,
                 ),
               );
             } else {

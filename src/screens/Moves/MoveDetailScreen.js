@@ -70,10 +70,12 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   componentWillReceiveProps(nextProps) {
+    console.log("NEX PROPS", nextProps)
     if (
       !nextProps.move.isFetching &&
       nextProps.move.data != this.props.move.data
     ) {
+      console.log("NEX PROPS --> ", nextProps)
       let totalTaxes = calculateTaxes(
         nextProps.move.data.province_taxes,
         nextProps.move.data.where,
@@ -538,7 +540,9 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newInsuranceCost"],
           allCost["newTotalCost"],
           allCost["newBalanceDue"],
-          timeStart
+          timeStart,
+          // If time stop already set, then the substage will be the same
+          timeStop ? "Stop" : "Start"
         );
         break;
       case "break":
@@ -546,8 +550,8 @@ export default class MoveDetailScreen extends React.Component {
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()}`;
 
-        timeStart = this.props.move.data.money.move_cost.start;
-        timeStop = this.props.move.data.money.move_cost.stop;
+        timeStart = this.props.move.data.money.start_time;
+        timeStop = this.props.move.data.money.stop_time;
         timeBreak = time;
         travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
@@ -609,7 +613,7 @@ export default class MoveDetailScreen extends React.Component {
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
-        timeStart = this.props.move.data.money.move_cost.start;
+        timeStart = this.props.move.data.money.start_time;
         timeBreak = this.props.move.data.money.move_cost.breaks
           ? this.props.move.data.money.move_cost.breaks
           : "0:0";
@@ -813,6 +817,7 @@ export default class MoveDetailScreen extends React.Component {
       totalCost,
       balanceDue
     } = this.state;
+    console.log("PROPS", this.props.move)
     return (
       <Container>
         <KeyboardAvoidingView
