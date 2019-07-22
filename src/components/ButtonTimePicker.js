@@ -48,6 +48,14 @@ export default class ButtonTimePicker extends React.Component {
       is24Hour,
       timePickerVisible
     } = this.state;
+    let today = new Date();
+    let date;
+    if (timePickerValue) {
+      date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate() + " " + timePickerValue;
+    } else {
+      date = new Date()
+    }
+    
     return (
       <View>
         <Button
@@ -69,7 +77,7 @@ export default class ButtonTimePicker extends React.Component {
         <DateTimePicker
           mode="time"
           is24Hour={is24Hour}
-          date={type != "break" ? new Date() : new Date("0")}
+          date={type != "break" ? new Date(date) : new Date("0")}
           isVisible={timePickerVisible}
           onConfirm={this._handleDatePicked.bind(this, type)}
           onCancel={this._hideDateTimePicker}

@@ -317,7 +317,7 @@ export default class MoneySection extends React.Component {
                 : false
             }
             is24Hour={false}
-            value={money.move_cost.start}
+            value={money.start_time}
             handleActionButton={this.props.handleActionButton}
           />
 
@@ -328,7 +328,7 @@ export default class MoneySection extends React.Component {
               actionName == "stop" || actionName == "submit" ? true : false
             }
             is24Hour={false}
-            value={money.move_cost.stop}
+            value={money.stop_time}
             handleActionButton={this.props.handleActionButton}
           />
 
