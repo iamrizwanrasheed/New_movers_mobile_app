@@ -7,6 +7,7 @@ import {
   setCostHourlyStopAction,
   setCostHourlyBreakAction,
   setCompleteStage,
+  setSendInvoiceStage,
   updateCostsSelected,
   updateCharges,
   updatePaymentType,
@@ -46,6 +47,7 @@ const mapDispatchToProps = dispatch => ({
     dispatch,
   ),
   setCompleteStage: bindActionCreators(setCompleteStage, dispatch),
+  setSendInvoiceStage: bindActionCreators(setSendInvoiceStage, dispatch)
 });
 
 const MoveDetailContainer = connect(

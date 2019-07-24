@@ -38,9 +38,9 @@ export const login = async (data, company) => {
 
 // API for gets moves records for specific token or user
 export const moves = (token, company) => {
-  console.log("company" ,company)
+  console.log("company", company)
   if (company === 'oomovers') {
-    console.log("fetch url" ,`${API_OOMOVERS_URL}get_move_records`)
+    console.log("fetch url", `${API_OOMOVERS_URL}get_move_records`)
     return fetch(`${API_OOMOVERS_URL}get_move_records`, {
       method: 'GET',
       headers: getHeaders(token, API_OOMOVERS_KEY),
@@ -198,6 +198,41 @@ export const setCompleteStageAPI = (token, company, id) => {
 
   return Promise.reject('Invalid company');
 };
+
+export const setSendInvoiceStageAPI = (token, company, id, payNow) => {
+  const formData = new FormData();
+  console.log("Send pay now email", payNow)
+  // TODO -
+  // formData.append('stage_name', 'Invoice');
+  if (payNow) {
+    formData.append('send_pay_now_email', payNow)
+  }
+  if (company == 'oomovers') {
+    return fetch(`${API_OOMOVERS_URL}update_move_stage/${id}`, {
+      method: 'POST',
+      body: formData,
+      headers: getHeadersForm(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test1') {
+    return fetch(`${API_TEST1_URL}update_move_stage/${id}`, {
+      method: 'POST',
+      body: formData,
+      headers: getHeadersForm(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test2') {
+    return fetch(`${API_TEST2_URL}update_move_stage/${id}`, {
+      method: 'POST',
+      body: formData,
+      headers: getHeadersForm(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+
+  return Promise.reject('Invalid company');
+}
 
 // API to get payment state
 export const getPaymentStateAPI = (token, id) =>

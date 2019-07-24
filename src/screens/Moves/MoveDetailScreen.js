@@ -45,7 +45,7 @@ export default class MoveDetailScreen extends React.Component {
     this.state = {
       alert: null,
       isComplete: false,
-      isStopMoveModal: false,
+      isInvoiceModal: false,
       paymentTypeModal: false,
       payNow: false,
       reviewRequest: false,
@@ -137,25 +137,26 @@ export default class MoveDetailScreen extends React.Component {
           actionIcon: "stop"
         });
       } else if ((stage === "Book" || stage == null) && sub_stage == "Stop") {
-        // Move is Booked and is Stoped, extra check stage == null because some exceptions
-        let isInvoiceSent = invoice_sent
-          ? " Invoice has not been accepted"
-          : null;
-        let isInvoiceAccepted = invoice_accepted ? " Invoice accepted" : "";
+        // // Move is Booked and is Stoped, extra check stage == null because some exceptions
+        // let isInvoiceSent = invoice_sent
+        //   ? " Invoice has not been accepted"
+        //   : null;
+        // let isInvoiceAccepted = invoice_accepted ? " Invoice accepted" : "";
 
-        // If Invoice accepted, show Invoice accepted message before Payment required
-        if (invoice_accepted) {
-          message = message ? message + ", " : null;
-          message = (message || "") + isInvoiceAccepted + ", Payment required";
-          // REVIEW CONDITIONS
-        } else if (invoice_sent) {
-          message = message ? message + ", " : null;
-          message = (message || "") + isInvoiceSent + ", Payment required";
-        }
+        // // If Invoice accepted, show Invoice accepted message before Payment required
+        // if (invoice_accepted) {
+        //   message = message ? message + ", " : null;
+        //   message = (message || "") + isInvoiceAccepted + ", Payment required";
+        //   // REVIEW CONDITIONS
+        // } else if (invoice_sent) {
+        //   message = message ? message + ", " : null;
+        //   message = (message || "") + isInvoiceSent + ", Payment required";
+        // }
+
         this.setState({
-          actionColor: "#4285f4",
-          actionName: "submit",
-          actionIcon: "share"
+          actionColor: "#b8cc00",
+          actionName: "sendInvoice",
+          actionIcon: "money"
         });
       } else if ((stage === "Book" || stage == null) && !received) {
         // Move is Booked and need Confirm
@@ -164,12 +165,18 @@ export default class MoveDetailScreen extends React.Component {
           actionName: "confirm",
           actionIcon: "check"
         });
-      } else if ((stage === "Book" || stage == null) && received) {
+      } else if ((stage === "Book" || stage == null) && received && sub_stage != 'Invoice') {
         // Move is Booked and is confirmed
         this.setState({
           actionColor: "#34a853",
           actionName: "start",
           actionIcon: "play"
+        });
+      } else if (sub_stage === "Invoice") {
+        this.setState({
+          actionColor: "#1e88e5",
+          actionName: "submit",
+          actionIcon: "share"
         });
       } else if (stage === "Complete") {
         // move is Completed
@@ -208,12 +215,20 @@ export default class MoveDetailScreen extends React.Component {
         this.moveHandleClick(time, "start", alertTitle, alertContent);
         break;
       case "stop":
-        this.openStopModal(time);
+        alertTitle = "Stop this move?";
+        alertContent = "A stop time will be recorded on the move contract.";
+        this.moveHandleClick(time, "stop", alertTitle, alertContent);
+        // this.openStopModal(time);
         break;
       case "break":
         alertTitle = "Update break time for this move?";
         alertContent = "A break time will be recorded on the move contract.";
         this.moveHandleClick(time, "break", alertTitle, alertContent);
+        break;
+      case 'sendInvoice':
+        alertTitle = "Send Invoice";
+        alertContent = "Pay now mail will be sent to customer";
+        this.moveHandleClick(time, "sendInvoice", alertTitle, alertContent);
         break;
       case "submit":
         console.log("SUBMTI PRESSED");
@@ -234,7 +249,7 @@ export default class MoveDetailScreen extends React.Component {
     setTimeout(() => {
       showAlert(
         () => this.onPressOk(type, date),
-        this.onPressCancel(type),
+        () => this.onPressCancel(type),
         title,
         content
       );
@@ -673,8 +688,12 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newTotalCost"],
           allCost["newBalanceDue"],
           timeStop,
-          this.state.payNow
         );
+        break;
+      case "sendInvoice":
+        // Set paynow to true
+        console.log("SEND INVOICE?", true)
+        this.props.setSendInvoiceStage(this.props.move.data.move.id, true);
         break;
       case "complete":
         console.log("onpress ok complete");
@@ -728,6 +747,11 @@ export default class MoveDetailScreen extends React.Component {
       case "start":
         this.setState({ isStartmove: false });
         break;
+      case "sendInvoice":
+        // Set paynow to false
+        console.log("SEND INVOICE?", false)
+        this.props.setSendInvoiceStage(this.props.move.data.move.id, false);
+        break;
       default:
         return;
     }
@@ -739,14 +763,8 @@ export default class MoveDetailScreen extends React.Component {
     }
   }
 
-  openStopModal = (date) => {
-    setTimeout(() => {
-      this.setState({ isStopMoveModal: true, stopMoveTime: date });
-    }, 1000)
-  }
-
-  closeStopModal() {
-    this.setState({ isStopMoveModal: false });
+  closeInvoiceModal() {
+    this.setState({ isInvoiceModal: false });
   }
 
   openPaymentTypeModal() {
@@ -757,47 +775,9 @@ export default class MoveDetailScreen extends React.Component {
     this.setState({ paymentTypeModal: false });
   }
 
-  acceptStopModal() {
-    this.onPressOk("stop", this.state.stopMoveTime);
-    this.closeStopModal();
-  }
-
   acceptPaymentTypeModal() {
     this.closePaymentTypeModal();
   }
-
-  renderStopMoveModal = () => (
-    <View style={{ flex: 1, padding: 5 }}>
-      <Text>Stop this move?</Text>
-      <ListItem onPress={this.onCheck.bind(this, "payNow")}>
-        <CheckBox checked={this.state.payNow} />
-        <Body>
-          <Text>Pay now mail</Text>
-        </Body>
-      </ListItem>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-around",
-          position: "absolute",
-          padding: 10,
-          left: 0,
-          right: 0,
-          bottom: 0
-        }}
-      >
-        <Button
-          style={{ height: 30 }}
-          onPress={this.acceptStopModal.bind(this)}
-        >
-          <Text style={{ fontSize: 13 }}>Accept</Text>
-        </Button>
-        <Button style={{ height: 30 }} onPress={this.closeStopModal.bind(this)}>
-          <Text style={{ fontSize: 13 }}>Cancel</Text>
-        </Button>
-      </View>
-    </View>
-  );
 
   render = () => {
     const {
@@ -992,9 +972,6 @@ export default class MoveDetailScreen extends React.Component {
           textContent={"Updating costs..."}
           textStyle={styles.spinnerTextStyle}
         />
-        <Modal isVisible={this.state.isStopMoveModal} style={styles.modal}>
-          {this.renderStopMoveModal()}
-        </Modal>
       </Container>
     );
   };

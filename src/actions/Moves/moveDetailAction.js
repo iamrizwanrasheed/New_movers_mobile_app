@@ -10,6 +10,7 @@ import {
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
   SET_COST_HOURLY_BREAK_DATA_SUCCESS,
   SET_COMPLETE_STAGE_DATA_SUCCESS,
+  SET_SEND_INVOICE_DATA_SUCCESS,
   GET_PAYMENT_STATE_DATA_SUCCESS,
   SET_PACKING_AMOUNT_DATA_SUCCESS,
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
@@ -25,6 +26,7 @@ import {
   movedetails,
   setConfirmAPI,
   setCompleteStageAPI,
+  setSendInvoiceStageAPI,
   updateMoveDetails,
 } from '../../api';
 
@@ -210,6 +212,12 @@ export const setCompleteStageDataSuccess = (item, response) => ({
   item,
   response,
 });
+
+export const setSendInvoiceStageDataSuccess = (item, response) => ({
+  type: SET_SEND_INVOICE_DATA_SUCCESS,
+  item,
+  response,
+})
 
 export const getPaymentStateDataSuccess = (item, data = null) => ({
   type: GET_PAYMENT_STATE_DATA_SUCCESS,
@@ -520,8 +528,7 @@ export const setCostHourlyStopAction = (
   newInsuranceCost,
   newTotalCost,
   newBalanceDue,
-  timeStop,
-  payNow,
+  timeStop
 ) => {
   console.log('setCostHourlyStopID', newMoveCost, timeStop);
   return (dispatch) => {
@@ -535,14 +542,6 @@ export const setCostHourlyStopAction = (
             value: timeStop,
           },
         ];
-        console.log('PAYNOW', payNow);
-        if (payNow) {
-          fieldsToUpdate.push({
-            fieldId: 'send_pay_now_mail',
-            value: payNow,
-          });
-        }
-        console.log('FIELDS TO UPDATE', fieldsToUpdate);
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
           .then((response) => {
             console.log('setCostHourlyStartResponse', response);
@@ -648,6 +647,24 @@ export const setCompleteStage = move_record_id => (dispatch) => {
           console.log('setStageState', response);
           if (response.status == 'ok') {
             dispatch(setCompleteStageDataSuccess('MOVEDETAIL', response.data));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(getDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const setSendInvoiceStage = (move_record_id, payNow) => (dispatch) => {
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      setSendInvoiceStageAPI(token, company, move_record_id, payNow)
+        .then((response) => {
+          console.log('#####setStageState', response);
+          if (response.status == 'ok') {
+            dispatch(setSendInvoiceStageDataSuccess('MOVEDETAIL', response.data));
           }
         })
         .catch((err) => {

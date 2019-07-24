@@ -312,6 +312,7 @@ export default class MoneySection extends React.Component {
             isEditable={
               actionName == "start" ||
                 actionName == "stop" ||
+                actionName == "sendInvoice" ||
                 actionName == "submit"
                 ? true
                 : false
@@ -325,7 +326,10 @@ export default class MoneySection extends React.Component {
             title={"Stop"}
             type={"stop"}
             isEditable={
-              actionName == "stop" || actionName == "submit" ? true : false
+              actionName == "start" ||
+                actionName == "stop" ||
+                actionName == 'sendInvoice' ||
+                actionName == "submit" ? true : false
             }
             is24Hour={false}
             value={money.stop_time}
@@ -336,7 +340,10 @@ export default class MoneySection extends React.Component {
             title={"Break"}
             type={"break"}
             isEditable={
-              actionName == "stop" || actionName == "submit" ? true : false
+              actionName == "start" ||
+                actionName == "stop" ||
+                actionName == 'sendInvoice' ||
+                actionName == "submit" ? true : false
             }
             is24Hour={true}
             value={money.move_cost.breaks}

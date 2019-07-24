@@ -4,6 +4,7 @@ import {
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
   SET_COST_HOURLY_BREAK_DATA_SUCCESS,
   SET_COMPLETE_STAGE_DATA_SUCCESS,
+  SET_SEND_INVOICE_DATA_SUCCESS,
   GET_PAYMENT_STATE_DATA_SUCCESS,
   SET_PACKING_AMOUNT_DATA_SUCCESS,
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
@@ -347,13 +348,26 @@ export default (moveDetailsReducer = (state = initialState, action) => {
       case SET_COMPLETE_STAGE_DATA_SUCCESS:
         data = {
           ...state.data,
-          stage: 'Complete',
+          stage: action.response.stage,
+          sub_stage: action.response.sub_stage,
           color: action.response.color,
         };
         return {
           ...state,
           data,
         };
+
+      case SET_SEND_INVOICE_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          stage: action.response.stage,
+          sub_stage: action.response.sub_stage,
+          color: action.response.color
+        }
+        return {
+          ...state,
+          data,
+        }
 
       case GET_PAYMENT_STATE_DATA_SUCCESS:
         return {
