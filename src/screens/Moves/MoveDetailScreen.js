@@ -158,7 +158,7 @@ export default class MoveDetailScreen extends React.Component {
           actionName: "sendInvoice",
           actionIcon: "money"
         });
-      } else if ((stage === "Book" || stage == null) && !received) {
+      } else if ((stage === "Book" || stage == null) && !received && sub_stage != 'Invoice') {
         // Move is Booked and need Confirm
         this.setState({
           actionColor: "#34a853",

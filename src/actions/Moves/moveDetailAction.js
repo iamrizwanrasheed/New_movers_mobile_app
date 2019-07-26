@@ -483,6 +483,30 @@ export const setCostHourlyStartAction = (
             fieldId: `cost_hourly[${moveCostId}][start]`,
             value: timeStart,
           },
+          {
+            fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+            value: newMoveCost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount]`,
+            value: newDiscount1Cost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount2]`,
+            value: newDiscount2Cost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount3]`,
+            value: newDiscount3Cost
+          },
+          {
+            fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+            value: newFuelCost
+          },
+          {
+            fieldId: `insurance[${moveCostId}][insurance_cost]`,
+            value: newInsuranceCost
+          }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
           .then((response) => {
@@ -541,6 +565,30 @@ export const setCostHourlyStopAction = (
             fieldId: `cost_hourly[${moveCostId}][stop]`,
             value: timeStop,
           },
+          {
+            fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+            value: newMoveCost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount]`,
+            value: newDiscount1Cost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount2]`,
+            value: newDiscount2Cost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount3]`,
+            value: newDiscount3Cost
+          },
+          {
+            fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+            value: newFuelCost
+          },
+          {
+            fieldId: `insurance[${moveCostId}][insurance_cost]`,
+            value: newInsuranceCost
+          }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
           .then((response) => {
@@ -605,6 +653,30 @@ export const setCostHourlyBreakAction = (
             fieldId: `cost_hourly[${moveCostId}][breaks]`,
             value: timeBreak,
           },
+          {
+            fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+            value: newMoveCost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount]`,
+            value: newDiscount1Cost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount2]`,
+            value: newDiscount2Cost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount3]`,
+            value: newDiscount3Cost
+          },
+          {
+            fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+            value: newFuelCost
+          },
+          {
+            fieldId: `insurance[${moveCostId}][insurance_cost]`,
+            value: newInsuranceCost
+          }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
           .then((response) => {

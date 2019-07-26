@@ -199,16 +199,12 @@ export const setCompleteStageAPI = (token, company, id) => {
   return Promise.reject('Invalid company');
 };
 
-export const setSendInvoiceStageAPI = (token, company, id, payNow) => {
+export const setSendInvoiceStageAPI = (token, company, moveId, payNow) => {
   const formData = new FormData();
-  console.log("Send pay now email", payNow)
-  // TODO -
-  // formData.append('stage_name', 'Invoice');
-  if (payNow) {
-    formData.append('send_pay_now_email', payNow)
-  }
+  formData.append('send_pay_now_email', payNow)
+  formData.append('stage_name', 'Invoice');
   if (company == 'oomovers') {
-    return fetch(`${API_OOMOVERS_URL}update_move_stage/${id}`, {
+    return fetch(`${API_OOMOVERS_URL}update_move_stage/${moveId}`, {
       method: 'POST',
       body: formData,
       headers: getHeadersForm(token, API_OOMOVERS_KEY),
@@ -216,7 +212,7 @@ export const setSendInvoiceStageAPI = (token, company, id, payNow) => {
   }
 
   if (company == 'test1') {
-    return fetch(`${API_TEST1_URL}update_move_stage/${id}`, {
+    return fetch(`${API_TEST1_URL}update_move_stage/${moveId}`, {
       method: 'POST',
       body: formData,
       headers: getHeadersForm(token, API_TEST1_KEY),
@@ -224,13 +220,12 @@ export const setSendInvoiceStageAPI = (token, company, id, payNow) => {
   }
 
   if (company == 'test2') {
-    return fetch(`${API_TEST2_URL}update_move_stage/${id}`, {
+    return fetch(`${API_TEST2_URL}update_move_stage/${moveId}`, {
       method: 'POST',
       body: formData,
       headers: getHeadersForm(token, API_TEST2_KEY),
     }).then(response => response.json());
   }
-
   return Promise.reject('Invalid company');
 }
 
