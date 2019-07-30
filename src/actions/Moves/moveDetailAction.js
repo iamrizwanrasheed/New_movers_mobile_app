@@ -195,16 +195,24 @@ export const setCostHourlyBreakDataSuccess = (
   pstTax,
 });
 
-export const setPackingAmountDataSuccess = (item, newPackingCost) => ({
+export const setPackingAmountDataSuccess = (item, newPackingCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_PACKING_AMOUNT_DATA_SUCCESS,
   item,
   newPackingCost,
+  totalCostWithTaxes, 
+  newBalanceDue, 
+  pstTax, 
+  hstTax
 });
 
-export const setOtherCostAmountDataSuccess = (item, newOtherCost) => ({
+export const setOtherCostAmountDataSuccess = (item, newOtherCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   item,
   newOtherCost,
+  totalCostWithTaxes, 
+  newBalanceDue, 
+  pstTax, 
+  hstTax
 });
 
 export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost) => ({
@@ -316,6 +324,10 @@ export const updatePackingAmount = (
   moveId,
   fieldsToUpdate,
   newPackingCost,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
 ) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
@@ -324,7 +336,7 @@ export const updatePackingAmount = (
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
-            dispatch(setPackingAmountDataSuccess('MOVEDETAIL', newPackingCost));
+            dispatch(setPackingAmountDataSuccess('MOVEDETAIL', newPackingCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax));
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
           }
@@ -341,6 +353,10 @@ export const updateOtherCostAmount = (
   moveId,
   fieldsToUpdate,
   newOtherCost,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
 ) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
@@ -349,7 +365,7 @@ export const updateOtherCostAmount = (
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
-            dispatch(setOtherCostAmountDataSuccess('MOVEDETAIL', newOtherCost));
+            dispatch(setOtherCostAmountDataSuccess('MOVEDETAIL', newOtherCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax));
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
           }
