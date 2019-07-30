@@ -321,6 +321,13 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               surcharge: action.newSurchargeCost,
             },
           },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
         };
         return {
           ...state,

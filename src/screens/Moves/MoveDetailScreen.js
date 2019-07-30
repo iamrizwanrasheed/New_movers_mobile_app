@@ -440,14 +440,6 @@ export default class MoveDetailScreen extends React.Component {
           value: newBalanceDue
         },
         {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
-        },
-        {
           fieldId: `move_record[pst]`,
           value: pstTax
         },
@@ -490,8 +482,25 @@ export default class MoveDetailScreen extends React.Component {
     if (type == "surcharge_amount") {
       value = value.replace("$", "");
       value = value ? value : 0;
-      let newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.money.surcharge.surcharge) + parseFloat(value)
-      let newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(newTotalCost)
+
+      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
+      console.log("NEW TOTAL COST without taxes", newTotalCost)
+      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.surcharge.surcharge || 0) + parseFloat(value)
+      console.log("NEW TOTAL COST", newTotalCost)
+      var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.props.move.data.province_taxes,
+        this.props.move.data.where,
+        this.props.move.data.move,
+        this.props.move.data.money.packing_supplies.total_packing || 0,
+        newTotalCost,
+      ) 
+      console.log("Tax cost:", taxCost)
+      console.log("PstTaxe:", pstTax)
+      console.log("hstTax:", hstTax)
+      totalCostWithTaxes = newTotalCost + taxCost
+      console.log("Total cost with taxes", totalCostWithTaxes)
+      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
+     
       let fieldsToUpdate = [
         {
           fieldId: `surcharge[${
@@ -501,11 +510,19 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: newTotalCost
+          value: totalCostWithTaxes
         },
         {
           fieldId: `move_record[balance_due]`,
           value: newBalanceDue
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: pstTax
+        },
+        {
+          fieldId: `move_record[gst_hst]`,
+          value: hstTax
         }
       ];
 
@@ -514,7 +531,11 @@ export default class MoveDetailScreen extends React.Component {
         this.props.updateSurchargeCostAmount(
           this.props.move.data.move.id,
           fieldsToUpdate,
-          value
+          value,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
         );
       }, 1000);
     }

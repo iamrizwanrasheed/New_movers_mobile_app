@@ -215,10 +215,14 @@ export const setOtherCostAmountDataSuccess = (item, newOtherCost, totalCostWithT
   hstTax
 });
 
-export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost) => ({
+export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   item,
   newSurchargeCost,
+  totalCostWithTaxes, 
+  newBalanceDue, 
+  pstTax, 
+  hstTax
 });
 
 export const setFuelCostAmountDataSuccess = (item, newFuelCost) => ({
@@ -382,6 +386,10 @@ export const updateSurchargeCostAmount = (
   moveId,
   fieldsToUpdate,
   newSurchargeCost,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
 ) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
@@ -391,7 +399,7 @@ export const updateSurchargeCostAmount = (
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
             dispatch(
-              setSurchargeCostAmountDataSuccess('MOVEDETAIL', newSurchargeCost),
+              setSurchargeCostAmountDataSuccess('MOVEDETAIL', newSurchargeCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
             );
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
