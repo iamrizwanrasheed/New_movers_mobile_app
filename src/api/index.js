@@ -141,7 +141,7 @@ export const updateMoveDetails = (token, company, moveId, fieldsToUpdate) => {
   fieldsToUpdate.forEach((obj) => {
     formData.append(obj.fieldId, obj.value);
   });
-
+  console.log("FOR TO PUDATE", formData, moveId)
   if (company == 'oomovers') {
     return fetch(`${API_OOMOVERS_URL}update_move_details/${moveId}`, {
       method: 'PUT',

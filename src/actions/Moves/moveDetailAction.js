@@ -111,6 +111,8 @@ export const setCostHourlyStartDataSuccess = (
   timeStart,
   response,
   subStage,
+  hstTax,
+  pstTax
 ) => ({
   type: SET_COST_HOURLY_START_DATA_SUCCESS,
   item,
@@ -124,6 +126,8 @@ export const setCostHourlyStartDataSuccess = (
   newBalanceDue,
   timeStart,
   subStage,
+  hstTax,
+  pstTax,
   response,
 });
 
@@ -140,6 +144,8 @@ export const setCostHourlyStopDataSuccess = (
   timeStop,
   response,
   subStage,
+  hstTax,
+  pstTax
 ) => ({
   type: SET_COST_HOURLY_STOP_DATA_SUCCESS,
   item,
@@ -154,6 +160,8 @@ export const setCostHourlyStopDataSuccess = (
   timeStop,
   subStage,
   response,
+  hstTax,
+  pstTax
 });
 
 export const setCostHourlyBreakDataSuccess = (
@@ -168,6 +176,8 @@ export const setCostHourlyBreakDataSuccess = (
   newBalanceDue,
   timeBreak,
   response,
+  hstTax,
+  pstTax,
 ) => ({
   type: SET_COST_HOURLY_BREAK_DATA_SUCCESS,
   item,
@@ -181,6 +191,8 @@ export const setCostHourlyBreakDataSuccess = (
   newBalanceDue,
   timeBreak,
   response,
+  hstTax,
+  pstTax,
 });
 
 export const setPackingAmountDataSuccess = (item, newPackingCost) => ({
@@ -468,6 +480,8 @@ export const setCostHourlyStartAction = (
   newFuelCost,
   newInsuranceCost,
   newTotalCost,
+  hstTax,
+  pstTax,
   newBalanceDue,
   timeStart,
   subStage
@@ -506,6 +520,22 @@ export const setCostHourlyStartAction = (
           {
             fieldId: `insurance[${moveCostId}][insurance_cost]`,
             value: newInsuranceCost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: newBalanceDue
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: newTotalCost
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
           }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
@@ -526,13 +556,17 @@ export const setCostHourlyStartAction = (
                   timeStart,
                   response.data,
                   subStage,
+                  hstTax,
+                  pstTax
                 ),
               );
             } else {
+              alert(response.error)
               dispatch(updateDataError('MOVEDETAIL', response.error));
             }
           })
           .catch((err) => {
+            alert(err)
             console.log(err);
             dispatch(updateDataFailure('MOVEDETAIL'));
           });
@@ -550,8 +584,10 @@ export const setCostHourlyStopAction = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
-  newTotalCost,
-  newBalanceDue,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
   timeStop
 ) => {
   console.log('setCostHourlyStopID', newMoveCost, timeStop);
@@ -588,6 +624,22 @@ export const setCostHourlyStopAction = (
           {
             fieldId: `insurance[${moveCostId}][insurance_cost]`,
             value: newInsuranceCost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: balanceDue
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
           }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
@@ -603,11 +655,13 @@ export const setCostHourlyStopAction = (
                   newDiscount3Cost,
                   newFuelCost,
                   newInsuranceCost,
-                  newTotalCost,
-                  newBalanceDue,
+                  totalCostWithTaxes,
+                  balanceDue,
                   timeStop,
                   response.data,
-                  'Stop',
+                  'Stop', // Keep substage on stop
+                  hstTax,
+                  pstTax
                 ),
               );
             } else {
@@ -632,8 +686,10 @@ export const setCostHourlyBreakAction = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
-  newTotalCost,
-  newBalanceDue,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
   timeBreak,
 ) => {
   console.log(
@@ -676,6 +732,22 @@ export const setCostHourlyBreakAction = (
           {
             fieldId: `insurance[${moveCostId}][insurance_cost]`,
             value: newInsuranceCost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: balanceDue
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
           }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
@@ -691,11 +763,12 @@ export const setCostHourlyBreakAction = (
                   newDiscount3Cost,
                   newFuelCost,
                   newInsuranceCost,
-                  newTotalCost,
-                  newBalanceDue,
+                  totalCostWithTaxes,
+                  balanceDue,
                   timeBreak,
                   response.data,
-                  'Stop',
+                  hstTax,
+                  pstTax,
                 ),
               );
             } else {

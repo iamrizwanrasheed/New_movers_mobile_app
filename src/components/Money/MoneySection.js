@@ -25,7 +25,6 @@ import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
 import ButtonTimePicker from "../ButtonTimePicker";
 import Modal from "react-native-modal";
-import { gray } from "ansi-colors";
 
 export default class MoneySection extends React.Component {
   constructor(props) {

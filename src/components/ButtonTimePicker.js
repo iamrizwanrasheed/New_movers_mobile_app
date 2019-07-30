@@ -51,7 +51,7 @@ export default class ButtonTimePicker extends React.Component {
     let today = new Date();
     let date;
     if (timePickerValue) {
-      date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate() + " " + timePickerValue;
+      date = today.getFullYear()+'/'+(today.getMonth()+1)+'/'+today.getDate() + " " + timePickerValue;
     } else {
       date = new Date()
     }

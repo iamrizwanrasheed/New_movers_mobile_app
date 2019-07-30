@@ -127,6 +127,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             ...state.data.move,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
           },
         };
         return {
@@ -164,6 +166,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             ...state.data.move,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
           },
         };
         return {
@@ -204,6 +208,8 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             ...state.data.move,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
           },
         };
         return {
