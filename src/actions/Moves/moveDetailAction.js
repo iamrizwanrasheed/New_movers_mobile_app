@@ -73,10 +73,11 @@ export const setPaymentTypeDataSuccess = item => ({
   item,
 });
 
-export const setPaymentAmountDataSuccess = (item, newPayment) => ({
+export const setPaymentAmountDataSuccess = (item, newPayment, newBalanceDue) => ({
   type: SET_PAYMENT_AMOUNT_DATA_SUCCESS,
   item,
   newPayment,
+  newBalanceDue
 });
 
 export const setConfirmDataSuccess = (item, response) => ({
@@ -474,22 +475,16 @@ export const updatePaymentType = (moveId, moveCostId, value) => (dispatch) => {
   });
 };
 
-export const updatePaymentAmount = (moveId, value) => (dispatch) => {
+export const updatePaymentAmount = (moveId, fieldsToUpdate, payment, newBalanceDue) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
       console.log('token from costhourly start', token);
-      const fieldsToUpdate = [
-        {
-          fieldId: 'move_record[payment]',
-          value,
-        },
-      ];
       updateMoveDetails(token, company, moveId, fieldsToUpdate)
         .then((response) => {
           console.log('setPaymentAmount', response);
           if (response.status == 'ok') {
-            dispatch(setPaymentAmountDataSuccess('MOVEDETAIL', value));
+            dispatch(setPaymentAmountDataSuccess('MOVEDETAIL', payment, newBalanceDue));
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
           }

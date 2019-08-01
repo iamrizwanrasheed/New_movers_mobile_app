@@ -160,7 +160,7 @@ export const recalculateAllCosts = (
   console.log('MOVE COST HOURLY', moveCostHourlyRate);
   console.log('time diff', timeDiff);
   console.log('time break', timeBreak);
-  if (moveCostType && moveCostType === 'Hourly') {
+  if (moveCostType && moveCostType === 'Hourly' || moveCostType === '') {
     newMoveCost = recalculateMoveCost(
       moveCostHourlyRate,
       timeDiff,
