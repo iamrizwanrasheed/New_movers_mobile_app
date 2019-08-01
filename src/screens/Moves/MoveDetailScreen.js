@@ -545,14 +545,6 @@ export default class MoveDetailScreen extends React.Component {
     if (type == "fuel_kilometers") {
       value = value.replace("km", "");
       value = value ? value : 0;
-      let fieldsToUpdate = [
-        {
-          fieldId: `fuel_cost[${
-            this.props.move.data.money.move_cost.id
-            }][kilometers]`,
-          value: value
-        }
-      ];
 
       let newFuelcost = parseFloat(this.props.move.data.money.fuel.fuel_cost);
 
@@ -562,12 +554,65 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(value) * this.props.move.data.money.fuel.amount;
       }
 
+      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
+      console.log("NEW TOTAL COST without taxes", newTotalCost)
+      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.fuel.fuel_cost || 0) + parseFloat(newFuelcost)
+      console.log("NEW TOTAL COST", newTotalCost)
+      var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.props.move.data.province_taxes,
+        this.props.move.data.where,
+        this.props.move.data.move,
+        this.props.move.data.money.packing_supplies.total_packing || 0,
+        newTotalCost,
+      ) 
+      console.log("Tax cost:", taxCost)
+      console.log("PstTaxe:", pstTax)
+      console.log("hstTax:", hstTax)
+      totalCostWithTaxes = newTotalCost + taxCost
+      console.log("Total cost with taxes", totalCostWithTaxes)
+      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
+
+      let fieldsToUpdate = [
+        {
+          fieldId: `fuel_cost[${
+            this.props.move.data.money.move_cost.id
+            }][kilometers]`,
+          value: value
+        },
+        {
+          fieldId: `fuel_cost[${
+            this.props.move.data.money.move_cost.id
+            }][fuel_cost]`,
+          value: newFuelcost
+        },
+        {
+          fieldId: `move_record[total_cost]`,
+          value: totalCostWithTaxes
+        },
+        {
+          fieldId: `move_record[balance_due]`,
+          value: newBalanceDue
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: pstTax
+        },
+        {
+          fieldId: `move_record[gst_hst]`,
+          value: hstTax
+        }
+      ];
+
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateFuelCostAmount(
           this.props.move.data.move.id,
           fieldsToUpdate,
-          newFuelcost.toFixed(2)
+          newFuelcost.toFixed(2),
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
         );
       }, 1000);
     }

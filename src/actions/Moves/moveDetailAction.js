@@ -225,10 +225,14 @@ export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost, totalC
   hstTax
 });
 
-export const setFuelCostAmountDataSuccess = (item, newFuelCost) => ({
+export const setFuelCostAmountDataSuccess = (item, newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   item,
   newFuelCost,
+  totalCostWithTaxes, 
+  newBalanceDue, 
+  pstTax, 
+  hstTax
 });
 
 export const setCompleteStageDataSuccess = (item, response) => ({
@@ -417,6 +421,10 @@ export const updateFuelCostAmount = (
   moveId,
   fieldsToUpdate,
   newFuelCost,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
 ) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
@@ -425,7 +433,7 @@ export const updateFuelCostAmount = (
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
-            dispatch(setFuelCostAmountDataSuccess('MOVEDETAIL', newFuelCost));
+            dispatch(setFuelCostAmountDataSuccess('MOVEDETAIL', newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax));
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
           }
