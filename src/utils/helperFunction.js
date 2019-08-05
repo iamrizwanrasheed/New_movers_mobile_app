@@ -20,12 +20,18 @@ export const getSymbol = (type) => {
   return type;
 };
 
+const zeroPad = (num, places) => {
+  let zero = places - num.toString().length + 1;
+  return Array(+(zero > 0 && zero)).join("0") + num;
+}
+
 /**
  * Get diff in hours by timeEnd and timeStart
  * @param {*} timeStart
  * @param {*} timeEnd
  */
 export const getTimeDiff = (timeStart, timeEnd) => {
+  
   // Add get month + 1 , getMonth range (0 - 11)
   const currentDate = `${new Date().getMonth() + 1
   }/${
@@ -40,7 +46,7 @@ export const getTimeDiff = (timeStart, timeEnd) => {
   let diffMinutes = (Math.round((minutes * 100) / 60) / 10).toString();
   diffMinutes = diffMinutes.replace(/[.]/g, '');
   const hours = (diff - minutes) / 60;
-  return parseFloat(`${hours}.${diffMinutes}`);
+  return { diffInDecimal: parseFloat(`${hours}.${diffMinutes}`), diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}` };
 };
 
 /**

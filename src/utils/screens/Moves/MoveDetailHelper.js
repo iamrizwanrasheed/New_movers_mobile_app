@@ -70,7 +70,7 @@ export const isGreaterThan24Hours = (moveTime) => {
 export const getTotalCost = (newTotalCost, oldMoveCost, newMoveCost) => {
   newTotalCost = newTotalCost
     - parseFloat(oldMoveCost || 0)
-    + parseFloat(newMoveCost);
+    + parseFloat(newMoveCost || 0);
   return newTotalCost;
 };
 
@@ -78,9 +78,9 @@ export const getTotalCost = (newTotalCost, oldMoveCost, newMoveCost) => {
  * Return balance cost calculation
  */
 export const getBalanceDue = (balanceDue, oldTotalCost, newTotalCost) => {
-  newBalanceDue = parseFloat(balanceDue)
-    - parseFloat(oldTotalCost)
-    + parseFloat(newTotalCost);
+  newBalanceDue = parseFloat(balanceDue || 0)
+    - parseFloat(oldTotalCost  || 0)
+    + parseFloat(newTotalCost || 0);
   return newBalanceDue;
 };
 
@@ -172,7 +172,7 @@ export const recalculateAllCosts = (
     console.log('NEW MOVE COST', newMoveCost);
   }
 
-  newTotalCost = parseFloat(oldTotalCost) - parseFloat(oldTaxes);
+  newTotalCost = parseFloat(oldTotalCost || 0) - parseFloat(oldTaxes || 0);
   console.log('NEW MOVE COST', newMoveCost);
 
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
@@ -184,10 +184,10 @@ export const recalculateAllCosts = (
   newDiscount1Cost = discount1 || 0.0;
   if (discount1Selected && discount1Amount != '' && discount1Type === 'Percent') {
     newDiscount1Cost = (
-      (parseFloat(discount1Amount) * parseFloat(newMoveCost))
+      (parseFloat(discount1Amount || 0) * parseFloat(newMoveCost || 0))
       / 100
     ).toFixed(2);
-    newTotalCost = parseFloat(newTotalCost) + parseFloat(discount1) - parseFloat(newDiscount1Cost);
+    newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount1 || 0) - parseFloat(newDiscount1Cost || 0);
   }
 
   if (
@@ -195,8 +195,8 @@ export const recalculateAllCosts = (
     && discount1Amount != ''
     && discount1Type === 'Hourly'
   ) {
-    newDiscount1Cost = (totalHours * parseFloat(discount1Amount)).toFixed(2);
-    newTotalCost = parseFloat(newTotalCost) + parseFloat(discount1) - parseFloat(newDiscount1Cost);
+    newDiscount1Cost = (totalHours * parseFloat(discount1Amount || 0)).toFixed(2);
+    newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount1 || 0) - parseFloat(newDiscount1Cost || 0);
   }
 
   console.log("newdiscount1Cost", newDiscount1Cost)
@@ -212,11 +212,11 @@ export const recalculateAllCosts = (
     && discount2Type === 'Percent'
   ) {
     newDiscount2Cost = (
-      (parseFloat(discount2Amount) * newMoveCost)
+      (parseFloat(discount2Amount || 0) * newMoveCost)
       / 100
     ).toFixed(2);
 
-    newTotalCost = parseFloat(newTotalCost) + parseFloat(discount2) - parseFloat(newDiscount2Cost);
+    newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount2 || 0) - parseFloat(newDiscount2Cost || 0);
   }
 
   if (
@@ -224,9 +224,9 @@ export const recalculateAllCosts = (
     && discount2Amount != ''
     && discount2Type === 'Hourly'
   ) {
-    newDiscount2Cost = (totalHours * parseFloat(discount2Amount)).toFixed(2);
+    newDiscount2Cost = (totalHours * parseFloat(discount2Amount || 0)).toFixed(2);
 
-    newTotalCost = parseFloat(newTotalCost) + parseFloat(discount2) - parseFloat(newDiscount2Cost);
+    newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount2 || 0) - parseFloat(newDiscount2Cost || 0);
   }
 
   console.log("newdiscount2Cost", newDiscount2Cost)
@@ -241,11 +241,11 @@ export const recalculateAllCosts = (
     && discount3Type === 'Percent'
   ) {
     newDiscount3Cost = (
-      (parseFloat(discount3Amount) * newMoveCost)
+      (parseFloat(discount3Amount || 0) * newMoveCost)
       / 100
     ).toFixed(2);
 
-    newTotalCost = parseFloat(newTotalCost) + parseFloat(discount3) - parseFloat(newDiscount3Cost);
+    newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount3  || 0) - parseFloat(newDiscount3Cost  || 0);
   }
 
   if (
@@ -253,9 +253,9 @@ export const recalculateAllCosts = (
     && discount3Amount != ''
     && discount3Type === 'Hourly'
   ) {
-    newDiscount3Cost = (totalHours * parseFloat(discount3Amount)).toFixed(2);
+    newDiscount3Cost = (totalHours * parseFloat(discount3Amount  || 0)).toFixed(2);
 
-    newTotalCost = parseFloat(newTotalCost) + parseFloat(discount3) - parseFloat(newDiscount3Cost);
+    newTotalCost = parseFloat(newTotalCost  || 0) + parseFloat(discount3  || 0) - parseFloat(newDiscount3Cost  || 0);
   }
   console.log('TOTAL COST', newTotalCost);
 
@@ -263,22 +263,23 @@ export const recalculateAllCosts = (
   console.log('NEW MOVE COST', newMoveCost);
 
   // Fuel cost recalculation
-  newFuelCost = parseFloat(fuelCost);
+  newFuelCost = parseFloat(fuelCost || 0);
+  console.log("NEW FUEL COST", newFuelCost)
   if (fuelType === '% of Move Cost') {
-    newFuelCost = ((parseFloat(fuelAmount) * parseFloat(newMoveCost)) / 100).toFixed(2);
-    newTotalCost = parseFloat(newTotalCost) - parseFloat(fuelCost) + parseFloat(newFuelCost);
+    newFuelCost = ((parseFloat(fuelAmount  || 0) * parseFloat(newMoveCost  || 0)) / 100).toFixed(2);
+    newTotalCost = parseFloat(newTotalCost  || 0) - parseFloat(fuelCost  || 0) + parseFloat(newFuelCost || 0);
   }
 
   console.log('TOTAL COST', newTotalCost);
 
   // Insurance cost recalculation
-  newInsuranceCost = parseFloat(insuranceCost);
+  newInsuranceCost = parseFloat(insuranceCost  || 0);
   if (insuranceType === '% of Move Cost') {
     newInsuranceCost = (
-      (parseFloat(insuranceAmount) * parseFloat(newMoveCost))
+      (parseFloat(insuranceAmount || 0) * parseFloat(newMoveCost  || 0))
       / 100
     ).toFixed(2);
-    newTotalCost = parseFloat(newTotalCost) - parseFloat(insuranceCost) + parseFloat(newInsuranceCost);
+    newTotalCost = parseFloat(newTotalCost || 0) - parseFloat(insuranceCost || 0) + parseFloat(newInsuranceCost || 0);
   }
 
   console.log('TOTAL COST', newTotalCost);
@@ -311,7 +312,7 @@ export const recalculateAllCosts = (
 export const calculateTotalCost = (money, move) => {
   let totalCost = 0;
   if (money.move_cost && money.move_cost != '') {
-    totalCost += parseFloat(money.move_cost.move_cost);
+    totalCost += parseFloat(money.move_cost.move_cost || 0);
   }
   console.log('move cost: ', money.move_cost.move_cost);
   console.log('total cost after move cost: ', totalCost);

@@ -511,7 +511,8 @@ export const setCostHourlyStartAction = (
   pstTax,
   newBalanceDue,
   timeStart,
-  subStage
+  subStage,
+  timeDiff
 ) => {
   console.log('setCostHourlyStartID', moveId, newMoveCost, timeStart);
   return (dispatch) => {
@@ -563,6 +564,10 @@ export const setCostHourlyStartAction = (
           {
             fieldId: `move_record[pst]`,
             value: pstTax
+          },
+          {
+            fieldId: `cost_hourly[${moveCostId}][hours]`,
+            value: timeDiff
           }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
@@ -615,7 +620,8 @@ export const setCostHourlyStopAction = (
   hstTax,
   pstTax,
   balanceDue,
-  timeStop
+  timeStop,
+  timeDiff
 ) => {
   console.log('setCostHourlyStopID', newMoveCost, timeStop);
   return (dispatch) => {
@@ -667,6 +673,10 @@ export const setCostHourlyStopAction = (
           {
             fieldId: `move_record[pst]`,
             value: pstTax
+          },
+          {
+            fieldId: `cost_hourly[${moveCostId}][hours]`,
+            value: timeDiff
           }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
@@ -718,6 +728,7 @@ export const setCostHourlyBreakAction = (
   pstTax,
   balanceDue,
   timeBreak,
+  timeDiff
 ) => {
   console.log(
     'setCostHourlyBreakID',
@@ -775,6 +786,10 @@ export const setCostHourlyBreakAction = (
           {
             fieldId: `move_record[pst]`,
             value: pstTax
+          },
+          {
+            fieldId: `cost_hourly[${moveCostId}][hours]`,
+            value: timeDiff
           }
         ];
         updateMoveDetails(token, company, moveId, fieldsToUpdate)
