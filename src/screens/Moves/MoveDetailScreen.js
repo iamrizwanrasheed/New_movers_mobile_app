@@ -1007,8 +1007,27 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setSendInvoiceStage(this.props.move.data.move.id, true);
         break;
       case "complete":
-        console.log("onpress ok complete");
-        // TODO - SEND VALUES  TO API AND UPDATE STAGE
+        console.log("onpress ok complete", this.props.move.data.move.balance_due);
+        balanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.state.paymentAmount)
+        const fieldsToUpdate = [
+          {
+            fieldId: 'move_record[payment]',
+            value: this.state.paymentAmount,
+          },
+          {
+            fieldId: 'move_record[balance_due]',
+            value: balanceDue,
+          },
+          {
+            fieldId: `payment[${this.props.move.data.money.move_cost.id}][receiver]`,
+            value: this.state.receiverSelected
+          },
+          {
+            fieldId: `payment[${this.props.move.data.money.move_cost.id}][type_payment]`,
+            value: this.state.paymentTypeSelected
+          }
+        ];
+        this.props.updatePaymentAmount(this.props.move.data.move.id, fieldsToUpdate, this.state.paymentAmount, balanceDue);
         this.props.setCompleteStage(this.props.move.data.move.id);
         break;
       default:
@@ -1111,7 +1130,7 @@ export default class MoveDetailScreen extends React.Component {
             style={styles.textInput}
             placeholderTextColor="gray"
             onChangeText={text => this.setState({ paymentAmount: text })}
-            defaultValue={0}
+            defaultValue={"0"}
           />
         </Item>
 
@@ -1185,7 +1204,7 @@ export default class MoveDetailScreen extends React.Component {
         </ListItem>
       </View>
 
-      {this.props.move && this.props.move.data && this.props.move.data.move && (
+      {!this.props.isFetching && this.props.move && this.props.move.data && this.props.move.data.move && (
         <View
           style={{
             flexDirection: "row",
@@ -1199,7 +1218,7 @@ export default class MoveDetailScreen extends React.Component {
         >
           <Button
             style={{ height: 30 }}
-            disabled={parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount)}
+            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount)) || !this.state.paymentTypeSelected || !this.state.receiverSelected}
             onPress={this.acceptCompleteModal.bind(this)}
           >
             <Text style={{ fontSize: 13 }}>Accept</Text>
