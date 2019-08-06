@@ -20,11 +20,13 @@ import {
   Fab,
   Container,
   Badge,
-  ListItem,
-  CheckBox,
-  Body,
   Button,
-  Icon
+  Input,
+  Item,
+  ListItem,
+  Left,
+  Right,
+  Radio
 } from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
@@ -51,7 +53,10 @@ export default class MoveDetailScreen extends React.Component {
       reviewRequest: false,
       totalTaxes: 0,
       totalCost: 0,
-      balanceDue: 0
+      balanceDue: 0,
+      receiverSelected: null,
+      paymentTypeSelected: null,
+      paymentAmount: 0
     };
     //Timeout to wait N seconds after each onChangeText to submit to API
     this.timeout = 0;
@@ -201,6 +206,16 @@ export default class MoveDetailScreen extends React.Component {
     }
   }
 
+  toggleCompleteModal() {
+    this.setState({ isCompleteMoveModal: !this.state.isCompleteMoveModal })
+  }
+
+  acceptCompleteModal() {
+    // console.log("THIS STATE, accept ocmplete", this.state)
+    this.onPressOk("complete");
+    this.toggleCompleteModal();
+  }
+
   /**
    * Handle start, stop, break complete and confirm buttons
    * @param {*} actionName (start, stop, break, submit, confirm)
@@ -219,7 +234,6 @@ export default class MoveDetailScreen extends React.Component {
         alertTitle = "Stop this move?";
         alertContent = "A stop time will be recorded on the move contract.";
         this.moveHandleClick(time, "stop", alertTitle, alertContent);
-        // this.openStopModal(time);
         break;
       case "break":
         alertTitle = "Update break time for this move?";
@@ -233,7 +247,8 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "submit":
         console.log("SUBMTI PRESSED");
-        this.completeHandleClick();
+        this.toggleCompleteModal();
+        // this.completeHandleClick();
         break;
       case "confirm":
         this.confirmHandleClick();
@@ -679,8 +694,8 @@ export default class MoveDetailScreen extends React.Component {
         travel = this.props.move.data.money.move_cost.travel;
         estimationTime = this.props.move.data.when.details.estimation_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff['diffInDecimal'];
-        timeDiffFormatted = timeDiff['diffFormatted'];
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
 
         console.log("time start", timeStart);
         console.log("time stop", timeStop);
@@ -786,8 +801,8 @@ export default class MoveDetailScreen extends React.Component {
         timeBreak = time;
         travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff['diffInDecimal'];
-        timeDiffFormatted = timeDiff['diffFormatted'];
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
         estimationTime = this.props.move.data.when.details.estimation_time;
         moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
 
@@ -891,8 +906,8 @@ export default class MoveDetailScreen extends React.Component {
         timeStop = timeConverted;
         travel = this.props.move.data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff['diffInDecimal'];
-        timeDiffFormatted = timeDiff['diffFormatted'];
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
         console.log("time start", timeStart);
         console.log("time stop", timeStop);
         console.log("time diff", timeDiff);
@@ -993,6 +1008,7 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "complete":
         console.log("onpress ok complete");
+        // TODO - SEND VALUES  TO API AND UPDATE STAGE
         this.props.setCompleteStage(this.props.move.data.move.id);
         break;
       default:
@@ -1075,6 +1091,127 @@ export default class MoveDetailScreen extends React.Component {
     this.closePaymentTypeModal();
   }
 
+  renderCompleteMoveModal = () => (
+    <View style={{ flex: 1, padding: 5 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'center', marginTop: 10 }}>Payment</Text>
+      <View
+        style={{
+          flexDirection: 'column',
+          marginTop: 10
+        }}
+      >
+        <Text style={styles.label}>Balance Due:</Text>
+        {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
+          <Text style={styles.text}>{`$ ${this.props.move.data.move.balance_due || 0}`}</Text>
+        )}
+        <Text style={styles.label}>Payment</Text>
+        <Item regular>
+          <Input
+            placeholder="Enter payment"
+            style={styles.textInput}
+            placeholderTextColor="gray"
+            onChangeText={text => this.setState({ paymentAmount: text })}
+            defaultValue={0}
+          />
+        </Item>
+
+        <Text style={styles.label}>Was received by</Text>
+        <Text style={styles.label}>Receiver</Text>
+        <ListItem onPress={() => this.setState({ receiverSelected: 'driver' })}>
+          <Left>
+            <Text>Driver</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.receiverSelected === 'driver'} />
+          </Right>
+        </ListItem>
+        <ListItem onPress={() => this.setState({ receiverSelected: 'truck' })}>
+          <Left>
+            <Text>Truck</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.receiverSelected === 'truck'} />
+          </Right>
+        </ListItem>
+
+        <Text style={styles.label}>Payment Type</Text>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'cash' })}>
+          <Left>
+            <Text>Cash</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.paymentTypeSelected === 'cash'} />
+          </Right>
+        </ListItem>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'credit' })}>
+          <Left>
+            <Text>Credit</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.paymentTypeSelected === 'credit'} />
+          </Right>
+        </ListItem>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'debit' })}>
+          <Left>
+            <Text>Debit</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.paymentTypeSelected === 'debit'} />
+          </Right>
+        </ListItem>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'interac' })}>
+          <Left>
+            <Text>Interac</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.paymentTypeSelected === 'interac'} />
+          </Right>
+        </ListItem>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'invoice' })}>
+          <Left>
+            <Text>Invoice</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.paymentTypeSelected === 'invoice'} />
+          </Right>
+        </ListItem>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'mixed' })}>
+          <Left>
+            <Text>Mixed</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.paymentTypeSelected === 'mixed'} />
+          </Right>
+        </ListItem>
+      </View>
+
+      {this.props.move && this.props.move.data && this.props.move.data.move && (
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-around",
+            position: "absolute",
+            padding: 5,
+            left: 0,
+            right: 0,
+            bottom: 0
+          }}
+        >
+          <Button
+            style={{ height: 30 }}
+            disabled={parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount)}
+            onPress={this.acceptCompleteModal.bind(this)}
+          >
+            <Text style={{ fontSize: 13 }}>Accept</Text>
+          </Button>
+          <Button style={{ height: 30 }} onPress={this.toggleCompleteModal.bind(this)}>
+            <Text style={{ fontSize: 13 }}>Cancel</Text>
+          </Button>
+        </View>
+      )}
+    </View>
+  );
+
   render = () => {
     const {
       move,
@@ -1094,6 +1231,7 @@ export default class MoveDetailScreen extends React.Component {
       balanceDue
     } = this.state;
     console.log("PROPS", this.props.move)
+    console.log("STATE", this.state)
     return (
       <Container>
         <KeyboardAvoidingView
@@ -1268,6 +1406,11 @@ export default class MoveDetailScreen extends React.Component {
           textContent={"Updating costs..."}
           textStyle={styles.spinnerTextStyle}
         />
+        {!move.isFetching && (
+          <Modal isVisible={this.state.isCompleteMoveModal} style={styles.modal}>
+            {this.renderCompleteMoveModal()}
+          </Modal>
+        )}
       </Container>
     );
   };
@@ -1283,9 +1426,7 @@ var styles = StyleSheet.create({
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
-    margin: 200, // This is the important style you need to set
-    height: 200,
-    width: 200
+    width: 350
   },
   row: {
     // flex: 1,
