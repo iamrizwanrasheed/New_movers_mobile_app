@@ -2,12 +2,13 @@
   "expo": {
     "sdkVersion": "31.0.0",
     "splash": {
-      "image": "./src/images/logo.png"
+      "image": "./src/images/splash-logo.png"
     },
     "slug": "bookamove",
     "name": "bookamove",
     "icon": "./src/images/Icon.png",
     "android": {
+      "versionCode": 5,
       "package": "com.bookamove",
       "permissions": [
         "ACCESS_COARSE_LOCATION",
@@ -17,7 +18,7 @@
     "ios": {
       "bundleIdentifier": "com.bookamove"
     },
-    "version": "0.1.0",
+    "version": "1.0.1",
     "description": "",
     "platforms": [
       "android",

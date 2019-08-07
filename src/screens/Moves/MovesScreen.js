@@ -337,7 +337,8 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
       <Button transparent>
         <Icon
           name="ios-notifications-outline"
-          style={{ color: 'gray', fontSize: 26 }}
+          style={{ color: 'white', fontSize: 26 }}
+          // style={{ color: 'gray', fontSize: 26 }}
         />
       </Button>
     </View>
