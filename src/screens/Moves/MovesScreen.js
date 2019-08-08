@@ -1,7 +1,7 @@
 import React from 'react';
 import Expo from 'expo';
 import { Ionicons } from '@expo/vector-icons';
-import { Font } from 'expo';
+import * as Font from 'expo-font';
 import {
   Container,
   Icon,
