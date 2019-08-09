@@ -12,7 +12,7 @@ import {
   Dimensions,
   KeyboardAvoidingView,
   ActivityIndicator,
-  AsyncStorage
+  AsyncStorage,
 } from "react-native";
 import {
   Text,
@@ -1113,17 +1113,17 @@ export default class MoveDetailScreen extends React.Component {
   renderCompleteMoveModal = () => (
     <View style={{ flex: 1, padding: 5 }}>
       <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'center', marginTop: 10 }}>Payment</Text>
-      <View
+      <ScrollView
         style={{
           flexDirection: 'column',
           marginTop: 10
         }}
       >
-        <Text style={styles.label}>Balance Due:</Text>
+        <Text style={styles.title}>Balance Due:</Text>
         {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
           <Text style={styles.text}>{`$ ${this.props.move.data.move.balance_due || 0}`}</Text>
         )}
-        <Text style={styles.label}>Payment</Text>
+        <Text style={styles.title}>Payment Received</Text>
         <Item regular>
           <Input
             placeholder="Enter payment"
@@ -1134,8 +1134,7 @@ export default class MoveDetailScreen extends React.Component {
           />
         </Item>
 
-        <Text style={styles.label}>Was received by</Text>
-        <Text style={styles.label}>Receiver</Text>
+        <Text style={styles.title}>Received by:</Text>
         <ListItem onPress={() => this.setState({ receiverSelected: 'driver' })}>
           <Left>
             <Text>Driver</Text>
@@ -1152,8 +1151,16 @@ export default class MoveDetailScreen extends React.Component {
             <Radio selected={this.state.receiverSelected === 'truck'} />
           </Right>
         </ListItem>
+        <ListItem onPress={() => this.setState({ receiverSelected: 'company' })}>
+          <Left>
+            <Text>Company</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.receiverSelected === 'truck'} />
+          </Right>
+        </ListItem>
 
-        <Text style={styles.label}>Payment Type</Text>
+        <Text style={styles.title}>Payment Type</Text>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'cash' })}>
           <Left>
             <Text>Cash</Text>
@@ -1186,23 +1193,7 @@ export default class MoveDetailScreen extends React.Component {
             <Radio selected={this.state.paymentTypeSelected === 'interac'} />
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'invoice' })}>
-          <Left>
-            <Text>Invoice</Text>
-          </Left>
-          <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'invoice'} />
-          </Right>
-        </ListItem>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'mixed' })}>
-          <Left>
-            <Text>Mixed</Text>
-          </Left>
-          <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'mixed'} />
-          </Right>
-        </ListItem>
-      </View>
+      </ScrollView>
 
       {!this.props.isFetching && this.props.move && this.props.move.data && this.props.move.data.move && (
         <View
@@ -1217,13 +1208,13 @@ export default class MoveDetailScreen extends React.Component {
           }}
         >
           <Button
-            style={{ height: 30 }}
+            style={{ height: 40, width: 150, justifyContent: 'center' }}
             disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount)) || !this.state.paymentTypeSelected || !this.state.receiverSelected}
             onPress={this.acceptCompleteModal.bind(this)}
           >
             <Text style={{ fontSize: 13 }}>Accept</Text>
           </Button>
-          <Button style={{ height: 30 }} onPress={this.toggleCompleteModal.bind(this)}>
+          <Button style={{ height: 40, width: 150, justifyContent: 'center' }} onPress={this.toggleCompleteModal.bind(this)}>
             <Text style={{ fontSize: 13 }}>Cancel</Text>
           </Button>
         </View>
@@ -1426,7 +1417,7 @@ export default class MoveDetailScreen extends React.Component {
           textStyle={styles.spinnerTextStyle}
         />
         {!move.isFetching && (
-          <Modal isVisible={this.state.isCompleteMoveModal} style={styles.modal}>
+          <Modal isVisible={this.state.isCompleteMoveModal} avoidKeyboard={true} style={styles.modal} propagateSwipe>
             {this.renderCompleteMoveModal()}
           </Modal>
         )}
@@ -1445,7 +1436,7 @@ var styles = StyleSheet.create({
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
-    width: 350
+    width: 350,
   },
   row: {
     // flex: 1,
@@ -1482,6 +1473,12 @@ var styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "100",
     color: "#7a7a7a"
+  },
+  title: {
+    fontWeight: 'bold',
+    color: 'black',
+    fontSize: 13,
+    marginTop: 10
   },
   value: {
     fontSize: 13,

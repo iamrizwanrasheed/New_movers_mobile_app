@@ -285,12 +285,12 @@ export default class MoneySection extends React.Component {
     const {
       money,
       move,
+      payment,
       actionName,
       isComplete,
       totalTaxes,
       totalCost,
       balanceDue,
-      paymentType
     } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
@@ -449,78 +449,7 @@ export default class MoneySection extends React.Component {
         {/*Taxes section*/}
         {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}
 
-        {/*Payment section*/}
-        {(move &&
-          money &&
-          // (move.desposit && move.desposit != "" && move.desposit != 0)) ||
-          // (move.payment && move.payment != "" && move.payment != 0) ? (
-          <Payment money={money} balanceDue={balanceDue} />
-        )}
-
         {/*Actions*/}
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-around",
-            margin: 5
-          }}
-        >
-          <Button
-            bordered
-            dark
-            onPress={this.openAddChargeModal.bind(this)}
-            style={{
-              height: 50,
-              width: 95,
-              justifyContent: "center",
-              borderRadius: 5,
-              borderColor: "#D3D3D3",
-              marginRight: 4
-            }}
-          >
-            <Text uppercase={false}>+ Charge</Text>
-          </Button>
-
-          <Button
-            bordered
-            dark
-            onPress={this.openPaymentTypeModal.bind(this)}
-            style={{
-              height: 50,
-              width: 95,
-              justifyContent: "center",
-              borderRadius: 5,
-              borderColor: "#D3D3D3"
-            }}
-          >
-            <Text uppercase={false}>{paymentType ? paymentType : "Type"}</Text>
-          </Button>
-
-          <Item
-            regular
-            style={{
-              height: 50,
-              width: 95,
-              justifyContent: "center",
-              borderRadius: 5
-            }}
-          >
-            <Input
-              bordered
-              dark
-              placeholder="Payment"
-              placeholderTextColor="gray"
-              editable={!isComplete}
-              onChange={event => {
-                this.props.onChangeTextHandler(
-                  event.nativeEvent.text,
-                  "payment_amount"
-                );
-              }}
-            />
-          </Item>
-        </View>
-
         {/*Total section*/}
         <View
           style={{
@@ -540,6 +469,35 @@ export default class MoneySection extends React.Component {
           <Text style={{ fontWeight: "bold", fontSize: 13 }}>Total</Text>
 
           <Text style={{ fontWeight: "bold", fontSize: 13 }}>{totalCost}$</Text>
+        </View>
+
+        {/*Payment section*/}
+        {(move &&
+          money &&
+          // (move.desposit && move.desposit != "" && move.desposit != 0)) ||
+          // (move.payment && move.payment != "" && move.payment != 0) ? (
+          <Payment money={money} payment={payment} balanceDue={balanceDue} />
+        )}
+
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-around",
+            marginTop: 5
+          }}
+        >
+          <Button
+            style={{
+              width: 150,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: 100,
+              backgroundColor: "#4285f4"
+            }}
+            onPress={this.openAddChargeModal.bind(this)}
+          >
+            <Text uppercase={false}>+ Charge</Text>
+          </Button>
         </View>
 
         {/**MODAL FOR ADD CHARGE**/}
