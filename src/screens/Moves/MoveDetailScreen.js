@@ -1027,6 +1027,7 @@ export default class MoveDetailScreen extends React.Component {
             value: this.state.paymentTypeSelected
           }
         ];
+        console.log("FIELDS TO UPDATE ON COMPLETE", fieldsToUpdate)
         this.props.updatePaymentAmount(this.props.move.data.move.id, fieldsToUpdate, this.state.paymentAmount, balanceDue);
         this.props.setCompleteStage(this.props.move.data.move.id);
         break;
@@ -1135,62 +1136,62 @@ export default class MoveDetailScreen extends React.Component {
         </Item>
 
         <Text style={styles.title}>Received by:</Text>
-        <ListItem onPress={() => this.setState({ receiverSelected: 'driver' })}>
+        <ListItem onPress={() => this.setState({ receiverSelected: 'Driver' })}>
           <Left>
             <Text>Driver</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.receiverSelected === 'driver'} />
+            <Radio selected={this.state.receiverSelected === 'Driver'} />
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ receiverSelected: 'truck' })}>
+        <ListItem onPress={() => this.setState({ receiverSelected: 'Truck' })}>
           <Left>
             <Text>Truck</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.receiverSelected === 'truck'} />
+            <Radio selected={this.state.receiverSelected === 'Truck'} />
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ receiverSelected: 'company' })}>
+        <ListItem onPress={() => this.setState({ receiverSelected: 'Company' })}>
           <Left>
             <Text>Company</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.receiverSelected === 'truck'} />
+            <Radio selected={this.state.receiverSelected === 'Company'} />
           </Right>
         </ListItem>
 
         <Text style={styles.title}>Payment Type</Text>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'cash' })}>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Cash' })}>
           <Left>
             <Text>Cash</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'cash'} />
+            <Radio selected={this.state.paymentTypeSelected === 'Cash'} />
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'credit' })}>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Credit' })}>
           <Left>
             <Text>Credit</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'credit'} />
+            <Radio selected={this.state.paymentTypeSelected === 'Credit'} />
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'debit' })}>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Debit' })}>
           <Left>
             <Text>Debit</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'debit'} />
+            <Radio selected={this.state.paymentTypeSelected === 'Debit'} />
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'interac' })}>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Interac' })}>
           <Left>
             <Text>Interac</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'interac'} />
+            <Radio selected={this.state.paymentTypeSelected === 'Interac'} />
           </Right>
         </ListItem>
       </ScrollView>
