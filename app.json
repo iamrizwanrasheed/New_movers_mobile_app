@@ -9,6 +9,11 @@
     "icon": "./src/images/Icon.png",
     "android": {
       "versionCode": 5,
+      "icon": "./src/images/icon_android.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./src/images/icon_adaptive.png",
+        "backgroundColor": "#4285f4",
+      },
       "package": "com.bookamove",
       "permissions": [
         "ACCESS_COARSE_LOCATION",
@@ -16,9 +21,11 @@
       ]
     },
     "ios": {
-      "bundleIdentifier": "com.bookamove"
+      "bundleIdentifier": "com.bookamove",
+      "buildNumber": "1",
+      "icon": "./src/images/icon_ios.png",
     },
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "",
     "platforms": [
       "android",
