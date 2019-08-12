@@ -631,29 +631,6 @@ export default class MoveDetailScreen extends React.Component {
         );
       }, 1000);
     }
-
-    /** Payment amount */
-    if (type == "payment_amount") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
-
-      newBalanceDue = this.props.move.data.move.balance_due - parseFloat(value)
-      const fieldsToUpdate = [
-        {
-          fieldId: 'move_record[payment]',
-          value,
-        },
-        {
-          fieldId: 'move_record[balance_due]',
-          newBalanceDue,
-        }
-      ];
-
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
-        this.props.updatePaymentAmount(this.props.move.data.move.id, fieldsToUpdate, value, newBalanceDue);
-      }, 1000);
-    }
   }
 
   /**
@@ -1009,26 +986,7 @@ export default class MoveDetailScreen extends React.Component {
       case "complete":
         console.log("onpress ok complete", this.props.move.data.move.balance_due);
         balanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.state.paymentAmount)
-        const fieldsToUpdate = [
-          {
-            fieldId: 'move_record[payment]',
-            value: this.state.paymentAmount,
-          },
-          {
-            fieldId: 'move_record[balance_due]',
-            value: balanceDue,
-          },
-          {
-            fieldId: `payment[${this.props.move.data.money.move_cost.id}][receiver]`,
-            value: this.state.receiverSelected
-          },
-          {
-            fieldId: `payment[${this.props.move.data.money.move_cost.id}][type_payment]`,
-            value: this.state.paymentTypeSelected
-          }
-        ];
-        console.log("FIELDS TO UPDATE ON COMPLETE", fieldsToUpdate)
-        this.props.updatePaymentAmount(this.props.move.data.move.id, fieldsToUpdate, this.state.paymentAmount, balanceDue);
+        this.props.updatePaymentAmount(this.props.move.data.move.id, this.props.move.data.money.move_cost.id, this.state.paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
         this.props.setCompleteStage(this.props.move.data.move.id);
         break;
       default:
@@ -1099,18 +1057,6 @@ export default class MoveDetailScreen extends React.Component {
     this.setState({ isInvoiceModal: false });
   }
 
-  openPaymentTypeModal() {
-    this.setState({ paymentTypeModal: true });
-  }
-
-  closePaymentTypeModal() {
-    this.setState({ paymentTypeModal: false });
-  }
-
-  acceptPaymentTypeModal() {
-    this.closePaymentTypeModal();
-  }
-
   renderCompleteMoveModal = () => (
     <View style={{ flex: 1, padding: 5 }}>
       <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'center', marginTop: 10 }}>Payment</Text>
@@ -1122,7 +1068,7 @@ export default class MoveDetailScreen extends React.Component {
       >
         <Text style={styles.title}>Balance Due:</Text>
         {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
-          <Text style={styles.text}>{`$ ${this.props.move.data.move.balance_due || 0}`}</Text>
+          <Text style={styles.text}>{`$ ${parseFloat(this.props.move.data.move.balance_due).toFixed(2) || 0}`}</Text>
         )}
         <Text style={styles.title}>Payment Received</Text>
         <Item regular>
@@ -1135,7 +1081,15 @@ export default class MoveDetailScreen extends React.Component {
           />
         </Item>
 
-        <Text style={styles.title}>Received by:</Text>
+        <Text style={styles.title}>Received By:</Text>
+        <ListItem onPress={() => this.setState({ receiverSelected: 'None' })}>
+          <Left>
+            <Text>None</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.receiverSelected === 'None'} />
+          </Right>
+        </ListItem>
         <ListItem onPress={() => this.setState({ receiverSelected: 'Driver' })}>
           <Left>
             <Text>Driver</Text>
@@ -1162,6 +1116,14 @@ export default class MoveDetailScreen extends React.Component {
         </ListItem>
 
         <Text style={styles.title}>Payment Type</Text>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'None' })}>
+          <Left>
+            <Text>None</Text>
+          </Left>
+          <Right>
+            <Radio selected={this.state.paymentTypeSelected === 'None'} />
+          </Right>
+        </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Cash' })}>
           <Left>
             <Text>Cash</Text>
@@ -1210,7 +1172,9 @@ export default class MoveDetailScreen extends React.Component {
         >
           <Button
             style={{ height: 40, width: 150, justifyContent: 'center' }}
-            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount)) || !this.state.paymentTypeSelected || !this.state.receiverSelected}
+            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount)) 
+                        || (!this.state.paymentTypeSelected || this.state.paymentTypeSelected === 'None') 
+                        || (!this.state.receiverSelected || this.state.receiverSelected === 'None')}
             onPress={this.acceptCompleteModal.bind(this)}
           >
             <Text style={{ fontSize: 13 }}>Accept</Text>
@@ -1418,7 +1382,8 @@ export default class MoveDetailScreen extends React.Component {
           textStyle={styles.spinnerTextStyle}
         />
         {!move.isFetching && (
-          <Modal isVisible={this.state.isCompleteMoveModal} avoidKeyboard={true} style={styles.modal} propagateSwipe>
+          <Modal isVisible={this.state.isCompleteMoveModal} style={styles.modal}
+            onBackButtonPress={() => this.toggleCompleteModal} propagateSwipe>
             {this.renderCompleteMoveModal()}
           </Modal>
         )}
