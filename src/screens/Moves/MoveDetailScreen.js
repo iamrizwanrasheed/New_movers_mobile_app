@@ -1172,9 +1172,9 @@ export default class MoveDetailScreen extends React.Component {
         >
           <Button
             style={{ height: 40, width: 150, justifyContent: 'center' }}
-            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount)) 
-                        || (!this.state.paymentTypeSelected || this.state.paymentTypeSelected === 'None') 
-                        || (!this.state.receiverSelected || this.state.receiverSelected === 'None')}
+            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+              || (!this.state.paymentTypeSelected || this.state.paymentTypeSelected === 'None')
+              || (!this.state.receiverSelected || this.state.receiverSelected === 'None')}
             onPress={this.acceptCompleteModal.bind(this)}
           >
             <Text style={{ fontSize: 13 }}>Accept</Text>
@@ -1267,18 +1267,22 @@ export default class MoveDetailScreen extends React.Component {
                     title="Where"
                     icon="location-arrow"
                     info={
-                      (move.data.where.location_from.locale != ""
-                        ? move.data.where.location_from.locale
+                      (move.data.where.location_from.length > 0 && move.data.where.location_from[0].locale != ""
+                        ? move.data.where.location_from[0].locale
                         : "") +
-                      (move.data.where.location_to.locale != ""
-                        ? " | " + move.data.where.location_to.locale
+                      (move.data.where.location_to.length > 0 && move.data.where.location_to[0].locale != ""
+                        ? " | " + move.data.where.location_to[0].locale
                         : "")
                     }
                     move={move.data.move}
                   >
                     <WhereSection where={move.data.where} />
-                    {this.renderAlerts(move.data.where.location_from.access_alert_id, move.data.where.location_from.access_alert_importance)}
-                    {this.renderAlerts(move.data.where.location_to.access_alert_id, move.data.where.location_to.access_alert_importance)}
+                    {move.data.where.location_from.map((where) => (
+                      this.renderAlerts(where.access_alert_id, where.access_alert_importance)
+                    ))}
+                    {move.data.where.location_to.map((where) => (
+                      this.renderAlerts(where.access_alert_id, where.access_alert_importance)
+                    ))}
                   </ExpandableCard>
                 ) : null}
 
