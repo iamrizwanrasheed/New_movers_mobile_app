@@ -328,7 +328,7 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
   headerLeft: (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Button transparent onPress={() => navigation.openDrawer()}>
-        <Icon name="menu" style={{ color: 'gray', fontSize: 26 }} />
+        <Icon name="md-menu" size={26 }style={{ color: 'gray' }} />
       </Button>
     </View>
   ),
