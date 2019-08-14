@@ -31,13 +31,13 @@ export default class WhereSection extends React.Component {
     switch (type) {
       case "from_to":
         console.log("from_to");
-        srcNo = this.state.where.location_from.no;
-        srcStreetNumber = this.state.where.location_from.street;
-        srcCity = this.state.where.location_from.city;
-        
-        destNo = this.state.where.location_to.no;
-        destStreetNumber = this.state.where.location_to.street;
-        destCity = this.state.where.location_to.city;
+        srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
+        srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
+        srcCity = this.state.where.location_from.length > 0 && this.state.where.location_from[0].city;
+
+        destNo = this.state.where.location_to.length > 0 && this.state.where.location_to[0].no;
+        destStreetNumber = this.state.where.location_to.length > 0 && this.state.where.location_to[0].street;
+        destCity = this.state.where.location_to.length > 0 && this.state.where.location_to[0].city;
         if (
           srcStreetNumber &&
           srcCity &&
@@ -53,19 +53,19 @@ export default class WhereSection extends React.Component {
         }
         break;
       case "start":
-        srcNo = this.state.where.location_from.no;
-        srcStreetNumber = this.state.where.location_from.street;
-        srcCity = this.state.where.location_from.city;
-        if ((srcStreetNumber && srcCity, srcNo)) {
+        srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
+        srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
+        srcCity = this.state.where.location_from.length > 0 && this.state.where.location_from[0].city;
+        if ((srcStreetNumber && srcCity && srcNo)) {
           Linking.openURL(
             `https://www.google.com/maps/dir/?api=1&destination=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}`
           );
         }
         break;
       case "stop":
-        destNo = this.state.where.location_to.no;
-        destStreetNumber = this.state.where.location_to.street;
-        destCity = this.state.where.location_to.city;
+        destNo = this.state.where.location_to.length > 0 && this.state.where.location_to[0].no;
+        destStreetNumber = this.state.where.location_to.length > 0 && this.state.where.location_to[0].street;
+        destCity = this.state.where.location_to.length > 0 && this.state.where.location_to[0].city;
         if (destStreetNumber && destCity && destNo) {
           Linking.openURL(
             `https://www.google.com/maps/dir/?api=1&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
@@ -82,118 +82,109 @@ export default class WhereSection extends React.Component {
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Location from*/}
-        <Text style={{ fontWeight: "bold" }}>Start</Text>
-        {where && where.location_from ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
-            <Text style={styles.label}>Address</Text>
-            <Text style={styles.text}>
-              #{where.location_from.no} {where.location_from.street}{" "}
-              {where.location_from.apartment} {where.location_from.building}
-            </Text>
-          </View>
-        ) : null}
+        {where && where.location_from.length > 0 && where.location_from.map((where, index) => (
+          <View>
+            <Text style={{ fontWeight: "bold" }}>Start {index + 1}</Text>
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 5
+              }}
+            >
+              <Text style={styles.label}>Address</Text>
+              <Text style={styles.text}>
+                #{where.no} {where.street}{" "}
+                {where.apartment} {where.building}
+              </Text>
+            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 5
+              }}
+            >
+              <Text style={styles.label}>Location</Text>
+              <Text style={styles.text}>
+                {where.city} {where.locale}{" "}
+                {where.province}
+              </Text>
+            </View>
 
-        {where && where.location_from ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
-            <Text style={styles.label}>Location</Text>
-            <Text style={styles.text}>
-              {where.location_from.city} {where.location_from.locale}{" "}
-              {where.location_from.province}
-            </Text>
-          </View>
-        ) : null}
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 5
+              }}
+            >
+              <Text style={styles.label}>Entry Code</Text>
+              <Text style={styles.text}>{where.entry_number}</Text>
+            </View>
 
-        {where && where.location_from && where.location_from.entry_number ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
-            <Text style={styles.label}>Entry Code</Text>
-            <Text style={styles.text}>{where.location_from.entry_number}</Text>
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 5
+              }}
+            >
+              <Text style={styles.label}>Access Details</Text>
+              <Text style={styles.text}>
+                {where.access_details}
+              </Text>
+            </View>
           </View>
-        ) : null}
-
-        {where && where.location_from && where.location_from.access_details ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
-            <Text style={styles.label}>Access Details</Text>
-            <Text style={styles.text}>
-              {where.location_from.access_details}
-            </Text>
-          </View>
-        ) : null}
+        ))}
 
         {/*Location to*/}
-        <Text style={{ fontWeight: "bold", marginTop: 5 }}>Stop</Text>
-        {where && where.location_to ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
-            <Text style={styles.label}>Address</Text>
-            <Text style={styles.text}>
-              #{where.location_to.no} {where.location_to.street}{" "}
-              {where.location_to.apartment} {where.location_to.building}
-            </Text>
-          </View>
-        ) : null}
+        {where && where.location_to.length > 0 && where.location_to.map((where, index) => (
+          <View>
+            <Text style={{ fontWeight: "bold", marginTop: 5 }}>Stop {index + 1}</Text>
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 5
+              }}
+            >
+              <Text style={styles.label}>Address</Text>
+              <Text style={styles.text}>
+                #{where.no} {where.street}{" "}
+                {where.apartment} {where.building}
+              </Text>
+            </View>
 
-        {where && where.location_to ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
-            <Text style={styles.label}>Location</Text>
-            <Text style={styles.text}>
-              {where.location_to.city} {where.location_to.locale}{" "}
-              {where.location_to.province}
-            </Text>
-          </View>
-        ) : null}
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 5
+              }}
+            >
+              <Text style={styles.label}>Location</Text>
+              <Text style={styles.text}>
+                {where.city} {where.locale}{" "}
+                {where.province}
+              </Text>
+            </View>
 
-        {where && where.location_to && where.location_to.entry_number ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
-            <Text style={styles.label}>Entry Code</Text>
-            <Text style={styles.text}>{where.location_to.entry_number}</Text>
-          </View>
-        ) : null}
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 5
+              }}
+            >
+              <Text style={styles.label}>Entry Code</Text>
+              <Text style={styles.text}>{where.entry_number}</Text>
+            </View>
 
-        {where && where.location_to && where.location_to.access_details ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
-            <Text style={styles.label}>Access Details</Text>
-            <Text style={styles.text}>{where.location_to.access_details}</Text>
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 5
+              }}
+            >
+              <Text style={styles.label}>Access Details</Text>
+              <Text style={styles.text}>{where.access_details}</Text>
+            </View>
           </View>
-        ) : null}
+        ))}
 
         {where && where.location_notes ? (
           <View
@@ -226,7 +217,7 @@ export default class WhereSection extends React.Component {
             }}
             onPress={this.openMaps.bind(this, "start")}
           >
-            <Text style={{ fontSize: 8 }}>Start Address</Text>
+            <Text style={{ fontSize: 8 }}>Start Address 1</Text>
           </Button>
           <Button
             style={{
@@ -238,7 +229,7 @@ export default class WhereSection extends React.Component {
             }}
             onPress={this.openMaps.bind(this, "stop")}
           >
-            <Text style={{ fontSize: 8 }}>Stop Address</Text>
+            <Text style={{ fontSize: 8 }}>Stop Address 1</Text>
           </Button>
           <Button
             style={{

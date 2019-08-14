@@ -73,11 +73,13 @@ export const setPaymentTypeDataSuccess = item => ({
   item,
 });
 
-export const setPaymentAmountDataSuccess = (item, newPayment, newBalanceDue) => ({
+export const setPaymentAmountDataSuccess = (item, newPayment, newBalanceDue, receiverSelected, paymentTypeSelected) => ({
   type: SET_PAYMENT_AMOUNT_DATA_SUCCESS,
   item,
   newPayment,
-  newBalanceDue
+  newBalanceDue,
+  receiverSelected,
+  paymentTypeSelected
 });
 
 export const setConfirmDataSuccess = (item, response) => ({
@@ -200,9 +202,9 @@ export const setPackingAmountDataSuccess = (item, newPackingCost, totalCostWithT
   type: SET_PACKING_AMOUNT_DATA_SUCCESS,
   item,
   newPackingCost,
-  totalCostWithTaxes, 
-  newBalanceDue, 
-  pstTax, 
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
   hstTax
 });
 
@@ -210,9 +212,9 @@ export const setOtherCostAmountDataSuccess = (item, newOtherCost, totalCostWithT
   type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   item,
   newOtherCost,
-  totalCostWithTaxes, 
-  newBalanceDue, 
-  pstTax, 
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
   hstTax
 });
 
@@ -220,9 +222,9 @@ export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost, totalC
   type: SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   item,
   newSurchargeCost,
-  totalCostWithTaxes, 
-  newBalanceDue, 
-  pstTax, 
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
   hstTax
 });
 
@@ -230,9 +232,9 @@ export const setFuelCostAmountDataSuccess = (item, newFuelCost, totalCostWithTax
   type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   item,
   newFuelCost,
-  totalCostWithTaxes, 
-  newBalanceDue, 
-  pstTax, 
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
   hstTax
 });
 
@@ -475,16 +477,35 @@ export const updatePaymentType = (moveId, moveCostId, value) => (dispatch) => {
   });
 };
 
-export const updatePaymentAmount = (moveId, fieldsToUpdate, payment, newBalanceDue) => (dispatch) => {
+export const updatePaymentAmount = (moveId, moveCostId, payment, newBalanceDue, receiverSelected, paymentTypeSelected) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
+      const fieldsToUpdate = [
+        {
+          fieldId: 'move_record[payment]',
+          value: payment,
+        },
+        {
+          fieldId: 'move_record[balance_due]',
+          value: newBalanceDue,
+        },
+        {
+          fieldId: `payment[${moveCostId}][receiver]`,
+          value: receiverSelected
+        },
+        {
+          fieldId: `payment[${moveCostId}][type_payment]`,
+          value: paymentTypeSelected
+        }
+      ];
       console.log('token from costhourly start', token);
+      console.log('fields to update', fieldsToUpdate);
       updateMoveDetails(token, company, moveId, fieldsToUpdate)
         .then((response) => {
           console.log('setPaymentAmount', response);
           if (response.status == 'ok') {
-            dispatch(setPaymentAmountDataSuccess('MOVEDETAIL', payment, newBalanceDue));
+            dispatch(setPaymentAmountDataSuccess('MOVEDETAIL', payment, newBalanceDue, receiverSelected, paymentTypeSelected));
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
           }
