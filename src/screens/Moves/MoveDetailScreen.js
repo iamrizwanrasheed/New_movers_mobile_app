@@ -1082,22 +1082,14 @@ export default class MoveDetailScreen extends React.Component {
         </Item>
 
         <Text style={styles.title}>Received By:</Text>
-        <ListItem onPress={() => this.setState({ receiverSelected: 'None' })}>
-          <Left>
-            <Text>None</Text>
-          </Left>
-          <Right>
-            <Radio selected={this.state.receiverSelected === 'None'} />
-          </Right>
-        </ListItem>
-        <ListItem onPress={() => this.setState({ receiverSelected: 'Driver' })}>
+        {/* <ListItem onPress={() => this.setState({ receiverSelected: 'Driver' })}>
           <Left>
             <Text>Driver</Text>
           </Left>
           <Right>
             <Radio selected={this.state.receiverSelected === 'Driver'} />
           </Right>
-        </ListItem>
+        </ListItem> */}
         <ListItem onPress={() => this.setState({ receiverSelected: 'Truck' })}>
           <Left>
             <Text>Truck</Text>
@@ -1116,14 +1108,6 @@ export default class MoveDetailScreen extends React.Component {
         </ListItem>
 
         <Text style={styles.title}>Payment Type</Text>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'None' })}>
-          <Left>
-            <Text>None</Text>
-          </Left>
-          <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'None'} />
-          </Right>
-        </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Cash' })}>
           <Left>
             <Text>Cash</Text>
@@ -1173,8 +1157,8 @@ export default class MoveDetailScreen extends React.Component {
           <Button
             style={{ height: 40, width: 150, justifyContent: 'center' }}
             disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
-              || (!this.state.paymentTypeSelected || this.state.paymentTypeSelected === 'None')
-              || (!this.state.receiverSelected || this.state.receiverSelected === 'None')}
+              || (!this.state.paymentTypeSelected)
+              || (!this.state.receiverSelected)}
             onPress={this.acceptCompleteModal.bind(this)}
           >
             <Text style={{ fontSize: 13 }}>Accept</Text>
@@ -1387,7 +1371,7 @@ export default class MoveDetailScreen extends React.Component {
         />
         {!move.isFetching && (
           <Modal isVisible={this.state.isCompleteMoveModal} style={styles.modal}
-            onBackButtonPress={() => this.toggleCompleteModal} propagateSwipe>
+            onBackButtonPress={() => this.toggleCompleteModal()} propagateSwipe>
             {this.renderCompleteMoveModal()}
           </Modal>
         )}
@@ -1448,7 +1432,7 @@ var styles = StyleSheet.create({
     fontWeight: 'bold',
     color: 'black',
     fontSize: 13,
-    marginTop: 10
+    marginTop: 20
   },
   value: {
     fontSize: 13,
