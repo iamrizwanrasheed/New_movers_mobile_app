@@ -1,7 +1,7 @@
 import React from 'react';
 import Expo from 'expo';
 import { Ionicons } from '@expo/vector-icons';
-import { Font } from 'expo';
+import * as Font from 'expo-font';
 import {
   Container,
   Icon,
@@ -328,7 +328,7 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
   headerLeft: (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Button transparent onPress={() => navigation.openDrawer()}>
-        <Icon name="menu" style={{ color: 'gray', fontSize: 26 }} />
+        <Icon name="md-menu" size={26 }style={{ color: 'gray' }} />
       </Button>
     </View>
   ),
