@@ -225,6 +225,23 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             ...state.data.move,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
+            gst_hst: action.gst_hst,
+            pst: action.pst
+          },
+          money: {
+            ...state.data.money,
+            packing_supplies: {
+              ...state.data.money.packing_supplies,
+              total_packing: action.packingCost,
+            },
+            other_cost: {
+              ...state.data.money.other_cost,
+              other_cost: action.otherCost,
+            },
+            surcharge: {
+              ...state.data.money.surcharge,
+              surcharge: action.surchargeCost,
+            },
           },
         };
         action.fieldsSelected.forEach((field) => {
