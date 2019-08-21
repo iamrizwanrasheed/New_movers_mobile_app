@@ -1,151 +1,192 @@
 import React from 'react';
 import { Card, CardItem, View } from 'native-base';
 import {
-  StyleSheet, Text, TouchableOpacity, Animated,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    Animated,
 } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 
 export default class ExpandableCard extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      title: props.title,
-      icon: props.icon,
-      info: props.info,
-      expanded: false,
-      animation: new Animated.Value(50),
-    };
-  }
-
-  componentWillReceiveProps(nextProps) {
-    if (nextProps.info != this.props.info) {
-      this.setState({
-        info: nextProps.info,
-      });
+    constructor(props) {
+        super(props);
+        this.state = {
+            title: props.title,
+            icon: props.icon,
+            info: props.info,
+            expanded: false,
+            animation: new Animated.Value(50),
+        };
     }
 
-    if (
-      (nextProps.move.packing_selected != this.props.move.packing_selected
-        || nextProps.move.other_cost_selected
-          != this.props.move.other_cost_selected
-        || nextProps.move.surchage_selected
-          != this.props.move.surchage_selected)
-      && nextProps.title == 'Money'
-    ) {
-      this.toggle();
+    componentWillReceiveProps(nextProps) {
+        if (nextProps.info != this.props.info) {
+            this.setState({
+                info: nextProps.info,
+            });
+        }
+
+        if (
+            (nextProps.move.packing_selected != this.props.move.packing_selected ||
+                nextProps.move.other_cost_selected !=
+                this.props.move.other_cost_selected ||
+                nextProps.move.surchage_selected !=
+                this.props.move.surchage_selected) &&
+            nextProps.title == 'Money'
+        ) {
+            this.toggle();
+        }
     }
-  }
 
-  toggle() {
-    const initialValue = this.state.expanded
-      ? this.state.maxHeight + this.state.minHeight
-      : this.state.minHeight;
+    toggle() {
+        const initialValue = this.state.expanded ?
+            this.state.maxHeight + this.state.minHeight :
+            this.state.minHeight;
 
 
-    const finalValue = this.state.expanded
-      ? this.state.minHeight
-      : this.state.maxHeight + this.state.minHeight;
+        const finalValue = this.state.expanded ?
+            this.state.minHeight :
+            this.state.maxHeight + this.state.minHeight;
 
-    this.setState({
-      expanded: !this.state.expanded,
-    });
+        this.setState({
+            expanded: !this.state.expanded,
+        });
 
-    this.state.animation.setValue(initialValue);
-    Animated.spring(this.state.animation, {
-      toValue: finalValue,
-      friction: 10
-    }).start();
-  }
+        this.state.animation.setValue(initialValue);
+        Animated.spring(this.state.animation, {
+            toValue: finalValue,
+            friction: 10
+        }).start();
+    }
 
-  _setMaxHeight(event) {
-    this.setState({
-      maxHeight: event.nativeEvent.layout.height,
-    });
-  }
+    _setMaxHeight(event) {
+        this.setState({
+            maxHeight: event.nativeEvent.layout.height,
+        });
+    }
 
-  _setMinHeight(event) {
-    this.setState({
-      minHeight: event.nativeEvent.layout.height,
-      animation: new Animated.Value(event.nativeEvent.layout.height),
-    });
-  }
+    _setMinHeight(event) {
+        this.setState({
+            minHeight: event.nativeEvent.layout.height,
+            animation: new Animated.Value(event.nativeEvent.layout.height),
+        });
+    }
 
-  render() {
-    return (
-      <Animated.View
-        style={[styles.container, { height: this.state.animation }]}
-      >
-        <Card style={{ height: '100%', borderRadius: 4, elevation: 2 }}>
-          {/* Card Header container */}
-          <TouchableOpacity onPress={this.toggle.bind(this)}>
-            <CardItem
-              style={styles.cardHeaderContainer}
-              onLayout={this._setMinHeight.bind(this)}
-            >
-              {/* Title container */}
-              <View style={styles.titleContainer}>
-                <FontAwesome name={this.state.icon} size={16} color="#7a7a7a" />
-                <Text style={styles.title}>{this.state.title}</Text>
-                {this.state.info && !this.state.expanded ? (
-                  <Text style={{ fontWeight: 'bold' }}>{this.state.info}</Text>
-                ) : null}
-              </View>
+    render() {
+      return (
+        <Animated.View
+          style={[styles.container, { height: this.state.animation }]}
+        >
+          <View style={styles.cardWrapper}>
+            <Card style={styles.modifiedCard}>
+              {/* Card Header container */}
+              <TouchableOpacity onPress={this.toggle.bind(this)}>
+                <CardItem
+                  style={styles.cardHeaderContainer}
+                  onLayout={this._setMinHeight.bind(this)}
+                >
+                  {/* Title container */}
+                  <View style={styles.titleContainer}>
+                    <FontAwesome name={this.state.icon} size={16} color="#7a7a7a" />
+                    <Text style={styles.title}>{this.state.title}</Text>
+                    {this.state.info && !this.state.expanded ? (
+                      <Text style={{ fontWeight: 'bold' }}>{this.state.info}</Text>
+                    ) : null}
+                  </View> 
+                </CardItem>
+              </TouchableOpacity>
 
-              {/* Alerts container */}
-              <View style={styles.alertContainer}>
+              {/* Card Body */}
+              <CardItem
+                style={styles.body}
+                onLayout={this._setMaxHeight.bind(this)}
+              >
                 {React.Children.map(this.props.children, (child, i) => {
-                  // Ignore the second child
-                  if (i == 0) return;
+                  // Ignore the first child
+                  if (i > 0) return;
                   return child;
                 })}
-                <Text style={{ flex: 1 }} />
-              </View>
-            </CardItem>
-          </TouchableOpacity>
-
-          {/* Card Body */}
-          <CardItem
-            style={styles.body}
-            onLayout={this._setMaxHeight.bind(this)}
-          >
+              </CardItem>
+            </Card>
+          </View>
+          {/* Alerts container */}
+          <View style={styles.alertContainer} onPress={this.toggle.bind(this)}>
             {React.Children.map(this.props.children, (child, i) => {
-              // Ignore the first child
-              if (i > 0) return;
+              // Ignore the second child
+              if (i == 0) return;
               return child;
             })}
-          </CardItem>
-        </Card>
-      </Animated.View>
-    );
-  }
+            <Text style={{ flex: 1 }} />
+          </View>
+        </Animated.View>
+      );
+    }
 }
 
 var styles = StyleSheet.create({
   container: {
+    position: 'relative',
+    marginBottom: 8,
     marginTop: 8,
-    overflow: 'hidden'
+    flexDirection: 'column',
+    backgroundColor: 'transparent'
+  },
+  cardWrapper: {
+    overflow: 'hidden',
+    borderRadius: 8,
+    backgroundColor: '#fff',
+    borderColor: '#ccc',
+    //borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
+    height: '100%',
+    marginLeft: 4,
+    marginRight: 4,
+  },
+  modifiedCard: {
+    backgroundColor: 'transparent',
+    borderColor: "transparent",
+    borderRadius: 8,
+    marginTop: 0,
+    marginBottom: 0,
+    marginRight: 0,
+    marginLeft: 0,
+    padding:0,
+    shadowColor: null,
+    shadowOffset: null,
+    shadowOpacity: null,
+    shadowRadius: null,
+    elevation: null
   },
   cardHeaderContainer: {
+    padding: 16,
     flexDirection: 'column',
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
-    borderBottomLeftRadius: 4,
-    borderBottomRightRadius: 4,
+    paddingTop: 24,
+    paddingBottom: 24,
+    backgroundColor:'transparent',
+    top: -1
   },
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 3,
+    //paddingBottom: 8,
   },
   alertContainer: {
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
+    position: 'absolute',
+    right:0,
+    top: -8,
+    justifyContent: 'flex-end',
+    alignSelf: 'flex-end',
+    zIndex: 1
   },
   title: {
     flex: 1,
-    marginLeft: 10,
-    color: '#2a2f43',
+    marginLeft: 8,
+    color: '#444',
     fontWeight: 'bold',
+    fontSize: 16
   },
   button: {},
   buttonImage: {
@@ -153,8 +194,7 @@ var styles = StyleSheet.create({
     height: 25,
   },
   body: {
-    padding: 10,
-    paddingTop: 0,
+    padding: 16,
     borderBottomLeftRadius: 4,
     borderBottomRightRadius: 4,
   },
