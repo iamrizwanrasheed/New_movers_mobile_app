@@ -1323,6 +1323,8 @@ export default class MoveDetailScreen extends React.Component {
                     <MoneySection
                       money={move.data.money}
                       move={move.data.move}
+                      where={move.data.where} 
+                      provinceTaxes={move.data.province_taxes} 
                       payment={move.data.payment}
                       actionName={actionName}
                       isComplete={isComplete}
