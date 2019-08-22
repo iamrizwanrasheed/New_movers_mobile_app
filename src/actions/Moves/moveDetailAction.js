@@ -91,15 +91,26 @@ export const setConfirmDataSuccess = (item, response) => ({
 export const setCostsSelectedSuccess = (
   item,
   fieldsSelected,
+  gst_hst,
+  pst,
+  packingCost,
+  otherCost,
+  surchargeCost,
   newTotalCost,
   newBalanceDue,
 ) => ({
   type: SET_COSTS_SELECTED_SUCCESS,
   item,
   fieldsSelected,
+  gst_hst,
+  pst,
+  packingCost,
+  otherCost,
+  surchargeCost,
   newTotalCost,
   newBalanceDue,
 });
+
 
 export const setCostHourlyStartDataSuccess = (
   item,
@@ -280,6 +291,11 @@ export const setConfirmAction = move_record_id => (dispatch) => {
 export const updateCostsSelected = (
   moveId,
   fieldsToUpdate,
+  gst_hst,
+  pst,
+  packingCost,
+  otherCost,
+  surchargeCost,
   newTotalCost,
   newBalanceDue,
 ) => (dispatch) => {
@@ -294,6 +310,11 @@ export const updateCostsSelected = (
               setCostsSelectedSuccess(
                 'MOVEDETAIL',
                 fieldsToUpdate,
+                gst_hst,
+                pst,
+                packingCost,
+                otherCost,
+                surchargeCost,
                 newTotalCost,
                 newBalanceDue,
               ),

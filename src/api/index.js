@@ -89,19 +89,19 @@ export const pastMoves = (token, company) => {
 // API for gets moves records for specific token and move
 export const movedetails = (token, company, id) => {
   if (company == 'oomovers') {
-    return fetch(`${API_OOMOVERS_URL}get_move_details/${id}`, {
+    return fetch(`${API_OOMOVERS_URL}get_move_details/${id}?env=test`, {
       method: 'GET',
       headers: getHeaders(token, API_OOMOVERS_KEY),
     }).then(response => response.json());
   }
   if (company == 'test1') {
-    return fetch(`${API_TEST1_URL}get_move_details/${id}`, {
+    return fetch(`${API_TEST1_URL}get_move_details/${id}?env=test`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST1_KEY),
     }).then(response => response.json());
   }
   if (company == 'test2') {
-    return fetch(`${API_TEST2_URL}get_move_details/${id}`, {
+    return fetch(`${API_TEST2_URL}get_move_details/${id}?env=test`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST2_KEY),
     }).then(response => response.json());

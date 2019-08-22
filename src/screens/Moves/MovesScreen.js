@@ -1,6 +1,6 @@
 import React from 'react';
 import Expo from 'expo';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, FontAwesome } from '@expo/vector-icons';
 import * as Font from 'expo-font';
 import {
   Container,
@@ -102,7 +102,7 @@ export default class MovesScreen extends React.Component {
   render() {
     const { navigate } = this.props.navigation;
     return (
-      <Container>
+      <Container style={{backgroundColor: "#fff"}}>
         <Content
           padder
           refreshControl={(
@@ -128,7 +128,14 @@ export default class MovesScreen extends React.Component {
             && this.props.moves.data.length > 0
             && this.state.fontLoaded
             && this.props.moves.data.map((move, idx) => (
-              <View key={move.id}>
+              <View key={move.id} 
+              style={{
+                borderColor: '#ccc', 
+                borderRadius: 8, 
+                borderWidth: 1, 
+                marginBottom: 16, 
+                overflow: 'hidden'
+              }}>
                 {this.renderTodayDivider(idx)}
                 <TouchableOpacity
                   onPress={() => this.props.navigation.navigate('MoveDetail', {
@@ -150,7 +157,21 @@ export default class MovesScreen extends React.Component {
                   }
                 >
                   {/* TODO: Set styles inside styles.cardList */}
-                  <Card pointerEvents="none" button style={{ borderRadius: 4, elevation: 2 }}>
+                  <Card pointerEvents="none" button 
+                  style={{ 
+                    backgroundColor: 'transparent',
+                    borderWidth: 0,
+                    marginTop: 0,
+                    marginBottom: 0,
+                    marginLeft: 0,
+                    marginRight: 0,
+                    borderColor: 'transparent',
+                    shadowColor: null,
+                    shadowOffset: null,
+                    shadowOpacity: null,
+                    shadowRadius: null,
+                    elevation: null
+                     }}>
                     <CardItem
                       header
                       style={[Platform.OS === 'ios' ? styles.cardItemIOS : styles.cardItemAndroid, { backgroundColor: move.color, }]}
@@ -158,7 +179,7 @@ export default class MovesScreen extends React.Component {
                       <Text style={styles.cardHeaderText}>
                         {getFormattedDate(move.move_time)}
                         {' '}
-                        |
+                        ⋅
                         {' '}
                         {move.client_name}
                       </Text>
@@ -168,18 +189,15 @@ export default class MovesScreen extends React.Component {
                     <CardItem
                       style={{
                         paddingTop: 5,
-                        borderBottomLeftRadius: 4,
-                        borderBottomRightRadius: 4,
+                        borderBottomLeftRadius: 8,
+                        borderBottomRightRadius: 8,
                       }}
                     >
                       <Body>
                         {move.unconfirmed ? (
                           <Text style={styles.cardConfirmationText}>
-                            <Ionicons
-                              name="md-warning"
-                              size={15}
-                              color="#F44336"
-                            />
+                            <FontAwesome name= 'exclamation-triangle' size={12} color="#e74c3c" />
+
                             {` Unconfirmed by ${move.unconfirmed}`}
                             {' '}
                             {this.isGreaterThan24Hours(move.book_date)}
@@ -253,13 +271,13 @@ const styles = StyleSheet.create({
     fontFamily: 'roboto-bold',
   },
   cardFooterText: {
-    fontSize: 13,
+    fontSize: 14,
     color: '#7a7a7a',
     marginTop: 7,
   },
   cardConfirmationText: {
     fontFamily: 'roboto-bold',
-    fontSize: 13,
+    fontSize: 14,
     color: '#7a7a7a',
     fontWeight: 'bold',
     marginBottom: 7,
@@ -269,19 +287,19 @@ const styles = StyleSheet.create({
     fontFamily: 'roboto-regular',
   },
   cardCollaborators: {
-    color: 'black',
+    color: '#444',
     fontFamily: 'roboto-regular',
   },
   cardItemIOS: {
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
+    borderRadius: 8,
     padding: 2,
   },
   cardItemAndroid: {
     height: 40,
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
     padding: 2,
+    marginLeft: -1,
+    marginRight: -1,
+    top: -1
   },
   todayDividerText: {
     color: 'gray',

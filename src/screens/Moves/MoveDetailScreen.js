@@ -1058,15 +1058,15 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   renderCompleteMoveModal = () => (
-    <View style={{ flex: 1, padding: 5 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'center', marginTop: 10 }}>Payment</Text>
+    <View style={{ flex: 1, padding: 24 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 8, color: 'black' }}>Payment</Text>
       <ScrollView
         style={{
           flexDirection: 'column',
-          marginTop: 10
+          marginBottom: 48
         }}
       >
-        <Text style={styles.title}>Balance Due:</Text>
+        <Text style={styles.title}>Balance Due</Text>
         {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
           <Text style={styles.text}>{`$ ${parseFloat(this.props.move.data.move.balance_due).toFixed(2) || 0}`}</Text>
         )}
@@ -1081,29 +1081,21 @@ export default class MoveDetailScreen extends React.Component {
           />
         </Item>
 
-        <Text style={styles.title}>Received By:</Text>
-        <ListItem onPress={() => this.setState({ receiverSelected: 'None' })}>
-          <Left>
-            <Text>None</Text>
-          </Left>
-          <Right>
-            <Radio selected={this.state.receiverSelected === 'None'} />
-          </Right>
-        </ListItem>
-        <ListItem onPress={() => this.setState({ receiverSelected: 'Driver' })}>
+        <Text style={styles.title}>Received By</Text>
+        {/* <ListItem onPress={() => this.setState({ receiverSelected: 'Driver' })}>
           <Left>
             <Text>Driver</Text>
           </Left>
           <Right>
             <Radio selected={this.state.receiverSelected === 'Driver'} />
           </Right>
-        </ListItem>
+        </ListItem> */}
         <ListItem onPress={() => this.setState({ receiverSelected: 'Truck' })}>
           <Left>
             <Text>Truck</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.receiverSelected === 'Truck'} />
+            <Radio style={styles.modidiedRadio} selected={this.state.receiverSelected === 'Truck'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ receiverSelected: 'Company' })}>
@@ -1116,14 +1108,6 @@ export default class MoveDetailScreen extends React.Component {
         </ListItem>
 
         <Text style={styles.title}>Payment Type</Text>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'None' })}>
-          <Left>
-            <Text>None</Text>
-          </Left>
-          <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'None'} />
-          </Right>
-        </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Cash' })}>
           <Left>
             <Text>Cash</Text>
@@ -1162,26 +1146,34 @@ export default class MoveDetailScreen extends React.Component {
         <View
           style={{
             flexDirection: "row",
-            justifyContent: "space-around",
+            justifyContent: "center",
             position: "absolute",
-            padding: 5,
+            padding: 8,
             left: 0,
             right: 0,
-            bottom: 0
+            bottom: 0,
+            marginBottom: 16
           }}
         >
+          <Button style={[ styles.modalBtn, styles.modalBtnSecondary ]} onPress={this.toggleCompleteModal.bind(this)}>
+            <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
+          </Button>
           <Button
-            style={{ height: 40, width: 150, justifyContent: 'center' }}
-            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount)) 
-                        || (!this.state.paymentTypeSelected || this.state.paymentTypeSelected === 'None') 
-                        || (!this.state.receiverSelected || this.state.receiverSelected === 'None')}
+            //style={[ styles.modalBtn, this.props.disabled ? [color:"#444444"] : '' ]}
+            //style={ styles.modalBtn }
+            style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+              || (!this.state.paymentTypeSelected)
+              || (!this.state.receiverSelected)) ? styles.modalBtnDisabled : styles.modalBtn }
+            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+              || (!this.state.paymentTypeSelected)
+              || (!this.state.receiverSelected)}
             onPress={this.acceptCompleteModal.bind(this)}
           >
-            <Text style={{ fontSize: 13 }}>Accept</Text>
+            <Text style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+              || (!this.state.paymentTypeSelected)
+              || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText }>accept</Text>
           </Button>
-          <Button style={{ height: 40, width: 150, justifyContent: 'center' }} onPress={this.toggleCompleteModal.bind(this)}>
-            <Text style={{ fontSize: 13 }}>Cancel</Text>
-          </Button>
+          
         </View>
       )}
     </View>
@@ -1225,7 +1217,7 @@ export default class MoveDetailScreen extends React.Component {
               <ScrollView>
                 {alert ? (
                   <Text style={styles.cardConfirmationText}>
-                    <Ionicons name="md-warning" size={15} color="#F44336" />
+                    <FontAwesome name= 'exclamation-triangle' size={12} color="#e74c3c" />                    
                     {alert}
                   </Text>
                 ) : null}
@@ -1267,18 +1259,22 @@ export default class MoveDetailScreen extends React.Component {
                     title="Where"
                     icon="location-arrow"
                     info={
-                      (move.data.where.location_from.locale != ""
-                        ? move.data.where.location_from.locale
+                      (move.data.where.location_from.length > 0 && move.data.where.location_from[0].locale != ""
+                        ? move.data.where.location_from[0].locale
                         : "") +
-                      (move.data.where.location_to.locale != ""
-                        ? " | " + move.data.where.location_to.locale
+                      (move.data.where.location_to.length > 0 && move.data.where.location_to[0].locale != ""
+                        ? " | " + move.data.where.location_to[0].locale
                         : "")
                     }
                     move={move.data.move}
                   >
                     <WhereSection where={move.data.where} />
-                    {this.renderAlerts(move.data.where.location_from.access_alert_id, move.data.where.location_from.access_alert_importance)}
-                    {this.renderAlerts(move.data.where.location_to.access_alert_id, move.data.where.location_to.access_alert_importance)}
+                    {move.data.where.location_from.map((where) => (
+                      this.renderAlerts(where.access_alert_id, where.access_alert_importance)
+                    ))}
+                    {move.data.where.location_to.map((where) => (
+                      this.renderAlerts(where.access_alert_id, where.access_alert_importance)
+                    ))}
                   </ExpandableCard>
                 ) : null}
 
@@ -1327,6 +1323,8 @@ export default class MoveDetailScreen extends React.Component {
                     <MoneySection
                       money={move.data.money}
                       move={move.data.move}
+                      where={move.data.where}
+                      provinceTaxes={move.data.province_taxes}
                       payment={move.data.payment}
                       actionName={actionName}
                       isComplete={isComplete}
@@ -1383,7 +1381,7 @@ export default class MoveDetailScreen extends React.Component {
         />
         {!move.isFetching && (
           <Modal isVisible={this.state.isCompleteMoveModal} style={styles.modal}
-            onBackButtonPress={() => this.toggleCompleteModal} propagateSwipe>
+            onBackButtonPress={() => this.toggleCompleteModal()} propagateSwipe>
             {this.renderCompleteMoveModal()}
           </Modal>
         )}
@@ -1393,22 +1391,60 @@ export default class MoveDetailScreen extends React.Component {
 }
 
 var styles = StyleSheet.create({
+  modifiedRadio: {
+
+  },
+  noBottomMargin:{
+    marginBottom: 0,
+  },
+  modalBtnTextDisabled:{
+    color: '#ddd',
+    fontSize: 14,
+  },
+  modalBtnText:{
+    fontSize: 14,
+  },
+  modalBtn:{
+    height: 48, 
+    width: 128, 
+    justifyContent: 'center', 
+    borderRadius: 200, 
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#4285f4'
+  },
+  modalBtnDisabled:{
+    height: 48, 
+    width: 128, 
+    justifyContent: 'center', 
+    borderRadius: 200, 
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#f8f8f8'
+  },
+  modalBtnSecondary:{
+    backgroundColor: "#eeeeee",
+  },
   container: {
     flex: 1,
-    backgroundColor: "#f4f7f9",
+    backgroundColor: "#fff",
     padding: 5
   },
   modal: {
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
-    width: 350,
+    width: 344,
+    borderRadius: 8,
   },
   row: {
     // flex: 1,
     flexDirection: "row",
     justifyContent: "space-around",
-    marginTop: 40
+    marginTop: 40,
+    borderRadius: 8,
+    marginLeft: 8,
+    marginRight: 8
   },
   cell: {
     flex: 1,
@@ -1417,10 +1453,10 @@ var styles = StyleSheet.create({
   },
   cardConfirmationText: {
     fontFamily: "roboto-bold",
-    fontSize: 13,
+    fontSize: 12,
     color: "#7a7a7a",
     fontWeight: "bold",
-    marginBottom: 2,
+    marginTop: 8,
     alignSelf: "center"
   },
   rowContainer: {
@@ -1430,24 +1466,26 @@ var styles = StyleSheet.create({
     paddingRight: 16
   },
   badgeContainer: {
-    marginRight: 8,
+    marginLeft: 8,
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
+    height: 24
   },
   badgeText: { fontSize: 10 },
   label: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: "100",
     color: "#7a7a7a"
   },
   title: {
     fontWeight: 'bold',
-    color: 'black',
-    fontSize: 13,
-    marginTop: 10
+    color: '#444',
+    fontSize: 16,
+    marginTop: 32,
+    marginBottom: 8
   },
   value: {
-    fontSize: 13,
+    fontSize: 14,
     marginRight: 5,
     marginTop: 1
   },

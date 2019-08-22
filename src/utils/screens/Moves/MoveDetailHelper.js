@@ -79,7 +79,7 @@ export const getTotalCost = (newTotalCost, oldMoveCost, newMoveCost) => {
  */
 export const getBalanceDue = (balanceDue, oldTotalCost, newTotalCost) => {
   newBalanceDue = parseFloat(balanceDue || 0)
-    - parseFloat(oldTotalCost  || 0)
+    - parseFloat(oldTotalCost || 0)
     + parseFloat(newTotalCost || 0);
   return newBalanceDue;
 };
@@ -245,7 +245,7 @@ export const recalculateAllCosts = (
       / 100
     ).toFixed(2);
 
-    newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount3  || 0) - parseFloat(newDiscount3Cost  || 0);
+    newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount3 || 0) - parseFloat(newDiscount3Cost || 0);
   }
 
   if (
@@ -253,9 +253,9 @@ export const recalculateAllCosts = (
     && discount3Amount != ''
     && discount3Type === 'Hourly'
   ) {
-    newDiscount3Cost = (totalHours * parseFloat(discount3Amount  || 0)).toFixed(2);
+    newDiscount3Cost = (totalHours * parseFloat(discount3Amount || 0)).toFixed(2);
 
-    newTotalCost = parseFloat(newTotalCost  || 0) + parseFloat(discount3  || 0) - parseFloat(newDiscount3Cost  || 0);
+    newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount3 || 0) - parseFloat(newDiscount3Cost || 0);
   }
   console.log('TOTAL COST', newTotalCost);
 
@@ -266,17 +266,17 @@ export const recalculateAllCosts = (
   newFuelCost = parseFloat(fuelCost || 0);
   console.log("NEW FUEL COST", newFuelCost)
   if (fuelType === '% of Move Cost') {
-    newFuelCost = ((parseFloat(fuelAmount  || 0) * parseFloat(newMoveCost  || 0)) / 100).toFixed(2);
-    newTotalCost = parseFloat(newTotalCost  || 0) - parseFloat(fuelCost  || 0) + parseFloat(newFuelCost || 0);
+    newFuelCost = ((parseFloat(fuelAmount || 0) * parseFloat(newMoveCost || 0)) / 100).toFixed(2);
+    newTotalCost = parseFloat(newTotalCost || 0) - parseFloat(fuelCost || 0) + parseFloat(newFuelCost || 0);
   }
 
   console.log('TOTAL COST', newTotalCost);
 
   // Insurance cost recalculation
-  newInsuranceCost = parseFloat(insuranceCost  || 0);
+  newInsuranceCost = parseFloat(insuranceCost || 0);
   if (insuranceType === '% of Move Cost') {
     newInsuranceCost = (
-      (parseFloat(insuranceAmount || 0) * parseFloat(newMoveCost  || 0))
+      (parseFloat(insuranceAmount || 0) * parseFloat(newMoveCost || 0))
       / 100
     ).toFixed(2);
     newTotalCost = parseFloat(newTotalCost || 0) - parseFloat(insuranceCost || 0) + parseFloat(newInsuranceCost || 0);
@@ -388,7 +388,8 @@ export const calculateTaxes = (taxes, where, move, totalPacking, totalCost) => {
   let pstTax = 0;
   let hstTax = 0;
   taxes.forEach((province) => {
-    const whereProvince = where.location_to.province;
+    let locationToLength = where.location_to.length
+    const whereProvince = where.location_to.length > 0 && where.location_to[locationToLength - 1].province;
     console.log("WHERE PROVINCE", whereProvince)
     if (whereProvince == province.description) {
       const taxType = province.tax_type;

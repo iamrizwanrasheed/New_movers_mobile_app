@@ -25,13 +25,17 @@ import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
 import ButtonTimePicker from "../ButtonTimePicker";
 import Modal from "react-native-modal";
-
+import {
+  calculateTaxes
+} from "../../../src/utils/screens/Moves/MoveDetailHelper";
 export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       money: props.money,
       move: props.move,
+      where: props.where,
+      provinceTaxes: props.provinceTaxes,
       payment: props.payment,
       actionName: props.actionName,
       isComplete: props.isComplete,
@@ -103,51 +107,152 @@ export default class MoneySection extends React.Component {
   }
 
   acceptChargeModal() {
-    let selectedCharges = [];
-    let newTotalCost = parseFloat(this.state.totalCost);
+    let fieldsToUpdate = [];
+    let totalCost = parseFloat(this.state.totalCost);
+    console.log("TOTAL COST", totalCost)
+    console.log("TAXES GST_HST", this.state.move.gst_hst)
+    console.log("TAXES PST", this.state.move.pst)
+    totalCost = parseFloat(this.state.totalCost) - parseFloat(this.state.move.gst_hst) - parseFloat(this.state.move.pst)
+    console.log("TOTAL COST WITHOUT TAXES", totalCost)
 
     let fieldPacking = {
       fieldId: "move_record[packing_selected]",
       value: this.state.packingSelected
     };
-    selectedCharges.push(fieldPacking);
-    newTotalCost += parseFloat(
-      this.state.money.packing_supplies.total_packing
-        ? this.state.money.packing_supplies.total_packing
-        : 0
-    );
 
     let fieldOther = {
       fieldId: "move_record[other_cost_selected]",
       value: this.state.otherCostSelected
     };
-    selectedCharges.push(fieldOther);
-    newTotalCost += parseFloat(
-      this.state.money.other_cost.other_cost
-        ? this.state.money.other_cost.other_cost
-        : 0
-    );
 
     let fieldSurcharge = {
       fieldId: "move_record[surchage_selected]",
       value: this.state.surchargeSelected
     };
-    selectedCharges.push(fieldSurcharge);
-    newTotalCost += parseFloat(
-      this.state.money.surcharge.surcharge
-        ? this.state.money.surcharge.surcharge
-        : 0
-    );
 
-    let newBalanceDue =
-      parseFloat(this.state.balanceDue) -
-      parseFloat(this.state.totalCost) +
-      parseFloat(newTotalCost);
+    fieldsToUpdate.push(fieldPacking);
+    fieldsToUpdate.push(fieldOther);
+    fieldsToUpdate.push(fieldSurcharge);
+
+    let totalPacking = parseFloat(this.state.money.packing_supplies.total_packing || 0)
+    console.log("TOTAL PACKING", totalPacking)
+    let totalOtherCost = parseFloat(this.state.money.other_cost.other_cost || 0)
+    console.log("TOTAL OTHER COST", totalOtherCost)
+    let totalSurcharge = parseFloat(this.state.money.surcharge.surcharge || 0)
+    console.log("TOTAL SURCHARGE", totalSurcharge)
+
+    if (!this.state.packingSelected) {
+      console.log("PACKING NOT SELECTED, substract ", totalPacking)
+      totalCost = totalCost - totalPacking
+      console.log("TOTAL COST ", totalCost)
+      fieldsToUpdate.push({
+        fieldId: `packing[${
+          this.state.money.move_cost.id
+          }][other]`,
+        value: 0
+      },
+        {
+          fieldId: `packing[${
+            this.state.money.move_cost.id
+            }][total_packing]`,
+          value: 0
+        })
+      totalPacking = 0
+    }
+
+    console.log("total packing", totalPacking)
+
+    if (!this.state.otherCostSelected) {
+      console.log("OTHER COST NOT SELECTED, substract ", totalOtherCost)
+      totalCost = totalCost - totalOtherCost
+      console.log("TOTAL COST ", totalCost)
+      fieldsToUpdate.push({
+        fieldId: `other_cost[${
+          this.state.money.move_cost.id
+          }][other_cost]`,
+        value: 0
+      })
+      totalOtherCost = 0
+    }
+
+    console.log("total other cost", totalOtherCost)
+
+    if (!this.state.surchargeSelected) {
+      console.log("surcharge NOT SELECTED, substract ", totalSurcharge)
+      totalCost = totalCost - totalSurcharge
+      console.log("TOTAL COST ", totalCost)
+      fieldsToUpdate.push({
+        fieldId: `surcharge[${
+          this.state.money.move_cost.id
+          }][surcharge]`,
+        value: 0
+      })
+      totalSurcharge = 0
+    }
+
+    console.log("total surcharge cost", totalSurcharge)
+
+    if (this.state.packingSelected) {
+      var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.state.provinceTaxes,
+        this.state.where,
+        this.state.move,
+        totalPacking,
+        totalCost,
+      )
+    } else {
+      var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.state.provinceTaxes,
+        this.state.where,
+        this.state.move,
+        0,
+        totalCost,
+      )
+    }
+
+    totalCost = totalCost + taxCost
+    console.log("TOTAL COST WITH TAXES", totalCost)
+    let balanceDue = parseFloat(this.state.move.balance_due) - parseFloat(this.state.move.total_cost) + parseFloat(totalCost)
+    console.log("NEW BALANCE DUE", balanceDue)
+
+
+    let fieldTotalCost = {
+      fieldId: 'move_record[total_cost]',
+      value: totalCost
+    }
+
+    let fieldBalanceDue = {
+      fieldId: 'move_record[balance_due]',
+      value: balanceDue
+    }
+
+    let fieldTaxGstHst = {
+      fieldId: 'move_record[gst_hst]',
+      value: hstTax
+    }
+
+    let fieldTaxPst = {
+      fieldId: 'move_record[pst]',
+      value: pstTax
+    }
+
+    fieldsToUpdate.push(fieldTotalCost)
+    fieldsToUpdate.push(fieldBalanceDue)
+    fieldsToUpdate.push(fieldTaxGstHst)
+    fieldsToUpdate.push(fieldTaxPst)
+
+    console.log("FIELS TO UPDATE", fieldsToUpdate)
+
     this.props.updateCostsSelected(
       this.state.move.id,
-      selectedCharges,
-      newTotalCost,
-      newBalanceDue
+      fieldsToUpdate,
+      hstTax,
+      pstTax,
+      totalPacking,
+      totalOtherCost,
+      totalSurcharge,
+      totalCost,
+      balanceDue
     );
     this.closeAddChargeModal();
   }

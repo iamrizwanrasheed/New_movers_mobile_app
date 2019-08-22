@@ -12,7 +12,7 @@
       "icon": "./src/images/icon_android.png",
       "adaptiveIcon": {
         "foregroundImage": "./src/images/icon_adaptive.png",
-        "backgroundColor": "#4285f4",
+        "backgroundColor": "#4285f4"
       },
       "package": "com.bookamove",
       "permissions": [
@@ -23,7 +23,7 @@
     "ios": {
       "bundleIdentifier": "com.bookamove",
       "buildNumber": "1",
-      "icon": "./src/images/icon_ios.png",
+      "icon": "./src/images/icon_ios.png"
     },
     "version": "1.0.4",
     "description": "",
