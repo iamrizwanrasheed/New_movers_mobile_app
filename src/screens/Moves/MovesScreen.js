@@ -26,6 +26,8 @@ import {
   getCommaSeparatedValues,
 } from '../../utils/helperFunction';
 
+let app = require('../../../app.json');
+
 export default class MovesScreen extends React.Component {
   constructor() {
     super();
@@ -351,14 +353,14 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
     </View>
   ),
   headerRight: (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Button transparent>
-        <Icon
-          name="ios-notifications-outline"
-          style={{ color: 'white', fontSize: 26 }}
+    <Text style= {{color: '#ccc', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start'}}>{app.expo.version}</Text>
+    //<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      //<Button transparent>
+        //<Icon
+          //name="ios-notifications-outline"
           // style={{ color: 'gray', fontSize: 26 }}
-        />
-      </Button>
-    </View>
+        ///>
+      //</Button>
+    //</View>
   ),
 });

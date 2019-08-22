@@ -41,6 +41,8 @@ import FabTimePicker from "../../components/FabTimePicker";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 
+//let app = require('../../../app.json');
+
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
@@ -1676,13 +1678,16 @@ var styles = StyleSheet.create({
 MoveDetailScreen.navigationOptions = ({ navigation }) => {
   return {
     title:
-      getFormattedDate(navigation.getParam("moveTime")) +
-      " | " +
-      navigation.getParam("clientName"),
+      navigation.getParam("clientName") + 
+      " ⋅ " +
+      getFormattedDate(navigation.getParam("moveTime")),
     headerTintColor: "#fff",
     headerStyle: {
       backgroundColor: navigation.getParam("color")
     },
+    headerRight: (
+      <Text style= {{color: '#fff', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start'}}>{app.expo.version}</Text>
+      ),
     // headerRight: (
     //   <Button transparent
     //     onPress={() => navigation.navigate('Chat', {
