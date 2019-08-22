@@ -41,7 +41,7 @@ import FabTimePicker from "../../components/FabTimePicker";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 
-//let app = require('../../../app.json');
+let app = require('../../../app.json');
 
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
