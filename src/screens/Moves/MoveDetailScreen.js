@@ -1189,15 +1189,15 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   renderCompleteMoveModal = () => (
-    <View style={{ flex: 1, padding: 5 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'center', marginTop: 10 }}>Payment</Text>
+    <View style={{ flex: 1, padding: 24 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 8, color: 'black' }}>Payment</Text>
       <ScrollView
         style={{
           flexDirection: 'column',
-          marginTop: 10
+          marginTop: 48
         }}
       >
-        <Text style={styles.title}>Balance Due:</Text>
+        <Text style={styles.title}>Balance Due</Text>
         {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
           <Text style={styles.text}>{`$ ${parseFloat(this.props.move.data.move.balance_due).toFixed(2) || 0}`}</Text>
         )}
@@ -1212,7 +1212,7 @@ export default class MoveDetailScreen extends React.Component {
           />
         </Item>
 
-        <Text style={styles.title}>Received By:</Text>
+        <Text style={styles.title}>Received By</Text>
         {/* <ListItem onPress={() => this.setState({ receiverSelected: 'Driver' })}>
           <Left>
             <Text>Driver</Text>
@@ -1226,7 +1226,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Truck</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.receiverSelected === 'Truck'} />
+            <Radio style={styles.modidiedRadio} selected={this.state.receiverSelected === 'Truck'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ receiverSelected: 'Company' })}>
@@ -1234,7 +1234,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Company</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.receiverSelected === 'Company'} />
+            <Radio style={styles.modidiedRadio} selected={this.state.receiverSelected === 'Company'} />
           </Right>
         </ListItem>
 
@@ -1244,7 +1244,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Cash</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'Cash'} />
+            <Radio style={styles.modidiedRadio} selected={this.state.paymentTypeSelected === 'Cash'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Credit' })}>
@@ -1252,7 +1252,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Credit</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'Credit'} />
+            <Radio style={styles.modidiedRadio} selected={this.state.paymentTypeSelected === 'Credit'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Debit' })}>
@@ -1260,7 +1260,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Debit</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'Debit'} />
+            <Radio style={styles.modidiedRadio} selected={this.state.paymentTypeSelected === 'Debit'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Interac' })}>
@@ -1268,7 +1268,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Interac</Text>
           </Left>
           <Right>
-            <Radio selected={this.state.paymentTypeSelected === 'Interac'} />
+            <Radio style={styles.modidiedRadio} selected={this.state.paymentTypeSelected === 'Interac'} />
           </Right>
         </ListItem>
       </ScrollView>
@@ -1277,25 +1277,28 @@ export default class MoveDetailScreen extends React.Component {
         <View
           style={{
             flexDirection: "row",
-            justifyContent: "space-around",
+            justifyContent: "center",
             position: "absolute",
-            padding: 5,
+            padding: 8,
             left: 0,
             right: 0,
-            bottom: 0
+            bottom: 0,
+            marginBottom: 16
           }}
         >
           <Button
-            style={{ height: 40, width: 150, justifyContent: 'center' }}
+            // style={{ height: 40, width: 150, justifyContent: 'center' }}
+            style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+              || (!this.state.paymentTypeSelected)
+              || (!this.state.receiverSelected)) ? styles.modalBtnDisabled : styles.modalBtn}
             disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)}
             onPress={this.acceptCompleteModal.bind(this)}
           >
-            <Text style={{ fontSize: 13 }}>Accept</Text>
-          </Button>
-          <Button style={{ height: 40, width: 150, justifyContent: 'center' }} onPress={this.toggleCompleteModal.bind(this)}>
-            <Text style={{ fontSize: 13 }}>Cancel</Text>
+            <Text style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+              || (!this.state.paymentTypeSelected)
+              || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText}>accept</Text>
           </Button>
         </View>
       )}
@@ -1340,7 +1343,7 @@ export default class MoveDetailScreen extends React.Component {
               <ScrollView>
                 {alert ? (
                   <Text style={styles.cardConfirmationText}>
-                    <Ionicons name="md-warning" size={15} color="#F44336" />
+                    <FontAwesome name='exclamation-triangle' size={12} color="#e74c3c" />
                     {alert}
                   </Text>
                 ) : null}
@@ -1514,22 +1517,60 @@ export default class MoveDetailScreen extends React.Component {
 }
 
 var styles = StyleSheet.create({
+  modifiedRadio: {
+
+  },
+  noBottomMargin: {
+    marginBottom: 0,
+  },
+  modalBtnTextDisabled: {
+    color: '#ddd',
+    fontSize: 14,
+  },
+  modalBtnText: {
+    fontSize: 14,
+  },
+  modalBtn: {
+    height: 48,
+    width: 128,
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#4285f4'
+  },
+  modalBtnDisabled: {
+    height: 48,
+    width: 128,
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#f8f8f8'
+  },
+  modalBtnSecondary: {
+    backgroundColor: "#eeeeee",
+  },
   container: {
     flex: 1,
-    backgroundColor: "#f4f7f9",
+    backgroundColor: "#fff",
     padding: 5
   },
   modal: {
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
-    width: 350,
+    width: 344,
+    borderRadius: 8,
   },
   row: {
     // flex: 1,
     flexDirection: "row",
     justifyContent: "space-around",
-    marginTop: 40
+    marginTop: 40,
+    borderRadius: 8,
+    marginLeft: 8,
+    marginRight: 8
   },
   cell: {
     flex: 1,
@@ -1538,10 +1579,10 @@ var styles = StyleSheet.create({
   },
   cardConfirmationText: {
     fontFamily: "roboto-bold",
-    fontSize: 13,
+    fontSize: 12,
     color: "#7a7a7a",
     fontWeight: "bold",
-    marginBottom: 2,
+    marginTop: 8,
     alignSelf: "center"
   },
   rowContainer: {
@@ -1551,24 +1592,26 @@ var styles = StyleSheet.create({
     paddingRight: 16
   },
   badgeContainer: {
-    marginRight: 8,
+    marginLeft: 8,
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
+    height: 24
   },
   badgeText: { fontSize: 10 },
   label: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: "100",
     color: "#7a7a7a"
   },
   title: {
     fontWeight: 'bold',
-    color: 'black',
-    fontSize: 13,
-    marginTop: 20
+    color: '#444',
+    fontSize: 16,
+    marginTop: 32,
+    marginBottom: 8
   },
   value: {
-    fontSize: 13,
+    fontSize: 14,
     marginRight: 5,
     marginTop: 1
   },

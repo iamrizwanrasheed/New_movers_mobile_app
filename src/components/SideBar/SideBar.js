@@ -40,6 +40,7 @@ export default class SideBar extends React.Component {
               flex: 1,
               height: 100,
               paddingTop: 20,
+              marginTop: 24
             }}
           >
             <ImageBackground
@@ -75,6 +76,9 @@ export default class SideBar extends React.Component {
                 </ListItem>
               )}
             />
+          </View>
+          <View>
+          	<Text style={{color: '#ccc', fontSize: 14, marginLeft: 16, marginTop: 16}}>Version 1.1.0</Text>
           </View>
         </Content>
       </Container>
