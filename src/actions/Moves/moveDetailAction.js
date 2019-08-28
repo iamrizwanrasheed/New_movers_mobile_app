@@ -15,6 +15,7 @@ import {
   SET_PACKING_AMOUNT_DATA_SUCCESS,
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
+  SET_TIP_AMOUNT_DATA_SUCCESS,
   SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
@@ -96,6 +97,7 @@ export const setCostsSelectedSuccess = (
   packingCost,
   otherCost,
   surchargeCost,
+  tipAmount,
   newTotalCost,
   newBalanceDue,
 ) => ({
@@ -107,6 +109,7 @@ export const setCostsSelectedSuccess = (
   packingCost,
   otherCost,
   surchargeCost,
+  tipAmount,
   newTotalCost,
   newBalanceDue,
 });
@@ -239,6 +242,16 @@ export const setSurchargeCostAmountDataSuccess = (item, newSurchargeCost, totalC
   hstTax
 });
 
+export const setTipAmountDataSuccess = (item, tipAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
+  type: SET_TIP_AMOUNT_DATA_SUCCESS,
+  item,
+  tipAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+});
+
 export const setFuelCostAmountDataSuccess = (item, newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   item,
@@ -296,6 +309,7 @@ export const updateCostsSelected = (
   packingCost,
   otherCost,
   surchargeCost,
+  tipAmount,
   newTotalCost,
   newBalanceDue,
 ) => (dispatch) => {
@@ -315,6 +329,7 @@ export const updateCostsSelected = (
                 packingCost,
                 otherCost,
                 surchargeCost,
+                tipAmount,
                 newTotalCost,
                 newBalanceDue,
               ),
@@ -428,6 +443,37 @@ export const updateSurchargeCostAmount = (
           if (response.status == 'ok') {
             dispatch(
               setSurchargeCostAmountDataSuccess('MOVEDETAIL', newSurchargeCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateTipCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  newTipAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveDetails response:', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setTipAmountDataSuccess('MOVEDETAIL', newTipAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
             );
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));

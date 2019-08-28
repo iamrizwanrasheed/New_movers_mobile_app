@@ -15,6 +15,7 @@ import {
 } from "native-base";
 import MoveCost from "./MoveCost";
 import Ferries from "./Ferries";
+import Tip from "./Tip";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
 import Taxes from "./Taxes";
@@ -47,6 +48,7 @@ export default class MoneySection extends React.Component {
       packingSelected: props.move.packing_selected,
       otherCostSelected: props.move.other_cost_selected,
       surchargeSelected: props.move.surchage_selected,
+      tipSelected: props.move.tip_selected,
       paymentType: props.payment.type_payment
     };
   }
@@ -130,9 +132,35 @@ export default class MoneySection extends React.Component {
       value: this.state.surchargeSelected
     };
 
+    let fieldTip = {
+      fieldId: "move_record[tip_selected]",
+      value: this.state.tipSelected
+    };
+
+    let fieldStart = {
+      fieldId: `cost_hourly[${this.state.money.move_cost.id}][start]`,
+      value: this.state.money.start_time,
+    }
+
+    let fieldStop =
+    {
+      fieldId: `cost_hourly[${this.state.money.move_cost.id}][stop]`,
+      value: this.state.money.stop_time,
+    }
+
+    let fieldBreaks =
+    {
+      fieldId: `cost_hourly[${this.state.money.move_cost.id}][breaks]`,
+      value: this.state.money.move_cost.breaks,
+    }
+
     fieldsToUpdate.push(fieldPacking);
     fieldsToUpdate.push(fieldOther);
     fieldsToUpdate.push(fieldSurcharge);
+    fieldsToUpdate.push(fieldTip)
+    fieldsToUpdate.push(fieldStart)
+    fieldsToUpdate.push(fieldStop)
+    fieldsToUpdate.push(fieldBreaks)
 
     let totalPacking = parseFloat(this.state.money.packing_supplies.total_packing || 0)
     console.log("TOTAL PACKING", totalPacking)
@@ -140,6 +168,8 @@ export default class MoneySection extends React.Component {
     console.log("TOTAL OTHER COST", totalOtherCost)
     let totalSurcharge = parseFloat(this.state.money.surcharge.surcharge || 0)
     console.log("TOTAL SURCHARGE", totalSurcharge)
+    let totalTip = parseFloat(this.state.money.tip.amount || 0)
+    console.log("TOTAL TIP", totalTip)
 
     if (!this.state.packingSelected) {
       console.log("PACKING NOT SELECTED, substract ", totalPacking)
@@ -192,13 +222,34 @@ export default class MoneySection extends React.Component {
 
     console.log("total surcharge cost", totalSurcharge)
 
+    if (!this.state.tipSelected) {
+      console.log("tip NOT SELECTED, substract ", totalTip)
+      totalCost = totalCost - totalTip
+      console.log("TOTAL COST ", totalCost)
+      fieldsToUpdate.push({
+        fieldId: `tip[${
+          this.state.money.tip.id
+          }][amount]`,
+        value: 0
+      })
+      fieldsToUpdate.push({
+        fieldId: `tip[${
+          this.state.money.tip.id
+          }][tip_cost]`,
+        value: 0
+      })
+      totalTip = 0
+    }
+
+    console.log("total tip cost", totalTip)
+
     if (this.state.packingSelected) {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
         this.state.provinceTaxes,
         this.state.where,
         this.state.move,
         totalPacking,
-        totalCost,
+        totalCost - totalTip,
       )
     } else {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
@@ -206,7 +257,7 @@ export default class MoneySection extends React.Component {
         this.state.where,
         this.state.move,
         0,
-        totalCost,
+        totalCost - totalTip,
       )
     }
 
@@ -251,6 +302,7 @@ export default class MoneySection extends React.Component {
       totalPacking,
       totalOtherCost,
       totalSurcharge,
+      totalTip,
       totalCost,
       balanceDue
     );
@@ -266,6 +318,9 @@ export default class MoneySection extends React.Component {
     }
     if (charge == "surchargeSelected") {
       this.setState({ surchargeSelected: !this.state.surchargeSelected });
+    }
+    if (charge == 'tipSelected') {
+      this.setState({ tipSelected: !this.state.tipSelected });
     }
   }
 
@@ -289,6 +344,13 @@ export default class MoneySection extends React.Component {
           <Text>Surchage</Text>
         </Body>
       </ListItem>
+      <ListItem onPress={this.onChargeCheck.bind(this, "tipSelected")}>
+        <CheckBox checked={this.state.tipSelected} />
+        <Body>
+          <Text>Tip</Text>
+        </Body>
+      </ListItem>
+
       <View
         style={{
           flexDirection: "row",
@@ -479,6 +541,15 @@ export default class MoneySection extends React.Component {
           money.ferries.ferry_cost != "" &&
           money.ferries.ferry_cost != 0 ? (
             <Ferries money={money} />
+          ) : null}
+
+        {/*Tip section*/}
+        {move &&
+          money &&
+          move.tip_selected ? (
+            <Tip money={money} 
+                 isComplete={isComplete} 
+                 onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
         {/*Taxes section*/}

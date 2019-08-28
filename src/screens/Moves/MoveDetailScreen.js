@@ -85,12 +85,13 @@ export default class MoveDetailScreen extends React.Component {
         nextProps.move.data.money,
         nextProps.move.data.move
       );
+      let totalTip = nextProps.move && nextProps.move.data && nextProps.move.data.money && nextProps.move.data.money.tip && nextProps.move.data.money.tip.amount || 0
       let totalTaxes = calculateTaxes(
         nextProps.move.data.province_taxes,
         nextProps.move.data.where,
         nextProps.move.data.move,
         nextProps.move.data.money.packing_supplies.total_packing || 0,
-        totalCost
+        totalCost - totalTip
       )['taxCost'];
       let totalCostWithTaxes = parseFloat(
         totalCost + (totalTaxes != "" ? totalTaxes : 0)
@@ -325,6 +326,7 @@ export default class MoveDetailScreen extends React.Component {
     let newTotalCost;
     let totalCostWithTaxes;
     let newBalanceDue;
+    let totalTip = this.props.move && this.props.move.data && this.props.move.data.money && this.props.move.data.money.tip && this.props.move.data.money.tip.amount || 0
     /** Packing */
     if (type == "packing_description") {
       let fieldsToUpdate = [
@@ -352,11 +354,23 @@ export default class MoveDetailScreen extends React.Component {
         this.props.move.data.where,
         this.props.move.data.move,
         parseFloat(value) || 0,
-        newTotalCost,
+        newTotalCost - totalTip
       )
       totalCostWithTaxes = newTotalCost + taxCost
       newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
       let fieldsToUpdate = [
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
+          value: this.props.move.data.money.start_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
+          value: this.props.move.data.money.stop_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
+          value: this.props.move.data.money.move_cost.breaks,
+        },
         {
           fieldId: `packing[${this.props.move.data.money.move_cost.id}][other]`,
           value: value
@@ -430,7 +444,7 @@ export default class MoveDetailScreen extends React.Component {
         this.props.move.data.where,
         this.props.move.data.move,
         this.props.move.data.money.packing_supplies.total_packing || 0,
-        newTotalCost,
+        newTotalCost - totalTip,
       )
       console.log("Tax cost:", taxCost)
       console.log("PstTaxe:", pstTax)
@@ -440,6 +454,18 @@ export default class MoveDetailScreen extends React.Component {
       newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
+          value: this.props.move.data.money.start_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
+          value: this.props.move.data.money.stop_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
+          value: this.props.move.data.money.move_cost.breaks,
+        },
         {
           fieldId: `other_cost[${
             this.props.move.data.money.move_cost.id
@@ -507,7 +533,7 @@ export default class MoveDetailScreen extends React.Component {
         this.props.move.data.where,
         this.props.move.data.move,
         this.props.move.data.money.packing_supplies.total_packing || 0,
-        newTotalCost,
+        newTotalCost - totalTip,
       )
       console.log("Tax cost:", taxCost)
       console.log("PstTaxe:", pstTax)
@@ -517,6 +543,18 @@ export default class MoveDetailScreen extends React.Component {
       newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
+          value: this.props.move.data.money.start_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
+          value: this.props.move.data.money.stop_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
+          value: this.props.move.data.money.move_cost.breaks,
+        },
         {
           fieldId: `surcharge[${
             this.props.move.data.money.move_cost.id
@@ -578,7 +616,7 @@ export default class MoveDetailScreen extends React.Component {
         this.props.move.data.where,
         this.props.move.data.move,
         this.props.move.data.money.packing_supplies.total_packing || 0,
-        newTotalCost,
+        newTotalCost - totalTip,
       )
       console.log("Tax cost:", taxCost)
       console.log("PstTaxe:", pstTax)
@@ -588,6 +626,18 @@ export default class MoveDetailScreen extends React.Component {
       newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
+          value: this.props.move.data.money.start_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
+          value: this.props.move.data.money.stop_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
+          value: this.props.move.data.money.move_cost.breaks,
+        },
         {
           fieldId: `fuel_cost[${
             this.props.move.data.money.move_cost.id
@@ -631,6 +681,86 @@ export default class MoveDetailScreen extends React.Component {
         );
       }, 1000);
     }
+
+    /** Tip */
+    // TODO
+    if (type == "tip_cost") {
+      value = value.replace("$", "");
+      value = value ? value : 0;
+
+      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
+      console.log("NEW TOTAL COST without taxes", newTotalCost)
+      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.tip.tip_cost || 0) + parseFloat(value)
+      console.log("NEW TOTAL COST", newTotalCost)
+      var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.props.move.data.province_taxes,
+        this.props.move.data.where,
+        this.props.move.data.move,
+        this.props.move.data.money.packing_supplies.total_packing || 0,
+        newTotalCost - value,
+      )
+      console.log("Tax cost:", taxCost)
+      console.log("PstTaxe:", pstTax)
+      console.log("hstTax:", hstTax)
+      totalCostWithTaxes = newTotalCost + taxCost
+      console.log("Total cost with taxes", totalCostWithTaxes)
+      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
+      let fieldsToUpdate = [
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
+          value: this.props.move.data.money.start_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
+          value: this.props.move.data.money.stop_time,
+        },
+        {
+          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
+          value: this.props.move.data.money.move_cost.breaks,
+        },
+        {
+          fieldId: `tip[${
+            this.props.move.data.money.tip.id
+            }][amount]`,
+          value: value
+        },
+        {
+          fieldId: `tip[${
+            this.props.move.data.money.tip.id
+            }][tip_cost]`,
+          value: value
+        },
+        {
+          fieldId: `move_record[total_cost]`,
+          value: totalCostWithTaxes
+        },
+        {
+          fieldId: `move_record[balance_due]`,
+          value: newBalanceDue
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: pstTax
+        },
+        {
+          fieldId: `move_record[gst_hst]`,
+          value: hstTax
+        }
+      ];
+
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateTipCostAmount(
+          this.props.move.data.move.id,
+          fieldsToUpdate,
+          value,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        );
+      }, 1000);
+    }
   }
 
   /**
@@ -652,6 +782,7 @@ export default class MoveDetailScreen extends React.Component {
     let allCost;
     let totalCostWithTaxes;
     let balanceDue;
+    let totalTip = this.props.move && this.props.move.data && this.props.move.data.money && this.props.move.data.money.tip && this.props.move.data.money.tip.amount || 0
     switch (action) {
       //When confirm, start action and update the response, with received_pending=true
       case "confirm":
@@ -721,7 +852,7 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.where,
           this.props.move.data.move,
           this.props.move.data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'],
+          allCost['newTotalCost'] - totalTip,
         )
 
         console.log("Tax cost", taxCost)
@@ -825,7 +956,7 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.where,
           this.props.move.data.move,
           this.props.move.data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'],
+          allCost['newTotalCost'] - totalTip,
         )
 
         console.log("Tax cost", taxCost)
@@ -933,7 +1064,7 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.where,
           this.props.move.data.move,
           this.props.move.data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'],
+          allCost['newTotalCost'] - totalTip,
         )
 
         console.log("Tax cost", taxCost)

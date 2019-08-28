@@ -359,6 +359,13 @@ export const calculateTotalCost = (money, move) => {
     totalCost += parseFloat(money.surcharge.surcharge);
   }
   if (
+    move.tip_selected
+    && money.tip.amount
+    && money.tip.amount != ''
+  ) {
+    totalCost += parseFloat(money.tip.amount);
+  }
+  if (
     move.fuel_cost_selected
     && money.fuel.fuel_cost
     && money.fuel.fuel_cost != ''
