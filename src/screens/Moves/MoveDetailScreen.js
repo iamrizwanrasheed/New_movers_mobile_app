@@ -1286,6 +1286,9 @@ export default class MoveDetailScreen extends React.Component {
             marginBottom: 16
           }}
         >
+          <Button style={[ styles.modalBtn, styles.modalBtnSecondary ]} onPress={this.toggleCompleteModal.bind(this)}> 
+            <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text> 
+          </Button>
           <Button
             // style={{ height: 40, width: 150, justifyContent: 'center' }}
             style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
@@ -1300,9 +1303,6 @@ export default class MoveDetailScreen extends React.Component {
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText}>accept</Text>
           </Button>
-          <Button style={{ height: 40, width: 150, justifyContent: 'center' }} onPress={this.toggleCompleteModal.bind(this)}> 
-            <Text style={{ fontSize: 13 }}>Cancel</Text> 
-          </Button> 
         </View>
       )}
     </View>
