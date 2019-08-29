@@ -633,7 +633,8 @@ var styles = StyleSheet.create({
     borderRadius: 200,
     marginLeft: 16,
     marginRight: 16,
-    backgroundColor: '#4285f4'
+    backgroundColor: '#4285f4',
+    elevation: 0
   },
   modalBtnDisabled: {
     height: 48,
@@ -653,5 +654,5 @@ var styles = StyleSheet.create({
     flex: 1,
     width: 344,
     borderRadius: 8,
-  }
+  },
 });
