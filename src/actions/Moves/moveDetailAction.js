@@ -129,7 +129,8 @@ export const setCostHourlyStartDataSuccess = (
   response,
   subStage,
   hstTax,
-  pstTax
+  pstTax, 
+  hours
 ) => ({
   type: SET_COST_HOURLY_START_DATA_SUCCESS,
   item,
@@ -145,6 +146,7 @@ export const setCostHourlyStartDataSuccess = (
   subStage,
   hstTax,
   pstTax,
+  hours,
   response,
 });
 
@@ -162,7 +164,8 @@ export const setCostHourlyStopDataSuccess = (
   response,
   subStage,
   hstTax,
-  pstTax
+  pstTax,
+  hours
 ) => ({
   type: SET_COST_HOURLY_STOP_DATA_SUCCESS,
   item,
@@ -178,7 +181,8 @@ export const setCostHourlyStopDataSuccess = (
   subStage,
   response,
   hstTax,
-  pstTax
+  pstTax,
+  hours
 });
 
 export const setCostHourlyBreakDataSuccess = (
@@ -195,6 +199,7 @@ export const setCostHourlyBreakDataSuccess = (
   response,
   hstTax,
   pstTax,
+  hours,
 ) => ({
   type: SET_COST_HOURLY_BREAK_DATA_SUCCESS,
   item,
@@ -210,6 +215,7 @@ export const setCostHourlyBreakDataSuccess = (
   response,
   hstTax,
   pstTax,
+  hours
 });
 
 export const setPackingAmountDataSuccess = (item, newPackingCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
@@ -677,7 +683,8 @@ export const setCostHourlyStartAction = (
                   response.data,
                   subStage,
                   hstTax,
-                  pstTax
+                  pstTax,
+                  timeDiff
                 ),
               );
             } else {
@@ -786,7 +793,8 @@ export const setCostHourlyStopAction = (
                   response.data,
                   'Stop', // Keep substage on stop
                   hstTax,
-                  pstTax
+                  pstTax,
+                  timeDiff
                 ),
               );
             } else {
@@ -899,6 +907,7 @@ export const setCostHourlyBreakAction = (
                   response.data,
                   hstTax,
                   pstTax,
+                  timeDiff
                 ),
               );
             } else {

@@ -107,6 +107,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               start: action.timeStart,
+              hours: action.hours,
               move_cost: action.newMoveCost,
             },
             discount: {
@@ -146,6 +147,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               move_cost: action.newMoveCost,
+              hours: action.hours,
               breaks: action.timeBreak,
             },
             discount: {
@@ -188,6 +190,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               stop: action.timeStop,
+              hours: action.hours,
               move_cost: action.newMoveCost,
             },
             discount: {

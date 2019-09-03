@@ -24,6 +24,7 @@ import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
+import Travel from './Travel';
 import ButtonTimePicker from "../ButtonTimePicker";
 import Modal from "react-native-modal";
 import {
@@ -446,6 +447,16 @@ export default class MoneySection extends React.Component {
             handleActionButton={this.props.handleActionButton}
           />
         </View>
+        
+        {/* Move Travel time */}
+        {move &&
+          money &&
+          money.move_cost.travel != '' &&
+          money.move_cost.travel != 0 ? (
+            <Travel 
+              travelHours={money.move_cost.travel}
+              totalHours={money.move_cost.hours}/>
+          ) : null}
 
         {/*Discount 1 section*/}
         {move &&
@@ -547,9 +558,9 @@ export default class MoneySection extends React.Component {
         {move &&
           money &&
           move.tip_selected ? (
-            <Tip money={money} 
-                 isComplete={isComplete} 
-                 onChangeTextHandler={this.props.onChangeTextHandler} />
+            <Tip money={money}
+              isComplete={isComplete}
+              onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
         {/*Taxes section*/}
