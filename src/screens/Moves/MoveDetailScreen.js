@@ -1190,11 +1190,11 @@ export default class MoveDetailScreen extends React.Component {
 
   renderCompleteMoveModal = () => (
     <View style={{ flex: 1, padding: 24 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 8, color: 'black' }}>Payment</Text>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 8, color: '#444' }}>Payment</Text>
       <ScrollView
         style={{
           flexDirection: 'column',
-          marginTop: 48
+          marginTop: 24
         }}
       >
         <Text style={styles.title}>Balance Due</Text>
@@ -1226,7 +1226,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Truck</Text>
           </Left>
           <Right>
-            <Radio style={styles.modidiedRadio} selected={this.state.receiverSelected === 'Truck'} />
+            <Radio style={styles.modifiedRadio} selected={this.state.receiverSelected === 'Truck'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ receiverSelected: 'Company' })}>
@@ -1234,7 +1234,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Company</Text>
           </Left>
           <Right>
-            <Radio style={styles.modidiedRadio} selected={this.state.receiverSelected === 'Company'} />
+            <Radio style={styles.modifiedRadio} selected={this.state.receiverSelected === 'Company'} />
           </Right>
         </ListItem>
 
@@ -1244,7 +1244,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Cash</Text>
           </Left>
           <Right>
-            <Radio style={styles.modidiedRadio} selected={this.state.paymentTypeSelected === 'Cash'} />
+            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Cash'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Credit' })}>
@@ -1252,7 +1252,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Credit</Text>
           </Left>
           <Right>
-            <Radio style={styles.modidiedRadio} selected={this.state.paymentTypeSelected === 'Credit'} />
+            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Credit'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Debit' })}>
@@ -1260,7 +1260,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Debit</Text>
           </Left>
           <Right>
-            <Radio style={styles.modidiedRadio} selected={this.state.paymentTypeSelected === 'Debit'} />
+            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Debit'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Interac' })}>
@@ -1268,7 +1268,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Interac</Text>
           </Left>
           <Right>
-            <Radio style={styles.modidiedRadio} selected={this.state.paymentTypeSelected === 'Interac'} />
+            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Interac'} />
           </Right>
         </ListItem>
       </ScrollView>
@@ -1286,6 +1286,9 @@ export default class MoveDetailScreen extends React.Component {
             marginBottom: 16
           }}
         >
+          <Button style={[ styles.modalBtn, styles.modalBtnSecondary ]} onPress={this.toggleCompleteModal.bind(this)}> 
+            <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text> 
+          </Button>
           <Button
             // style={{ height: 40, width: 150, justifyContent: 'center' }}
             style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
@@ -1537,7 +1540,8 @@ var styles = StyleSheet.create({
     borderRadius: 200,
     marginLeft: 16,
     marginRight: 16,
-    backgroundColor: '#4285f4'
+    backgroundColor: '#4285f4',
+    elevation: 0
   },
   modalBtnDisabled: {
     height: 48,

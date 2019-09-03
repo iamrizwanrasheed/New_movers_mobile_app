@@ -326,7 +326,8 @@ export default class MoneySection extends React.Component {
   }
 
   renderAddChargeModal = () => (
-    <View style={{ flex: 1, padding: 5 }}>
+    <View style={{ flex: 1, padding: 24, borderRadius: 8}}>
+    <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#444' }}>Add Charges</Text>
       <ListItem onPress={this.onChargeCheck.bind(this, "packingSelected")}>
         <CheckBox checked={this.state.packingSelected} />
         <Body>
@@ -364,16 +365,16 @@ export default class MoneySection extends React.Component {
         }}
       >
         <Button
-          style={{ height: 30 }}
-          onPress={this.acceptChargeModal.bind(this)}
-        >
-          <Text style={{ fontSize: 13 }}>Accept</Text>
-        </Button>
-        <Button
-          style={{ height: 30 }}
+          style={[ styles.modalBtn, styles.modalBtnSecondary ]}
           onPress={this.closeAddChargeModal.bind(this)}
         >
-          <Text style={{ fontSize: 13 }}>Cancel</Text>
+          <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
+        </Button>
+        <Button
+          style={[ styles.modalBtn]}
+          onPress={this.acceptChargeModal.bind(this)}
+        >
+          <Text style={{ fontSize: 14 }}>Accept</Text>
         </Button>
       </View>
     </View>
@@ -604,16 +605,10 @@ export default class MoneySection extends React.Component {
           }}
         >
           <Button
-            style={{
-              width: 150,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 100,
-              backgroundColor: "#4285f4"
-            }}
+            style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openAddChargeModal.bind(this)}
           >
-            <Text uppercase={false}>+ Charge</Text>
+            <Text style={{ fontSize: 14, color: '#444' }}>Add Charge</Text>
           </Button>
         </View>
 
@@ -634,12 +629,41 @@ var styles = StyleSheet.create({
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
-    margin: 200, // This is the important style you need to set
-    height: 200,
-    width: 200
+    //margin: 200, // This is the important style you need to set
+    //height: 200,
+    //width: 200
   },
   paymentTypeModal: {
     backgroundColor: "white",
     flex: 1
-  }
+  },
+  modalBtn: {
+    height: 48,
+    width: 128,
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#4285f4',
+    elevation: 0
+  },
+  modalBtnDisabled: {
+    height: 48,
+    width: 128,
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#f8f8f8'
+  },
+  modalBtnSecondary: {
+    backgroundColor: "#eeeeee",
+  },
+  modal: {
+    backgroundColor: "white",
+    alignSelf: "center",
+    flex: 1,
+    width: 344,
+    borderRadius: 8,
+  },
 });
