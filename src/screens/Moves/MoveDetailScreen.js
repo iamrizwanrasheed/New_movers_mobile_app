@@ -1173,7 +1173,7 @@ export default class MoveDetailScreen extends React.Component {
           >
             <Text style={((parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
-              || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText }>accept</Text>
+              || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText }>Accept</Text>
           </Button>
           
         </View>
