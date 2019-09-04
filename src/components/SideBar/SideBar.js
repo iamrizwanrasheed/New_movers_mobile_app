@@ -5,6 +5,8 @@ import {
   Container, Content, Text, List, ListItem,
 } from 'native-base';
 
+let app = require('../../../app.json');
+
 const routes = [
   {
     route: 'Moves',
@@ -77,9 +79,7 @@ export default class SideBar extends React.Component {
               )}
             />
           </View>
-          <View>
-          	<Text style={{color: '#ccc', fontSize: 14, marginLeft: 16, marginTop: 16}}>Version 1.1.0</Text>
-          </View>
+          <Text style={{color: '#ccc', fontSize: 14, marginLeft: 16, marginTop: 16}}>{'Version ' + app.expo.version}</Text>
         </Content>
       </Container>
     );

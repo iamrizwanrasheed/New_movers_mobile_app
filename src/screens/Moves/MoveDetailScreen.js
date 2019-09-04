@@ -41,6 +41,8 @@ import FabTimePicker from "../../components/FabTimePicker";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 
+let app = require('../../../app.json');
+
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
@@ -85,13 +87,12 @@ export default class MoveDetailScreen extends React.Component {
         nextProps.move.data.money,
         nextProps.move.data.move
       );
-      let totalTip = nextProps.move && nextProps.move.data && nextProps.move.data.money && nextProps.move.data.money.tip && nextProps.move.data.money.tip.amount || 0
       let totalTaxes = calculateTaxes(
         nextProps.move.data.province_taxes,
         nextProps.move.data.where,
         nextProps.move.data.move,
         nextProps.move.data.money.packing_supplies.total_packing || 0,
-        totalCost - totalTip
+        totalCost
       )['taxCost'];
       let totalCostWithTaxes = parseFloat(
         totalCost + (totalTaxes != "" ? totalTaxes : 0)
@@ -326,7 +327,6 @@ export default class MoveDetailScreen extends React.Component {
     let newTotalCost;
     let totalCostWithTaxes;
     let newBalanceDue;
-    let totalTip = this.props.move && this.props.move.data && this.props.move.data.money && this.props.move.data.money.tip && this.props.move.data.money.tip.amount || 0
     /** Packing */
     if (type == "packing_description") {
       let fieldsToUpdate = [
@@ -354,23 +354,11 @@ export default class MoveDetailScreen extends React.Component {
         this.props.move.data.where,
         this.props.move.data.move,
         parseFloat(value) || 0,
-        newTotalCost - totalTip
+        newTotalCost,
       )
       totalCostWithTaxes = newTotalCost + taxCost
       newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
       let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
-        },
         {
           fieldId: `packing[${this.props.move.data.money.move_cost.id}][other]`,
           value: value
@@ -444,7 +432,7 @@ export default class MoveDetailScreen extends React.Component {
         this.props.move.data.where,
         this.props.move.data.move,
         this.props.move.data.money.packing_supplies.total_packing || 0,
-        newTotalCost - totalTip,
+        newTotalCost,
       )
       console.log("Tax cost:", taxCost)
       console.log("PstTaxe:", pstTax)
@@ -454,18 +442,6 @@ export default class MoveDetailScreen extends React.Component {
       newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
-        },
         {
           fieldId: `other_cost[${
             this.props.move.data.money.move_cost.id
@@ -533,7 +509,7 @@ export default class MoveDetailScreen extends React.Component {
         this.props.move.data.where,
         this.props.move.data.move,
         this.props.move.data.money.packing_supplies.total_packing || 0,
-        newTotalCost - totalTip,
+        newTotalCost,
       )
       console.log("Tax cost:", taxCost)
       console.log("PstTaxe:", pstTax)
@@ -543,18 +519,6 @@ export default class MoveDetailScreen extends React.Component {
       newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
-        },
         {
           fieldId: `surcharge[${
             this.props.move.data.money.move_cost.id
@@ -616,7 +580,7 @@ export default class MoveDetailScreen extends React.Component {
         this.props.move.data.where,
         this.props.move.data.move,
         this.props.move.data.money.packing_supplies.total_packing || 0,
-        newTotalCost - totalTip,
+        newTotalCost,
       )
       console.log("Tax cost:", taxCost)
       console.log("PstTaxe:", pstTax)
@@ -626,18 +590,6 @@ export default class MoveDetailScreen extends React.Component {
       newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
-        },
         {
           fieldId: `fuel_cost[${
             this.props.move.data.money.move_cost.id
@@ -681,86 +633,6 @@ export default class MoveDetailScreen extends React.Component {
         );
       }, 1000);
     }
-
-    /** Tip */
-    // TODO
-    if (type == "tip_cost") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
-
-      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
-      console.log("NEW TOTAL COST without taxes", newTotalCost)
-      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.tip.tip_cost || 0) + parseFloat(value)
-      console.log("NEW TOTAL COST", newTotalCost)
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.props.move.data.province_taxes,
-        this.props.move.data.where,
-        this.props.move.data.move,
-        this.props.move.data.money.packing_supplies.total_packing || 0,
-        newTotalCost - value,
-      )
-      console.log("Tax cost:", taxCost)
-      console.log("PstTaxe:", pstTax)
-      console.log("hstTax:", hstTax)
-      totalCostWithTaxes = newTotalCost + taxCost
-      console.log("Total cost with taxes", totalCostWithTaxes)
-      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
-      let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
-        },
-        {
-          fieldId: `tip[${
-            this.props.move.data.money.tip.id
-            }][amount]`,
-          value: value
-        },
-        {
-          fieldId: `tip[${
-            this.props.move.data.money.tip.id
-            }][tip_cost]`,
-          value: value
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        }
-      ];
-
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
-        this.props.updateTipCostAmount(
-          this.props.move.data.move.id,
-          fieldsToUpdate,
-          value,
-          totalCostWithTaxes,
-          newBalanceDue,
-          pstTax,
-          hstTax
-        );
-      }, 1000);
-    }
   }
 
   /**
@@ -782,7 +654,6 @@ export default class MoveDetailScreen extends React.Component {
     let allCost;
     let totalCostWithTaxes;
     let balanceDue;
-    let totalTip = this.props.move && this.props.move.data && this.props.move.data.money && this.props.move.data.money.tip && this.props.move.data.money.tip.amount || 0
     switch (action) {
       //When confirm, start action and update the response, with received_pending=true
       case "confirm":
@@ -852,7 +723,7 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.where,
           this.props.move.data.move,
           this.props.move.data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'] - totalTip,
+          allCost['newTotalCost'],
         )
 
         console.log("Tax cost", taxCost)
@@ -956,7 +827,7 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.where,
           this.props.move.data.move,
           this.props.move.data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'] - totalTip,
+          allCost['newTotalCost'],
         )
 
         console.log("Tax cost", taxCost)
@@ -1064,7 +935,7 @@ export default class MoveDetailScreen extends React.Component {
           this.props.move.data.where,
           this.props.move.data.move,
           this.props.move.data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'] - totalTip,
+          allCost['newTotalCost'],
         )
 
         console.log("Tax cost", taxCost)
@@ -1190,11 +1061,11 @@ export default class MoveDetailScreen extends React.Component {
 
   renderCompleteMoveModal = () => (
     <View style={{ flex: 1, padding: 24 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 8, color: '#444' }}>Payment</Text>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 8, color: 'black' }}>Payment</Text>
       <ScrollView
         style={{
           flexDirection: 'column',
-          marginTop: 24
+          marginBottom: 48
         }}
       >
         <Text style={styles.title}>Balance Due</Text>
@@ -1226,7 +1097,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Truck</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.receiverSelected === 'Truck'} />
+            <Radio style={styles.modidiedRadio} selected={this.state.receiverSelected === 'Truck'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ receiverSelected: 'Company' })}>
@@ -1234,7 +1105,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Company</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.receiverSelected === 'Company'} />
+            <Radio selected={this.state.receiverSelected === 'Company'} />
           </Right>
         </ListItem>
 
@@ -1244,7 +1115,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Cash</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Cash'} />
+            <Radio selected={this.state.paymentTypeSelected === 'Cash'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Credit' })}>
@@ -1252,7 +1123,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Credit</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Credit'} />
+            <Radio selected={this.state.paymentTypeSelected === 'Credit'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Debit' })}>
@@ -1260,7 +1131,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Debit</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Debit'} />
+            <Radio selected={this.state.paymentTypeSelected === 'Debit'} />
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Interac' })}>
@@ -1268,7 +1139,7 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Interac</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Interac'} />
+            <Radio selected={this.state.paymentTypeSelected === 'Interac'} />
           </Right>
         </ListItem>
       </ScrollView>
@@ -1286,14 +1157,15 @@ export default class MoveDetailScreen extends React.Component {
             marginBottom: 16
           }}
         >
-          <Button style={[ styles.modalBtn, styles.modalBtnSecondary ]} onPress={this.toggleCompleteModal.bind(this)}> 
-            <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text> 
+          <Button style={[ styles.modalBtn, styles.modalBtnSecondary ]} onPress={this.toggleCompleteModal.bind(this)}>
+            <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
           </Button>
           <Button
-            // style={{ height: 40, width: 150, justifyContent: 'center' }}
+            //style={[ styles.modalBtn, this.props.disabled ? [color:"#444444"] : '' ]}
+            //style={ styles.modalBtn }
             style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
-              || (!this.state.receiverSelected)) ? styles.modalBtnDisabled : styles.modalBtn}
+              || (!this.state.receiverSelected)) ? styles.modalBtnDisabled : styles.modalBtn }
             disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)}
@@ -1301,8 +1173,9 @@ export default class MoveDetailScreen extends React.Component {
           >
             <Text style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
-              || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText}>accept</Text>
+              || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText }>accept</Text>
           </Button>
+          
         </View>
       )}
     </View>
@@ -1346,7 +1219,7 @@ export default class MoveDetailScreen extends React.Component {
               <ScrollView>
                 {alert ? (
                   <Text style={styles.cardConfirmationText}>
-                    <FontAwesome name='exclamation-triangle' size={12} color="#e74c3c" />
+                    <FontAwesome name= 'exclamation-triangle' size={12} color="#e74c3c" />                    
                     {alert}
                   </Text>
                 ) : null}
@@ -1523,36 +1396,35 @@ var styles = StyleSheet.create({
   modifiedRadio: {
 
   },
-  noBottomMargin: {
+  noBottomMargin:{
     marginBottom: 0,
   },
-  modalBtnTextDisabled: {
+  modalBtnTextDisabled:{
     color: '#ddd',
     fontSize: 14,
   },
-  modalBtnText: {
+  modalBtnText:{
     fontSize: 14,
   },
-  modalBtn: {
-    height: 48,
-    width: 128,
-    justifyContent: 'center',
-    borderRadius: 200,
+  modalBtn:{
+    height: 48, 
+    width: 128, 
+    justifyContent: 'center', 
+    borderRadius: 200, 
     marginLeft: 16,
     marginRight: 16,
-    backgroundColor: '#4285f4',
-    elevation: 0
+    backgroundColor: '#4285f4'
   },
-  modalBtnDisabled: {
-    height: 48,
-    width: 128,
-    justifyContent: 'center',
-    borderRadius: 200,
+  modalBtnDisabled:{
+    height: 48, 
+    width: 128, 
+    justifyContent: 'center', 
+    borderRadius: 200, 
     marginLeft: 16,
     marginRight: 16,
     backgroundColor: '#f8f8f8'
   },
-  modalBtnSecondary: {
+  modalBtnSecondary:{
     backgroundColor: "#eeeeee",
   },
   container: {
@@ -1806,13 +1678,16 @@ var styles = StyleSheet.create({
 MoveDetailScreen.navigationOptions = ({ navigation }) => {
   return {
     title:
-      getFormattedDate(navigation.getParam("moveTime")) +
-      " | " +
-      navigation.getParam("clientName"),
+      navigation.getParam("clientName") + 
+      " ⋅ " +
+      getFormattedDate(navigation.getParam("moveTime")),
     headerTintColor: "#fff",
     headerStyle: {
       backgroundColor: navigation.getParam("color")
     },
+    headerRight: (
+      <Text style= {{color: '#fff', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start'}}>{app.expo.version}</Text>
+      ),
     // headerRight: (
     //   <Button transparent
     //     onPress={() => navigation.navigate('Chat', {
