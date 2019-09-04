@@ -9,6 +9,7 @@ import {
   SET_PACKING_AMOUNT_DATA_SUCCESS,
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
+  SET_TIP_AMOUNT_DATA_SUCCESS,
   SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
@@ -106,6 +107,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               start: action.timeStart,
+              hours: action.hours,
               move_cost: action.newMoveCost,
             },
             discount: {
@@ -145,6 +147,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               move_cost: action.newMoveCost,
+              hours: action.hours,
               breaks: action.timeBreak,
             },
             discount: {
@@ -187,6 +190,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             move_cost: {
               ...state.data.money.move_cost,
               stop: action.timeStop,
+              hours: action.hours,
               move_cost: action.newMoveCost,
             },
             discount: {
@@ -242,6 +246,11 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.surcharge,
               surcharge: action.surchargeCost,
             },
+            tip: {
+              ...state.data.money.tip,
+              amount: action.tipAmount,
+              tip_cost: action.tipAmount
+            }
           },
         };
         action.fieldsSelected.forEach((field) => {
@@ -269,6 +278,15 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               move: {
                 ...data.move,
                 surchage_selected: field.value,
+              },
+            };
+          }
+          if (field.fieldId == 'move_record[tip_selected]') {
+            data = {
+              ...data,
+              move: {
+                ...data.move,
+                tip_selected: field.value,
               },
             };
           }
@@ -352,6 +370,30 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false,
         };
 
+      case SET_TIP_AMOUNT_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            tip: {
+              ...state.data.money.tip,
+              tip_cost: action.tipAmount,
+              amount: action.tipAmount
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
       case SET_FUEL_COST_AMOUNT_DATA_SUCCESS:
         data = {
           ...state.data,

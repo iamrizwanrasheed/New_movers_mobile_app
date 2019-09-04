@@ -15,6 +15,7 @@ import {
 } from "native-base";
 import MoveCost from "./MoveCost";
 import Ferries from "./Ferries";
+import Tip from "./Tip";
 import Discount from "./Discount";
 import Insurance from "./Insurance";
 import Taxes from "./Taxes";
@@ -23,6 +24,7 @@ import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
+import Travel from './Travel';
 import ButtonTimePicker from "../ButtonTimePicker";
 import Modal from "react-native-modal";
 import {
@@ -47,6 +49,7 @@ export default class MoneySection extends React.Component {
       packingSelected: props.move.packing_selected,
       otherCostSelected: props.move.other_cost_selected,
       surchargeSelected: props.move.surchage_selected,
+      tipSelected: props.move.tip_selected,
       paymentType: props.payment.type_payment
     };
   }
@@ -130,9 +133,35 @@ export default class MoneySection extends React.Component {
       value: this.state.surchargeSelected
     };
 
+    let fieldTip = {
+      fieldId: "move_record[tip_selected]",
+      value: this.state.tipSelected
+    };
+
+    let fieldStart = {
+      fieldId: `cost_hourly[${this.state.money.move_cost.id}][start]`,
+      value: this.state.money.start_time,
+    }
+
+    let fieldStop =
+    {
+      fieldId: `cost_hourly[${this.state.money.move_cost.id}][stop]`,
+      value: this.state.money.stop_time,
+    }
+
+    let fieldBreaks =
+    {
+      fieldId: `cost_hourly[${this.state.money.move_cost.id}][breaks]`,
+      value: this.state.money.move_cost.breaks,
+    }
+
     fieldsToUpdate.push(fieldPacking);
     fieldsToUpdate.push(fieldOther);
     fieldsToUpdate.push(fieldSurcharge);
+    fieldsToUpdate.push(fieldTip)
+    fieldsToUpdate.push(fieldStart)
+    fieldsToUpdate.push(fieldStop)
+    fieldsToUpdate.push(fieldBreaks)
 
     let totalPacking = parseFloat(this.state.money.packing_supplies.total_packing || 0)
     console.log("TOTAL PACKING", totalPacking)
@@ -140,6 +169,8 @@ export default class MoneySection extends React.Component {
     console.log("TOTAL OTHER COST", totalOtherCost)
     let totalSurcharge = parseFloat(this.state.money.surcharge.surcharge || 0)
     console.log("TOTAL SURCHARGE", totalSurcharge)
+    let totalTip = parseFloat(this.state.money.tip.amount || 0)
+    console.log("TOTAL TIP", totalTip)
 
     if (!this.state.packingSelected) {
       console.log("PACKING NOT SELECTED, substract ", totalPacking)
@@ -192,13 +223,34 @@ export default class MoneySection extends React.Component {
 
     console.log("total surcharge cost", totalSurcharge)
 
+    if (!this.state.tipSelected) {
+      console.log("tip NOT SELECTED, substract ", totalTip)
+      totalCost = totalCost - totalTip
+      console.log("TOTAL COST ", totalCost)
+      fieldsToUpdate.push({
+        fieldId: `tip[${
+          this.state.money.tip.id
+          }][amount]`,
+        value: 0
+      })
+      fieldsToUpdate.push({
+        fieldId: `tip[${
+          this.state.money.tip.id
+          }][tip_cost]`,
+        value: 0
+      })
+      totalTip = 0
+    }
+
+    console.log("total tip cost", totalTip)
+
     if (this.state.packingSelected) {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
         this.state.provinceTaxes,
         this.state.where,
         this.state.move,
         totalPacking,
-        totalCost,
+        totalCost - totalTip,
       )
     } else {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
@@ -206,7 +258,7 @@ export default class MoneySection extends React.Component {
         this.state.where,
         this.state.move,
         0,
-        totalCost,
+        totalCost - totalTip,
       )
     }
 
@@ -251,6 +303,7 @@ export default class MoneySection extends React.Component {
       totalPacking,
       totalOtherCost,
       totalSurcharge,
+      totalTip,
       totalCost,
       balanceDue
     );
@@ -267,10 +320,14 @@ export default class MoneySection extends React.Component {
     if (charge == "surchargeSelected") {
       this.setState({ surchargeSelected: !this.state.surchargeSelected });
     }
+    if (charge == 'tipSelected') {
+      this.setState({ tipSelected: !this.state.tipSelected });
+    }
   }
 
   renderAddChargeModal = () => (
-    <View style={{ flex: 1, padding: 5 }}>
+    <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#444' }}>Add Charges</Text>
       <ListItem onPress={this.onChargeCheck.bind(this, "packingSelected")}>
         <CheckBox checked={this.state.packingSelected} />
         <Body>
@@ -289,6 +346,13 @@ export default class MoneySection extends React.Component {
           <Text>Surchage</Text>
         </Body>
       </ListItem>
+      <ListItem onPress={this.onChargeCheck.bind(this, "tipSelected")}>
+        <CheckBox checked={this.state.tipSelected} />
+        <Body>
+          <Text>Tip</Text>
+        </Body>
+      </ListItem>
+
       <View
         style={{
           flexDirection: "row",
@@ -301,16 +365,16 @@ export default class MoneySection extends React.Component {
         }}
       >
         <Button
-          style={{ height: 30 }}
-          onPress={this.acceptChargeModal.bind(this)}
-        >
-          <Text style={{ fontSize: 13 }}>Accept</Text>
-        </Button>
-        <Button
-          style={{ height: 30 }}
+          style={[styles.modalBtn, styles.modalBtnSecondary]}
           onPress={this.closeAddChargeModal.bind(this)}
         >
-          <Text style={{ fontSize: 13 }}>Cancel</Text>
+          <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
+        </Button>
+        <Button
+          style={[styles.modalBtn]}
+          onPress={this.acceptChargeModal.bind(this)}
+        >
+          <Text style={{ fontSize: 14 }}>Accept</Text>
         </Button>
       </View>
     </View>
@@ -384,6 +448,16 @@ export default class MoneySection extends React.Component {
             handleActionButton={this.props.handleActionButton}
           />
         </View>
+
+        {/* Move Travel time */}
+        {move &&
+          money &&
+          money.move_cost.travel != '' &&
+          money.move_cost.travel != 0 ? (
+            <Travel
+              travelHours={money.move_cost.travel}
+              totalHours={money.move_cost.hours} />
+          ) : null}
 
         {/*Discount 1 section*/}
         {move &&
@@ -481,6 +555,15 @@ export default class MoneySection extends React.Component {
             <Ferries money={money} />
           ) : null}
 
+        {/*Tip section*/}
+        {move &&
+          money &&
+          move.tip_selected ? (
+            <Tip money={money}
+              isComplete={isComplete}
+              onChangeTextHandler={this.props.onChangeTextHandler} />
+          ) : null}
+
         {/*Taxes section*/}
         {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}
 
@@ -514,26 +597,22 @@ export default class MoneySection extends React.Component {
           <Payment money={money} payment={payment} balanceDue={balanceDue} />
         )}
 
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-around",
-            marginTop: 20
-          }}
-        >
-          <Button
+        {!isComplete && (
+          <View
             style={{
-              width: 150,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 100,
-              backgroundColor: "#4285f4"
+              flexDirection: "row",
+              justifyContent: "space-around",
+              marginTop: 20
             }}
-            onPress={this.openAddChargeModal.bind(this)}
           >
-            <Text uppercase={false}>+ Charge</Text>
-          </Button>
-        </View>
+            <Button
+              style={[styles.modalBtn, styles.modalBtnSecondary]}
+              onPress={this.openAddChargeModal.bind(this)}
+            >
+              <Text style={{ fontSize: 14, color: '#444' }}>Add Charge</Text>
+            </Button>
+          </View>
+        )}
 
         {/**MODAL FOR ADD CHARGE**/}
         <Modal
@@ -552,12 +631,41 @@ var styles = StyleSheet.create({
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
-    margin: 200, // This is the important style you need to set
-    height: 200,
-    width: 200
+    //margin: 200, // This is the important style you need to set
+    //height: 200,
+    //width: 200
   },
   paymentTypeModal: {
     backgroundColor: "white",
     flex: 1
-  }
+  },
+  modalBtn: {
+    height: 48,
+    width: 128,
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#4285f4',
+    elevation: 0
+  },
+  modalBtnDisabled: {
+    height: 48,
+    width: 128,
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#f8f8f8'
+  },
+  modalBtnSecondary: {
+    backgroundColor: "#eeeeee",
+  },
+  modal: {
+    backgroundColor: "white",
+    alignSelf: "center",
+    flex: 1,
+    width: 344,
+    borderRadius: 8,
+  },
 });

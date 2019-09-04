@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, Button } from "native-base";
+import { StyleSheet } from 'react-native';
 import DateTimePicker from "react-native-modal-datetime-picker";
 
 export default class ButtonTimePicker extends React.Component {
@@ -51,26 +52,20 @@ export default class ButtonTimePicker extends React.Component {
     let today = new Date();
     let date;
     if (timePickerValue) {
-      date = today.getFullYear()+'/'+(today.getMonth()+1)+'/'+today.getDate() + " " + timePickerValue;
+      date = today.getFullYear() + '/' + (today.getMonth() + 1) + '/' + today.getDate() + " " + timePickerValue;
     } else {
       date = new Date()
     }
-    
+
     return (
       <View>
+        <Text style={styles.buttonPickerLabel}>{type}</Text>
         <Button
           bordered
           onPress={isEditable ? this._showDateTimePicker : null}
-          style={{
-            borderColor: "#bdbdbd",
-            width: 95,
-            height: 45,
-            borderRadius: 5,
-            alignItems: "center",
-            justifyContent: "center"
-          }}
+          style={styles.buttonPicker}
         >
-          <Text style={{ color: "black" }}>
+          <Text style={styles.buttonPickerPlaceHolder}>
             {timePickerValue ? timePickerValue : title}
           </Text>
         </Button>
@@ -88,3 +83,22 @@ export default class ButtonTimePicker extends React.Component {
     );
   }
 }
+
+var styles = StyleSheet.create({
+  buttonPickerLabel: {
+    fontSize: 10,
+    textAlign: 'left',
+    textTransform: 'capitalize'
+  },
+  buttonPicker: {
+    borderColor: "#bdbdbd",
+    width: 95,
+    height: 45,
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  buttonPickerPlaceHolder: {
+    color: "black"
+  }
+});

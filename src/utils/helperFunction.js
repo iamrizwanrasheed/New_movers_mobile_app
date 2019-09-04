@@ -31,19 +31,18 @@ const zeroPad = (num, places) => {
  * @param {*} timeEnd
  */
 export const getTimeDiff = (timeStart, timeEnd) => {
-  
+
   // Add get month + 1 , getMonth range (0 - 11)
   const currentDate = `${new Date().getMonth() + 1
-  }/${
+    }/${
     new Date().getDate()
-  }/${
+    }/${
     new Date().getYear()}`;
   timeStart = new Date(`${currentDate} ${timeStart}`);
   timeEnd = new Date(`${currentDate} ${timeEnd}`);
   const diff = (timeEnd - timeStart) / 60000;
-
   const minutes = diff % 60;
-  let diffMinutes = (Math.round((minutes * 100) / 60) / 10).toString();
+  let diffMinutes = (minutes * 100 / 60 / 10).toString();
   diffMinutes = diffMinutes.replace(/[.]/g, '');
   const hours = (diff - minutes) / 60;
   return { diffInDecimal: parseFloat(`${hours}.${diffMinutes}`), diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}` };
