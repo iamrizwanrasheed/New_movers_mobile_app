@@ -293,8 +293,11 @@ const styles = StyleSheet.create({
     fontFamily: 'roboto-regular',
   },
   cardItemIOS: {
-    borderRadius: 8,
+    //borderRadius: 8,
     padding: 2,
+    marginLeft: -1,
+    marginRight: -1,
+    top: -1
   },
   cardItemAndroid: {
     height: 40,
