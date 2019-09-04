@@ -326,8 +326,8 @@ export default class MoneySection extends React.Component {
   }
 
   renderAddChargeModal = () => (
-    <View style={{ flex: 1, padding: 24, borderRadius: 8}}>
-    <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#444' }}>Add Charges</Text>
+    <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#444' }}>Add Charges</Text>
       <ListItem onPress={this.onChargeCheck.bind(this, "packingSelected")}>
         <CheckBox checked={this.state.packingSelected} />
         <Body>
@@ -365,13 +365,13 @@ export default class MoneySection extends React.Component {
         }}
       >
         <Button
-          style={[ styles.modalBtn, styles.modalBtnSecondary ]}
+          style={[styles.modalBtn, styles.modalBtnSecondary]}
           onPress={this.closeAddChargeModal.bind(this)}
         >
           <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
         </Button>
         <Button
-          style={[ styles.modalBtn]}
+          style={[styles.modalBtn]}
           onPress={this.acceptChargeModal.bind(this)}
         >
           <Text style={{ fontSize: 14 }}>Accept</Text>
@@ -448,15 +448,15 @@ export default class MoneySection extends React.Component {
             handleActionButton={this.props.handleActionButton}
           />
         </View>
-        
+
         {/* Move Travel time */}
         {move &&
           money &&
           money.move_cost.travel != '' &&
           money.move_cost.travel != 0 ? (
-            <Travel 
+            <Travel
               travelHours={money.move_cost.travel}
-              totalHours={money.move_cost.hours}/>
+              totalHours={money.move_cost.hours} />
           ) : null}
 
         {/*Discount 1 section*/}
@@ -597,20 +597,22 @@ export default class MoneySection extends React.Component {
           <Payment money={money} payment={payment} balanceDue={balanceDue} />
         )}
 
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-around",
-            marginTop: 20
-          }}
-        >
-          <Button
-            style={[styles.modalBtn, styles.modalBtnSecondary]}
-            onPress={this.openAddChargeModal.bind(this)}
+        {!isComplete && (
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-around",
+              marginTop: 20
+            }}
           >
-            <Text style={{ fontSize: 14, color: '#444' }}>Add Charge</Text>
-          </Button>
-        </View>
+            <Button
+              style={[styles.modalBtn, styles.modalBtnSecondary]}
+              onPress={this.openAddChargeModal.bind(this)}
+            >
+              <Text style={{ fontSize: 14, color: '#444' }}>Add Charge</Text>
+            </Button>
+          </View>
+        )}
 
         {/**MODAL FOR ADD CHARGE**/}
         <Modal
