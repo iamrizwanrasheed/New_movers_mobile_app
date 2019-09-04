@@ -1163,15 +1163,15 @@ export default class MoveDetailScreen extends React.Component {
           <Button
             //style={[ styles.modalBtn, this.props.disabled ? [color:"#444444"] : '' ]}
             //style={ styles.modalBtn }
-            style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+            style={((parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)) ? styles.modalBtnDisabled : styles.modalBtn }
-            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+            disabled={(parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)}
             onPress={this.acceptCompleteModal.bind(this)}
           >
-            <Text style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+            <Text style={((parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText }>accept</Text>
           </Button>
@@ -1413,7 +1413,8 @@ var styles = StyleSheet.create({
     borderRadius: 200, 
     marginLeft: 16,
     marginRight: 16,
-    backgroundColor: '#4285f4'
+    backgroundColor: '#4285f4',
+    elevation: null
   },
   modalBtnDisabled:{
     height: 48, 
@@ -1422,7 +1423,8 @@ var styles = StyleSheet.create({
     borderRadius: 200, 
     marginLeft: 16,
     marginRight: 16,
-    backgroundColor: '#f8f8f8'
+    backgroundColor: '#f8f8f8',
+    elevation: null
   },
   modalBtnSecondary:{
     backgroundColor: "#eeeeee",
