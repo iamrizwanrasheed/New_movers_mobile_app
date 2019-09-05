@@ -44,6 +44,8 @@ import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 import { movedetails } from '../../api';
 
+let app = require('../../../app.json');
+
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
@@ -1215,11 +1217,11 @@ export default class MoveDetailScreen extends React.Component {
 
   renderCompleteMoveModal = () => (
     <View style={{ flex: 1, padding: 24 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 8, color: '#444' }}>Payment</Text>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 8, color: 'black' }}>Payment</Text>
       <ScrollView
         style={{
           flexDirection: 'column',
-          marginTop: 24
+          marginTop: 48
         }}
       >
         <Text style={styles.title}>Balance Due</Text>
@@ -1316,15 +1318,15 @@ export default class MoveDetailScreen extends React.Component {
           </Button>
           <Button
             // style={{ height: 40, width: 150, justifyContent: 'center' }}
-            style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+            style={((parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)) ? styles.modalBtnDisabled : styles.modalBtn}
-            disabled={(parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+            disabled={(parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)}
             onPress={this.acceptCompleteModal.bind(this)}
           >
-            <Text style={((parseFloat(this.props.move.data.move.balance_due) != parseFloat(this.state.paymentAmount))
+            <Text style={((parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
               || (!this.state.paymentTypeSelected)
               || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText}>accept</Text>
           </Button>
@@ -1833,13 +1835,16 @@ var styles = StyleSheet.create({
 MoveDetailScreen.navigationOptions = ({ navigation }) => {
   return {
     title:
-      getFormattedDate(navigation.getParam("moveTime")) +
-      " | " +
-      navigation.getParam("clientName"),
+      navigation.getParam("clientName") +
+      " ⋅ " +
+      getFormattedDate(navigation.getParam("moveTime")),
     headerTintColor: "#fff",
     headerStyle: {
       backgroundColor: navigation.getParam("color")
     },
+    headerRight: (
+      <Text style={{ color: '#fff', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
+    ),
     // headerRight: (
     //   <Button transparent
     //     onPress={() => navigation.navigate('Chat', {
