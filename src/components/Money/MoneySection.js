@@ -586,7 +586,7 @@ export default class MoneySection extends React.Component {
         >
           <Text style={{ fontWeight: "bold", fontSize: 13 }}>Total</Text>
 
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>{totalCost}$</Text>
+          <Text style={{ fontWeight: "bold", fontSize: 13 }}>${totalCost}</Text>
         </View>
 
         {/*Payment section*/}
