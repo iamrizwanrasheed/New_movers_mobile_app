@@ -85,7 +85,8 @@ export default class MoveDetailScreen extends React.Component {
       !nextProps.move.isFetching &&
       nextProps.move.data != this.props.move.data
     ) {
-      console.log("NEX PROPS --> ", nextProps)
+      console.log("NEX PROPS --> ", nextProps.move.data)
+      let balanceDue = parseFloat(nextProps.move.data.move.balance_due)
       let totalCost = calculateTotalCost(
         nextProps.move.data.money,
         nextProps.move.data.move
@@ -101,24 +102,27 @@ export default class MoveDetailScreen extends React.Component {
       let totalCostWithTaxes = parseFloat(
         totalCost + (totalTaxes != "" ? totalTaxes : 0)
       );
-      let balanceDue =
-        totalCostWithTaxes -
-        parseFloat(
-          nextProps.move.data.move.payment &&
-            nextProps.move.data.move.payment != ""
-            ? nextProps.move.data.move.payment
-            : 0
-        ) -
-        parseFloat(
-          nextProps.move.data.move.deposit &&
-            nextProps.move.data.move.deposit != ""
-            ? nextProps.move.data.move.deposit
-            : 0
-        );
+      let paymentAmount = parseFloat(nextProps.move.data.money.payment) || 0
+      // let balanceDue = nextProps.move.data.move.balance_due
+      // let balanceDue =
+      //   totalCostWithTaxes -
+      //   parseFloat(
+      //     nextProps.move.data.money.payment &&
+      //       nextProps.move.data.money.payment != ""
+      //       ? nextProps.move.data.money.payment
+      //       : 0
+      //   ) -
+      //   parseFloat(
+      //     nextProps.move.data.move.deposit &&
+      //       nextProps.move.data.move.deposit != ""
+      //       ? nextProps.move.data.move.deposit
+      //       : 0
+      //   );
       this.setState({
         totalTaxes: totalTaxes.toFixed(2),
         totalCost: totalCostWithTaxes.toFixed(2),
-        balanceDue: balanceDue.toFixed(2)
+        balanceDue: balanceDue.toFixed(2),
+        paymentAmount: paymentAmount.toFixed(2)
       });
       // this.props.updateTaxes(totalTaxes);
       let message;
@@ -1143,9 +1147,12 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "complete":
         console.log("onpress ok complete", this.props.move.data.move.balance_due);
-        balanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.state.paymentAmount)
+        balanceDue = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.state.paymentAmount)
+        console.log("Balance due", balanceDue)
         this.props.updatePaymentAmount(this.props.move.data.move.id, this.props.move.data.money.move_cost.id, this.state.paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
-        this.props.setCompleteStage(this.props.move.data.move.id);
+        if (balanceDue <= 0) {
+          this.props.setCompleteStage(this.props.move.data.move.id);
+        }
         break;
       default:
         return;
@@ -1224,6 +1231,10 @@ export default class MoveDetailScreen extends React.Component {
           marginTop: 48
         }}
       >
+        <Text style={styles.title}>Total Cost</Text>
+        {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
+          <Text style={styles.text}>{`$ ${parseFloat(this.props.move.data.move.total_cost).toFixed(2) || 0}`}</Text>
+        )}
         <Text style={styles.title}>Balance Due</Text>
         {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
           <Text style={styles.text}>{`$ ${parseFloat(this.props.move.data.move.balance_due).toFixed(2) || 0}`}</Text>
@@ -1233,6 +1244,7 @@ export default class MoveDetailScreen extends React.Component {
           <Input
             placeholder="Enter payment"
             style={styles.textInput}
+            value={this.state.paymentAmount}
             placeholderTextColor="gray"
             onChangeText={text => this.setState({ paymentAmount: text })}
             defaultValue={"0"}
@@ -1317,18 +1329,11 @@ export default class MoveDetailScreen extends React.Component {
             <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
           </Button>
           <Button
+            style={[styles.modalBtn]}
             // style={{ height: 40, width: 150, justifyContent: 'center' }}
-            style={((parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
-              || (!this.state.paymentTypeSelected)
-              || (!this.state.receiverSelected)) ? styles.modalBtnDisabled : styles.modalBtn}
-            disabled={(parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
-              || (!this.state.paymentTypeSelected)
-              || (!this.state.receiverSelected)}
             onPress={this.acceptCompleteModal.bind(this)}
           >
-            <Text style={((parseFloat(this.props.move.data.move.balance_due).toFixed(2) != parseFloat(this.state.paymentAmount))
-              || (!this.state.paymentTypeSelected)
-              || (!this.state.receiverSelected)) ? styles.modalBtnTextDisabled : styles.modalBtnText}>accept</Text>
+            <Text>accept</Text>
           </Button>
         </View>
       )}
