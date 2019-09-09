@@ -140,8 +140,8 @@ var styles = StyleSheet.create({
     //borderWidth: StyleSheet.hairlineWidth,
     borderWidth: 1,
     height: '100%',
-    marginLeft: 4,
-    marginRight: 4,
+    marginLeft: 0,
+    marginRight: 0,
   },
   modifiedCard: {
     backgroundColor: 'transparent',
