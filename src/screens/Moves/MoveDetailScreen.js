@@ -13,6 +13,7 @@ import {
   KeyboardAvoidingView,
   ActivityIndicator,
   AsyncStorage,
+  RefreshControl
 } from "react-native";
 import {
   Root,
@@ -20,6 +21,7 @@ import {
   View,
   Fab,
   Container,
+  Content,
   Badge,
   Button,
   Input,
@@ -28,7 +30,8 @@ import {
   Left,
   Right,
   Radio,
-  Toast
+  Toast,
+  Icon
 } from "native-base";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
@@ -69,6 +72,7 @@ export default class MoveDetailScreen extends React.Component {
 
   async componentDidMount() {
     const moveRecordId = this.props.navigation.getParam("id");
+    this.props.navigation.setParams({ getMoveDetails: this.props.getMoveDetails })
     this.props.getMoveDetails(moveRecordId);
     try {
       let permissions = await AsyncStorage.getItem('permissions')
@@ -1363,190 +1367,192 @@ export default class MoveDetailScreen extends React.Component {
     return (
       <Root>
         <Container>
-          <KeyboardAvoidingView
-            behavior="padding"
-            style={styles.container}
-            keyboardVerticalOffset={80}
+          <Content
+            padder
+            refreshControl={(
+              <RefreshControl
+                refreshing={this.props.move.isFetching}
+                onRefresh={() => this.props.getMoveDetails(this.props.move.data.move.id)}
+              />
+            )}
           >
-            {move.isFetching ? (
-              <ActivityIndicator
-                animation={true}
-                color={this.props.navigation.getParam("color")}
-                style={{ padding: 20 }}
-                size="large"
-              />
-            ) : (
-                <ScrollView>
-                  {alert ? (
-                    <Text style={styles.cardConfirmationText}>
-                      <FontAwesome name='exclamation-triangle' size={12} color="#e74c3c" />
-                      {alert}
-                    </Text>
-                  ) : null}
+            <KeyboardAvoidingView
+              behavior="padding"
+              style={styles.container}
+              keyboardVerticalOffset={80}
+            >
 
-                  {move.data.who ? (
-                    <ExpandableCard
-                      title="Who"
-                      icon="user"
-                      info={move.data.who.name != "" ? move.data.who.name : ""}
+              <ScrollView>
+                {alert ? (
+                  <Text style={styles.cardConfirmationText}>
+                    <FontAwesome name='exclamation-triangle' size={12} color="#e74c3c" />
+                    {alert}
+                  </Text>
+                ) : null}
+
+                {move.data.who ? (
+                  <ExpandableCard
+                    title="Who"
+                    icon="user"
+                    info={move.data.who.name != "" ? move.data.who.name : ""}
+                    move={move.data.move}
+                  >
+                    <WhoSection who={move.data.who} />
+                    {this.renderAlerts(move.data.who.move_type_alert, move.data.who.move_type_alert_importance)}
+                    {this.renderAlerts(move.data.who.move_source_alert, move.data.who.move_source_alert_importance)}
+                  </ExpandableCard>
+                ) : null}
+
+                {move.data.what ? (
+                  <ExpandableCard
+                    title="What"
+                    icon="suitcase"
+                    info={
+                      (move.data.what.cargo_type != ""
+                        ? move.data.what.cargo_type
+                        : "") +
+                      (move.data.what.descriptor != ""
+                        ? " | " + move.data.what.descriptor
+                        : "")
+                    }
+                    move={move.data.move}
+                  >
+                    <WhatSection what={move.data.what} />
+                    {this.renderAlerts(move.data.what.cargo_alert_id, move.data.what.cargo_alert_importance)}
+                  </ExpandableCard>
+                ) : null}
+
+                {move.data.where ? (
+                  <ExpandableCard
+                    title="Where"
+                    icon="location-arrow"
+                    info={
+                      (move.data.where.location_from.length > 0 && move.data.where.location_from[0].locale != ""
+                        ? move.data.where.location_from[0].locale
+                        : "") +
+                      (move.data.where.location_to.length > 0 && move.data.where.location_to[0].locale != ""
+                        ? " | " + move.data.where.location_to[0].locale
+                        : "")
+                    }
+                    move={move.data.move}
+                  >
+                    <WhereSection where={move.data.where} />
+                    {move.data.where.location_from.map((where) => (
+                      this.renderAlerts(where.access_alert_id, where.access_alert_importance)
+                    ))}
+                    {move.data.where.location_to.map((where) => (
+                      this.renderAlerts(where.access_alert_id, where.access_alert_importance)
+                    ))}
+                  </ExpandableCard>
+                ) : null}
+
+                {move.data.when ? (
+                  <ExpandableCard
+                    title="When"
+                    icon="clock-o"
+                    info={
+                      move.data.when.details.estimation_time != ""
+                        ? "Est: " + move.data.when.details.estimation_time
+                        : ""
+                    }
+                    move={move.data.move}
+                  >
+                    <WhenSection when={move.data.when} />
+                    {this.renderAlerts(move.data.when.details.time_alert_id, move.data.when.details.time_alert_importance)}
+                  </ExpandableCard>
+                ) : null}
+
+                {move.data.how ? (
+                  <ExpandableCard
+                    title="How"
+                    icon="truck"
+                    info={
+                      (move.data.how.truck.truck.description != ""
+                        ? move.data.how.truck.truck.description
+                        : "") +
+                      (move.data.how.truck.user
+                        ? " | " + move.data.how.truck.user.name
+                        : "")
+                    }
+                    move={move.data.move}
+                  >
+                    <HowSection how={move.data.how} />
+                    {this.renderAlerts(move.data.how.truck.equipment_alert_id, move.data.how.equipment_alert_importance)}
+                  </ExpandableCard>
+                ) : null}
+
+                {move.data.money && permissions && permissions.includes('view_how_much') ? (
+                  <ExpandableCard
+                    title={"Money"}
+                    icon="dollar"
+                    info={"Balance Due: $" + balanceDue}
+                    move={move.data.move}
+                  >
+                    <MoneySection
+                      money={move.data.money}
                       move={move.data.move}
-                    >
-                      <WhoSection who={move.data.who} />
-                      {this.renderAlerts(move.data.who.move_type_alert, move.data.who.move_type_alert_importance)}
-                      {this.renderAlerts(move.data.who.move_source_alert, move.data.who.move_source_alert_importance)}
-                    </ExpandableCard>
-                  ) : null}
+                      where={move.data.where}
+                      provinceTaxes={move.data.province_taxes}
+                      payment={move.data.payment}
+                      actionName={actionName}
+                      isComplete={isComplete}
+                      totalTaxes={totalTaxes}
+                      totalCost={totalCost}
+                      balanceDue={balanceDue}
+                      handleActionButton={this.handleActionButton.bind(this)}
+                      onChangeTextHandler={this.onChangeTextHandler.bind(this)}
+                      updatePaymentType={updatePaymentType}
+                      updatePaymentAmount={updatePaymentAmount}
+                      updateCostsSelected={updateCostsSelected}
+                    />
+                  </ExpandableCard>
+                ) : null}
 
-                  {move.data.what ? (
-                    <ExpandableCard
-                      title="What"
-                      icon="suitcase"
-                      info={
-                        (move.data.what.cargo_type != ""
-                          ? move.data.what.cargo_type
-                          : "") +
-                        (move.data.what.descriptor != ""
-                          ? " | " + move.data.what.descriptor
-                          : "")
-                      }
-                      move={move.data.move}
-                    >
-                      <WhatSection what={move.data.what} />
-                      {this.renderAlerts(move.data.what.cargo_alert_id, move.data.what.cargo_alert_importance)}
-                    </ExpandableCard>
-                  ) : null}
+                {/*Empty space to prevent overlap FAB button with the last card*/}
+                <View style={{ height: 100 }} />
+              </ScrollView>
+            </KeyboardAvoidingView>
 
-                  {move.data.where ? (
-                    <ExpandableCard
-                      title="Where"
-                      icon="location-arrow"
-                      info={
-                        (move.data.where.location_from.length > 0 && move.data.where.location_from[0].locale != ""
-                          ? move.data.where.location_from[0].locale
-                          : "") +
-                        (move.data.where.location_to.length > 0 && move.data.where.location_to[0].locale != ""
-                          ? " | " + move.data.where.location_to[0].locale
-                          : "")
-                      }
-                      move={move.data.move}
-                    >
-                      <WhereSection where={move.data.where} />
-                      {move.data.where.location_from.map((where) => (
-                        this.renderAlerts(where.access_alert_id, where.access_alert_importance)
-                      ))}
-                      {move.data.where.location_to.map((where) => (
-                        this.renderAlerts(where.access_alert_id, where.access_alert_importance)
-                      ))}
-                    </ExpandableCard>
-                  ) : null}
+            {!move.isFetching &&
+              (actionName === "start" || actionName === "stop") ? (
+                <FabTimePicker
+                  type={actionName}
+                  backgroundColor={actionColor}
+                  icon={actionIcon}
+                  handleActionButton={this.handleActionButton.bind(this)}
+                />
+              ) : null}
 
-                  {move.data.when ? (
-                    <ExpandableCard
-                      title="When"
-                      icon="clock-o"
-                      info={
-                        move.data.when.details.estimation_time != ""
-                          ? "Est: " + move.data.when.details.estimation_time
-                          : ""
-                      }
-                      move={move.data.move}
-                    >
-                      <WhenSection when={move.data.when} />
-                      {this.renderAlerts(move.data.when.details.time_alert_id, move.data.when.details.time_alert_importance)}
-                    </ExpandableCard>
-                  ) : null}
+            {!move.isFetching &&
+              (!isComplete &&
+                (move.data.sub_stage !== "Payment" &&
+                  move.data.sub_stage !== "Post" &&
+                  actionName !== "start" &&
+                  actionName !== "stop")) ? (
+                <Fab
+                  active={false}
+                  direction="up"
+                  containerStyle={{}}
+                  style={{ backgroundColor: actionColor }}
+                  position="bottomRight"
+                  onPress={this.handleActionButton.bind(this, actionName)}
+                >
+                  <FontAwesome name={actionIcon} />
+                </Fab>
+              ) : null}
 
-                  {move.data.how ? (
-                    <ExpandableCard
-                      title="How"
-                      icon="truck"
-                      info={
-                        (move.data.how.truck.truck.description != ""
-                          ? move.data.how.truck.truck.description
-                          : "") +
-                        (move.data.how.truck.user
-                          ? " | " + move.data.how.truck.user.name
-                          : "")
-                      }
-                      move={move.data.move}
-                    >
-                      <HowSection how={move.data.how} />
-                      {this.renderAlerts(move.data.how.truck.equipment_alert_id, move.data.how.equipment_alert_importance)}
-                    </ExpandableCard>
-                  ) : null}
-
-                  {move.data.money && permissions && permissions.includes('view_how_much') ? (
-                    <ExpandableCard
-                      title={"Money"}
-                      icon="dollar"
-                      info={"Balance Due: $" + balanceDue}
-                      move={move.data.move}
-                    >
-                      <MoneySection
-                        money={move.data.money}
-                        move={move.data.move}
-                        where={move.data.where}
-                        provinceTaxes={move.data.province_taxes}
-                        payment={move.data.payment}
-                        actionName={actionName}
-                        isComplete={isComplete}
-                        totalTaxes={totalTaxes}
-                        totalCost={totalCost}
-                        balanceDue={balanceDue}
-                        handleActionButton={this.handleActionButton.bind(this)}
-                        onChangeTextHandler={this.onChangeTextHandler.bind(this)}
-                        updatePaymentType={updatePaymentType}
-                        updatePaymentAmount={updatePaymentAmount}
-                        updateCostsSelected={updateCostsSelected}
-                      />
-                    </ExpandableCard>
-                  ) : null}
-
-                  {/*Empty space to prevent overlap FAB button with the last card*/}
-                  <View style={{ height: 100 }} />
-                </ScrollView>
-              )}
-          </KeyboardAvoidingView>
-
-          {!move.isFetching &&
-            (actionName === "start" || actionName === "stop") ? (
-              <FabTimePicker
-                type={actionName}
-                backgroundColor={actionColor}
-                icon={actionIcon}
-                handleActionButton={this.handleActionButton.bind(this)}
-              />
-            ) : null}
-
-          {!move.isFetching &&
-            (!isComplete &&
-              (move.data.sub_stage !== "Payment" &&
-                move.data.sub_stage !== "Post" &&
-                actionName !== "start" &&
-                actionName !== "stop")) ? (
-              <Fab
-                active={false}
-                direction="up"
-                containerStyle={{}}
-                style={{ backgroundColor: actionColor }}
-                position="bottomRight"
-                onPress={this.handleActionButton.bind(this, actionName)}
-              >
-                <FontAwesome name={actionIcon} />
-              </Fab>
-            ) : null}
-
-          <Spinner
-            visible={move.updating}
-            textContent={"Updating costs..."}
-            textStyle={styles.spinnerTextStyle}
-          />
-          {!move.isFetching && (
-            <Modal isVisible={this.state.isCompleteMoveModal} style={styles.modal}
-              onBackButtonPress={() => this.toggleCompleteModal()} propagateSwipe>
-              {this.renderCompleteMoveModal()}
-            </Modal>
-          )}
+            <Spinner
+              visible={move.updating}
+              textContent={"Updating costs..."}
+              textStyle={styles.spinnerTextStyle}
+            />
+            {!move.isFetching && (
+              <Modal isVisible={this.state.isCompleteMoveModal} style={styles.modal}
+                onBackButtonPress={() => this.toggleCompleteModal()} propagateSwipe>
+                {this.renderCompleteMoveModal()}
+              </Modal>
+            )}
+          </Content>
         </Container>
       </Root>
     );
@@ -1847,19 +1853,21 @@ MoveDetailScreen.navigationOptions = ({ navigation }) => {
     headerStyle: {
       backgroundColor: navigation.getParam("color")
     },
-    headerRight: (
-      <Text style={{ color: '#fff', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
-    ),
     // headerRight: (
-    //   <Button transparent
-    //     onPress={() => navigation.navigate('Chat', {
-    //       color: navigation.getParam("color"),
-    //     })}>
-    //     <Icon
-    //       name="md-chatbubbles"
-    //       style={{ color: 'white', fontSize: 26, marginTop: 15 }}
-    //     />
-    // </Button>
+    //   <Text style={{ color: '#fff', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
+    //   <Icon
     // ),
+    headerRight: (
+      <View>
+        <Text style={{ color: '#fff', fontSize: 10, marginTop: 5, marginRight: 5, marginBottom: 0, alignSelf: 'flex-end' }}>{app.expo.version}</Text>
+        <Button transparent
+          onPress={() => navigation.state.params.getMoveDetails(navigation.getParam('id'))}>
+          <Icon
+            name="refresh"
+            style={{ color: 'white', fontSize: 26, marginBottom: 12 }}
+          />
+        </Button>
+      </View>
+    ),
   };
 };
