@@ -2,12 +2,11 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text } from 'native-base';
 
-export const Travel = props => (
+export const HoursMove = props => (
     <View
         style={styles.container}
     >
-        <Text style={styles.label}>Travel: {props.travelHours} hr</Text>
-        <Text style={styles.label}>Hours: {props.totalHours} hr</Text>
+        <Text style={styles.label}>Travel: {props.data.travel} hr</Text>
     </View>
 );
 
@@ -23,4 +22,4 @@ var styles = StyleSheet.create({
     }
 });
 
-export default Travel;
+export default HoursMove;

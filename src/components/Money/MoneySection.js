@@ -6,12 +6,7 @@ import {
   Text,
   ListItem,
   CheckBox,
-  Radio,
   Body,
-  Left,
-  Right,
-  Item,
-  Input
 } from "native-base";
 import MoveCost from "./MoveCost";
 import Ferries from "./Ferries";
@@ -24,7 +19,7 @@ import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
-import Travel from './Travel';
+import HoursMove from './HoursMove';
 import ButtonTimePicker from "../ButtonTimePicker";
 import Modal from "react-native-modal";
 import {
@@ -449,14 +444,13 @@ export default class MoneySection extends React.Component {
           />
         </View>
 
-        {/* Move Travel time */}
+        {/* Total hours in move cost including travel and break time */}
         {move &&
           money &&
           money.move_cost.travel != '' &&
           money.move_cost.travel != 0 ? (
-            <Travel
-              travelHours={money.move_cost.travel}
-              totalHours={money.move_cost.hours} />
+            <HoursMove
+              data={money.move_cost} />
           ) : null}
 
         {/*Discount 1 section*/}

@@ -1333,11 +1333,12 @@ export default class MoveDetailScreen extends React.Component {
             <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
           </Button>
           <Button
-            style={[styles.modalBtn]}
             // style={{ height: 40, width: 150, justifyContent: 'center' }}
+            style={!this.state.paymentTypeSelected || !this.state.receiverSelected ? styles.modalBtnDisabled : styles.modalBtn}
+            disabled={!this.state.paymentTypeSelected || !this.state.receiverSelected}
             onPress={this.acceptCompleteModal.bind(this)}
           >
-            <Text>accept</Text>
+            <Text style={!this.state.paymentTypeSelected || !this.state.receiverSelected ? styles.modalBtnTextDisabled : styles.modalBtnText}>accept</Text>
           </Button>
         </View>
       )}
