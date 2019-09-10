@@ -83,6 +83,12 @@ export default class MoveDetailScreen extends React.Component {
     }
   }
 
+  componentWillUnmount() {
+    // Refresh previous screen (Moves, past or future)
+    console.log(this.props.navigation)
+    this.props.navigation.state.params.refresh()
+  }
+
   componentWillReceiveProps(nextProps) {
     console.log("NEX PROPS", nextProps)
     if (
@@ -1855,6 +1861,11 @@ MoveDetailScreen.navigationOptions = ({ navigation }) => {
     headerStyle: {
       backgroundColor: navigation.getParam("color")
     },
+    // headerLeft: (to
+    //   <Button transparent>
+    //     <Icon style={{ marginLeft: 15, marginTop: 10, color: 'white' }} onPress={() => { navigation.navigate('Moves') }} name={'md-arrow-back'} />
+    //   </Button>
+    // ),
     // headerRight: (
     //   <Text style={{ color: '#fff', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
     //   <Icon

@@ -37,6 +37,7 @@ export default class MovesScreen extends React.Component {
   }
 
   async componentDidMount() {
+    console.log("COMPONENT DID MOUNT")
     const { navigate } = this.props.navigation;
     // Fetch moves from action, dispatching Actions
     this.props.fetchMyMoves(navigate);
@@ -104,7 +105,7 @@ export default class MovesScreen extends React.Component {
   render() {
     const { navigate } = this.props.navigation;
     return (
-      <Container style={{backgroundColor: "#fff"}}>
+      <Container style={{ backgroundColor: "#fff" }}>
         <Content
           padder
           refreshControl={(
@@ -130,14 +131,14 @@ export default class MovesScreen extends React.Component {
             && this.props.moves.data.length > 0
             && this.state.fontLoaded
             && this.props.moves.data.map((move, idx) => (
-              <View key={move.id} 
-              style={{
-                borderColor: '#ccc', 
-                borderRadius: 8, 
-                borderWidth: 1, 
-                marginBottom: 16, 
-                overflow: 'hidden'
-              }}>
+              <View key={move.id}
+                style={{
+                  borderColor: '#ccc',
+                  borderRadius: 8,
+                  borderWidth: 1,
+                  marginBottom: 16,
+                  overflow: 'hidden'
+                }}>
                 {this.renderTodayDivider(idx)}
                 <TouchableOpacity
                   onPress={() => this.props.navigation.navigate('MoveDetail', {
@@ -155,25 +156,26 @@ export default class MovesScreen extends React.Component {
                     invoiceSent: move.invoice_sent,
                     invoiceAccepted: move.invoice_accepted,
                     payment: move.payment,
+                    refresh: () => this.props.fetchMyMoves(navigate)
                   })
                   }
                 >
                   {/* TODO: Set styles inside styles.cardList */}
-                  <Card pointerEvents="none" button 
-                  style={{ 
-                    backgroundColor: 'transparent',
-                    borderWidth: 0,
-                    marginTop: 0,
-                    marginBottom: 0,
-                    marginLeft: 0,
-                    marginRight: 0,
-                    borderColor: 'transparent',
-                    shadowColor: null,
-                    shadowOffset: null,
-                    shadowOpacity: null,
-                    shadowRadius: null,
-                    elevation: null
-                     }}>
+                  <Card pointerEvents="none" button
+                    style={{
+                      backgroundColor: 'transparent',
+                      borderWidth: 0,
+                      marginTop: 0,
+                      marginBottom: 0,
+                      marginLeft: 0,
+                      marginRight: 0,
+                      borderColor: 'transparent',
+                      shadowColor: null,
+                      shadowOffset: null,
+                      shadowOpacity: null,
+                      shadowRadius: null,
+                      elevation: null
+                    }}>
                     <CardItem
                       header
                       style={[Platform.OS === 'ios' ? styles.cardItemIOS : styles.cardItemAndroid, { backgroundColor: move.color, }]}
@@ -198,7 +200,7 @@ export default class MovesScreen extends React.Component {
                       <Body>
                         {move.unconfirmed ? (
                           <Text style={styles.cardConfirmationText}>
-                            <FontAwesome name= 'exclamation-triangle' size={12} color="#e74c3c" />
+                            <FontAwesome name='exclamation-triangle' size={12} color="#e74c3c" />
 
                             {` Unconfirmed by ${move.unconfirmed}`}
                             {' '}
@@ -351,19 +353,19 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
   headerLeft: (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Button transparent onPress={() => navigation.openDrawer()}>
-        <Icon name="md-menu" size={26 }style={{ color: 'gray' }} />
+        <Icon name="md-menu" size={26} style={{ color: 'gray' }} />
       </Button>
     </View>
   ),
   headerRight: (
-    <Text style= {{color: '#ccc', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start'}}>{app.expo.version}</Text>
+    <Text style={{ color: '#ccc', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
     //<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      //<Button transparent>
-        //<Icon
-          //name="ios-notifications-outline"
-          // style={{ color: 'gray', fontSize: 26 }}
-        ///>
-      //</Button>
+    //<Button transparent>
+    //<Icon
+    //name="ios-notifications-outline"
+    // style={{ color: 'gray', fontSize: 26 }}
+    ///>
+    //</Button>
     //</View>
   ),
 });
