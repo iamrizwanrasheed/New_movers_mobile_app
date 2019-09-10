@@ -1344,7 +1344,7 @@ export default class MoveDetailScreen extends React.Component {
             disabled={!this.state.paymentTypeSelected || !this.state.receiverSelected}
             onPress={this.acceptCompleteModal.bind(this)}
           >
-            <Text style={!this.state.paymentTypeSelected || !this.state.receiverSelected ? styles.modalBtnTextDisabled : styles.modalBtnText}>accept</Text>
+            <Text style={!this.state.paymentTypeSelected || !this.state.receiverSelected ? styles.modalBtnTextDisabled : styles.modalBtnText}>Accept</Text>
           </Button>
         </View>
       )}
@@ -1597,7 +1597,8 @@ var styles = StyleSheet.create({
     borderRadius: 200,
     marginLeft: 16,
     marginRight: 16,
-    backgroundColor: '#f8f8f8'
+    backgroundColor: '#f8f8f8',
+    elevation: 0
   },
   modalBtnSecondary: {
     backgroundColor: "#eeeeee",
