@@ -1536,16 +1536,18 @@ export default class MoveDetailScreen extends React.Component {
                   move.data.sub_stage !== "Post" &&
                   actionName !== "start" &&
                   actionName !== "stop")) ? (
-                <Fab
-                  active={false}
-                  direction="up"
-                  containerStyle={{}}
-                  style={{ backgroundColor: actionColor }}
-                  position="bottomRight"
-                  onPress={this.handleActionButton.bind(this, actionName)}
-                >
-                  <FontAwesome name={actionIcon} />
-                </Fab>
+                <View>
+                  <Fab
+                    active={false}
+                    direction="up"
+                    containerStyle={{}}
+                    style={{ backgroundColor: actionColor }}
+                    position="bottomRight"
+                    onPress={this.handleActionButton.bind(this, actionName)}
+                  >
+                    <FontAwesome name={actionIcon} />
+                  </Fab>
+                </View>
               ) : null}
 
             <Spinner
