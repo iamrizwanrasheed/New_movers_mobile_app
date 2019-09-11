@@ -1873,12 +1873,11 @@ MoveDetailScreen.navigationOptions = ({ navigation }) => {
     // ),
     headerRight: (
       <View>
-        <Text style={{ color: '#fff', fontSize: 10, marginTop: 5, marginRight: 5, marginBottom: 0, alignSelf: 'flex-end' }}>{app.expo.version}</Text>
         <Button transparent
           onPress={() => navigation.state.params.getMoveDetails(navigation.getParam('id'))}>
           <Icon
-            name="refresh"
-            style={{ color: 'white', fontSize: 26, marginBottom: 12 }}
+            name="ios-refresh"
+            style={{ color: 'white', fontSize: 20 }}
           />
         </Button>
       </View>
