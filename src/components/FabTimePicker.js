@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Fab } from "native-base";
+import { FontAwesome } from "@expo/vector-icons";
 import DateTimePicker from "react-native-modal-datetime-picker";
-import { Ionicons, FontAwesome } from "@expo/vector-icons";
 
 export default class FabTimePicker extends React.Component {
   constructor(props) {
@@ -45,6 +45,7 @@ export default class FabTimePicker extends React.Component {
         </Fab>
         <DateTimePicker
           mode="time"
+          date={new Date()}
           is24Hour={false}
           isVisible={timePickerVisible}
           onConfirm={this._handleDatePicked.bind(this, type)}
