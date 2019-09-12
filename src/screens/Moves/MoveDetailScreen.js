@@ -11,9 +11,9 @@ import {
   ScrollView,
   Dimensions,
   KeyboardAvoidingView,
-  ActivityIndicator,
   AsyncStorage,
-  RefreshControl
+  RefreshControl,
+  TouchableOpacity
 } from "react-native";
 import {
   Root,
@@ -29,7 +29,6 @@ import {
   ListItem,
   Left,
   Right,
-  Radio,
   Toast,
   Icon
 } from "native-base";
@@ -1262,20 +1261,16 @@ export default class MoveDetailScreen extends React.Component {
         </Item>
 
         <Text style={styles.title}>Received By</Text>
-        {/* <ListItem onPress={() => this.setState({ receiverSelected: 'Driver' })}>
-          <Left>
-            <Text>Driver</Text>
-          </Left>
-          <Right>
-            <Radio selected={this.state.receiverSelected === 'Driver'} />
-          </Right>
-        </ListItem> */}
         <ListItem onPress={() => this.setState({ receiverSelected: 'Truck' })}>
           <Left>
             <Text>Truck</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.receiverSelected === 'Truck'} />
+            <TouchableOpacity
+              style={styles.circle} // we set our value state to key
+            >
+              {this.state.receiverSelected === 'Truck' && (<View style={styles.checkedCircle} />)}
+            </TouchableOpacity>
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ receiverSelected: 'Company' })}>
@@ -1283,7 +1278,11 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Company</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.receiverSelected === 'Company'} />
+            <TouchableOpacity
+              style={styles.circle} // we set our value state to key
+            >
+              {this.state.receiverSelected === 'Company' && (<View style={styles.checkedCircle} />)}
+            </TouchableOpacity>
           </Right>
         </ListItem>
 
@@ -1293,7 +1292,11 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Cash</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Cash'} />
+            <TouchableOpacity
+              style={styles.circle} // we set our value state to key
+            >
+              {this.state.paymentTypeSelected === 'Cash' && (<View style={styles.checkedCircle} />)}
+            </TouchableOpacity>
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Credit' })}>
@@ -1301,7 +1304,11 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Credit</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Credit'} />
+            <TouchableOpacity
+              style={styles.circle} // we set our value state to key
+            >
+              {this.state.paymentTypeSelected === 'Credit' && (<View style={styles.checkedCircle} />)}
+            </TouchableOpacity>
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Debit' })}>
@@ -1309,7 +1316,11 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Debit</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Debit'} />
+            <TouchableOpacity
+              style={styles.circle} // we set our value state to key
+            >
+              {this.state.paymentTypeSelected === 'Debit' && (<View style={styles.checkedCircle} />)}
+            </TouchableOpacity>
           </Right>
         </ListItem>
         <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Interac' })}>
@@ -1317,7 +1328,11 @@ export default class MoveDetailScreen extends React.Component {
             <Text>Interac</Text>
           </Left>
           <Right>
-            <Radio style={styles.modifiedRadio} selected={this.state.paymentTypeSelected === 'Interac'} />
+            <TouchableOpacity
+              style={styles.circle} // we set our value state to key
+            >
+              {this.state.paymentTypeSelected === 'Interac' && (<View style={styles.checkedCircle} />)}
+            </TouchableOpacity>
           </Right>
         </ListItem>
       </ScrollView>
@@ -1852,7 +1867,22 @@ var styles = StyleSheet.create({
   },
   spinnerTextStyle: {
     color: "#FFF"
-  }
+  },
+  circle: {
+    height: 20,
+    width: 20,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkedCircle: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: '#4285f4',
+  },
 });
 
 MoveDetailScreen.navigationOptions = ({ navigation }) => {
