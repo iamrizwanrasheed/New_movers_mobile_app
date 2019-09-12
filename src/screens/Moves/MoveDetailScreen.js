@@ -1520,35 +1520,6 @@ export default class MoveDetailScreen extends React.Component {
               </ScrollView>
             </KeyboardAvoidingView>
 
-            {!move.isFetching &&
-              (actionName === "start" || actionName === "stop") ? (
-                <FabTimePicker
-                  type={actionName}
-                  backgroundColor={actionColor}
-                  icon={actionIcon}
-                  handleActionButton={this.handleActionButton.bind(this)}
-                />
-              ) : null}
-
-            {!move.isFetching &&
-              (!isComplete &&
-                (move.data.sub_stage !== "Payment" &&
-                  move.data.sub_stage !== "Post" &&
-                  actionName !== "start" &&
-                  actionName !== "stop")) ? (
-                <View>
-                  <Fab
-                    active={false}
-                    direction="up"
-                    containerStyle={{}}
-                    style={{ backgroundColor: actionColor }}
-                    position="bottomRight"
-                    onPress={this.handleActionButton.bind(this, actionName)}
-                  >
-                    <FontAwesome name={actionIcon} />
-                  </Fab>
-                </View>
-              ) : null}
 
             <Spinner
               visible={move.updating}
@@ -1563,6 +1534,36 @@ export default class MoveDetailScreen extends React.Component {
             )}
           </Content>
         </Container>
+        {!move.isFetching &&
+          (actionName === "start" || actionName === "stop") ? (
+            <FabTimePicker
+              type={actionName}
+              backgroundColor={actionColor}
+              icon={actionIcon}
+              handleActionButton={this.handleActionButton.bind(this)}
+            />
+          ) : null}
+
+        {!move.isFetching &&
+          (!isComplete &&
+            (move.data.sub_stage !== "Payment" &&
+              move.data.sub_stage !== "Post" &&
+              actionName !== "start" &&
+              actionName !== "stop")) ? (
+            <View>
+              <Fab
+                active={false}
+                direction="up"
+                containerStyle={{}}
+                style={{ backgroundColor: actionColor }}
+                position="bottomRight"
+                onPress={this.handleActionButton.bind(this, actionName)}
+              >
+                <FontAwesome name={actionIcon} />
+              </Fab>
+            </View>
+          ) : null}
+
       </Root>
     );
   };
