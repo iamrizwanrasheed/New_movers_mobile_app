@@ -19,6 +19,7 @@ import {
   TouchableOpacity,
   RefreshControl,
   Platform,
+  StatusBar,
   AsyncStorage
 } from 'react-native';
 import {
@@ -106,6 +107,7 @@ export default class MovesScreen extends React.Component {
     const { navigate } = this.props.navigation;
     return (
       <Container style={{ backgroundColor: "#fff" }}>
+        <StatusBar barStyle="default" />
         <Content
           padder
           refreshControl={(
