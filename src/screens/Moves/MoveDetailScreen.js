@@ -1155,10 +1155,10 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setSendInvoiceStage(this.props.move.data.move.id, true);
         break;
       case "complete":
-        console.log("onpress ok complete", this.props.move.data.move.balance_due);
-        balanceDue = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.state.paymentAmount)
-        console.log("Balance due", balanceDue)
-        this.props.updatePaymentAmount(this.props.move.data.move.id, this.props.move.data.money.move_cost.id, this.state.paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
+        let totalCost = parseFloat(this.props.move.data.move.total_cost || 0)
+        let paymentAmount = parseFloat(this.state.paymentAmount || 0)
+        balanceDue = totalCost - paymentAmount
+        this.props.updatePaymentAmount(this.props.move.data.move.id, this.props.move.data.money.move_cost.id, paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
         if (balanceDue <= 0) {
           this.props.setCompleteStage(this.props.move.data.move.id);
         }
