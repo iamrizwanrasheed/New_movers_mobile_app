@@ -1,61 +1,84 @@
 import React from 'react';
-import { View } from 'native-base';
-import { Platform } from 'react-native';
-import KeyboardSpacer from 'react-native-keyboard-spacer';
-import { GiftedChat } from 'react-native-gifted-chat';
+import Expo from 'expo';
+import {Body, Button, Text, View} from "native-base";
+import {
+    Container,
+    Icon,
+    Content,
+    Card,
+    CardItem,
+} from 'native-base';
+import {
+    StyleSheet,
+    Image,
+    TouchableOpacity,
+    RefreshControl,
+    Platform,
+    StatusBar,
+    AsyncStorage
+} from 'react-native';
+import {
+    getFormattedDate,
+    getCommaSeparatedValues,
+} from '../../utils/helperFunction';
 
-export default class ChatScreen extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      messages: [],
-    };
-  }
+let app = require('../../../app.json');
 
-  componentWillMount() {
-    this.setState({
-      messages: [
-        {
-          _id: 1,
-          text: 'Hello developer',
-          createdAt: new Date(),
-          user: {
-            _id: 2,
-            name: 'React Native',
-            avatar: 'https://placeimg.com/140/140/any',
-          },
-        },
-      ],
-    });
-  }
+export default class StatementScreen extends React.Component {
+    constructor() {
+        super();
+        this.state = {};
+    }
 
-  onSend(messages = []) {
-    this.setState(previousState => ({
-      // messages: GiftedChat.append(previousState.messages, [{ ...messages[0], sent: true, image: 'https://i.ytimg.com/vi/EK_glgkT42g/hqdefault.jpg' }]),
-      messages: GiftedChat.append(previousState.messages, messages),
-    }));
-  }
 
-  render() {
-    return (
-      <View style={{ flex: 1 }}>
-        <GiftedChat
-          messages={this.state.messages}
-          onSend={messages => this.onSend(messages)}
-          user={{
-            _id: 1,
-          }}
-        />
-        {Platform.OS === 'android' ? <KeyboardSpacer /> : null }
-      </View>
-    );
-  }
+    render() {
+        const {navigate} = this.props.navigation;
+        return (
+            <Container style={{ backgroundColor: "#fff" }}>
+                <StatusBar barStyle="default" />
+                <Content padder>
+
+
+
+
+
+
+
+                </Content>
+            </Container>
+
+
+        )
+    }
+
+
 }
 
-ChatScreen.navigationOptions = ({ navigation }) => ({
-  title: 'Chat',
-  headerTintColor: '#fff',
-  headerStyle: {
-    backgroundColor: navigation.getParam('color'),
-  },
+
+
+StatementScreen.navigationOptions = ({ navigation }) => ({
+    headerTitle: (
+        <Body>
+                <Text
+                    style={{
+                        fontSize: 20,
+                        color: 'gray',
+                        fontWeight: 'bold',
+                        marginLeft: 10,
+                        alignSelf: 'flex-start',
+                    }}
+                >
+                    Statement
+                </Text>
+        </Body>),
+    headerLeft: (
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <Button transparent onPress={() => navigation.openDrawer()}>
+                <Icon name="md-menu" size={26} style={{ color: 'gray' }} />
+            </Button>
+        </View>
+    ),
+    headerRight: (
+        <Text style={{ color: '#ccc', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
+    ),
 });

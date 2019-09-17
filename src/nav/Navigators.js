@@ -6,6 +6,7 @@ import {
 import MovesContainer from '../containers/Moves/MovesContainer';
 import PastMovesContainer from '../containers/Moves/PastMovesContainer';
 import MoveDetailContainer from '../containers/Moves/MoveDetailContainer';
+import StatementContainer from '../containers/Statement/StatementContainer';
 import ChatContainer from '../containers/Moves/ChatContainer';
 import LoginCompanyScreen from '../screens/Auth/LoginCompanyScreen';
 import LoginContainer from '../containers/Auth/LoginContainer';
@@ -33,6 +34,17 @@ const PastMovesStack = createStackNavigator(
   },
 );
 
+const StatementStack = createStackNavigator(
+    {
+        Statement: { screen: StatementContainer },
+        MoveDetail: { screen: MoveDetailContainer },
+        Chat: { screen: ChatContainer },
+    },
+    {
+        initialRouteName: 'Statement',
+    },
+);
+
 export const LoginStack = createStackNavigator(
   {
     Login: { screen: LoginContainer },
@@ -47,6 +59,7 @@ export const LoggedInRouter = createDrawerNavigator(
   {
     Moves: { screen: MovesStack },
     PastMoves: { screen: PastMovesStack },
+    Statement: { screen: StatementStack },
     Login: { screen: LoginStack },
   },
   {
@@ -59,6 +72,7 @@ export const LoggedOutRouter = createStackNavigator(
     LoginStack: { screen: LoginStack },
     Moves: { screen: LoggedInRouter },
     PastMoves: { screen: LoggedInRouter },
+    Statement: { screen: LoggedInRouter },
   },
   {
     headerMode: 'none',

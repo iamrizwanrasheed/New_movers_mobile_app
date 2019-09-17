@@ -4,7 +4,7 @@ import StatementScreen from '../../screens/Statement/StatementScreen';
 const mapStateToProps = state => ({ moves: state.moves });
 
 const StatementContainer = connect(
-  mapStateToProps,
+    mapStateToProps,
 )(StatementScreen);
 
 export default StatementContainer;
