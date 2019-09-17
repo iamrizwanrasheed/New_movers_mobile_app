@@ -23,7 +23,7 @@ const routes = [
   {
     route: 'Statement',
     title: 'Statement',
-    icon: 'dollar-sign',
+    icon: 'dollar',
     iconType: 'FontAwesome',
   },
   {
