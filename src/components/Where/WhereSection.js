@@ -29,29 +29,29 @@ export default class WhereSection extends React.Component {
     let destProvince;
 
     switch (type) {
-      case "from_to":
-        console.log("from_to");
-        srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
-        srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
-        srcCity = this.state.where.location_from.length > 0 && this.state.where.location_from[0].city;
+      // case "from_to":
+      //   console.log("from_to");
+      //   srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
+      //   srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
+      //   srcCity = this.state.where.location_from.length > 0 && this.state.where.location_from[0].city;
 
-        destNo = this.state.where.location_to.length > 0 && this.state.where.location_to[0].no;
-        destStreetNumber = this.state.where.location_to.length > 0 && this.state.where.location_to[0].street;
-        destCity = this.state.where.location_to.length > 0 && this.state.where.location_to[0].city;
-        if (
-          srcStreetNumber &&
-          srcCity &&
-          srcNo &&
-          destStreetNumber &&
-          destCity &&
-          destNo
-        ) {
-          console.log(`https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`)
-          Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
-          );
-        }
-        break;
+      //   destNo = this.state.where.location_to.length > 0 && this.state.where.location_to[0].no;
+      //   destStreetNumber = this.state.where.location_to.length > 0 && this.state.where.location_to[0].street;
+      //   destCity = this.state.where.location_to.length > 0 && this.state.where.location_to[0].city;
+      //   if (
+      //     srcStreetNumber &&
+      //     srcCity &&
+      //     srcNo &&
+      //     destStreetNumber &&
+      //     destCity &&
+      //     destNo
+      //   ) {
+      //     console.log(`https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`)
+      //     Linking.openURL(
+      //       `https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
+      //     );
+      //   }
+      //   break;
       case "start":
         srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
         srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
@@ -200,6 +200,7 @@ export default class WhereSection extends React.Component {
 
         {/*Google maps*/}
         <Text style={{ fontWeight: "bold", marginTop: 5 }}>Google maps</Text>
+
         <View
           style={{
             flexDirection: "row",
@@ -208,30 +209,18 @@ export default class WhereSection extends React.Component {
           }}
         >
           <Button
-            style={{
-              width: 95,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 100,
-              backgroundColor: "#4285f4"
-            }}
+            style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "start")}
           >
-            <Text style={{ fontSize: 8 }}>Start Address 1</Text>
+            <Text style={{ fontSize: 14, color: '#444' }}>Start Address 1</Text>
           </Button>
           <Button
-            style={{
-              width: 95,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 100,
-              backgroundColor: "#4285f4"
-            }}
+            style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "stop")}
           >
-            <Text style={{ fontSize: 8 }}>Stop Address 1</Text>
+            <Text style={{ fontSize: 14, color: '#444' }}>Stop Address 1</Text>
           </Button>
-          <Button
+          {/* <Button
             style={{
               width: 95,
               alignItems: "center",
@@ -242,7 +231,7 @@ export default class WhereSection extends React.Component {
             onPress={this.openMaps.bind(this, "from_to")}
           >
             <Text style={{ fontSize: 8 }}>Trip</Text>
-          </Button>
+          </Button> */}
         </View>
       </View>
     );
@@ -260,5 +249,18 @@ var styles = StyleSheet.create({
     textAlign: 'left',
     marginLeft: 8,
     fontSize: 14,
+  },
+  modalBtn: {
+    height: 48,
+    width: 170,
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#4285f4',
+    elevation: 0
+  },
+  modalBtnSecondary: {
+    backgroundColor: "#eeeeee",
   },
 });
