@@ -22,6 +22,7 @@ import {
     getFormattedDate,
     getCommaSeparatedValues,
 } from '../../utils/helperFunction';
+import StatementTable from '../../components/Statement/StatementTable'
 
 let app = require('../../../app.json');
 
@@ -48,6 +49,7 @@ export default class StatementScreen extends React.Component {
 
     render() {
         const {navigate} = this.props.navigation;
+        let {data} = this.state;
         return (
             <Container style={{backgroundColor: "#fff"}}>
                 <StatusBar barStyle="default"/>
@@ -58,7 +60,7 @@ export default class StatementScreen extends React.Component {
                                         onRefresh={() => this.props.fetchStatement(navigate)}/>
                     )}
                 >
-                    {/* TO DO : parse data from state to component */}
+                    {data && <StatementTable data={data} />}
 
                 </Content>
             </Container>
