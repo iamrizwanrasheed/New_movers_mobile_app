@@ -87,7 +87,7 @@ export const pastMoves = (token, company) => {
 };
 
 // API for gets statement records for specific token or user
-export const getStatement = (token, company) => {
+export const getStatement = (token, company, user_id) => {
   if (company === 'oomovers') {
     return fetch(`${API_OOMOVERS_URL}fill_table_statements_report.json`, {
       method: 'GET',
