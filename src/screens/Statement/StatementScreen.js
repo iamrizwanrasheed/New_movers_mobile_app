@@ -1,5 +1,6 @@
 import React from 'react';
 import Expo from 'expo';
+import * as Font from "expo-font";
 import {Body, Button, Text, View} from "native-base";
 import {
     Container,
@@ -27,58 +28,95 @@ let app = require('../../../app.json');
 export default class StatementScreen extends React.Component {
     constructor() {
         super();
-        this.state = {};
+        this.state = {
+            fontLoaded: false,
+        }
     }
 
+    async componentWillMount() {
+        await Font.loadAsync({
+            'roboto-regular': require('../../assets/fonts/Roboto-Regular.ttf'),
+            'roboto-bold': require('../../assets/fonts/Roboto-Bold.ttf'),
+        });
+        this.setState({fontLoaded: true});
+    }
+
+    async componentDidMount() {
+        const {navigate} = this.props.navigation;
+        this.props.fetchStatement(navigate);
+    }
 
     render() {
         const {navigate} = this.props.navigation;
         return (
-            <Container style={{ backgroundColor: "#fff" }}>
-                <StatusBar barStyle="default" />
-                <Content padder>
-
-
-
-
-
-
+            <Container style={{backgroundColor: "#fff"}}>
+                <StatusBar barStyle="default"/>
+                <Content
+                    padder
+                    refreshControl={(
+                        <RefreshControl refreshing={this.props.statement.isFetching}
+                                        onRefresh={() => this.props.fetchStatement(navigate)}/>
+                    )}
+                >
+                    {/* TO DO : parse data from state to component */}
 
                 </Content>
             </Container>
-
-
         )
     }
-
-
 }
 
+const styles = StyleSheet.create({
+    headerTitleBody: {
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    headerTitleBodyImage: {
+        width: 22,
+        height: 22,
+        alignSelf: 'center'
+    },
+    headerTitleBodyText: {
+        fontSize: 18,
+        color: 'gray',
+        marginLeft: 5,
+        alignSelf: 'center',
+    },
+    headerLeftContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    headerLeftContainerIcon: {
+        color: 'gray'
+    },
+    headerRightText: {
+        color: '#ccc',
+        fontSize: 12,
+        marginRight: 8,
+        marginTop: 4,
+        alignSelf: 'flex-start'
+    }
+});
 
 
-StatementScreen.navigationOptions = ({ navigation }) => ({
+StatementScreen.navigationOptions = ({navigation}) => ({
     headerTitle: (
-        <Body>
-                <Text
-                    style={{
-                        fontSize: 20,
-                        color: 'gray',
-                        fontWeight: 'bold',
-                        marginLeft: 10,
-                        alignSelf: 'flex-start',
-                    }}
-                >
-                    Statement
-                </Text>
-        </Body>),
+        <Body style={styles.headerTitleBody}>
+            <Image style={styles.headerTitleBodyImage} source={require("../../images/Icon.png")}/>
+            <Text style={styles.headerTitleBodyText}>Statement</Text>
+        </Body>
+    ),
     headerLeft: (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <View style={styles.headerLeftContainer}>
             <Button transparent onPress={() => navigation.openDrawer()}>
-                <Icon name="md-menu" size={26} style={{ color: 'gray' }} />
+                <Icon name="md-menu" size={26} style={styles.headerLeftContainerIcon}/>
             </Button>
         </View>
     ),
     headerRight: (
-        <Text style={{ color: '#ccc', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
+        <Text style={styles.headerRightText}>{app.expo.version}</Text>
     ),
 });

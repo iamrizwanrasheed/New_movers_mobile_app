@@ -86,6 +86,30 @@ export const pastMoves = (token, company) => {
   return Promise.reject('Invalid company');
 };
 
+// API for gets statement records for specific token or user
+export const getStatement = (token, company) => {
+  if (company === 'oomovers') {
+    return fetch(`${API_OOMOVERS_URL}fill_table_statements_report.json`, {
+      method: 'GET',
+      headers: getHeaders(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+  if (company == 'test1') {
+    return fetch(`${API_TEST1_URL}fill_table_statements_report.json`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test2') {
+    return fetch(`${API_TEST2_URL}fill_table_statements_report.json`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+  return Promise.reject('Invalid company');
+};
+
 // API for gets moves records for specific token and move
 export const movedetails = (token, company, id) => {
   if (company == 'oomovers') {
