@@ -56,6 +56,7 @@
     "react-native-modal": "^6.5.0",
     "react-native-modal-datetime-picker": "^6.0.0",
     "react-native-open-maps": "^0.3.2",
+    "react-native-week-view": "^0.0.8",
     "react-navigation": "^2.18.2",
     "react-redux": "^5.0.7",
     "react-timer-mixin": "^0.13.4",
