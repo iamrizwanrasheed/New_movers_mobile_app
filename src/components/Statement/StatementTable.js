@@ -110,7 +110,7 @@ export default class StatementTable extends React.Component {
                 <View style={styles.dataTopView}>
                     <View style={styles.blockSmall}>
                         <View style={styles.blockAlignment}>
-                            <Text style={styles.greyText} numberOfLines={1}>
+                            <Text style={styles.greyBoldText} numberOfLines={1}>
                                 {item.name || 'Name'}
                             </Text>
                             <Text style={styles.greyText} numberOfLines={1}>

@@ -27,7 +27,7 @@ import StatementTable from '../../components/Statement/StatementTable'
 let app = require('../../../app.json');
 const _data = [
     {
-        name: 'name',
+        name: 'Name',
         my_share: '00000.00',
         received: '00000.00',
         owed_to_me: '00000.00',
@@ -110,7 +110,7 @@ export default class StatementScreen extends React.Component {
         const {navigate} = this.props.navigation;
         let {data} = this.state;
         return (
-            <Container style={{backgroundColor: "#fff"}}>
+            <Container style={{backgroundColor: "#ffffff"}}>
                 <StatusBar barStyle="default"/>
                 <Content
                     refreshControl={(
