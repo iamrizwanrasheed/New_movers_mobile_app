@@ -1,0 +1,125 @@
+import React, { Component } from 'react';
+import {
+    StyleSheet,
+    Alert,
+    RefreshControl
+} from 'react-native';
+import { View, Container, Content } from 'native-base'
+import WeekView from 'react-native-week-view';
+
+export default class ScheduleScreen extends Component {
+    constructor(props) {
+        super(props)
+        this.state = {
+            events: []
+        }
+    }
+    selectedDate = new Date();
+
+    async componentDidMount() {
+        this.props.fetchMyMoves(this.props.navigation.navigate)
+    }
+
+    static getDerivedStateFromProps(props, state) {
+        let events = []
+        props.moves.data.forEach((move) => {
+            let estimationTimeSplitted = move.estimation_time.split(':')
+            let estimationTimeHours = estimationTimeSplitted[0]
+            let estimationTimeMinutes = estimationTimeSplitted[1]
+            let moveTime = new Date(move.move_time)
+            moveTime.setHours(moveTime.getHours() + parseInt(estimationTimeHours))
+            moveTime.setMinutes(moveTime.getMinutes() + parseInt(estimationTimeMinutes))
+
+            // Remove timezone from date string
+            let startTime = new Date(move.move_time)
+            var dTimezone = new Date();
+            var offset = dTimezone.getTimezoneOffset() / 60;
+            var date = new Date(Date.parse(startTime));
+            date.setHours(date.getHours() + offset)
+            startTime = date
+
+            let stopTime = moveTime
+            var dTimezone = new Date();
+            var offset = dTimezone.getTimezoneOffset() / 60;
+            var date = new Date(Date.parse(stopTime));
+            date.setHours(date.getHours() + offset)
+            stopTime = date
+
+            let fullNameSplitted = move.client_name.split(' ')
+            fullNameSplitted = fullNameSplitted.length > 1 ? `${fullNameSplitted[0]} ${fullNameSplitted[1][0]}.` : fullNameSplitted[0]
+            events.push({
+                id: move.id,
+                description: `${fullNameSplitted} - \n ${move.cargo_descriptor}`,
+                startDate: startTime,
+                endDate: stopTime,
+                color: move.color,
+                move: move
+            })
+        })
+        return { events }
+    }
+
+    render() {
+        let { events } = this.state
+        return (
+            <Container>
+                <Content
+                    refreshControl={(
+                        <RefreshControl
+                            refreshing={this.props.moves.isFetching}
+                            onRefresh={() => this.props.fetchMyMoves(this.props.navigation.navigate)}
+                        />
+                    )}
+                >
+                    <View style={styles.container}>
+                        <WeekView
+                            events={events}
+                            selectedDate={this.selectedDate}
+                            numberOfDays={3}
+                            onEventPress={(event) =>
+                                this.props.navigation.navigate('MoveDetail', {
+                                    id: event.move.id,
+                                    contractName: event.move.contract_name,
+                                    color: event.move.color,
+                                    clientName: event.move.client_name,
+                                    unconfirmed: event.move.unconfirmed,
+                                    moveTime: event.move.move_time,
+                                    received: event.move.received,
+                                    stage: event.move.stage,
+                                    subStage: event.move.sub_stage,
+                                    isStart: event.move.is_start_app,
+                                    isStop: event.move.is_stop_app,
+                                    invoiceSent: event.move.invoice_sent,
+                                    invoiceAccepted: event.move.invoice_accepted,
+                                    payment: event.move.payment,
+                                    refresh: () => this.props.fetchMyMoves(this.props.navigation.navigate)
+                                })}
+                            headerStyle={styles.headerStyle}
+                            formatDateHeader="MMM D"
+                            locale="en"
+                        />
+                    </View>
+                </Content>
+            </Container>
+        );
+    }
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#FFF',
+        paddingTop: 22,
+    },
+    headerStyle: {
+        backgroundColor: '#4286f4',
+    },
+});
+
+ScheduleScreen.navigationOptions = ({ navigation }) => ({
+    title: 'Schedule',
+    headerTintColor: '#000',
+    headerStyle: {
+        backgroundColor: '#fff',
+    },
+});
