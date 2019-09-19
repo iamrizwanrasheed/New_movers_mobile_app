@@ -1,39 +1,39 @@
 import React from 'react';
-import {Body, Button, Text, View} from "native-base";
-import {
-    Container,
-    Icon,
-    Content,
-    Card,
-    CardItem,
-} from 'native-base';
+import {Text, View} from "native-base";
 import * as Font from "expo-font";
-import {StyleSheet} from "react-native";
+import {StyleSheet, FlatList} from "react-native";
 
 const styles = StyleSheet.create({
     header: {
         width: '100%',
         height: 50,
         paddingVertical: 15,
-        paddingHorizontal: 10,
+        paddingHorizontal: 20,
         backgroundColor: '#eeeeee',
         borderBottomWidth: 1,
-        borderColor: '#ccc',
+        borderColor: '#cccccc',
         flex: 1,
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center'
     },
+    headerText: {
+        color: '#444444',
+        fontWeight: 'bold',
+        fontSize: 11,
+        overflow: 'hidden'
+    },
     blockSmall: {
-        width: '22%',
+        width: '23%'
     },
     block: {
-        width: '28%',
+        width: '27%'
     },
-    greyText: {
+    greyBoldText: {
         color: '#444444',
         fontWeight: 'bold',
         fontSize: 12,
+        overflow: 'hidden'
     },
     textCenter: {
         textAlign: 'center'
@@ -49,8 +49,45 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontSize: 16,
         color: 'grey'
+    },
+    dataContainer: {
+        width: '100%',
+        paddingHorizontal: 10
+    },
+    dataSubContainer: {
+        paddingHorizontal: 10,
+        paddingVertical: 15,
+        borderBottomWidth: 1,
+        borderColor: '#cccccc',
+        flex: 1,
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    dataTopView: {
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    dataBottomView: {
+        width: '100%'
+    },
+    blockAlignment: {
+        flex: 1,
+        flexDirection: 'column'
+    },
+    greyText: {
+        color: '#444444',
+        fontSize: 12,
+        overflow: 'hidden'
+    },
+    notesText: {
+        fontSize: 12,
+        color: 'gray'
     }
-})
+});
+
 export default class StatementTable extends React.Component {
     constructor(props) {
         super(props);
@@ -67,40 +104,68 @@ export default class StatementTable extends React.Component {
         this.setState({fontLoaded: true});
     }
 
+    renderItem(item) {
+        return <View style={styles.dataContainer}>
+            <View style={styles.dataSubContainer}>
+                <View style={styles.dataTopView}>
+                    <View style={styles.blockSmall}>
+                        <View style={styles.blockAlignment}>
+                            <Text style={styles.greyText} numberOfLines={1}>
+                                {item.name || 'Name'}
+                            </Text>
+                            <Text style={styles.greyText} numberOfLines={1}>
+                                {item.date || 'Date'}
+                            </Text>
+                        </View>
+                    </View>
+                    <View style={styles.blockSmall}>
+                        <Text style={styles.greyText} numberOfLines={1}>
+                            {(item.my_share && ('$' + item.my_share)) || ''}
+                        </Text>
+                    </View>
+                    <View style={styles.block}>
+                        <Text style={[styles.greyText, styles.textCenter]} numberOfLines={1}>
+                            {(item.received && ('$' + item.received)) || ''}
+                        </Text>
+                    </View>
+                    <View style={styles.block}>
+                        <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
+                            {(item.owed_to_me && ('$' + item.owed_to_me)) || ''}
+                        </Text>
+                    </View>
+                </View>
+                {item.note && <View style={styles.dataBottomView}>
+                    <Text style={styles.notesText}>
+                        {item.note || ''}
+                    </Text>
+                </View>}
+            </View>
+        </View>
+    }
+
     render() {
         const {data, loading} = this.props;
         return (
             <View>
                 <View style={styles.header}>
                     <View style={styles.blockSmall}>
-                        <Text style={styles.greyText}>EVENT</Text>
+                        <Text style={styles.headerText}>EVENT</Text>
                     </View>
                     <View style={styles.blockSmall}>
-                        <Text style={styles.greyText}>MY SHARE</Text>
+                        <Text style={styles.headerText}>MY SHARE</Text>
                     </View>
                     <View style={styles.block}>
-                        <Text style={[styles.greyText, styles.textCenter]}>RECEIVED</Text>
+                        <Text style={[styles.headerText, styles.textCenter]}>RECEIVED</Text>
                     </View>
                     <View style={styles.block}>
-                        <Text style={[styles.greyText, styles.textRight]}>OWED TO ME</Text>
+                        <Text style={[styles.headerText, styles.textRight]}>OWED TO ME</Text>
                     </View>
                 </View>
-                {!loading && data && (data.length > 0) && data.map((el, idx) => {
-                    <View key={idx}>
-                        <View style={styles.blockSmall}>
-                            <Text style={styles.greyText}>text</Text>
-                        </View>
-                        <View style={styles.blockSmall}>
-                            <Text style={styles.greyText}>text</Text>
-                        </View>
-                        <View style={styles.block}>
-                            <Text style={[styles.greyText, styles.textCenter]}>text</Text>
-                        </View>
-                        <View style={styles.block}>
-                            <Text style={[styles.greyText, styles.textRight]}>text</Text>
-                        </View>
-                    </View>
-                })}
+                {!loading && (data && (data.length > 0)) && <FlatList
+                    data={data}
+                    renderItem={({item}) => this.renderItem(item)}
+                    keyExtractor={item => item.date}
+                />}
                 {!loading && (!data || (data && data.length < 1)) && <View style={styles.dataView}>
                     <Text style={styles.dataText}>
                         There are no statements
