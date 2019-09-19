@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
 MovesScreen.navigationOptions = ({ navigation }) => ({
   headerTitle: (
     <Body>
-      {navigation.state.routeName == 'Moves' ? (
+      {navigation.state.routeName == 'UpcomingMoves' ? (
         <View style={{ flex: 1, alignItems: 'center' }}>
           <Image
             source={require('../../images/logo.png')}
