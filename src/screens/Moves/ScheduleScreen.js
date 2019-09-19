@@ -23,17 +23,25 @@ export default class ScheduleScreen extends Component {
     static getDerivedStateFromProps(props, state) {
         let events = []
         props.moves.data.forEach((move) => {
+            let estimationTimeSplitted = move.estimation_time.split(':')
+            let estimationTimeHours = estimationTimeSplitted[0]
+            let estimationTimeMinutes = estimationTimeSplitted[1]
             let moveTime = new Date(move.move_time)
-            moveTime.setHours(moveTime.getHours() + 1)
+            moveTime.setHours(moveTime.getHours() + parseInt(estimationTimeHours))
+            moveTime.setMinutes(moveTime.getMinutes() + parseInt(estimationTimeMinutes))
 
-            let startTime = new Date(move.move_time).toISOString()
-            let stopTime = moveTime.toISOString()
+            let startTime = new Date(move.move_time)
+            let stopTime = moveTime
+
+            let fullNameSplitted = move.client_name.split(' ')
+            fullNameSplitted = fullNameSplitted.length > 1 ? `${fullNameSplitted[0]} ${fullNameSplitted[1][0]}.` : fullNameSplitted[0]
             events.push({
                 id: move.id,
-                description: `${move.client_name} - \n ${move.cargo_descriptor}`,
+                description: `${fullNameSplitted} - \n ${move.cargo_descriptor}`,
                 startDate: startTime,
                 endDate: stopTime,
                 color: move.color,
+                move: move
             })
         })
         return { events }
@@ -56,7 +64,24 @@ export default class ScheduleScreen extends Component {
                             events={events}
                             selectedDate={this.selectedDate}
                             numberOfDays={3}
-                            onEventPress={(event) => Alert.alert('eventId:' + event.id)}
+                            onEventPress={(event) =>
+                                this.props.navigation.navigate('MoveDetail', {
+                                    id: event.move.id,
+                                    contractName: event.move.contract_name,
+                                    color: event.move.color,
+                                    clientName: event.move.client_name,
+                                    unconfirmed: event.move.unconfirmed,
+                                    moveTime: event.move.move_time,
+                                    received: event.move.received,
+                                    stage: event.move.stage,
+                                    subStage: event.move.sub_stage,
+                                    isStart: event.move.is_start_app,
+                                    isStop: event.move.is_stop_app,
+                                    invoiceSent: event.move.invoice_sent,
+                                    invoiceAccepted: event.move.invoice_accepted,
+                                    payment: event.move.payment,
+                                    refresh: () => this.props.fetchMyMoves(this.props.navigation.navigate)
+                                })}
                             headerStyle={styles.headerStyle}
                             formatDateHeader="MMM D"
                             locale="en"
