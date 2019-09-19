@@ -54,14 +54,12 @@ export default class StatementScreen extends React.Component {
             <Container style={{backgroundColor: "#fff"}}>
                 <StatusBar barStyle="default"/>
                 <Content
-                    padder
                     refreshControl={(
                         <RefreshControl refreshing={this.props.statement.isFetching}
                                         onRefresh={() => this.props.fetchStatement(navigate)}/>
                     )}
                 >
-                    {data && <StatementTable data={data} />}
-
+                    <StatementTable data={[]} loading={this.props.statement.isFetching}/>
                 </Content>
             </Container>
         )
