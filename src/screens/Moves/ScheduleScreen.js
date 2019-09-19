@@ -30,8 +30,20 @@ export default class ScheduleScreen extends Component {
             moveTime.setHours(moveTime.getHours() + parseInt(estimationTimeHours))
             moveTime.setMinutes(moveTime.getMinutes() + parseInt(estimationTimeMinutes))
 
+            // Remove timezone from date string
             let startTime = new Date(move.move_time)
+            var dTimezone = new Date();
+            var offset = dTimezone.getTimezoneOffset() / 60;
+            var date = new Date(Date.parse(startTime));
+            date.setHours(date.getHours() + offset)
+            startTime = date
+
             let stopTime = moveTime
+            var dTimezone = new Date();
+            var offset = dTimezone.getTimezoneOffset() / 60;
+            var date = new Date(Date.parse(stopTime));
+            date.setHours(date.getHours() + offset)
+            stopTime = date
 
             let fullNameSplitted = move.client_name.split(' ')
             fullNameSplitted = fullNameSplitted.length > 1 ? `${fullNameSplitted[0]} ${fullNameSplitted[1][0]}.` : fullNameSplitted[0]
