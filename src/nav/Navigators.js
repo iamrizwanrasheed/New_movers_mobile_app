@@ -6,7 +6,7 @@ import {
 import MovesContainer from '../containers/Moves/MovesContainer';
 import PastMovesContainer from '../containers/Moves/PastMovesContainer';
 import MoveDetailContainer from '../containers/Moves/MoveDetailContainer';
-import ChatContainer from '../containers/Moves/ChatContainer';
+// import ChatContainer from '../containers/Moves/ChatContainer';
 import LoginCompanyScreen from '../screens/Auth/LoginCompanyScreen';
 import LoginContainer from '../containers/Auth/LoginContainer';
 import ScheduleContainer from '../containers/Moves/ScheduleContainer';
@@ -16,8 +16,6 @@ const MovesStack = createStackNavigator(
   {
     Moves: { screen: MovesContainer },
     MoveDetail: { screen: MoveDetailContainer },
-    Chat: { screen: ChatContainer },
-    Schedule: { screen: ScheduleContainer }
   },
   {
     initialRouteName: 'Moves',
@@ -28,8 +26,6 @@ const PastMovesStack = createStackNavigator(
   {
     PastMoves: { screen: PastMovesContainer },
     MoveDetail: { screen: MoveDetailContainer },
-    Chat: { screen: ChatContainer },
-    Schedule: { screen: ScheduleContainer }
   },
   {
     initialRouteName: 'PastMoves',
@@ -38,10 +34,8 @@ const PastMovesStack = createStackNavigator(
 
 const ScheduleStack = createStackNavigator(
   {
-    Moves: { screen: MovesContainer },
-    MoveDetail: { screen: MoveDetailContainer },
-    Chat: { screen: ChatContainer },
-    Schedule: { screen: ScheduleContainer }
+    Schedule: { screen: ScheduleContainer },
+    MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: 'Schedule',
@@ -73,9 +67,6 @@ export const LoggedInRouter = createDrawerNavigator(
 export const LoggedOutRouter = createStackNavigator(
   {
     LoginStack: { screen: LoginStack },
-    Moves: { screen: LoggedInRouter },
-    PastMoves: { screen: LoggedInRouter },
-    Schedule: { screen: LoggedInRouter }
   },
   {
     headerMode: 'none',

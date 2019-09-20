@@ -10,23 +10,26 @@ export default class Packing extends React.Component {
       isComplete: props.isComplete,
       onChangeTextHandler: props.onChangeTextHandler,
       money: props.money,
+      isEditable: props.isEditable
     };
   }
 
   componentWillReceiveProps(nextProps) {
     if (
       nextProps.isComplete != this.props.isComplete
-      || nextProps.money != this.props.money
+      || nextProps.money != this.props.money 
+      || nextProps.isEditable != this.props.isEditable
     ) {
       this.setState({
         isComplete: nextProps.isComplete,
         money: nextProps.money,
+        isEditable: nextProps.isEditable
       });
     }
   }
 
   render() {
-    const { isComplete, money, onChangeTextHandler } = this.state;
+    const { isComplete, money, isEditable, onChangeTextHandler } = this.state;
     return (
       <View style={{ flexDirection: 'column' }}>
         <View
@@ -56,7 +59,7 @@ export default class Packing extends React.Component {
             <Input
               placeholder="Description"
               placeholderTextColor="gray"
-              editable={!isComplete}
+              editable={!isComplete && isEditable}
               defaultValue={
                 money.packing_supplies.packing_details
                   ? money.packing_supplies.packing_details
@@ -74,7 +77,7 @@ export default class Packing extends React.Component {
             <Input
               placeholder="Amount"
               placeholderTextColor="gray"
-              editable={!isComplete}
+              editable={!isComplete && isEditable}
               style={{ width: 95 }}
               defaultValue={`$${
                 money.packing_supplies.other ? money.packing_supplies.other : 0
