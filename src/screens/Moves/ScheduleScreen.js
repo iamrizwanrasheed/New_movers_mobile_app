@@ -4,9 +4,8 @@ import {
     Alert,
     RefreshControl
 } from 'react-native';
-import { View, Container, Content, Body, Image, Text, Button, Icon} from 'native-base'
+import { View, Container, Content, Body, Text, Button, Icon } from 'native-base'
 import WeekView from 'react-native-week-view';
-
 let app = require('../../../app.json');
 export default class ScheduleScreen extends Component {
     constructor(props) {
@@ -119,33 +118,35 @@ const styles = StyleSheet.create({
 
 ScheduleScreen.navigationOptions = ({ navigation }) => ({
     headerTitle: (
-      <Body>
-          {/* <View style={{ flex: 1, alignItems: 'center' }}>
-            <Image
-              source={require('../../images/logo.png')}
-              style={{
-                width: 138, height: '100%', resizeMode: 'contain',
-              }}
-            />
-          </View> */}
-      </Body>
-    ),
+        <Body>
+            <Text
+                style={{
+                    fontSize: 20,
+                    color: 'gray',
+                    fontWeight: 'bold',
+                    marginLeft: 10,
+                    alignSelf: 'flex-start',
+                }}
+            >
+                Schedule
+            </Text>
+        </Body>),
     headerLeft: (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Button transparent onPress={() => navigation.openDrawer()}>
-          <Icon name="md-menu" size={26} style={{ color: 'gray' }} />
-        </Button>
-      </View>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <Button transparent onPress={() => navigation.openDrawer()}>
+                <Icon name="md-menu" size={26} style={{ color: 'gray' }} />
+            </Button>
+        </View>
     ),
     headerRight: (
-      <Text style={{ color: '#ccc', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
-      //<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      //<Button transparent>
-      //<Icon
-      //name="ios-notifications-outline"
-      // style={{ color: 'gray', fontSize: 26 }}
-      ///>
-      //</Button>
-      //</View>
+        <Text style={{ color: '#ccc', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
+        //<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        //<Button transparent>
+        //<Icon
+        //name="ios-notifications-outline"
+        // style={{ color: 'gray', fontSize: 26 }}
+        ///>
+        //</Button>
+        //</View>
     ),
-  });
+});

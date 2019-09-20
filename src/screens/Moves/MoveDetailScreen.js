@@ -1418,7 +1418,7 @@ export default class MoveDetailScreen extends React.Component {
                   info={move.data.who.name != "" ? move.data.who.name : ""}
                   move={move.data.move}
                 >
-                  <WhoSection who={move.data.who} />
+                  <WhoSection who={move.data.who} permissions={move.data.permissions} />
                   {this.renderAlerts(move.data.who.move_type_alert, move.data.who.move_type_alert_importance)}
                   {this.renderAlerts(move.data.who.move_source_alert, move.data.who.move_source_alert_importance)}
                 </ExpandableCard>
@@ -1457,7 +1457,7 @@ export default class MoveDetailScreen extends React.Component {
                   }
                   move={move.data.move}
                 >
-                  <WhereSection where={move.data.where} />
+                  <WhereSection where={move.data.where} permissions={move.data.permissions}/>
                   {move.data.where.location_from.map((where) => (
                     this.renderAlerts(where.access_alert_id, where.access_alert_importance)
                   ))}
@@ -1502,7 +1502,7 @@ export default class MoveDetailScreen extends React.Component {
                 </ExpandableCard>
               ) : null}
 
-              {move.data.money && permissions && permissions.includes('view_how_much') ? (
+              {move.data.money && move.data.permissions.can_view_money ? (
                 <ExpandableCard
                   title={"Money"}
                   icon="dollar"
@@ -1513,6 +1513,7 @@ export default class MoveDetailScreen extends React.Component {
                     money={move.data.money}
                     move={move.data.move}
                     where={move.data.where}
+                    permissions={move.data.permissions}
                     provinceTaxes={move.data.province_taxes}
                     payment={move.data.payment}
                     actionName={actionName}
@@ -1544,7 +1545,7 @@ export default class MoveDetailScreen extends React.Component {
               )}
             </Content>
           </Container>
-          {!move.isFetching &&
+          {!move.isFetching && move.data.permissions && move.data.permissions.can_edit_my_moves &&
             (actionName === "start" || actionName === "stop") ? (
               <FabTimePicker
                 type={actionName}

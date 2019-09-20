@@ -8,6 +8,7 @@ export default class Tip extends React.Component {
       isComplete: props.isComplete,
       onChangeTextHandler: props.onChangeTextHandler,
       money: props.money,
+      isEditable: props.isEditable
     };
   }
 
@@ -15,16 +16,18 @@ export default class Tip extends React.Component {
     if (
       nextProps.isComplete != this.props.isComplete
       || nextProps.money != this.props.money
+      || nextProps.isEditable != this.props.isEditable
     ) {
       this.setState({
         isComplete: nextProps.isComplete,
         money: nextProps.money,
+        isEditable: nextProps.isEditable
       });
     }
   }
 
   render() {
-    const { money, isComplete, onChangeTextHandler } = this.state;
+    const { money, isComplete, isEditable, onChangeTextHandler } = this.state;
     return (
       <View style={{ flexDirection: 'column' }}>
         <View
@@ -54,7 +57,7 @@ export default class Tip extends React.Component {
             <Input
               placeholder="Amount"
               placeholderTextColor="gray"
-              editable={!isComplete}
+              editable={!isComplete && isEditable}
               defaultValue={`$${money.tip.tip_cost ? money.tip.tip_cost : 0}`}
               onChange={(event) => {
                 onChangeTextHandler(event.nativeEvent.text, 'tip_cost');

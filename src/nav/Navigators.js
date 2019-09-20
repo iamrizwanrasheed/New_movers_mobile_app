@@ -80,9 +80,6 @@ export const LoggedInRouter = createDrawerNavigator(
 export const LoggedOutRouter = createStackNavigator(
   {
     LoginStack: { screen: LoginStack },
-    Moves: { screen: LoggedInRouter },
-    PastMoves: { screen: LoggedInRouter },
-    Schedule: { screen: LoggedInRouter }
   },
   {
     headerMode: 'none',

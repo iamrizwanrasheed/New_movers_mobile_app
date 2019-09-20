@@ -10,6 +10,7 @@ export default class Fuel extends React.Component {
       isComplete: props.isComplete,
       onChangeTextHandler: props.onChangeTextHandler,
       money: props.money,
+      isEditable: props.isEditable
     };
   }
 
@@ -17,16 +18,18 @@ export default class Fuel extends React.Component {
     if (
       nextProps.isComplete != this.props.isComplete
       || nextProps.money != this.props.money
+      || nextProps.isEditable != this.props.isEditable
     ) {
       this.setState({
         isComplete: nextProps.isComplete,
         money: nextProps.money,
+        isEditable: nextProps.isEditable
       });
     }
   }
 
   render() {
-    const { isComplete, money, onChangeTextHandler } = this.state;
+    const { isComplete, money, isEditable, onChangeTextHandler } = this.state;
     return (
       <View style={{ flexDirection: 'column' }}>
         <View
@@ -64,7 +67,7 @@ $
             <Input
               placeholder="kilometers"
               placeholderTextColor="gray"
-              editable={!isComplete}
+              editable={!isComplete && isEditable}
               defaultValue={`${money.fuel.kilometers || 0} km`}
               onChange={(event) => {
                 onChangeTextHandler(event.nativeEvent.text, 'fuel_kilometers');

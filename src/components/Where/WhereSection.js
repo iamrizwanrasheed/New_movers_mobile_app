@@ -6,14 +6,17 @@ export default class WhereSection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      where: props.where
+      where: props.where,
+      permissions: props.permissions
     };
   }
 
   componentWillReceiveProps(nextProps) {
-    if (nextProps.where != this.props.where) {
+    if (nextProps.where != this.props.where ||
+      nextProps.permissions != this.props.permissions) {
       this.setState({
-        where: nextProps.where
+        where: nextProps.where,
+        permissions: nextProps.permissions
       });
     }
   }
@@ -78,7 +81,7 @@ export default class WhereSection extends React.Component {
   };
 
   render() {
-    const { where } = this.state;
+    const { where, permissions } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Location from*/}
@@ -93,7 +96,8 @@ export default class WhereSection extends React.Component {
             >
               <Text style={styles.label}>Address</Text>
               <Text style={styles.text}>
-                #{where.no} {where.street}{" "}
+                {permissions.can_view_name_street_no && `#${where.no}`}
+                {!permissions.can_view_name_street_no && where.street.length > 20 ? `${where.street.substring(4)}` : `${where.street}`}{" "}
                 {where.apartment} {where.building}
               </Text>
             </View>
