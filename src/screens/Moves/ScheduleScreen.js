@@ -1,13 +1,14 @@
 import React, { Component } from 'react';
 import {
     StyleSheet,
-    Alert,
     RefreshControl
 } from 'react-native';
 import { View, Container, Content, Body, Text, Button, Icon } from 'native-base'
 import WeekView from 'react-native-week-view';
+import { withNavigationFocus } from 'react-navigation';
+
 let app = require('../../../app.json');
-export default class ScheduleScreen extends Component {
+class ScheduleScreen extends Component {
     constructor(props) {
         super(props)
         this.state = {
@@ -15,6 +16,15 @@ export default class ScheduleScreen extends Component {
         }
     }
     selectedDate = new Date();
+
+    componentDidUpdate(prevProps) {
+        if (prevProps.isFocused !== this.props.isFocused) {
+            if (this.props.isFocused) {
+                console.log("FOCUSED SCHEDULE SCREEN")
+                this.props.fetchMyMoves(this.props.navigation.navigate)
+            }
+        }
+    }
 
     async componentDidMount() {
         this.props.fetchMyMoves(this.props.navigation.navigate)
@@ -150,3 +160,6 @@ ScheduleScreen.navigationOptions = ({ navigation }) => ({
         //</View>
     ),
 });
+
+
+export default withNavigationFocus(ScheduleScreen);

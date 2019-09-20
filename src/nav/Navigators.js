@@ -13,15 +13,15 @@ import LoginContainer from '../containers/Auth/LoginContainer';
 import ScheduleContainer from '../containers/Moves/ScheduleContainer';
 import SideBar from '../components/SideBar/SideBar';
 
-const PastMovesStack = createStackNavigator(
-  {
-    PastMoves: { screen: PastMovesContainer },
-    MoveDetail: { screen: MoveDetailContainer },
-  },
-  {
-    initialRouteName: 'PastMoves',
-  },
-);
+// const PastMovesStack = createStackNavigator(
+//   {
+//     PastMoves: { screen: PastMovesContainer },
+//     MoveDetail: { screen: MoveDetailContainer },
+//   },
+//   {
+//     initialRouteName: 'PastMoves',
+//   },
+// );
 
 const UpcomingMovesStack = createStackNavigator(
   {
@@ -33,10 +33,10 @@ const UpcomingMovesStack = createStackNavigator(
   },
 );
 
-const MovesStack = createMaterialTopTabNavigator({
-    UpcomingMovesStack: { screen: UpcomingMovesStack },
-    PastMovesStack: { screen: PastMovesStack }
-});
+// const MovesStack = createMaterialTopTabNavigator({
+//     UpcomingMovesStack: { screen: UpcomingMovesStack },
+//     PastMovesStack: { screen: PastMovesStack }
+// });
 
 const ScheduleStack = createStackNavigator(
   {
@@ -50,7 +50,7 @@ const ScheduleStack = createStackNavigator(
 
 
 const HomeStack = createBottomTabNavigator({
-  Moves: { screen: MovesStack },
+  Moves: { screen: UpcomingMovesStack },
   Schedule: { screen: ScheduleStack }
 })
 
@@ -67,10 +67,10 @@ export const LoginStack = createStackNavigator(
 
 export const LoggedInRouter = createDrawerNavigator(
   {
-    HomeStack: { screen: HomeStack },
+    Home: { screen: HomeStack },
     // PastMoves: { screen: PastMovesStack },
     // Schedule: { screen: ScheduleStack },
-    // Login: { screen: LoginStack },
+    Login: { screen: LoginStack },
   },
   {
     contentComponent: props => <SideBar {...props} />,
@@ -80,6 +80,7 @@ export const LoggedInRouter = createDrawerNavigator(
 export const LoggedOutRouter = createStackNavigator(
   {
     LoginStack: { screen: LoginStack },
+    Home: { screen: HomeStack },  
   },
   {
     headerMode: 'none',

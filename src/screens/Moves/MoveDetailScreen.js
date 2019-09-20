@@ -82,12 +82,6 @@ export default class MoveDetailScreen extends React.Component {
     }
   }
 
-  componentWillUnmount() {
-    // Refresh previous screen (Moves, past or future)
-    console.log(this.props.navigation)
-    this.props.navigation.state.params.refresh()
-  }
-
   componentWillReceiveProps(nextProps) {
     console.log("NEX PROPS", nextProps)
     if (

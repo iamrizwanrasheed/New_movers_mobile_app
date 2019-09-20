@@ -1,6 +1,6 @@
 import React from 'react';
 import { ImageBackground, View, AsyncStorage } from 'react-native';
-import { Ionicons, FontAwesome, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons, FontAwesome } from '@expo/vector-icons';
 import {
   Container, Content, Text, List, ListItem,
 } from 'native-base';
@@ -9,22 +9,10 @@ let app = require('../../../app.json');
 
 const routes = [
   {
-    route: 'Moves',
-    title: 'Upcoming Moves',
-    icon: 'truck',
-    iconType: 'MaterialCommunityIcons',
-  },
-  {
-    route: 'PastMoves',
-    title: 'Past Moves',
-    icon: 'truck',
-    iconType: 'FontAwesome',
-  },
-  {
-    route: 'Schedule',
-    title: 'Schedule',
-    icon: 'calendar',
-    iconType: 'FontAwesome',
+    route: 'HomeStack',
+    title: 'Home',
+    icon: 'md-home',
+    iconType: 'Ionicons',
   },
   {
     route: 'Logout',

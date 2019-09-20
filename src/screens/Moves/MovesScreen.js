@@ -26,10 +26,11 @@ import {
   getFormattedDate,
   getCommaSeparatedValues,
 } from '../../utils/helperFunction';
+import { withNavigationFocus } from 'react-navigation';
 
 let app = require('../../../app.json');
 
-export default class MovesScreen extends React.Component {
+class MovesScreen extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -42,6 +43,15 @@ export default class MovesScreen extends React.Component {
     const { navigate } = this.props.navigation;
     // Fetch moves from action, dispatching Actions
     this.props.fetchMyMoves(navigate);
+  }
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.isFocused !== this.props.isFocused) {
+      if (this.props.isFocused) {
+        console.log("FOCUSED MOVES SCREEN")
+        this.props.fetchMyMoves(this.props.navigation.navigate)
+      }
+    }
   }
 
 
@@ -158,7 +168,6 @@ export default class MovesScreen extends React.Component {
                     invoiceSent: move.invoice_sent,
                     invoiceAccepted: move.invoice_accepted,
                     payment: move.payment,
-                    refresh: () => this.props.fetchMyMoves(navigate)
                   })
                   }
                 >
@@ -371,3 +380,5 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
     //</View>
   ),
 });
+
+export default withNavigationFocus(MovesScreen);
