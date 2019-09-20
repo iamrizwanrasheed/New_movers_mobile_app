@@ -1545,7 +1545,7 @@ export default class MoveDetailScreen extends React.Component {
               )}
             </Content>
           </Container>
-          {!move.isFetching &&
+          {!move.isFetching && move.data.permissions && move.data.permissions.can_edit_my_moves &&
             (actionName === "start" || actionName === "stop") ? (
               <FabTimePicker
                 type={actionName}
