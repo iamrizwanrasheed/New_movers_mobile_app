@@ -25,7 +25,7 @@ export default class WhoSection extends React.Component {
     const { who, permissions } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}>
-        {who && who.name ? (
+        {who && who.name && permissions.can_view_customer_contact ? (
           <View
             style={{
               flexDirection: 'row',

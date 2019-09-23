@@ -1213,8 +1213,8 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "sendInvoice":
         // Set paynow to false
-        console.log("SEND INVOICE?", false)
-        this.props.setSendInvoiceStage(this.props.move.data.move.id, false);
+        // console.log("SEND INVOICE?", false)
+        // this.props.setSendInvoiceStage(this.props.move.data.move.id, false);
         break;
       default:
         return;
@@ -1415,7 +1415,7 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title="Who"
                   icon="user"
-                  info={move.data.who.name != "" ? move.data.who.name : ""}
+                  info={move.data.who.name != "" && move.data.permissions.can_view_customer_contact ? move.data.who.name : ""}
                   move={move.data.move}
                 >
                   <WhoSection who={move.data.who} permissions={move.data.permissions} />
@@ -1457,7 +1457,7 @@ export default class MoveDetailScreen extends React.Component {
                   }
                   move={move.data.move}
                 >
-                  <WhereSection where={move.data.where} permissions={move.data.permissions}/>
+                  <WhereSection where={move.data.where} permissions={move.data.permissions} />
                   {move.data.where.location_from.map((where) => (
                     this.renderAlerts(where.access_alert_id, where.access_alert_importance)
                   ))}
@@ -1557,7 +1557,9 @@ export default class MoveDetailScreen extends React.Component {
 
           {!move.isFetching &&
             (!isComplete &&
-              (move.data.sub_stage !== "Payment" &&
+              (actionName == 'confirm') ||
+              (move.data.permissions && move.data.permissions.can_edit_my_moves &&
+                move.data.sub_stage !== "Payment" &&
                 move.data.sub_stage !== "Post" &&
                 actionName !== "start" &&
                 actionName !== "stop")) ? (

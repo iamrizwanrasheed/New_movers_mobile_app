@@ -20,7 +20,6 @@ import {
   RefreshControl,
   Platform,
   StatusBar,
-  AsyncStorage
 } from 'react-native';
 import {
   getFormattedDate,
