@@ -1237,7 +1237,7 @@ export default class MoveDetailScreen extends React.Component {
       <ScrollView
         style={{
           flexDirection: 'column',
-          marginTop: 48
+          marginTop: 10
         }}
       >
         <Text style={styles.title}>Total Cost</Text>
@@ -1299,15 +1299,15 @@ export default class MoveDetailScreen extends React.Component {
             </TouchableOpacity>
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Credit' })}>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Online' })}>
           <Left>
-            <Text>Credit</Text>
+            <Text>Online</Text>
           </Left>
           <Right>
             <TouchableOpacity
               style={styles.circle} // we set our value state to key
             >
-              {this.state.paymentTypeSelected === 'Credit' && (<View style={styles.checkedCircle} />)}
+              {this.state.paymentTypeSelected === 'Online' && (<View style={styles.checkedCircle} />)}
             </TouchableOpacity>
           </Right>
         </ListItem>
@@ -1342,7 +1342,6 @@ export default class MoveDetailScreen extends React.Component {
           style={{
             flexDirection: "row",
             justifyContent: "center",
-            position: "absolute",
             padding: 8,
             left: 0,
             right: 0,
@@ -1555,9 +1554,8 @@ export default class MoveDetailScreen extends React.Component {
               />
             ) : null}
 
-          {!move.isFetching &&
-            (!isComplete &&
-              (actionName == 'confirm') ||
+          {!move.isFetching && !isComplete &&
+              (actionName == 'confirm' ||
               (move.data.permissions && move.data.permissions.can_edit_my_moves &&
                 move.data.sub_stage !== "Payment" &&
                 move.data.sub_stage !== "Post" &&
