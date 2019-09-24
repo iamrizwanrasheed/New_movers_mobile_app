@@ -12,6 +12,7 @@ import LoginCompanyScreen from '../screens/Auth/LoginCompanyScreen';
 import LoginContainer from '../containers/Auth/LoginContainer';
 import ScheduleContainer from '../containers/Moves/ScheduleContainer';
 import SideBar from '../components/SideBar/SideBar';
+import { FontAwesome } from "@expo/vector-icons";
 
 // const PastMovesStack = createStackNavigator(
 //   {
@@ -50,9 +51,37 @@ const ScheduleStack = createStackNavigator(
 
 
 const HomeStack = createBottomTabNavigator({
-  Moves: { screen: UpcomingMovesStack },
-  Schedule: { screen: ScheduleStack }
-})
+  Moves: {
+    screen: UpcomingMovesStack,
+    navigationOptions: {
+      tabBarIcon: ({ focused, tintColor }) => {
+        const iconName = `truck`;
+        return <FontAwesome name={iconName} size={25} color={tintColor} />;
+      },
+    },
+  },
+  Schedule: {
+    screen: ScheduleStack,
+    navigationOptions: {
+      tabBarIcon: ({ focused, tintColor }) => {
+        const iconName = `calendar`;
+        return <FontAwesome name={iconName} size={25} color={tintColor} />;
+      },
+    },
+  }
+},
+  {
+    tabBarOptions: {
+      activeTintColor: '#ea4335',
+      labelStyle: {
+        fontSize: 12,
+      },
+      style: {
+        backgroundColor: '#ffffff',
+      },
+    }
+  }
+)
 
 
 export const LoginStack = createStackNavigator(
@@ -80,7 +109,7 @@ export const LoggedInRouter = createDrawerNavigator(
 export const LoggedOutRouter = createStackNavigator(
   {
     LoginStack: { screen: LoginStack },
-    Home: { screen: HomeStack },  
+    Home: { screen: HomeStack },
   },
   {
     headerMode: 'none',
