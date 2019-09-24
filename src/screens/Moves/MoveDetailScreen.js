@@ -1207,8 +1207,8 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "sendInvoice":
         // Set paynow to false
-        console.log("SEND INVOICE?", false)
-        this.props.setSendInvoiceStage(this.props.move.data.move.id, false);
+        // console.log("SEND INVOICE?", false)
+        // this.props.setSendInvoiceStage(this.props.move.data.move.id, false);
         break;
       default:
         return;
@@ -1231,7 +1231,7 @@ export default class MoveDetailScreen extends React.Component {
       <ScrollView
         style={{
           flexDirection: 'column',
-          marginTop: 48
+          marginTop: 10
         }}
       >
         <Text style={styles.title}>Total Cost</Text>
@@ -1293,15 +1293,15 @@ export default class MoveDetailScreen extends React.Component {
             </TouchableOpacity>
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Credit' })}>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Online' })}>
           <Left>
-            <Text>Credit</Text>
+            <Text>Online</Text>
           </Left>
           <Right>
             <TouchableOpacity
               style={styles.circle} // we set our value state to key
             >
-              {this.state.paymentTypeSelected === 'Credit' && (<View style={styles.checkedCircle} />)}
+              {this.state.paymentTypeSelected === 'Online' && (<View style={styles.checkedCircle} />)}
             </TouchableOpacity>
           </Right>
         </ListItem>
@@ -1336,7 +1336,6 @@ export default class MoveDetailScreen extends React.Component {
           style={{
             flexDirection: "row",
             justifyContent: "center",
-            position: "absolute",
             padding: 8,
             left: 0,
             right: 0,
@@ -1409,7 +1408,7 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title="Who"
                   icon="user"
-                  info={move.data.who.name != "" ? move.data.who.name : ""}
+                  info={move.data.who.name != "" && move.data.permissions.can_view_customer_contact ? move.data.who.name : ""}
                   move={move.data.move}
                 >
                   <WhoSection who={move.data.who} permissions={move.data.permissions} />
@@ -1451,7 +1450,7 @@ export default class MoveDetailScreen extends React.Component {
                   }
                   move={move.data.move}
                 >
-                  <WhereSection where={move.data.where} permissions={move.data.permissions}/>
+                  <WhereSection where={move.data.where} permissions={move.data.permissions} />
                   {move.data.where.location_from.map((where) => (
                     this.renderAlerts(where.access_alert_id, where.access_alert_importance)
                   ))}
@@ -1549,9 +1548,10 @@ export default class MoveDetailScreen extends React.Component {
               />
             ) : null}
 
-          {!move.isFetching &&
-            (!isComplete &&
-              (move.data.sub_stage !== "Payment" &&
+          {!move.isFetching && !isComplete &&
+              (actionName == 'confirm' ||
+              (move.data.permissions && move.data.permissions.can_edit_my_moves &&
+                move.data.sub_stage !== "Payment" &&
                 move.data.sub_stage !== "Post" &&
                 actionName !== "start" &&
                 actionName !== "stop")) ? (

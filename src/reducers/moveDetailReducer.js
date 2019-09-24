@@ -89,6 +89,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           ...state.data,
           color: action.response.color,
           move: action.response.move,
+          permissions: action.response.permissions
         };
         return {
           ...state,
