@@ -216,13 +216,13 @@ export default class WhereSection extends React.Component {
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "start")}
           >
-            <Text style={{ fontSize: 14, color: '#444' }}>Start Address 1</Text>
+            <Text style={{ fontSize: 14, color: '#444' }} uppercase={false}>Address 1</Text>
           </Button>
           <Button
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "stop")}
           >
-            <Text style={{ fontSize: 14, color: '#444' }}>Stop Address 1</Text>
+            <Text style={{ fontSize: 14, color: '#444' }} uppercase={false}>Address 2</Text>
           </Button>
           {/* <Button
             style={{
