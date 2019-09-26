@@ -428,8 +428,9 @@ export default class MoneySection extends React.Component {
                 actionName == "stop" ||
                 actionName == 'sendInvoice' ||
                 actionName == "submit") &&
-                permissions.can_edit_my_moves 
-                ? true 
+                permissions.can_edit_my_moves &&
+                money.start_time
+                ? true
                 : false
             }
             is24Hour={false}
@@ -445,8 +446,8 @@ export default class MoneySection extends React.Component {
                 actionName == "stop" ||
                 actionName == 'sendInvoice' ||
                 actionName == "submit") &&
-                permissions.can_edit_my_moves 
-                ? true 
+                permissions.can_edit_my_moves
+                ? true
                 : false
             }
             is24Hour={true}
@@ -511,7 +512,7 @@ export default class MoneySection extends React.Component {
           <Packing
             money={money}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true: false}
+            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -521,7 +522,7 @@ export default class MoneySection extends React.Component {
           <OtherCost
             money={money}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true: false}
+            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -531,7 +532,7 @@ export default class MoneySection extends React.Component {
           <Surcharge
             money={money}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true: false}
+            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -541,7 +542,7 @@ export default class MoneySection extends React.Component {
           <Fuel
             money={money}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true: false}
+            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -570,7 +571,7 @@ export default class MoneySection extends React.Component {
           move.tip_selected ? (
             <Tip money={money}
               isComplete={isComplete}
-              isEditable={permissions.can_edit_my_moves ? true: false}
+              isEditable={permissions.can_edit_my_moves ? true : false}
               onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
@@ -607,7 +608,7 @@ export default class MoneySection extends React.Component {
           <Payment money={money} payment={payment} balanceDue={balanceDue} />
         )}
 
-        {!isComplete && permissions.can_edit_my_moves &&(
+        {!isComplete && permissions.can_edit_my_moves && (
           <View
             style={{
               flexDirection: "row",
