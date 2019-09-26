@@ -224,9 +224,11 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   acceptCompleteModal() {
-    // console.log("THIS STATE, accept ocmplete", this.state)
-    this.onPressOk("complete");
-    this.toggleCompleteModal();
+    setTimeout(() => {
+      this.onPressOk("complete");
+      this.toggleCompleteModal();
+    }, 1000)
+
   }
 
   /**
@@ -1549,7 +1551,7 @@ export default class MoveDetailScreen extends React.Component {
             ) : null}
 
           {!move.isFetching && !isComplete &&
-              (actionName == 'confirm' ||
+            (actionName == 'confirm' ||
               (move.data.permissions && move.data.permissions.can_edit_my_moves &&
                 move.data.sub_stage !== "Payment" &&
                 move.data.sub_stage !== "Post" &&
