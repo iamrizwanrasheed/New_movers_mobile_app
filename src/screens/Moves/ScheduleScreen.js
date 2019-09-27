@@ -27,8 +27,9 @@ export default class ScheduleScreen extends Component {
             let estimationTimeHours = estimationTimeSplitted[0]
             let estimationTimeMinutes = estimationTimeSplitted[1]
             let moveTime = new Date(move.move_time)
-            moveTime.setHours(moveTime.getHours() + parseInt(estimationTimeHours))
-            moveTime.setMinutes(moveTime.getMinutes() + parseInt(estimationTimeMinutes))
+            moveTime.setHours(moveTime.getHours() + parseInt(estimationTimeHours || 0))
+            moveTime.setMinutes(moveTime.getMinutes() + parseInt(estimationTimeMinutes || 0))
+
 
             // Remove timezone from date string
             let startTime = new Date(move.move_time)
@@ -61,6 +62,8 @@ export default class ScheduleScreen extends Component {
 
     render() {
         let { events } = this.state
+        console.log("Events", events)
+        console.log("Selected date", this.selectedDate)
         return (
             <Container>
                 <Content
