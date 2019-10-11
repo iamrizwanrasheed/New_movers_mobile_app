@@ -233,7 +233,7 @@ export default class MoveDetailScreen extends React.Component {
     setTimeout(() => {
       this.onPressOk("complete");
       this.toggleCompleteModal();
-    }, 10000)
+    }, 1000)
 
   }
 

@@ -120,7 +120,9 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFF',
     },
     headerStyle: {
-        backgroundColor: '#4286f4',
+    	backgroundColor: '#EEE',
+    	color: '#444',
+        //backgroundColor: '#4286f4',
     },
 });
 
