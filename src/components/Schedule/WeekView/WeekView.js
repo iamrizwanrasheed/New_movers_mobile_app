@@ -50,7 +50,7 @@ export default class WeekView extends Component {
     for (let i = 14; i < TIME_LABELS_COUNT; i += 1) {
       const minutes = i % 2 === 0 ? '00' : '30';
       const hour = Math.floor(i / 2);
-      const time = minutes == '30' ? `` : `${hour}:${minutes}`;
+      const time = minutes === '30' ? '' : `${hour}:${minutes}`;
       times.push(time);
     }
     return times;

@@ -16,7 +16,7 @@ const MINUTES_IN_HOUR = 60;
 const MINUTES_IN_DAY = MINUTES_IN_HOUR * 24;
 const ROW_HEIGHT = 40;
 const CONTENT_HEIGHT = ROW_HEIGHT * TIME_LABELS_COUNT;
-const TIME_LABEL_WIDTH = 40;
+const TIME_LABEL_WIDTH = 20;
 const EVENTS_CONTAINER_WIDTH = screenWidth - TIME_LABEL_WIDTH - 35;
 
 class Events extends Component {
@@ -66,7 +66,7 @@ class Events extends Component {
     const startHours = moment(item.startDate).hours();
     const startMinutes = moment(item.startDate).minutes();
     const totalStartMinutes = (startHours * MINUTES_IN_HOUR) + startMinutes;
-    const topOffset = (totalStartMinutes * CONTENT_HEIGHT) / MINUTES_IN_DAY;
+    const topOffset = (totalStartMinutes * CONTENT_HEIGHT) / MINUTES_IN_DAY - 560;
     const height = (moment(item.endDate).diff(item.startDate, 'minutes') * CONTENT_HEIGHT) / MINUTES_IN_DAY;
     const width = this.getEventItemWidth();
 
