@@ -85,7 +85,7 @@ export default class ScheduleScreen extends Component {
                 <WeekView
                     events={events}
                     selectedDate={initialDate}
-                    numberOfDays={3}
+                    numberOfDays={7}
                     onEventPress={(event) =>
                         this.props.navigation.navigate('MoveDetail', {
                             id: event.move.id,
