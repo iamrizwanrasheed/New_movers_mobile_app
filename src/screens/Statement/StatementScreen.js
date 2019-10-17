@@ -25,65 +25,148 @@ import {
 import StatementTable from '../../components/Statement/StatementTable'
 
 let app = require('../../../app.json');
-const _data = [
-  {
-    name: 'Name',
-    my_share: '00000.00',
-    received: '00000.00',
-    owed_to_me: '00000.00',
-    date: '31/12/19',
-    note: 'These are example notes about a transaction if there are any notes'
-  },
-  {
-    name: 'Carol B',
-    my_share: '283.32',
-    received: '947.34',
-    owed_to_me: '-5008.39',
-    date: '17/9/19',
-  },
-  {
-    name: 'Stepan B',
-    my_share: '443.83',
-    received: null,
-    owed_to_me: '-4344.37',
-    date: '13/9/19',
-  },
-  {
-    name: 'George B',
-    my_share: '1243.20',
-    received: '5938.23',
-    owed_to_me: '-4788.20',
-    date: '1/9/19',
-  },
-  {
-    name: 'From Community',
-    my_share: null,
-    received: '9483.23',
-    owed_to_me: '00.00',
-    date: '31/8/19',
-    note: 'Paid out August 31'
-  },
-  {
-    name: 'Michael G',
-    my_share: '847.48',
-    received: null,
-    owed_to_me: '9483.23',
-    date: '27/8/19',
-  },
-  {
-    name: 'Ian M',
-    my_share: '387.39',
-    received: '1298.56',
-    owed_to_me: '8635.75',
-    date: '26/9/19',
-  },
-  {
-    name: 'Sheryl I',
-    my_share: '624.23',
-    received: null,
-    owed_to_me: '7724.58',
-    date: '22/9/19',
-  },
+// const _data = [
+//   {
+//     name: 'Name',
+//     my_share: '00000.00',
+//     received: '00000.00',
+//     owed_to_me: '00000.00',
+//     date: '31/12/19',
+//     note: 'These are example notes about a transaction if there are any notes'
+//   },
+//   {
+//     name: 'Carol B',
+//     my_share: '283.32',
+//     received: '947.34',
+//     owed_to_me: '-5008.39',
+//     date: '17/9/19',
+//   },
+//   {
+//     name: 'Stepan B',
+//     my_share: '443.83',
+//     received: null,
+//     owed_to_me: '-4344.37',
+//     date: '13/9/19',
+//   },
+//   {
+//     name: 'George B',
+//     my_share: '1243.20',
+//     received: '5938.23',
+//     owed_to_me: '-4788.20',
+//     date: '1/9/19',
+//   },
+//   {
+//     name: 'From Community',
+//     my_share: null,
+//     received: '9483.23',
+//     owed_to_me: '00.00',
+//     date: '31/8/19',
+//     note: 'Paid out August 31'
+//   },
+//   {
+//     name: 'Michael G',
+//     my_share: '847.48',
+//     received: null,
+//     owed_to_me: '9483.23',
+//     date: '27/8/19',
+//   },
+//   {
+//     name: 'Ian M',
+//     my_share: '387.39',
+//     received: '1298.56',
+//     owed_to_me: '8635.75',
+//     date: '26/9/19',
+//   },
+//   {
+//     name: 'Sheryl I',
+//     my_share: '624.23',
+//     received: null,
+//     owed_to_me: '7724.58',
+//     date: '22/9/19',
+//   },
+// ];
+const _data =[
+{
+'move_contract_name':"IvánC Aug12 Pla",
+'date': 'Mon, 12 Aug 2019',
+'share_type': "Driver Share", 
+'share': "0.00", 
+'cash': "210.00",
+'balance': "-34174.51",
+'total_shares': 0.0,
+'total_cash': 0.3417451e5,
+'total_balance': -0.93951908e6,
+'payment_type': "Interac",
+'payment_bank': "210.00", 
+'payment_cash': "33964.51"
+}, 
+{
+'move_contract_name': "D3te Oct03 05", 
+'date': 'Tue, 06 Aug 2019', 
+'share_type':"Driver Share", 
+'share':"0.00", 
+'cash':"31782.00", 
+'balance':"-33964.51", 
+'total_shares':0.0, 
+'total_cash':0.3396451e5, 
+'total_balance':-0.19208986e6, 
+'payment_type':"Cash", 
+'payment_bank':"0.00", 
+'payment_cash':"33964.51"
+}, 
+{
+'move_contract_name': "Cust3 Sep01 11",
+'date': 'Tue, 18 Jun 2019',
+'share_type':"Driver Share",
+'share':"0.00",
+'cash':"1000.00",
+'balance':"-2182.51",
+'total_shares':0.0, 
+'total_cash':0.218251e4,
+'total_balance':-0.3590479e5, 
+'payment_type':"Cash",
+'payment_bank':"0.00",
+'payment_cash':"2182.51"
+},
+{
+'move_contract_name': "D1te Oct01 05",
+'date': 'Tue, 09 Oct 2018', 
+'share_type':"Driver Share",
+'share':"0.00", 
+'cash':"876.51", 
+'balance':"-1182.51",
+'total_shares':0.0, 
+'total_cash':0.118251e4, 
+'total_balance':-0.179451e4,
+'payment_type':"Cash",
+'payment_bank':"0.00", 
+'payment_cash':"1182.51"
+},
+{
+'move_contract_name':"Cust4 Sep14 Tru",
+'date': 'Mon, 08 Oct 2018', 
+'share_type':"Driver Share",
+'share':"0.00", 'cash':"306.00", 
+'balance':"-306.00", 
+'total_shares':0.0, 
+'total_cash':0.306e3, 'total_balance':-0.306e3, 
+'payment_type':"Cash", 
+'payment_bank':"0.00", 
+'payment_cash':"306.00"
+}, 
+{
+'move_contract_name': "", 
+'date':"", 
+'share_type':"Previous Balance", 
+'share':"", 'cash':"", 
+'balance':"0.00", 
+'total_shares':"", 
+'total_cash':"", 
+'total_balance':"0.00", 
+'payment_type':"", 
+'payment_bank':"0.00", 
+'payment_cash':"0.00"
+},
 ];
 export default class StatementScreen extends React.Component {
   constructor() {
@@ -110,7 +193,7 @@ export default class StatementScreen extends React.Component {
     console.log("====================================", this.props)
     const { navigate } = this.props.navigation;
     let { data } = this.state;
-    console.warn('[][][]][][][][][][][][][][][][][][][][][][', this.props.statements)
+    console.warn('[][][]][][][][][][][][][][][][][][][][][][', this.props)
 
     return (
       <Container style={{ backgroundColor: "#ffffff" }}>
@@ -121,8 +204,8 @@ export default class StatementScreen extends React.Component {
               onRefresh={() => this.props.fetchStatement(navigate)} />
           )}
         >
-          {/* <StatementTable data={_data} loading={this.props.statement.isFetching} /> */}
-          {/* <StatementTable data={this.props.fetchStatement} loading={this.props.statement.isFetching} /> */}
+          { <StatementTable data={_data} loading={this.props.statement.isFetching} /> }
+          { <StatementTable data={this.props.fetchStatement} loading={this.props.statement.isFetching} /> }
         </Content>
       </Container>
     )

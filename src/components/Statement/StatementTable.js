@@ -24,10 +24,10 @@ const styles = StyleSheet.create({
     overflow: 'hidden'
   },
   blockSmall: {
-    width: '23%'
+    width: '16%'
   },
   block: {
-    width: '27%'
+    width: '16%'
   },
   greyBoldText: {
     color: '#444444',
@@ -106,32 +106,32 @@ export default class StatementTable extends React.Component {
 
   renderItem(item) {
     return <View style={styles.dataContainer}>
-      {console.warn(item)}
+      {console.warn('this')}
       <View style={styles.dataSubContainer}>
         <View style={styles.dataTopView}>
           <View style={styles.blockSmall}>
-            <View style={styles.blockAlignment}>
-              <Text style={styles.greyBoldText} numberOfLines={1}>
-                {item.name || 'Name'}
-              </Text>
-              <Text style={styles.greyText} numberOfLines={1}>
-                {item.date || 'Date'}
-              </Text>
-            </View>
+            <Text style={styles.greyText} numberOfLines={1}>
+              {item.move_contract_name || ''}
+            </Text>
           </View>
           <View style={styles.blockSmall}>
             <Text style={styles.greyText} numberOfLines={1}>
-              {(item.my_share && ('$' + item.my_share)) || ''}
+              {item.date || ''}
+            </Text>
+          </View>
+          <View style={styles.blockSmall}>
+            <Text style={styles.greyText} numberOfLines={1}>
+              {(item.share_type && ('$' + item.share_type)) || ''}
             </Text>
           </View>
           <View style={styles.block}>
             <Text style={[styles.greyText, styles.textCenter]} numberOfLines={1}>
-              {(item.received && ('$' + item.received)) || ''}
+              {(item.share && ('$' + item.share)) || ''}
             </Text>
           </View>
           <View style={styles.block}>
             <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
-              {(item.owed_to_me && ('$' + item.owed_to_me)) || ''}
+              {(item.cash && ('$' + item.cash)) || ''}
             </Text>
           </View>
         </View>
@@ -151,16 +151,22 @@ export default class StatementTable extends React.Component {
       <View>
         <View style={styles.header}>
           <View style={styles.blockSmall}>
-            <Text style={styles.headerText}>EVENT</Text>
+            <Text style={styles.headerText}>SOURCE</Text>
           </View>
           <View style={styles.blockSmall}>
-            <Text style={styles.headerText}>MY SHARE</Text>
+            <Text style={styles.headerText}>DATE</Text>
           </View>
           <View style={styles.block}>
-            <Text style={[styles.headerText, styles.textCenter]}>RECEIVED</Text>
+            <Text style={[styles.headerText, styles.textCenter]}>TYPE</Text>
           </View>
           <View style={styles.block}>
-            <Text style={[styles.headerText, styles.textRight]}>OWED TO ME</Text>
+            <Text style={[styles.headerText, styles.textRight]}>SHARE</Text>
+          </View>
+          <View style={styles.block}>
+            <Text style={[styles.headerText, styles.textRight]}>AMOUNT</Text>
+          </View>
+          <View style={styles.block}>
+            <Text style={[styles.headerText, styles.textRight]}>Receivable</Text>
           </View>
         </View>
         {!loading && (data && (data.length > 0)) && <FlatList
