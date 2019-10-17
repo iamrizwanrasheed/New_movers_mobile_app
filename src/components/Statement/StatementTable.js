@@ -121,7 +121,7 @@ export default class StatementTable extends React.Component {
           </View>
           <View style={styles.blockSmall}>
             <Text style={styles.greyText} numberOfLines={1}>
-              {(item.share_type && ('$' + item.share_type)) || ''}
+              {(item.share_type && (item.share_type)) || ''}
             </Text>
           </View>
           <View style={styles.block}>
@@ -132,6 +132,11 @@ export default class StatementTable extends React.Component {
           <View style={styles.block}>
             <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
               {(item.cash && ('$' + item.cash)) || ''}
+            </Text>
+          </View>
+          <View style={styles.block}>
+            <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
+              {(item.total_balance && ('$' + item.total_balance)) || ''}
             </Text>
           </View>
         </View>
