@@ -197,5 +197,6 @@ var styles = StyleSheet.create({
     padding: 16,
     borderBottomLeftRadius: 4,
     borderBottomRightRadius: 4,
+    backgroundColor: '#eee'
   },
 });

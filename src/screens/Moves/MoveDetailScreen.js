@@ -368,7 +368,129 @@ export default class MoveDetailScreen extends React.Component {
     let newTotalCost;
     let totalCostWithTaxes;
     let newBalanceDue;
+    let time;
+    let timeConverted;
+    let timeStart;
+    let timeStop;
+    let timeBreak;
+    let timeDiff;
+    let timeDiffDecimal;
+    let timeDiffFormatted;
+    let travel;
+    let estimationTime;
+    let allCost;
+    let balanceDue;
     let totalTip = this.props.move && this.props.move.data && this.props.move.data.money && this.props.move.data.money.tip && this.props.move.data.money.tip.amount || 0
+    /** Move Cost */
+    if (type == "move_cost_type") {
+      timeStart = this.props.move.data.money.start_time;
+      timeBreak = this.props.move.data.money.move_cost.breaks
+      timeStop = this.props.move.data.money.stop_time;
+      travel = this.props.move.data.money.move_cost.travel;
+      estimationTime = this.props.move.data.when.details.estimation_time;
+      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+
+      console.log("time start", timeStart);
+      console.log("time stop", timeStop);
+      console.log("time diff", timeDiff);
+      moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
+
+      allCost = recalculateAllCosts(
+        value === 'Flat' ? this.props.move.data.money.move_cost.hourly_rate : this.props.move.data.money.move_cost.move_cost,
+        value,
+        this.props.move.data.move.total_cost,
+        this.props.move.data.move.balance_due,
+        timeStop,
+        timeBreak,
+        travel,
+        timeDiffDecimal,
+        estimationTime,
+        moveCostHourlyRate,
+        this.props.move.data.move.discount_selected,
+        this.props.move.data.money.discount.amount,
+        this.props.move.data.money.discount.discount_type,
+        this.props.move.data.money.discount.discount,
+
+        this.props.move.data.move.discount2_selected,
+        this.props.move.data.money.discount.amount2,
+        this.props.move.data.money.discount.discount_type2,
+        this.props.move.data.money.discount.discount2,
+
+        this.props.move.data.move.discount3_selected,
+        this.props.move.data.money.discount.amount3,
+        this.props.move.data.money.discount.discount_type3,
+        this.props.move.data.money.discount.discount3,
+
+        this.props.move.data.money.fuel.fuel_cost,
+        this.props.move.data.money.fuel.fuel_type,
+        this.props.move.data.money.fuel.amount,
+
+        this.props.move.data.money.insurance.insurance_cost,
+        this.props.move.data.money.insurance.insurance_type,
+        this.props.move.data.money.insurance.amount,
+        parseFloat(this.props.move.data.move.gst_hst) + parseFloat(this.props.move.data.move.pst)
+      );
+
+      console.log("All cost", allCost)
+      var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.props.move.data.province_taxes,
+        this.props.move.data.where,
+        this.props.move.data.move,
+        this.props.move.data.money.packing_supplies.total_packing || 0,
+        allCost['newTotalCost'] - totalTip,
+      )
+
+      console.log("Tax cost", taxCost)
+
+      console.log("NEW TOTAL COST", allCost['newTotalCost'])
+
+
+      totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
+      balanceDue =
+        totalCostWithTaxes -
+        parseFloat(
+          this.props.move.data.move.payment &&
+            this.props.move.data.move.payment != ""
+            ? this.props.move.data.move.payment
+            : 0
+        ) -
+        parseFloat(
+          this.props.move.data.move.deposit &&
+            this.props.move.data.move.deposit != ""
+            ? this.props.move.data.move.deposit
+            : 0
+        );
+      let fieldsToUpdate = [
+        {
+          fieldId: `cost_hourly[${
+            this.props.move.data.money.move_cost.id
+            }][cost_type]`,
+          value: value
+        }
+      ];
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateMoveCostType(
+          this.props.move.data.move.id,
+          fieldsToUpdate,
+          value,
+          allCost["newMoveCost"],
+          allCost["newDiscount1Cost"],
+          allCost["newDiscount2Cost"],
+          allCost["newDiscount3Cost"],
+          allCost["newFuelCost"],
+          allCost["newInsuranceCost"],
+          totalCostWithTaxes,
+          hstTax,
+          pstTax,
+          balanceDue,
+          timeBreak,
+          timeDiffFormatted);
+      }, 1000);
+    }
+
     /** Packing */
     if (type == "packing_description") {
       let fieldsToUpdate = [
@@ -1513,6 +1635,7 @@ export default class MoveDetailScreen extends React.Component {
                   <MoneySection
                     money={move.data.money}
                     move={move.data.move}
+                    when={move.data.when}
                     where={move.data.where}
                     permissions={move.data.permissions}
                     provinceTaxes={move.data.province_taxes}

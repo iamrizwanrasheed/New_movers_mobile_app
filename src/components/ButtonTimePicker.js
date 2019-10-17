@@ -96,7 +96,7 @@ var styles = StyleSheet.create({
     height: 45,
     borderRadius: 5,
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
   buttonPickerPlaceHolder: {
     color: "black"

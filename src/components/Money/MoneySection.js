@@ -19,8 +19,6 @@ import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
-import HoursMove from './HoursMove';
-import ButtonTimePicker from "../ButtonTimePicker";
 import Modal from "react-native-modal";
 import {
   calculateTaxes
@@ -32,6 +30,7 @@ export default class MoneySection extends React.Component {
       money: props.money,
       move: props.move,
       where: props.where,
+      when: props.when,
       permissions: props.permissions,
       provinceTaxes: props.provinceTaxes,
       payment: props.payment,
@@ -54,6 +53,7 @@ export default class MoneySection extends React.Component {
     if (
       nextProps.money != this.props.money ||
       nextProps.move != this.props.move ||
+      nextProps.when != this.props.when  ||
       nextProps.permissions != this.props.permissions ||
       nextProps.payment != this.props.payment ||
       nextProps.totalCost != this.props.totalCost ||
@@ -63,6 +63,7 @@ export default class MoneySection extends React.Component {
       this.setState({
         money: nextProps.money,
         move: nextProps.move,
+        when: nextProps.when,
         permissions: nextProps.permissions,
         payment: nextProps.payment,
         actionName: nextProps.actionName,
@@ -382,6 +383,7 @@ export default class MoneySection extends React.Component {
     const {
       money,
       move,
+      when,
       payment,
       permissions,
       actionName,
@@ -393,77 +395,13 @@ export default class MoneySection extends React.Component {
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Move cost section*/}
-        {money && move && money.move_cost ? <MoveCost money={money} /> : null}
-
-        {/*Time pickers*/}
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-around",
-            margin: 5
-          }}
-        >
-          <ButtonTimePicker
-            title={"Start"}
-            type={"start"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == "sendInvoice" ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves
-                ? true
-                : false
-            }
-            is24Hour={false}
-            value={money.start_time}
-            handleActionButton={this.props.handleActionButton}
-          />
-
-          <ButtonTimePicker
-            title={"Stop"}
-            type={"stop"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == 'sendInvoice' ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves &&
-                money.start_time
-                ? true
-                : false
-            }
-            is24Hour={false}
-            value={money.stop_time}
-            handleActionButton={this.props.handleActionButton}
-          />
-
-          <ButtonTimePicker
-            title={"Break"}
-            type={"break"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == 'sendInvoice' ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves
-                ? true
-                : false
-            }
-            is24Hour={true}
-            value={money.move_cost.breaks}
-            handleActionButton={this.props.handleActionButton}
-          />
-        </View>
-
-        {/* Total hours in move cost including travel and break time */}
-        {move &&
-          money &&
-          money.move_cost.travel != '' &&
-          money.move_cost.travel != 0 ? (
-            <HoursMove
-              data={money.move_cost} />
-          ) : null}
+        {money && move && money.move_cost ? <MoveCost money={money}
+          when={when}
+          move={move}
+          permissions={permissions}
+          handleActionButton={this.props.handleActionButton}
+          onChangeTextHandler={this.props.onChangeTextHandler}
+          actionName={actionName} /> : null}
 
         {/*Discount 1 section*/}
         {move &&
@@ -505,7 +443,7 @@ export default class MoneySection extends React.Component {
               discountType={money.discount.discount_type3}
               discount={money.discount.discount3}
             />
-          ) : null}
+          ) : null} 
 
         {/*Packing section*/}
         {move && money && move.packing_selected ? (
@@ -535,7 +473,7 @@ export default class MoneySection extends React.Component {
             isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
-        ) : null}
+        ) : null} 
 
         {/*Fuel section*/}
         {move && money && move.fuel_cost_selected ? (
@@ -573,7 +511,7 @@ export default class MoneySection extends React.Component {
               isComplete={isComplete}
               isEditable={permissions.can_edit_my_moves ? true : false}
               onChangeTextHandler={this.props.onChangeTextHandler} />
-          ) : null}
+          ) : null} 
 
         {/*Taxes section*/}
         {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}

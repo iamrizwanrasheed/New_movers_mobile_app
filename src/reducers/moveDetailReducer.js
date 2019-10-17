@@ -21,6 +21,7 @@ import {
   UPDATING_DATA,
   UPDATING_DATA_FAILURE,
   UPDATING_DATA_ERROR,
+  SET_MOVE_COST_TYPE_SUCCESS,
 } from '../constants/ActionType';
 
 const initialState = {
@@ -216,6 +217,46 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             gst_hst: action.hstTax,
             pst: action.pstTax
           },
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_MOVE_COST_TYPE_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              cost_type: action.value,
+              hours: action.timeDiffFormatted,
+              move_cost: action.moveCost
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
         };
         return {
           ...state,
