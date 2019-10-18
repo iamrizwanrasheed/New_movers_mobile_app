@@ -10,7 +10,7 @@ class MoveCost extends React.Component {
   constructor(props) {
     super(props)
     this.state = {
-      selectedMoveCostType: props.money.move_cost.cost_type,
+      selectedMoveCostType: props.money.move_cost.cost_type ? props.money.move_cost.cost_type : 'Hourly',
       moveCostAmount: props.money.move_cost.hourly_rate
     }
   }

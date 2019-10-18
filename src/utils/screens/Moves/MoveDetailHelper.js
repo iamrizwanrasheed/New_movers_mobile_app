@@ -23,9 +23,6 @@ export const recalculateMoveCost = (
   estimationTime = timeStop
     ? 0
     : parseFloat(`${estimationTimeHours}.${estimationTimeMinutes}`);
-  console.log('travel time', travelTime);
-  console.log('break time', breakTime);
-  console.log('estimation time', estimationTime);
   return (
     Math.round(
       hourlyRate
@@ -163,12 +160,13 @@ export const recalculateAllCosts = (
   let newFuelCost;
   let newInsuranceCost;
 
+  console.log(`Old Total cost: ${oldTotalCost}`);
+  console.log(`Old move cost: ${oldMoveCost}`);
+  console.log(`Old Balance due: ${oldBalanceDue}`);
+  console.log(`Move cost hourly rate: ${moveCostHourlyRate}`);
+  console.log(`Old taxes: ${oldTaxes}`);
+
   newMoveCost = oldMoveCost || 0.0;
-  console.log('OLD MOVE COST', oldMoveCost);
-  console.log('NEW MOVE COST', newMoveCost);
-  console.log('MOVE COST HOURLY', moveCostHourlyRate);
-  console.log('time diff', timeDiff);
-  console.log('time break', timeBreak);
   if (moveCostType && moveCostType === 'Hourly' || moveCostType === '') {
     newMoveCost = recalculateMoveCost(
       moveCostHourlyRate,
@@ -178,19 +176,15 @@ export const recalculateAllCosts = (
       timeStop,
       estimationTime,
     ).toFixed(2);
-    console.log('NEW MOVE COST', newMoveCost);
   }
 
   newTotalCost = parseFloat(oldTotalCost || 0) - parseFloat(oldTaxes || 0);
-  console.log('NEW MOVE COST', newMoveCost);
 
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   totalHours = getTotalHours(timeBreak, travel, timeDiff);
-  newMoveCost = totalHours == 0 ? 0.0 : newMoveCost
-  console.log("Total hours", totalHours)
+  newMoveCost = totalHours == 0 && moveCostType == 'Hourly' ? 0.0 : newMoveCost
 
   // Discount 1 cost recalculation
-  console.log('TOTAL COST', newTotalCost);
   newDiscount1Cost = discount1 || 0.0;
   if (discount1Selected && discount1Amount != '' && discount1Type === 'Percent') {
     newDiscount1Cost = (
@@ -209,12 +203,7 @@ export const recalculateAllCosts = (
     newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount1 || 0) - parseFloat(newDiscount1Cost || 0);
   }
 
-  console.log("newdiscount1Cost", newDiscount1Cost)
-  console.log('NEW MOVE COST', newMoveCost);
-
-
   // Discount 2 cost recalculation
-  console.log('TOTAL COST', newTotalCost);
   newDiscount2Cost = discount2 || 0.0;
   if (
     discount2Selected
@@ -239,11 +228,7 @@ export const recalculateAllCosts = (
     newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount2 || 0) - parseFloat(newDiscount2Cost || 0);
   }
 
-  console.log("newdiscount2Cost", newDiscount2Cost)
-  console.log('NEW MOVE COST', newMoveCost);
-
   // Discount 3 cost recalculation
-  console.log('TOTAL COST', newTotalCost);
   newDiscount3Cost = discount3 || 0.0;
   if (
     discount3Selected
@@ -267,20 +252,13 @@ export const recalculateAllCosts = (
 
     newTotalCost = parseFloat(newTotalCost || 0) + parseFloat(discount3 || 0) - parseFloat(newDiscount3Cost || 0);
   }
-  console.log('TOTAL COST', newTotalCost);
-
-  console.log("newdiscount3Cost", newDiscount3Cost)
-  console.log('NEW MOVE COST', newMoveCost);
 
   // Fuel cost recalculation
   newFuelCost = parseFloat(fuelCost || 0);
-  console.log("NEW FUEL COST", newFuelCost)
   if (fuelType === '% of Move Cost') {
     newFuelCost = ((parseFloat(fuelAmount || 0) * parseFloat(newMoveCost || 0)) / 100).toFixed(2);
     newTotalCost = parseFloat(newTotalCost || 0) - parseFloat(fuelCost || 0) + parseFloat(newFuelCost || 0);
   }
-
-  console.log('TOTAL COST', newTotalCost);
 
   // Insurance cost recalculation
   newInsuranceCost = parseFloat(insuranceCost || 0);
@@ -292,14 +270,10 @@ export const recalculateAllCosts = (
     newTotalCost = parseFloat(newTotalCost || 0) - parseFloat(insuranceCost || 0) + parseFloat(newInsuranceCost || 0);
   }
 
-  console.log('TOTAL COST', newTotalCost);
-
   // Total cost recalculation
   newTotalCost = getTotalCost(newTotalCost, oldMoveCost, newMoveCost).toFixed(
     2,
   );
-
-  console.log('TOTAL COST', newTotalCost);
 
   // Balance due cost recalculation
   newBalanceDue = getBalanceDue(
@@ -307,6 +281,15 @@ export const recalculateAllCosts = (
     oldTotalCost,
     newTotalCost,
   ).toFixed(2);
+  console.log(`Move Cost: ${newMoveCost}`)
+  console.log(`Total Cost: ${newTotalCost}`)
+  console.log(`Balance due: ${newBalanceDue}`)
+  console.log(`Discount 1 cost: ${newDiscount1Cost}`)
+  console.log(`Discount 2 cost: ${newDiscount2Cost}`)
+  console.log(`Discount 3 cost: ${newDiscount3Cost}`)
+  console.log(`Fuel cost: ${newFuelCost}`)
+  console.log(`Insurance cost: ${newInsuranceCost}`)
+
   return {
     newMoveCost,
     newTotalCost,
@@ -324,8 +307,6 @@ export const calculateTotalCost = (money, move) => {
   if (money.move_cost && money.move_cost != '') {
     totalCost += parseFloat(money.move_cost.move_cost || 0);
   }
-  console.log('move cost: ', money.move_cost.move_cost);
-  console.log('total cost after move cost: ', totalCost);
   if (move.discount_selected) {
     totalCost -= parseFloat(
       money.discount.discount && money.discount.discount != ''
@@ -407,15 +388,10 @@ export const calculateTaxes = (taxes, where, move, totalPacking, totalCost) => {
   taxes.forEach((province) => {
     let locationToLength = where.location_to.length
     const whereProvince = where.location_to.length > 0 && where.location_to[locationToLength - 1].province;
-    console.log("WHERE PROVINCE", whereProvince)
     if (whereProvince == province.description) {
       const taxType = province.tax_type;
       const gstHstPercent = province.gst_hst_percent != '' ? province.gst_hst_percent : 0;
       const pstPercent = province.pst_percent != '' ? province.pst_percent : 0;
-      console.log("Tax type", taxType)
-      console.log("GstHstPercent", gstHstPercent)
-      console.log("pstPErcent", pstPercent)
-      console.log("TOTAL PACKING", totalPacking)
       // If PST calculate percentage by packing supplies
       if (
         (taxType == 'PST' || taxType == 'GST + PST')
@@ -423,15 +399,12 @@ export const calculateTaxes = (taxes, where, move, totalPacking, totalCost) => {
       ) {
         pstTax = (totalPacking * pstPercent) / 100;
       }
-      console.log("Pst cost", taxCost)
 
       // If these types then incremnet the taxtCost with these values
       if (taxType == 'GST' || taxType == 'GST + PST' || taxType == 'HST') {
         hstTax = (totalCost * gstHstPercent) / 100;
       }
       taxCost = pstTax + hstTax
-      console.log("Hst cost", hstTax)
-      console.log("tax ost", taxCost)
     }
   });
   return { taxCost, pstTax, hstTax };

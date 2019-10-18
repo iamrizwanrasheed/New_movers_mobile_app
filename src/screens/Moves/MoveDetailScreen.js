@@ -1,11 +1,21 @@
 import React from "react";
-import { Ionicons, FontAwesome } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons";
 import { getTimeDiff, tConv24 } from "../../utils/helperFunction";
-import {
-  calculateTaxes,
-  calculateTotalCost
-} from "../../utils/screens/Moves/MoveDetailHelper";
+import { calculateTaxes, calculateTotalCost } from "../../utils/screens/Moves/MoveDetailHelper";
 import { getFormattedDate } from "../../utils/helperFunction";
+import { showAlert, singleAlert } from "../../utils/helperFunction";
+import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
+import MoneySection from "../../components/Money/MoneySection";
+import WhoSection from "../../components/Who/WhoSection";
+import WhatSection from "../../components/What/WhatSection";
+import WhereSection from "../../components/Where/WhereSection";
+import WhenSection from "../../components/When/WhenSection";
+import HowSection from "../../components/How/HowSection";
+import ExpandableCard from "../../components/ExpandableCard";
+import FabTimePicker from "../../components/FabTimePicker";
+import Spinner from "react-native-loading-spinner-overlay";
+import Modal from "react-native-modal";
+import { movedetails } from '../../api';
 import {
   StyleSheet,
   ScrollView,
@@ -32,35 +42,19 @@ import {
   Toast,
   Icon
 } from "native-base";
-import { showAlert, singleAlert } from "../../utils/helperFunction";
-import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
-import MoneySection from "../../components/Money/MoneySection";
-import WhoSection from "../../components/Who/WhoSection";
-import WhatSection from "../../components/What/WhatSection";
-import WhereSection from "../../components/Where/WhereSection";
-import WhenSection from "../../components/When/WhenSection";
-import HowSection from "../../components/How/HowSection";
-import ExpandableCard from "../../components/ExpandableCard";
-import FabTimePicker from "../../components/FabTimePicker";
-import Spinner from "react-native-loading-spinner-overlay";
-import Modal from "react-native-modal";
-import { movedetails } from '../../api';
-
-let app = require('../../../app.json');
+// let app = require('../../../app.json');
 
 export default class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      alert: null,
-      isComplete: false,
-      isInvoiceModal: false,
-      paymentTypeModal: false,
-      payNow: false,
-      reviewRequest: false,
-      totalTaxes: 0,
+      data: props.move && props.move.data || {},
+      //Message to show on app
+      alert: '',
+      //Total cost and total taxes amount
       totalCost: 0,
-      balanceDue: 0,
+      totalTaxes: 0,
+      //Complete modal values
       receiverSelected: null,
       paymentTypeSelected: null,
       paymentAmount: 0
@@ -73,145 +67,79 @@ export default class MoveDetailScreen extends React.Component {
     const moveRecordId = this.props.navigation.getParam("id");
     this.props.navigation.setParams({ getMoveDetails: this.props.getMoveDetails })
     this.props.getMoveDetails(moveRecordId);
-    try {
-      let permissions = await AsyncStorage.getItem('permissions')
-      permissions = JSON.parse(permissions).map((permission) => permission.key)
-      this.setState({ permissions })
-    } catch (error) {
-      alert(error)
-    }
   }
 
+  /** TODO: Replace this logic with the implemented on new navigations branch */
   componentWillUnmount() {
     // Refresh previous screen (Moves, past or future)
-    console.log(this.props.navigation)
     this.props.navigation.state.params.refresh()
   }
 
-  componentWillReceiveProps(nextProps) {
-    console.log("NEX PROPS", nextProps)
-    if (
-      !nextProps.move.isFetching &&
-      nextProps.move.data != this.props.move.data
-    ) {
-      console.log("NEX PROPS --> ", nextProps.move.data)
-      let balanceDue = parseFloat(nextProps.move.data.move.balance_due)
-      let totalCost = calculateTotalCost(
-        nextProps.move.data.money,
-        nextProps.move.data.move
+  static getDerivedStateFromProps(props, state) {
+    if (!props.move.isFetching && state.data != props.move.data) {
+      /* BEGIN Total cost and taxes calulation */
+      // Get Balance due and Total Cost, not including Taxes
+      let totalCostWithoutTaxes = calculateTotalCost(
+        props.move.data.money,
+        props.move.data.move
       );
-      let totalTip = nextProps.move && nextProps.move.data && nextProps.move.data.money && nextProps.move.data.money.tip && nextProps.move.data.money.tip.amount || 0
+      totalCostWithTaxes = parseFloat(totalCostWithoutTaxes || 0)
+
+      // Get Total tip
+      let totalTip = parseFloat(props.move.data.money.tip.amount || 0)
+
+      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
       let totalTaxes = calculateTaxes(
-        nextProps.move.data.province_taxes,
-        nextProps.move.data.where,
-        nextProps.move.data.move,
-        nextProps.move.data.money.packing_supplies.total_packing || 0,
-        totalCost - totalTip
+        props.move.data.province_taxes,
+        props.move.data.where,
+        props.move.data.move,
+        props.move.data.money.packing_supplies.total_packing || 0,
+        totalCostWithoutTaxes - totalTip
       )['taxCost'];
-      let totalCostWithTaxes = parseFloat(
-        totalCost + (totalTaxes != "" ? totalTaxes : 0)
-      );
-      let paymentAmount = parseFloat(nextProps.move.data.money.payment) || 0
-      // let balanceDue = nextProps.move.data.move.balance_due
-      // let balanceDue =
-      //   totalCostWithTaxes -
-      //   parseFloat(
-      //     nextProps.move.data.money.payment &&
-      //       nextProps.move.data.money.payment != ""
-      //       ? nextProps.move.data.money.payment
-      //       : 0
-      //   ) -
-      //   parseFloat(
-      //     nextProps.move.data.move.deposit &&
-      //       nextProps.move.data.move.deposit != ""
-      //       ? nextProps.move.data.move.deposit
-      //       : 0
-      //   );
-      this.setState({
-        totalTaxes: totalTaxes.toFixed(2),
-        totalCost: totalCostWithTaxes.toFixed(2),
-        balanceDue: balanceDue.toFixed(2),
-        paymentAmount: paymentAmount.toFixed(2)
-      });
-      // this.props.updateTaxes(totalTaxes);
-      let message;
-      const { stage, sub_stage, color } = nextProps.move.data;
-      const {
-        invoice_accepted,
-        invoice_sent,
-        received
-      } = nextProps.move.data.move;
-      this.props.navigation.setParams({
-        color: color
-      });
+      totalTaxes = parseFloat(totalTaxes || 0)
 
-      //Show Unconfirmed by message if "unconfirmed" property has values
-      if (
-        nextProps.move.data.unconfirmed &&
-        nextProps.move.data.unconfirmed != ""
-      ) {
-        message = " Unconfirmed by " + nextProps.move.data.unconfirmed;
-      }
+      // Calculate the total Cost, including taxes
+      let totalCostWithTaxes = totalCostWithoutTaxes + totalTaxes;
 
+      const { stage, sub_stage, color } = props.move.data;
+      const { received } = props.move.data.move;
+
+      let message, actionColor, actionName, actionIcon;
+      // Set the header bar color param to the current color returned from API
+      props.navigation.setParams({ color: color });
       //Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage == null) && sub_stage == "Start") {
         // Move is Booked and is Started, extra check stage == null because some exceptions
-        this.setState({
-          actionColor: "#ea4335",
-          actionName: "stop",
-          actionIcon: "stop"
-        });
+        actionColor = "#ea4335"
+        actionName = "stop"
+        actionIcon = "stop"
       } else if ((stage === "Book" || stage == null) && sub_stage == "Stop") {
-        // // Move is Booked and is Stoped, extra check stage == null because some exceptions
-        // let isInvoiceSent = invoice_sent
-        //   ? " Invoice has not been accepted"
-        //   : null;
-        // let isInvoiceAccepted = invoice_accepted ? " Invoice accepted" : "";
-
-        // // If Invoice accepted, show Invoice accepted message before Payment required
-        // if (invoice_accepted) {
-        //   message = message ? message + ", " : null;
-        //   message = (message || "") + isInvoiceAccepted + ", Payment required";
-        //   // REVIEW CONDITIONS
-        // } else if (invoice_sent) {
-        //   message = message ? message + ", " : null;
-        //   message = (message || "") + isInvoiceSent + ", Payment required";
-        // }
-
-        this.setState({
-          actionColor: "#b8cc00",
-          actionName: "sendInvoice",
-          actionIcon: "money"
-        });
+        actionColor = "#b8cc00"
+        actionName = "sendInvoice"
+        actionIcon = "money"
       } else if ((stage === "Book" || stage == null) && !received && sub_stage != 'Invoice') {
         // Move is Booked and need Confirm
-        this.setState({
-          actionColor: "#34a853",
-          actionName: "confirm",
-          actionIcon: "check"
-        });
+        actionColor = "#34a853"
+        actionName = "confirm"
+        actionIcon = "check"
       } else if ((stage === "Book" || stage == null) && received && sub_stage != 'Invoice') {
         // Move is Booked and is confirmed
-        this.setState({
-          actionColor: "#34a853",
-          actionName: "start",
-          actionIcon: "play"
-        });
+        actionColor = "#34a853"
+        actionName = "start"
+        actionIcon = "play"
       } else if (sub_stage === "Invoice") {
-        this.setState({
-          actionColor: "#1e88e5",
-          actionName: "submit",
-          actionIcon: "share"
-        });
-      } else if (stage === "Complete") {
-        // move is Completed
-        this.setState({ isComplete: true });
+        actionColor = "#1e88e5"
+        actionName = "submit"
+        actionIcon = "share"
       } else {
         console.log(
           "conditions not match! stilll remain to check substage payment and post"
         );
       }
-
+      //Show Unconfirmed by message if "unconfirmed" property has values
+      if (props.move.data.unconfirmed) {
+        message = " Unconfirmed by " + props.move.data.unconfirmed;
+      }
       // Check for substage Payment and Post and overwrite all message built with the following
       if (sub_stage == "Payment") {
         message = "Unposted";
@@ -219,10 +147,18 @@ export default class MoveDetailScreen extends React.Component {
       if (sub_stage === "Post") {
         message = "";
       }
-      this.setState({
+      /* END Total cost and taxes calulation */
+      return {
+        data: props.move.data || {},
+        totalTaxes: totalTaxes.toFixed(2),
+        totalCost: totalCostWithTaxes.toFixed(2),
+        actionName: actionName,
+        actionColor: actionColor,
+        actionIcon: actionIcon,
         alert: message
-      });
+      }
     }
+    return null;
   }
 
   toggleCompleteModal() {
@@ -243,6 +179,7 @@ export default class MoveDetailScreen extends React.Component {
    * @param {*} time (hh:mm:ss format)
    */
   handleActionButton(actionName, time) {
+    const { data } = this.state;
     let alertTitle;
     let alertContent;
     switch (actionName) {
@@ -268,7 +205,7 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "submit":
         // Get move record to check if move is completed or not
-        let moveId = this.props.move.data.move.id;
+        let moveId = data.move.id;
         AsyncStorage.getItem('access_token', (err, token) => {
           AsyncStorage.getItem('company', (err, company) => {
             movedetails(token, company, moveId)
@@ -333,8 +270,8 @@ export default class MoveDetailScreen extends React.Component {
    * Show complete handle click
    */
   completeHandleClick = () => {
-    const { balanceDue } = this.state;
-    console.log("inside complete handle click", balanceDue);
+    const { data } = this.state;
+    const { balanceDue } = data.move.balance_due;
     if (balanceDue > 0.0) {
       // when payment is incomplete
       const alertTitle = "Payment incomplete.";
@@ -368,8 +305,6 @@ export default class MoveDetailScreen extends React.Component {
     let newTotalCost;
     let totalCostWithTaxes;
     let newBalanceDue;
-    let time;
-    let timeConverted;
     let timeStart;
     let timeStop;
     let timeBreak;
@@ -380,92 +315,83 @@ export default class MoveDetailScreen extends React.Component {
     let estimationTime;
     let allCost;
     let balanceDue;
-    let totalTip = this.props.move && this.props.move.data && this.props.move.data.money && this.props.move.data.money.tip && this.props.move.data.money.tip.amount || 0
+    const { data } = this.state
+    let totalTip = data && data.money && data.money.tip && data.money.tip.amount || 0
     /** Move Cost */
     if (type == "move_cost_type") {
-      timeStart = this.props.move.data.money.start_time;
-      timeBreak = this.props.move.data.money.move_cost.breaks
-      timeStop = this.props.move.data.money.stop_time;
-      travel = this.props.move.data.money.move_cost.travel;
-      estimationTime = this.props.move.data.when.details.estimation_time;
+      timeStart = data.money.start_time;
+      timeBreak = data.money.move_cost.breaks
+      timeStop = data.money.stop_time;
+      travel = data.money.move_cost.travel;
+      estimationTime = data.when.details.estimation_time;
       timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
       timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
       timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-
-      console.log("time start", timeStart);
-      console.log("time stop", timeStop);
-      console.log("time diff", timeDiff);
-      moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
+      moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
       allCost = recalculateAllCosts(
-        value === 'Flat' ? this.props.move.data.money.move_cost.hourly_rate : this.props.move.data.money.move_cost.move_cost,
+        value === 'Flat' ? data.money.move_cost.hourly_rate : data.money.move_cost.move_cost,
         value,
-        this.props.move.data.move.total_cost,
-        this.props.move.data.move.balance_due,
+        data.move.total_cost,
+        data.move.balance_due,
         timeStop,
         timeBreak,
         travel,
         timeDiffDecimal,
         estimationTime,
         moveCostHourlyRate,
-        this.props.move.data.move.discount_selected,
-        this.props.move.data.money.discount.amount,
-        this.props.move.data.money.discount.discount_type,
-        this.props.move.data.money.discount.discount,
+        data.move.discount_selected,
+        data.money.discount.amount,
+        data.money.discount.discount_type,
+        data.money.discount.discount,
 
-        this.props.move.data.move.discount2_selected,
-        this.props.move.data.money.discount.amount2,
-        this.props.move.data.money.discount.discount_type2,
-        this.props.move.data.money.discount.discount2,
+        data.move.discount2_selected,
+        data.money.discount.amount2,
+        data.money.discount.discount_type2,
+        data.money.discount.discount2,
 
-        this.props.move.data.move.discount3_selected,
-        this.props.move.data.money.discount.amount3,
-        this.props.move.data.money.discount.discount_type3,
-        this.props.move.data.money.discount.discount3,
+        data.move.discount3_selected,
+        data.money.discount.amount3,
+        data.money.discount.discount_type3,
+        data.money.discount.discount3,
 
-        this.props.move.data.money.fuel.fuel_cost,
-        this.props.move.data.money.fuel.fuel_type,
-        this.props.move.data.money.fuel.amount,
+        data.money.fuel.fuel_cost,
+        data.money.fuel.fuel_type,
+        data.money.fuel.amount,
 
-        this.props.move.data.money.insurance.insurance_cost,
-        this.props.move.data.money.insurance.insurance_type,
-        this.props.move.data.money.insurance.amount,
-        parseFloat(this.props.move.data.move.gst_hst) + parseFloat(this.props.move.data.move.pst)
+        data.money.insurance.insurance_cost,
+        data.money.insurance.insurance_type,
+        data.money.insurance.amount,
+        parseFloat(data.move.gst_hst) + parseFloat(data.move.pst)
       );
 
-      console.log("All cost", allCost)
       var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.props.move.data.province_taxes,
-        this.props.move.data.where,
-        this.props.move.data.move,
-        this.props.move.data.money.packing_supplies.total_packing || 0,
+        data.province_taxes,
+        data.where,
+        data.move,
+        data.money.packing_supplies.total_packing || 0,
         allCost['newTotalCost'] - totalTip,
       )
-
-      console.log("Tax cost", taxCost)
-
-      console.log("NEW TOTAL COST", allCost['newTotalCost'])
-
 
       totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
       balanceDue =
         totalCostWithTaxes -
         parseFloat(
-          this.props.move.data.move.payment &&
-            this.props.move.data.move.payment != ""
-            ? this.props.move.data.move.payment
+          data.move.payment &&
+            data.move.payment != ""
+            ? data.move.payment
             : 0
         ) -
         parseFloat(
-          this.props.move.data.move.deposit &&
-            this.props.move.data.move.deposit != ""
-            ? this.props.move.data.move.deposit
+          data.move.deposit &&
+            data.move.deposit != ""
+            ? data.move.deposit
             : 0
         );
       let fieldsToUpdate = [
         {
           fieldId: `cost_hourly[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][cost_type]`,
           value: value
         }
@@ -473,7 +399,7 @@ export default class MoveDetailScreen extends React.Component {
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateMoveCostType(
-          this.props.move.data.move.id,
+          data.move.id,
           fieldsToUpdate,
           value,
           allCost["newMoveCost"],
@@ -496,52 +422,51 @@ export default class MoveDetailScreen extends React.Component {
       let fieldsToUpdate = [
         {
           fieldId: `packing[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][packing_details]`,
           value: value
         }
       ];
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
-        this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+        this.props.updateCharges(data.move.id, fieldsToUpdate);
       }, 1000);
     }
 
     if (type == "packing_amount") {
       value = value.replace("$", "");
       value = value ? value : 0;
-      //let newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.money.packing_supplies.total_packing) + parseFloat(value)
-      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
-      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.packing_supplies.total_packing) + parseFloat(value)
+      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+      newTotalCost = newTotalCost - parseFloat(data.money.packing_supplies.total_packing) + parseFloat(value)
       var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.props.move.data.province_taxes,
-        this.props.move.data.where,
-        this.props.move.data.move,
+        data.province_taxes,
+        data.where,
+        data.move,
         parseFloat(value) || 0,
         newTotalCost - totalTip
       )
       totalCostWithTaxes = newTotalCost + taxCost
-      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
+      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
       let fieldsToUpdate = [
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+          value: data.money.start_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+          value: data.money.stop_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+          value: data.money.move_cost.breaks,
         },
         {
-          fieldId: `packing[${this.props.move.data.money.move_cost.id}][other]`,
+          fieldId: `packing[${data.money.move_cost.id}][other]`,
           value: value
         },
         {
           fieldId: `packing[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][total_packing]`,
           value: value
         },
@@ -562,11 +487,10 @@ export default class MoveDetailScreen extends React.Component {
           value: hstTax
         }
       ];
-      console.log("FIELDS TO UPDATE", fieldsToUpdate)
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updatePackingAmount(
-          this.props.move.data.move.id,
+          data.move.id,
           fieldsToUpdate,
           value,
           totalCostWithTaxes,
@@ -582,7 +506,7 @@ export default class MoveDetailScreen extends React.Component {
       let fieldsToUpdate = [
         {
           fieldId: `other_cost[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][description]`,
           value: value
         }
@@ -592,47 +516,41 @@ export default class MoveDetailScreen extends React.Component {
       // Update charges with mounted fieldsToUpdate Form
       // setTimeout required to fix iOS issue
       this.timeout = setTimeout(() => {
-        this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+        this.props.updateCharges(data.move.id, fieldsToUpdate);
       }, 1000);
     }
 
     if (type == "other_cost_amount") {
       value = value.replace("$", "");
       value = value ? value : 0;
-      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
-      console.log("NEW TOTAL COST without taxes", newTotalCost)
-      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.other_cost.other_cost || 0) + parseFloat(value)
-      console.log("NEW TOTAL COST", newTotalCost)
+      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+      newTotalCost = newTotalCost - parseFloat(data.money.other_cost.other_cost || 0) + parseFloat(value)
       var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.props.move.data.province_taxes,
-        this.props.move.data.where,
-        this.props.move.data.move,
-        this.props.move.data.money.packing_supplies.total_packing || 0,
+        data.province_taxes,
+        data.where,
+        data.move,
+        data.money.packing_supplies.total_packing || 0,
         newTotalCost - totalTip,
       )
-      console.log("Tax cost:", taxCost)
-      console.log("PstTaxe:", pstTax)
-      console.log("hstTax:", hstTax)
       totalCostWithTaxes = newTotalCost + taxCost
-      console.log("Total cost with taxes", totalCostWithTaxes)
-      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
+      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+          value: data.money.start_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+          value: data.money.stop_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+          value: data.money.move_cost.breaks,
         },
         {
           fieldId: `other_cost[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][other_cost]`,
           value: value
         },
@@ -657,7 +575,7 @@ export default class MoveDetailScreen extends React.Component {
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateOtherCostAmount(
-          this.props.move.data.move.id,
+          data.move.id,
           fieldsToUpdate,
           value,
           totalCostWithTaxes,
@@ -673,14 +591,14 @@ export default class MoveDetailScreen extends React.Component {
       let fieldsToUpdate = [
         {
           fieldId: `surcharge[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][description]`,
           value: value
         }
       ];
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
-        this.props.updateCharges(this.props.move.data.move.id, fieldsToUpdate);
+        this.props.updateCharges(data.move.id, fieldsToUpdate);
       }, 1000);
     }
 
@@ -688,40 +606,34 @@ export default class MoveDetailScreen extends React.Component {
       value = value.replace("$", "");
       value = value ? value : 0;
 
-      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
-      console.log("NEW TOTAL COST without taxes", newTotalCost)
-      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.surcharge.surcharge || 0) + parseFloat(value)
-      console.log("NEW TOTAL COST", newTotalCost)
+      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+      newTotalCost = newTotalCost - parseFloat(data.money.surcharge.surcharge || 0) + parseFloat(value)
       var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.props.move.data.province_taxes,
-        this.props.move.data.where,
-        this.props.move.data.move,
-        this.props.move.data.money.packing_supplies.total_packing || 0,
+        data.province_taxes,
+        data.where,
+        data.move,
+        data.money.packing_supplies.total_packing || 0,
         newTotalCost - totalTip,
       )
-      console.log("Tax cost:", taxCost)
-      console.log("PstTaxe:", pstTax)
-      console.log("hstTax:", hstTax)
       totalCostWithTaxes = newTotalCost + taxCost
-      console.log("Total cost with taxes", totalCostWithTaxes)
-      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
+      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+          value: data.money.start_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+          value: data.money.stop_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+          value: data.money.move_cost.breaks,
         },
         {
           fieldId: `surcharge[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][surcharge]`,
           value: value
         },
@@ -746,7 +658,7 @@ export default class MoveDetailScreen extends React.Component {
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateSurchargeCostAmount(
-          this.props.move.data.move.id,
+          data.move.id,
           fieldsToUpdate,
           value,
           totalCostWithTaxes,
@@ -763,54 +675,48 @@ export default class MoveDetailScreen extends React.Component {
       value = value.replace("km", "");
       value = value ? value : 0;
 
-      let newFuelcost = parseFloat(this.props.move.data.money.fuel.fuel_cost);
+      let newFuelcost = parseFloat(data.money.fuel.fuel_cost);
 
       //Fuel cost recalculation only when the type is $/Km
-      if (this.props.move.data.money.fuel.fuel_type === "$/Km") {
+      if (data.money.fuel.fuel_type === "$/Km") {
         newFuelcost =
-          parseFloat(value) * this.props.move.data.money.fuel.amount;
+          parseFloat(value) * data.money.fuel.amount;
       }
 
-      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
-      console.log("NEW TOTAL COST without taxes", newTotalCost)
-      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.fuel.fuel_cost || 0) + parseFloat(newFuelcost)
-      console.log("NEW TOTAL COST", newTotalCost)
+      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+      newTotalCost = newTotalCost - parseFloat(data.money.fuel.fuel_cost || 0) + parseFloat(newFuelcost)
       var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.props.move.data.province_taxes,
-        this.props.move.data.where,
-        this.props.move.data.move,
-        this.props.move.data.money.packing_supplies.total_packing || 0,
+        data.province_taxes,
+        data.where,
+        data.move,
+        data.money.packing_supplies.total_packing || 0,
         newTotalCost - totalTip,
       )
-      console.log("Tax cost:", taxCost)
-      console.log("PstTaxe:", pstTax)
-      console.log("hstTax:", hstTax)
       totalCostWithTaxes = newTotalCost + taxCost
-      console.log("Total cost with taxes", totalCostWithTaxes)
-      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
+      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
       let fieldsToUpdate = [
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+          value: data.money.start_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+          value: data.money.stop_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+          value: data.money.move_cost.breaks,
         },
         {
           fieldId: `fuel_cost[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][kilometers]`,
           value: value
         },
         {
           fieldId: `fuel_cost[${
-            this.props.move.data.money.move_cost.id
+            data.money.move_cost.id
             }][fuel_cost]`,
           value: newFuelcost
         },
@@ -835,7 +741,7 @@ export default class MoveDetailScreen extends React.Component {
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateFuelCostAmount(
-          this.props.move.data.move.id,
+          data.move.id,
           fieldsToUpdate,
           newFuelcost.toFixed(2),
           totalCostWithTaxes,
@@ -852,45 +758,39 @@ export default class MoveDetailScreen extends React.Component {
       value = value.replace("$", "");
       value = value ? value : 0;
 
-      newTotalCost = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.props.move.data.move.gst_hst) - parseFloat(this.props.move.data.move.pst)
-      console.log("NEW TOTAL COST without taxes", newTotalCost)
-      newTotalCost = newTotalCost - parseFloat(this.props.move.data.money.tip.tip_cost || 0) + parseFloat(value)
-      console.log("NEW TOTAL COST", newTotalCost)
+      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+      newTotalCost = newTotalCost - parseFloat(data.money.tip.tip_cost || 0) + parseFloat(value)
       var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.props.move.data.province_taxes,
-        this.props.move.data.where,
-        this.props.move.data.move,
-        this.props.move.data.money.packing_supplies.total_packing || 0,
+        data.province_taxes,
+        data.where,
+        data.move,
+        data.money.packing_supplies.total_packing || 0,
         newTotalCost - value,
       )
-      console.log("Tax cost:", taxCost)
-      console.log("PstTaxe:", pstTax)
-      console.log("hstTax:", hstTax)
       totalCostWithTaxes = newTotalCost + taxCost
-      console.log("Total cost with taxes", totalCostWithTaxes)
-      newBalanceDue = parseFloat(this.props.move.data.move.balance_due) - parseFloat(this.props.move.data.move.total_cost) + parseFloat(totalCostWithTaxes)
+      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
       let fieldsToUpdate = [
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][start]`,
-          value: this.props.move.data.money.start_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+          value: data.money.start_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][stop]`,
-          value: this.props.move.data.money.stop_time,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+          value: data.money.stop_time,
         },
         {
-          fieldId: `cost_hourly[${this.props.move.data.money.move_cost.id}][breaks]`,
-          value: this.props.move.data.money.move_cost.breaks,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+          value: data.money.move_cost.breaks,
         },
         {
           fieldId: `tip[${
-            this.props.move.data.money.tip.id
+            data.money.tip.id
             }][amount]`,
           value: value
         },
         {
           fieldId: `tip[${
-            this.props.move.data.money.tip.id
+            data.money.tip.id
             }][tip_cost]`,
           value: value
         },
@@ -915,7 +815,7 @@ export default class MoveDetailScreen extends React.Component {
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateTipCostAmount(
-          this.props.move.data.move.id,
+          data.move.id,
           fieldsToUpdate,
           value,
           totalCostWithTaxes,
@@ -946,11 +846,12 @@ export default class MoveDetailScreen extends React.Component {
     let allCost;
     let totalCostWithTaxes;
     let balanceDue;
-    let totalTip = this.props.move && this.props.move.data && this.props.move.data.money && this.props.move.data.money.tip && this.props.move.data.money.tip.amount || 0
+    const { data } = this.state
+    let totalTip = data && data.money && data.money.tip && data.money.tip.amount || 0
     switch (action) {
       //When confirm, start action and update the response, with received_pending=true
       case "confirm":
-        this.props.setConfirmAction(this.props.move.data.move.id);
+        this.props.setConfirmAction(data.move.id);
         break;
       //When confirm,   update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
       case "start":
@@ -959,94 +860,80 @@ export default class MoveDetailScreen extends React.Component {
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
         timeStart = timeConverted;
-        timeBreak = this.props.move.data.money.move_cost.breaks
-          ? this.props.move.data.money.move_cost.breaks
+        timeBreak = data.money.move_cost.breaks
+          ? data.money.move_cost.breaks
           : "0:0";
-        timeStop = this.props.move.data.money.stop_time;
-        travel = this.props.move.data.money.move_cost.travel;
-        estimationTime = this.props.move.data.when.details.estimation_time;
+        timeStop = data.money.stop_time;
+        travel = data.money.move_cost.travel;
+        estimationTime = data.when.details.estimation_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
         timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
         timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-
-        console.log("time start", timeStart);
-        console.log("time stop", timeStop);
-        console.log("time diff", timeDiff);
-        moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
+        moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
-          this.props.move.data.money.move_cost.move_cost,
-          this.props.move.data.money.move_cost.cost_type,
-          this.props.move.data.move.total_cost,
-          this.props.move.data.move.balance_due,
+          data.money.move_cost.move_cost,
+          data.money.move_cost.cost_type,
+          data.move.total_cost,
+          data.move.balance_due,
           timeStop,
           timeBreak,
           travel,
           timeDiffDecimal,
           estimationTime,
           moveCostHourlyRate,
-          this.props.move.data.move.discount_selected,
-          this.props.move.data.money.discount.amount,
-          this.props.move.data.money.discount.discount_type,
-          this.props.move.data.money.discount.discount,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
+          data.money.discount.discount,
 
-          this.props.move.data.move.discount2_selected,
-          this.props.move.data.money.discount.amount2,
-          this.props.move.data.money.discount.discount_type2,
-          this.props.move.data.money.discount.discount2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
+          data.money.discount.discount2,
 
-          this.props.move.data.move.discount3_selected,
-          this.props.move.data.money.discount.amount3,
-          this.props.move.data.money.discount.discount_type3,
-          this.props.move.data.money.discount.discount3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
+          data.money.discount.discount3,
 
-          this.props.move.data.money.fuel.fuel_cost,
-          this.props.move.data.money.fuel.fuel_type,
-          this.props.move.data.money.fuel.amount,
+          data.money.fuel.fuel_cost,
+          data.money.fuel.fuel_type,
+          data.money.fuel.amount,
 
-          this.props.move.data.money.insurance.insurance_cost,
-          this.props.move.data.money.insurance.insurance_type,
-          this.props.move.data.money.insurance.amount,
-          parseFloat(this.props.move.data.move.gst_hst) + parseFloat(this.props.move.data.move.pst)
+          data.money.insurance.insurance_cost,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          parseFloat(data.move.gst_hst) + parseFloat(data.move.pst)
         );
 
-        console.log("All cost", allCost)
         var { taxCost, pstTax, hstTax } = calculateTaxes(
-          this.props.move.data.province_taxes,
-          this.props.move.data.where,
-          this.props.move.data.move,
-          this.props.move.data.money.packing_supplies.total_packing || 0,
+          data.province_taxes,
+          data.where,
+          data.move,
+          data.money.packing_supplies.total_packing || 0,
           allCost['newTotalCost'] - totalTip,
         )
-
-        console.log("Tax cost", taxCost)
-
-        console.log("NEW TOTAL COST", allCost['newTotalCost'])
-
 
         totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
         balanceDue =
           totalCostWithTaxes -
           parseFloat(
-            this.props.move.data.move.payment &&
-              this.props.move.data.move.payment != ""
-              ? this.props.move.data.move.payment
+            data.move.payment &&
+              data.move.payment != ""
+              ? data.move.payment
               : 0
           ) -
           parseFloat(
-            this.props.move.data.move.deposit &&
-              this.props.move.data.move.deposit != ""
-              ? this.props.move.data.move.deposit
+            data.move.deposit &&
+              data.move.deposit != ""
+              ? data.move.deposit
               : 0
           );
 
-        console.log("TAXES hst", hstTax)
-        console.log("TAXES PST", pstTax)
-        console.log("total cost with taxes", totalCostWithTaxes)
-
         this.props.setCostHourlyStartAction(
-          this.props.move.data.move.id,
-          this.props.move.data.money.move_cost.id,
+          data.move.id,
+          data.money.move_cost.id,
           allCost["newMoveCost"],
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
@@ -1068,89 +955,79 @@ export default class MoveDetailScreen extends React.Component {
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()}`;
 
-        timeStart = this.props.move.data.money.start_time;
-        timeStop = this.props.move.data.money.stop_time;
+        timeStart = data.money.start_time;
+        timeStop = data.money.stop_time;
         timeBreak = time;
-        travel = this.props.move.data.money.move_cost.travel;
+        travel = data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
         timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
         timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-        estimationTime = this.props.move.data.when.details.estimation_time;
-        moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
+        estimationTime = data.when.details.estimation_time;
+        moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
-          this.props.move.data.money.move_cost.move_cost,
-          this.props.move.data.money.move_cost.cost_type,
-          this.props.move.data.move.total_cost,
-          this.props.move.data.move.balance_due,
+          data.money.move_cost.move_cost,
+          data.money.move_cost.cost_type,
+          data.move.total_cost,
+          data.move.balance_due,
           timeStop,
           timeBreak,
           travel,
           timeDiffDecimal,
           estimationTime,
           moveCostHourlyRate,
-          this.props.move.data.move.discount_selected,
-          this.props.move.data.money.discount.amount,
-          this.props.move.data.money.discount.discount_type,
-          this.props.move.data.money.discount.discount,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
+          data.money.discount.discount,
 
-          this.props.move.data.move.discount2_selected,
-          this.props.move.data.money.discount.amount2,
-          this.props.move.data.money.discount.discount_type2,
-          this.props.move.data.money.discount.discount2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
+          data.money.discount.discount2,
 
-          this.props.move.data.move.discount3_selected,
-          this.props.move.data.money.discount.amount3,
-          this.props.move.data.money.discount.discount_type3,
-          this.props.move.data.money.discount.discount3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
+          data.money.discount.discount3,
 
-          this.props.move.data.money.fuel.fuel_cost,
-          this.props.move.data.money.fuel.fuel_type,
-          this.props.move.data.money.fuel.amount,
+          data.money.fuel.fuel_cost,
+          data.money.fuel.fuel_type,
+          data.money.fuel.amount,
 
-          this.props.move.data.money.insurance.insurance_cost,
-          this.props.move.data.money.insurance.insurance_type,
-          this.props.move.data.money.insurance.amount,
-          parseFloat(this.props.move.data.move.gst_hst) + parseFloat(this.props.move.data.move.pst)
+          data.money.insurance.insurance_cost,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          parseFloat(data.move.gst_hst) + parseFloat(data.move.pst)
         );
 
-        console.log("All cost", allCost)
         var { taxCost, pstTax, hstTax } = calculateTaxes(
-          this.props.move.data.province_taxes,
-          this.props.move.data.where,
-          this.props.move.data.move,
-          this.props.move.data.money.packing_supplies.total_packing || 0,
+          data.province_taxes,
+          data.where,
+          data.move,
+          data.money.packing_supplies.total_packing || 0,
           allCost['newTotalCost'] - totalTip,
         )
-
-        console.log("Tax cost", taxCost)
-
-        console.log("NEW TOTAL COST", allCost['newTotalCost'])
-
 
         totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
         balanceDue =
           totalCostWithTaxes -
           parseFloat(
-            this.props.move.data.move.payment &&
-              this.props.move.data.move.payment != ""
-              ? this.props.move.data.move.payment
+            data.move.payment &&
+              data.move.payment != ""
+              ? data.move.payment
               : 0
           ) -
           parseFloat(
-            this.props.move.data.move.deposit &&
-              this.props.move.data.move.deposit != ""
-              ? this.props.move.data.move.deposit
+            data.move.deposit &&
+              data.move.deposit != ""
+              ? data.move.deposit
               : 0
           );
 
-        console.log("TAXES hst", hstTax)
-        console.log("TAXES PST", pstTax)
-        console.log("total cost with taxes", totalCostWithTaxes)
-
         this.props.setCostHourlyBreakAction(
-          this.props.move.data.move.id,
-          this.props.move.data.money.move_cost.id,
+          data.move.id,
+          data.money.move_cost.id,
           allCost["newMoveCost"],
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
@@ -1166,99 +1043,85 @@ export default class MoveDetailScreen extends React.Component {
         );
         break;
       case "stop":
-        console.log("stop on press ok");
         time = `${(date.getHours() < 10 ? "0" : "") +
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
-        timeStart = this.props.move.data.money.start_time;
-        timeBreak = this.props.move.data.money.move_cost.breaks
-          ? this.props.move.data.money.move_cost.breaks
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+          ? data.money.move_cost.breaks
           : "0:0";
         timeStop = timeConverted;
-        travel = this.props.move.data.money.move_cost.travel;
+        travel = data.money.move_cost.travel;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
         timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
         timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-        console.log("time start", timeStart);
-        console.log("time stop", timeStop);
-        console.log("time diff", timeDiff);
-        estimationTime = this.props.move.data.when.details.estimation_time;
-        moveCostHourlyRate = this.props.move.data.money.move_cost.hourly_rate;
+        estimationTime = data.when.details.estimation_time;
+        moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
-          this.props.move.data.money.move_cost.move_cost,
-          this.props.move.data.money.move_cost.cost_type,
-          this.props.move.data.move.total_cost,
-          this.props.move.data.move.balance_due,
+          data.money.move_cost.move_cost,
+          data.money.move_cost.cost_type,
+          data.move.total_cost,
+          data.move.balance_due,
           timeStop,
           timeBreak,
           travel,
           timeDiffDecimal,
           estimationTime,
           moveCostHourlyRate,
-          this.props.move.data.move.discount_selected,
-          this.props.move.data.money.discount.amount,
-          this.props.move.data.money.discount.discount_type,
-          this.props.move.data.money.discount.discount,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
+          data.money.discount.discount,
 
-          this.props.move.data.move.discount2_selected,
-          this.props.move.data.money.discount.amount2,
-          this.props.move.data.money.discount.discount_type2,
-          this.props.move.data.money.discount.discount2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
+          data.money.discount.discount2,
 
-          this.props.move.data.move.discount3_selected,
-          this.props.move.data.money.discount.amount3,
-          this.props.move.data.money.discount.discount_type3,
-          this.props.move.data.money.discount.discount3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
+          data.money.discount.discount3,
 
-          this.props.move.data.money.fuel.fuel_cost,
-          this.props.move.data.money.fuel.fuel_type,
-          this.props.move.data.money.fuel.amount,
+          data.money.fuel.fuel_cost,
+          data.money.fuel.fuel_type,
+          data.money.fuel.amount,
 
-          this.props.move.data.money.insurance.insurance_cost,
-          this.props.move.data.money.insurance.insurance_type,
-          this.props.move.data.money.insurance.amount,
-          parseFloat(this.props.move.data.move.gst_hst) + parseFloat(this.props.move.data.move.pst)
+          data.money.insurance.insurance_cost,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          parseFloat(data.move.gst_hst) + parseFloat(data.move.pst)
         );
 
-        console.log("All cost", allCost)
         var { taxCost, pstTax, hstTax } = calculateTaxes(
-          this.props.move.data.province_taxes,
-          this.props.move.data.where,
-          this.props.move.data.move,
-          this.props.move.data.money.packing_supplies.total_packing || 0,
+          data.province_taxes,
+          data.where,
+          data.move,
+          data.money.packing_supplies.total_packing || 0,
           allCost['newTotalCost'] - totalTip,
         )
-
-        console.log("Tax cost", taxCost)
-
-        console.log("NEW TOTAL COST", allCost['newTotalCost'])
-
 
         totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
         balanceDue =
           totalCostWithTaxes -
           parseFloat(
-            this.props.move.data.move.payment &&
-              this.props.move.data.move.payment != ""
-              ? this.props.move.data.move.payment
+            data.move.payment &&
+              data.move.payment != ""
+              ? data.move.payment
               : 0
           ) -
           parseFloat(
-            this.props.move.data.move.deposit &&
-              this.props.move.data.move.deposit != ""
-              ? this.props.move.data.move.deposit
+            data.move.deposit &&
+              data.move.deposit != ""
+              ? data.move.deposit
               : 0
           );
 
-        console.log("TAXES hst", hstTax)
-        console.log("TAXES PST", pstTax)
-        console.log("total cost with taxes", totalCostWithTaxes)
-
         this.props.setCostHourlyStopAction(
-          this.props.move.data.move.id,
-          this.props.move.data.money.move_cost.id,
+          data.move.id,
+          data.money.move_cost.id,
           allCost["newMoveCost"],
           allCost["newDiscount1Cost"],
           allCost["newDiscount2Cost"],
@@ -1275,16 +1138,15 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "sendInvoice":
         // Set paynow to true
-        console.log("SEND INVOICE?", true)
-        this.props.setSendInvoiceStage(this.props.move.data.move.id, true);
+        this.props.setSendInvoiceStage(data.move.id, true);
         break;
       case "complete":
-        let totalCost = parseFloat(this.props.move.data.move.total_cost || 0)
+        let totalCost = parseFloat(data.move.total_cost || 0)
         let paymentAmount = parseFloat(this.state.paymentAmount || 0)
         balanceDue = totalCost - paymentAmount
-        this.props.updatePaymentAmount(this.props.move.data.move.id, this.props.move.data.money.move_cost.id, paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
+        this.props.updatePaymentAmount(data.move.id, data.money.move_cost.id, paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
         if (balanceDue <= 0) {
-          this.props.setCompleteStage(this.props.move.data.move.id);
+          this.props.setCompleteStage(data.move.id);
         }
         break;
       default:
@@ -1335,25 +1197,10 @@ export default class MoveDetailScreen extends React.Component {
       case "start":
         this.setState({ isStartmove: false });
         break;
-      case "sendInvoice":
-        // Set paynow to false
-        // console.log("SEND INVOICE?", false)
-        // this.props.setSendInvoiceStage(this.props.move.data.move.id, false);
-        break;
       default:
         return;
     }
   };
-
-  onCheck(option) {
-    if (option == "payNow") {
-      this.setState({ payNow: !this.state.payNow });
-    }
-  }
-
-  closeInvoiceModal() {
-    this.setState({ isInvoiceModal: false });
-  }
 
   renderCompleteMoveModal = () => (
     <View style={{ flex: 1, padding: 24 }}>
@@ -1365,12 +1212,12 @@ export default class MoveDetailScreen extends React.Component {
         }}
       >
         <Text style={styles.title}>Total Cost</Text>
-        {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
-          <Text style={styles.text}>{`$ ${parseFloat(this.props.move.data.move.total_cost).toFixed(2) || 0}`}</Text>
+        {this.state.data && this.state.data.move && this.state.data.move.balance_due && (
+          <Text style={styles.text}>{`$ ${parseFloat(this.state.data.move.total_cost).toFixed(2) || 0}`}</Text>
         )}
         <Text style={styles.title}>Balance Due</Text>
-        {this.props.move && this.props.move.data && this.props.move.data.move && this.props.move.data.move.balance_due && (
-          <Text style={styles.text}>{`$ ${parseFloat(this.props.move.data.move.balance_due).toFixed(2) || 0}`}</Text>
+        {this.state.data && this.state.data.move && this.state.data.move.balance_due && (
+          <Text style={styles.text}>{`$ ${parseFloat(this.state.data.move.balance_due).toFixed(2) || 0}`}</Text>
         )}
         <Text style={styles.title}>Payment Received</Text>
         <Item regular>
@@ -1461,7 +1308,7 @@ export default class MoveDetailScreen extends React.Component {
         </ListItem>
       </ScrollView>
 
-      {!this.props.isFetching && this.props.move && this.props.move.data && this.props.move.data.move && (
+      {!this.props.isFetching && this.state.data && this.state.data.move && (
         <View
           style={{
             flexDirection: "row",
@@ -1491,24 +1338,22 @@ export default class MoveDetailScreen extends React.Component {
 
   render = () => {
     const {
-      move,
+      getMoveDetails,
       updateCostsSelected,
       updatePaymentType,
       updatePaymentAmount
     } = this.props;
     const {
-      permissions,
+      data,
       alert,
-      isComplete,
       actionColor,
       actionIcon,
       actionName,
       totalTaxes,
-      totalCost,
-      balanceDue
+      totalCost
     } = this.state;
-    console.log("PROPS", this.props.move)
-    console.log("STATE", this.state)
+    let isComplete = data && data.stage === 'Complete' ? true : false;
+    console.log("Data", data)
     return (
       <Root>
         <KeyboardAvoidingView
@@ -1523,7 +1368,7 @@ export default class MoveDetailScreen extends React.Component {
               refreshControl={(
                 <RefreshControl
                   refreshing={this.props.move.isFetching}
-                  onRefresh={() => this.props.getMoveDetails(this.props.move.data.move.id)}
+                  onRefresh={() => getMoveDetails(data.move.id)}
                 />
               )}
             >
@@ -1534,117 +1379,117 @@ export default class MoveDetailScreen extends React.Component {
                 </Text>
               ) : null}
 
-              {move.data.who ? (
+              {data && data.who ? (
                 <ExpandableCard
                   title="Who"
                   icon="user"
-                  info={move.data.who.name != "" && move.data.permissions.can_view_customer_contact ? move.data.who.name : ""}
-                  move={move.data.move}
+                  info={data.who.name != "" && data.permissions.can_view_customer_contact ? data.who.name : ""}
+                  move={data.move}
                 >
-                  <WhoSection who={move.data.who} permissions={move.data.permissions} />
-                  {this.renderAlerts(move.data.who.move_type_alert, move.data.who.move_type_alert_importance)}
-                  {this.renderAlerts(move.data.who.move_source_alert, move.data.who.move_source_alert_importance)}
+                  <WhoSection who={data.who} permissions={data.permissions} />
+                  {this.renderAlerts(data.who.move_type_alert, data.who.move_type_alert_importance)}
+                  {this.renderAlerts(data.who.move_source_alert, data.who.move_source_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
-              {move.data.what ? (
+              {data.what ? (
                 <ExpandableCard
                   title="What"
                   icon="suitcase"
                   info={
-                    (move.data.what.cargo_type != ""
-                      ? move.data.what.cargo_type
+                    (data.what.cargo_type != ""
+                      ? data.what.cargo_type
                       : "") +
-                    (move.data.what.descriptor != ""
-                      ? " | " + move.data.what.descriptor
+                    (data.what.descriptor != ""
+                      ? " | " + data.what.descriptor
                       : "")
                   }
-                  move={move.data.move}
+                  move={data.move}
                 >
-                  <WhatSection what={move.data.what} />
-                  {this.renderAlerts(move.data.what.cargo_alert_id, move.data.what.cargo_alert_importance)}
+                  <WhatSection what={data.what} />
+                  {this.renderAlerts(data.what.cargo_alert_id, data.what.cargo_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
-              {move.data.where ? (
+              {data.where ? (
                 <ExpandableCard
                   title="Where"
                   icon="location-arrow"
                   info={
-                    (move.data.where.location_from.length > 0 && move.data.where.location_from[0].locale != ""
-                      ? move.data.where.location_from[0].locale
+                    (data.where.location_from.length > 0 && data.where.location_from[0].locale != ""
+                      ? data.where.location_from[0].locale
                       : "") +
-                    (move.data.where.location_to.length > 0 && move.data.where.location_to[0].locale != ""
-                      ? " | " + move.data.where.location_to[0].locale
+                    (data.where.location_to.length > 0 && data.where.location_to[0].locale != ""
+                      ? " | " + data.where.location_to[0].locale
                       : "")
                   }
-                  move={move.data.move}
+                  move={data.move}
                 >
-                  <WhereSection where={move.data.where} permissions={move.data.permissions} />
-                  {move.data.where.location_from.map((where) => (
+                  <WhereSection where={data.where} permissions={data.permissions} />
+                  {data.where.location_from.map((where) => (
                     this.renderAlerts(where.access_alert_id, where.access_alert_importance)
                   ))}
-                  {move.data.where.location_to.map((where) => (
+                  {data.where.location_to.map((where) => (
                     this.renderAlerts(where.access_alert_id, where.access_alert_importance)
                   ))}
                 </ExpandableCard>
               ) : null}
 
-              {move.data.when ? (
+              {data.when ? (
                 <ExpandableCard
                   title="When"
                   icon="clock-o"
                   info={
-                    move.data.when.details.estimation_time != ""
-                      ? "Est: " + move.data.when.details.estimation_time
+                    data.when.details.estimation_time != ""
+                      ? "Est: " + data.when.details.estimation_time
                       : ""
                   }
-                  move={move.data.move}
+                  move={data.move}
                 >
-                  <WhenSection when={move.data.when} />
-                  {this.renderAlerts(move.data.when.details.time_alert_id, move.data.when.details.time_alert_importance)}
+                  <WhenSection when={data.when} />
+                  {this.renderAlerts(data.when.details.time_alert_id, data.when.details.time_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
-              {move.data.how ? (
+              {data.how ? (
                 <ExpandableCard
                   title="How"
                   icon="truck"
                   info={
-                    (move.data.how.truck.truck.description != ""
-                      ? move.data.how.truck.truck.description
+                    (data.how.truck.truck.description != ""
+                      ? data.how.truck.truck.description
                       : "") +
-                    (move.data.how.truck.user
-                      ? " | " + move.data.how.truck.user.name
+                    (data.how.truck.user
+                      ? " | " + data.how.truck.user.name
                       : "")
                   }
-                  move={move.data.move}
+                  move={data.move}
                 >
-                  <HowSection how={move.data.how} />
-                  {this.renderAlerts(move.data.how.truck.equipment_alert_id, move.data.how.equipment_alert_importance)}
+                  <HowSection how={data.how} />
+                  {this.renderAlerts(data.how.truck.equipment_alert_id, data.how.equipment_alert_importance)}
                 </ExpandableCard>
               ) : null}
 
-              {move.data.money && move.data.permissions.can_view_money ? (
+              {data.money && data.permissions.can_view_money ? (
                 <ExpandableCard
                   title={"Money"}
                   icon="dollar"
-                  info={"Balance Due: $" + balanceDue}
-                  move={move.data.move}
+                  info={"Balance Due: $" + data.move.balance_due}
+                  move={data.move}
                 >
                   <MoneySection
-                    money={move.data.money}
-                    move={move.data.move}
-                    when={move.data.when}
-                    where={move.data.where}
-                    permissions={move.data.permissions}
-                    provinceTaxes={move.data.province_taxes}
-                    payment={move.data.payment}
+                    money={data.money}
+                    move={data.move}
+                    when={data.when}
+                    where={data.where}
+                    permissions={data.permissions}
+                    provinceTaxes={data.province_taxes}
+                    payment={data.payment}
                     actionName={actionName}
                     isComplete={isComplete}
                     totalTaxes={totalTaxes}
                     totalCost={totalCost}
-                    balanceDue={balanceDue}
+                    balanceDue={data.move.balance_due}
                     handleActionButton={this.handleActionButton.bind(this)}
                     onChangeTextHandler={this.onChangeTextHandler.bind(this)}
                     updatePaymentType={updatePaymentType}
@@ -1657,11 +1502,11 @@ export default class MoveDetailScreen extends React.Component {
               {/*Empty space to prevent overlap FAB button with the last card*/}
               <View style={{ height: 100 }} />
               <Spinner
-                visible={move.updating}
+                visible={this.props.move.updating}
                 textContent={"Updating costs..."}
                 textStyle={styles.spinnerTextStyle}
               />
-              {!move.isFetching && (
+              {!this.props.move.isFetching && (
                 <Modal isVisible={this.state.isCompleteMoveModal} style={styles.modal}
                   onBackButtonPress={() => this.toggleCompleteModal()} propagateSwipe>
                   {this.renderCompleteMoveModal()}
@@ -1669,7 +1514,7 @@ export default class MoveDetailScreen extends React.Component {
               )}
             </Content>
           </Container>
-          {!move.isFetching && move.data.permissions && move.data.permissions.can_edit_my_moves &&
+          {!this.props.move.isFetching && data.permissions && data.permissions.can_edit_my_moves &&
             (actionName === "start" || actionName === "stop") ? (
               <FabTimePicker
                 type={actionName}
@@ -1679,11 +1524,11 @@ export default class MoveDetailScreen extends React.Component {
               />
             ) : null}
 
-          {!move.isFetching && !isComplete &&
+          {!this.props.move.isFetching && !isComplete &&
             (actionName == 'confirm' ||
-              (move.data.permissions && move.data.permissions.can_edit_my_moves &&
-                move.data.sub_stage !== "Payment" &&
-                move.data.sub_stage !== "Post" &&
+              (data.permissions && data.permissions.can_edit_my_moves &&
+                data.sub_stage !== "Payment" &&
+                data.sub_stage !== "Post" &&
                 actionName !== "start" &&
                 actionName !== "stop")) ? (
               <View>
@@ -2008,23 +1853,11 @@ var styles = StyleSheet.create({
 
 MoveDetailScreen.navigationOptions = ({ navigation }) => {
   return {
-    title:
-      navigation.getParam("clientName") +
-      " ⋅ " +
-      getFormattedDate(navigation.getParam("moveTime")),
+    title: `${navigation.getParam("clientName")} . ${getFormattedDate(navigation.getParam("moveTime"))}`,
     headerTintColor: "#fff",
     headerStyle: {
       backgroundColor: navigation.getParam("color")
     },
-    // headerLeft: (to
-    //   <Button transparent>
-    //     <Icon style={{ marginLeft: 15, marginTop: 10, color: 'white' }} onPress={() => { navigation.navigate('Moves') }} name={'md-arrow-back'} />
-    //   </Button>
-    // ),
-    // headerRight: (
-    //   <Text style={{ color: '#fff', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
-    //   <Icon
-    // ),
     headerRight: (
       <View>
         <Button transparent
