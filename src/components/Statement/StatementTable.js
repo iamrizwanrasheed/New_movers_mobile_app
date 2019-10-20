@@ -2,7 +2,13 @@ import React from 'react';
 import {Text, View} from "native-base";
 import * as Font from "expo-font";
 import {StyleSheet, FlatList} from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import DatePicker from 'react-native-datepicker'
+///////////////////////////////////
 
+
+
+/////////////////////////////////
 const styles = StyleSheet.create({
     header: {
         width: '100%',
@@ -80,7 +86,8 @@ const styles = StyleSheet.create({
     greyText: {
         color: '#444444',
         fontSize: 12,
-        overflow: 'hidden'
+        overflow: 'hidden',
+        paddingLeft: 5
     },
     notesText: {
         fontSize: 12,
@@ -93,7 +100,10 @@ export default class StatementTable extends React.Component {
         super(props);
         this.state = {
             fontLoaded: false,
+            dateFrom:"2016-05-15",
+            dateTo:"2016-05-15"
         }
+      
     }
 
     async componentWillMount() {
@@ -110,22 +120,44 @@ export default class StatementTable extends React.Component {
                 <View style={styles.dataTopView}>
                     <View style={styles.blockSmall}>
                         <View style={styles.blockAlignment}>
-                            <Text style={styles.greyBoldText} numberOfLines={1}>
-                                {item.name || 'Name'}
-                            </Text>
+                        { item.share_type === "From Comany" || 
+                    item.share_type == "To company" ?
+                    <Text style={styles.greyText} numberOfLines={1}>
+                    {(item.share_type && ('$' + item.share_type)) || ''}
+                </Text>
+                     :
+                     <Text style={styles.greyText} numberOfLines={1}>
+                     {(item.move_contract_name.replace(/(<([^>]+)>)/gi, '') && ( item.move_contract_name.replace(/(<([^>]+)>)/gi, ''))) || 'Name'}
+                 </Text>
+
+    }
+                            {/* <Text style={styles.greyBoldText} numberOfLines={1}>
+                                {item.move_contract_name || 'Name'}
+                            </Text> */}
                             <Text style={styles.greyText} numberOfLines={1}>
                                 {item.date || 'Date'}
                             </Text>
                         </View>
                     </View>
                     <View style={styles.blockSmall}>
+                   {/* { item.share_type === "From Comany" || 
+                    item.share_type == "To company" ?
+                    <Text style={styles.greyText} numberOfLines={1}>
+                    {(item.share_type && ('$' + item.share_type)) || ''}
+                </Text>
+                     :
+                     <Text style={styles.greyText} numberOfLines={1}>
+                     {(item.move_contract_name && ('$' + item.move_contract_name)) || ''}
+                 </Text>
+
+    } */}
                         <Text style={styles.greyText} numberOfLines={1}>
-                            {(item.my_share && ('$' + item.my_share)) || ''}
+                            {(item.share && ('$' + item.share)) || ''}
                         </Text>
                     </View>
                     <View style={styles.block}>
                         <Text style={[styles.greyText, styles.textCenter]} numberOfLines={1}>
-                            {(item.received && ('$' + item.received)) || ''}
+                            {(item.total_balance && ('$' + item.total_balance)) || ''}
                         </Text>
                     </View>
                     <View style={styles.block}>
@@ -143,10 +175,61 @@ export default class StatementTable extends React.Component {
         </View>
     }
 
+    datePikerFun(text){
+        return     <DatePicker
+        style={{width: 125,}}
+        date={text === 'from' ? this.state.dateFrom : this.state.dateTo}
+        mode="date"
+        placeholder="select date"
+        format="YYYY-MM-DD"
+        minDate="2016-05-01"
+        maxDate="2016-06-01"
+        confirmBtnText="Confirm"
+        cancelBtnText="Cancel"
+        customStyles={{
+          dateIcon: {
+            position: 'absolute',
+            left: 0,
+            top: 4,
+            marginLeft: 0
+          },
+          dateInput: {
+            marginLeft: 36,
+            height:30
+          }
+          // ... You can check the source to find the other keys.
+        }}
+        onDateChange={(date) => { 
+            console.warn(date)
+            text === 'from' ? this.setState({dateFrom: date}) : this.setState({dateTo: date})
+        }}
+      />
+    }
     render() {
         const {data, loading} = this.props;
         return (
+            data.length > 0 ? 
             <View>
+                   <View style={{flexDirection: 'row', padding:5}}>
+                <View style={{flexDirection: 'row', padding:5}}>
+                <Text style={{marginTop: 7}}>
+                        From: {' '}
+                    </Text>
+
+                    {this.datePikerFun('from')}
+   
+                </View>
+
+                {/* /////////////////// */}
+                <View style={{flexDirection: 'row', padding:5}}>
+                    <Text style={{marginTop: 7}}>
+                        To: {' '}
+                    </Text>
+
+                    {this.datePikerFun('to')}
+              </View>
+
+                </View>
                 <View style={styles.header}>
                     <View style={styles.blockSmall}>
                         <Text style={styles.headerText}>EVENT</Text>
@@ -161,6 +244,10 @@ export default class StatementTable extends React.Component {
                         <Text style={[styles.headerText, styles.textRight]}>OWED TO ME</Text>
                     </View>
                 </View>
+
+             
+
+
                 {!loading && (data && (data.length > 0)) && <FlatList
                     data={data}
                     renderItem={({item}) => this.renderItem(item)}
@@ -172,6 +259,7 @@ export default class StatementTable extends React.Component {
                     </Text>
                 </View>}
             </View>
+            : null
         )
     }
 }

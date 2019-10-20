@@ -16,7 +16,8 @@ import {
   RefreshControl,
   Platform,
   StatusBar,
-  AsyncStorage
+  AsyncStorage,
+  ActivityIndicator
 } from 'react-native';
 import {
   getFormattedDate,
@@ -85,89 +86,90 @@ let app = require('../../../app.json');
 //     date: '22/9/19',
 //   },
 // ];
-const _data =[
-{
-'move_contract_name':"IvánC Aug12 Pla",
-'date': 'Mon, 12 Aug 2019',
-'share_type': "Driver Share", 
-'share': "0.00", 
-'cash': "210.00",
-'balance': "-34174.51",
-'total_shares': 0.0,
-'total_cash': 0.3417451e5,
-'total_balance': -0.93951908e6,
-'payment_type': "Interac",
-'payment_bank': "210.00", 
-'payment_cash': "33964.51"
-}, 
-{
-'move_contract_name': "D3te Oct03 05", 
-'date': 'Tue, 06 Aug 2019', 
-'share_type':"Driver Share", 
-'share':"0.00", 
-'cash':"31782.00", 
-'balance':"-33964.51", 
-'total_shares':0.0, 
-'total_cash':0.3396451e5, 
-'total_balance':-0.19208986e6, 
-'payment_type':"Cash", 
-'payment_bank':"0.00", 
-'payment_cash':"33964.51"
-}, 
-{
-'move_contract_name': "Cust3 Sep01 11",
-'date': 'Tue, 18 Jun 2019',
-'share_type':"Driver Share",
-'share':"0.00",
-'cash':"1000.00",
-'balance':"-2182.51",
-'total_shares':0.0, 
-'total_cash':0.218251e4,
-'total_balance':-0.3590479e5, 
-'payment_type':"Cash",
-'payment_bank':"0.00",
-'payment_cash':"2182.51"
-},
-{
-'move_contract_name': "D1te Oct01 05",
-'date': 'Tue, 09 Oct 2018', 
-'share_type':"Driver Share",
-'share':"0.00", 
-'cash':"876.51", 
-'balance':"-1182.51",
-'total_shares':0.0, 
-'total_cash':0.118251e4, 
-'total_balance':-0.179451e4,
-'payment_type':"Cash",
-'payment_bank':"0.00", 
-'payment_cash':"1182.51"
-},
-{
-'move_contract_name':"Cust4 Sep14 Tru",
-'date': 'Mon, 08 Oct 2018', 
-'share_type':"Driver Share",
-'share':"0.00", 'cash':"306.00", 
-'balance':"-306.00", 
-'total_shares':0.0, 
-'total_cash':0.306e3, 'total_balance':-0.306e3, 
-'payment_type':"Cash", 
-'payment_bank':"0.00", 
-'payment_cash':"306.00"
-}, 
-{
-'move_contract_name': "", 
-'date':"", 
-'share_type':"Previous Balance", 
-'share':"", 'cash':"", 
-'balance':"0.00", 
-'total_shares':"", 
-'total_cash':"", 
-'total_balance':"0.00", 
-'payment_type':"", 
-'payment_bank':"0.00", 
-'payment_cash':"0.00"
-},
-];
+//json
+// const _data =[
+// {
+// 'move_contract_name':"IvánC Aug12 Pla",
+// 'date': 'Mon, 12 Aug 2019',
+// 'share_type': "Driver Share", 
+// 'share': "0.00", 
+// 'cash': "210.00",
+// 'balance': "-34174.51",
+// 'total_shares': 0.0,
+// 'total_cash': 0.3417451e5,
+// 'total_balance': -0.93951908e6,
+// 'payment_type': "Interac",
+// 'payment_bank': "210.00", 
+// 'payment_cash': "33964.51"
+// }, 
+// {
+// 'move_contract_name': "D3te Oct03 05", 
+// 'date': 'Tue, 06 Aug 2019', 
+// 'share_type':"Driver Share", 
+// 'share':"0.00", 
+// 'cash':"31782.00", 
+// 'balance':"-33964.51", 
+// 'total_shares':0.0, 
+// 'total_cash':0.3396451e5, 
+// 'total_balance':-0.19208986e6, 
+// 'payment_type':"Cash", 
+// 'payment_bank':"0.00", 
+// 'payment_cash':"33964.51"
+// }, 
+// {
+// 'move_contract_name': "Cust3 Sep01 11",
+// 'date': 'Tue, 18 Jun 2019',
+// 'share_type':"Driver Share",
+// 'share':"0.00",
+// 'cash':"1000.00",
+// 'balance':"-2182.51",
+// 'total_shares':0.0, 
+// 'total_cash':0.218251e4,
+// 'total_balance':-0.3590479e5, 
+// 'payment_type':"Cash",
+// 'payment_bank':"0.00",
+// 'payment_cash':"2182.51"
+// },
+// {
+// 'move_contract_name': "D1te Oct01 05",
+// 'date': 'Tue, 09 Oct 2018', 
+// 'share_type':"Driver Share",
+// 'share':"0.00", 
+// 'cash':"876.51", 
+// 'balance':"-1182.51",
+// 'total_shares':0.0, 
+// 'total_cash':0.118251e4, 
+// 'total_balance':-0.179451e4,
+// 'payment_type':"Cash",
+// 'payment_bank':"0.00", 
+// 'payment_cash':"1182.51"
+// },
+// {
+// 'move_contract_name':"Cust4 Sep14 Tru",
+// 'date': 'Mon, 08 Oct 2018', 
+// 'share_type':"Driver Share",
+// 'share':"0.00", 'cash':"306.00", 
+// 'balance':"-306.00", 
+// 'total_shares':0.0, 
+// 'total_cash':0.306e3, 'total_balance':-0.306e3, 
+// 'payment_type':"Cash", 
+// 'payment_bank':"0.00", 
+// 'payment_cash':"306.00"
+// }, 
+// {
+// 'move_contract_name': "", 
+// 'date':"", 
+// 'share_type':"Previous Balance", 
+// 'share':"", 'cash':"", 
+// 'balance':"0.00", 
+// 'total_shares':"", 
+// 'total_cash':"", 
+// 'total_balance':"0.00", 
+// 'payment_type':"", 
+// 'payment_bank':"0.00", 
+// 'payment_cash':"0.00"
+// },
+// ];
 export default class StatementScreen extends React.Component {
   constructor() {
     super();
@@ -193,9 +195,17 @@ export default class StatementScreen extends React.Component {
     console.log("====================================", this.props)
     const { navigate } = this.props.navigation;
     let { data } = this.state;
-    console.warn('[][][]][][][][][][][][][][][][][][][][][][', this.props)
+    // console.warn('[][][]][][][][][][][][][][][][][][][][][][', this.props)
 
     return (
+      this.props.statement.data.length === 0 ?
+      <ActivityIndicator
+      animating={true}
+      color="#000"
+      size='large'
+      style={{padding: 10, alignSelf: "center", flex: 1}}
+    />
+      :
       <Container style={{ backgroundColor: "#ffffff" }}>
         <StatusBar barStyle="default" />
         <Content
@@ -204,7 +214,9 @@ export default class StatementScreen extends React.Component {
               onRefresh={() => this.props.fetchStatement(navigate)} />
           )}
         >
-          { <StatementTable data={_data} loading={this.props.statement.isFetching} /> }
+          { <StatementTable 
+          data={this.props.statement.data}
+           loading={this.props.statement.isFetching} /> }
           { <StatementTable data={this.props.fetchStatement} loading={this.props.statement.isFetching} /> }
         </Content>
       </Container>
