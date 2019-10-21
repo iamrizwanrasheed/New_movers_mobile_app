@@ -1,9 +1,10 @@
 import React from 'react';
 import {Text, View} from "native-base";
 import * as Font from "expo-font";
-import {StyleSheet, FlatList} from "react-native";
+import {StyleSheet, FlatList, AsyncStorage} from "react-native";
 import { Ionicons } from '@expo/vector-icons';
 import DatePicker from 'react-native-datepicker'
+import { getStatement } from '../../api';
 ///////////////////////////////////
 
 
@@ -100,8 +101,10 @@ export default class StatementTable extends React.Component {
         super(props);
         this.state = {
             fontLoaded: false,
-            dateFrom:"2016-05-15",
-            dateTo:"2016-05-15"
+            dateFrom: null,
+            dateTo: null
+            // dateFrom:"2016/05/15",
+            // dateTo:"2019/05/15"
         }
       
     }
@@ -131,26 +134,14 @@ export default class StatementTable extends React.Component {
                  </Text>
 
     }
-                            {/* <Text style={styles.greyBoldText} numberOfLines={1}>
-                                {item.move_contract_name || 'Name'}
-                            </Text> */}
+        
                             <Text style={styles.greyText} numberOfLines={1}>
                                 {item.date || 'Date'}
                             </Text>
                         </View>
                     </View>
                     <View style={styles.blockSmall}>
-                   {/* { item.share_type === "From Comany" || 
-                    item.share_type == "To company" ?
-                    <Text style={styles.greyText} numberOfLines={1}>
-                    {(item.share_type && ('$' + item.share_type)) || ''}
-                </Text>
-                     :
-                     <Text style={styles.greyText} numberOfLines={1}>
-                     {(item.move_contract_name && ('$' + item.move_contract_name)) || ''}
-                 </Text>
-
-    } */}
+     
                         <Text style={styles.greyText} numberOfLines={1}>
                             {(item.share && ('$' + item.share)) || ''}
                         </Text>
@@ -175,15 +166,33 @@ export default class StatementTable extends React.Component {
         </View>
     }
 
+    sendDataFun(startDate, endDate)
+    {
+        AsyncStorage.getItem('access_token', (err, token) => {
+            AsyncStorage.getItem('company', (err, company) => {
+              AsyncStorage.getItem('user_id', (err, user_id) => {
+                getStatement(token, company, user_id, startDate, endDate)
+
+                  .then((response) => {
+                  console.log(response);
+                  })
+                  .catch((err) => {
+                    console.log(response);
+                  });
+              });
+            });
+          });
+    }
+
     datePikerFun(text){
         return     <DatePicker
         style={{width: 125,}}
         date={text === 'from' ? this.state.dateFrom : this.state.dateTo}
         mode="date"
         placeholder="select date"
-        format="YYYY-MM-DD"
-        minDate="2016-05-01"
-        maxDate="2016-06-01"
+        format="YYYY/MM/DD"
+        minDate="2016/05/01"
+        // maxDate="2016-06-01"
         confirmBtnText="Confirm"
         cancelBtnText="Cancel"
         customStyles={{
@@ -201,7 +210,13 @@ export default class StatementTable extends React.Component {
         }}
         onDateChange={(date) => { 
             console.warn(date)
-            text === 'from' ? this.setState({dateFrom: date}) : this.setState({dateTo: date})
+            // this.fun(data)
+            text === 'from' ? 
+            this.sendDataFun(date, this.state.dateTo) : this.sendDataFun(this.state.dateFrom, date);
+            
+            text === 'from' ? 
+            this.setState({dateFrom: date}) : this.setState({dateTo: date})
+           
         }}
       />
     }
@@ -251,7 +266,7 @@ export default class StatementTable extends React.Component {
                 {!loading && (data && (data.length > 0)) && <FlatList
                     data={data}
                     renderItem={({item}) => this.renderItem(item)}
-                    keyExtractor={item => item.date}
+                    keyExtractor={(item, index) => index.toString()}
                 />}
                 {!loading && (!data || (data && data.length < 1)) && <View style={styles.dataView}>
                     <Text style={styles.dataText}>

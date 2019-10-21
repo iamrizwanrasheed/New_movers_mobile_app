@@ -9,6 +9,7 @@ import {
   Card,
   CardItem,
 } from 'native-base';
+import { connect } from 'react-redux';
 import {
   StyleSheet,
   Image,
@@ -170,7 +171,7 @@ let app = require('../../../app.json');
 // 'payment_cash':"0.00"
 // },
 // ];
-export default class StatementScreen extends React.Component {
+class StatementScreen extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -195,8 +196,6 @@ export default class StatementScreen extends React.Component {
     console.log("====================================", this.props)
     const { navigate } = this.props.navigation;
     let { data } = this.state;
-    // console.warn('[][][]][][][][][][][][][][][][][][][][][][', this.props)
-
     return (
       this.props.statement.data.length === 0 ?
       <ActivityIndicator
@@ -223,6 +222,12 @@ export default class StatementScreen extends React.Component {
     )
   }
 }
+///////////////////////////////////////////////////
+
+export default connect(
+  null,
+  null
+)(StatementScreen);
 
 const styles = StyleSheet.create({
   headerTitleBody: {

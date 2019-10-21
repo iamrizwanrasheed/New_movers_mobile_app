@@ -37,7 +37,7 @@ export const statementAction = navigate => async (dispatch) => {
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
       AsyncStorage.getItem('user_id', (err, user_id) => {
-        getStatement(token, company, user_id)
+        getStatement(token, company, user_id,'2001/08/19', '2019/09/18')
           .then((response) => {
             console.log('RESPONSE HERE', response);
             if (response.status == 'ok') {

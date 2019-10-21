@@ -87,9 +87,11 @@ export const pastMoves = (token, company) => {
 };
 
 // API for gets statement records for specific token or user
-export const getStatement = (token, company, user_id) => {
+export const getStatement = (token, company, user_id, startDate, endDate) => {
+  console.log(startDate)
+  console.log(endDate)
   if (company === 'oomovers') {
-    return fetch(`${API_GLOBAL_OOMOVERS_URL}get_statements/?report_calendar_start=2018/09/11&report_calendar_end=2019/09/18&user_id=${user_id}`, {
+    return fetch(`${API_GLOBAL_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${user_id}`, {
       method: 'GET',
       headers: getHeaders(token, API_OOMOVERS_KEY),
     }).then(response => response.json());
