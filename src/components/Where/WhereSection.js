@@ -96,32 +96,8 @@ export default class WhereSection extends React.Component {
             >
               <Text style={styles.label}>Address</Text>
               <Text style={styles.text}>
-                {permissions.can_view_name_street_no && `#${where.no}`}
-                {!permissions.can_view_name_street_no && where.street.length > 20 ? `${where.street.substring(4)}` : `${where.street}`}{" "}
-                {where.apartment} {where.building}
+                {!permissions.can_view_name_street_no ? `${where.start_address.substring(4)}` : `${where.start_address}`}{" "}
               </Text>
-            </View>
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 5
-              }}
-            >
-              <Text style={styles.label}>Location</Text>
-              <Text style={styles.text}>
-                {where.city} {where.locale}{" "}
-                {where.province}
-              </Text>
-            </View>
-
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 5
-              }}
-            >
-              <Text style={styles.label}>Entry Code</Text>
-              <Text style={styles.text}>{where.entry_number}</Text>
             </View>
 
             <View
@@ -150,32 +126,8 @@ export default class WhereSection extends React.Component {
             >
               <Text style={styles.label}>Address</Text>
               <Text style={styles.text}>
-                #{where.no} {where.street}{" "}
-                {where.apartment} {where.building}
+                {where.stop_address}
               </Text>
-            </View>
-
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 5
-              }}
-            >
-              <Text style={styles.label}>Location</Text>
-              <Text style={styles.text}>
-                {where.city} {where.locale}{" "}
-                {where.province}
-              </Text>
-            </View>
-
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 5
-              }}
-            >
-              <Text style={styles.label}>Entry Code</Text>
-              <Text style={styles.text}>{where.entry_number}</Text>
             </View>
 
             <View
