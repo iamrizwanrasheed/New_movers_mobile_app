@@ -73,13 +73,6 @@ export default class MoveDetailScreen extends React.Component {
     const moveRecordId = this.props.navigation.getParam("id");
     this.props.navigation.setParams({ getMoveDetails: this.props.getMoveDetails })
     this.props.getMoveDetails(moveRecordId);
-    try {
-      let permissions = await AsyncStorage.getItem('permissions')
-      permissions = JSON.parse(permissions).map((permission) => permission.key)
-      this.setState({ permissions })
-    } catch (error) {
-      alert(error)
-    }
   }
 
   componentWillUnmount() {
@@ -1375,7 +1368,6 @@ export default class MoveDetailScreen extends React.Component {
       updatePaymentAmount
     } = this.props;
     const {
-      permissions,
       alert,
       isComplete,
       actionColor,
