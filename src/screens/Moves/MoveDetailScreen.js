@@ -83,20 +83,22 @@ export default class MoveDetailScreen extends React.Component {
         props.move.data.money,
         props.move.data.move
       );
-      totalCostWithTaxes = parseFloat(totalCostWithoutTaxes || 0)
 
       // Get Total tip
       let totalTip = parseFloat(props.move.data.money.tip.amount || 0)
 
       // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+      let stopLocationListLength = props.move.data.where.location_to.length;
+      let lastStopLocationProvince = stopLocationListLength > 0 ? props.move.data.where.location_to[stopLocationListLength - 1]['province'] : '';
       let totalTaxes = calculateTaxes(
         props.move.data.province_taxes,
-        props.move.data.where,
-        props.move.data.move,
-        props.move.data.money.packing_supplies.total_packing || 0,
+        lastStopLocationProvince,
+        props.move.data.move.packing_selected,
+        props.move.data.money.packing_supplies.total_packing,
         totalCostWithoutTaxes - totalTip
       )['taxCost'];
       totalTaxes = parseFloat(totalTaxes || 0)
+      console.log(`Total taxes: ${totalTaxes}`)
 
       // Calculate the total Cost, including taxes
       let totalCostWithTaxes = totalCostWithoutTaxes + totalTaxes;
@@ -330,10 +332,7 @@ export default class MoveDetailScreen extends React.Component {
       moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
       allCost = recalculateAllCosts(
-        value === 'Flat' ? data.money.move_cost.hourly_rate : data.money.move_cost.move_cost,
         value,
-        data.move.total_cost,
-        data.move.balance_due,
         timeStop,
         timeBreak,
         travel,
@@ -343,51 +342,48 @@ export default class MoveDetailScreen extends React.Component {
         data.move.discount_selected,
         data.money.discount.amount,
         data.money.discount.discount_type,
-        data.money.discount.discount,
 
         data.move.discount2_selected,
         data.money.discount.amount2,
         data.money.discount.discount_type2,
-        data.money.discount.discount2,
 
         data.move.discount3_selected,
         data.money.discount.amount3,
         data.money.discount.discount_type3,
-        data.money.discount.discount3,
 
-        data.money.fuel.fuel_cost,
-        data.money.fuel.fuel_type,
+        data.move.fuel_cost_selected,
         data.money.fuel.amount,
+        data.money.fuel.fuel_type,
+        data.money.fuel.kilometers,
 
-        data.money.insurance.insurance_cost,
+        data.move.insurance_selected,
         data.money.insurance.insurance_type,
         data.money.insurance.amount,
-        parseFloat(data.move.gst_hst) + parseFloat(data.move.pst)
+        data.money.insurance.valuation,
+
+        data.move.packing_selected,
+        data.money.packing_supplies.total_packing,
+
+        data.move.other_cost_selected,
+        data.money.other_cost.other_cost,
+
+        data.move.surchage_selected,
+        data.money.surcharge.surcharge,
+
+        data.move.ferries_selected,
+        data.money.ferries.ferry_cost,
+
+        data.move.tip_selected,
+        data.money.tip.tip_cost,
+
+        data.money.desposit,
+        data.money.payment,
+
+        data.province_taxes,
+
+        data.where.location_to
       );
 
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        data.province_taxes,
-        data.where,
-        data.move,
-        data.money.packing_supplies.total_packing || 0,
-        allCost['newTotalCost'] - totalTip,
-      )
-
-      totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
-      balanceDue =
-        totalCostWithTaxes -
-        parseFloat(
-          data.move.payment &&
-            data.move.payment != ""
-            ? data.move.payment
-            : 0
-        ) -
-        parseFloat(
-          data.move.deposit &&
-            data.move.deposit != ""
-            ? data.move.deposit
-            : 0
-        );
       let fieldsToUpdate = [
         {
           fieldId: `cost_hourly[${
@@ -408,10 +404,10 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newDiscount3Cost"],
           allCost["newFuelCost"],
           allCost["newInsuranceCost"],
-          totalCostWithTaxes,
-          hstTax,
-          pstTax,
-          balanceDue,
+          allCost['newTotalCost'],
+          allCost['hstTax'],
+          allCost['pstTax'],
+          allCost['newBalanceDue'],
           timeBreak,
           timeDiffFormatted);
       }, 1000);
@@ -872,7 +868,6 @@ export default class MoveDetailScreen extends React.Component {
         moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
-          data.money.move_cost.move_cost,
           data.money.move_cost.cost_type,
           data.move.total_cost,
           data.move.balance_due,
@@ -901,10 +896,32 @@ export default class MoveDetailScreen extends React.Component {
           data.money.fuel.fuel_type,
           data.money.fuel.amount,
 
-          data.money.insurance.insurance_cost,
+          data.move.insurance_selected,
           data.money.insurance.insurance_type,
           data.money.insurance.amount,
-          parseFloat(data.move.gst_hst) + parseFloat(data.move.pst)
+          data.money.insurance.valuation,
+
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
+
+          data.move.other_cost_selected,
+          data.money.packing_supplies.other_cost,
+
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
+
+          data.move.ferries_selected,
+          data.money.ferries.ferry_cost,
+
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
+
+          data.money.desposit,
+          data.money.payment,
+
+          data.province_taxes,
+
+          data.where.location_to
         );
 
         var { taxCost, pstTax, hstTax } = calculateTaxes(
@@ -966,7 +983,6 @@ export default class MoveDetailScreen extends React.Component {
         moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
-          data.money.move_cost.move_cost,
           data.money.move_cost.cost_type,
           data.move.total_cost,
           data.move.balance_due,
@@ -995,10 +1011,32 @@ export default class MoveDetailScreen extends React.Component {
           data.money.fuel.fuel_type,
           data.money.fuel.amount,
 
-          data.money.insurance.insurance_cost,
+          data.move.insurance_selected,
           data.money.insurance.insurance_type,
           data.money.insurance.amount,
-          parseFloat(data.move.gst_hst) + parseFloat(data.move.pst)
+          data.money.insurance.valuation,
+
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
+
+          data.move.other_cost_selected,
+          data.money.packing_supplies.other_cost,
+
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
+
+          data.move.ferries_selected,
+          data.money.ferries.ferry_cost,
+
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
+
+          data.money.desposit,
+          data.money.payment,
+
+          data.province_taxes,
+
+          data.where.location_to
         );
 
         var { taxCost, pstTax, hstTax } = calculateTaxes(
@@ -1060,7 +1098,6 @@ export default class MoveDetailScreen extends React.Component {
         moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
-          data.money.move_cost.move_cost,
           data.money.move_cost.cost_type,
           data.move.total_cost,
           data.move.balance_due,
@@ -1089,10 +1126,32 @@ export default class MoveDetailScreen extends React.Component {
           data.money.fuel.fuel_type,
           data.money.fuel.amount,
 
-          data.money.insurance.insurance_cost,
+          data.move.insurance_selected,
           data.money.insurance.insurance_type,
           data.money.insurance.amount,
-          parseFloat(data.move.gst_hst) + parseFloat(data.move.pst)
+          data.money.insurance.valuation,
+
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
+
+          data.move.other_cost_selected,
+          data.money.packing_supplies.other_cost,
+
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
+
+          data.move.ferries_selected,
+          data.money.ferries.ferry_cost,
+
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
+
+          data.money.desposit,
+          data.money.payment,
+
+          data.province_taxes,
+
+          data.where.location_to
         );
 
         var { taxCost, pstTax, hstTax } = calculateTaxes(
