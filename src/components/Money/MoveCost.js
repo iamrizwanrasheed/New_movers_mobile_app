@@ -21,6 +21,7 @@ class MoveCost extends React.Component {
         money: props.money
       }
     }
+    return null;
   }
 
   onValueChange = (value) => {
@@ -28,7 +29,7 @@ class MoveCost extends React.Component {
   }
 
   render() {
-    const { money, permissions, when, actionName, handleActionButton, onChangeTextHandler } = this.props
+    const { money, move, permissions, when, actionName, handleActionButton, onChangeTextHandler } = this.props
     return (
       <View>
         {/** Header - Move cost and amount */}
@@ -124,7 +125,7 @@ class MoveCost extends React.Component {
 
           <View>
             <Text style={styles.label}>WORK TIME           </Text>
-            <Text style={styles.total}>{when.details.estimation_time}</Text>
+            <Text style={styles.total}>{money.move_cost.hours}</Text>
           </View>
         </View>
 
