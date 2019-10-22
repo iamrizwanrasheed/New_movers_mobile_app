@@ -59,7 +59,6 @@ export default class ButtonTimePicker extends React.Component {
 
     return (
       <View>
-        <Text style={styles.buttonPickerLabel}>{type}</Text>
         <Button
           bordered
           onPress={isEditable ? this._showDateTimePicker : null}
@@ -85,18 +84,11 @@ export default class ButtonTimePicker extends React.Component {
 }
 
 var styles = StyleSheet.create({
-  buttonPickerLabel: {
-    fontSize: 10,
-    textAlign: 'left',
-    textTransform: 'capitalize'
-  },
   buttonPicker: {
     borderColor: "#bdbdbd",
-    width: 95,
-    height: 45,
+    width: 115,
+    height: 55,
     borderRadius: 5,
-    alignItems: "center",
-    justifyContent: "center",
   },
   buttonPickerPlaceHolder: {
     color: "black"

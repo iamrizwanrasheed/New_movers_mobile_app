@@ -31,36 +31,38 @@ class MoveCost extends React.Component {
     const { money, permissions, when, actionName, handleActionButton, onChangeTextHandler } = this.props
     return (
       <View>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-            <FontAwesome5 name="cash-register" size={18} style={{ color: 'gray', paddingBottom: 2 }} />
-            <Text style={{ marginLeft: 5, fontSize: 15 }}>Move Cost</Text>
+        {/** Header - Move cost and amount */}
+        <View style={styles.sectionContainer}>
+          <View style={styles.titleAndIcon}>
+            <FontAwesome5 name="cash-register" size={18} style={styles.icon} />
+            <Text style={styles.title}>Move Cost</Text>
           </View>
-          <Text style={{ fontSize: 15 }}>
+          <Text style={styles.amount}>
             $
             {money.move_cost.move_cost}
           </Text>
         </View>
 
         {/*Gray line*/}
-        <View style={{ borderBottomColor: "gray", borderBottomWidth: 1, marginTop: 5, marginBottom: 5 }} />
+        <View style={styles.grayLine} />
 
-        <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+        {/** Type, Amount and Estimated Time */}
+        <View style={styles.sectionContainer}>
           <View>
-            <Text style={{ fontSize: 12 }}>TYPE</Text>
+            <Text style={styles.label}>TYPE</Text>
             <Picker
               mode='dropdown'
               selectedValue={this.props.money.move_cost.cost_type}
               onValueChange={this.onValueChange.bind(this)}
-              style={{ width: 130 }}>
+              style={styles.inputWidth}>
               <Item label='Hourly' value='Hourly' />
               <Item label='Flat' value='Flat' />
             </Picker>
           </View>
 
           <View>
-            <Text style={{ fontSize: 12 }}>AMOUNT</Text>
-            <Item regular style={{ borderRadius: 5, width: 110 }}>
+            <Text style={styles.label}>AMOUNT</Text>
+            <Item regular style={styles.inputWidth}>
               <Input
                 placeholderTextColor="gray"
                 value={'$' + this.state.moveCostAmount}
@@ -72,72 +74,61 @@ class MoveCost extends React.Component {
           </View>
 
           <View>
-            <Text style={{ fontSize: 12 }}>ESTIMATED TIME</Text>
-            <Text>{when.details.estimation_time}</Text>
+            <Text style={styles.label}>ESTIMATED TIME</Text>
+            <Text style={styles.total}>{when.details.estimation_time}</Text>
+          </View>
+        </View>
+
+        {/** Start, Stop and Work time */}
+        <View style={styles.sectionContainer}>
+          <View>
+            <Text style={styles.label}>START</Text>
+            <ButtonTimePicker
+              title={"Start"}
+              type={"start"}
+              isEditable={
+                (actionName == "start" ||
+                  actionName == "stop" ||
+                  actionName == "sendInvoice" ||
+                  actionName == "submit") &&
+                  permissions.can_edit_my_moves
+                  ? true
+                  : false
+              }
+              is24Hour={false}
+              value={money.start_time}
+              handleActionButton={handleActionButton}
+            />
+          </View>
+
+          <View>
+            <Text style={styles.label}>STOP</Text>
+            <ButtonTimePicker
+              title={"Stop"}
+              type={"stop"}
+              isEditable={
+                (actionName == "start" ||
+                  actionName == "stop" ||
+                  actionName == 'sendInvoice' ||
+                  actionName == "submit") &&
+                  permissions.can_edit_my_moves &&
+                  money.start_time
+                  ? true
+                  : false
+              }
+              is24Hour={false}
+              value={money.stop_time}
+              handleActionButton={handleActionButton}
+            />
+          </View>
+
+          <View>
+            <Text style={styles.label}>WORK TIME           </Text>
+            <Text style={styles.total}>{when.details.estimation_time}</Text>
           </View>
         </View>
 
 
-        {/*Time pickers*/}
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-around",
-            margin: 5
-          }}
-        >
-          <ButtonTimePicker
-            title={"Start"}
-            type={"start"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == "sendInvoice" ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves
-                ? true
-                : false
-            }
-            is24Hour={false}
-            value={money.start_time}
-            handleActionButton={handleActionButton}
-          />
-
-          <ButtonTimePicker
-            title={"Stop"}
-            type={"stop"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == 'sendInvoice' ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves &&
-                money.start_time
-                ? true
-                : false
-            }
-            is24Hour={false}
-            value={money.stop_time}
-            handleActionButton={handleActionButton}
-          />
-
-          <ButtonTimePicker
-            title={"Break"}
-            type={"break"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == 'sendInvoice' ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves
-                ? true
-                : false
-            }
-            is24Hour={true}
-            value={money.move_cost.breaks}
-            handleActionButton={handleActionButton}
-          />
-        </View>
 
         {/*Total hours in move cost including travel and break time
         { money &&
@@ -153,11 +144,43 @@ class MoveCost extends React.Component {
 }
 
 var styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    padding: 0,
-    marginTop: -8
+  inputWidth: { 
+    width: 115,
+    borderRadius: 5
+  },
+  grayLine: {
+    borderBottomColor: "gray", 
+    borderBottomWidth: 1, 
+    marginTop: 5, 
+    marginBottom: 5
+  },
+  sectionContainer: {
+    marginTop: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  titleAndIcon: {
+    flexDirection: 'row',
+    alignItems: 'baseline'
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: 'gray'
+  },
+  total: {
+    marginTop: 12
+  },
+  title: {
+    marginLeft: 5,
+    fontSize: 15
+  },
+  icon: {
+    color: 'gray',
+    paddingBottom: 2
+  },
+  amount: {
+    fontSize: 15
   },
   modal: {
     backgroundColor: "white",
