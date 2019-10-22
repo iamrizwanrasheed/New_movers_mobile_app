@@ -22,6 +22,7 @@ import {
   UPDATING_DATA_FAILURE,
   UPDATING_DATA_ERROR,
   SET_MOVE_COST_TYPE_SUCCESS,
+  SET_MOVE_HOURLY_RATE_SUCCESS
 } from '../constants/ActionType';
 
 const initialState = {
@@ -263,6 +264,47 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           data,
           updating: false,
         };
+
+      case SET_MOVE_HOURLY_RATE_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost,
+              hourly_rate: action.value
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+
 
       case SET_COSTS_SELECTED_SUCCESS:
         data = {

@@ -6,6 +6,7 @@ import {
   FETCHING_DATA_FAILURE,
   UPDATING_DATA,
   SET_MOVE_COST_TYPE_SUCCESS,
+  SET_MOVE_HOURLY_RATE_SUCCESS,
   SET_CONFIRM_DATA_SUCCESS,
   SET_COST_HOURLY_START_DATA_SUCCESS,
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
@@ -249,6 +250,36 @@ export const updateMoveCostTypeSuccess = (
     timeDiffFormatted
   });
 
+  export const updateMoveHourlyRateSuccess = (
+    item,
+    value,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue,
+    timeDiffFormatted) => ({
+      type: SET_MOVE_HOURLY_RATE_SUCCESS,
+      item,
+      value,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue,
+      timeDiffFormatted
+    });
+
 export const setPackingAmountDataSuccess = (item, newPackingCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_PACKING_AMOUNT_DATA_SUCCESS,
   item,
@@ -407,6 +438,54 @@ export const updateMoveCostType = (
           console.log('updateMoveCosttype', response);
           if (response.status == 'ok') {
             dispatch(updateMoveCostTypeSuccess('MOVEDETAIL',
+              value,
+              moveCost,
+              discount1Cost,
+              discount2Cost,
+              discount3Cost,
+              fuelCost,
+              insuranceCost,
+              totalCostWithTaxes,
+              hstTax,
+              pstTax,
+              balanceDue,
+              timeDiffFormatted));
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+}
+
+export const updateMoveHourlyRate = (
+  moveId,
+  fieldsToUpdate,
+  value,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  timeDiffFormatted
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveHourlyRate', response);
+          if (response.status == 'ok') {
+            dispatch(updateMoveHourlyRateSuccess('MOVEDETAIL',
               value,
               moveCost,
               discount1Cost,

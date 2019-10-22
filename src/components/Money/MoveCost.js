@@ -1,10 +1,8 @@
 import React from 'react';
-import { View, Text, Header, Title, Item, Input, Radio, ListItem, Body, Button, Picker } from 'native-base';
+import { View, Text, Item, Input,Picker } from 'native-base';
 import { StyleSheet } from 'react-native'
-import ButtonTimePicker from "../ButtonTimePicker";
-import HoursMove from './HoursMove';
-import Modal from "react-native-modal";
 import { FontAwesome5 } from "@expo/vector-icons";
+import ButtonTimePicker from "../ButtonTimePicker";
 
 class MoveCost extends React.Component {
   constructor(props) {
@@ -128,16 +126,6 @@ class MoveCost extends React.Component {
             <Text style={styles.total}>{money.move_cost.hours}</Text>
           </View>
         </View>
-
-
-
-        {/*Total hours in move cost including travel and break time
-        { money &&
-          money.move_cost.travel != '' &&
-          money.move_cost.travel != 0 ? (
-            <HoursMove
-              data={money.move_cost} />
-          ) : null}*/}
       </View>
 
     )
