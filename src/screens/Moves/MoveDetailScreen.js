@@ -313,10 +313,8 @@ export default class MoveDetailScreen extends React.Component {
     let timeDiff;
     let timeDiffDecimal;
     let timeDiffFormatted;
-    let travel;
     let estimationTime;
     let allCost;
-    let balanceDue;
     const { data } = this.state
     let totalTip = data && data.money && data.money.tip && data.money.tip.amount || 0
     /** Move Cost */
@@ -324,21 +322,19 @@ export default class MoveDetailScreen extends React.Component {
       timeStart = data.money.start_time;
       timeBreak = data.money.move_cost.breaks
       timeStop = data.money.stop_time;
-      travel = data.money.move_cost.travel;
-      estimationTime = data.when.details.estimation_time;
       timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
       timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
       timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
       allCost = recalculateAllCosts(
         value,
         timeStop,
         timeBreak,
-        travel,
+        data.money.move_cost.travel,
         timeDiffDecimal,
-        estimationTime,
-        moveCostHourlyRate,
+        data.when.details.estimation_time,
+        data.money.move_cost.hourly_rate,
+
         data.move.discount_selected,
         data.money.discount.amount,
         data.money.discount.discount_type,
@@ -837,13 +833,9 @@ export default class MoveDetailScreen extends React.Component {
     let timeDiff;
     let timeDiffDecimal;
     let timeDiffFormatted;
-    let travel;
-    let estimationTime;
-    let allCost;
-    let totalCostWithTaxes;
     let balanceDue;
+    let allCost;
     const { data } = this.state
-    let totalTip = data && data.money && data.money.tip && data.money.tip.amount || 0
     switch (action) {
       //When confirm, start action and update the response, with received_pending=true
       case "confirm":
@@ -855,46 +847,39 @@ export default class MoveDetailScreen extends React.Component {
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
+
         timeStart = timeConverted;
-        timeBreak = data.money.move_cost.breaks
-          ? data.money.move_cost.breaks
-          : "0:0";
         timeStop = data.money.stop_time;
-        travel = data.money.move_cost.travel;
-        estimationTime = data.when.details.estimation_time;
+
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
         timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
         timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-        moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
-          data.move.total_cost,
-          data.move.balance_due,
           timeStop,
-          timeBreak,
-          travel,
+          data.money.move_cost.breaks,
+          data.money.move_cost.travel,
           timeDiffDecimal,
-          estimationTime,
-          moveCostHourlyRate,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
+
           data.move.discount_selected,
           data.money.discount.amount,
           data.money.discount.discount_type,
-          data.money.discount.discount,
 
           data.move.discount2_selected,
           data.money.discount.amount2,
           data.money.discount.discount_type2,
-          data.money.discount.discount2,
 
           data.move.discount3_selected,
           data.money.discount.amount3,
           data.money.discount.discount_type3,
-          data.money.discount.discount3,
 
-          data.money.fuel.fuel_cost,
-          data.money.fuel.fuel_type,
+          data.move.fuel_cost_selected,
           data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
           data.move.insurance_selected,
           data.money.insurance.insurance_type,
@@ -905,7 +890,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.packing_supplies.total_packing,
 
           data.move.other_cost_selected,
-          data.money.packing_supplies.other_cost,
+          data.money.other_cost.other_cost,
 
           data.move.surchage_selected,
           data.money.surcharge.surcharge,
@@ -924,30 +909,6 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        var { taxCost, pstTax, hstTax } = calculateTaxes(
-          data.province_taxes,
-          data.where,
-          data.move,
-          data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'] - totalTip,
-        )
-
-        totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
-        balanceDue =
-          totalCostWithTaxes -
-          parseFloat(
-            data.move.payment &&
-              data.move.payment != ""
-              ? data.move.payment
-              : 0
-          ) -
-          parseFloat(
-            data.move.deposit &&
-              data.move.deposit != ""
-              ? data.move.deposit
-              : 0
-          );
-
         this.props.setCostHourlyStartAction(
           data.move.id,
           data.money.move_cost.id,
@@ -957,10 +918,10 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newDiscount3Cost"],
           allCost["newFuelCost"],
           allCost["newInsuranceCost"],
-          totalCostWithTaxes,
-          hstTax,
-          pstTax,
-          balanceDue,
+          allCost["newTotalCost"],
+          allCost["hstTax"],
+          allCost["pstTax"],
+          allCost["newBalanceDue"],
           timeStart,
           // If time stop already set, then the substage will be the same
           timeStop ? "Stop" : "Start",
@@ -975,41 +936,36 @@ export default class MoveDetailScreen extends React.Component {
         timeStart = data.money.start_time;
         timeStop = data.money.stop_time;
         timeBreak = time;
-        travel = data.money.move_cost.travel;
+
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
         timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
         timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-        estimationTime = data.when.details.estimation_time;
-        moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
-          data.move.total_cost,
-          data.move.balance_due,
           timeStop,
           timeBreak,
-          travel,
+          data.money.move_cost.travel,
           timeDiffDecimal,
-          estimationTime,
-          moveCostHourlyRate,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
+
           data.move.discount_selected,
           data.money.discount.amount,
           data.money.discount.discount_type,
-          data.money.discount.discount,
 
           data.move.discount2_selected,
           data.money.discount.amount2,
           data.money.discount.discount_type2,
-          data.money.discount.discount2,
 
           data.move.discount3_selected,
           data.money.discount.amount3,
           data.money.discount.discount_type3,
-          data.money.discount.discount3,
 
-          data.money.fuel.fuel_cost,
-          data.money.fuel.fuel_type,
+          data.move.fuel_cost_selected,
           data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
           data.move.insurance_selected,
           data.money.insurance.insurance_type,
@@ -1020,7 +976,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.packing_supplies.total_packing,
 
           data.move.other_cost_selected,
-          data.money.packing_supplies.other_cost,
+          data.money.other_cost.other_cost,
 
           data.move.surchage_selected,
           data.money.surcharge.surcharge,
@@ -1038,30 +994,6 @@ export default class MoveDetailScreen extends React.Component {
 
           data.where.location_to
         );
-
-        var { taxCost, pstTax, hstTax } = calculateTaxes(
-          data.province_taxes,
-          data.where,
-          data.move,
-          data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'] - totalTip,
-        )
-
-        totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
-        balanceDue =
-          totalCostWithTaxes -
-          parseFloat(
-            data.move.payment &&
-              data.move.payment != ""
-              ? data.move.payment
-              : 0
-          ) -
-          parseFloat(
-            data.move.deposit &&
-              data.move.deposit != ""
-              ? data.move.deposit
-              : 0
-          );
 
         this.props.setCostHourlyBreakAction(
           data.move.id,
@@ -1072,10 +1004,10 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newDiscount3Cost"],
           allCost["newFuelCost"],
           allCost["newInsuranceCost"],
-          totalCostWithTaxes,
-          hstTax,
-          pstTax,
-          balanceDue,
+          allCost["newTotalCost"],
+          allCost["hstTax"],
+          allCost["pstTax"],
+          allCost["newBalanceDue"],
           timeBreak,
           timeDiffFormatted
         );
@@ -1086,45 +1018,37 @@ export default class MoveDetailScreen extends React.Component {
           date.getMinutes()} hs`;
         timeConverted = tConv24(time);
         timeStart = data.money.start_time;
-        timeBreak = data.money.move_cost.breaks
-          ? data.money.move_cost.breaks
-          : "0:0";
         timeStop = timeConverted;
-        travel = data.money.move_cost.travel;
+
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
         timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
         timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-        estimationTime = data.when.details.estimation_time;
-        moveCostHourlyRate = data.money.move_cost.hourly_rate;
 
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
-          data.move.total_cost,
-          data.move.balance_due,
           timeStop,
-          timeBreak,
-          travel,
+          data.money.move_cost.breaks,
+          data.money.move_cost.travel,
           timeDiffDecimal,
-          estimationTime,
-          moveCostHourlyRate,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
+
           data.move.discount_selected,
           data.money.discount.amount,
           data.money.discount.discount_type,
-          data.money.discount.discount,
 
           data.move.discount2_selected,
           data.money.discount.amount2,
           data.money.discount.discount_type2,
-          data.money.discount.discount2,
 
           data.move.discount3_selected,
           data.money.discount.amount3,
           data.money.discount.discount_type3,
-          data.money.discount.discount3,
 
-          data.money.fuel.fuel_cost,
-          data.money.fuel.fuel_type,
+          data.move.fuel_cost_selected,
           data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
           data.move.insurance_selected,
           data.money.insurance.insurance_type,
@@ -1135,7 +1059,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.packing_supplies.total_packing,
 
           data.move.other_cost_selected,
-          data.money.packing_supplies.other_cost,
+          data.money.other_cost.other_cost,
 
           data.move.surchage_selected,
           data.money.surcharge.surcharge,
@@ -1154,30 +1078,6 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        var { taxCost, pstTax, hstTax } = calculateTaxes(
-          data.province_taxes,
-          data.where,
-          data.move,
-          data.money.packing_supplies.total_packing || 0,
-          allCost['newTotalCost'] - totalTip,
-        )
-
-        totalCostWithTaxes = parseFloat(allCost['newTotalCost']) + parseFloat(taxCost);
-        balanceDue =
-          totalCostWithTaxes -
-          parseFloat(
-            data.move.payment &&
-              data.move.payment != ""
-              ? data.move.payment
-              : 0
-          ) -
-          parseFloat(
-            data.move.deposit &&
-              data.move.deposit != ""
-              ? data.move.deposit
-              : 0
-          );
-
         this.props.setCostHourlyStopAction(
           data.move.id,
           data.money.move_cost.id,
@@ -1187,10 +1087,10 @@ export default class MoveDetailScreen extends React.Component {
           allCost["newDiscount3Cost"],
           allCost["newFuelCost"],
           allCost["newInsuranceCost"],
-          totalCostWithTaxes,
-          hstTax,
-          pstTax,
-          balanceDue,
+          allCost["newTotalCost"],
+          allCost["hstTax"],
+          allCost["pstTax"],
+          allCost["newBalanceDue"],
           timeStop,
           timeDiffFormatted
         );

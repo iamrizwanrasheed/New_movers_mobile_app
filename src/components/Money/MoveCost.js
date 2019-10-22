@@ -79,7 +79,7 @@ class MoveCost extends React.Component {
 
 
         {/*Time pickers*/}
-        {/* <View
+        <View
           style={{
             flexDirection: "row",
             justifyContent: "space-around",
@@ -102,7 +102,7 @@ class MoveCost extends React.Component {
             value={money.start_time}
             handleActionButton={handleActionButton}
           />
-    
+
           <ButtonTimePicker
             title={"Stop"}
             type={"stop"}
@@ -120,7 +120,7 @@ class MoveCost extends React.Component {
             value={money.stop_time}
             handleActionButton={handleActionButton}
           />
-    
+
           <ButtonTimePicker
             title={"Break"}
             type={"break"}
@@ -137,16 +137,15 @@ class MoveCost extends React.Component {
             value={money.move_cost.breaks}
             handleActionButton={handleActionButton}
           />
-        </View> 
-    
-        Total hours in move cost including travel and break time
-        {move &&
-          money &&
+        </View>
+
+        {/*Total hours in move cost including travel and break time
+        { money &&
           money.move_cost.travel != '' &&
           money.move_cost.travel != 0 ? (
             <HoursMove
               data={money.move_cost} />
-          ) : null}  */}
+          ) : null}*/}
       </View>
 
     )
