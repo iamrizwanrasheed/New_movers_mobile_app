@@ -176,6 +176,7 @@ class StatementScreen extends React.Component {
     super();
     this.state = {
       fontLoaded: false,
+      loading: true
     }
   }
 
@@ -190,6 +191,7 @@ class StatementScreen extends React.Component {
   async componentDidMount() {
     const { navigate } = this.props.navigation;
     this.props.fetchStatement(navigate);
+    this.setState({ loading: false });
   }
 
   render() {
@@ -197,28 +199,34 @@ class StatementScreen extends React.Component {
     const { navigate } = this.props.navigation;
     let { data } = this.state;
     return (
-      this.props.statement.data.length === 0 ?
-      <ActivityIndicator
-      animating={true}
-      color="#000"
-      size='large'
-      style={{padding: 10, alignSelf: "center", flex: 1}}
-    />
-      :
-      <Container style={{ backgroundColor: "#ffffff" }}>
-        <StatusBar barStyle="default" />
-        <Content
-          refreshControl={(
-            <RefreshControl refreshing={this.props.statement.isFetching}
-              onRefresh={() => this.props.fetchStatement(navigate)} />
-          )}
-        >
-          { <StatementTable 
-          data={this.props.statement.data}
-           loading={this.props.statement.isFetching} /> }
-          { <StatementTable data={this.props.fetchStatement} loading={this.props.statement.isFetching} /> }
-        </Content>
-      </Container>
+      this.state.loading ?
+        <ActivityIndicator
+          animating={true}
+          color="#000"
+          size='large'
+          style={{ padding: 10, alignSelf: "center", flex: 1 }}
+        />
+        :
+        this.props.statement.data.length === 0 && this.state.loading ?
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+           <Text style={{fontSize: 18}}>No data found </Text> 
+          </View>
+          :
+
+          <Container style={{ backgroundColor: "#ffffff" }}>
+            <StatusBar barStyle="default" />
+            <Content
+              refreshControl={(
+                <RefreshControl refreshing={this.props.statement.isFetching}
+                  onRefresh={() => this.props.fetchStatement(navigate)} />
+              )}
+            >
+              {<StatementTable
+                data={this.props.statement.data}
+                loading={this.props.statement.isFetching} />}
+              {<StatementTable data={this.props.fetchStatement} loading={this.props.statement.isFetching} />}
+            </Content>
+          </Container>
     )
   }
 }
