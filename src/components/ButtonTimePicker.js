@@ -86,6 +86,7 @@ export default class ButtonTimePicker extends React.Component {
 var styles = StyleSheet.create({
   buttonPicker: {
     borderColor: "#bdbdbd",
+    backgroundColor: '#ffffff',
     width: 115,
     height: 55,
     borderRadius: 5,

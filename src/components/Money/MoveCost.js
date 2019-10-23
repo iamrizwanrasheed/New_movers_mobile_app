@@ -37,7 +37,7 @@ class MoveCost extends React.Component {
               selectedValue={money.move_cost.cost_type ? money.move_cost.cost_type : 'Hourly'}
               enabled={permissions.can_edit_my_moves}
               onValueChange={(value) => onChangeTextHandler(value, 'move_cost_type')}
-              style={styles.inputWidth}>
+              style={styles.input}>
               <Item label='Hourly' value='Hourly' />
               <Item label='Flat' value='Flat' />
             </Picker>
@@ -45,10 +45,11 @@ class MoveCost extends React.Component {
 
           <View>
             <Text style={styles.label}>AMOUNT</Text>
-            <Item regular style={styles.inputWidth}>
+            <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
                 value={'$' + money.move_cost.hourly_rate}
+                style={styles.input}
                 editable={permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}
               />
@@ -116,9 +117,10 @@ class MoveCost extends React.Component {
 }
 
 var styles = StyleSheet.create({
-  inputWidth: {
+  input: {
     width: 115,
-    borderRadius: 5
+    borderRadius: 5,
+    backgroundColor: '#ffffff'
   },
   grayLine: {
     borderBottomColor: "gray",
