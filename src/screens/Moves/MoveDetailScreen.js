@@ -387,12 +387,51 @@ export default class MoveDetailScreen extends React.Component {
 
       let fieldsToUpdate = [
         {
-          fieldId: `cost_hourly[${
-            data.money.move_cost.id
-            }][cost_type]`,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][cost_type]`,
           value: value
+        },
+        {
+          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+          value: allCost["newMoveCost"]
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount]`,
+          value: allCost['newDiscount1Cost']
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+          value: allCost['newDiscount2Cost']
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+          value: allCost['newDiscount3Cost']
+        },
+        {
+          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+          value: allCost['newFuelCost']
+        },
+        {
+          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+          value: allCost['newInsuranceCost']
+        },
+        {
+          fieldId: `move_record[balance_due]`,
+          value: allCost['newBalanceDue']
+        },
+        {
+          fieldId: `move_record[total_cost]`,
+          value: allCost['newBalanceDue']
+        },
+        {
+          fieldId: `move_record[gst_hst]`,
+          value: allCost['hstTax']
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: allCost['pstTax']
         }
       ];
+
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateMoveCostType(
@@ -481,12 +520,51 @@ export default class MoveDetailScreen extends React.Component {
 
       let fieldsToUpdate = [
         {
-          fieldId: `cost_hourly[${
-            data.money.move_cost.id
-            }][hourly_rate]`,
+          fieldId: `cost_hourly[${data.money.move_cost.id}][hourly_rate]`,
           value: value
+        },
+        {
+          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+          value: allCost["newMoveCost"]
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount]`,
+          value: allCost['newDiscount1Cost']
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+          value: allCost['newDiscount2Cost']
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+          value: allCost['newDiscount3Cost']
+        },
+        {
+          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+          value: allCost['newFuelCost']
+        },
+        {
+          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+          value: allCost['newInsuranceCost']
+        },
+        {
+          fieldId: `move_record[balance_due]`,
+          value: allCost['newBalanceDue']
+        },
+        {
+          fieldId: `move_record[total_cost]`,
+          value: allCost['newBalanceDue']
+        },
+        {
+          fieldId: `move_record[gst_hst]`,
+          value: allCost['hstTax']
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: allCost['pstTax']
         }
       ];
+
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
         this.props.updateMoveHourlyRate(

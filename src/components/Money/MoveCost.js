@@ -49,11 +49,10 @@ class MoveCost extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                value={'$' + money.move_cost.hourly_rate}
+                defaultValue={'$' + money.move_cost.hourly_rate}
                 style={styles.input}
                 editable={!isComplete && permissions.can_edit_my_moves}
-                onBlur={(e) => alert(e.nativeEvent.text)}
-                //onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}
+                onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}
               />
             </Item>
           </View>
