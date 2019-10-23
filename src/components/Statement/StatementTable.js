@@ -149,7 +149,7 @@ export default class StatementTable extends React.Component {
                     </View>
                     <View style={styles.block}>
                         <Text style={[styles.greyText, styles.textCenter]} numberOfLines={1}>
-                            {(item.total_balance && ('$' + item.total_balance)) || ''}
+                            {(item.balance && ('$' + item.balance)) || ''}
                         </Text>
                     </View>
                     <View style={styles.block}>
