@@ -1,33 +1,16 @@
 import React from 'react';
-import { View, Text, Item, Input,Picker } from 'native-base';
-import { StyleSheet } from 'react-native'
+import { View, Text, Item, Input, Picker } from 'native-base';
+import { StyleSheet } from 'react-native';
 import { FontAwesome5 } from "@expo/vector-icons";
 import ButtonTimePicker from "../ButtonTimePicker";
 
 class MoveCost extends React.Component {
   constructor(props) {
-    super(props)
-    this.state = {
-      selectedMoveCostType: props.money.move_cost.cost_type ? props.money.move_cost.cost_type : 'Hourly',
-      moveCostAmount: props.money.move_cost.hourly_rate
-    }
-  }
-
-  static getDerivedStateFromProps(props, state) {
-    if (props.money.move_cost.cost_type != state.selectedMoveCostType) {
-      return {
-        money: props.money
-      }
-    }
-    return null;
-  }
-
-  onValueChange = (value) => {
-    this.props.onChangeTextHandler(value, 'move_cost_type')
+    super(props);
   }
 
   render() {
-    const { money, move, permissions, when, actionName, handleActionButton, onChangeTextHandler } = this.props
+    const { money, permissions, when, actionName, handleActionButton, onChangeTextHandler } = this.props;
     return (
       <View>
         {/** Header - Move cost and amount */}
@@ -51,8 +34,9 @@ class MoveCost extends React.Component {
             <Text style={styles.label}>TYPE</Text>
             <Picker
               mode='dropdown'
-              selectedValue={this.props.money.move_cost.cost_type}
-              onValueChange={this.onValueChange.bind(this)}
+              selectedValue={money.move_cost.cost_type ? money.move_cost.cost_type : 'Hourly'}
+              enabled={permissions.can_edit_my_moves}
+              onValueChange={(value) => onChangeTextHandler(value, 'move_cost_type')}
               style={styles.inputWidth}>
               <Item label='Hourly' value='Hourly' />
               <Item label='Flat' value='Flat' />
@@ -64,10 +48,9 @@ class MoveCost extends React.Component {
             <Item regular style={styles.inputWidth}>
               <Input
                 placeholderTextColor="gray"
-                value={'$' + this.state.moveCostAmount}
-                onChange={(event) => {
-                  onChangeTextHandler(event.nativeEvent.text, 'tip_cost');
-                }}
+                value={'$' + money.move_cost.hourly_rate}
+                editable={permissions.can_edit_my_moves}
+                onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}
               />
             </Item>
           </View>
@@ -133,14 +116,14 @@ class MoveCost extends React.Component {
 }
 
 var styles = StyleSheet.create({
-  inputWidth: { 
+  inputWidth: {
     width: 115,
     borderRadius: 5
   },
   grayLine: {
-    borderBottomColor: "gray", 
-    borderBottomWidth: 1, 
-    marginTop: 5, 
+    borderBottomColor: "gray",
+    borderBottomWidth: 1,
+    marginTop: 5,
     marginBottom: 5
   },
   sectionContainer: {

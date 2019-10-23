@@ -304,6 +304,7 @@ export default class MoveDetailScreen extends React.Component {
    * @param {*} type
    */
   onChangeTextHandler(value, type) {
+    console.log(`Inside onChangeTextHandler: value: ${value}, type: ${type}`)
     let newTotalCost;
     let totalCostWithTaxes;
     let newBalanceDue;
@@ -483,7 +484,7 @@ export default class MoveDetailScreen extends React.Component {
       ];
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
-        this.props.updateHourlyRate(
+        this.props.updateMoveHourlyRate(
           data.move.id,
           fieldsToUpdate,
           value,
