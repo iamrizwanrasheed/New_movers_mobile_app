@@ -200,6 +200,11 @@ export default class MoveDetailScreen extends React.Component {
         alertContent = "A break time will be recorded on the move contract.";
         this.moveHandleClick(time, "break", alertTitle, alertContent);
         break;
+      case "travel":
+        alertTitle = "Update travel time for this move?";
+        alertContent = "A Travel time will be recorded on the move contract.";
+        this.moveHandleClick(time, "travel", alertTitle, alertContent);
+        break;
       case 'sendInvoice':
         alertTitle = "Send Invoice";
         alertContent = "Pay now mail will be sent to customer";
@@ -412,7 +417,7 @@ export default class MoveDetailScreen extends React.Component {
     if (type == "move_hourly_rate") {
       value = value.replace("$", "");
       value = value ? value : 0;
-      
+
       timeStart = data.money.start_time;
       timeBreak = data.money.move_cost.breaks
       timeStop = data.money.stop_time;
@@ -1103,6 +1108,90 @@ export default class MoveDetailScreen extends React.Component {
           allCost["pstTax"],
           allCost["newBalanceDue"],
           timeBreak,
+          timeDiffFormatted
+        );
+        break;
+      case "travel":
+        time = `${(date.getHours() < 10 ? "0" : "") +
+          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+          date.getMinutes()}`;
+
+        timeStart = data.money.start_time;
+        timeStop = data.money.stop_time;
+        timeTravel = time
+
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          data.money.move_cost.breaks,
+          timeTravel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
+
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
+
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
+
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
+
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
+
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
+
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
+
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
+
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
+
+          data.move.ferries_selected,
+          data.money.ferries.ferry_cost,
+
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
+
+          data.money.desposit,
+          data.money.payment,
+
+          data.province_taxes,
+
+          data.where.location_to
+        );
+
+        this.props.setCostHourlyTravelAction(
+          data.move.id,
+          data.money.move_cost.id,
+          allCost["newMoveCost"],
+          allCost["newDiscount1Cost"],
+          allCost["newDiscount2Cost"],
+          allCost["newDiscount3Cost"],
+          allCost["newFuelCost"],
+          allCost["newInsuranceCost"],
+          allCost["newTotalCost"],
+          allCost["hstTax"],
+          allCost["pstTax"],
+          allCost["newBalanceDue"],
+          timeTravel,
           timeDiffFormatted
         );
         break;

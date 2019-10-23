@@ -11,6 +11,7 @@ import {
   SET_COST_HOURLY_START_DATA_SUCCESS,
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
   SET_COST_HOURLY_BREAK_DATA_SUCCESS,
+  SET_COST_HOURLY_TRAVEL_DATA_SUCCESS,
   SET_COMPLETE_STAGE_DATA_SUCCESS,
   SET_SEND_INVOICE_DATA_SUCCESS,
   GET_PAYMENT_STATE_DATA_SUCCESS,
@@ -214,6 +215,39 @@ export const setCostHourlyBreakDataSuccess = (
   newTotalCost,
   newBalanceDue,
   timeBreak,
+  response,
+  hstTax,
+  pstTax,
+  hours
+});
+
+export const setCostHourlyTravelDataSuccess = (
+  item,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  newBalanceDue,
+  timeTravel,
+  response,
+  hstTax,
+  pstTax,
+  hours,
+) => ({
+  type: SET_COST_HOURLY_TRAVEL_DATA_SUCCESS,
+  item,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  newBalanceDue,
+  timeTravel,
   response,
   hstTax,
   pstTax,
@@ -1080,6 +1114,120 @@ export const setCostHourlyBreakAction = (
     });
   };
 };
+
+export const setCostHourlyTravelAction = (
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  timeTravel,
+  timeDiff
+) => {
+  console.log(
+    'setCostHourlyBreakID',
+    moveId,
+    moveCostId,
+    newMoveCost,
+    timeTravel,
+  );
+
+  return (dispatch) => {
+    dispatch(updateData('MOVEDETAIL'));
+    AsyncStorage.getItem('access_token', (err, token) => {
+      AsyncStorage.getItem('company', (err, company) => {
+        const fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${moveCostId}][travel]`,
+            value: timeTravel,
+          },
+          {
+            fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+            value: newMoveCost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount]`,
+            value: newDiscount1Cost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount2]`,
+            value: newDiscount2Cost
+          },
+          {
+            fieldId: `discount[${moveCostId}][discount3]`,
+            value: newDiscount3Cost
+          },
+          {
+            fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+            value: newFuelCost
+          },
+          {
+            fieldId: `insurance[${moveCostId}][insurance_cost]`,
+            value: newInsuranceCost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: balanceDue
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
+          },
+          {
+            fieldId: `cost_hourly[${moveCostId}][hours]`,
+            value: timeDiff
+          }
+        ];
+        updateMoveDetails(token, company, moveId, fieldsToUpdate)
+          .then((response) => {
+            console.log('setCostHourlyBreakResponse', response);
+            if (response.status == 'ok') {
+              dispatch(
+                setCostHourlyTravelDataSuccess(
+                  'MOVEDETAIL',
+                  newMoveCost,
+                  newDiscount1Cost,
+                  newDiscount2Cost,
+                  newDiscount3Cost,
+                  newFuelCost,
+                  newInsuranceCost,
+                  totalCostWithTaxes,
+                  balanceDue,
+                  timeTravel,
+                  response.data,
+                  hstTax,
+                  pstTax,
+                  timeDiff
+                ),
+              );
+            } else {
+              dispatch(updateDataError('MOVEDETAIL', response.error));
+            }
+          })
+          .catch((err) => {
+            console.log(err);
+            dispatch(updateDataFailure('MOVEDETAIL'));
+          });
+      });
+    });
+  };
+};
+
 
 export const setCompleteStage = move_record_id => (dispatch) => {
   AsyncStorage.getItem('access_token', (err, token) => {

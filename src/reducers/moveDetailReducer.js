@@ -3,6 +3,7 @@ import {
   SET_COST_HOURLY_START_DATA_SUCCESS,
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
   SET_COST_HOURLY_BREAK_DATA_SUCCESS,
+  SET_COST_HOURLY_TRAVEL_DATA_SUCCESS,
   SET_COMPLETE_STAGE_DATA_SUCCESS,
   SET_SEND_INVOICE_DATA_SUCCESS,
   GET_PAYMENT_STATE_DATA_SUCCESS,
@@ -22,7 +23,7 @@ import {
   UPDATING_DATA_FAILURE,
   UPDATING_DATA_ERROR,
   SET_MOVE_COST_TYPE_SUCCESS,
-  SET_MOVE_HOURLY_RATE_SUCCESS
+  SET_MOVE_HOURLY_RATE_SUCCESS,
 } from '../constants/ActionType';
 
 const initialState = {
@@ -152,6 +153,46 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               move_cost: action.newMoveCost,
               hours: action.hours,
               breaks: action.timeBreak,
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.newDiscount1Cost,
+              discount2: action.newDiscount2Cost,
+              discount3: action.newDiscount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.newFuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.newInsuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.newTotalCost,
+            balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          },
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_COST_HOURLY_TRAVEL_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.newMoveCost,
+              hours: action.hours,
+              travel: action.timeTravel,
             },
             discount: {
               ...state.data.money.discount,

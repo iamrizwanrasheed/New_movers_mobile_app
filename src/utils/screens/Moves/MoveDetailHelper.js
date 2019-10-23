@@ -44,7 +44,7 @@ const calculateMoveCost = (
     if (moveCostType == "Flat") {
       moveCost = parseFloat(hourlyRate || 0.00);
     } else {
-      moveCost = (parseFloat(estimationTime || 0.00) + parseFloat(travelTime || 0)) * parseFloat(hourlyRate || 0.0)
+      moveCost = (parseFloat(estimationTime || 0.00) + parseFloat(travelTime || 0)  - parseFloat(breakTime || 0))* parseFloat(hourlyRate || 0.0)
     }
   }
   moveCost = Math.round(moveCost * 100) / 100

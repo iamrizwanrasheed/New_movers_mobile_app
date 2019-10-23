@@ -62,6 +62,46 @@ class MoveCost extends React.Component {
           </View>
         </View>
 
+        {/** Travel, Break and Total Time */}
+        <View style={styles.sectionContainer}>
+          <View>
+            <Text style={styles.label}>TRAVEL</Text>
+            <ButtonTimePicker
+              title={"Travel"}
+              type={"travel"}
+              isEditable={permissions.can_edit_my_moves ? true : false}
+              is24Hour={true}
+              value={money.move_cost.travel}
+              handleActionButton={handleActionButton}
+            />
+          </View>
+
+          <View>
+            <Text style={styles.label}>BREAK</Text>
+            <ButtonTimePicker
+              title={"Break"}
+              type={"break"}
+              isEditable={
+                (actionName == "start" ||
+                  actionName == "stop" ||
+                  actionName == 'sendInvoice' ||
+                  actionName == "submit") &&
+                  permissions.can_edit_my_moves
+                  ? true
+                  : false
+              }
+              is24Hour={true}
+              value={money.move_cost.breaks}
+              handleActionButton={handleActionButton}
+            />
+          </View>
+
+          <View>
+            <Text style={styles.label}>TOTAL TIME           </Text>
+            <Text style={styles.total}>{when.details.estimation_time}</Text>
+          </View>
+        </View>
+
         {/** Start, Stop and Work time */}
         <View style={styles.sectionContainer}>
           <View>
@@ -119,6 +159,7 @@ class MoveCost extends React.Component {
 var styles = StyleSheet.create({
   input: {
     width: 115,
+    height: 55,
     borderRadius: 5,
     backgroundColor: '#ffffff'
   },

@@ -6,6 +6,7 @@ import {
   setCostHourlyStartAction,
   setCostHourlyStopAction,
   setCostHourlyBreakAction,
+  setCostHourlyTravelAction,
   setCompleteStage,
   setSendInvoiceStage,
   updateCostsSelected,
@@ -50,6 +51,10 @@ const mapDispatchToProps = dispatch => ({
   ),
   setCostHourlyBreakAction: bindActionCreators(
     setCostHourlyBreakAction,
+    dispatch,
+  ),
+  setCostHourlyTravelAction: bindActionCreators(
+    setCostHourlyTravelAction,
     dispatch,
   ),
   setCompleteStage: bindActionCreators(setCompleteStage, dispatch),
