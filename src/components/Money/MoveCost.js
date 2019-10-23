@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, Item, Input, Picker } from 'native-base';
 import { StyleSheet } from 'react-native';
 import { FontAwesome5 } from "@expo/vector-icons";
+import { addTimes, getTimeDiff } from '../../utils/helperFunction'
 import ButtonTimePicker from "../ButtonTimePicker";
 
 class MoveCost extends React.Component {
@@ -10,7 +11,7 @@ class MoveCost extends React.Component {
   }
 
   render() {
-    const { money, permissions, when, actionName, handleActionButton, onChangeTextHandler } = this.props;
+    const { money, permissions, when, actionName, handleActionButton, onChangeTextHandler, isComplete } = this.props;
     return (
       <View>
         {/** Header - Move cost and amount */}
@@ -35,7 +36,7 @@ class MoveCost extends React.Component {
             <Picker
               mode='dropdown'
               selectedValue={money.move_cost.cost_type ? money.move_cost.cost_type : 'Hourly'}
-              enabled={permissions.can_edit_my_moves}
+              enabled={!isComplete && permissions.can_edit_my_moves}
               onValueChange={(value) => onChangeTextHandler(value, 'move_cost_type')}
               style={styles.input}>
               <Item label='Hourly' value='Hourly' />
@@ -50,8 +51,9 @@ class MoveCost extends React.Component {
                 placeholderTextColor="gray"
                 value={'$' + money.move_cost.hourly_rate}
                 style={styles.input}
-                editable={permissions.can_edit_my_moves}
-                onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}
+                editable={!isComplete && permissions.can_edit_my_moves}
+                onBlur={(e) => alert(e.nativeEvent.text)}
+                //onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}
               />
             </Item>
           </View>
@@ -69,7 +71,13 @@ class MoveCost extends React.Component {
             <ButtonTimePicker
               title={"Travel"}
               type={"travel"}
-              isEditable={permissions.can_edit_my_moves ? true : false}
+              isEditable={(actionName == "start" ||
+                actionName == "stop" ||
+                actionName == 'sendInvoice' ||
+                actionName == "submit") &&
+                permissions.can_edit_my_moves
+                ? true
+                : false}
               is24Hour={true}
               value={money.move_cost.travel}
               handleActionButton={handleActionButton}
@@ -98,7 +106,7 @@ class MoveCost extends React.Component {
 
           <View>
             <Text style={styles.label}>TOTAL TIME           </Text>
-            <Text style={styles.total}>{when.details.estimation_time}</Text>
+            <Text style={styles.total}>{addTimes(getTimeDiff(money.move_cost.breaks, money.move_cost.hours)['diffFormatted'], money.move_cost.travel)}</Text>
           </View>
         </View>
 

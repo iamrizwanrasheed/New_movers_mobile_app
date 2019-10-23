@@ -398,6 +398,7 @@ export default class MoneySection extends React.Component {
         {money && move && money.move_cost ? <MoveCost money={money}
           when={when}
           move={move}
+          isComplete={isComplete}
           permissions={permissions}
           handleActionButton={this.props.handleActionButton}
           onChangeTextHandler={this.props.onChangeTextHandler}
