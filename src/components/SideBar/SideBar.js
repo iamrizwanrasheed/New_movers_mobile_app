@@ -27,6 +27,12 @@ const routes = [
     iconType: 'FontAwesome5',
   },
   {
+    route: 'Schedule',
+    title: 'Schedule',
+    icon: 'calendar',
+    iconType: 'FontAwesome',
+  },
+  {
     route: 'Logout',
     title: 'Logout',
     icon: 'md-log-out',

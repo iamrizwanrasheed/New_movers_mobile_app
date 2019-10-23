@@ -6,14 +6,17 @@ export default class WhereSection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      where: props.where
+      where: props.where,
+      permissions: props.permissions
     };
   }
 
   componentWillReceiveProps(nextProps) {
-    if (nextProps.where != this.props.where) {
+    if (nextProps.where != this.props.where ||
+      nextProps.permissions != this.props.permissions) {
       this.setState({
-        where: nextProps.where
+        where: nextProps.where,
+        permissions: nextProps.permissions
       });
     }
   }
@@ -29,29 +32,29 @@ export default class WhereSection extends React.Component {
     let destProvince;
 
     switch (type) {
-      case "from_to":
-        console.log("from_to");
-        srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
-        srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
-        srcCity = this.state.where.location_from.length > 0 && this.state.where.location_from[0].city;
+      // case "from_to":
+      //   console.log("from_to");
+      //   srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
+      //   srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
+      //   srcCity = this.state.where.location_from.length > 0 && this.state.where.location_from[0].city;
 
-        destNo = this.state.where.location_to.length > 0 && this.state.where.location_to[0].no;
-        destStreetNumber = this.state.where.location_to.length > 0 && this.state.where.location_to[0].street;
-        destCity = this.state.where.location_to.length > 0 && this.state.where.location_to[0].city;
-        if (
-          srcStreetNumber &&
-          srcCity &&
-          srcNo &&
-          destStreetNumber &&
-          destCity &&
-          destNo
-        ) {
-          console.log(`https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`)
-          Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
-          );
-        }
-        break;
+      //   destNo = this.state.where.location_to.length > 0 && this.state.where.location_to[0].no;
+      //   destStreetNumber = this.state.where.location_to.length > 0 && this.state.where.location_to[0].street;
+      //   destCity = this.state.where.location_to.length > 0 && this.state.where.location_to[0].city;
+      //   if (
+      //     srcStreetNumber &&
+      //     srcCity &&
+      //     srcNo &&
+      //     destStreetNumber &&
+      //     destCity &&
+      //     destNo
+      //   ) {
+      //     console.log(`https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`)
+      //     Linking.openURL(
+      //       `https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
+      //     );
+      //   }
+      //   break;
       case "start":
         srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
         srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
@@ -78,7 +81,7 @@ export default class WhereSection extends React.Component {
   };
 
   render() {
-    const { where } = this.state;
+    const { where, permissions } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Location from*/}
@@ -93,31 +96,8 @@ export default class WhereSection extends React.Component {
             >
               <Text style={styles.label}>Address</Text>
               <Text style={styles.text}>
-                #{where.no} {where.street}{" "}
-                {where.apartment} {where.building}
+                {!permissions.can_view_name_street_no ? `${where.start_address.substring(4)}` : `${where.start_address}`}{" "}
               </Text>
-            </View>
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 5
-              }}
-            >
-              <Text style={styles.label}>Location</Text>
-              <Text style={styles.text}>
-                {where.city} {where.locale}{" "}
-                {where.province}
-              </Text>
-            </View>
-
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 5
-              }}
-            >
-              <Text style={styles.label}>Entry Code</Text>
-              <Text style={styles.text}>{where.entry_number}</Text>
             </View>
 
             <View
@@ -146,32 +126,8 @@ export default class WhereSection extends React.Component {
             >
               <Text style={styles.label}>Address</Text>
               <Text style={styles.text}>
-                #{where.no} {where.street}{" "}
-                {where.apartment} {where.building}
+                {where.stop_address}
               </Text>
-            </View>
-
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 5
-              }}
-            >
-              <Text style={styles.label}>Location</Text>
-              <Text style={styles.text}>
-                {where.city} {where.locale}{" "}
-                {where.province}
-              </Text>
-            </View>
-
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 5
-              }}
-            >
-              <Text style={styles.label}>Entry Code</Text>
-              <Text style={styles.text}>{where.entry_number}</Text>
             </View>
 
             <View
@@ -200,6 +156,7 @@ export default class WhereSection extends React.Component {
 
         {/*Google maps*/}
         <Text style={{ fontWeight: "bold", marginTop: 5 }}>Google maps</Text>
+
         <View
           style={{
             flexDirection: "row",
@@ -208,30 +165,20 @@ export default class WhereSection extends React.Component {
           }}
         >
           <Button
-            style={{
-              width: 95,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 100,
-              backgroundColor: "#4285f4"
-            }}
+            style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "start")}
+            disabled={!permissions.can_view_name_street_no}
           >
-            <Text style={{ fontSize: 8 }}>Start Address 1</Text>
+            <Text style={{ fontSize: 14, color: '#444' }} uppercase={false}>Address 1</Text>
           </Button>
           <Button
-            style={{
-              width: 95,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 100,
-              backgroundColor: "#4285f4"
-            }}
+            style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "stop")}
+            disabled={!permissions.can_view_name_street_no}
           >
-            <Text style={{ fontSize: 8 }}>Stop Address 1</Text>
+            <Text style={{ fontSize: 14, color: '#444' }} uppercase={false}>Address 2</Text>
           </Button>
-          <Button
+          {/* <Button
             style={{
               width: 95,
               alignItems: "center",
@@ -242,7 +189,7 @@ export default class WhereSection extends React.Component {
             onPress={this.openMaps.bind(this, "from_to")}
           >
             <Text style={{ fontSize: 8 }}>Trip</Text>
-          </Button>
+          </Button> */}
         </View>
       </View>
     );
@@ -260,5 +207,18 @@ var styles = StyleSheet.create({
     textAlign: 'left',
     marginLeft: 8,
     fontSize: 14,
+  },
+  modalBtn: {
+    height: 48,
+    width: 170,
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: '#4285f4',
+    elevation: 0
+  },
+  modalBtnSecondary: {
+    backgroundColor: "#eeeeee",
   },
 });

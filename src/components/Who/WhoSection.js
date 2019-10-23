@@ -7,22 +7,25 @@ export default class WhoSection extends React.Component {
     super(props);
     this.state = {
       who: props.who,
+      permissions: props.permissions
     };
   }
 
   componentWillReceiveProps(nextProps) {
-    if (nextProps.who != this.props.who) {
+    if (nextProps.who != this.props.who ||
+      nextProps.permissions != this.props.permissions) {
       this.setState({
         who: nextProps.who,
+        permissions: nextProps.permissions
       });
     }
   }
 
   render() {
-    const { who } = this.state;
+    const { who, permissions } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}>
-        {who && who.name ? (
+        {who && who.name && permissions.can_view_customer_contact ? (
           <View
             style={{
               flexDirection: 'row',
@@ -33,7 +36,7 @@ export default class WhoSection extends React.Component {
           </View>
         ) : null}
 
-        {who && who.home_phone ? (
+        {who && who.home_phone && permissions.can_view_customer_contact ? (
           <View
             style={{
               flexDirection: 'row',
@@ -45,7 +48,7 @@ export default class WhoSection extends React.Component {
           </View>
         ) : null}
 
-        {who && who.cell_phone ? (
+        {who && who.cell_phone && permissions.can_view_customer_contact ? (
           <View
             style={{
               flexDirection: 'row',
@@ -57,7 +60,7 @@ export default class WhoSection extends React.Component {
           </View>
         ) : null}
 
-        {who && who.work_phone ? (
+        {who && who.work_phone && permissions.can_view_customer_contact ? (
           <View
             style={{
               flexDirection: 'row',
@@ -69,7 +72,7 @@ export default class WhoSection extends React.Component {
           </View>
         ) : null}
 
-        {who && who.email ? (
+        {who && who.email && permissions.can_view_customer_contact ? (
           <View
             style={{
               flexDirection: 'row',

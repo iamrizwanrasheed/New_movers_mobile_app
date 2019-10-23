@@ -1,3 +1,4 @@
+import { Toast } from "native-base";
 /**
  * Costs recalculation
  */
@@ -47,6 +48,14 @@ export const getTotalHours = (timeBreak, travel, timeDiff) => {
   const travelTime = parseFloat(`${travelTimeHours}.${travelTimeMinutes}`);
 
   totalHours = timeDiff - breakTime + travelTime;
+  if (totalHours < 0.0) {
+    Toast.show({
+      text: "The total hours is negative.",
+      duration: 5000,
+      type: "error"
+    })
+    totalHours = 0.0
+  }
   return totalHours;
 };
 
@@ -177,6 +186,7 @@ export const recalculateAllCosts = (
 
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   totalHours = getTotalHours(timeBreak, travel, timeDiff);
+  newMoveCost = totalHours == 0 ? 0.0 : newMoveCost
   console.log("Total hours", totalHours)
 
   // Discount 1 cost recalculation

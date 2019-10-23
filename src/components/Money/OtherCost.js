@@ -10,6 +10,7 @@ export default class OtherCost extends React.Component {
       isComplete: props.isComplete,
       onChangeTextHandler: props.onChangeTextHandler,
       money: props.money,
+      isEdiable: props.isEditable
     };
   }
 
@@ -17,16 +18,18 @@ export default class OtherCost extends React.Component {
     if (
       nextProps.isComplete != this.props.isComplete
       || nextProps.money != this.props.money
+      || nextProps.isEdiable != this.props.isEditable
     ) {
       this.setState({
         isComplete: nextProps.isComplete,
         money: nextProps.money,
+        isEditable: nextProps.isEditable
       });
     }
   }
 
   render() {
-    const { money, isComplete, onChangeTextHandler } = this.state;
+    const { money, isComplete, isEditable, onChangeTextHandler } = this.state;
     return (
       <View style={{ flexDirection: 'column' }}>
         <View
@@ -55,7 +58,7 @@ export default class OtherCost extends React.Component {
             <Input
               placeholder="Description"
               placeholderTextColor="gray"
-              editable={!isComplete}
+              editable={!isComplete && isEditable}
               defaultValue={money.other_cost.description}
               onChange={(event) => {
                 onChangeTextHandler(
@@ -69,7 +72,7 @@ export default class OtherCost extends React.Component {
             <Input
               placeholder="Amount"
               placeholderTextColor="gray"
-              editable={!isComplete}
+              editable={!isComplete && isEditable}
               defaultValue={`$${money.other_cost.other_cost ? money.other_cost.other_cost : 0}`}
               onChange={(event) => {
                 onChangeTextHandler(

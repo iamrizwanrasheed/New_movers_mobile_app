@@ -32,6 +32,7 @@ export default class MoneySection extends React.Component {
       money: props.money,
       move: props.move,
       where: props.where,
+      permissions: props.permissions,
       provinceTaxes: props.provinceTaxes,
       payment: props.payment,
       actionName: props.actionName,
@@ -53,6 +54,7 @@ export default class MoneySection extends React.Component {
     if (
       nextProps.money != this.props.money ||
       nextProps.move != this.props.move ||
+      nextProps.permissions != this.props.permissions ||
       nextProps.payment != this.props.payment ||
       nextProps.totalCost != this.props.totalCost ||
       nextProps.isComplete != this.props.isComplete ||
@@ -61,6 +63,7 @@ export default class MoneySection extends React.Component {
       this.setState({
         money: nextProps.money,
         move: nextProps.move,
+        permissions: nextProps.permissions,
         payment: nextProps.payment,
         actionName: nextProps.actionName,
         isComplete: nextProps.isComplete,
@@ -380,6 +383,7 @@ export default class MoneySection extends React.Component {
       money,
       move,
       payment,
+      permissions,
       actionName,
       isComplete,
       totalTaxes,
@@ -403,10 +407,11 @@ export default class MoneySection extends React.Component {
             title={"Start"}
             type={"start"}
             isEditable={
-              actionName == "start" ||
+              (actionName == "start" ||
                 actionName == "stop" ||
                 actionName == "sendInvoice" ||
-                actionName == "submit"
+                actionName == "submit") &&
+                permissions.can_edit_my_moves
                 ? true
                 : false
             }
@@ -419,10 +424,14 @@ export default class MoneySection extends React.Component {
             title={"Stop"}
             type={"stop"}
             isEditable={
-              actionName == "start" ||
+              (actionName == "start" ||
                 actionName == "stop" ||
                 actionName == 'sendInvoice' ||
-                actionName == "submit" ? true : false
+                actionName == "submit") &&
+                permissions.can_edit_my_moves &&
+                money.start_time
+                ? true
+                : false
             }
             is24Hour={false}
             value={money.stop_time}
@@ -433,10 +442,13 @@ export default class MoneySection extends React.Component {
             title={"Break"}
             type={"break"}
             isEditable={
-              actionName == "start" ||
+              (actionName == "start" ||
                 actionName == "stop" ||
                 actionName == 'sendInvoice' ||
-                actionName == "submit" ? true : false
+                actionName == "submit") &&
+                permissions.can_edit_my_moves
+                ? true
+                : false
             }
             is24Hour={true}
             value={money.move_cost.breaks}
@@ -500,6 +512,7 @@ export default class MoneySection extends React.Component {
           <Packing
             money={money}
             isComplete={isComplete}
+            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -509,6 +522,7 @@ export default class MoneySection extends React.Component {
           <OtherCost
             money={money}
             isComplete={isComplete}
+            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -518,6 +532,7 @@ export default class MoneySection extends React.Component {
           <Surcharge
             money={money}
             isComplete={isComplete}
+            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -527,6 +542,7 @@ export default class MoneySection extends React.Component {
           <Fuel
             money={money}
             isComplete={isComplete}
+            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -555,6 +571,7 @@ export default class MoneySection extends React.Component {
           move.tip_selected ? (
             <Tip money={money}
               isComplete={isComplete}
+              isEditable={permissions.can_edit_my_moves ? true : false}
               onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
@@ -591,7 +608,7 @@ export default class MoneySection extends React.Component {
           <Payment money={money} payment={payment} balanceDue={balanceDue} />
         )}
 
-        {!isComplete && (
+        {!isComplete && permissions.can_edit_my_moves && (
           <View
             style={{
               flexDirection: "row",

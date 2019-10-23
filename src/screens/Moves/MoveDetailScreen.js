@@ -73,13 +73,6 @@ export default class MoveDetailScreen extends React.Component {
     const moveRecordId = this.props.navigation.getParam("id");
     this.props.navigation.setParams({ getMoveDetails: this.props.getMoveDetails })
     this.props.getMoveDetails(moveRecordId);
-    try {
-      let permissions = await AsyncStorage.getItem('permissions')
-      permissions = JSON.parse(permissions).map((permission) => permission.key)
-      this.setState({ permissions })
-    } catch (error) {
-      alert(error)
-    }
   }
 
   componentWillUnmount() {
@@ -230,9 +223,11 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   acceptCompleteModal() {
-    // console.log("THIS STATE, accept ocmplete", this.state)
-    this.onPressOk("complete");
-    this.toggleCompleteModal();
+    setTimeout(() => {
+      this.onPressOk("complete");
+      this.toggleCompleteModal();
+    }, 1000)
+
   }
 
   /**
@@ -1155,10 +1150,10 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setSendInvoiceStage(this.props.move.data.move.id, true);
         break;
       case "complete":
-        console.log("onpress ok complete", this.props.move.data.move.balance_due);
-        balanceDue = parseFloat(this.props.move.data.move.total_cost) - parseFloat(this.state.paymentAmount)
-        console.log("Balance due", balanceDue)
-        this.props.updatePaymentAmount(this.props.move.data.move.id, this.props.move.data.money.move_cost.id, this.state.paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
+        let totalCost = parseFloat(this.props.move.data.move.total_cost || 0)
+        let paymentAmount = parseFloat(this.state.paymentAmount || 0)
+        balanceDue = totalCost - paymentAmount
+        this.props.updatePaymentAmount(this.props.move.data.move.id, this.props.move.data.money.move_cost.id, paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
         if (balanceDue <= 0) {
           this.props.setCompleteStage(this.props.move.data.move.id);
         }
@@ -1213,8 +1208,8 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "sendInvoice":
         // Set paynow to false
-        console.log("SEND INVOICE?", false)
-        this.props.setSendInvoiceStage(this.props.move.data.move.id, false);
+        // console.log("SEND INVOICE?", false)
+        // this.props.setSendInvoiceStage(this.props.move.data.move.id, false);
         break;
       default:
         return;
@@ -1237,7 +1232,7 @@ export default class MoveDetailScreen extends React.Component {
       <ScrollView
         style={{
           flexDirection: 'column',
-          marginTop: 48
+          marginTop: 10
         }}
       >
         <Text style={styles.title}>Total Cost</Text>
@@ -1299,15 +1294,15 @@ export default class MoveDetailScreen extends React.Component {
             </TouchableOpacity>
           </Right>
         </ListItem>
-        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Credit' })}>
+        <ListItem onPress={() => this.setState({ paymentTypeSelected: 'Online' })}>
           <Left>
-            <Text>Credit</Text>
+            <Text>Online</Text>
           </Left>
           <Right>
             <TouchableOpacity
               style={styles.circle} // we set our value state to key
             >
-              {this.state.paymentTypeSelected === 'Credit' && (<View style={styles.checkedCircle} />)}
+              {this.state.paymentTypeSelected === 'Online' && (<View style={styles.checkedCircle} />)}
             </TouchableOpacity>
           </Right>
         </ListItem>
@@ -1342,7 +1337,6 @@ export default class MoveDetailScreen extends React.Component {
           style={{
             flexDirection: "row",
             justifyContent: "center",
-            position: "absolute",
             padding: 8,
             left: 0,
             right: 0,
@@ -1374,7 +1368,6 @@ export default class MoveDetailScreen extends React.Component {
       updatePaymentAmount
     } = this.props;
     const {
-      permissions,
       alert,
       isComplete,
       actionColor,
@@ -1415,10 +1408,10 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title="Who"
                   icon="user"
-                  info={move.data.who.name != "" ? move.data.who.name : ""}
+                  info={move.data.who.name != "" && move.data.permissions.can_view_customer_contact ? move.data.who.name : ""}
                   move={move.data.move}
                 >
-                  <WhoSection who={move.data.who} />
+                  <WhoSection who={move.data.who} permissions={move.data.permissions} />
                   {this.renderAlerts(move.data.who.move_type_alert, move.data.who.move_type_alert_importance)}
                   {this.renderAlerts(move.data.who.move_source_alert, move.data.who.move_source_alert_importance)}
                 </ExpandableCard>
@@ -1457,7 +1450,7 @@ export default class MoveDetailScreen extends React.Component {
                   }
                   move={move.data.move}
                 >
-                  <WhereSection where={move.data.where} />
+                  <WhereSection where={move.data.where} permissions={move.data.permissions} />
                   {move.data.where.location_from.map((where) => (
                     this.renderAlerts(where.access_alert_id, where.access_alert_importance)
                   ))}
@@ -1502,7 +1495,7 @@ export default class MoveDetailScreen extends React.Component {
                 </ExpandableCard>
               ) : null}
 
-              {move.data.money && permissions && permissions.includes('view_how_much') ? (
+              {move.data.money && move.data.permissions.can_view_money ? (
                 <ExpandableCard
                   title={"Money"}
                   icon="dollar"
@@ -1513,6 +1506,7 @@ export default class MoveDetailScreen extends React.Component {
                     money={move.data.money}
                     move={move.data.move}
                     where={move.data.where}
+                    permissions={move.data.permissions}
                     provinceTaxes={move.data.province_taxes}
                     payment={move.data.payment}
                     actionName={actionName}
@@ -1544,7 +1538,7 @@ export default class MoveDetailScreen extends React.Component {
               )}
             </Content>
           </Container>
-          {!move.isFetching &&
+          {!move.isFetching && move.data.permissions && move.data.permissions.can_edit_my_moves &&
             (actionName === "start" || actionName === "stop") ? (
               <FabTimePicker
                 type={actionName}
@@ -1554,9 +1548,10 @@ export default class MoveDetailScreen extends React.Component {
               />
             ) : null}
 
-          {!move.isFetching &&
-            (!isComplete &&
-              (move.data.sub_stage !== "Payment" &&
+          {!move.isFetching && !isComplete &&
+            (actionName == 'confirm' ||
+              (move.data.permissions && move.data.permissions.can_edit_my_moves &&
+                move.data.sub_stage !== "Payment" &&
                 move.data.sub_stage !== "Post" &&
                 actionName !== "start" &&
                 actionName !== "stop")) ? (
