@@ -177,7 +177,7 @@ class StatementScreen extends React.Component {
       return {
         headerTitle: (
           <Body style={styles.headerTitleBody}>
-            <Image style={styles.headerTitleBodyImage} source={require("../../images/Icon.png")} />
+            <Image style={styles.headerTitleBodyImage} source={require("../../images/icon.png")} />
             <Text style={styles.headerTitleBodyText}>Statement</Text>
           </Body>
         ),
