@@ -172,6 +172,27 @@ let app = require('../../../app.json');
 // },
 // ];
 class StatementScreen extends React.Component {
+  static navigationOptions = ({ navigation }) => {
+      //const headerStyle = navigation.getParam('headerTitle')
+      return {
+        headerTitle: (
+          <Body style={styles.headerTitleBody}>
+            <Image style={styles.headerTitleBodyImage} source={require("../../images/Icon.png")} />
+            <Text style={styles.headerTitleBodyText}>Statement</Text>
+          </Body>
+        ),
+        headerLeft: (
+          <View style={styles.headerLeftContainer}>
+            <Button transparent onPress={() => navigation.openDrawer()}>
+              <Icon name="md-menu" size={26} style={styles.headerLeftContainerIcon} />
+            </Button>
+          </View>
+        ),
+        headerRight: (
+          <Text style={styles.headerRightText}>{app.expo.version}</Text>
+        ),
+      }
+    }
   constructor() {
     super();
     this.state = {
@@ -273,21 +294,3 @@ const styles = StyleSheet.create({
 });
 
 
-StatementScreen.navigationOptions = ({ navigation }) => ({
-  headerTitle: (
-    <Body style={styles.headerTitleBody}>
-      <Image style={styles.headerTitleBodyImage} source={require("../../images/Icon.png")} />
-      <Text style={styles.headerTitleBodyText}>Statement</Text>
-    </Body>
-  ),
-  headerLeft: (
-    <View style={styles.headerLeftContainer}>
-      <Button transparent onPress={() => navigation.openDrawer()}>
-        <Icon name="md-menu" size={26} style={styles.headerLeftContainerIcon} />
-      </Button>
-    </View>
-  ),
-  headerRight: (
-    <Text style={styles.headerRightText}>{app.expo.version}</Text>
-  ),
-});
