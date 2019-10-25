@@ -27,6 +27,10 @@ import {
   UPDATING_DATA_FAILURE,
   SET_DISCOUNT_TYPE1_SUCCESS,
   SET_DISCOUNT_AMOUNT1_SUCCESS,
+  SET_DISCOUNT_NOTES1_SUCCESS,
+  SET_DISCOUNT_TYPE2_SUCCESS,
+  SET_DISCOUNT_AMOUNT2_SUCCESS,
+  SET_DISCOUNT_NOTES2_SUCCESS,
 } from '../../constants/ActionType';
 import {
   movedetails,
@@ -344,7 +348,71 @@ export const setDiscountType1Success = (
     balanceDue
   });
 
-  export const setDiscountAmount1Success = (
+export const setDiscountAmount1Success = (
+  item,
+  discountAmount,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_DISCOUNT_AMOUNT1_SUCCESS,
+    item,
+    discountAmount,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  });
+
+export const setDiscountNotes1Success = (
+  item,
+  discountNote) => ({
+    type: SET_DISCOUNT_NOTES1_SUCCESS,
+    item,
+    discountNote
+  });
+
+  export const setDiscountType2Success = (
+    item,
+    discountType,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue) => ({
+      type: SET_DISCOUNT_TYPE2_SUCCESS,
+      item,
+      discountType,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    });
+  
+  export const setDiscountAmount2Success = (
     item,
     discountAmount,
     moveCost,
@@ -357,7 +425,7 @@ export const setDiscountType1Success = (
     hstTax,
     pstTax,
     balanceDue) => ({
-      type: SET_DISCOUNT_AMOUNT1_SUCCESS,
+      type: SET_DISCOUNT_AMOUNT2_SUCCESS,
       item,
       discountAmount,
       moveCost,
@@ -370,6 +438,14 @@ export const setDiscountType1Success = (
       hstTax,
       pstTax,
       balanceDue
+    });
+  
+  export const setDiscountNotes2Success = (
+    item,
+    discountNote) => ({
+      type: SET_DISCOUNT_NOTES2_SUCCESS,
+      item,
+      discountNote
     });
 
 export const setPackingAmountDataSuccess = (item, newPackingCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
@@ -592,6 +668,166 @@ export const updateDiscount1Amount = (
                 hstTax,
                 pstTax,
                 newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateDiscount1Notes = (
+  moveId,
+  fieldsToUpdate,
+  discountNote
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateDiscount1Note', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setDiscountNotes1Success(
+                'MOVEDETAIL',
+                discountNote,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateDiscount2Type = (
+  moveId,
+  fieldsToUpdate,
+  discountType,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateDiscount1Type', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setDiscountType2Success(
+                'MOVEDETAIL',
+                discountType,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateDiscount2Amount = (
+  moveId,
+  fieldsToUpdate,
+  discountAmount,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateDiscount1Amount', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setDiscountAmount2Success(
+                'MOVEDETAIL',
+                discountAmount,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateDiscount2Notes = (
+  moveId,
+  fieldsToUpdate,
+  discountNote
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateDiscount1Note', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setDiscountNotes2Success(
+                'MOVEDETAIL',
+                discountNote,
               ),
             );
           } else {

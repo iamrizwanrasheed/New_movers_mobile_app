@@ -62,8 +62,8 @@ export const Discount = (props) => {
             enabled={!isComplete && permissions.can_edit_my_moves}
             onValueChange={(value) => onChangeTextHandler(value, 'notes')}
             style={styles.fullInput}>
-            <Item label='Percent' value='Cash' />
-            <Item label='Mid Month' value='MidMonth' />
+            <Item label='Cash' value='Cash' />
+            <Item label='Mid Month' value='Mid Month' />
             <Item label='Settlement' value='Settlement' />
           </Picker>
         </View>
