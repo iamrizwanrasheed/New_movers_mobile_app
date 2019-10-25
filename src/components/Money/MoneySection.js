@@ -412,9 +412,12 @@ export default class MoneySection extends React.Component {
           money.discount.discount != 0 ? (
             <Discount
               amount={money.discount.amount}
+              isComplete={isComplete}
+              permissions={permissions}
               notes={money.discount.notes}
               discountType={money.discount.discount_type}
               discount={money.discount.discount}
+              onChangeTextHandler={this.props.onChangeTextHandler}
             />
           ) : null}
 
@@ -426,9 +429,12 @@ export default class MoneySection extends React.Component {
           money.discount.discount2 != 0 ? (
             <Discount
               amount={money.discount.amount2}
+              isComplete={isComplete}
+              permissions={permissions}
               notes={money.discount.notes2}
               discountType={money.discount.discount_type2}
               discount={money.discount.discount2}
+              onChangeTextHandler={this.props.onChangeTextHandler}
             />
           ) : null}
 
@@ -440,9 +446,12 @@ export default class MoneySection extends React.Component {
           money.discount.discount3 != 0 ? (
             <Discount
               amount={money.discount.amount3}
+              isComplete={isComplete}
+              permissions={permissions}
               notes={money.discount.notes3}
               discountType={money.discount.discount_type3}
               discount={money.discount.discount3}
+              onChangeTextHandler={this.props.onChangeTextHandler}
             />
           ) : null} 
 

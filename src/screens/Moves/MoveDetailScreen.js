@@ -586,6 +586,19 @@ export default class MoveDetailScreen extends React.Component {
       }, 1000);
     }
 
+    /** Discount */
+    if (type == 'discount_type') {
+
+    }
+
+    if (type == 'discount_amount') {
+
+    }
+
+    if  (type == 'discount_description') {
+
+    }
+
     /** Packing */
     if (type == "packing_description") {
       let fieldsToUpdate = [

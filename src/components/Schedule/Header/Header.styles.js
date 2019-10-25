@@ -10,8 +10,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: 60,
-    borderColor: '#fff',
+    borderBottomWidth: 1,
     borderTopWidth: 1,
+    borderRightWidth: 1,
+    paddingLeft: 8,
+    borderColor: '#ccc',
+    marginRight: -1,
+    
   },
   columns: {
     flex: 1,
@@ -21,12 +26,13 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    borderColor: '#fff',
+    borderColor: '#ccc',
+    borderBottomWidth: 1,
     borderTopWidth: 1,
-    borderLeftWidth: 1,
   },
   text: {
-    color: '#fff',
+    color: '#444',
+    fontWeight: '600',
   },
 });
 

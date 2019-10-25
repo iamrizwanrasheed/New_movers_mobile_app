@@ -6,13 +6,13 @@ const styles = StyleSheet.create({
     position: 'absolute',
     paddingVertical: 8,
     paddingHorizontal: 2,
-    borderRadius: 0,
+    borderRadius: 8,
     flex: 1,
   },
   description: {
     color: '#fff',
     textAlign: 'center',
-    fontSize: 17,
+    fontSize: 16,
   },
 });
 
