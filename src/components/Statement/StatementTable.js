@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         paddingVertical: 15,
         borderBottomWidth: 1,
-        borderColor: '#cccccc',
+        borderColor: '#eee',
         flex: 1,
         flexDirection: 'column',
         justifyContent: 'center',
@@ -96,18 +96,53 @@ const styles = StyleSheet.create({
     }
 });
 
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+];
+var today = new Date();
+var pri = new Date();
+pri.setDate(pri.getDate() - 30);
+console.warn(pri);
+console.warn(today);
+/////////////////
+var dd2 = pri.getDate();
+var mm2 = pri.getMonth() + 1; //January is 0!
+
+var yyyy2 = pri.getFullYear();
+if (dd2 < 10) {
+    dd2 = '0' + dd2;
+}
+if (mm2 < 10) {
+    mm2 = '0' + mm2;
+}
+var pri = monthNames[Number(mm2)] + ' ' + dd2 + ' ' + yyyy2;
+/////////////////
+var dd = today.getDate();
+var mm = today.getMonth() + 1; //January is 0!
+
+var yyyy = today.getFullYear();
+if (dd < 10) {
+    dd = '0' + dd;
+}
+if (mm < 10) {
+    mm = '0' + mm;
+}
+var today = monthNames[Number(mm)] + ' ' + dd + ' ' + yyyy;
 export default class StatementTable extends React.Component {
+
     constructor(props) {
         super(props);
         this.state = {
             fontLoaded: false,
-            dateFrom: null,
-            dateTo: null,
+            dateFrom: pri,
+            dateTo: today,
             data: [],
             loading: false,
 
         }
 
+        console.warn(today);
+        console.warn(pri);
     }
 
     async componentWillMount() {
@@ -119,20 +154,32 @@ export default class StatementTable extends React.Component {
     }
 
     renderItem(item) {
+        let move_contract_name_temp = '';
+        let move_contract_name = '';
+        if (item.share_type !== "Carrier Share") {
+            move_contract_name_temp = item.move_contract_name.replace(/(<([^>]+)>)/gi, '').split(" ");
+            move_contract_name = move_contract_name_temp[1] ? item.move_contract_name.replace(/(<([^>]+)>)/gi, '').substr(item.move_contract_name.replace(/(<([^>]+)>)/gi, '').indexOf(' ') + 1) : ''
+        }
+
         return <View style={styles.dataContainer}>
             <View style={styles.dataSubContainer}>
                 <View style={styles.dataTopView}>
                     <View style={styles.blockSmall}>
                         <View style={styles.blockAlignment}>
-                            {item.share_type === "From Comany" ||
-                                item.share_type == "To company" ?
-                                <Text style={[styles.greyText, { paddingLeft: 0 }]} numberOfLines={1}>
+                            {item.share_type === "Carrier Share" ?
+                                <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
                                     {(item.share_type && ('$' + item.share_type)) || ''}
                                 </Text>
                                 :
-                                <Text style={[styles.greyText, { paddingLeft: 0 }]} numberOfLines={1}>
-                                    {(item.move_contract_name.replace(/(<([^>]+)>)/gi, '') && (item.move_contract_name.replace(/(<([^>]+)>)/gi, ''))) || 'Name'}
+                                <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
+                                    {
+                                        // item.move_contract_name.replace(/(<([^>]+)>)/gi, '').split(" ") || 'Name'}
+                                        move_contract_name_temp[0] + ' ' + move_contract_name.substring(0, 1).toUpperCase()
+                                        || 'Name'}
                                 </Text>
+                                // <Text style={[styles.greyText, { paddingLeft: 0 }]} numberOfLines={1}>
+                                //     {(item.move_contract_name.replace(/(<([^>]+)>)/gi, '') && (item.move_contract_name.replace(/(<([^>]+)>)/gi, ''))) || 'Name'}
+                                // </Text>
 
                             }
 
@@ -141,6 +188,7 @@ export default class StatementTable extends React.Component {
                             </Text>
                         </View>
                     </View>
+
                     <View style={styles.blockSmall}>
 
                         <Text style={[styles.greyText, { paddingLeft: 18 }]} numberOfLines={1}>
@@ -149,9 +197,10 @@ export default class StatementTable extends React.Component {
                     </View>
                     <View style={styles.block}>
                         <Text style={[styles.greyText, styles.textCenter]} numberOfLines={1}>
-                            {(item.balance && ('$' + item.balance)) || ''}
+                            {(item.cash && ('$' + item.cash)) || ''}
                         </Text>
                     </View>
+
                     <View style={styles.block}>
                         <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
                             {(item.payment_cash && ('$' + item.payment_cash)) || ''}
@@ -201,8 +250,8 @@ export default class StatementTable extends React.Component {
             date={text === 'from' ? this.state.dateFrom : this.state.dateTo}
             mode="date"
             placeholder="select date"
-            format="YYYY/MM/DD"
-            minDate="2016/05/01"
+            format="Mon DD YYYY"
+            minDate="2016 05 01"
             confirmBtnText="Confirm"
             cancelBtnText="Cancel"
             customStyles={{
@@ -225,11 +274,15 @@ export default class StatementTable extends React.Component {
                     this.sendDataFun(date, this.state.dateTo) : this.sendDataFun(this.state.dateFrom, date);
 
                 text === 'from' ?
-                    this.setState({ dateFrom: date }) : this.setState({ dateTo: date })
+                    this.setState({ dateFrom: date.replace('/', ' ') }) : this.setState({ dateTo: date.replace('/', ' ') })
 
             }}
         />
     }
+
+    renderSeparator = () => (
+        <View style={{ height: 1, width: '100%', backgroundColor: 'red' }} />
+    )
     render() {
         const { data, loading } = this.props;
         return (
@@ -277,6 +330,7 @@ export default class StatementTable extends React.Component {
                             {!loading && (data && (data.length > 0)) &&
                                 <FlatList
                                     data={this.state.data.length === 0 ? data : this.state.data}
+                                    // ItemSeparatorComponent={this.renderSeparator}
                                     renderItem={({ item }) => this.renderItem(item)}
                                     keyExtractor={(item, index) => index.toString()}
                                 />}
