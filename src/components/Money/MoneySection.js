@@ -11,7 +11,7 @@ import {
 import MoveCost from "./MoveCost";
 import Ferries from "./Ferries";
 import Tip from "./Tip";
-import Discount from "./Discount";
+import Discount1 from "./Discount1";
 import Insurance from "./Insurance";
 import Taxes from "./Taxes";
 import Payment from "./Payment";
@@ -410,7 +410,7 @@ export default class MoneySection extends React.Component {
           move.discount_selected &&
           money.discount.discount != "" &&
           money.discount.discount != 0 ? (
-            <Discount
+            <Discount1
               amount={money.discount.amount}
               isComplete={isComplete}
               permissions={permissions}
@@ -427,7 +427,7 @@ export default class MoneySection extends React.Component {
           move.discount2_selected &&
           money.discount.discount2 != "" &&
           money.discount.discount2 != 0 ? (
-            <Discount
+            <Discount1
               amount={money.discount.amount2}
               isComplete={isComplete}
               permissions={permissions}
@@ -444,7 +444,7 @@ export default class MoneySection extends React.Component {
           move.discount3_selected &&
           money.discount.discount3 != "" &&
           money.discount.discount3 != 0 ? (
-            <Discount
+            <Discount1
               amount={money.discount.amount3}
               isComplete={isComplete}
               permissions={permissions}

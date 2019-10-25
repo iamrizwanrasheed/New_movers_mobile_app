@@ -9,6 +9,8 @@ import {
   setCostHourlyTravelAction,
   setCompleteStage,
   setSendInvoiceStage,
+  updateDiscount1Type,
+  updateDiscount1Amount,
   updateCostsSelected,
   updateMoveCostType,
   updateMoveHourlyRate,
@@ -58,7 +60,9 @@ const mapDispatchToProps = dispatch => ({
     dispatch,
   ),
   setCompleteStage: bindActionCreators(setCompleteStage, dispatch),
-  setSendInvoiceStage: bindActionCreators(setSendInvoiceStage, dispatch)
+  setSendInvoiceStage: bindActionCreators(setSendInvoiceStage, dispatch),
+  updateDiscount1Type: bindActionCreators(updateDiscount1Type, dispatch),
+  updateDiscount1Amount: bindActionCreators(updateDiscount1Amount, dispatch),
 });
 
 const MoveDetailContainer = connect(

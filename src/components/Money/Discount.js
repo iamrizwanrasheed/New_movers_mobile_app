@@ -5,7 +5,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { getSymbol } from '../../utils/helperFunction';
 
 export const Discount = (props) => {
-  const { amount, notes, discountType, discount, permissions, isComplete } = props;
+  const { amount, notes, discountType, discount, permissions, isComplete, onChangeTextHandler } = props;
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -30,7 +30,7 @@ export const Discount = (props) => {
             mode='dropdown'
             selectedValue={discountType ? discountType : 'Percent'}
             enabled={!isComplete && permissions.can_edit_my_moves}
-            onValueChange={(value) => onChangeTextHandler(value, 'discount_type')}
+            onValueChange={(value) => onChangeTextHandler(value, 'type')}
             style={styles.input}>
             <Item label='Percent' value='Percent' />
             <Item label='Hourly' value='Hourly' />
@@ -46,7 +46,7 @@ export const Discount = (props) => {
               defaultValue={'$' + amount}
               style={styles.input}
               editable={!isComplete && permissions.can_edit_my_moves}
-            onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'discount_amount')}
+              onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'amount')}
             />
           </Item>
         </View>
@@ -60,7 +60,7 @@ export const Discount = (props) => {
             mode='dropdown'
             selectedValue={notes ? notes : 'Cash'}
             enabled={!isComplete && permissions.can_edit_my_moves}
-            onValueChange={(value) => onChangeTextHandler(value, 'discount_description')}
+            onValueChange={(value) => onChangeTextHandler(value, 'notes')}
             style={styles.fullInput}>
             <Item label='Percent' value='Cash' />
             <Item label='Mid Month' value='MidMonth' />
@@ -70,37 +70,7 @@ export const Discount = (props) => {
 
       </View>
     </View>
-    //     <View
-    //       style={{
-    //         flexDirection: 'row',
-    //         justifyContent: 'space-between',
-    //         paddingTop: 15,
-    //       }}
-    //     >
-    //       <View
-    //         style={{
-    //           flexDirection: 'row',
-    //           alignItems: 'baseline',
-    //         }}
-    //       >
-    //         <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Discount</Text>
-    //         <Text style={{ fontSize: 13, color: 'gray', marginLeft: 5 }}>
-    //           {amount}
-    //           {getSymbol(discountType)}
-    //           {' '}
-    // of Move Cost -
-    //           {' '}
-    //           {discount.notes}
-    //           {' '}
-    // discount
-    //         </Text>
-    //       </View>
-    //       <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
-    //         -$
-    //         {discount}
-    //       </Text>
-    //     </View>
-  );
+  )
 };
 
 var styles = StyleSheet.create({
