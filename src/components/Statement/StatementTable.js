@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from "native-base";
 import * as Font from "expo-font";
-import { StyleSheet, FlatList, AsyncStorage, ActivityIndicator } from "react-native";
+import { StyleSheet, FlatList, AsyncStorage, ActivityIndicator, RefreshControl } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
 import DatePicker from 'react-native-datepicker'
 import { getStatement } from '../../api';
@@ -140,9 +140,6 @@ export default class StatementTable extends React.Component {
             loading: false,
 
         }
-
-        console.warn(today);
-        console.warn(pri);
     }
 
     async componentWillMount() {
@@ -173,13 +170,10 @@ export default class StatementTable extends React.Component {
                                 :
                                 <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
                                     {
-                                        // item.move_contract_name.replace(/(<([^>]+)>)/gi, '').split(" ") || 'Name'}
                                         move_contract_name_temp[0] + ' ' + move_contract_name.substring(0, 1).toUpperCase()
                                         || 'Name'}
                                 </Text>
-                                // <Text style={[styles.greyText, { paddingLeft: 0 }]} numberOfLines={1}>
-                                //     {(item.move_contract_name.replace(/(<([^>]+)>)/gi, '') && (item.move_contract_name.replace(/(<([^>]+)>)/gi, ''))) || 'Name'}
-                                // </Text>
+
 
                             }
 
@@ -250,7 +244,7 @@ export default class StatementTable extends React.Component {
             date={text === 'from' ? this.state.dateFrom : this.state.dateTo}
             mode="date"
             placeholder="select date"
-            format="Mon DD YYYY"
+            format="MMM DD YYYY"
             minDate="2016 05 01"
             confirmBtnText="Confirm"
             cancelBtnText="Cancel"
@@ -278,6 +272,19 @@ export default class StatementTable extends React.Component {
 
             }}
         />
+    }
+
+    onRefresh() {
+        this.setState({
+            fontLoaded: false,
+            dateFrom: pri,
+            dateTo: today,
+            data: [],
+            loading: false,
+        }, () => {
+                this.props.onRefresh()
+            })
+
     }
 
     renderSeparator = () => (
@@ -310,7 +317,7 @@ export default class StatementTable extends React.Component {
                     </View>
                     <View style={styles.header}>
                         <View style={styles.blockSmall}>
-                            <Text style={styles.headerText}>EVENT</Text>
+                            <Text style={styles.headerText}>SOURCE</Text>
                         </View>
                         <View style={styles.blockSmall}>
                             <Text style={styles.headerText}>MY SHARE</Text>
@@ -325,12 +332,16 @@ export default class StatementTable extends React.Component {
 
 
                     {!this.state.loading ?
-                        <View>
+                        <View >
 
                             {!loading && (data && (data.length > 0)) &&
                                 <FlatList
+                                    contentContainerStyle={{ flex: 1 }}
                                     data={this.state.data.length === 0 ? data : this.state.data}
-                                    // ItemSeparatorComponent={this.renderSeparator}
+                                    refreshControl={(
+                                        <RefreshControl
+                                            onRefresh={() => this.onRefresh()} />
+                                    )}
                                     renderItem={({ item }) => this.renderItem(item)}
                                     keyExtractor={(item, index) => index.toString()}
                                 />}
@@ -346,7 +357,10 @@ export default class StatementTable extends React.Component {
                             animating={true}
                             color="#000"
                             size='large'
-                            style={{ padding: 10, alignSelf: "center", flex: 1 }}
+                            style={{
+                                padding: 10, alignSelf: "center", flex: 1, backgroundColor: '#fff',
+                                margin: 20
+                            }}
                         />
                     }
                 </View>

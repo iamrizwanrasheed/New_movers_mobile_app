@@ -18,7 +18,8 @@ import {
   Platform,
   StatusBar,
   AsyncStorage,
-  ActivityIndicator
+  ActivityIndicator,
+  Dimensions
 } from 'react-native';
 import {
   getFormattedDate,
@@ -173,11 +174,10 @@ let app = require('../../../app.json');
 // ];
 class StatementScreen extends React.Component {
   static navigationOptions = ({ navigation }) => {
-      //const headerStyle = navigation.getParam('headerTitle')
       return {
         headerTitle: (
           <Body style={styles.headerTitleBody}>
-            <Image style={styles.headerTitleBodyImage} source={require("../../images/icon.png")} />
+            <Image style={styles.headerTitleBodyImage} source={require("../../images/Icon.png")} />
             <Text style={styles.headerTitleBodyText}>Statement</Text>
           </Body>
         ),
@@ -212,42 +212,44 @@ class StatementScreen extends React.Component {
   async componentDidMount() {
     const { navigate } = this.props.navigation;
     this.props.fetchStatement(navigate);
-    this.setState({ loading: false });
+  }
+  onRefresh (navigate)
+  {
+    this.props.fetchStatement(navigate)
   }
 
   render() {
     console.log("====================================", this.props)
     const { navigate } = this.props.navigation;
-    let { data } = this.state;
     return (
-      this.state.loading ?
+      this.props.statement.isFetching ?
         <ActivityIndicator
           animating={true}
           color="#000"
           size='large'
-          style={{ padding: 10, alignSelf: "center", flex: 1 }}
+          style={{ padding: 10, justifyContent: "center", flex: 1, backgroundColor: '#fff', width: Dimensions.get('window').width }}
         />
         :
-        this.props.statement.data.length === 0 && this.state.loading ?
+        this.props.statement.data.length === 0 && this.props.statement.isFetching ?
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
            <Text style={{fontSize: 18}}>No data found </Text> 
           </View>
           :
 
-          <Container style={{ backgroundColor: "#ffffff" }}>
+          <View style={{ backgroundColor: "#fff" }}>
             <StatusBar barStyle="default" />
-            <Content
-              refreshControl={(
-                <RefreshControl refreshing={this.props.statement.isFetching}
-                  onRefresh={() => this.props.fetchStatement(navigate)} />
-              )}
+            <View
+            style={{ backgroundColor: "#fff" }}
+ 
             >
               {<StatementTable
                 data={this.props.statement.data}
-                loading={this.props.statement.isFetching} />}
-              {<StatementTable data={this.props.fetchStatement} loading={this.props.statement.isFetching} />}
-            </Content>
-          </Container>
+                loading={this.props.statement.isFetching}
+                onRefresh={() =>this.onRefresh(navigate)}
+                />}
+              {<StatementTable onRefresh={() =>this.onRefresh(navigate)}  data={this.props.fetchStatement} loading={this.props.statement.isFetching} />}
+            </View>
+          </View>
     )
   }
 }
