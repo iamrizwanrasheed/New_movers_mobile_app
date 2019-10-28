@@ -31,13 +31,49 @@ export const getDataFailure = item => ({
   item,
 });
 
+getPreDate = () => {
+  var pre = new Date();
+  pre.setDate(pre.getDate() - 30);
+  console.warn('pre ' + pre);
+
+  /////////////////
+  var dd2 = pre.getDate();
+  var mm2 = pre.getMonth() + 1; //January is 0!
+  
+  var yyyy2 = pre.getFullYear();
+  if (dd2 < 10) {
+      dd2 = '0' + dd2;
+  }
+  if (mm2 < 10) {
+      mm2 = '0' + mm2;
+  } 
+  return (yyyy2 + '/' + (mm2) + '/' + dd2);
+}
+getCurrentDate = () => {
+  var today = new Date();
+  console.warn('today '+today);
+  var dd = today.getDate();
+  var mm = today.getMonth() + 1; //January is 0!
+  var yyyy = today.getFullYear();
+  if (dd < 10) {
+      dd = '0' + dd;
+  }
+  if (mm < 10) {
+      mm = '0' + mm;
+  }
+  return (yyyy + '/' + (mm) + '/' + dd);
+}
+
 
 export const statementAction = navigate => async (dispatch) => {
   dispatch(getData('STATEMENT'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
       AsyncStorage.getItem('user_id', (err, user_id) => {
-        getStatement(token, company, user_id,'2001/08/19', '2019/09/18')
+ 
+        console.warn('pre ' + getPreDate());
+       console.warn('today '+getCurrentDate());
+        getStatement(token, company, user_id,getPreDate(), getCurrentDate())
           .then((response) => {
             console.log('RESPONSE HERE', response);
             if (response.status == 'ok') {

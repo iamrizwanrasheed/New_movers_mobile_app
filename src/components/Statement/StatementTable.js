@@ -7,8 +7,6 @@ import DatePicker from 'react-native-datepicker'
 import { getStatement } from '../../api';
 ///////////////////////////////////
 
-
-
 /////////////////////////////////
 const styles = StyleSheet.create({
     header: {
@@ -31,7 +29,7 @@ const styles = StyleSheet.create({
         overflow: 'hidden'
     },
     blockSmall: {
-        width: '23%'
+        width: '24%'
     },
     block: {
         width: '27%'
@@ -39,7 +37,7 @@ const styles = StyleSheet.create({
     greyBoldText: {
         color: '#444444',
         fontWeight: 'bold',
-        fontSize: 12,
+        fontSize: 14,
         overflow: 'hidden'
     },
     textCenter: {
@@ -86,36 +84,34 @@ const styles = StyleSheet.create({
     },
     greyText: {
         color: '#444444',
-        fontSize: 12,
+        fontSize: 14,
         overflow: 'hidden',
         paddingLeft: 5
     },
     notesText: {
-        fontSize: 12,
+        fontSize: 14,
         color: 'gray'
     }
 });
 
-const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-];
+const monthNames =  ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var today = new Date();
-var pri = new Date();
-pri.setDate(pri.getDate() - 30);
-console.warn(pri);
-console.warn(today);
+var pre = new Date();
+pre.setDate(pre.getDate() - 30);
+console.warn('pre ' + pre);
+console.warn('today '+today);
 /////////////////
-var dd2 = pri.getDate();
-var mm2 = pri.getMonth() + 1; //January is 0!
+var dd2 = pre.getDate();
+var mm2 = pre.getMonth() + 1; //January is 0!
 
-var yyyy2 = pri.getFullYear();
+var yyyy2 = pre.getFullYear();
 if (dd2 < 10) {
     dd2 = '0' + dd2;
 }
 if (mm2 < 10) {
     mm2 = '0' + mm2;
 }
-var pri = monthNames[Number(mm2)] + ' ' + dd2 + ' ' + yyyy2;
+var pre = monthNames[Number(mm2-1)] + ' ' + dd2 + ' ' + yyyy2;
 /////////////////
 var dd = today.getDate();
 var mm = today.getMonth() + 1; //January is 0!
@@ -127,14 +123,14 @@ if (dd < 10) {
 if (mm < 10) {
     mm = '0' + mm;
 }
-var today = monthNames[Number(mm)] + ' ' + dd + ' ' + yyyy;
+var today = monthNames[Number(mm-1)] + ' ' + dd + ' ' + yyyy;
 export default class StatementTable extends React.Component {
 
     constructor(props) {
         super(props);
         this.state = {
             fontLoaded: false,
-            dateFrom: pri,
+            dateFrom: pre,
             dateTo: today,
             data: [],
             loading: false,
@@ -153,7 +149,10 @@ export default class StatementTable extends React.Component {
     renderItem(item) {
         let move_contract_name_temp = '';
         let move_contract_name = '';
-        if (item.share_type !== "Carrier Share") {
+        let date_temp = item.date.split('-');
+        let full_date = monthNames[Number(date_temp[1]-1)]  + ' ' + date_temp[2] + ' ' + date_temp[0]
+
+        if (item.share_type !== "To Compnay" && item.share_type !== "From Company" ) {
             move_contract_name_temp = item.move_contract_name.replace(/(<([^>]+)>)/gi, '').split(" ");
             move_contract_name = move_contract_name_temp[1] ? item.move_contract_name.replace(/(<([^>]+)>)/gi, '').substr(item.move_contract_name.replace(/(<([^>]+)>)/gi, '').indexOf(' ') + 1) : ''
         }
@@ -163,7 +162,7 @@ export default class StatementTable extends React.Component {
                 <View style={styles.dataTopView}>
                     <View style={styles.blockSmall}>
                         <View style={styles.blockAlignment}>
-                            {item.share_type === "Carrier Share" ?
+                            {item.share_type === "To Compnay" && item.share_type === "From Company" ?
                                 <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
                                     {(item.share_type && ('$' + item.share_type)) || ''}
                                 </Text>
@@ -173,12 +172,9 @@ export default class StatementTable extends React.Component {
                                         move_contract_name_temp[0] + ' ' + move_contract_name.substring(0, 1).toUpperCase()
                                         || 'Name'}
                                 </Text>
-
-
                             }
-
                             <Text style={[styles.greyText, { paddingLeft: 0 }]} numberOfLines={1}>
-                                {item.date || 'Date'}
+                                {full_date || 'Date'}
                             </Text>
                         </View>
                     </View>
@@ -197,7 +193,7 @@ export default class StatementTable extends React.Component {
 
                     <View style={styles.block}>
                         <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
-                            {(item.payment_cash && ('$' + item.payment_cash)) || ''}
+                            {(item.balance  && ('$' + item.balance )) || ''}
                         </Text>
                     </View>
                 </View>
@@ -225,9 +221,6 @@ export default class StatementTable extends React.Component {
                             } else {
                                 this.setState({ loading: false })
                             }
-
-
-
                         })
                         .catch((err) => {
                             console.log(response);
@@ -236,6 +229,15 @@ export default class StatementTable extends React.Component {
                 });
             });
         });
+    }
+
+    getDateFormat(date)
+    {
+        let date_temp=date.split(' ')
+        index = monthNames.findIndex(x => x ===date_temp[0]);
+        index=index + 1;
+        let comb_date = date_temp[2] + '/' + index + '/' + date_temp[1];
+        return comb_date;
     }
 
     datePikerFun(text) {
@@ -262,14 +264,10 @@ export default class StatementTable extends React.Component {
                 // ... You can check the source to find the other keys.
             }}
             onDateChange={(date) => {
-                console.warn(date)
-                // this.fun(data)
                 text === 'from' ?
-                    this.sendDataFun(date, this.state.dateTo) : this.sendDataFun(this.state.dateFrom, date);
-
+                    this.sendDataFun(this.getDateFormat(date), this.getDateFormat(this.state.dateTo)) : this.sendDataFun(this.getDateFormat(this.state.dateFrom), this.getDateFormat(date));
                 text === 'from' ?
-                    this.setState({ dateFrom: date.replace('/', ' ') }) : this.setState({ dateTo: date.replace('/', ' ') })
-
+                    this.setState({ dateFrom: date }) : this.setState({ dateTo: date })
             }}
         />
     }
@@ -277,13 +275,13 @@ export default class StatementTable extends React.Component {
     onRefresh() {
         this.setState({
             fontLoaded: false,
-            dateFrom: pri,
+            dateFrom: pre,
             dateTo: today,
             data: [],
             loading: false,
         }, () => {
-                this.props.onRefresh()
-            })
+            this.props.onRefresh()
+        })
 
     }
 
@@ -320,7 +318,7 @@ export default class StatementTable extends React.Component {
                             <Text style={styles.headerText}>SOURCE</Text>
                         </View>
                         <View style={styles.blockSmall}>
-                            <Text style={styles.headerText}>MY SHARE</Text>
+                            <Text style={styles.headerText}> {'    '} MY SHARE</Text>
                         </View>
                         <View style={styles.block}>
                             <Text style={[styles.headerText, styles.textCenter]}>RECEIVED</Text>
