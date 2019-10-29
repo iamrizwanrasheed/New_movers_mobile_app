@@ -1,9 +1,7 @@
 import React from 'react';
 import { Feather } from "@expo/vector-icons";
 import { StyleSheet } from 'react-native';
-import {
-  View, Text, Item, Input,
-} from 'native-base';
+import { View, Text, Item, Input } from 'native-base';
 
 export default class Packing extends React.Component {
   constructor(props) {
@@ -30,26 +28,24 @@ export default class Packing extends React.Component {
 
         {/** Description and Amount */}
         <View style={styles.sectionContainer}>
-          <View>
+          <View style={{flex: 2}}>
             <Text style={styles.label}>DESCRIPTION</Text>
-            <Item regular style={styles.input, [   ]}>
+            <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={money.packing_supplies.packing_note}
-                style={styles.input}
+                defaultValue={money.packing_supplies.packing_details}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'packing_description')}
               />
             </Item>
           </View>
 
-          <View>
+          <View style={{flex: 1}}>
             <Text style={styles.label}>AMOUNT</Text>
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
                 defaultValue={'$' + money.packing_supplies.other}
-                style={styles.input}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'packing_amount')}
               />
@@ -89,7 +85,6 @@ var styles = StyleSheet.create({
     marginBottom: 5
   },
   input: {
-    width: 172,
     height: 55,
     borderRadius: 5,
     backgroundColor: '#ffffff'

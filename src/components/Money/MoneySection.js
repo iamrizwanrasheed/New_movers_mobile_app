@@ -463,7 +463,6 @@ export default class MoneySection extends React.Component {
             money={money}
             permissions={permissions}
             isComplete={isComplete}
-            permissions={permissions}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -472,8 +471,8 @@ export default class MoneySection extends React.Component {
         {money && move && move.other_cost_selected ? (
           <OtherCost
             money={money}
+            permissions={permissions}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}

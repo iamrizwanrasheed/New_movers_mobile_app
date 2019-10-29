@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text, Picker, Input, Item } from 'native-base';
 import { FontAwesome5 } from "@expo/vector-icons";
-import { getSymbol } from '../../utils/helperFunction';
 
 export const Discount = (props) => {
   const { amount, notes, discountType, discount, permissions, isComplete, onChangeTextHandler } = props;
@@ -24,7 +23,7 @@ export const Discount = (props) => {
 
       {/** Type and Amount */}
       <View style={styles.sectionContainer}>
-        <View>
+        <View style={{ flex: 1 }}>
           <Text style={styles.label}>TYPE</Text>
           <Picker
             mode='dropdown'
@@ -38,13 +37,12 @@ export const Discount = (props) => {
           </Picker>
         </View>
 
-        <View>
+        <View style={{ flex: 1, width: '90%' }}>
           <Text style={styles.label}>AMOUNT</Text>
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
               defaultValue={'$' + amount}
-              style={styles.input}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'amount')}
             />
@@ -54,14 +52,14 @@ export const Discount = (props) => {
 
       {/** Description */}
       <View style={styles.sectionContainer}>
-        <View>
+        <View style={{ flex: 1, width: '90%' }}>
           <Text style={styles.label}>DESCRIPTION</Text>
           <Picker
             mode='dropdown'
             selectedValue={notes ? notes : 'Cash'}
             enabled={!isComplete && permissions.can_edit_my_moves}
             onValueChange={(value) => onChangeTextHandler(value, 'notes')}
-            style={styles.fullInput}>
+            style={styles.input}>
             <Item label='Cash' value='Cash' />
             <Item label='Mid Month' value='Mid Month' />
             <Item label='Settlement' value='Settlement' />
@@ -101,13 +99,7 @@ var styles = StyleSheet.create({
     marginBottom: 5
   },
   input: {
-    width: 172,
-    height: 55,
-    borderRadius: 5,
-    backgroundColor: '#ffffff'
-  },
-  fullInput: {
-    width: 350,
+    width: '99%',
     height: 55,
     borderRadius: 5,
     backgroundColor: '#ffffff'
