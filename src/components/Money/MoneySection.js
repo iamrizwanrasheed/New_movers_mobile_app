@@ -491,8 +491,8 @@ export default class MoneySection extends React.Component {
         {move && money && move.fuel_cost_selected ? (
           <Fuel
             money={money}
+            permissions={permissions}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}

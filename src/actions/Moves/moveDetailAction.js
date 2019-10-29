@@ -19,7 +19,6 @@ import {
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   SET_TIP_AMOUNT_DATA_SUCCESS,
-  SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
   SET_PAYMENT_AMOUNT_DATA_SUCCESS,
@@ -28,14 +27,17 @@ import {
   SET_DISCOUNT_TYPE1_SUCCESS,
   SET_DISCOUNT_AMOUNT1_SUCCESS,
   SET_DISCOUNT_NOTES1_SUCCESS,
-
+  
   SET_DISCOUNT_TYPE2_SUCCESS,
   SET_DISCOUNT_AMOUNT2_SUCCESS,
   SET_DISCOUNT_NOTES2_SUCCESS,
-
+  
   SET_DISCOUNT_TYPE3_SUCCESS,
   SET_DISCOUNT_AMOUNT3_SUCCESS,
   SET_DISCOUNT_NOTES3_SUCCESS,
+  
+  SET_FUEL_AMOUNT_SUCCESS,
+  SET_FUEL_KILOMETERS_DATA_SUCCESS,
 } from '../../constants/ActionType';
 import {
   movedetails,
@@ -509,6 +511,35 @@ export const setDiscountAmount3Success = (
     balanceDue
   });
 
+
+export const setFuelAmountSuccess = (
+  item,
+  fuelAmount,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_FUEL_AMOUNT_SUCCESS,
+    item,
+    fuelAmount,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  });
+
 export const setDiscountNotes3Success = (
   item,
   discountNote) => ({
@@ -557,8 +588,8 @@ export const setTipAmountDataSuccess = (item, tipAmount, totalCostWithTaxes, new
   hstTax
 });
 
-export const setFuelCostAmountDataSuccess = (item, newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
-  type: SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
+export const setFuelKilometersDataSuccess = (item, newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
+  type: SET_FUEL_KILOMETERS_DATA_SUCCESS,
   item,
   newFuelCost,
   totalCostWithTaxes,
@@ -1041,6 +1072,56 @@ export const updateDiscount3Notes = (
   });
 };
 
+export const updateFuelAmount = (
+  moveId,
+  fieldsToUpdate,
+  fuelAmount,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateFuelAmount', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setFuelAmountSuccess(
+                'MOVEDETAIL',
+                fuelAmount,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
 export const updateMoveCostType = (
   moveId,
   fieldsToUpdate,
@@ -1278,7 +1359,7 @@ export const updateTipCostAmount = (
   });
 };
 
-export const updateFuelCostAmount = (
+export const updateFuelKilometers = (
   moveId,
   fieldsToUpdate,
   newFuelCost,
@@ -1294,7 +1375,7 @@ export const updateFuelCostAmount = (
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
-            dispatch(setFuelCostAmountDataSuccess('MOVEDETAIL', newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax));
+            dispatch(setFuelKilometersDataSuccess('MOVEDETAIL', newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax));
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
           }

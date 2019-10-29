@@ -28,7 +28,8 @@ import {
   updateOtherCostAmount,
   updateSurchargeCostAmount,
   updateTipCostAmount,
-  updateFuelCostAmount,
+  updateFuelAmount,
+  updateFuelKilometers,
 } from '../../actions/Moves/moveDetailAction';
 import MoveDetailScreen from '../../screens/Moves/MoveDetailScreen';
 
@@ -47,7 +48,8 @@ const mapDispatchToProps = dispatch => ({
     dispatch,
   ),
   updateTipCostAmount: bindActionCreators(updateTipCostAmount, dispatch),
-  updateFuelCostAmount: bindActionCreators(updateFuelCostAmount, dispatch),
+  updateFuelAmount: bindActionCreators(updateFuelAmount, dispatch),
+  updateFuelKilometers: bindActionCreators(updateFuelKilometers, dispatch),
   updateCostsSelected: bindActionCreators(updateCostsSelected, dispatch),
   setConfirmAction: bindActionCreators(setConfirmAction, dispatch),
   setCostHourlyStartAction: bindActionCreators(
