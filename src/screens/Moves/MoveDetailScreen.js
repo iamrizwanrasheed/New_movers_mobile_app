@@ -1591,17 +1591,29 @@ export default class MoveDetailScreen extends React.Component {
     if (type == "packing_amount") {
       value = value.replace("$", "");
       value = value ? value : 0;
+      console.log(`Total cost: ${data.move.total_cost} `)
       newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+      console.log(`Total cost: ${newTotalCost} `)
       newTotalCost = newTotalCost - parseFloat(data.money.packing_supplies.total_packing) + parseFloat(value)
+      console.log(`Total cost: ${newTotalCost} `)
+
+      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+      let stopLocationListLength = data.where.location_to.length;
+      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
         data.province_taxes,
-        data.where,
-        data.move,
-        parseFloat(value) || 0,
+        lastStopLocationProvince,
+        data.move.packing_selected,
+        parseFloat(value || 0),
         newTotalCost - totalTip
       )
-      totalCostWithTaxes = newTotalCost + taxCost
-      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
+
+      console.log(`Taxes cost: ${taxCost}, ${pstTax}, ${hstTax} `);
+      totalCostWithTaxes = newTotalCost + taxCost;
+      console.log(`Total cost: ${newTotalCost} `)
+      console.log(`Balance due: ${data.move.balance_due}`)
+      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes);
+      console.log(`Balance due: ${newBalanceDue} `)
       let fieldsToUpdate = [
         {
           fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
@@ -1720,13 +1732,18 @@ export default class MoveDetailScreen extends React.Component {
       value = value ? value : 0;
       newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
       newTotalCost = newTotalCost - parseFloat(data.money.other_cost.other_cost || 0) + parseFloat(value)
+      
+      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+      let stopLocationListLength = data.where.location_to.length;
+      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
         data.province_taxes,
-        data.where,
-        data.move,
-        data.money.packing_supplies.total_packing || 0,
-        newTotalCost - totalTip,
+        lastStopLocationProvince,
+        data.move.packing_selected,
+        data.money.packing_supplies.total_packing,
+        newTotalCost - totalTip
       )
+    
       totalCostWithTaxes = newTotalCost + taxCost
       newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
@@ -1843,13 +1860,18 @@ export default class MoveDetailScreen extends React.Component {
 
       newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
       newTotalCost = newTotalCost - parseFloat(data.money.surcharge.surcharge || 0) + parseFloat(value)
+      
+      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+      let stopLocationListLength = data.where.location_to.length;
+      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
         data.province_taxes,
-        data.where,
-        data.move,
-        data.money.packing_supplies.total_packing || 0,
-        newTotalCost - totalTip,
+        lastStopLocationProvince,
+        data.move.packing_selected,
+        data.money.packing_supplies.total_packing,
+        newTotalCost - totalTip
       )
+
       totalCostWithTaxes = newTotalCost + taxCost
       newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
