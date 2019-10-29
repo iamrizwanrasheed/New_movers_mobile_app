@@ -461,8 +461,9 @@ export default class MoneySection extends React.Component {
         {move && money && move.packing_selected ? (
           <Packing
             money={money}
+            permissions={permissions}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true : false}
+            permissions={permissions}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}

@@ -1,4 +1,6 @@
 import React from 'react';
+import { Feather } from "@expo/vector-icons";
+import { StyleSheet } from 'react-native';
 import {
   View, Text, Item, Input,
 } from 'native-base';
@@ -6,89 +8,101 @@ import {
 export default class Packing extends React.Component {
   constructor(props) {
     super(props);
-    this.state = {
-      isComplete: props.isComplete,
-      onChangeTextHandler: props.onChangeTextHandler,
-      money: props.money,
-      isEditable: props.isEditable
-    };
-  }
-
-  componentWillReceiveProps(nextProps) {
-    if (
-      nextProps.isComplete != this.props.isComplete
-      || nextProps.money != this.props.money 
-      || nextProps.isEditable != this.props.isEditable
-    ) {
-      this.setState({
-        isComplete: nextProps.isComplete,
-        money: nextProps.money,
-        isEditable: nextProps.isEditable
-      });
-    }
   }
 
   render() {
-    const { isComplete, money, isEditable, onChangeTextHandler } = this.state;
+    const { isComplete, money, onChangeTextHandler, permissions } = this.props;
     return (
-      <View style={{ flexDirection: 'column' }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            paddingTop: 15,
-          }}
-        >
-          <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Packing</Text>
-
-          <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
-            $
-            {money.packing_supplies.total_packing
-              ? money.packing_supplies.total_packing
-              : 0}
+      <View>
+        {/** Header - Packing supplies amount */}
+        <View style={styles.sectionContainer}>
+          <View style={styles.titleAndIcon}>
+            <Feather name="package" size={18} style={styles.icon} />
+            <Text style={styles.title}>Shipping Supplies</Text>
+          </View>
+          <Text style={styles.amount}>
+            ${money.packing_supplies.total_packing}
           </Text>
         </View>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-around',
-            margin: 5,
-          }}
-        >
-          <Item regular style={{ flex: 2, borderRadius: 5, marginRight: 4 }}>
-            <Input
-              placeholder="Description"
-              placeholderTextColor="gray"
-              editable={!isComplete && isEditable}
-              defaultValue={
-                money.packing_supplies.packing_details
-                  ? money.packing_supplies.packing_details
-                  : ''
-              }
-              onChange={(event) => {
-                onChangeTextHandler(
-                  event.nativeEvent.text,
-                  'packing_description',
-                );
-              }}
-            />
-          </Item>
-          <Item regular style={{ flex: 1, borderRadius: 5 }}>
-            <Input
-              placeholder="Amount"
-              placeholderTextColor="gray"
-              editable={!isComplete && isEditable}
-              style={{ width: 95 }}
-              defaultValue={`$${
-                money.packing_supplies.other ? money.packing_supplies.other : 0
-              }`}
-              onChange={(event) => {
-                onChangeTextHandler(event.nativeEvent.text, 'packing_amount');
-              }}
-            />
-          </Item>
+
+        {/*Gray line*/}
+        <View style={styles.grayLine} />
+
+        {/** Description and Amount */}
+        <View style={styles.sectionContainer}>
+          <View>
+            <Text style={styles.label}>DESCRIPTION</Text>
+            <Item regular style={styles.input, [   ]}>
+              <Input
+                placeholderTextColor="gray"
+                defaultValue={money.packing_supplies.packing_note}
+                style={styles.input}
+                editable={!isComplete && permissions.can_edit_my_moves}
+                onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'packing_description')}
+              />
+            </Item>
+          </View>
+
+          <View>
+            <Text style={styles.label}>AMOUNT</Text>
+            <Item regular style={styles.input}>
+              <Input
+                placeholderTextColor="gray"
+                defaultValue={'$' + money.packing_supplies.other}
+                style={styles.input}
+                editable={!isComplete && permissions.can_edit_my_moves}
+                onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'packing_amount')}
+              />
+            </Item>
+          </View>
         </View>
       </View>
     );
   }
 }
+
+var styles = StyleSheet.create({
+  sectionContainer: {
+    marginTop: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  titleAndIcon: {
+    flexDirection: 'row',
+    alignItems: 'baseline'
+  },
+  title: {
+    marginLeft: 5,
+    fontSize: 15
+  },
+  icon: {
+    color: 'gray',
+    paddingBottom: 2
+  },
+  amount: {
+    fontSize: 15
+  },
+  grayLine: {
+    borderBottomColor: "gray",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 5
+  },
+  input: {
+    width: 172,
+    height: 55,
+    borderRadius: 5,
+    backgroundColor: '#ffffff'
+  },
+  fullInput: {
+    width: 350,
+    height: 55,
+    borderRadius: 5,
+    backgroundColor: '#ffffff'
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: 'gray'
+  },
+})

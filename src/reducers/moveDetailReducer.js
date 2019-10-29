@@ -30,6 +30,9 @@ import {
   SET_DISCOUNT_TYPE2_SUCCESS,
   SET_DISCOUNT_AMOUNT2_SUCCESS,
   SET_DISCOUNT_NOTES2_SUCCESS,
+  SET_DISCOUNT_TYPE3_SUCCESS,
+  SET_DISCOUNT_AMOUNT3_SUCCESS,
+  SET_DISCOUNT_NOTES3_SUCCESS,
 } from '../constants/ActionType';
 
 const initialState = {
@@ -446,7 +449,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false,
         };
 
-        case SET_DISCOUNT_TYPE2_SUCCESS:
+      case SET_DISCOUNT_TYPE2_SUCCESS:
         data = {
           ...state.data,
           money: {
@@ -532,6 +535,102 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             discount: {
               ...state.data.money.discount,
               notes2: action.discountNote
+            }
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+
+      case SET_DISCOUNT_TYPE3_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost,
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount_type3: action.discountType,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_DISCOUNT_AMOUNT3_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost,
+            },
+            discount: {
+              ...state.data.money.discount,
+              amount3: action.discountAmount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_DISCOUNT_NOTES3_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            discount: {
+              ...state.data.money.discount,
+              notes3: action.discountNote
             }
           }
         };

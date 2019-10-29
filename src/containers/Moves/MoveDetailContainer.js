@@ -15,6 +15,9 @@ import {
   updateDiscount2Type,
   updateDiscount2Amount,
   updateDiscount2Notes,
+  updateDiscount3Type,
+  updateDiscount3Amount,
+  updateDiscount3Notes,
   updateCostsSelected,
   updateMoveCostType,
   updateMoveHourlyRate,
@@ -71,6 +74,9 @@ const mapDispatchToProps = dispatch => ({
   updateDiscount2Type: bindActionCreators(updateDiscount2Type, dispatch),
   updateDiscount2Amount: bindActionCreators(updateDiscount2Amount, dispatch),
   updateDiscount2Notes: bindActionCreators(updateDiscount2Notes, dispatch),
+  updateDiscount3Type: bindActionCreators(updateDiscount3Type, dispatch),
+  updateDiscount3Amount: bindActionCreators(updateDiscount3Amount, dispatch),
+  updateDiscount33Notes: bindActionCreators(updateDiscount3Notes, dispatch),
 });
 
 const MoveDetailContainer = connect(
