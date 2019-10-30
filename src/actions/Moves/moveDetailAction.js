@@ -39,6 +39,10 @@ import {
   SET_FUEL_TYPE_SUCCESS,
   SET_FUEL_AMOUNT_SUCCESS,
   SET_FUEL_KILOMETERS_SUCCESS,
+
+  SET_INSURANCE_TYPE_SUCCESS,
+  SET_INSURANCE_AMOUNT_SUCCESS,
+  SET_INSURANCE_VALUATION_SUCCESS,
 } from '../../constants/ActionType';
 import {
   movedetails,
@@ -595,6 +599,90 @@ export const setFuelAmountSuccess = (
       pstTax,
       balanceDue
     });
+
+    export const setInsuranceTypeSuccess = (
+      item,
+      insuranceType,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue) => ({
+        type: SET_INSURANCE_TYPE_SUCCESS,
+        item,
+        insuranceType,
+        moveCost,
+        discount1Cost,
+        discount2Cost,
+        discount3Cost,
+        fuelCost,
+        insuranceCost,
+        totalCostWithTaxes,
+        hstTax,
+        pstTax,
+        balanceDue
+      });
+    
+    export const setInsuranceAmountSuccess = (
+      item,
+      insuranceAmount,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue) => ({
+        type: SET_INSURANCE_AMOUNT_SUCCESS,
+        item,
+        insuranceAmount,
+        moveCost,
+        discount1Cost,
+        discount2Cost,
+        discount3Cost,
+        fuelCost,
+        insuranceCost,
+        totalCostWithTaxes,
+        hstTax,
+        pstTax,
+        balanceDue
+      });
+    
+      export const setInsuranceValuationSuccess = (
+        item,
+        insuranceValuation,
+        moveCost,
+        discount1Cost,
+        discount2Cost,
+        discount3Cost,
+        fuelCost,
+        insuranceCost,
+        totalCostWithTaxes,
+        hstTax,
+        pstTax,
+        balanceDue) => ({
+          type: SET_INSURANCE_VALUATION_SUCCESS,
+          item,
+          insuranceValuation,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          totalCostWithTaxes,
+          hstTax,
+          pstTax,
+          balanceDue
+        });
 
 export const setDiscountNotes3Success = (
   item,
@@ -1244,6 +1332,156 @@ export const updateFuelKilometers = (
               setFuelKilometersSuccess(
                 'MOVEDETAIL',
                 fuelKilometers,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateInsuranceType = (
+  moveId,
+  fieldsToUpdate,
+  insuranceType,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateInsuranceType', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setInsuranceTypeSuccess(
+                'MOVEDETAIL',
+                insuranceType,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateInsuranceAmount = (
+  moveId,
+  fieldsToUpdate,
+  insuranceAmount,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateInsuranceAmount', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setInsuranceAmountSuccess(
+                'MOVEDETAIL',
+                insuranceAmount,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateInsuranceValuation = (
+  moveId,
+  fieldsToUpdate,
+  insuranceValuation,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateInsuranceValution=', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setInsuranceValuationSuccess(
+                'MOVEDETAIL',
+                insuranceValuation,
                 newMoveCost,
                 newDiscount1Cost,
                 newDiscount2Cost,

@@ -500,10 +500,12 @@ export default class MoneySection extends React.Component {
         {/*Insurance section*/}
         {move &&
           money &&
-          move.insurance_selected &&
-          money.insurance.insurance_cost != "" &&
-          money.insurance.insurance_cost != 0 ? (
-            <Insurance money={money} />
+          move.insurance_selected ? (
+            <Insurance 
+              money={money}
+              permissions={permissions}
+              isComplete={isComplete}
+              onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
         {/*Ferries section*/}

@@ -35,7 +35,11 @@ import {
   SET_DISCOUNT_NOTES3_SUCCESS,
   SET_FUEL_KILOMETERS_SUCCESS,
   SET_FUEL_TYPE_SUCCESS,
-  SET_FUEL_AMOUNT_SUCCESS
+  SET_FUEL_AMOUNT_SUCCESS,
+  SET_INSURANCE_TYPE_SUCCESS,
+  SET_INSURANCE_AMOUNT_SUCCESS,
+  SET_INSURANCE_VALUATION_SUCCESS
+
 } from '../constants/ActionType';
 
 const initialState = {
@@ -743,6 +747,123 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             },
             insurance: {
               ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_INSURANCE_TYPE_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost,
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_type: action.insuranceType,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_INSURANCE_AMOUNT_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost,
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              amount: action.insuranceAmount,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_INSURANCE_VALUATION_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost,
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              valuation: action.insuranceValuation,
               insurance_cost: action.insuranceCost,
             },
           },
