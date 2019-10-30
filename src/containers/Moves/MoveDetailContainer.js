@@ -28,6 +28,7 @@ import {
   updateOtherCostAmount,
   updateSurchargeCostAmount,
   updateTipCostAmount,
+  updateFuelType,
   updateFuelAmount,
   updateFuelKilometers,
 } from '../../actions/Moves/moveDetailAction';
@@ -48,6 +49,7 @@ const mapDispatchToProps = dispatch => ({
     dispatch,
   ),
   updateTipCostAmount: bindActionCreators(updateTipCostAmount, dispatch),
+  updateFuelType: bindActionCreators(updateFuelType, dispatch),
   updateFuelAmount: bindActionCreators(updateFuelAmount, dispatch),
   updateFuelKilometers: bindActionCreators(updateFuelKilometers, dispatch),
   updateCostsSelected: bindActionCreators(updateCostsSelected, dispatch),

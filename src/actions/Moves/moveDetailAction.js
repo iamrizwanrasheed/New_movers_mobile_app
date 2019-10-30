@@ -27,17 +27,18 @@ import {
   SET_DISCOUNT_TYPE1_SUCCESS,
   SET_DISCOUNT_AMOUNT1_SUCCESS,
   SET_DISCOUNT_NOTES1_SUCCESS,
-  
+
   SET_DISCOUNT_TYPE2_SUCCESS,
   SET_DISCOUNT_AMOUNT2_SUCCESS,
   SET_DISCOUNT_NOTES2_SUCCESS,
-  
+
   SET_DISCOUNT_TYPE3_SUCCESS,
   SET_DISCOUNT_AMOUNT3_SUCCESS,
   SET_DISCOUNT_NOTES3_SUCCESS,
-  
+
+  SET_FUEL_TYPE_SUCCESS,
   SET_FUEL_AMOUNT_SUCCESS,
-  SET_FUEL_KILOMETERS_DATA_SUCCESS,
+  SET_FUEL_KILOMETERS_SUCCESS,
 } from '../../constants/ActionType';
 import {
   movedetails,
@@ -511,6 +512,33 @@ export const setDiscountAmount3Success = (
     balanceDue
   });
 
+export const setFuelTypeSuccess = (
+  item,
+  fuelType,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_FUEL_TYPE_SUCCESS,
+    item,
+    fuelType,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  });
 
 export const setFuelAmountSuccess = (
   item,
@@ -539,6 +567,34 @@ export const setFuelAmountSuccess = (
     pstTax,
     balanceDue
   });
+
+  export const setFuelKilometersSuccess = (
+    item,
+    fuelKilometers,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue) => ({
+      type: SET_FUEL_KILOMETERS_SUCCESS,
+      item,
+      fuelKilometers,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    });
 
 export const setDiscountNotes3Success = (
   item,
@@ -582,16 +638,6 @@ export const setTipAmountDataSuccess = (item, tipAmount, totalCostWithTaxes, new
   type: SET_TIP_AMOUNT_DATA_SUCCESS,
   item,
   tipAmount,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax
-});
-
-export const setFuelKilometersDataSuccess = (item, newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
-  type: SET_FUEL_KILOMETERS_DATA_SUCCESS,
-  item,
-  newFuelCost,
   totalCostWithTaxes,
   newBalanceDue,
   pstTax,
@@ -1072,6 +1118,56 @@ export const updateDiscount3Notes = (
   });
 };
 
+export const updateFuelType = (
+  moveId,
+  fieldsToUpdate,
+  fuelType,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateFuelType', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setFuelTypeSuccess(
+                'MOVEDETAIL',
+                fuelType,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
 export const updateFuelAmount = (
   moveId,
   fieldsToUpdate,
@@ -1098,6 +1194,56 @@ export const updateFuelAmount = (
               setFuelAmountSuccess(
                 'MOVEDETAIL',
                 fuelAmount,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateFuelKilometers = (
+  moveId,
+  fieldsToUpdate,
+  fuelKilometers,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateFuelKilometers', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setFuelKilometersSuccess(
+                'MOVEDETAIL',
+                fuelKilometers,
                 newMoveCost,
                 newDiscount1Cost,
                 newDiscount2Cost,
@@ -1347,35 +1493,6 @@ export const updateTipCostAmount = (
             dispatch(
               setTipAmountDataSuccess('MOVEDETAIL', newTipAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
             );
-          } else {
-            dispatch(updateDataError('MOVEDETAIL', response.error));
-          }
-        })
-        .catch((err) => {
-          console.log(err);
-          dispatch(updateDataFailure('MOVEDETAIL'));
-        });
-    });
-  });
-};
-
-export const updateFuelKilometers = (
-  moveId,
-  fieldsToUpdate,
-  newFuelCost,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax
-) => (dispatch) => {
-  dispatch(updateData('MOVEDETAIL'));
-  AsyncStorage.getItem('access_token', (err, token) => {
-    AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
-        .then((response) => {
-          console.log('updateMoveDetails response:', response);
-          if (response.status == 'ok') {
-            dispatch(setFuelKilometersDataSuccess('MOVEDETAIL', newFuelCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax));
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
           }

@@ -1926,6 +1926,134 @@ export default class MoveDetailScreen extends React.Component {
       }, 1000);
     }
 
+    /** Fuel type*/
+    if (type == "fuel_type") {
+      timeStart = data.money.start_time;
+      timeBreak = data.money.move_cost.breaks
+      timeStop = data.money.stop_time;
+      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+      allCost = recalculateAllCosts(
+        data.money.move_cost.cost_type,
+        timeStop,
+        timeBreak,
+        data.money.move_cost.travel,
+        timeDiffDecimal,
+        data.when.details.estimation_time,
+        data.money.move_cost.hourly_rate,
+
+        data.move.discount_selected,
+        data.money.discount.amount,
+        data.money.discount.discount_type,
+
+        data.move.discount2_selected,
+        data.money.discount.amount2,
+        data.money.discount.discount_type2,
+
+        data.move.discount3_selected,
+        data.money.discount.amount3,
+        data.money.discount.discount_type3,
+
+        data.move.fuel_cost_selected,
+        data.money.fuel.amount,
+        value,
+        data.money.fuel.kilometers,
+
+        data.move.insurance_selected,
+        data.money.insurance.insurance_type,
+        data.money.insurance.amount,
+        data.money.insurance.valuation,
+
+        data.move.packing_selected,
+        data.money.packing_supplies.total_packing,
+
+        data.move.other_cost_selected,
+        data.money.other_cost.other_cost,
+
+        data.move.surchage_selected,
+        data.money.surcharge.surcharge,
+
+        data.move.ferries_selected,
+        data.money.ferries.ferry_cost,
+
+        data.move.tip_selected,
+        data.money.tip.tip_cost,
+
+        data.money.desposit,
+        data.money.payment,
+
+        data.province_taxes,
+
+        data.where.location_to
+      );
+
+      let fieldsToUpdate = [
+        {
+          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_type]`,
+          value: value
+        },
+        {
+          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+          value: allCost["newMoveCost"]
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount]`,
+          value: allCost['newDiscount1Cost']
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+          value: allCost['newDiscount2Cost']
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+          value: allCost['newDiscount3Cost']
+        },
+        {
+          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+          value: allCost['newFuelCost']
+        },
+        {
+          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+          value: allCost['newInsuranceCost']
+        },
+        {
+          fieldId: `move_record[balance_due]`,
+          value: allCost['newBalanceDue']
+        },
+        {
+          fieldId: `move_record[total_cost]`,
+          value: allCost['']
+        },
+        {
+          fieldId: `move_record[gst_hst]`,
+          value: allCost['hstTax']
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: allCost['pstTax']
+        }
+      ];
+
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateFuelType(
+          data.move.id,
+          fieldsToUpdate,
+          value,
+          allCost["newMoveCost"],
+          allCost["newDiscount1Cost"],
+          allCost["newDiscount2Cost"],
+          allCost["newDiscount3Cost"],
+          allCost["newFuelCost"],
+          allCost["newInsuranceCost"],
+          allCost['newTotalCost'],
+          allCost['hstTax'],
+          allCost['pstTax'],
+          allCost['newBalanceDue']);
+      }, 1000);
+    }
+
     /** Fuel amount*/
     if (type == "fuel_amount") {
       value = value.replace("$", "");
@@ -2057,89 +2185,133 @@ export default class MoveDetailScreen extends React.Component {
       }, 1000);
     }
 
-    /** Fuel kilometers */
+    /** Fuel type*/
     if (type == "fuel_kilometers") {
       value = value.replace("km", "");
       value = value ? value : 0;
+      timeStart = data.money.start_time;
+      timeBreak = data.money.move_cost.breaks
+      timeStop = data.money.stop_time;
+      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+      allCost = recalculateAllCosts(
+        data.money.move_cost.cost_type,
+        timeStop,
+        timeBreak,
+        data.money.move_cost.travel,
+        timeDiffDecimal,
+        data.when.details.estimation_time,
+        data.money.move_cost.hourly_rate,
 
-      let newFuelcost = parseFloat(data.money.fuel.fuel_cost);
+        data.move.discount_selected,
+        data.money.discount.amount,
+        data.money.discount.discount_type,
 
-      //Fuel cost recalculation only when the type is $/Km
-      if (data.money.fuel.fuel_type === "$/Km") {
-        newFuelcost =
-          parseFloat(value) * data.money.fuel.amount;
-      }
+        data.move.discount2_selected,
+        data.money.discount.amount2,
+        data.money.discount.discount_type2,
 
-      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-      newTotalCost = newTotalCost - parseFloat(data.money.fuel.fuel_cost || 0) + parseFloat(newFuelcost)
-      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-      let stopLocationListLength = data.where.location_to.length;
-      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        data.province_taxes,
-        lastStopLocationProvince,
+        data.move.discount3_selected,
+        data.money.discount.amount3,
+        data.money.discount.discount_type3,
+
+        data.move.fuel_cost_selected,
+        data.money.fuel.amount,
+        data.money.fuel.fuel_type,
+        value,
+
+        data.move.insurance_selected,
+        data.money.insurance.insurance_type,
+        data.money.insurance.amount,
+        data.money.insurance.valuation,
+
         data.move.packing_selected,
         data.money.packing_supplies.total_packing,
-        newTotalCost - totalTip
-      )
 
-      totalCostWithTaxes = newTotalCost + taxCost
-      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
+        data.move.other_cost_selected,
+        data.money.other_cost.other_cost,
+
+        data.move.surchage_selected,
+        data.money.surcharge.surcharge,
+
+        data.move.ferries_selected,
+        data.money.ferries.ferry_cost,
+
+        data.move.tip_selected,
+        data.money.tip.tip_cost,
+
+        data.money.desposit,
+        data.money.payment,
+
+        data.province_taxes,
+
+        data.where.location_to
+      );
 
       let fieldsToUpdate = [
         {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
-          value: data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
-          value: data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
-          value: data.money.move_cost.breaks,
-        },
-        {
-          fieldId: `fuel_cost[${
-            data.money.move_cost.id
-            }][kilometers]`,
+          fieldId: `fuel_cost[${data.money.move_cost.id}][kilometers]`,
           value: value
         },
         {
-          fieldId: `fuel_cost[${
-            data.money.move_cost.id
-            }][fuel_cost]`,
-          value: newFuelcost
+          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+          value: allCost["newMoveCost"]
         },
         {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
+          fieldId: `discount[${data.money.move_cost.id}][discount]`,
+          value: allCost['newDiscount1Cost']
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+          value: allCost['newDiscount2Cost']
+        },
+        {
+          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+          value: allCost['newDiscount3Cost']
+        },
+        {
+          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+          value: allCost['newFuelCost']
+        },
+        {
+          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+          value: allCost['newInsuranceCost']
         },
         {
           fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
+          value: allCost['newBalanceDue']
         },
         {
-          fieldId: `move_record[pst]`,
-          value: pstTax
+          fieldId: `move_record[total_cost]`,
+          value: allCost['']
         },
         {
           fieldId: `move_record[gst_hst]`,
-          value: hstTax
+          value: allCost['hstTax']
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: allCost['pstTax']
         }
       ];
 
       if (this.timeout) clearTimeout(this.timeout);
       this.timeout = setTimeout(() => {
-        this.props.updateFuelCostAmount(
+        this.props.updateFuelKilometers(
           data.move.id,
           fieldsToUpdate,
-          newFuelcost.toFixed(2),
-          totalCostWithTaxes,
-          newBalanceDue,
-          pstTax,
-          hstTax
-        );
+          value,
+          allCost["newMoveCost"],
+          allCost["newDiscount1Cost"],
+          allCost["newDiscount2Cost"],
+          allCost["newDiscount3Cost"],
+          allCost["newFuelCost"],
+          allCost["newInsuranceCost"],
+          allCost['newTotalCost'],
+          allCost['hstTax'],
+          allCost['pstTax'],
+          allCost['newBalanceDue']);
       }, 1000);
     }
 

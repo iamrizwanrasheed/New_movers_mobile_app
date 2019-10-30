@@ -33,6 +33,8 @@ import {
   SET_DISCOUNT_TYPE3_SUCCESS,
   SET_DISCOUNT_AMOUNT3_SUCCESS,
   SET_DISCOUNT_NOTES3_SUCCESS,
+  SET_FUEL_KILOMETERS_SUCCESS,
+  SET_FUEL_TYPE_SUCCESS,
   SET_FUEL_AMOUNT_SUCCESS
 } from '../constants/ActionType';
 
@@ -641,6 +643,45 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false,
         };
 
+      case SET_FUEL_TYPE_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost,
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_type: action.fuelType,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
       case SET_FUEL_AMOUNT_SUCCESS:
         data = {
           ...state.data,
@@ -659,6 +700,45 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             fuel: {
               ...state.data.money.fuel,
               amount: action.fuelAmount,
+              fuel_cost: action.fuelCost,
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_FUEL_KILOMETERS_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost,
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              kilometers: action.fuelKilometers,
               fuel_cost: action.fuelCost,
             },
             insurance: {
