@@ -50,14 +50,16 @@ var styles = StyleSheet.create({
     alignItems: 'baseline'
   },
   title: {
-    fontSize: 15
+    fontSize: 15,
+    fontWeight: 'bold',
   },
   icon: {
     color: 'gray',
     paddingBottom: 2
   },
   amount: {
-    fontSize: 15
+    fontSize: 15,
+    fontWeight: 'bold',
   },
   total: {
     marginTop: 12

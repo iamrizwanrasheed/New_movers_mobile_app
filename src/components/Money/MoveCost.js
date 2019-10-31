@@ -195,14 +195,16 @@ var styles = StyleSheet.create({
   },
   title: {
     marginLeft: 5,
-    fontSize: 15
+    fontSize: 15,
+    fontWeight: 'bold',
   },
   icon: {
     color: 'gray',
     paddingBottom: 2
   },
   amount: {
-    fontSize: 15
+    fontSize: 15,
+    fontWeight: 'bold',
   },
   modal: {
     backgroundColor: "white",

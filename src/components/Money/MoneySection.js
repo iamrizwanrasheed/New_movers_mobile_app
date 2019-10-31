@@ -17,6 +17,7 @@ import Discount3 from "./Discount3";
 import Insurance from "./Insurance";
 import Taxes from "./Taxes";
 import Payment from "./Payment";
+import Total from "./Total";
 import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
@@ -535,25 +536,11 @@ export default class MoneySection extends React.Component {
 
         {/*Actions*/}
         {/*Total section*/}
-        <View
-          style={{
-            borderBottomColor: "gray",
-            borderBottomWidth: 1,
-            marginTop: 20
-          }}
-        />
-
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            marginTop: 5
-          }}
-        >
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>Total</Text>
-
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>${totalCost}</Text>
-        </View>
+        {(move &&
+          money &&
+            <Total
+              move={move}
+              money={money}/>)}
 
         {/*Payment section*/}
         {(move &&
