@@ -2775,16 +2775,18 @@ export default class MoveDetailScreen extends React.Component {
     }
 
     /** Tip */
-    // TODO
-    if (type == "tip_cost") {
+    if (type == "tip_amount") {
       value = value.replace("$", "");
       value = value ? value : 0;
 
       newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-      newTotalCost = newTotalCost - parseFloat(data.money.tip.tip_cost || 0) + parseFloat(value)
+      newTotalCost = newTotalCost - parseFloat(data.money.tip.amount || 0) + parseFloat(value)
+      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+      let stopLocationListLength = data.where.location_to.length;
+      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
         data.province_taxes,
-        data.where,
+        lastStopLocationProvince,
         data.move,
         data.money.packing_supplies.total_packing || 0,
         newTotalCost - value,
@@ -2805,16 +2807,12 @@ export default class MoveDetailScreen extends React.Component {
           value: data.money.move_cost.breaks,
         },
         {
-          fieldId: `tip[${
-            data.money.tip.id
-            }][amount]`,
-          value: value
+          fieldId: `tip[${data.money.tip.id}][amount]`,
+          value,
         },
         {
-          fieldId: `tip[${
-            data.money.tip.id
-            }][tip_cost]`,
-          value: value
+          fieldId: `tip[${data.money.tip.id}][tip_cost]`,
+          value
         },
         {
           fieldId: `move_record[total_cost]`,

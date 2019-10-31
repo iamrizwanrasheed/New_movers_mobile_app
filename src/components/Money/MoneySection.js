@@ -523,9 +523,10 @@ export default class MoneySection extends React.Component {
         {move &&
           money &&
           move.tip_selected ? (
-            <Tip money={money}
+            <Tip 
+              money={money}
+              permissions={permissions}
               isComplete={isComplete}
-              isEditable={permissions.can_edit_my_moves ? true : false}
               onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
