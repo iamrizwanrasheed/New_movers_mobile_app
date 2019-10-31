@@ -372,7 +372,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -505,7 +505,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -635,7 +635,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -762,7 +762,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -889,7 +889,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -1019,7 +1019,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -1149,7 +1149,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -1279,7 +1279,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -1975,7 +1975,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -2106,7 +2106,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -2236,7 +2236,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -2364,7 +2364,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -2495,7 +2495,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -2623,7 +2623,7 @@ export default class MoveDetailScreen extends React.Component {
         data.money.surcharge.surcharge,
 
         data.move.ferries_selected,
-        data.money.ferries.ferry_cost,
+        data.money.ferries.amount,
 
         data.move.tip_selected,
         data.money.tip.tip_cost,
@@ -2699,6 +2699,78 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
+      }, 1000);
+    }
+
+    /** Ferry amount*/
+    if (type == "ferry_amount") {
+      value = value.replace("$", "");
+      value = value ? value : 0;
+
+      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+      newTotalCost = newTotalCost - parseFloat(data.money.ferries.amount || 0) + parseFloat(value)
+      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+      let stopLocationListLength = data.where.location_to.length;
+      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
+      var { taxCost, pstTax, hstTax } = calculateTaxes(
+        data.province_taxes,
+        lastStopLocationProvince,
+        data.move,
+        data.money.packing_supplies.total_packing || 0,
+        newTotalCost - totalTip,
+      )
+      totalCostWithTaxes = newTotalCost + taxCost
+      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
+      let fieldsToUpdate = [
+        {
+          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+          value: data.money.start_time,
+        },
+        {
+          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+          value: data.money.stop_time,
+        },
+        {
+          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+          value: data.money.move_cost.breaks,
+        },
+        {
+          fieldId: `ferry[${data.money.ferries.id}][amount]`,
+          value,
+        },
+        {
+          fieldId: `ferry[${data.money.ferries.id}][ferry_cost]`,
+          value
+        },
+        {
+          fieldId: `move_record[total_cost]`,
+          value: totalCostWithTaxes
+        },
+        {
+          fieldId: `move_record[balance_due]`,
+          value: newBalanceDue
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: pstTax
+        },
+        {
+          fieldId: `move_record[gst_hst]`,
+          value: hstTax
+        }
+      ];
+
+      if (this.timeout) clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => {
+        this.props.updateFerryCostAmount(
+          data.move.id,
+          fieldsToUpdate,
+          value,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        );
       }, 1000);
     }
 
@@ -2854,7 +2926,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.surcharge.surcharge,
 
           data.move.ferries_selected,
-          data.money.ferries.ferry_cost,
+          data.money.ferries.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -2940,7 +3012,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.surcharge.surcharge,
 
           data.move.ferries_selected,
-          data.money.ferries.ferry_cost,
+          data.money.ferries.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -3024,7 +3096,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.surcharge.surcharge,
 
           data.move.ferries_selected,
-          data.money.ferries.ferry_cost,
+          data.money.ferries.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -3107,7 +3179,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.surcharge.surcharge,
 
           data.move.ferries_selected,
-          data.money.ferries.ferry_cost,
+          data.money.ferries.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,

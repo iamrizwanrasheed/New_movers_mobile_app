@@ -55,7 +55,7 @@ export default class MoneySection extends React.Component {
     if (
       nextProps.money != this.props.money ||
       nextProps.move != this.props.move ||
-      nextProps.when != this.props.when  ||
+      nextProps.when != this.props.when ||
       nextProps.permissions != this.props.permissions ||
       nextProps.payment != this.props.payment ||
       nextProps.totalCost != this.props.totalCost ||
@@ -455,7 +455,7 @@ export default class MoneySection extends React.Component {
               discount={money.discount.discount3}
               onChangeTextHandler={this.props.onChangeTextHandler}
             />
-          ) : null} 
+          ) : null}
 
         {/*Packing section*/}
         {move && money && move.packing_selected ? (
@@ -485,7 +485,7 @@ export default class MoneySection extends React.Component {
             isComplete={isComplete}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
-        ) : null} 
+        ) : null}
 
         {/*Fuel section*/}
         {move && money && move.fuel_cost_selected ? (
@@ -501,7 +501,7 @@ export default class MoneySection extends React.Component {
         {move &&
           money &&
           move.insurance_selected ? (
-            <Insurance 
+            <Insurance
               money={money}
               permissions={permissions}
               isComplete={isComplete}
@@ -511,10 +511,12 @@ export default class MoneySection extends React.Component {
         {/*Ferries section*/}
         {move &&
           money &&
-          move.ferries_selected &&
-          money.ferries.ferry_cost != "" &&
-          money.ferries.ferry_cost != 0 ? (
-            <Ferries money={money} />
+          move.ferries_selected ? (
+            <Ferries
+              money={money}
+              permissions={permissions}
+              isComplete={isComplete}
+              onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
         {/*Tip section*/}
@@ -525,7 +527,7 @@ export default class MoneySection extends React.Component {
               isComplete={isComplete}
               isEditable={permissions.can_edit_my_moves ? true : false}
               onChangeTextHandler={this.props.onChangeTextHandler} />
-          ) : null} 
+          ) : null}
 
         {/*Taxes section*/}
         {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}

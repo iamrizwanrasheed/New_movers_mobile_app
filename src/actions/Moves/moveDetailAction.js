@@ -43,6 +43,8 @@ import {
   SET_INSURANCE_TYPE_SUCCESS,
   SET_INSURANCE_AMOUNT_SUCCESS,
   SET_INSURANCE_VALUATION_SUCCESS,
+
+  SET_FERRY_AMOUNT_SUCCESS
 } from '../../constants/ActionType';
 import {
   movedetails,
@@ -726,6 +728,16 @@ export const setTipAmountDataSuccess = (item, tipAmount, totalCostWithTaxes, new
   type: SET_TIP_AMOUNT_DATA_SUCCESS,
   item,
   tipAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+});
+
+export const setFerryAmountSuccess = (item, ferryAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
+  type: SET_FERRY_AMOUNT_SUCCESS,
+  item,
+  ferryAmount,
   totalCostWithTaxes,
   newBalanceDue,
   pstTax,
@@ -1742,6 +1754,38 @@ export const updateTipCostAmount = (
     });
   });
 };
+
+export const updateFerryCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  ferryAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveDetails response:', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setFerryAmountSuccess('MOVEDETAIL', ferryAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
 
 export const updatePaymentType = (moveId, moveCostId, value) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));

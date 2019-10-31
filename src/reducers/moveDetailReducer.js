@@ -38,7 +38,8 @@ import {
   SET_FUEL_AMOUNT_SUCCESS,
   SET_INSURANCE_TYPE_SUCCESS,
   SET_INSURANCE_AMOUNT_SUCCESS,
-  SET_INSURANCE_VALUATION_SUCCESS
+  SET_INSURANCE_VALUATION_SUCCESS,
+  SET_FERRY_AMOUNT_SUCCESS,
 
 } from '../constants/ActionType';
 
@@ -1014,6 +1015,31 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             surcharge: {
               ...state.data.money.surcharge,
               surcharge: action.newSurchargeCost,
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_FERRY_AMOUNT_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            ferries: {
+              ...state.data.money.ferries,
+              amount: action.ferryAmount,
+              ferry_cost: action.ferryAmount
             },
           },
           move: {
