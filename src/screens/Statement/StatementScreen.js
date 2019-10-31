@@ -236,19 +236,14 @@ class StatementScreen extends React.Component {
           </View>
           :
 
-          <View style={{ backgroundColor: "#fff" }}>
+          <View style={{ backgroundColor: "#fff", flex:  1 }}>
             <StatusBar barStyle="default" />
-            <View
-            style={{ backgroundColor: "#fff" }}
- 
-            >
               {<StatementTable
                 data={this.props.statement.data}
                 loading={this.props.statement.isFetching}
                 onRefresh={() =>this.onRefresh(navigate)}
                 />}
               {<StatementTable onRefresh={() =>this.onRefresh(navigate)}  data={this.props.fetchStatement} loading={this.props.statement.isFetching} />}
-            </View>
           </View>
     )
   }

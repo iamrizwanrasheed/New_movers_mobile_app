@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from "native-base";
 import * as Font from "expo-font";
 import { StyleSheet, FlatList, AsyncStorage, ActivityIndicator, RefreshControl } from "react-native";
-import { Ionicons } from '@expo/vector-icons';
+import { AntDesign } from '@expo/vector-icons';
 import DatePicker from 'react-native-datepicker'
 import { getStatement } from '../../api';
 ///////////////////////////////////
@@ -17,7 +17,6 @@ const styles = StyleSheet.create({
         backgroundColor: '#eeeeee',
         borderBottomWidth: 1,
         borderColor: '#cccccc',
-        flex: 1,
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center'
@@ -57,7 +56,7 @@ const styles = StyleSheet.create({
     },
     dataContainer: {
         width: '100%',
-        paddingHorizontal: 10
+        paddingHorizontal: 5,
     },
     dataSubContainer: {
         paddingHorizontal: 10,
@@ -94,12 +93,12 @@ const styles = StyleSheet.create({
     }
 });
 
-const monthNames =  ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var today = new Date();
 var pre = new Date();
 pre.setDate(pre.getDate() - 30);
 console.warn('pre ' + pre);
-console.warn('today '+today);
+console.warn('today ' + today);
 /////////////////
 var dd2 = pre.getDate();
 var mm2 = pre.getMonth() + 1; //January is 0!
@@ -111,7 +110,7 @@ if (dd2 < 10) {
 if (mm2 < 10) {
     mm2 = '0' + mm2;
 }
-var pre = monthNames[Number(mm2-1)] + ' ' + dd2 + ' ' + yyyy2;
+var pre = monthNames[Number(mm2 - 1)] + ' ' + dd2 + ' ' + yyyy2;
 /////////////////
 var dd = today.getDate();
 var mm = today.getMonth() + 1; //January is 0!
@@ -123,7 +122,7 @@ if (dd < 10) {
 if (mm < 10) {
     mm = '0' + mm;
 }
-var today = monthNames[Number(mm-1)] + ' ' + dd + ' ' + yyyy;
+var today = monthNames[Number(mm - 1)] + ' ' + dd + ' ' + yyyy;
 export default class StatementTable extends React.Component {
 
     constructor(props) {
@@ -150,9 +149,9 @@ export default class StatementTable extends React.Component {
         let move_contract_name_temp = '';
         let move_contract_name = '';
         let date_temp = item.date.split('-');
-        let full_date = monthNames[Number(date_temp[1]-1)]  + ' ' + date_temp[2] + ' ' + date_temp[0]
+        let full_date = monthNames[Number(date_temp[1] - 1)] + ' ' + date_temp[2] + ' ' + date_temp[0]
 
-        if (item.share_type !== "To Compnay" && item.share_type !== "From Company" ) {
+        if (item.share_type !== "To Compnay" && item.share_type !== "From Company") {
             move_contract_name_temp = item.move_contract_name.replace(/(<([^>]+)>)/gi, '').split(" ");
             move_contract_name = move_contract_name_temp[1] ? item.move_contract_name.replace(/(<([^>]+)>)/gi, '').substr(item.move_contract_name.replace(/(<([^>]+)>)/gi, '').indexOf(' ') + 1) : ''
         }
@@ -193,7 +192,7 @@ export default class StatementTable extends React.Component {
 
                     <View style={styles.block}>
                         <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
-                            {(item.balance  && ('$' + item.balance )) || ''}
+                            {(item.balance && ('$' + item.balance)) || ''}
                         </Text>
                     </View>
                 </View>
@@ -231,18 +230,17 @@ export default class StatementTable extends React.Component {
         });
     }
 
-    getDateFormat(date)
-    {
-        let date_temp=date.split(' ')
-        index = monthNames.findIndex(x => x ===date_temp[0]);
-        index=index + 1;
+    getDateFormat(date) {
+        let date_temp = date.split(' ')
+        index = monthNames.findIndex(x => x === date_temp[0]);
+        index = index + 1;
         let comb_date = date_temp[2] + '/' + index + '/' + date_temp[1];
         return comb_date;
     }
 
     datePikerFun(text) {
         return <DatePicker
-            style={{ width: 125, }}
+            style={{ width: 160 }}
             date={text === 'from' ? this.state.dateFrom : this.state.dateTo}
             mode="date"
             placeholder="select date"
@@ -250,16 +248,32 @@ export default class StatementTable extends React.Component {
             minDate="2016 05 01"
             confirmBtnText="Confirm"
             cancelBtnText="Cancel"
+            iconComponent={
+                <AntDesign
+                    size={26}
+                    color='gray'
+                    name='calendar'
+                    style={{
+                        position: 'absolute',
+                        left: 8,
+                        top: 6,
+                    }}
+
+                />}
             customStyles={{
-                dateIcon: {
-                    position: 'absolute',
-                    left: 0,
-                    top: 4,
-                    marginLeft: 0
-                },
                 dateInput: {
-                    marginLeft: 36,
-                    height: 30
+                    paddingLeft: 8,
+                    height: 40,
+                    fontSize: 18,
+                    borderRadius: 4,
+                    borderWidth: 1,
+                    backgroundColor: '#fff'
+                },
+                placeholderText: {
+                    fontSize: 15,
+                },
+                dateText: {
+                    fontSize: 15,
                 }
                 // ... You can check the source to find the other keys.
             }}
@@ -292,10 +306,10 @@ export default class StatementTable extends React.Component {
         const { data, loading } = this.props;
         return (
             data.length > 0 ?
-                <View>
-                    <View style={{ flexDirection: 'row', padding: 5 }}>
-                        <View style={{ flexDirection: 'row', padding: 5 }}>
-                            <Text style={{ marginTop: 7 }}>
+                <View style={{ flex: 1 }}>
+                    <View style={{ flexDirection: 'row', backgroundColor: '#eeeeee', padding: 5, height: 75, justifyContent: 'space-between', paddingTop: 1 }}>
+                        <View style={{ flexDirection: 'column', padding: 5 }}>
+                            <Text style={{ color: '#444444', paddingLeft: 2 }} >
                                 From: {' '}
                             </Text>
 
@@ -304,8 +318,8 @@ export default class StatementTable extends React.Component {
                         </View>
 
                         {/* /////////////////// */}
-                        <View style={{ flexDirection: 'row', padding: 5 }}>
-                            <Text style={{ marginTop: 7 }}>
+                        <View style={{ flexDirection: 'column', padding: 5 }}>
+                            <Text style={{ color: '#444444' }} >
                                 To: {' '}
                             </Text>
 
@@ -318,7 +332,7 @@ export default class StatementTable extends React.Component {
                             <Text style={styles.headerText}>SOURCE</Text>
                         </View>
                         <View style={styles.blockSmall}>
-                            <Text style={styles.headerText}> {'    '} MY SHARE</Text>
+                            <Text style={styles.headerText}> MY SHARE</Text>
                         </View>
                         <View style={styles.block}>
                             <Text style={[styles.headerText, styles.textCenter]}>RECEIVED</Text>
@@ -334,7 +348,7 @@ export default class StatementTable extends React.Component {
 
                             {!loading && (data && (data.length > 0)) &&
                                 <FlatList
-                                    contentContainerStyle={{ flex: 1 }}
+                                    contentContainerStyle={{ marginBottom: 130, paddingBottom: 130 }}
                                     data={this.state.data.length === 0 ? data : this.state.data}
                                     refreshControl={(
                                         <RefreshControl
