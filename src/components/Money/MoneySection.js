@@ -523,7 +523,7 @@ export default class MoneySection extends React.Component {
         {move &&
           money &&
           move.tip_selected ? (
-            <Tip 
+            <Tip
               money={money}
               permissions={permissions}
               isComplete={isComplete}
@@ -558,9 +558,10 @@ export default class MoneySection extends React.Component {
         {/*Payment section*/}
         {(move &&
           money &&
-          // (move.desposit && move.desposit != "" && move.desposit != 0)) ||
-          // (move.payment && move.payment != "" && move.payment != 0) ? (
-          <Payment money={money} payment={payment} balanceDue={balanceDue} />
+          money.payment != 0 &&
+          <Payment
+            money={money}
+            payment={payment} />
         )}
 
         {!isComplete && permissions.can_edit_my_moves && (
