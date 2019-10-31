@@ -151,19 +151,19 @@ export default class StatementTable extends React.Component {
         let date_temp = item.date.split('-');
         let full_date = monthNames[Number(date_temp[1] - 1)] + ' ' + date_temp[2] + ' ' + date_temp[0]
 
-        if (item.share_type !== "To Compnay" && item.share_type !== "From Company") {
+        //if (item.share_type !== "To Compnay" && item.share_type !== "From Company" ) {
             move_contract_name_temp = item.move_contract_name.replace(/(<([^>]+)>)/gi, '').split(" ");
             move_contract_name = move_contract_name_temp[1] ? item.move_contract_name.replace(/(<([^>]+)>)/gi, '').substr(item.move_contract_name.replace(/(<([^>]+)>)/gi, '').indexOf(' ') + 1) : ''
-        }
+        //}
 
         return <View style={styles.dataContainer}>
             <View style={styles.dataSubContainer}>
                 <View style={styles.dataTopView}>
                     <View style={styles.blockSmall}>
                         <View style={styles.blockAlignment}>
-                            {item.share_type === "To Compnay" && item.share_type === "From Company" ?
+                            { item.share_type == "To Compnay" || item.share_type == "From Company" ?
                                 <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
-                                    {(item.share_type && ('$' + item.share_type)) || ''}
+                                    { item.share_type || ''}
                                 </Text>
                                 :
                                 <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
