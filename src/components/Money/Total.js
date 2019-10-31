@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { View, Text } from 'native-base';
+import { View, Text, Item, Input } from 'native-base';
 
 export default Total = (props) => {
-  const { move, money } = props;
+  const { move, money, isComplete, permissions } = props;
   return (
     <View>
       {/*Gray line*/}
@@ -14,15 +14,22 @@ export default Total = (props) => {
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>DEPOSIT</Text>
-          <Text style={styles.total}></Text>
+          <Item regular style={styles.input}>
+            <Input
+              placeholderTextColor="gray"
+              defaultValue={`$ ${money.desposit || 0}`}
+              editable={!isComplete && permissions.can_edit_my_moves}
+              onChange={(event) => props.onChangeTextHandler(event.nativeEvent.text, 'deposit')}
+            />
+          </Item>
         </View>
 
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, width: '90%' }}>
           <Text style={styles.label}>BALANCE DUE</Text>
           <Text style={styles.total}>${move.balance_due || 0}</Text>
         </View>
 
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, width: '90%' }}>
           <Text style={styles.label}>TOTAL COST</Text>
           <Text style={styles.total}>${move.total_cost || 0}</Text>
         </View>
@@ -64,6 +71,7 @@ var styles = StyleSheet.create({
     marginBottom: 5
   },
   input: {
+    width: '99%',
     height: 55,
     borderRadius: 5,
     backgroundColor: '#ffffff'

@@ -11,7 +11,6 @@ import {
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   SET_TIP_AMOUNT_DATA_SUCCESS,
-  SET_FUEL_COST_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
   SET_PAYMENT_AMOUNT_DATA_SUCCESS,
@@ -40,6 +39,7 @@ import {
   SET_INSURANCE_AMOUNT_SUCCESS,
   SET_INSURANCE_VALUATION_SUCCESS,
   SET_FERRY_AMOUNT_SUCCESS,
+  SET_DEPOSIT_AMOUNT_SUCCESS
 
 } from '../constants/ActionType';
 
@@ -1080,29 +1080,6 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           data,
           updating: false,
         };
-      case SET_FUEL_COST_AMOUNT_DATA_SUCCESS:
-        data = {
-          ...state.data,
-          money: {
-            ...state.data.money,
-            fuel: {
-              ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost,
-            },
-          },
-          move: {
-            ...state.data.move,
-            total_cost: action.totalCostWithTaxes,
-            balance_due: action.newBalanceDue,
-            gst_hst: action.hstTax,
-            pst: action.pstTax
-          }
-        };
-        return {
-          ...state,
-          data,
-          updating: false,
-        };
 
       case SET_PAYMENT_TYPE_DATA_SUCCESS:
         return {
@@ -1126,6 +1103,25 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             type_payment: action.paymentTypeSelected,
             receiver: action.receiverSelected
           }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_DEPOSIT_AMOUNT_SUCCESS:
+        data = {
+          ...state.data,
+          move: {
+            ...state.data.move,
+            balance_due: action.newBalanceDue
+          },
+          money: {
+            ...state.data.money,
+            payment: action.newPayment,
+            desposit: action.depositAmount
+          },
         };
         return {
           ...state,

@@ -538,9 +538,12 @@ export default class MoneySection extends React.Component {
         {/*Total section*/}
         {(move &&
           money &&
-            <Total
-              move={move}
-              money={money}/>)}
+          <Total
+            move={move}
+            money={money}
+            permissions={permissions}
+            isComplete={isComplete}
+            onChangeTextHandler={this.props.onChangeTextHandler} />)}
 
         {/*Payment section*/}
         {(move &&

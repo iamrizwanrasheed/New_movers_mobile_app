@@ -44,7 +44,8 @@ import {
   SET_INSURANCE_AMOUNT_SUCCESS,
   SET_INSURANCE_VALUATION_SUCCESS,
 
-  SET_FERRY_AMOUNT_SUCCESS
+  SET_FERRY_AMOUNT_SUCCESS,
+  SET_DEPOSIT_AMOUNT_SUCCESS,
 } from '../../constants/ActionType';
 import {
   movedetails,
@@ -703,6 +704,34 @@ export const setPackingAmountDataSuccess = (item, newPackingCost, totalCostWithT
   pstTax,
   hstTax
 });
+
+export const setDepositSuccess = (
+  item,
+  depositAmount,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_INSURANCE_TYPE_SUCCESS,
+    item,
+    depositAmount,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  });
 
 export const setOtherCostAmountDataSuccess = (item, newOtherCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
@@ -1613,6 +1642,56 @@ export const updateMoveHourlyRate = (
     });
   });
 }
+
+export const updateDeposit = (
+  moveId,
+  fieldsToUpdate,
+  depositAmount,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateDeposit', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setDepositSuccess(
+                'MOVEDETAIL',
+                depositAmount,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
 
 export const updateCharges = (moveId, fieldsToUpdate) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
