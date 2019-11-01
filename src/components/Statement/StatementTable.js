@@ -13,25 +13,35 @@ const styles = StyleSheet.create({
         width: '100%',
         height: 50,
         paddingVertical: 15,
-        paddingHorizontal: 20,
+        paddingHorizontal: 10,
         backgroundColor: '#eeeeee',
         borderBottomWidth: 1,
         borderColor: '#cccccc',
         flexDirection: 'row',
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     headerText: {
         color: '#444444',
         fontWeight: 'bold',
         fontSize: 11,
-        overflow: 'hidden'
+        overflow: 'hidden',
     },
     blockSmall: {
-        width: '24%'
+        width: '27%',
+        textAlign: 'right',
+        alignSelf: 'flex-end',
+        alignItems: 'flex-end',
+        justifyContent: 'flex-end'
+
+
     },
     block: {
-        width: '27%'
+        width: '32%',
+        textAlign: 'right',
+        alignSelf: 'flex-end',
+        alignItems: 'flex-end',
+        justifyContent: 'flex-end'
     },
     greyBoldText: {
         color: '#444444',
@@ -85,7 +95,7 @@ const styles = StyleSheet.create({
         color: '#444444',
         fontSize: 14,
         overflow: 'hidden',
-        paddingLeft: 5
+        paddingLeft: 1,
     },
     notesText: {
         fontSize: 14,
@@ -110,7 +120,7 @@ if (dd2 < 10) {
 if (mm2 < 10) {
     mm2 = '0' + mm2;
 }
-var pre = monthNames[Number(mm2 - 1)] + ' ' + dd2 + ' ' + yyyy2;
+var pre = dd2 + ' ' + monthNames[Number(mm2 - 1)] + ' ' + yyyy2;
 /////////////////
 var dd = today.getDate();
 var mm = today.getMonth() + 1; //January is 0!
@@ -122,7 +132,7 @@ if (dd < 10) {
 if (mm < 10) {
     mm = '0' + mm;
 }
-var today = monthNames[Number(mm - 1)] + ' ' + dd + ' ' + yyyy;
+var today = dd + ' ' + monthNames[Number(mm - 1)] + ' ' + yyyy;
 export default class StatementTable extends React.Component {
 
     constructor(props) {
@@ -146,54 +156,42 @@ export default class StatementTable extends React.Component {
     }
 
     renderItem(item) {
-        let move_contract_name_temp = '';
-        let move_contract_name = '';
-        let date_temp = item.date.split('-');
-        let full_date = monthNames[Number(date_temp[1] - 1)] + ' ' + date_temp[2] + ' ' + date_temp[0]
-
-        //if (item.share_type !== "To Compnay" && item.share_type !== "From Company" ) {
-            move_contract_name_temp = item.move_contract_name.replace(/(<([^>]+)>)/gi, '').split(" ");
-            move_contract_name = move_contract_name_temp[1] ? item.move_contract_name.replace(/(<([^>]+)>)/gi, '').substr(item.move_contract_name.replace(/(<([^>]+)>)/gi, '').indexOf(' ') + 1) : ''
-        //}
-
         return <View style={styles.dataContainer}>
             <View style={styles.dataSubContainer}>
                 <View style={styles.dataTopView}>
-                    <View style={styles.blockSmall}>
-                        <View style={styles.blockAlignment}>
-                            { item.share_type == "To Compnay" || item.share_type == "From Company" ?
-                                <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
-                                    { item.share_type || ''}
-                                </Text>
-                                :
-                                <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
-                                    {
-                                        move_contract_name_temp[0] + ' ' + move_contract_name.substring(0, 1).toUpperCase()
-                                        || 'Name'}
-                                </Text>
-                            }
-                            <Text style={[styles.greyText, { paddingLeft: 0 }]} numberOfLines={1}>
-                                {full_date || 'Date'}
+                    <View style={{ flex: 1, marginRight: 15 }}>
+                        {(item.share_type === "To Company" || item.share_type === "From Company") ?
+                            <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
+                                {item.share_type || ''}
+                            </Text>
+                            :
+                            <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
+                                {
+                                    item.move_contract_name.replace(/(<([^>]+)>)/gi, '')
+                                    || 'Name'}
+                            </Text>
+                        }
+                        <Text style={[styles.greyText, { paddingLeft: 0, fontSize: 13 }]} numberOfLines={1}>
+                            {item.date || 'Date'}
+                        </Text>
+                    </View>
+                    <View style={{ flex: 3, flexDirection: 'row', paddingLeft: 3, justifyContent: 'space-around' }}>
+                        <View style={styles.blockSmall}>
+                            <Text style={[styles.greyText]} numberOfLines={1}>
+                                {(item.share && ('$' + item.share)) || ''}
                             </Text>
                         </View>
-                    </View>
+                        <View style={[styles.block, { width: '27%' }]}>
+                            <Text style={[styles.greyText, styles.textCenter]} numberOfLines={1}>
+                                {(item.cash && ('$' + item.cash)) || ''}
+                            </Text>
+                        </View>
 
-                    <View style={styles.blockSmall}>
-
-                        <Text style={[styles.greyText, { paddingLeft: 18 }]} numberOfLines={1}>
-                            {(item.share && ('$' + item.share)) || ''}
-                        </Text>
-                    </View>
-                    <View style={styles.block}>
-                        <Text style={[styles.greyText, styles.textCenter]} numberOfLines={1}>
-                            {(item.cash && ('$' + item.cash)) || ''}
-                        </Text>
-                    </View>
-
-                    <View style={styles.block}>
-                        <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
-                            {(item.balance && ('$' + item.balance)) || ''}
-                        </Text>
+                        <View style={styles.block}>
+                            <Text style={[styles.greyBoldText, styles.textRight]} numberOfLines={1}>
+                                {(item.balance && ('$' + item.balance)) || ''}
+                            </Text>
+                        </View>
                     </View>
                 </View>
                 {item.note && <View style={styles.dataBottomView}>
@@ -232,9 +230,9 @@ export default class StatementTable extends React.Component {
 
     getDateFormat(date) {
         let date_temp = date.split(' ')
-        index = monthNames.findIndex(x => x === date_temp[0]);
+        index = monthNames.findIndex(x => x === date_temp[1]);
         index = index + 1;
-        let comb_date = date_temp[2] + '/' + index + '/' + date_temp[1];
+        let comb_date = date_temp[2] + '/' + index + '/' + date_temp[0];
         return comb_date;
     }
 
@@ -244,7 +242,7 @@ export default class StatementTable extends React.Component {
             date={text === 'from' ? this.state.dateFrom : this.state.dateTo}
             mode="date"
             placeholder="select date"
-            format="MMM DD YYYY"
+            format="DD MMM YYYY"
             minDate="2016 05 01"
             confirmBtnText="Confirm"
             cancelBtnText="Cancel"
@@ -328,17 +326,14 @@ export default class StatementTable extends React.Component {
 
                     </View>
                     <View style={styles.header}>
-                        <View style={styles.blockSmall}>
-                            <Text style={styles.headerText}>SOURCE</Text>
+
+                        <View style={{ flex: 1, marginRight: 12, flexDirection: 'row' }}>
+                            <Text style={styles.headerText}>{'  '}SOURCE</Text>
                         </View>
-                        <View style={styles.blockSmall}>
-                            <Text style={styles.headerText}> MY SHARE</Text>
-                        </View>
-                        <View style={styles.block}>
-                            <Text style={[styles.headerText, styles.textCenter]}>RECEIVED</Text>
-                        </View>
-                        <View style={styles.block}>
-                            <Text style={[styles.headerText, styles.textRight]}>OWED TO ME</Text>
+                        <View style={{ flex: 3, flexDirection: 'row', justifyContent: 'space-around' }}>
+                            <Text style={[styles.headerText, { marginRight: 0 }]}>{'    '} MY SHARE {'   '}</Text>
+                            <Text style={styles.headerText}>RECEIVED {'  '}</Text>
+                            <Text style={styles.headerText}>OWED TO ME {' '}</Text>
                         </View>
                     </View>
 
