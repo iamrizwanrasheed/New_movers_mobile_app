@@ -77,32 +77,6 @@ export default class MoveDetailScreen extends React.Component {
 
   static getDerivedStateFromProps(props, state) {
     if (!props.move.isFetching && state.data != props.move.data) {
-      /* BEGIN Total cost and taxes calulation */
-      // Get Balance due and Total Cost, not including Taxes
-      let totalCostWithoutTaxes = calculateTotalCost(
-        props.move.data.money,
-        props.move.data.move
-      );
-
-      // Get Total tip
-      let totalTip = parseFloat(props.move.data.money.tip.amount || 0)
-
-      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-      let stopLocationListLength = props.move.data.where.location_to.length;
-      let lastStopLocationProvince = stopLocationListLength > 0 ? props.move.data.where.location_to[stopLocationListLength - 1]['province'] : '';
-      let totalTaxes = calculateTaxes(
-        props.move.data.province_taxes,
-        lastStopLocationProvince,
-        props.move.data.move.packing_selected,
-        props.move.data.money.packing_supplies.total_packing,
-        totalCostWithoutTaxes - totalTip
-      )['taxCost'];
-      totalTaxes = parseFloat(totalTaxes || 0)
-      console.log(`Total taxes: ${totalTaxes}`)
-
-      // Calculate the total Cost, including taxes
-      let totalCostWithTaxes = totalCostWithoutTaxes + totalTaxes;
-
       const { stage, sub_stage, color } = props.move.data;
       const { received } = props.move.data.move;
 
@@ -152,8 +126,6 @@ export default class MoveDetailScreen extends React.Component {
       /* END Total cost and taxes calulation */
       return {
         data: props.move.data || {},
-        totalTaxes: totalTaxes.toFixed(2),
-        totalCost: totalCostWithTaxes.toFixed(2),
         actionName: actionName,
         actionColor: actionColor,
         actionIcon: actionIcon,
@@ -381,7 +353,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -511,10 +484,10 @@ export default class MoveDetailScreen extends React.Component {
         data.money.tip.tip_cost,
 
         data.money.desposit,
-        data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -644,7 +617,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -771,7 +745,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -898,7 +873,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -1028,7 +1004,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -1067,7 +1044,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -1158,7 +1135,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -1288,7 +1266,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -1327,7 +1306,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -1601,9 +1580,10 @@ export default class MoveDetailScreen extends React.Component {
       let stopLocationListLength = data.where.location_to.length;
       let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.province_taxes,
         lastStopLocationProvince,
-        data.move.packing_selected,
         parseFloat(value || 0),
         newTotalCost - totalTip
       )
@@ -1737,9 +1717,10 @@ export default class MoveDetailScreen extends React.Component {
       let stopLocationListLength = data.where.location_to.length;
       let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.province_taxes,
         lastStopLocationProvince,
-        data.move.packing_selected,
         data.money.packing_supplies.total_packing,
         newTotalCost - totalTip
       )
@@ -1865,9 +1846,10 @@ export default class MoveDetailScreen extends React.Component {
       let stopLocationListLength = data.where.location_to.length;
       let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.province_taxes,
         lastStopLocationProvince,
-        data.move.packing_selected,
         data.money.packing_supplies.total_packing,
         newTotalCost - totalTip
       )
@@ -1984,7 +1966,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -2023,7 +2006,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -2115,7 +2098,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -2154,7 +2138,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -2245,7 +2229,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -2284,7 +2269,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -2373,7 +2358,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -2412,7 +2398,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -2504,7 +2490,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -2543,7 +2530,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -2632,7 +2619,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -2671,7 +2659,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -2713,12 +2701,14 @@ export default class MoveDetailScreen extends React.Component {
       let stopLocationListLength = data.where.location_to.length;
       let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.province_taxes,
         lastStopLocationProvince,
-        data.move,
         data.money.packing_supplies.total_packing || 0,
         newTotalCost - totalTip,
       )
+
       totalCostWithTaxes = newTotalCost + taxCost
       newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
       let fieldsToUpdate = [
@@ -2785,9 +2775,10 @@ export default class MoveDetailScreen extends React.Component {
       let stopLocationListLength = data.where.location_to.length;
       let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.province_taxes,
         lastStopLocationProvince,
-        data.move,
         data.money.packing_supplies.total_packing || 0,
         newTotalCost - value,
       )
@@ -2906,7 +2897,8 @@ export default class MoveDetailScreen extends React.Component {
         data.money.payment,
 
         data.province_taxes,
-
+        data.move.pst_checked,
+        data.move.gst_hst_checked,
         data.where.location_to
       );
 
@@ -2945,7 +2937,7 @@ export default class MoveDetailScreen extends React.Component {
         },
         {
           fieldId: `move_record[total_cost]`,
-          value: allCost['']
+          value: allCost['newTotalCost']
         },
         {
           fieldId: `move_record[gst_hst]`,
@@ -3063,7 +3055,8 @@ export default class MoveDetailScreen extends React.Component {
           data.money.payment,
 
           data.province_taxes,
-
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
           data.where.location_to
         );
 
@@ -3149,7 +3142,8 @@ export default class MoveDetailScreen extends React.Component {
           data.money.payment,
 
           data.province_taxes,
-
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
           data.where.location_to
         );
 
@@ -3233,7 +3227,8 @@ export default class MoveDetailScreen extends React.Component {
           data.money.payment,
 
           data.province_taxes,
-
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
           data.where.location_to
         );
 
@@ -3316,7 +3311,8 @@ export default class MoveDetailScreen extends React.Component {
           data.money.payment,
 
           data.province_taxes,
-
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
           data.where.location_to
         );
 
@@ -3549,9 +3545,7 @@ export default class MoveDetailScreen extends React.Component {
       alert,
       actionColor,
       actionIcon,
-      actionName,
-      totalTaxes,
-      totalCost
+      actionName
     } = this.state;
     let isComplete = data && data.stage === 'Complete' ? true : false;
     console.log("Data", data)
@@ -3688,9 +3682,6 @@ export default class MoveDetailScreen extends React.Component {
                     payment={data.payment}
                     actionName={actionName}
                     isComplete={isComplete}
-                    totalTaxes={totalTaxes}
-                    totalCost={totalCost}
-                    balanceDue={data.move.balance_due}
                     handleActionButton={this.handleActionButton.bind(this)}
                     onChangeTextHandler={this.onChangeTextHandler.bind(this)}
                     updatePaymentType={updatePaymentType}

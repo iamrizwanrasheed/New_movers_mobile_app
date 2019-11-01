@@ -48,7 +48,7 @@ export default class Insurance extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={'$' + money.insurance.amount}
+                defaultValue={'$' + (money.insurance.amount || 0)}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'insurance_amount')}
               />

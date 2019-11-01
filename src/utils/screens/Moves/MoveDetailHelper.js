@@ -44,7 +44,7 @@ const calculateMoveCost = (
     if (moveCostType == "Flat") {
       moveCost = parseFloat(hourlyRate || 0.00);
     } else {
-      moveCost = (parseFloat(estimationTime || 0.00) + parseFloat(travelTime || 0)  - parseFloat(breakTime || 0))* parseFloat(hourlyRate || 0.0)
+      moveCost = (parseFloat(estimationTime || 0.00) + parseFloat(travelTime || 0) - parseFloat(breakTime || 0)) * parseFloat(hourlyRate || 0.0)
     }
   }
   moveCost = Math.round(moveCost * 100) / 100
@@ -252,7 +252,9 @@ export const recalculateAllCosts = (
   deposit,
   payment,
   taxes,
-  stopLocationList
+  pstChecked,
+  gstHstChecked,
+  stopLocationList,
 ) => {
   // Move cost calculation
   let moveCost = calculateMoveCost(moveCostType, moveCostHourlyRate, timeDiff, travel, timeBreak, timeStop, estimationTime)
@@ -314,7 +316,7 @@ export const recalculateAllCosts = (
   // Calculate taxes without tip cost
   let stopLocationListLength = stopLocationList.length
   let lastStopLocationProvince = stopLocationListLength > 0 ? stopLocationList[stopLocationListLength - 1]['province'] : '';
-  let taxesCost = calculateTaxes(taxes, lastStopLocationProvince, packingSuppliesSelected, packingSuppliesAmount, parseFloat(totalCost) - parseFloat(tipCost))
+  let taxesCost = calculateTaxes(pstChecked, gstHstChecked, taxes, lastStopLocationProvince, packingSuppliesAmount, parseFloat(totalCost) - parseFloat(tipCost))
   totalCost = parseFloat(totalCost || 0.0) + parseFloat(taxesCost['taxCost'] || 0.0)
   console.log(`Total cost with taxes: ${totalCost}`)
   console.log(`Taxes cost: ${taxesCost['taxCost']}`)
@@ -423,39 +425,43 @@ export const calculateTotalCost = (money, move) => {
  * Function to calculate taxes based on last stop location provided
  * @param {*} taxes 
  * @param {*} whereProvince 
- * @param {*} packingSelected 
  * @param {*} totalPacking 
  * @param {*} totalCost 
  */
-export const calculateTaxes = (taxes, whereProvince, packingSelected, totalPacking, totalCost) => {
+export const calculateTaxes = (pstChecked, gstHstChecked, taxes, whereProvince, totalPacking, totalCost) => {
+  console.log(`pstChecked: ${pstChecked}`);
+  console.log(`gstHstChecked: ${gstHstChecked}`);
+  console.log(taxes);
+  console.log(whereProvince);
+  console.log(`Total packing: ${totalPacking}`);
+  console.log(`Total cost: ${totalCost}`);
   let taxCost = 0.0;
-  let pstTax = 0.0;
-  let hstTax = 0.0;
-
-  console.log(`Taxes: ${taxes}`)
-  console.log(`whereProvince: ${whereProvince}`)
-  console.log(`packingSelected: ${packingSelected}`)
-  console.log(`totalPacking: ${totalPacking}`)
-  console.log(`totalCost: ${totalCost}`)
+  let gstTaxAmount = 0.0;
+  let pstTaxAmount = 0.0;
 
   taxes.forEach((province) => {
-    if (whereProvince == province.description) {
-      const taxType = province.tax_type;
+    if (whereProvince === province.description) {
       const gstHstPercent = province.gst_hst_percent ? province.gst_hst_percent : 0;
       const pstPercent = province.pst_percent ? province.pst_percent : 0;
-      // If PST calculate percentage by packing supplies
-      if (packingSelected) {
-        if (taxType == 'PST' || taxType == 'GST + PST') {
-          pstTax = (totalPacking * pstPercent) / 100;
-        }
+      console.log("true")
+      if (gstHstChecked) {
+        gstTaxAmount = ((totalCost * gstHstPercent) / 100);
+        console.log(`GstTaxAmount: ${gstTaxAmount}`)
       }
 
-      // If these types then incremnet the taxtCost with these values
-      if (taxType == 'GST' || taxType == 'GST + PST' || taxType == 'HST') {
-        hstTax = (totalCost * gstHstPercent) / 100;
+      if (pstChecked) {
+        totalPacking = (totalPacking || 0);
+        pstTaxAmount = ((totalPacking * pstPercent) / 100);
+        console.log(`PstTaxAmount: ${pstTaxAmount}`)
       }
-      taxCost = parseFloat(pstTax || 0.0) + parseFloat(hstTax || 0.0)
+
+      taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0)
+      console.log(`Tax Cost: ${taxCost}`)
     }
   });
-  return { taxCost, pstTax, hstTax };
+  return {
+    'taxCost': taxCost,
+    'pstTax': pstTaxAmount,
+    'hstTax': gstTaxAmount
+  };
 };

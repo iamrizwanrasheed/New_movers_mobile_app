@@ -1115,7 +1115,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           ...state.data,
           move: {
             ...state.data.move,
-            balance_due: action.newBalanceDue
+            balance_due: action.balanceDue
           },
           money: {
             ...state.data.money,

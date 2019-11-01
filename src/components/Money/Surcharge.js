@@ -19,7 +19,7 @@ export default class Surcharge extends React.Component {
             <Text style={styles.title}>Surcharge</Text>
           </View>
           <Text style={styles.amount}>
-            ${money.surcharge.surcharge}
+            ${(money.surcharge.surcharge || 0)}
           </Text>
         </View>
 

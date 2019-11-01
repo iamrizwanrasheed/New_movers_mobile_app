@@ -718,7 +718,7 @@ export const setDepositSuccess = (
   hstTax,
   pstTax,
   balanceDue) => ({
-    type: SET_INSURANCE_TYPE_SUCCESS,
+    type: SET_DEPOSIT_AMOUNT_SUCCESS,
     item,
     depositAmount,
     moveCost,

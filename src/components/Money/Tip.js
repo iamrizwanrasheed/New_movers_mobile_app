@@ -29,7 +29,7 @@ export default Tip = (props) => {
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={'$' + money.tip.amount}
+              defaultValue={'$' + (money.tip.amount || 0)}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'tip_amount')}
             />

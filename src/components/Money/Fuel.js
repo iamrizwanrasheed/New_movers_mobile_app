@@ -47,7 +47,7 @@ export default class Fuel extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={'$' + money.fuel.amount}
+                defaultValue={'$' + (money.fuel.amount || 0)}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'fuel_amount')}
               />

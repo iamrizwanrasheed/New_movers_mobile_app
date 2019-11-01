@@ -28,7 +28,7 @@ export default Ferries = (props) => {
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={'$' + money.ferries.amount}
+              defaultValue={'$' + (money.ferries.amount || 0)}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'ferry_amount')}
             />

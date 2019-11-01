@@ -19,7 +19,7 @@ export default class OtherCost extends React.Component {
             <Text style={styles.title}>Other Cost</Text>
           </View>
           <Text style={styles.amount}>
-            ${money.other_cost.other_cost}
+            ${(money.other_cost.other_cost || 0)}
           </Text>
         </View>
 

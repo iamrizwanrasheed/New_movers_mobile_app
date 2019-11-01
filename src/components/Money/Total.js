@@ -24,12 +24,12 @@ export default Total = (props) => {
           </Item>
         </View>
 
-        <View style={{ flex: 1, width: '90%' }}>
+        <View style={{ flex: 1 }}>
           <Text style={styles.label}>BALANCE DUE</Text>
           <Text style={styles.total}>${move.balance_due || 0}</Text>
         </View>
 
-        <View style={{ flex: 1, width: '90%' }}>
+        <View style={{ flex: 1 }}>
           <Text style={styles.label}>TOTAL COST</Text>
           <Text style={styles.total}>${move.total_cost || 0}</Text>
         </View>
@@ -71,7 +71,7 @@ var styles = StyleSheet.create({
     marginBottom: 5
   },
   input: {
-    width: '99%',
+    width: '90%',
     height: 55,
     borderRadius: 5,
     backgroundColor: '#ffffff'

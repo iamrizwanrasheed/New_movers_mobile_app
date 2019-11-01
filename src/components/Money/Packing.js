@@ -45,7 +45,7 @@ export default class Packing extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={'$' + money.packing_supplies.other}
+                defaultValue={'$' + (money.packing_supplies.other || 0)}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'packing_amount')}
               />

@@ -39,9 +39,6 @@ export default class MoneySection extends React.Component {
       payment: props.payment,
       actionName: props.actionName,
       isComplete: props.isComplete,
-      totalTaxes: props.totalTaxes,
-      totalCost: props.totalCost,
-      balanceDue: props.balanceDue,
       addChargeModalVisible: false,
       paymentTypeModalVisible: false,
       packingSelected: props.move.packing_selected,
@@ -71,7 +68,6 @@ export default class MoneySection extends React.Component {
         payment: nextProps.payment,
         actionName: nextProps.actionName,
         isComplete: nextProps.isComplete,
-        totalTaxes: nextProps.totalTaxes,
         totalCost: nextProps.totalCost,
         balanceDue: nextProps.balanceDue,
         packing_selectet: nextProps.move.packing_selected,
@@ -114,11 +110,7 @@ export default class MoneySection extends React.Component {
   acceptChargeModal() {
     let fieldsToUpdate = [];
     let totalCost = parseFloat(this.state.totalCost);
-    console.log("TOTAL COST", totalCost)
-    console.log("TAXES GST_HST", this.state.move.gst_hst)
-    console.log("TAXES PST", this.state.move.pst)
     totalCost = parseFloat(this.state.totalCost) - parseFloat(this.state.move.gst_hst) - parseFloat(this.state.move.pst)
-    console.log("TOTAL COST WITHOUT TAXES", totalCost)
 
     let fieldPacking = {
       fieldId: "move_record[packing_selected]",
@@ -166,18 +158,12 @@ export default class MoneySection extends React.Component {
     fieldsToUpdate.push(fieldBreaks)
 
     let totalPacking = parseFloat(this.state.money.packing_supplies.total_packing || 0)
-    console.log("TOTAL PACKING", totalPacking)
     let totalOtherCost = parseFloat(this.state.money.other_cost.other_cost || 0)
-    console.log("TOTAL OTHER COST", totalOtherCost)
     let totalSurcharge = parseFloat(this.state.money.surcharge.surcharge || 0)
-    console.log("TOTAL SURCHARGE", totalSurcharge)
     let totalTip = parseFloat(this.state.money.tip.amount || 0)
-    console.log("TOTAL TIP", totalTip)
 
     if (!this.state.packingSelected) {
-      console.log("PACKING NOT SELECTED, substract ", totalPacking)
       totalCost = totalCost - totalPacking
-      console.log("TOTAL COST ", totalCost)
       fieldsToUpdate.push({
         fieldId: `packing[${
           this.state.money.move_cost.id
@@ -193,12 +179,8 @@ export default class MoneySection extends React.Component {
       totalPacking = 0
     }
 
-    console.log("total packing", totalPacking)
-
     if (!this.state.otherCostSelected) {
-      console.log("OTHER COST NOT SELECTED, substract ", totalOtherCost)
       totalCost = totalCost - totalOtherCost
-      console.log("TOTAL COST ", totalCost)
       fieldsToUpdate.push({
         fieldId: `other_cost[${
           this.state.money.move_cost.id
@@ -208,12 +190,8 @@ export default class MoneySection extends React.Component {
       totalOtherCost = 0
     }
 
-    console.log("total other cost", totalOtherCost)
-
     if (!this.state.surchargeSelected) {
-      console.log("surcharge NOT SELECTED, substract ", totalSurcharge)
       totalCost = totalCost - totalSurcharge
-      console.log("TOTAL COST ", totalCost)
       fieldsToUpdate.push({
         fieldId: `surcharge[${
           this.state.money.move_cost.id
@@ -223,12 +201,8 @@ export default class MoneySection extends React.Component {
       totalSurcharge = 0
     }
 
-    console.log("total surcharge cost", totalSurcharge)
-
     if (!this.state.tipSelected) {
-      console.log("tip NOT SELECTED, substract ", totalTip)
       totalCost = totalCost - totalTip
-      console.log("TOTAL COST ", totalCost)
       fieldsToUpdate.push({
         fieldId: `tip[${
           this.state.money.tip.id
@@ -244,31 +218,31 @@ export default class MoneySection extends React.Component {
       totalTip = 0
     }
 
-    console.log("total tip cost", totalTip)
-
+    // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+    let stopLocationListLength = this.state.where.location_to.length;
+    let lastStopLocationProvince = stopLocationListLength > 0 ? this.state.where.location_to[stopLocationListLength - 1]['province'] : '';
     if (this.state.packingSelected) {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.state.move.pst_checked,
+        this.state.move.gst_hst_checked,
         this.state.provinceTaxes,
-        this.state.where,
-        this.state.move,
+        lastStopLocationProvince,
         totalPacking,
         totalCost - totalTip,
       )
     } else {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.state.move.pst_checked,
+        this.state.move.gst_hst_checked,
         this.state.provinceTaxes,
-        this.state.where,
-        this.state.move,
+        lastStopLocationProvince,
         0,
         totalCost - totalTip,
       )
     }
 
     totalCost = totalCost + taxCost
-    console.log("TOTAL COST WITH TAXES", totalCost)
     let balanceDue = parseFloat(this.state.move.balance_due) - parseFloat(this.state.move.total_cost) + parseFloat(totalCost)
-    console.log("NEW BALANCE DUE", balanceDue)
-
 
     let fieldTotalCost = {
       fieldId: 'move_record[total_cost]',
@@ -294,8 +268,6 @@ export default class MoneySection extends React.Component {
     fieldsToUpdate.push(fieldBalanceDue)
     fieldsToUpdate.push(fieldTaxGstHst)
     fieldsToUpdate.push(fieldTaxPst)
-
-    console.log("FIELS TO UPDATE", fieldsToUpdate)
 
     this.props.updateCostsSelected(
       this.state.move.id,
@@ -391,9 +363,6 @@ export default class MoneySection extends React.Component {
       permissions,
       actionName,
       isComplete,
-      totalTaxes,
-      totalCost,
-      balanceDue,
     } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
@@ -410,9 +379,7 @@ export default class MoneySection extends React.Component {
         {/*Discount 1 section*/}
         {move &&
           money &&
-          move.discount_selected &&
-          money.discount.discount != "" &&
-          money.discount.discount != 0 ? (
+          move.discount_selected ? (
             <Discount1
               amount={money.discount.amount}
               isComplete={isComplete}
@@ -427,9 +394,7 @@ export default class MoneySection extends React.Component {
         {/*Discount 2 section*/}
         {move &&
           money &&
-          move.discount2_selected &&
-          money.discount.discount2 != "" &&
-          money.discount.discount2 != 0 ? (
+          move.discount2_selected ? (
             <Discount2
               amount={money.discount.amount2}
               isComplete={isComplete}
@@ -444,9 +409,7 @@ export default class MoneySection extends React.Component {
         {/*Discount 3 section*/}
         {move &&
           money &&
-          move.discount3_selected &&
-          money.discount.discount3 != "" &&
-          money.discount.discount3 != 0 ? (
+          move.discount3_selected ? (
             <Discount3
               amount={money.discount.amount3}
               isComplete={isComplete}
@@ -532,7 +495,7 @@ export default class MoneySection extends React.Component {
           ) : null}
 
         {/*Taxes section*/}
-        {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}
+        {move && move.taxes_selected ? <Taxes move={move} /> : null}
 
         {/*Actions*/}
         {/*Total section*/}
@@ -548,6 +511,7 @@ export default class MoneySection extends React.Component {
         {/*Payment section*/}
         {(move &&
           money &&
+          money.payment &&
           money.payment != 0 &&
           <Payment
             money={money}
