@@ -36,7 +36,6 @@ export default Taxes = (props) => {
           </Body>
         </ListItem>
       </View>
-
     </View>
   )
 };

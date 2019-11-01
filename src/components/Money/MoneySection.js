@@ -26,6 +26,8 @@ import Modal from "react-native-modal";
 import {
   calculateTaxes
 } from "../../../src/utils/screens/Moves/MoveDetailHelper";
+import { FontAwesome } from "@expo/vector-icons";
+
 export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
@@ -109,8 +111,8 @@ export default class MoneySection extends React.Component {
 
   acceptChargeModal() {
     let fieldsToUpdate = [];
-    let totalCost = parseFloat(this.state.totalCost);
-    totalCost = parseFloat(this.state.totalCost) - parseFloat(this.state.move.gst_hst) - parseFloat(this.state.move.pst)
+    let totalCost = parseFloat(this.state.move.total_cost);
+    totalCost = parseFloat(this.state.move.total_cost) - parseFloat(this.state.move.gst_hst) - parseFloat(this.state.move.pst)
 
     let fieldPacking = {
       fieldId: "move_record[packing_selected]",
@@ -301,7 +303,7 @@ export default class MoneySection extends React.Component {
 
   renderAddChargeModal = () => (
     <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#444' }}>Add Charges</Text>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#ccc' }}>Add Charges</Text>
       <ListItem onPress={this.onChargeCheck.bind(this, "packingSelected")}>
         <CheckBox checked={this.state.packingSelected} />
         <Body>
@@ -533,6 +535,7 @@ export default class MoneySection extends React.Component {
               style={[styles.modalBtn, styles.modalBtnSecondary]}
               onPress={this.openAddChargeModal.bind(this)}
             >
+              <FontAwesome name="plus" size={18} />
               <Text style={{ fontSize: 14, color: '#444' }}>Add Charge</Text>
             </Button>
           </View>
@@ -565,7 +568,7 @@ var styles = StyleSheet.create({
   },
   modalBtn: {
     height: 48,
-    width: 128,
+    width: 160,
     justifyContent: 'center',
     borderRadius: 200,
     marginLeft: 16,
@@ -575,7 +578,7 @@ var styles = StyleSheet.create({
   },
   modalBtnDisabled: {
     height: 48,
-    width: 128,
+    width: 160,
     justifyContent: 'center',
     borderRadius: 200,
     marginLeft: 16,
@@ -583,7 +586,7 @@ var styles = StyleSheet.create({
     backgroundColor: '#f8f8f8'
   },
   modalBtnSecondary: {
-    backgroundColor: "#eeeeee",
+    backgroundColor: "#ccc",
   },
   modal: {
     backgroundColor: "white",
