@@ -39,8 +39,9 @@ import {
   SET_INSURANCE_AMOUNT_SUCCESS,
   SET_INSURANCE_VALUATION_SUCCESS,
   SET_FERRY_AMOUNT_SUCCESS,
-  SET_DEPOSIT_AMOUNT_SUCCESS
-
+  SET_DEPOSIT_AMOUNT_SUCCESS,
+  SET_GST_TAX_CHECKED_SUCCESS,
+  SET_PST_TAX_CHECKED_SUCCESS,
 } from '../constants/ActionType';
 
 const initialState = {
@@ -1116,6 +1117,52 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           move: {
             ...state.data.move,
             balance_due: action.balanceDue
+          },
+          money: {
+            ...state.data.money,
+            payment: action.newPayment,
+            desposit: action.depositAmount
+          },
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+        case SET_GST_TAX_CHECKED_SUCCESS:
+        data = {
+          ...state.data,
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+            gst_hst_checked: action.gstTaxChecked
+          },
+          money: {
+            ...state.data.money,
+            payment: action.newPayment,
+            desposit: action.depositAmount
+          },
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+        case SET_PST_TAX_CHECKED_SUCCESS:
+        data = {
+          ...state.data,
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax,
+            pst_checked: action.pstTaxChecked
           },
           money: {
             ...state.data.money,

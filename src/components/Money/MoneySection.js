@@ -495,7 +495,10 @@ export default class MoneySection extends React.Component {
           ) : null}
 
         {/*Taxes section*/}
-        {move && move.taxes_selected ? <Taxes move={move} /> : null}
+        {move && move.taxes_selected ? 
+              <Taxes move={move} 
+                onChangeTextHandler={this.props.onChangeTextHandler} /> 
+        : null}
 
         {/*Actions*/}
         {/*Total section*/}

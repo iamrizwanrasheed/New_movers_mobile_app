@@ -36,6 +36,8 @@ import {
   updateInsuranceValuation,
   updateFerryCostAmount,
   updateDeposit,
+  updateGstTaxChecked,
+  updatePstTaxChecked,
 } from '../../actions/Moves/moveDetailAction';
 import MoveDetailScreen from '../../screens/Moves/MoveDetailScreen';
 
@@ -91,6 +93,8 @@ const mapDispatchToProps = dispatch => ({
   updateDiscount33Notes: bindActionCreators(updateDiscount3Notes, dispatch),
   updateFerryCostAmount: bindActionCreators(updateFerryCostAmount, dispatch),
   updateDeposit: bindActionCreators(updateDeposit, dispatch),
+  updateGstTaxChecked: bindActionCreators(updateGstTaxChecked, dispatch),
+  updatePstTaxChecked: bindActionCreators(updatePstTaxChecked, dispatch),
 });
 
 const MoveDetailContainer = connect(

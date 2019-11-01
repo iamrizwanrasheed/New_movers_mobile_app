@@ -46,6 +46,9 @@ import {
 
   SET_FERRY_AMOUNT_SUCCESS,
   SET_DEPOSIT_AMOUNT_SUCCESS,
+  
+  SET_GST_TAX_CHECKED_SUCCESS,
+  SET_PST_TAX_CHECKED_SUCCESS,
 } from '../../constants/ActionType';
 import {
   movedetails,
@@ -732,6 +735,62 @@ export const setDepositSuccess = (
     pstTax,
     balanceDue
   });
+
+  export const setGstTaxCheckedSuccess = (
+    item,
+    gstTaxChecked,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue) => ({
+      type: SET_GST_TAX_CHECKED_SUCCESS,
+      item,
+      gstTaxChecked,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    });
+
+    export const setPstTaxCheckedSuccess = (
+      item,
+      pstTaxChecked,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue) => ({
+        type: SET_PST_TAX_CHECKED_SUCCESS,
+        item,
+        pstTaxChecked,
+        moveCost,
+        discount1Cost,
+        discount2Cost,
+        discount3Cost,
+        fuelCost,
+        insuranceCost,
+        totalCostWithTaxes,
+        hstTax,
+        pstTax,
+        balanceDue
+      });
 
 export const setOtherCostAmountDataSuccess = (item, newOtherCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
@@ -1669,6 +1728,106 @@ export const updateDeposit = (
               setDepositSuccess(
                 'MOVEDETAIL',
                 depositAmount,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateGstTaxChecked = (
+  moveId,
+  fieldsToUpdate,
+  gstTaxChecked,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateGstTax', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setGstTaxCheckedSuccess(
+                'MOVEDETAIL',
+                gstTaxChecked,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue,
+              ),
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updatePstTaxChecked = (
+  moveId,
+  fieldsToUpdate,
+  pstTaxChecked,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateGstTax', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setPstTaxCheckedSuccess(
+                'MOVEDETAIL',
+                pstTaxChecked,
                 newMoveCost,
                 newDiscount1Cost,
                 newDiscount2Cost,

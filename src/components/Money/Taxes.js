@@ -1,10 +1,10 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { View, Text, Picker, Input, Item } from 'native-base';
+import { View, Text, ListItem, CheckBox, Body } from 'native-base';
 import { MaterialIcons } from "@expo/vector-icons";
 
 export default Taxes = (props) => {
-  const { move } = props;
+  const { move, onChangeTextHandler } = props;
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -22,7 +22,20 @@ export default Taxes = (props) => {
       <View style={styles.grayLine} />
 
       {/** Amount */}
-
+      <View>
+        <ListItem onPress={onChangeTextHandler.bind(this, !move.gst_hst_checked, "tax_gst_checked")}>
+          <CheckBox checked={move.gst_hst_checked} />
+          <Body>
+            <Text>GST</Text>
+          </Body>
+        </ListItem>
+        <ListItem onPress={onChangeTextHandler.bind(this, !move.pst_checked, "tax_pst_checked")}>
+          <CheckBox checked={move.pst_checked} />
+          <Body>
+            <Text>PST</Text>
+          </Body>
+        </ListItem>
+      </View>
 
     </View>
   )
