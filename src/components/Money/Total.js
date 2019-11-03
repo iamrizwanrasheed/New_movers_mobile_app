@@ -17,7 +17,7 @@ export default Total = (props) => {
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={`$ ${money.desposit || 0}`}
+              defaultValue={`$${parseFloat(money.desposit || 0).toFixed(2)}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={(event) => props.onChangeTextHandler(event.nativeEvent.text, 'deposit')}
             />
@@ -26,12 +26,12 @@ export default Total = (props) => {
 
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>BALANCE DUE</Text>
-          <Text style={styles.total}>${move.balance_due || 0}</Text>
+          <Text style={styles.total}>${parseFloat(move.balance_due || 0).toFixed(2)}</Text>
         </View>
 
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>TOTAL COST</Text>
-          <Text style={styles.total}>${move.total_cost || 0}</Text>
+          <Text style={styles.total}>${parseFloat(move.total_cost || 0).toFixed(2)}</Text>
         </View>
       </View>
     </View >

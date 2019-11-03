@@ -3927,7 +3927,7 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title={"Money"}
                   icon="dollar"
-                  info={"Balance Due: $" + data.move.balance_due}
+                  info={"Balance Due: $" + parseFloat(data.move.balance_due || 0).toFixed(2)}
                   move={data.move}
                 >
                   <MoneySection

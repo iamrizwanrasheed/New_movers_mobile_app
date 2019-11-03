@@ -19,7 +19,7 @@ export default class Surcharge extends React.Component {
             <Text style={styles.title}>Surcharge</Text>
           </View>
           <Text style={styles.amount}>
-            ${(money.surcharge.surcharge || 0)}
+            ${parseFloat(money.surcharge.surcharge || 0).toFixed(2)}
           </Text>
         </View>
 
@@ -45,7 +45,7 @@ export default class Surcharge extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={`$${money.surcharge.surcharge ? money.surcharge.surcharge : 0}`}
+                defaultValue={`$${parseFloat(money.surcharge.surcharge || 0).toFixed(2)}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'surcharge_amount')}
               />

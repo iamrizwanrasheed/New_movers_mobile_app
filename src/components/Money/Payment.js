@@ -10,7 +10,7 @@ export default Payment = (props) => {
       <View style={styles.sectionContainer}>
         <Text style={styles.title}>Payment</Text>
         <Text style={styles.amount}>
-          ${money.payment || 0}
+          ${parseFloat(money.payment || 0).toFixed(2)}
         </Text>
       </View>
 
@@ -31,7 +31,7 @@ export default Payment = (props) => {
 
         <View style={{ flex: 1, width: '90%' }}>
           <Text style={styles.label}>AMOUNT RECEIVED</Text>
-          <Text style={styles.total}>${money.payment || 0}</Text>
+          <Text style={styles.total}>${parseFloat(money.payment || 0).toFixed(2)}</Text>
         </View>
       </View>
     </View >

@@ -21,8 +21,7 @@ class MoveCost extends React.Component {
             <Text style={styles.title}>Move Cost</Text>
           </View>
           <Text style={styles.amount}>
-            $
-            {money.move_cost.move_cost}
+            ${parseFloat(money.move_cost.move_cost || 0).toFixed(2)}
           </Text>
         </View>
 
@@ -49,7 +48,7 @@ class MoveCost extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={'$' + money.move_cost.hourly_rate}
+                defaultValue={'$' + parseFloat(money.move_cost.hourly_rate || 0).toFixed(2)}
                 style={styles.input}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}

@@ -14,7 +14,7 @@ export default Taxes = (props) => {
           <Text style={styles.title}>Taxes</Text>
         </View>
         <Text style={styles.amount}>
-          ${parseFloat(move.gst_hst || 0) + parseFloat(move.pst || 0)}
+          ${(parseFloat(move.gst_hst || 0) + parseFloat(move.pst || 0)).toFixed(2)}
         </Text>
       </View>
 

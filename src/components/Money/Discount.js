@@ -14,7 +14,7 @@ export const Discount = (props) => {
           <Text style={styles.title}>Discount</Text>
         </View>
         <Text style={styles.amount}>
-          -${discount}
+          -${parseFloat(discount || 0).toFixed(2)}
         </Text>
       </View>
 
@@ -42,7 +42,7 @@ export const Discount = (props) => {
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={'$' + amount}
+              defaultValue={'$' + parseFloat(amount || 0).toFixed(2)}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'amount')}
             />

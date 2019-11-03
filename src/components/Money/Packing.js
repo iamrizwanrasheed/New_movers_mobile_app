@@ -19,7 +19,7 @@ export default class Packing extends React.Component {
             <Text style={styles.title}>Shipping Supplies</Text>
           </View>
           <Text style={styles.amount}>
-            ${money.packing_supplies.total_packing}
+            ${parseFloat(money.packing_supplies.total_packing || 0).toFixed(2)}
           </Text>
         </View>
 
@@ -28,7 +28,7 @@ export default class Packing extends React.Component {
 
         {/** Description and Amount */}
         <View style={styles.sectionContainer}>
-          <View style={{flex: 2}}>
+          <View style={{ flex: 2 }}>
             <Text style={styles.label}>DESCRIPTION</Text>
             <Item regular style={styles.input}>
               <Input
@@ -40,12 +40,12 @@ export default class Packing extends React.Component {
             </Item>
           </View>
 
-          <View style={{flex: 1}}>
+          <View style={{ flex: 1 }}>
             <Text style={styles.label}>AMOUNT</Text>
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={'$' + (money.packing_supplies.other || 0)}
+                defaultValue={`$${parseFloat(money.packing_supplies.other || 0).toFixed(2)}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'packing_amount')}
               />

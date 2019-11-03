@@ -19,7 +19,7 @@ export default class OtherCost extends React.Component {
             <Text style={styles.title}>Other Cost</Text>
           </View>
           <Text style={styles.amount}>
-            ${(money.other_cost.other_cost || 0)}
+            ${parseFloat(money.other_cost.other_cost || 0).toFixed(2)}
           </Text>
         </View>
 
@@ -45,7 +45,7 @@ export default class OtherCost extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={`$${money.other_cost.other_cost ? money.other_cost.other_cost : 0}`}
+                defaultValue={`$${parseFloat(money.other_cost.other_cost || 0).toFixed(2)}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'other_cost_amount')}
               />

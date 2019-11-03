@@ -19,7 +19,7 @@ export default class Insurance extends React.Component {
             <Text style={styles.title}>Insurance</Text>
           </View>
           <Text style={styles.amount}>
-            ${money.insurance.insurance_cost}
+            ${parseFloat(money.insurance.insurance_cost || 0).toFixed(2)}
           </Text>
         </View>
 
@@ -48,7 +48,7 @@ export default class Insurance extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={'$' + (money.insurance.amount || 0)}
+                defaultValue={`$${parseFloat(money.insurance.amount || 0).toFixed(2)}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'insurance_amount')}
               />

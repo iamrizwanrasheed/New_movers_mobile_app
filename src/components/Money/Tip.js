@@ -15,7 +15,7 @@ export default Tip = (props) => {
           <Text style={styles.title}>Tip</Text>
         </View>
         <Text style={styles.amount}>
-          ${money.tip.tip_cost}
+          ${parseFloat(money.tip.tip_cost || 0).toFixed(2)}
         </Text>
       </View>
 
@@ -29,7 +29,7 @@ export default Tip = (props) => {
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={'$' + (money.tip.amount || 0)}
+              defaultValue={`$${parseFloat(money.tip.amount || 0).toFixed(2)}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'tip_amount')}
             />
