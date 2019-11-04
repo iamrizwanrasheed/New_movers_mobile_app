@@ -219,6 +219,6 @@ var styles = StyleSheet.create({
     elevation: 0
   },
   modalBtnSecondary: {
-    backgroundColor: "#eeeeee",
+    backgroundColor: "#ccc",
   },
 });
