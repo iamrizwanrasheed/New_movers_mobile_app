@@ -1,42 +1,84 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { View, Text } from 'native-base';
 
-export const Payment = props => (
-  <View
-    style={{
-      flexDirection: 'column',
-    }}
-  >
-    <View
-      style={{
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        paddingTop: 15,
-      }}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-        <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Payment</Text>
-        <Text style={{ fontSize: 13, color: 'gray', marginLeft: 5 }}>
-          Deposit: $
-        {props.money.desposit ? props.money.desposit : 0}
-          {' '}
-          &#183; Due: $
-        {props.balanceDue ? props.balanceDue : 0}
+export default Payment = (props) => {
+  const { money, payment } = props;
+  return (
+    <View>
+      {/** Header - Move cost and amount */}
+      <View style={styles.sectionContainer}>
+        <Text style={styles.title}>Payment</Text>
+        <Text style={styles.amount}>
+          ${parseFloat(money.payment || 0).toFixed(2)}
         </Text>
       </View>
-      <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
-        $
-      {props.money.payment ? props.money.payment : 0.0}
-      </Text>
-    </View>
-    {props.money.payment && props.money.payment != 0 && (
-      <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-        <Text style={{ fontSize: 13, fontWeight: 'bold' }}>{props.payment.type_payment}</Text>
-        <Text style={{ fontSize: 13 }}> payment received by </Text>
-        <Text style={{ fontSize: 13, fontWeight: 'bold' }}>{props.payment.receiver}</Text>
-      </View>
-    )}
-  </View >
-);
 
-export default Payment;
+      {/*Gray line*/}
+      <View style={styles.grayLine} />
+
+      {/** Type and Amount */}
+      <View style={styles.sectionContainer}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.label}>PAYMENT TYPE</Text>
+          <Text style={styles.total}>{payment.type_payment}</Text>
+        </View>
+
+        <View style={{ flex: 1, width: '90%' }}>
+          <Text style={styles.label}>RECEIVED BY</Text>
+          <Text style={styles.total}>{payment.receiver}</Text>
+        </View>
+
+        <View style={{ flex: 1, width: '90%' }}>
+          <Text style={styles.label}>AMOUNT RECEIVED</Text>
+          <Text style={styles.total}>${parseFloat(money.payment || 0).toFixed(2)}</Text>
+        </View>
+      </View>
+    </View >
+  )
+};
+
+var styles = StyleSheet.create({
+  sectionContainer: {
+    marginTop: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'baseline'
+  },
+  titleAndIcon: {
+    flexDirection: 'row',
+    alignItems: 'baseline'
+  },
+  title: {
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  icon: {
+    color: 'gray',
+    paddingBottom: 2
+  },
+  amount: {
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  total: {
+    marginTop: 12
+  },
+  grayLine: {
+    borderBottomColor: "gray",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 5
+  },
+  input: {
+    width: '99%',
+    height: 55,
+    borderRadius: 5,
+    backgroundColor: '#ffffff'
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: 'gray'
+  },
+})

@@ -11,20 +11,23 @@ import {
 import MoveCost from "./MoveCost";
 import Ferries from "./Ferries";
 import Tip from "./Tip";
-import Discount from "./Discount";
+import Discount1 from "./Discount1";
+import Discount2 from "./Discount2";
+import Discount3 from "./Discount3";
 import Insurance from "./Insurance";
 import Taxes from "./Taxes";
 import Payment from "./Payment";
+import Total from "./Total";
 import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
-import HoursMove from './HoursMove';
-import ButtonTimePicker from "../ButtonTimePicker";
 import Modal from "react-native-modal";
 import {
   calculateTaxes
 } from "../../../src/utils/screens/Moves/MoveDetailHelper";
+import { FontAwesome } from "@expo/vector-icons";
+
 export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
@@ -32,14 +35,12 @@ export default class MoneySection extends React.Component {
       money: props.money,
       move: props.move,
       where: props.where,
+      when: props.when,
       permissions: props.permissions,
       provinceTaxes: props.provinceTaxes,
       payment: props.payment,
       actionName: props.actionName,
       isComplete: props.isComplete,
-      totalTaxes: props.totalTaxes,
-      totalCost: props.totalCost,
-      balanceDue: props.balanceDue,
       addChargeModalVisible: false,
       paymentTypeModalVisible: false,
       packingSelected: props.move.packing_selected,
@@ -54,6 +55,7 @@ export default class MoneySection extends React.Component {
     if (
       nextProps.money != this.props.money ||
       nextProps.move != this.props.move ||
+      nextProps.when != this.props.when ||
       nextProps.permissions != this.props.permissions ||
       nextProps.payment != this.props.payment ||
       nextProps.totalCost != this.props.totalCost ||
@@ -63,11 +65,11 @@ export default class MoneySection extends React.Component {
       this.setState({
         money: nextProps.money,
         move: nextProps.move,
+        when: nextProps.when,
         permissions: nextProps.permissions,
         payment: nextProps.payment,
         actionName: nextProps.actionName,
         isComplete: nextProps.isComplete,
-        totalTaxes: nextProps.totalTaxes,
         totalCost: nextProps.totalCost,
         balanceDue: nextProps.balanceDue,
         packing_selectet: nextProps.move.packing_selected,
@@ -109,12 +111,8 @@ export default class MoneySection extends React.Component {
 
   acceptChargeModal() {
     let fieldsToUpdate = [];
-    let totalCost = parseFloat(this.state.totalCost);
-    console.log("TOTAL COST", totalCost)
-    console.log("TAXES GST_HST", this.state.move.gst_hst)
-    console.log("TAXES PST", this.state.move.pst)
-    totalCost = parseFloat(this.state.totalCost) - parseFloat(this.state.move.gst_hst) - parseFloat(this.state.move.pst)
-    console.log("TOTAL COST WITHOUT TAXES", totalCost)
+    let totalCost = parseFloat(this.state.move.total_cost);
+    totalCost = parseFloat(this.state.move.total_cost) - parseFloat(this.state.move.gst_hst) - parseFloat(this.state.move.pst)
 
     let fieldPacking = {
       fieldId: "move_record[packing_selected]",
@@ -162,18 +160,12 @@ export default class MoneySection extends React.Component {
     fieldsToUpdate.push(fieldBreaks)
 
     let totalPacking = parseFloat(this.state.money.packing_supplies.total_packing || 0)
-    console.log("TOTAL PACKING", totalPacking)
     let totalOtherCost = parseFloat(this.state.money.other_cost.other_cost || 0)
-    console.log("TOTAL OTHER COST", totalOtherCost)
     let totalSurcharge = parseFloat(this.state.money.surcharge.surcharge || 0)
-    console.log("TOTAL SURCHARGE", totalSurcharge)
     let totalTip = parseFloat(this.state.money.tip.amount || 0)
-    console.log("TOTAL TIP", totalTip)
 
     if (!this.state.packingSelected) {
-      console.log("PACKING NOT SELECTED, substract ", totalPacking)
       totalCost = totalCost - totalPacking
-      console.log("TOTAL COST ", totalCost)
       fieldsToUpdate.push({
         fieldId: `packing[${
           this.state.money.move_cost.id
@@ -189,12 +181,8 @@ export default class MoneySection extends React.Component {
       totalPacking = 0
     }
 
-    console.log("total packing", totalPacking)
-
     if (!this.state.otherCostSelected) {
-      console.log("OTHER COST NOT SELECTED, substract ", totalOtherCost)
       totalCost = totalCost - totalOtherCost
-      console.log("TOTAL COST ", totalCost)
       fieldsToUpdate.push({
         fieldId: `other_cost[${
           this.state.money.move_cost.id
@@ -204,12 +192,8 @@ export default class MoneySection extends React.Component {
       totalOtherCost = 0
     }
 
-    console.log("total other cost", totalOtherCost)
-
     if (!this.state.surchargeSelected) {
-      console.log("surcharge NOT SELECTED, substract ", totalSurcharge)
       totalCost = totalCost - totalSurcharge
-      console.log("TOTAL COST ", totalCost)
       fieldsToUpdate.push({
         fieldId: `surcharge[${
           this.state.money.move_cost.id
@@ -219,12 +203,8 @@ export default class MoneySection extends React.Component {
       totalSurcharge = 0
     }
 
-    console.log("total surcharge cost", totalSurcharge)
-
     if (!this.state.tipSelected) {
-      console.log("tip NOT SELECTED, substract ", totalTip)
       totalCost = totalCost - totalTip
-      console.log("TOTAL COST ", totalCost)
       fieldsToUpdate.push({
         fieldId: `tip[${
           this.state.money.tip.id
@@ -240,31 +220,31 @@ export default class MoneySection extends React.Component {
       totalTip = 0
     }
 
-    console.log("total tip cost", totalTip)
-
+    // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+    let stopLocationListLength = this.state.where.location_to.length;
+    let lastStopLocationProvince = stopLocationListLength > 0 ? this.state.where.location_to[stopLocationListLength - 1]['province'] : '';
     if (this.state.packingSelected) {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.state.move.pst_checked,
+        this.state.move.gst_hst_checked,
         this.state.provinceTaxes,
-        this.state.where,
-        this.state.move,
+        lastStopLocationProvince,
         totalPacking,
         totalCost - totalTip,
       )
     } else {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
+        this.state.move.pst_checked,
+        this.state.move.gst_hst_checked,
         this.state.provinceTaxes,
-        this.state.where,
-        this.state.move,
+        lastStopLocationProvince,
         0,
         totalCost - totalTip,
       )
     }
 
     totalCost = totalCost + taxCost
-    console.log("TOTAL COST WITH TAXES", totalCost)
     let balanceDue = parseFloat(this.state.move.balance_due) - parseFloat(this.state.move.total_cost) + parseFloat(totalCost)
-    console.log("NEW BALANCE DUE", balanceDue)
-
 
     let fieldTotalCost = {
       fieldId: 'move_record[total_cost]',
@@ -290,8 +270,6 @@ export default class MoneySection extends React.Component {
     fieldsToUpdate.push(fieldBalanceDue)
     fieldsToUpdate.push(fieldTaxGstHst)
     fieldsToUpdate.push(fieldTaxPst)
-
-    console.log("FIELS TO UPDATE", fieldsToUpdate)
 
     this.props.updateCostsSelected(
       this.state.move.id,
@@ -325,7 +303,7 @@ export default class MoneySection extends React.Component {
 
   renderAddChargeModal = () => (
     <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#444' }}>Add Charges</Text>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#ccc' }}>Add Charges</Text>
       <ListItem onPress={this.onChargeCheck.bind(this, "packingSelected")}>
         <CheckBox checked={this.state.packingSelected} />
         <Body>
@@ -382,128 +360,66 @@ export default class MoneySection extends React.Component {
     const {
       money,
       move,
+      when,
       payment,
       permissions,
       actionName,
       isComplete,
-      totalTaxes,
-      totalCost,
-      balanceDue,
     } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Move cost section*/}
-        {money && move && money.move_cost ? <MoveCost money={money} /> : null}
-
-        {/*Time pickers*/}
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-around",
-            margin: 5
-          }}
-        >
-          <ButtonTimePicker
-            title={"Start"}
-            type={"start"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == "sendInvoice" ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves
-                ? true
-                : false
-            }
-            is24Hour={false}
-            value={money.start_time}
-            handleActionButton={this.props.handleActionButton}
-          />
-
-          <ButtonTimePicker
-            title={"Stop"}
-            type={"stop"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == 'sendInvoice' ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves &&
-                money.start_time
-                ? true
-                : false
-            }
-            is24Hour={false}
-            value={money.stop_time}
-            handleActionButton={this.props.handleActionButton}
-          />
-
-          <ButtonTimePicker
-            title={"Break"}
-            type={"break"}
-            isEditable={
-              (actionName == "start" ||
-                actionName == "stop" ||
-                actionName == 'sendInvoice' ||
-                actionName == "submit") &&
-                permissions.can_edit_my_moves
-                ? true
-                : false
-            }
-            is24Hour={true}
-            value={money.move_cost.breaks}
-            handleActionButton={this.props.handleActionButton}
-          />
-        </View>
-
-        {/* Total hours in move cost including travel and break time */}
-        {move &&
-          money &&
-          money.move_cost.travel != '' &&
-          money.move_cost.travel != 0 ? (
-            <HoursMove
-              data={money.move_cost} />
-          ) : null}
+        {money && move && money.move_cost ? <MoveCost money={money}
+          when={when}
+          move={move}
+          isComplete={isComplete}
+          permissions={permissions}
+          handleActionButton={this.props.handleActionButton}
+          onChangeTextHandler={this.props.onChangeTextHandler}
+          actionName={actionName} /> : null}
 
         {/*Discount 1 section*/}
         {move &&
           money &&
-          move.discount_selected &&
-          money.discount.discount != "" &&
-          money.discount.discount != 0 ? (
-            <Discount
+          move.discount_selected ? (
+            <Discount1
               amount={money.discount.amount}
+              isComplete={isComplete}
+              permissions={permissions}
               notes={money.discount.notes}
               discountType={money.discount.discount_type}
               discount={money.discount.discount}
+              onChangeTextHandler={this.props.onChangeTextHandler}
             />
           ) : null}
 
         {/*Discount 2 section*/}
         {move &&
           money &&
-          move.discount2_selected &&
-          money.discount.discount2 != "" &&
-          money.discount.discount2 != 0 ? (
-            <Discount
+          move.discount2_selected ? (
+            <Discount2
               amount={money.discount.amount2}
+              isComplete={isComplete}
+              permissions={permissions}
               notes={money.discount.notes2}
               discountType={money.discount.discount_type2}
               discount={money.discount.discount2}
+              onChangeTextHandler={this.props.onChangeTextHandler}
             />
           ) : null}
 
         {/*Discount 3 section*/}
         {move &&
           money &&
-          move.discount3_selected &&
-          money.discount.discount3 != "" &&
-          money.discount.discount3 != 0 ? (
-            <Discount
+          move.discount3_selected ? (
+            <Discount3
               amount={money.discount.amount3}
+              isComplete={isComplete}
+              permissions={permissions}
               notes={money.discount.notes3}
               discountType={money.discount.discount_type3}
               discount={money.discount.discount3}
+              onChangeTextHandler={this.props.onChangeTextHandler}
             />
           ) : null}
 
@@ -511,8 +427,8 @@ export default class MoneySection extends React.Component {
         {move && money && move.packing_selected ? (
           <Packing
             money={money}
+            permissions={permissions}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -521,8 +437,8 @@ export default class MoneySection extends React.Component {
         {money && move && move.other_cost_selected ? (
           <OtherCost
             money={money}
+            permissions={permissions}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -531,8 +447,8 @@ export default class MoneySection extends React.Component {
         {move && money && move.surchage_selected ? (
           <Surcharge
             money={money}
+            permissions={permissions}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -541,8 +457,8 @@ export default class MoneySection extends React.Component {
         {move && money && move.fuel_cost_selected ? (
           <Fuel
             money={money}
+            permissions={permissions}
             isComplete={isComplete}
-            isEditable={permissions.can_edit_my_moves ? true : false}
             onChangeTextHandler={this.props.onChangeTextHandler}
           />
         ) : null}
@@ -550,62 +466,61 @@ export default class MoneySection extends React.Component {
         {/*Insurance section*/}
         {move &&
           money &&
-          move.insurance_selected &&
-          money.insurance.insurance_cost != "" &&
-          money.insurance.insurance_cost != 0 ? (
-            <Insurance money={money} />
+          move.insurance_selected ? (
+            <Insurance
+              money={money}
+              permissions={permissions}
+              isComplete={isComplete}
+              onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
         {/*Ferries section*/}
         {move &&
           money &&
-          move.ferries_selected &&
-          money.ferries.ferry_cost != "" &&
-          money.ferries.ferry_cost != 0 ? (
-            <Ferries money={money} />
+          move.ferries_selected ? (
+            <Ferries
+              money={money}
+              permissions={permissions}
+              isComplete={isComplete}
+              onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
         {/*Tip section*/}
         {move &&
           money &&
           move.tip_selected ? (
-            <Tip money={money}
+            <Tip
+              money={money}
+              permissions={permissions}
               isComplete={isComplete}
-              isEditable={permissions.can_edit_my_moves ? true : false}
               onChangeTextHandler={this.props.onChangeTextHandler} />
           ) : null}
 
         {/*Taxes section*/}
-        {move && move.taxes_selected ? <Taxes totalTaxes={totalTaxes} /> : null}
+        {move && move.taxes_selected ? 
+              <Taxes move={move} 
+                onChangeTextHandler={this.props.onChangeTextHandler} /> 
+        : null}
 
         {/*Actions*/}
         {/*Total section*/}
-        <View
-          style={{
-            borderBottomColor: "gray",
-            borderBottomWidth: 1,
-            marginTop: 20
-          }}
-        />
-
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            marginTop: 5
-          }}
-        >
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>Total</Text>
-
-          <Text style={{ fontWeight: "bold", fontSize: 13 }}>${totalCost}</Text>
-        </View>
+        {(move &&
+          money &&
+          <Total
+            move={move}
+            money={money}
+            permissions={permissions}
+            isComplete={isComplete}
+            onChangeTextHandler={this.props.onChangeTextHandler} />)}
 
         {/*Payment section*/}
         {(move &&
           money &&
-          // (move.desposit && move.desposit != "" && move.desposit != 0)) ||
-          // (move.payment && move.payment != "" && move.payment != 0) ? (
-          <Payment money={money} payment={payment} balanceDue={balanceDue} />
+          money.payment &&
+          money.payment != 0 &&
+          <Payment
+            money={money}
+            payment={payment} />
         )}
 
         {!isComplete && permissions.can_edit_my_moves && (
@@ -620,6 +535,7 @@ export default class MoneySection extends React.Component {
               style={[styles.modalBtn, styles.modalBtnSecondary]}
               onPress={this.openAddChargeModal.bind(this)}
             >
+              <FontAwesome name="plus" size={18} />
               <Text style={{ fontSize: 14, color: '#444' }}>Add Charge</Text>
             </Button>
           </View>
@@ -652,7 +568,7 @@ var styles = StyleSheet.create({
   },
   modalBtn: {
     height: 48,
-    width: 128,
+    width: 160,
     justifyContent: 'center',
     borderRadius: 200,
     marginLeft: 16,
@@ -662,7 +578,7 @@ var styles = StyleSheet.create({
   },
   modalBtnDisabled: {
     height: 48,
-    width: 128,
+    width: 160,
     justifyContent: 'center',
     borderRadius: 200,
     marginLeft: 16,
@@ -670,7 +586,7 @@ var styles = StyleSheet.create({
     backgroundColor: '#f8f8f8'
   },
   modalBtnSecondary: {
-    backgroundColor: "#eeeeee",
+    backgroundColor: "#ccc",
   },
   modal: {
     backgroundColor: "white",
