@@ -299,6 +299,9 @@ export const recalculateAllCosts = (
   let tipCost = tipSelected ? parseFloat(tipAmount || 0.0) : 0.0
   console.log(`Tip cost: ${tipCost}`)
 
+  console.log(`Stop location list: `)
+  console.log(stopLocationList)
+
   let totalCost = parseFloat(moveCost || 0.0) -
     parseFloat(discount1Cost || 0.0) -
     parseFloat(discount2Cost || 0.0) -

@@ -294,119 +294,120 @@ export default class MoveDetailScreen extends React.Component {
     let allCost;
     const { data } = this.state
     let totalTip = data && data.money && data.money.tip && data.money.tip.amount || 0
-    /** Move Cost */
-    if (type == "move_cost_type") {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+    if (this.timeout) clearTimeout(this.timeout);
+    this.timeout = setTimeout(() => {
+      /** Move Cost */
+      if (type == "move_cost_type") {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
 
-      allCost = recalculateAllCosts(
-        value,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+        allCost = recalculateAllCosts(
+          value,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][cost_type]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][cost_type]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
+
         this.props.updateMoveCostType(
           data.move.id,
           fieldsToUpdate,
@@ -423,123 +424,122 @@ export default class MoveDetailScreen extends React.Component {
           allCost['newBalanceDue'],
           timeBreak,
           timeDiffFormatted);
-      }, 1000);
-    }
+      }
 
-    if (type == "move_hourly_rate") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      if (type == "move_hourly_rate") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
 
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        value,
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          value,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][hourly_rate]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][hourly_rate]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
+
         this.props.updateMoveHourlyRate(
           data.move.id,
           fieldsToUpdate,
@@ -556,121 +556,118 @@ export default class MoveDetailScreen extends React.Component {
           allCost['newBalanceDue'],
           timeBreak,
           timeDiffFormatted);
-      }, 1000);
-    }
+      }
 
-    /** Discount */
-    if (type == 'discount_type') {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      /** Discount */
+      if (type == 'discount_type') {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        value,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          value,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount_type]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount_type]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount1Type(
           data.move.id,
           fieldsToUpdate,
@@ -685,120 +682,117 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue'])
-      }, 1000);
-    }
+      }
 
-    if (type == 'discount_type2') {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      if (type == 'discount_type2') {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        value,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          value,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount_type2]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount_type2]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount2Type(
           data.move.id,
           fieldsToUpdate,
@@ -813,120 +807,117 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue'])
-      }, 1000);
-    }
+      }
 
-    if (type == 'discount_type3') {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      if (type == 'discount_type3') {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        value,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          value,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount_type3]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount_type3]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount3Type(
           data.move.id,
           fieldsToUpdate,
@@ -941,123 +932,120 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue'])
-      }, 1000);
-    }
+      }
 
-    if (type == 'discount_amount') {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      if (type == 'discount_amount') {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        value,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          value,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][amount]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][amount]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount1Amount(
           data.move.id,
           fieldsToUpdate,
@@ -1072,123 +1060,120 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    if (type == 'discount_amount2') {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      if (type == 'discount_amount2') {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        value,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          value,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][amount2]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][amount2]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount2Amount(
           data.move.id,
           fieldsToUpdate,
@@ -1203,123 +1188,120 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    if (type == 'discount_amount3') {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      if (type == 'discount_amount3') {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        value,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          value,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][amount3]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][amount3]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount3Amount(
           data.move.id,
           fieldsToUpdate,
@@ -1334,308 +1316,293 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    if (type == 'discount_notes') {
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][notes]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: data.money.move_cost.move_cost
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: data.money.discount.discount
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: data.money.discount.discount2
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: data.money.discount.discount3
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: data.money.fuel.fuel_cost
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: data.money.insurance.insurance_cost
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: data.move.gst_hst
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: data.move.pst
-        }
-      ];
+      if (type == 'discount_notes') {
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][notes]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: data.money.move_cost.move_cost
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: data.money.discount.discount
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: data.money.discount.discount2
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: data.money.discount.discount3
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: data.money.fuel.fuel_cost
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: data.money.insurance.insurance_cost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: data.move.gst_hst
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: data.move.pst
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount1Notes(
           data.move.id,
           fieldsToUpdate,
           value,
         )
-      }, 1000);
-    }
+      }
 
-    if (type == 'discount_notes2') {
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][notes2]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: data.money.move_cost.move_cost
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: data.money.discount.discount
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: data.money.discount.discount2
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: data.money.discount.discount3
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: data.money.fuel.fuel_cost
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: data.money.insurance.insurance_cost
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: data.move.gst_hst
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: data.move.pst
-        }
-      ];
+      if (type == 'discount_notes2') {
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][notes2]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: data.money.move_cost.move_cost
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: data.money.discount.discount
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: data.money.discount.discount2
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: data.money.discount.discount3
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: data.money.fuel.fuel_cost
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: data.money.insurance.insurance_cost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: data.move.gst_hst
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: data.move.pst
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount2Notes(
           data.move.id,
           fieldsToUpdate,
           value,
         )
-      }, 1000);
-    }
+      }
 
-    if (type == 'discount_notes3') {
-      let fieldsToUpdate = [
-        {
-          fieldId: `discount[${data.money.move_cost.id}][notes3]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: data.money.move_cost.move_cost
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: data.money.discount.discount
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: data.money.discount.discount2
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: data.money.discount.discount3
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: data.money.fuel.fuel_cost
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: data.money.insurance.insurance_cost
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: data.move.gst_hst
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: data.move.pst
-        }
-      ];
+      if (type == 'discount_notes3') {
+        let fieldsToUpdate = [
+          {
+            fieldId: `discount[${data.money.move_cost.id}][notes3]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: data.money.move_cost.move_cost
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: data.money.discount.discount
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: data.money.discount.discount2
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: data.money.discount.discount3
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: data.money.fuel.fuel_cost
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: data.money.insurance.insurance_cost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: data.move.gst_hst
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: data.move.pst
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDiscount3Notes(
           data.move.id,
           fieldsToUpdate,
           value,
         )
-      }, 1000);
-    }
+      }
 
-    /** Packing */
-    if (type == "packing_description") {
-      let fieldsToUpdate = [
-        {
-          fieldId: `packing[${
-            data.money.move_cost.id
-            }][packing_details]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: data.money.move_cost.move_cost
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: data.money.discount.discount
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: data.money.discount.discount2
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: data.money.discount.discount3
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: data.money.fuel.fuel_cost
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: data.money.insurance.insurance_cost
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: data.move.gst_hst
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: data.move.pst
-        }
-      ];
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
+      /** Packing */
+      if (type == "packing_description") {
+        let fieldsToUpdate = [
+          {
+            fieldId: `packing[${
+              data.money.move_cost.id
+              }][packing_details]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: data.money.move_cost.move_cost
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: data.money.discount.discount
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: data.money.discount.discount2
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: data.money.discount.discount3
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: data.money.fuel.fuel_cost
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: data.money.insurance.insurance_cost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: data.move.gst_hst
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: data.move.pst
+          }
+        ];
         this.props.updateCharges(data.move.id, fieldsToUpdate);
-      }, 1000);
-    }
+      }
 
-    if (type == "packing_amount") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
-      console.log(`Total cost: ${data.move.total_cost} `)
-      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-      console.log(`Total cost: ${newTotalCost} `)
-      newTotalCost = newTotalCost - parseFloat(data.money.packing_supplies.total_packing) + parseFloat(value)
-      console.log(`Total cost: ${newTotalCost} `)
+      if (type == "packing_amount") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
+        console.log(`Total cost: ${data.move.total_cost} `)
+        newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+        console.log(`Total cost: ${newTotalCost} `)
+        newTotalCost = newTotalCost - parseFloat(data.money.packing_supplies.total_packing) + parseFloat(value)
+        console.log(`Total cost: ${newTotalCost} `)
 
-      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-      let stopLocationListLength = data.where.location_to.length;
-      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.province_taxes,
-        lastStopLocationProvince,
-        parseFloat(value || 0),
-        newTotalCost - totalTip
-      )
+        // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+        let stopLocationListLength = data.where.location_to.length;
+        let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
+        var { taxCost, pstTax, hstTax } = calculateTaxes(
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.province_taxes,
+          lastStopLocationProvince,
+          parseFloat(value || 0),
+          newTotalCost - totalTip
+        )
 
-      console.log(`Taxes cost: ${taxCost}, ${pstTax}, ${hstTax} `);
-      totalCostWithTaxes = newTotalCost + taxCost;
-      console.log(`Total cost: ${newTotalCost} `)
-      console.log(`Balance due: ${data.move.balance_due}`)
-      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes);
-      console.log(`Balance due: ${newBalanceDue} `)
-      let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
-          value: data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
-          value: data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
-          value: data.money.move_cost.breaks,
-        },
-        {
-          fieldId: `packing[${data.money.move_cost.id}][other]`,
-          value: value
-        },
-        {
-          fieldId: `packing[${
-            data.money.move_cost.id
-            }][total_packing]`,
-          value: value
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        }
-      ];
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
+        console.log(`Taxes cost: ${taxCost}, ${pstTax}, ${hstTax} `);
+        totalCostWithTaxes = newTotalCost + taxCost;
+        console.log(`Total cost: ${newTotalCost} `)
+        console.log(`Balance due: ${data.move.balance_due}`)
+        newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes);
+        console.log(`Balance due: ${newBalanceDue} `)
+        let fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+            value: data.money.start_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+            value: data.money.stop_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+            value: data.money.move_cost.breaks,
+          },
+          {
+            fieldId: `packing[${data.money.move_cost.id}][other]`,
+            value: value
+          },
+          {
+            fieldId: `packing[${
+              data.money.move_cost.id
+              }][total_packing]`,
+            value: value
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: newBalanceDue
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          }
+        ];
         this.props.updatePackingAmount(
           data.move.id,
           fieldsToUpdate,
@@ -1645,128 +1612,122 @@ export default class MoveDetailScreen extends React.Component {
           pstTax,
           hstTax
         );
-      }, 1000);
-    }
+      }
 
-    /** Other Cost */
-    if (type == "other_cost_description") {
-      let fieldsToUpdate = [
-        {
-          fieldId: `other_cost[${
-            data.money.move_cost.id
-            }][description]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: data.money.move_cost.move_cost
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: data.money.discount.discount
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: data.money.discount.discount2
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: data.money.discount.discount3
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: data.money.fuel.fuel_cost
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: data.money.insurance.insurance_cost
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: data.move.gst_hst
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: data.move.pst
-        }
-      ];
+      /** Other Cost */
+      if (type == "other_cost_description") {
+        let fieldsToUpdate = [
+          {
+            fieldId: `other_cost[${
+              data.money.move_cost.id
+              }][description]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: data.money.move_cost.move_cost
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: data.money.discount.discount
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: data.money.discount.discount2
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: data.money.discount.discount3
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: data.money.fuel.fuel_cost
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: data.money.insurance.insurance_cost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: data.move.gst_hst
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: data.move.pst
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      // Update charges with mounted fieldsToUpdate Form
-      // setTimeout required to fix iOS issue
-      this.timeout = setTimeout(() => {
+        // Update charges with mounted fieldsToUpdate Form
+        // setTimeout required to fix iOS issue
         this.props.updateCharges(data.move.id, fieldsToUpdate);
-      }, 1000);
-    }
+      }
 
-    if (type == "other_cost_amount") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
-      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-      newTotalCost = newTotalCost - parseFloat(data.money.other_cost.other_cost || 0) + parseFloat(value)
+      if (type == "other_cost_amount") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
+        newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+        newTotalCost = newTotalCost - parseFloat(data.money.other_cost.other_cost || 0) + parseFloat(value)
 
-      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-      let stopLocationListLength = data.where.location_to.length;
-      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.province_taxes,
-        lastStopLocationProvince,
-        data.money.packing_supplies.total_packing,
-        newTotalCost - totalTip
-      )
+        // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+        let stopLocationListLength = data.where.location_to.length;
+        let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
+        var { taxCost, pstTax, hstTax } = calculateTaxes(
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.province_taxes,
+          lastStopLocationProvince,
+          data.money.packing_supplies.total_packing,
+          newTotalCost - totalTip
+        )
 
-      totalCostWithTaxes = newTotalCost + taxCost
-      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
+        totalCostWithTaxes = newTotalCost + taxCost
+        newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
-          value: data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
-          value: data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
-          value: data.money.move_cost.breaks,
-        },
-        {
-          fieldId: `other_cost[${
-            data.money.move_cost.id
-            }][other_cost]`,
-          value: value
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+            value: data.money.start_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+            value: data.money.stop_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+            value: data.money.move_cost.breaks,
+          },
+          {
+            fieldId: `other_cost[${
+              data.money.move_cost.id
+              }][other_cost]`,
+            value: value
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: newBalanceDue
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateOtherCostAmount(
           data.move.id,
           fieldsToUpdate,
@@ -1776,126 +1737,120 @@ export default class MoveDetailScreen extends React.Component {
           pstTax,
           hstTax
         );
-      }, 1000);
-    }
+      }
 
-    /** Surcharge */
-    if (type == "surcharge_description") {
-      let fieldsToUpdate = [
-        {
-          fieldId: `surcharge[${
-            data.money.move_cost.id
-            }][description]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: data.money.move_cost.move_cost
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: data.money.discount.discount
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: data.money.discount.discount2
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: data.money.discount.discount3
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: data.money.fuel.fuel_cost
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: data.money.insurance.insurance_cost
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: data.move.balance_due
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: data.move.gst_hst
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: data.move.pst
-        }
-      ];
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
+      /** Surcharge */
+      if (type == "surcharge_description") {
+        let fieldsToUpdate = [
+          {
+            fieldId: `surcharge[${
+              data.money.move_cost.id
+              }][description]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: data.money.move_cost.move_cost
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: data.money.discount.discount
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: data.money.discount.discount2
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: data.money.discount.discount3
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: data.money.fuel.fuel_cost
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: data.money.insurance.insurance_cost
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: data.move.balance_due
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: data.move.gst_hst
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: data.move.pst
+          }
+        ];
         this.props.updateCharges(data.move.id, fieldsToUpdate);
-      }, 1000);
-    }
+      }
 
-    if (type == "surcharge_amount") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      if (type == "surcharge_amount") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-      newTotalCost = newTotalCost - parseFloat(data.money.surcharge.surcharge || 0) + parseFloat(value)
+        newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+        newTotalCost = newTotalCost - parseFloat(data.money.surcharge.surcharge || 0) + parseFloat(value)
 
-      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-      let stopLocationListLength = data.where.location_to.length;
-      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.province_taxes,
-        lastStopLocationProvince,
-        data.money.packing_supplies.total_packing,
-        newTotalCost - totalTip
-      )
+        // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+        let stopLocationListLength = data.where.location_to.length;
+        let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
+        var { taxCost, pstTax, hstTax } = calculateTaxes(
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.province_taxes,
+          lastStopLocationProvince,
+          data.money.packing_supplies.total_packing,
+          newTotalCost - totalTip
+        )
 
-      totalCostWithTaxes = newTotalCost + taxCost
-      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
+        totalCostWithTaxes = newTotalCost + taxCost
+        newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
-          value: data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
-          value: data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
-          value: data.money.move_cost.breaks,
-        },
-        {
-          fieldId: `surcharge[${
-            data.money.move_cost.id
-            }][surcharge]`,
-          value: value
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+            value: data.money.start_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+            value: data.money.stop_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+            value: data.money.move_cost.breaks,
+          },
+          {
+            fieldId: `surcharge[${
+              data.money.move_cost.id
+              }][surcharge]`,
+            value: value
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: newBalanceDue
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateSurchargeCostAmount(
           data.move.id,
           fieldsToUpdate,
@@ -1905,121 +1860,118 @@ export default class MoveDetailScreen extends React.Component {
           pstTax,
           hstTax
         );
-      }, 1000);
-    }
+      }
 
-    /** Fuel type*/
-    if (type == "fuel_type") {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      /** Fuel type*/
+      if (type == "fuel_type") {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        value,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          value,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_type]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_type]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateFuelType(
           data.move.id,
           fieldsToUpdate,
@@ -2034,124 +1986,121 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    /** Fuel amount*/
-    if (type == "fuel_amount") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      /** Fuel amount*/
+      if (type == "fuel_amount") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        value,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          value,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][amount]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][amount]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateFuelAmount(
           data.move.id,
           fieldsToUpdate,
@@ -2166,123 +2115,120 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    /** Fuel type*/
-    if (type == "fuel_kilometers") {
-      value = value.replace("km", "");
-      value = value ? value : 0;
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      /** Fuel type*/
+      if (type == "fuel_kilometers") {
+        value = value.replace("km", "");
+        value = value ? value : 0;
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        value,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          value,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][kilometers]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][kilometers]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateFuelKilometers(
           data.move.id,
           fieldsToUpdate,
@@ -2297,121 +2243,118 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    /** Insurance type*/
-    if (type == "insurance_type") {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      /** Insurance type*/
+      if (type == "insurance_type") {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        value,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          value,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_type]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_type]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateInsuranceType(
           data.move.id,
           fieldsToUpdate,
@@ -2426,124 +2369,121 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    /** Insurance amount*/
-    if (type == "insurance_amount") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      /** Insurance amount*/
+      if (type == "insurance_amount") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        value,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          value,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][amount]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][amount]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateInsuranceAmount(
           data.move.id,
           fieldsToUpdate,
@@ -2558,121 +2498,118 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    /** Insurance valuation*/
-    if (type == "insurance_valuation") {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      /** Insurance valuation*/
+      if (type == "insurance_valuation") {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        value,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          value,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][valuation]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][valuation]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateInsuranceValuation(
           data.move.id,
           fieldsToUpdate,
@@ -2687,71 +2624,68 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    /** Ferry amount*/
-    if (type == "ferry_amount") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      /** Ferry amount*/
+      if (type == "ferry_amount") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-      newTotalCost = newTotalCost - parseFloat(data.money.ferries.amount || 0) + parseFloat(value)
-      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-      let stopLocationListLength = data.where.location_to.length;
-      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.province_taxes,
-        lastStopLocationProvince,
-        data.money.packing_supplies.total_packing || 0,
-        newTotalCost - totalTip,
-      )
+        newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+        newTotalCost = newTotalCost - parseFloat(data.money.ferries.amount || 0) + parseFloat(value)
+        // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+        let stopLocationListLength = data.where.location_to.length;
+        let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
+        var { taxCost, pstTax, hstTax } = calculateTaxes(
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.province_taxes,
+          lastStopLocationProvince,
+          data.money.packing_supplies.total_packing || 0,
+          newTotalCost - totalTip,
+        )
 
-      totalCostWithTaxes = newTotalCost + taxCost
-      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
-      let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
-          value: data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
-          value: data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
-          value: data.money.move_cost.breaks,
-        },
-        {
-          fieldId: `ferry[${data.money.ferries.id}][amount]`,
-          value,
-        },
-        {
-          fieldId: `ferry[${data.money.ferries.id}][ferry_cost]`,
-          value
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        }
-      ];
+        totalCostWithTaxes = newTotalCost + taxCost
+        newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
+        let fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+            value: data.money.start_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+            value: data.money.stop_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+            value: data.money.move_cost.breaks,
+          },
+          {
+            fieldId: `ferry[${data.money.ferries.id}][amount]`,
+            value,
+          },
+          {
+            fieldId: `ferry[${data.money.ferries.id}][ferry_cost]`,
+            value
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: newBalanceDue
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateFerryCostAmount(
           data.move.id,
           fieldsToUpdate,
@@ -2761,70 +2695,67 @@ export default class MoveDetailScreen extends React.Component {
           pstTax,
           hstTax
         );
-      }, 1000);
-    }
+      }
 
-    /** Tip */
-    if (type == "tip_amount") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
+      /** Tip */
+      if (type == "tip_amount") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
 
-      newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-      newTotalCost = newTotalCost - parseFloat(data.money.tip.amount || 0) + parseFloat(value)
-      // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-      let stopLocationListLength = data.where.location_to.length;
-      let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.province_taxes,
-        lastStopLocationProvince,
-        data.money.packing_supplies.total_packing || 0,
-        newTotalCost - value,
-      )
-      totalCostWithTaxes = newTotalCost + taxCost
-      newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
-      let fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
-          value: data.money.start_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
-          value: data.money.stop_time,
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
-          value: data.money.move_cost.breaks,
-        },
-        {
-          fieldId: `tip[${data.money.tip.id}][amount]`,
-          value,
-        },
-        {
-          fieldId: `tip[${data.money.tip.id}][tip_cost]`,
-          value
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        }
-      ];
+        newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+        newTotalCost = newTotalCost - parseFloat(data.money.tip.amount || 0) + parseFloat(value)
+        // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+        let stopLocationListLength = data.where.location_to.length;
+        let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
+        var { taxCost, pstTax, hstTax } = calculateTaxes(
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.province_taxes,
+          lastStopLocationProvince,
+          data.money.packing_supplies.total_packing || 0,
+          newTotalCost - value,
+        )
+        totalCostWithTaxes = newTotalCost + taxCost
+        newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
+        let fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+            value: data.money.start_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+            value: data.money.stop_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+            value: data.money.move_cost.breaks,
+          },
+          {
+            fieldId: `tip[${data.money.tip.id}][amount]`,
+            value,
+          },
+          {
+            fieldId: `tip[${data.money.tip.id}][tip_cost]`,
+            value
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: newBalanceDue
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateTipCostAmount(
           data.move.id,
           fieldsToUpdate,
@@ -2834,123 +2765,120 @@ export default class MoveDetailScreen extends React.Component {
           pstTax,
           hstTax
         );
-      }, 1000);
-    }
+      }
 
-    /** Insurance valuation*/
-    if (type == "deposit") {
-      value = value.replace("$", "");
-      value = value ? value : 0;
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      /** Insurance valuation*/
+      if (type == "deposit") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        value,
-        data.money.payment,
+          value,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `move_record[deposit]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `move_record[deposit]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateDeposit(
           data.move.id,
           fieldsToUpdate,
@@ -2965,121 +2893,118 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    /** Tax gst checked*/
-    if (type == "tax_gst_checked") {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      /** Tax gst checked*/
+      if (type == "tax_gst_checked") {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        data.move.pst_checked,
-        value,
-        data.where.location_to
-      );
+          data.province_taxes,
+          data.move.pst_checked,
+          value,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `move_record[gst_hst_checked]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `move_record[gst_hst_checked]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updateGstTaxChecked(
           data.move.id,
           fieldsToUpdate,
@@ -3094,121 +3019,118 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
 
-    /** Tax gst checked*/
-    if (type == "tax_pst_checked") {
-      timeStart = data.money.start_time;
-      timeBreak = data.money.move_cost.breaks
-      timeStop = data.money.stop_time;
-      timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-      timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
-      timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-      allCost = recalculateAllCosts(
-        data.money.move_cost.cost_type,
-        timeStop,
-        timeBreak,
-        data.money.move_cost.travel,
-        timeDiffDecimal,
-        data.when.details.estimation_time,
-        data.money.move_cost.hourly_rate,
+      /** Tax gst checked*/
+      if (type == "tax_pst_checked") {
+        timeStart = data.money.start_time;
+        timeBreak = data.money.move_cost.breaks
+        timeStop = data.money.stop_time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+        timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          timeBreak,
+          data.money.move_cost.travel,
+          timeDiffDecimal,
+          data.when.details.estimation_time,
+          data.money.move_cost.hourly_rate,
 
-        data.move.discount_selected,
-        data.money.discount.amount,
-        data.money.discount.discount_type,
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
 
-        data.move.discount2_selected,
-        data.money.discount.amount2,
-        data.money.discount.discount_type2,
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
 
-        data.move.discount3_selected,
-        data.money.discount.amount3,
-        data.money.discount.discount_type3,
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
 
-        data.move.fuel_cost_selected,
-        data.money.fuel.amount,
-        data.money.fuel.fuel_type,
-        data.money.fuel.kilometers,
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
 
-        data.move.insurance_selected,
-        data.money.insurance.insurance_type,
-        data.money.insurance.amount,
-        data.money.insurance.valuation,
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
 
-        data.move.packing_selected,
-        data.money.packing_supplies.total_packing,
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
 
-        data.move.other_cost_selected,
-        data.money.other_cost.other_cost,
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
 
-        data.move.surchage_selected,
-        data.money.surcharge.surcharge,
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
 
-        data.move.ferries_selected,
-        data.money.ferries.amount,
+          data.move.ferries_selected,
+          data.money.ferries.amount,
 
-        data.move.tip_selected,
-        data.money.tip.tip_cost,
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
 
-        data.money.desposit,
-        data.money.payment,
+          data.money.desposit,
+          data.money.payment,
 
-        data.province_taxes,
-        value,
-        data.move.gst_hst_checked,
-        data.where.location_to
-      );
+          data.province_taxes,
+          value,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
 
-      let fieldsToUpdate = [
-        {
-          fieldId: `move_record[pst_checked]`,
-          value: value
-        },
-        {
-          fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-          value: allCost["newMoveCost"]
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount]`,
-          value: allCost['newDiscount1Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-          value: allCost['newDiscount2Cost']
-        },
-        {
-          fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-          value: allCost['newDiscount3Cost']
-        },
-        {
-          fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-          value: allCost['newFuelCost']
-        },
-        {
-          fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-          value: allCost['newInsuranceCost']
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: allCost['newBalanceDue']
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: allCost['newTotalCost']
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: allCost['hstTax']
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: allCost['pstTax']
-        }
-      ];
+        let fieldsToUpdate = [
+          {
+            fieldId: `move_record[pst_checked]`,
+            value: value
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
+            value: allCost["newMoveCost"]
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount]`,
+            value: allCost['newDiscount1Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+            value: allCost['newDiscount2Cost']
+          },
+          {
+            fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+            value: allCost['newDiscount3Cost']
+          },
+          {
+            fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+            value: allCost['newFuelCost']
+          },
+          {
+            fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+            value: allCost['newInsuranceCost']
+          },
+          {
+            fieldId: `move_record[balance_due]`,
+            value: allCost['newBalanceDue']
+          },
+          {
+            fieldId: `move_record[total_cost]`,
+            value: allCost['newTotalCost']
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: allCost['hstTax']
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: allCost['pstTax']
+          }
+        ];
 
-      if (this.timeout) clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
         this.props.updatePstTaxChecked(
           data.move.id,
           fieldsToUpdate,
@@ -3223,8 +3145,8 @@ export default class MoveDetailScreen extends React.Component {
           allCost['hstTax'],
           allCost['pstTax'],
           allCost['newBalanceDue']);
-      }, 1000);
-    }
+      }
+    }, 1500);
   }
 
   /**
