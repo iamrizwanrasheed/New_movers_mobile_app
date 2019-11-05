@@ -160,7 +160,7 @@ export default class StatementTable extends React.Component {
             <View style={styles.dataSubContainer}>
                 <View style={styles.dataTopView}>
                     <View style={{ flex: 1, marginRight: 15 }}>
-                        {(item.share_type === "To Company" || item.share_type === "From Company") ?
+                        {(item.share_type === "To Company" || item.share_type === "From Company" || item.share_type === "Previous Balance") ?
                             <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
                                 {item.share_type || ''}
                             </Text>
@@ -168,11 +168,11 @@ export default class StatementTable extends React.Component {
                             <Text style={[styles.greyText, { paddingLeft: 0, fontWeight: 'bold' }]} numberOfLines={1}>
                                 {
                                     item.move_contract_name.replace(/(<([^>]+)>)/gi, '')
-                                    || 'Name'}
+                                    || ''}
                             </Text>
                         }
                         <Text style={[styles.greyText, { paddingLeft: 0, fontSize: 13 }]} numberOfLines={1}>
-                            {item.date || 'Date'}
+                            {item.date || ''}
                         </Text>
                     </View>
                     <View style={{ flex: 3, flexDirection: 'row', paddingLeft: 3, justifyContent: 'space-around' }}>
