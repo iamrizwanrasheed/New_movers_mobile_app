@@ -333,12 +333,6 @@ export const recalculateAllCosts = (
  * @param {*} totalCost 
  */
 export const calculateTaxes = (pstChecked, gstHstChecked, taxes, whereProvince, totalPacking, totalCost) => {
-  console.log(`pstChecked: ${pstChecked}`);
-  console.log(`gstHstChecked: ${gstHstChecked}`);
-  console.log(taxes);
-  console.log(whereProvince);
-  console.log(`Total packing: ${totalPacking}`);
-  console.log(`Total cost: ${totalCost}`);
   let taxCost = 0.0;
   let gstTaxAmount = 0.0;
   let pstTaxAmount = 0.0;
@@ -347,20 +341,16 @@ export const calculateTaxes = (pstChecked, gstHstChecked, taxes, whereProvince, 
     if (whereProvince === province.description) {
       const gstHstPercent = province.gst_hst_percent ? province.gst_hst_percent : 0;
       const pstPercent = province.pst_percent ? province.pst_percent : 0;
-      console.log("true")
       if (gstHstChecked) {
         gstTaxAmount = ((totalCost * gstHstPercent) / 100);
-        console.log(`GstTaxAmount: ${gstTaxAmount}`)
       }
 
       if (pstChecked) {
         totalPacking = (totalPacking || 0);
         pstTaxAmount = ((totalPacking * pstPercent) / 100);
-        console.log(`PstTaxAmount: ${pstTaxAmount}`)
       }
 
       taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0)
-      console.log(`Tax Cost: ${taxCost}`)
     }
   });
   return {

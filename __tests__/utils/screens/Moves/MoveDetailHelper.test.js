@@ -7,6 +7,8 @@ import {
   calculateDiscount,
   calculateFuelCost,
   getTotalHours,
+  calculateTaxes,
+  recalculateAllCosts,
 } from "../../../../src/utils/screens/Moves/MoveDetailHelper";
 
 describe("calculateMoveCost", () => {
@@ -263,22 +265,211 @@ describe("Get total hours, if not timestop, estimation time + travel", () => {
 
 describe("calculateTaxes", () => {
   test("pstChecked", () => {
-
+    var data = {
+      pstChecked: true,
+      gstHstChecked: true,
+      taxes: [
+        {
+          description: "cde",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      whereProvince: "cde",
+      totalPacking: 150,
+      totalCost: 500
+    }
+    var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
+    expect(result['taxCost']).toBe(40);
+    expect(result['hstTax']).toBe(25);
+    expect(result['pstTax']).toBe(15);
   });
 
   test("pstNotChecked", () => {
-
+    var data = {
+      pstChecked: false,
+      gstHstChecked: true,
+      taxes: [
+        {
+          description: "cde",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      whereProvince: "cde",
+      totalPacking: 150,
+      totalCost: 500
+    }
+    var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
+    expect(result['taxCost']).toBe(25);
+    expect(result['hstTax']).toBe(25);
+    expect(result['pstTax']).toBe(0);
   });
 
-  test("gstHstChecked", () => {
-
+  test("gstHstpstNotChecked", () => {
+    var data = {
+      pstChecked: false,
+      gstHstChecked: false,
+      taxes: [
+        {
+          description: "cde",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      whereProvince: "cde",
+      totalPacking: 150,
+      totalCost: 500
+    }
+    var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
+    expect(result['taxCost']).toBe(0);
+    expect(result['hstTax']).toBe(0);
+    expect(result['pstTax']).toBe(0);
   });
 
-  test("gstHstNotChecked", () => {
-
+  test("no country match", () => {
+    var data = {
+      pstChecked: false,
+      gstHstChecked: false,
+      taxes: [
+        {
+          description: "enc",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      whereProvince: "cde",
+      totalPacking: 150,
+      totalCost: 500
+    }
+    var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
+    expect(result['taxCost']).toBe(0);
+    expect(result['hstTax']).toBe(0);
+    expect(result['pstTax']).toBe(0);
   });
 });
 
 describe("recalculateAllCosts", () => {
+  test("With stop time", () => {
+    var data = {
+      moveCostType: "Flat",
+      timeStop: "13:55",
+      timeBreak: "01:00",
+      travel: "03:00",
+      timeDiff: 5,
+      estimationTime: "10:00",
+      moveCostHourlyRate: "100.50",
+      discount1Selected: false,
+      discount1Amount: 150.55,
+      discount1Type: "Fixed",
+      discount2Selected: false,
+      discount2Amount: 150,
+      discount2Type: "Hourly",
+      discount3Selected: true,
+      discount3Amount: 100,
+      discount3Type: "Percent",
+      fuelSelected: false,
+      fuelAmount: null,
+      fuelType: null,
+      fuelKilometers: null,
+      insuranceSelected: false,
+      insuranceType: null,
+      insuranceAmount: null,
+      insuranceValuation: null,
+      packingSuppliesSelected: true,
+      packingSuppliesAmount: 150,
+      otherCostSelected: false,
+      otherCostAmount: null,
+      surchargeSelected: false,
+      surchargeAmount: null,
+      ferriesSelected: false,
+      ferriesAmount: null,
+      tipSelected: true,
+      tipAmount: 150,
+      deposit: 100,
+      payment: 100,
+      taxes: [
+        {
+          description: "enc",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      pstChecked: false,
+      gstHstChecked: false,
+      stopLocationList: [
+        {
+          'province': "cde"
+        }
+      ],
+    }
 
+    var result = recalculateAllCosts(
+      data.moveCostType,
+      data.timeStop,
+      data.timeBreak,
+      data.travel,
+      data.timeDiff,
+      data.estimationTime,
+      data.moveCostHourlyRate,
+      data.discount1Selected,
+      data.discount1Amount,
+      data.discount1Type,
+      data.discount2Selected,
+      data.discount2Amount,
+      data.discount2Type,
+      data.discount3Selected,
+      data.discount3Amount,
+      data.discount3Type,
+      data.fuelSelected,
+      data.fuelAmount,
+      data.fuelType,
+      data.fuelKilometers,
+      data.insuranceSelected,
+      data.insuranceType,
+      data.insuranceAmount,
+      data.insuranceValuation,
+      data.packingSuppliesSelected,
+      data.packingSuppliesAmount,
+      data.otherCostSelected,
+      data.otherCostAmount,
+      data.surchargeSelected,
+      data.surchargeAmount,
+      data.ferriesSelected,
+      data.ferriesAmount,
+      data.tipSelected,
+      data.tipAmount,
+      data.deposit,
+      data.payment,
+      data.taxes,
+      data.pstChecked,
+      data.gstHstChecked,
+      data.stopLocationList
+    )
+    expect(result["newTotalCost"]).toBe(300);
+  });
+
+  test("Without stop time", () => {
+
+  });
 });
