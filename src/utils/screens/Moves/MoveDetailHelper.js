@@ -14,7 +14,7 @@ import { Toast } from "native-base";
  * 
  * @returns {number} - The total move cost in decimal
  */
-const calculateMoveCost = (
+export const calculateMoveCost = (
   moveCostType,
   hourlyRate,
   startStopDiffTime,
@@ -23,16 +23,16 @@ const calculateMoveCost = (
   timeStop,
   estimationTime,
 ) => {
-  const breakTimeHours = breakTime.split(':')[0];
-  const breakTimeMinutes = (breakTime.split(':')[1] * 100) / 60;
+  const breakTimeHours = breakTime ? breakTime.split(':')[0] : 0;
+  const breakTimeMinutes = breakTime ? (breakTime.split(':')[1] * 100) / 60 : 0;
   breakTime = parseFloat(`${breakTimeHours}.${breakTimeMinutes}`);
 
-  const travelTimeHours = travelTime.split(':')[0];
-  const travelTimeMinutes = (travelTime.split(':')[1] * 100) / 60;
+  const travelTimeHours = travelTime ? travelTime.split(':')[0] : 0;
+  const travelTimeMinutes = travelTime ? (travelTime.split(':')[1] * 100) / 60 : 0;
   travelTime = parseFloat(`${travelTimeHours}.${travelTimeMinutes}`);
 
-  const estimationTimeHours = estimationTime.split(':')[0];
-  const estimationTimeMinutes = (estimationTime.split(':')[1] * 100) / 60;
+  const estimationTimeHours = estimationTime ? estimationTime.split(':')[0] : 0;
+  const estimationTimeMinutes = estimationTime ? (estimationTime.split(':')[1] * 100) / 60 : 0;
   estimationTime = parseFloat(`${estimationTimeHours}.${estimationTimeMinutes}`);
 
   let moveCost = 0.0;
@@ -145,7 +145,7 @@ export const getTotalHours = (breakTime, travelTime, estimationTime, timeDiff, t
   const estimationTimeMinutes = (estimationTime.split(':')[1] * 100) / 60;
   estimationTime = parseFloat(`${estimationTimeHours}.${estimationTimeMinutes}`);
 
-  totalHours = timeStop ? (timeDiff - breakTime + travelTime) : (estimationTime + travelTime);
+  let totalHours = timeStop ? (timeDiff - breakTime + travelTime) : (estimationTime + travelTime);
   if (totalHours < 0.0) {
     Toast.show({
       text: "The total hours is negative.",
@@ -169,26 +169,6 @@ export const isGreaterThan24Hours = (moveTime) => {
     return 'for over 24 hours';
   }
   return '';
-};
-
-/**
- * Return total cost calculation
- */
-export const getTotalCost = (newTotalCost, oldMoveCost, newMoveCost) => {
-  newTotalCost = newTotalCost
-    - parseFloat(oldMoveCost || 0)
-    + parseFloat(newMoveCost || 0);
-  return newTotalCost;
-};
-
-/**
- * Return balance cost calculation
- */
-export const getBalanceDue = (balanceDue, oldTotalCost, newTotalCost) => {
-  newBalanceDue = parseFloat(balanceDue || 0)
-    - parseFloat(oldTotalCost || 0)
-    + parseFloat(newTotalCost || 0);
-  return newBalanceDue;
 };
 
 /**
@@ -343,85 +323,6 @@ export const recalculateAllCosts = (
     'pstTax': taxesCost['pstTax'],
     'newBalanceDue': balanceDue,
   }
-};
-
-export const calculateTotalCost = (money, move) => {
-  let totalCost = 0;
-  if (money.move_cost && money.move_cost != '') {
-    totalCost += parseFloat(money.move_cost.move_cost || 0);
-  }
-  if (move.discount_selected) {
-    totalCost -= parseFloat(
-      money.discount.discount && money.discount.discount != ''
-        ? money.discount.discount
-        : 0,
-    );
-  }
-  if (move.discount2_selected) {
-    totalCost -= parseFloat(
-      money.discount.discount2 && money.discount.discount2 != ''
-        ? money.discount.discount2
-        : 0,
-    );
-  }
-  if (move.discount3_selected) {
-    totalCost -= parseFloat(
-      money.discount.discount3 && money.discount.discount3 != ''
-        ? money.discount.discount3
-        : 0,
-    );
-  }
-  if (
-    move.packing_selected
-    && money.packing_supplies.total_packing
-    && money.packing_supplies.total_packing != ''
-  ) {
-    totalCost += parseFloat(money.packing_supplies.total_packing);
-  }
-  if (
-    move.other_cost_selected
-    && money.other_cost.other_cost
-    && money.other_cost.other_cost != ''
-  ) {
-    totalCost += parseFloat(money.other_cost.other_cost);
-  }
-  if (
-    move.surchage_selected
-    && money.surcharge.surcharge
-    && money.surcharge.surcharge != ''
-  ) {
-    totalCost += parseFloat(money.surcharge.surcharge);
-  }
-  if (
-    move.tip_selected
-    && money.tip.amount
-    && money.tip.amount != ''
-  ) {
-    totalCost += parseFloat(money.tip.amount);
-  }
-  if (
-    move.fuel_cost_selected
-    && money.fuel.fuel_cost
-    && money.fuel.fuel_cost != ''
-  ) {
-    totalCost += parseFloat(money.fuel.fuel_cost);
-  }
-
-  if (
-    move.insurance_selected
-    && money.insurance.insurance_cost
-    && money.insurance.insurance_cost != ''
-  ) {
-    totalCost += parseFloat(money.insurance.insurance_cost);
-  }
-  if (
-    move.ferries_selected
-    && money.ferries.ferry_cost
-    && money.ferries.ferry_cost != ''
-  ) {
-    totalCost += parseFloat(money.ferries.ferry_cost);
-  }
-  return totalCost;
 };
 
 /**

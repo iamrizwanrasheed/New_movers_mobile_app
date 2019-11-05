@@ -1,7 +1,7 @@
 import React from "react";
 import { FontAwesome } from "@expo/vector-icons";
 import { getTimeDiff, tConv24 } from "../../utils/helperFunction";
-import { calculateTaxes, calculateTotalCost } from "../../utils/screens/Moves/MoveDetailHelper";
+import { calculateTaxes } from "../../utils/screens/Moves/MoveDetailHelper";
 import { getFormattedDate } from "../../utils/helperFunction";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
