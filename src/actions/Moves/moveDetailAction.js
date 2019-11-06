@@ -2024,35 +2024,6 @@ export const updateFerryCostAmount = (
   });
 };
 
-
-export const updatePaymentType = (moveId, moveCostId, value) => (dispatch) => {
-  dispatch(updateData('MOVEDETAIL'));
-  AsyncStorage.getItem('access_token', (err, token) => {
-    AsyncStorage.getItem('company', (err, company) => {
-      console.log('token from costhourly start', token);
-      const fieldsToUpdate = [
-        {
-          fieldId: `payment[${moveCostId}][type_payment]`,
-          value,
-        },
-      ];
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
-        .then((response) => {
-          console.log('setPaymentType', response);
-          if (response.status == 'ok') {
-            dispatch(setPaymentTypeDataSuccess('MOVEDETAIL'));
-          } else {
-            dispatch(updateDataError('MOVEDETAIL', response.error));
-          }
-        })
-        .catch((err) => {
-          console.log(err);
-          dispatch(updateDataFailure('MOVEDETAIL'));
-        });
-    });
-  });
-};
-
 export const updatePaymentAmount = (moveId, moveCostId, payment, newBalanceDue, receiverSelected, paymentTypeSelected) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {

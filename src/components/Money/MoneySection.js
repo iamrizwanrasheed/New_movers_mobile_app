@@ -32,73 +32,12 @@ export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      money: props.money,
-      move: props.move,
-      where: props.where,
-      when: props.when,
-      permissions: props.permissions,
-      provinceTaxes: props.provinceTaxes,
-      payment: props.payment,
-      actionName: props.actionName,
-      isComplete: props.isComplete,
       addChargeModalVisible: false,
-      paymentTypeModalVisible: false,
       packingSelected: props.move.packing_selected,
       otherCostSelected: props.move.other_cost_selected,
       surchargeSelected: props.move.surchage_selected,
       tipSelected: props.move.tip_selected,
-      paymentType: props.payment.type_payment
     };
-  }
-
-  componentWillReceiveProps(nextProps) {
-    if (
-      nextProps.money != this.props.money ||
-      nextProps.move != this.props.move ||
-      nextProps.when != this.props.when ||
-      nextProps.permissions != this.props.permissions ||
-      nextProps.payment != this.props.payment ||
-      nextProps.totalCost != this.props.totalCost ||
-      nextProps.isComplete != this.props.isComplete ||
-      nextProps.actionName != this.props.actionName
-    ) {
-      this.setState({
-        money: nextProps.money,
-        move: nextProps.move,
-        when: nextProps.when,
-        permissions: nextProps.permissions,
-        payment: nextProps.payment,
-        actionName: nextProps.actionName,
-        isComplete: nextProps.isComplete,
-        totalCost: nextProps.totalCost,
-        balanceDue: nextProps.balanceDue,
-        packing_selectet: nextProps.move.packing_selected,
-        packingSelected: nextProps.move.packing_selected,
-        otherCostSelected: nextProps.move.other_cost_selected,
-        surchargeSelected: nextProps.move.surchage_selected
-      });
-    }
-  }
-
-  openPaymentTypeModal() {
-    this.setState({ paymentTypeModalVisible: true });
-  }
-
-  closePaymentTypeModal() {
-    this.setState({ paymentTypeModalVisible: false });
-  }
-
-  acceptPaymentTypeModal() {
-    this.props.updatePaymentType(
-      this.state.move.id,
-      this.state.money.move_cost.id,
-      this.state.paymentType
-    );
-    this.closePaymentTypeModal();
-  }
-
-  onPaymentTypeCheck(paymentType) {
-    this.setState({ paymentType: paymentType });
   }
 
   openAddChargeModal() {
@@ -110,45 +49,48 @@ export default class MoneySection extends React.Component {
   }
 
   acceptChargeModal() {
+    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected } = this.state;
+    const { money, move, where, provinceTaxes } = this.props;
+
     let fieldsToUpdate = [];
-    let totalCost = parseFloat(this.state.move.total_cost);
-    totalCost = parseFloat(this.state.move.total_cost) - parseFloat(this.state.move.gst_hst) - parseFloat(this.state.move.pst)
+    let totalCost = parseFloat(move.total_cost);
+    totalCost = parseFloat(move.total_cost) - parseFloat(move.gst_hst) - parseFloat(move.pst)
 
     let fieldPacking = {
       fieldId: "move_record[packing_selected]",
-      value: this.state.packingSelected
+      value: packingSelected
     };
 
     let fieldOther = {
       fieldId: "move_record[other_cost_selected]",
-      value: this.state.otherCostSelected
+      value: otherCostSelected
     };
 
     let fieldSurcharge = {
       fieldId: "move_record[surchage_selected]",
-      value: this.state.surchargeSelected
+      value: surchargeSelected
     };
 
     let fieldTip = {
       fieldId: "move_record[tip_selected]",
-      value: this.state.tipSelected
+      value: tipSelected
     };
 
     let fieldStart = {
-      fieldId: `cost_hourly[${this.state.money.move_cost.id}][start]`,
-      value: this.state.money.start_time,
+      fieldId: `cost_hourly[${money.move_cost.id}][start]`,
+      value: money.start_time,
     }
 
     let fieldStop =
     {
-      fieldId: `cost_hourly[${this.state.money.move_cost.id}][stop]`,
-      value: this.state.money.stop_time,
+      fieldId: `cost_hourly[${money.move_cost.id}][stop]`,
+      value: money.stop_time,
     }
 
     let fieldBreaks =
     {
-      fieldId: `cost_hourly[${this.state.money.move_cost.id}][breaks]`,
-      value: this.state.money.move_cost.breaks,
+      fieldId: `cost_hourly[${money.move_cost.id}][breaks]`,
+      value: money.move_cost.breaks,
     }
 
     fieldsToUpdate.push(fieldPacking);
@@ -159,61 +101,61 @@ export default class MoneySection extends React.Component {
     fieldsToUpdate.push(fieldStop)
     fieldsToUpdate.push(fieldBreaks)
 
-    let totalPacking = parseFloat(this.state.money.packing_supplies.total_packing || 0)
-    let totalOtherCost = parseFloat(this.state.money.other_cost.other_cost || 0)
-    let totalSurcharge = parseFloat(this.state.money.surcharge.surcharge || 0)
-    let totalTip = parseFloat(this.state.money.tip.amount || 0)
+    let totalPacking = parseFloat(money.packing_supplies.total_packing || 0)
+    let totalOtherCost = parseFloat(money.other_cost.other_cost || 0)
+    let totalSurcharge = parseFloat(money.surcharge.surcharge || 0)
+    let totalTip = parseFloat(money.tip.amount || 0)
 
-    if (!this.state.packingSelected) {
+    if (!packingSelected) {
       totalCost = totalCost - totalPacking
       fieldsToUpdate.push({
         fieldId: `packing[${
-          this.state.money.move_cost.id
+          money.move_cost.id
           }][other]`,
         value: 0
       },
         {
           fieldId: `packing[${
-            this.state.money.move_cost.id
+            money.move_cost.id
             }][total_packing]`,
           value: 0
         })
       totalPacking = 0
     }
 
-    if (!this.state.otherCostSelected) {
+    if (!otherCostSelected) {
       totalCost = totalCost - totalOtherCost
       fieldsToUpdate.push({
         fieldId: `other_cost[${
-          this.state.money.move_cost.id
+          money.move_cost.id
           }][other_cost]`,
         value: 0
       })
       totalOtherCost = 0
     }
 
-    if (!this.state.surchargeSelected) {
+    if (!surchargeSelected) {
       totalCost = totalCost - totalSurcharge
       fieldsToUpdate.push({
         fieldId: `surcharge[${
-          this.state.money.move_cost.id
+          money.move_cost.id
           }][surcharge]`,
         value: 0
       })
       totalSurcharge = 0
     }
 
-    if (!this.state.tipSelected) {
+    if (!tipSelected) {
       totalCost = totalCost - totalTip
       fieldsToUpdate.push({
         fieldId: `tip[${
-          this.state.money.tip.id
+          money.tip.id
           }][amount]`,
         value: 0
       })
       fieldsToUpdate.push({
         fieldId: `tip[${
-          this.state.money.tip.id
+          money.tip.id
           }][tip_cost]`,
         value: 0
       })
@@ -221,22 +163,22 @@ export default class MoneySection extends React.Component {
     }
 
     // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-    let stopLocationListLength = this.state.where.location_to.length;
-    let lastStopLocationProvince = stopLocationListLength > 0 ? this.state.where.location_to[stopLocationListLength - 1]['province'] : '';
-    if (this.state.packingSelected) {
+    let stopLocationListLength = where.location_to.length;
+    let lastStopLocationProvince = stopLocationListLength > 0 ? where.location_to[stopLocationListLength - 1]['province'] : '';
+    if (packingSelected) {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.state.move.pst_checked,
-        this.state.move.gst_hst_checked,
-        this.state.provinceTaxes,
+        move.pst_checked,
+        move.gst_hst_checked,
+        provinceTaxes,
         lastStopLocationProvince,
         totalPacking,
         totalCost - totalTip,
       )
     } else {
       var { taxCost, pstTax, hstTax } = calculateTaxes(
-        this.state.move.pst_checked,
-        this.state.move.gst_hst_checked,
-        this.state.provinceTaxes,
+        move.pst_checked,
+        move.gst_hst_checked,
+        provinceTaxes,
         lastStopLocationProvince,
         0,
         totalCost - totalTip,
@@ -244,7 +186,7 @@ export default class MoneySection extends React.Component {
     }
 
     totalCost = totalCost + taxCost
-    let balanceDue = parseFloat(this.state.move.balance_due) - parseFloat(this.state.move.total_cost) + parseFloat(totalCost)
+    let balanceDue = parseFloat(move.balance_due) - parseFloat(move.total_cost) + parseFloat(totalCost)
 
     let fieldTotalCost = {
       fieldId: 'move_record[total_cost]',
@@ -272,7 +214,7 @@ export default class MoneySection extends React.Component {
     fieldsToUpdate.push(fieldTaxPst)
 
     this.props.updateCostsSelected(
-      this.state.move.id,
+      this.props.move.id,
       fieldsToUpdate,
       hstTax,
       pstTax,
@@ -287,17 +229,18 @@ export default class MoneySection extends React.Component {
   }
 
   onChargeCheck(charge) {
+    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected } = this.state;
     if (charge == "packingSelected") {
-      this.setState({ packingSelected: !this.state.packingSelected });
+      this.setState({ packingSelected: !packingSelected });
     }
     if (charge == "otherCostSelected") {
-      this.setState({ otherCostSelected: !this.state.otherCostSelected });
+      this.setState({ otherCostSelected: !otherCostSelected });
     }
     if (charge == "surchargeSelected") {
-      this.setState({ surchargeSelected: !this.state.surchargeSelected });
+      this.setState({ surchargeSelected: !surchargeSelected });
     }
     if (charge == 'tipSelected') {
-      this.setState({ tipSelected: !this.state.tipSelected });
+      this.setState({ tipSelected: !tipSelected });
     }
   }
 
@@ -365,7 +308,10 @@ export default class MoneySection extends React.Component {
       permissions,
       actionName,
       isComplete,
-    } = this.state;
+      onChangeTextHandler,
+      handleActionButton
+    } = this.props;
+    const { addChargeModalVisible } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Move cost section*/}
@@ -374,8 +320,8 @@ export default class MoneySection extends React.Component {
           move={move}
           isComplete={isComplete}
           permissions={permissions}
-          handleActionButton={this.props.handleActionButton}
-          onChangeTextHandler={this.props.onChangeTextHandler}
+          handleActionButton={handleActionButton}
+          onChangeTextHandler={onChangeTextHandler}
           actionName={actionName} /> : null}
 
         {/*Discount 1 section*/}
@@ -389,7 +335,7 @@ export default class MoneySection extends React.Component {
               notes={money.discount.notes}
               discountType={money.discount.discount_type}
               discount={money.discount.discount}
-              onChangeTextHandler={this.props.onChangeTextHandler}
+              onChangeTextHandler={onChangeTextHandler}
             />
           ) : null}
 
@@ -404,7 +350,7 @@ export default class MoneySection extends React.Component {
               notes={money.discount.notes2}
               discountType={money.discount.discount_type2}
               discount={money.discount.discount2}
-              onChangeTextHandler={this.props.onChangeTextHandler}
+              onChangeTextHandler={onChangeTextHandler}
             />
           ) : null}
 
@@ -419,7 +365,7 @@ export default class MoneySection extends React.Component {
               notes={money.discount.notes3}
               discountType={money.discount.discount_type3}
               discount={money.discount.discount3}
-              onChangeTextHandler={this.props.onChangeTextHandler}
+              onChangeTextHandler={onChangeTextHandler}
             />
           ) : null}
 
@@ -429,7 +375,7 @@ export default class MoneySection extends React.Component {
             money={money}
             permissions={permissions}
             isComplete={isComplete}
-            onChangeTextHandler={this.props.onChangeTextHandler}
+            onChangeTextHandler={onChangeTextHandler}
           />
         ) : null}
 
@@ -439,7 +385,7 @@ export default class MoneySection extends React.Component {
             money={money}
             permissions={permissions}
             isComplete={isComplete}
-            onChangeTextHandler={this.props.onChangeTextHandler}
+            onChangeTextHandler={onChangeTextHandler}
           />
         ) : null}
 
@@ -449,7 +395,7 @@ export default class MoneySection extends React.Component {
             money={money}
             permissions={permissions}
             isComplete={isComplete}
-            onChangeTextHandler={this.props.onChangeTextHandler}
+            onChangeTextHandler={onChangeTextHandler}
           />
         ) : null}
 
@@ -459,7 +405,7 @@ export default class MoneySection extends React.Component {
             money={money}
             permissions={permissions}
             isComplete={isComplete}
-            onChangeTextHandler={this.props.onChangeTextHandler}
+            onChangeTextHandler={onChangeTextHandler}
           />
         ) : null}
 
@@ -471,7 +417,7 @@ export default class MoneySection extends React.Component {
               money={money}
               permissions={permissions}
               isComplete={isComplete}
-              onChangeTextHandler={this.props.onChangeTextHandler} />
+              onChangeTextHandler={onChangeTextHandler} />
           ) : null}
 
         {/*Ferries section*/}
@@ -482,7 +428,7 @@ export default class MoneySection extends React.Component {
               money={money}
               permissions={permissions}
               isComplete={isComplete}
-              onChangeTextHandler={this.props.onChangeTextHandler} />
+              onChangeTextHandler={onChangeTextHandler} />
           ) : null}
 
         {/*Tip section*/}
@@ -493,14 +439,14 @@ export default class MoneySection extends React.Component {
               money={money}
               permissions={permissions}
               isComplete={isComplete}
-              onChangeTextHandler={this.props.onChangeTextHandler} />
+              onChangeTextHandler={onChangeTextHandler} />
           ) : null}
 
         {/*Taxes section*/}
-        {move && move.taxes_selected ? 
-              <Taxes move={move} 
-                onChangeTextHandler={this.props.onChangeTextHandler} /> 
-        : null}
+        {move && move.taxes_selected ?
+          <Taxes move={move}
+            onChangeTextHandler={onChangeTextHandler} />
+          : null}
 
         {/*Actions*/}
         {/*Total section*/}
@@ -511,7 +457,7 @@ export default class MoneySection extends React.Component {
             money={money}
             permissions={permissions}
             isComplete={isComplete}
-            onChangeTextHandler={this.props.onChangeTextHandler} />)}
+            onChangeTextHandler={onChangeTextHandler} />)}
 
         {/*Payment section*/}
         {(move &&
@@ -543,7 +489,7 @@ export default class MoneySection extends React.Component {
 
         {/**MODAL FOR ADD CHARGE**/}
         <Modal
-          isVisible={this.state.addChargeModalVisible}
+          isVisible={addChargeModalVisible}
           style={styles.modal}
         >
           {this.renderAddChargeModal()}
@@ -558,13 +504,6 @@ var styles = StyleSheet.create({
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
-    //margin: 200, // This is the important style you need to set
-    //height: 200,
-    //width: 200
-  },
-  paymentTypeModal: {
-    backgroundColor: "white",
-    flex: 1
   },
   modalBtn: {
     height: 48,

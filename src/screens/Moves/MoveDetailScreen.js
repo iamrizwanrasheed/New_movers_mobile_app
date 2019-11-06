@@ -3519,8 +3519,9 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "complete":
         let totalCost = parseFloat(data.move.total_cost || 0)
+        let deposit = parseFloat(data.money.desposit || 0)
         let paymentAmount = parseFloat(this.state.paymentAmount || 0)
-        balanceDue = totalCost - paymentAmount
+        balanceDue = totalCost - deposit - paymentAmount
         this.props.updatePaymentAmount(data.move.id, data.money.move_cost.id, paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
         if (balanceDue <= 0) {
           this.props.setCompleteStage(data.move.id);
@@ -3588,25 +3589,39 @@ export default class MoveDetailScreen extends React.Component {
           marginTop: 10
         }}
       >
+
         <Text style={styles.title}>Total Cost</Text>
-        {this.state.data && this.state.data.move && this.state.data.move.balance_due && (
+        {this.state.data && this.state.data.move && this.state.data.move.total_cost && (
           <Text style={styles.text}>{`$ ${parseFloat(this.state.data.move.total_cost).toFixed(2) || 0}`}</Text>
         )}
+
+        <Text style={styles.title}>Deposit</Text>
+        {this.state.data && this.state.data.move && this.state.data.move.balance_due && (
+          <Text style={styles.text}>{`$ ${parseFloat(this.state.data.money.desposit).toFixed(2) || 0}`}</Text>
+        )}
+
+        <Text style={styles.title}>Payment Received</Text>
+        {this.state.data && this.state.data.money && this.state.data.money && (
+          <Item regular>
+            <Input
+              placeholder="Enter payment"
+              style={styles.textInput}
+              defaultValue={parseFloat(this.state.data.money.payment || 0).toFixed(2)}
+              placeholderTextColor="gray"
+              onChangeText={text => this.setState({ paymentAmount: text })}
+              defaultValue={"0"}
+            />
+          </Item>
+        )}
+
+        {/*Gray line*/}
+        <View style={styles.grayLine} />
+        <View style={styles.grayLine} />
+
         <Text style={styles.title}>Balance Due</Text>
         {this.state.data && this.state.data.move && this.state.data.move.balance_due && (
-          <Text style={styles.text}>{`$ ${parseFloat(this.state.data.move.balance_due).toFixed(2) || 0}`}</Text>
+          <Text style={styles.text}>{`$ ${parseFloat(this.state.data.move.total_cost || 0) - parseFloat(this.state.data.money.desposit || 0) - parseFloat(this.state.paymentAmount || 0)}`}</Text>
         )}
-        <Text style={styles.title}>Payment Received</Text>
-        <Item regular>
-          <Input
-            placeholder="Enter payment"
-            style={styles.textInput}
-            value={this.state.paymentAmount}
-            placeholderTextColor="gray"
-            onChangeText={text => this.setState({ paymentAmount: text })}
-            defaultValue={"0"}
-          />
-        </Item>
 
         <Text style={styles.title}>Received By</Text>
         <ListItem onPress={() => this.setState({ receiverSelected: 'Truck' })}>
@@ -3717,8 +3732,6 @@ export default class MoveDetailScreen extends React.Component {
     const {
       getMoveDetails,
       updateCostsSelected,
-      updatePaymentType,
-      updatePaymentAmount
     } = this.props;
     const {
       data,
@@ -3864,8 +3877,6 @@ export default class MoveDetailScreen extends React.Component {
                     isComplete={isComplete}
                     handleActionButton={this.handleActionButton.bind(this)}
                     onChangeTextHandler={this.onChangeTextHandler.bind(this)}
-                    updatePaymentType={updatePaymentType}
-                    updatePaymentAmount={updatePaymentAmount}
                     updateCostsSelected={updateCostsSelected}
                   />
                 </ExpandableCard>
@@ -3923,6 +3934,12 @@ export default class MoveDetailScreen extends React.Component {
 }
 
 var styles = StyleSheet.create({
+  grayLine: {
+    borderBottomColor: "gray",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 5
+  },
   modifiedRadio: {
 
   },

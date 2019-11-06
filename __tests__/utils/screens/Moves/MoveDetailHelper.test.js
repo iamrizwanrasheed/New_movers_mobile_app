@@ -926,5 +926,5 @@ describe("recalculateAllCosts", () => {
     expect(result["pstTax"]).toBe(15);
   });
 
-  
+
 });
