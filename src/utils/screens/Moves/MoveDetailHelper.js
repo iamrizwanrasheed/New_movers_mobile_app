@@ -301,6 +301,7 @@ export const recalculateAllCosts = (
   let lastStopLocationProvince = stopLocationListLength > 0 ? stopLocationList[stopLocationListLength - 1]['province'] : '';
   let taxesCost = calculateTaxes(pstChecked, gstHstChecked, taxes, lastStopLocationProvince, packingSuppliesAmount, parseFloat(totalCost) - parseFloat(tipCost))
   totalCost = parseFloat(totalCost || 0.0) + parseFloat(taxesCost['taxCost'] || 0.0)
+  totalCost = totalCost.toFixed(2);
   console.log(`Total cost with taxes: ${totalCost}`)
   console.log(`Taxes cost: ${taxesCost['taxCost']}`)
   console.log(`Taxes PST cost: ${taxesCost['pstTax']}`)
@@ -318,10 +319,8 @@ export const recalculateAllCosts = (
     'newDiscount3Cost': discount3Cost,
     'newFuelCost': fuelCost,
     'newInsuranceCost': insuranceCost,
-    'newTotalCost': totalCost,
     'hstTax': taxesCost['hstTax'],
-    'pstTax': taxesCost['pstTax'],
-    'newBalanceDue': balanceDue,
+    'pstTax': taxesCost['pstTax']
   }
 };
 
@@ -354,8 +353,8 @@ export const calculateTaxes = (pstChecked, gstHstChecked, taxes, whereProvince, 
     }
   });
   return {
-    'taxCost': taxCost,
-    'pstTax': pstTaxAmount,
-    'hstTax': gstTaxAmount
+    'taxCost': parseFloat(taxCost || 0).toFixed(2),
+    'pstTax': parseFloat(pstTaxAmount || 0).toFixed(2),
+    'hstTax': parseFloat(gstTaxAmount || 0).toFixed(2)
   };
 };
