@@ -22,7 +22,7 @@ describe("calculateMoveCost", () => {
       timeStop: undefined,
       estimationTime: "02:00",
     }
-    var expected = "50.00"
+    var expected = 50
     expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
@@ -36,7 +36,7 @@ describe("calculateMoveCost", () => {
       timeStop: undefined,
       estimationTime: "02:00",
     }
-    var expected = "300.00"
+    var expected = 300
     expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
@@ -50,7 +50,7 @@ describe("calculateMoveCost", () => {
       timeStop: undefined,
       estimationTime: "04:00",
     }
-    var expected = "200.00"
+    var expected = 200
     expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
@@ -64,7 +64,7 @@ describe("calculateMoveCost", () => {
       timeStop: undefined,
       estimationTime: "04:00",
     }
-    var expected = "0.00"
+    var expected = 0
     expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
@@ -78,7 +78,7 @@ describe("calculateMoveCost", () => {
       timeStop: undefined,
       estimationTime: "04:00",
     }
-    var expected = "0.00"
+    var expected = 0
     expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 });
@@ -92,7 +92,7 @@ describe("calculateDiscounts", () => {
       moveCost: 100,
       totalHours: 10
     }
-    var expected = "100.00"
+    var expected = 100
     expect(calculateDiscount(data.discountSelected, data.discountAmount, data.discountType, data.moveCost, data.totalHours)).toBe(expected)
   });
 
@@ -104,7 +104,7 @@ describe("calculateDiscounts", () => {
       moveCost: 100,
       totalHours: 10
     }
-    var expected = "1000.00"
+    var expected = 1000
     expect(calculateDiscount(data.discountSelected, data.discountAmount, data.discountType, data.moveCost, data.totalHours)).toBe(expected)
   });
 
@@ -116,7 +116,7 @@ describe("calculateDiscounts", () => {
       moveCost: 100,
       totalHours: 10
     }
-    var expected = "100.00"
+    var expected = 100
     expect(calculateDiscount(data.discountSelected, data.discountAmount, data.discountType, data.moveCost, data.totalHours)).toBe(expected)
   });
 
@@ -128,7 +128,7 @@ describe("calculateDiscounts", () => {
       moveCost: 100,
       totalHours: 10
     }
-    var expected = "0.00"
+    var expected = 0
     expect(calculateDiscount(data.discountSelected, data.discountAmount, data.discountType, data.moveCost, data.totalHours)).toBe(expected)
   });
 });
@@ -142,7 +142,7 @@ describe("calculateFuelCost", () => {
       moveCost: 100,
       kilometers: 10
     }
-    var expected = "100.00"
+    var expected = 100
     expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
   });
 
@@ -154,7 +154,7 @@ describe("calculateFuelCost", () => {
       moveCost: 100,
       kilometers: 10
     }
-    var expected = "1000.00"
+    var expected = 1000
     expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
   });
 
@@ -166,7 +166,7 @@ describe("calculateFuelCost", () => {
       moveCost: 100,
       kilometers: 10
     }
-    var expected = "100.00"
+    var expected = 100
     expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
   });
 
@@ -178,7 +178,7 @@ describe("calculateFuelCost", () => {
       moveCost: 100,
       kilometers: 10
     }
-    var expected = "0.00"
+    var expected = 0
     expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
   });
 });
@@ -192,7 +192,7 @@ describe("calculateInsuranceCost", () => {
       moveCost: 100,
       kilometers: 10
     }
-    var expected = "100.00"
+    var expected = 100
     expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
   });
 
@@ -204,7 +204,7 @@ describe("calculateInsuranceCost", () => {
       moveCost: 100,
       kilometers: 10
     }
-    var expected = "1000.00"
+    var expected = 1000
     expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
   });
 
@@ -216,7 +216,7 @@ describe("calculateInsuranceCost", () => {
       moveCost: 100,
       kilometers: 10
     }
-    var expected = "100.00"
+    var expected = 100
     expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
   });
 
@@ -228,7 +228,7 @@ describe("calculateInsuranceCost", () => {
       moveCost: 100,
       kilometers: 10
     }
-    var expected = "0.00"
+    var expected = 0
     expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
   });
 });
@@ -284,9 +284,9 @@ describe("calculateTaxes", () => {
       totalCost: 500
     }
     var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
-    expect(result['taxCost']).toBe("40.00");
-    expect(result['hstTax']).toBe("25.00");
-    expect(result['pstTax']).toBe("15.00");
+    expect(result['taxCost']).toBe(40);
+    expect(result['hstTax']).toBe(25);
+    expect(result['pstTax']).toBe(15);
   });
 
   test("pstNotChecked", () => {
@@ -309,9 +309,9 @@ describe("calculateTaxes", () => {
       totalCost: 500
     }
     var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
-    expect(result['taxCost']).toBe("25.00");
-    expect(result['hstTax']).toBe("25.00");
-    expect(result['pstTax']).toBe("0.00");
+    expect(result['taxCost']).toBe(25);
+    expect(result['hstTax']).toBe(25);
+    expect(result['pstTax']).toBe(0);
   });
 
   test("gstHstpstNotChecked", () => {
@@ -334,9 +334,9 @@ describe("calculateTaxes", () => {
       totalCost: 500
     }
     var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
-    expect(result['taxCost']).toBe("0.00");
-    expect(result['hstTax']).toBe("0.00");
-    expect(result['pstTax']).toBe("0.00");
+    expect(result['taxCost']).toBe(0);
+    expect(result['hstTax']).toBe(0);
+    expect(result['pstTax']).toBe(0);
   });
 
   test("no country match", () => {
@@ -359,9 +359,9 @@ describe("calculateTaxes", () => {
       totalCost: 500
     }
     var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
-    expect(result['taxCost']).toBe("0.00");
-    expect(result['hstTax']).toBe("0.00");
-    expect(result['pstTax']).toBe("0.00");
+    expect(result['taxCost']).toBe(0);
+    expect(result['hstTax']).toBe(0);
+    expect(result['pstTax']).toBe(0);
   });
 });
 
@@ -466,16 +466,16 @@ describe("recalculateAllCosts", () => {
       data.gstHstChecked,
       data.stopLocationList
     )
-    expect(result["newMoveCost"]).toBe("100.50");
-    expect(result["newTotalCost"]).toBe("300.00");
-    expect(result["newBalanceDue"]).toBe("100.00");
-    expect(result["newDiscount1Cost"]).toBe("0.00");
-    expect(result["newDiscount2Cost"]).toBe("0.00");
-    expect(result["newDiscount3Cost"]).toBe("100.50");
-    expect(result["newFuelCost"]).toBe("0.00");
-    expect(result["newInsuranceCost"]).toBe("0.00");
-    expect(result["hstTax"]).toBe("0.00");
-    expect(result["pstTax"]).toBe("0.00");
+    expect(result["newMoveCost"]).toBe(100.50);
+    expect(result["newTotalCost"]).toBe(300);
+    expect(result["newBalanceDue"]).toBe(100);
+    expect(result["newDiscount1Cost"]).toBe(0);
+    expect(result["newDiscount2Cost"]).toBe(0);
+    expect(result["newDiscount3Cost"]).toBe(100.5);
+    expect(result["newFuelCost"]).toBe(0);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(0);
+    expect(result["pstTax"]).toBe(0);
   });
 
   test("Houryly Move Cost and Time Stop with timebreak and travel", () => {
@@ -578,16 +578,16 @@ describe("recalculateAllCosts", () => {
       data.gstHstChecked,
       data.stopLocationList
     )
-    expect(result["newMoveCost"]).toBe("703.50");
-    expect(result["newTotalCost"]).toBe("300.00");
-    expect(result["newBalanceDue"]).toBe("100.00");
-    expect(result["newDiscount1Cost"]).toBe("0.00");
-    expect(result["newDiscount2Cost"]).toBe("0.00");
-    expect(result["newDiscount3Cost"]).toBe("703.50");
-    expect(result["newFuelCost"]).toBe("0.00");
-    expect(result["newInsuranceCost"]).toBe("0.00");
-    expect(result["hstTax"]).toBe("0.00");
-    expect(result["pstTax"]).toBe("0.00");
+    expect(result["newMoveCost"]).toBe(703.50);
+    expect(result["newTotalCost"]).toBe(300);
+    expect(result["newBalanceDue"]).toBe(100);
+    expect(result["newDiscount1Cost"]).toBe(0);
+    expect(result["newDiscount2Cost"]).toBe(0);
+    expect(result["newDiscount3Cost"]).toBe(703.50);
+    expect(result["newFuelCost"]).toBe(0);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(0);
+    expect(result["pstTax"]).toBe(0);
   });
 
   test("Houryly Move Cost and Estimation time", () => {
@@ -690,16 +690,16 @@ describe("recalculateAllCosts", () => {
       data.gstHstChecked,
       data.stopLocationList
     )
-    expect(result["newMoveCost"]).toBe("1206.00");
-    expect(result["newTotalCost"]).toBe("300.00");
-    expect(result["newBalanceDue"]).toBe("100.00");
-    expect(result["newDiscount1Cost"]).toBe("0.00");
-    expect(result["newDiscount2Cost"]).toBe("0.00");
-    expect(result["newDiscount3Cost"]).toBe("1206.00");
-    expect(result["newFuelCost"]).toBe("0.00");
-    expect(result["newInsuranceCost"]).toBe("0.00");
-    expect(result["hstTax"]).toBe("0.00");
-    expect(result["pstTax"]).toBe("0.00");
+    expect(result["newMoveCost"]).toBe(1206.00);
+    expect(result["newTotalCost"]).toBe(300);
+    expect(result["newBalanceDue"]).toBe(100);
+    expect(result["newDiscount1Cost"]).toBe(0);
+    expect(result["newDiscount2Cost"]).toBe(0);
+    expect(result["newDiscount3Cost"]).toBe(1206);
+    expect(result["newFuelCost"]).toBe(0);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(0);
+    expect(result["pstTax"]).toBe(0);
   });
 
   test("Houryly Move Cost with timestop and taxes", () => {
@@ -802,16 +802,16 @@ describe("recalculateAllCosts", () => {
       data.gstHstChecked,
       data.stopLocationList
     )
-    expect(result["newMoveCost"]).toBe("703.50");
-    expect(result["newTotalCost"]).toBe("322.50");
-    expect(result["newBalanceDue"]).toBe("122.50");
-    expect(result["newDiscount1Cost"]).toBe("0.00");
-    expect(result["newDiscount2Cost"]).toBe("0.00");
-    expect(result["newDiscount3Cost"]).toBe("703.50");
-    expect(result["newFuelCost"]).toBe("0.00");
-    expect(result["newInsuranceCost"]).toBe("0.00");
-    expect(result["hstTax"]).toBe("7.50");
-    expect(result["pstTax"]).toBe("15.00");
+    expect(result["newMoveCost"]).toBe(703.50);
+    expect(result["newTotalCost"]).toBe(322.50);
+    expect(result["newBalanceDue"]).toBe(122.50);
+    expect(result["newDiscount1Cost"]).toBe(0);
+    expect(result["newDiscount2Cost"]).toBe(0);
+    expect(result["newDiscount3Cost"]).toBe(703.50);
+    expect(result["newFuelCost"]).toBe(0);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(7.50);
+    expect(result["pstTax"]).toBe(15);
   });
 
   test("Houryly Move Cost with timestop, taxes and fuel", () => {
@@ -914,16 +914,16 @@ describe("recalculateAllCosts", () => {
       data.gstHstChecked,
       data.stopLocationList
     )
-    expect(result["newMoveCost"]).toBe("703.50");
-    expect(result["newTotalCost"]).toBe("396.37");
-    expect(result["newBalanceDue"]).toBe("196.37");
-    expect(result["newDiscount1Cost"]).toBe("0.00");
-    expect(result["newDiscount2Cost"]).toBe("0.00");
-    expect(result["newDiscount3Cost"]).toBe("703.50");
-    expect(result["newFuelCost"]).toBe("70.35");
-    expect(result["newInsuranceCost"]).toBe("0.00");
-    expect(result["hstTax"]).toBe("11.02");
-    expect(result["pstTax"]).toBe("15.00");
+    expect(result["newMoveCost"]).toBe(703.50);
+    expect(result["newTotalCost"]).toBe(396.3675);
+    expect(result["newBalanceDue"]).toBe(196.3675);
+    expect(result["newDiscount1Cost"]).toBe(0.00);
+    expect(result["newDiscount2Cost"]).toBe(0.00);
+    expect(result["newDiscount3Cost"]).toBe(703.50);
+    expect(result["newFuelCost"]).toBe(70.35000000000001);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(11.0175);
+    expect(result["pstTax"]).toBe(15);
   });
 
   

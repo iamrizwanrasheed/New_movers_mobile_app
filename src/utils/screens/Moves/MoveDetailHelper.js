@@ -48,7 +48,7 @@ export const calculateMoveCost = (
     }
   }
   moveCost = Math.round(moveCost * 100) / 100
-  return moveCost.toFixed(2)
+  return moveCost
 };
 
 /**
@@ -69,7 +69,7 @@ export const calculateDiscount = (discountSelected, discountAmount, discountType
       discount = (parseFloat(discountAmount || 0.0) / 100) * parseFloat(moveCost || 0.0)
     }
   }
-  return discount.toFixed(2)
+  return discount
 }
 
 /**
@@ -91,9 +91,8 @@ export const calculateFuelCost = (fuelSelected, fuelAmount, fuelType, moveCost, 
       fuelCost = (parseFloat(fuelAmount || 0.0) / 100) * parseFloat(moveCost || 0.0)
     }
   }
-  return fuelCost.toFixed(2)
+  return fuelCost
 }
-
 /**
  * Function to calculate Insurance Cost
  * @param {boolean} insuranceSelected 
@@ -115,7 +114,7 @@ export const calculateInsuranceCost = (insuranceSelected, insuranceAmount, insur
       insuranceCost = parseFloat(insuranceAmount || 0.0)
     }
   }
-  return insuranceCost.toFixed(2)
+  return insuranceCost
 }
 
 /**
@@ -126,7 +125,7 @@ export const calculateInsuranceCost = (insuranceSelected, insuranceAmount, insur
  */
 export const calculateBalanceDue = (totalCost, deposit, payment) => {
   let balanceDue = parseFloat(totalCost || 0.0) - parseFloat(deposit || 0.0) - parseFloat(payment || 0.0)
-  return balanceDue.toFixed(2)
+  return balanceDue
 }
 
 /**
@@ -301,7 +300,6 @@ export const recalculateAllCosts = (
   let lastStopLocationProvince = stopLocationListLength > 0 ? stopLocationList[stopLocationListLength - 1]['province'] : '';
   let taxesCost = calculateTaxes(pstChecked, gstHstChecked, taxes, lastStopLocationProvince, packingSuppliesAmount, parseFloat(totalCost) - parseFloat(tipCost))
   totalCost = parseFloat(totalCost || 0.0) + parseFloat(taxesCost['taxCost'] || 0.0)
-  totalCost = totalCost.toFixed(2);
   console.log(`Total cost with taxes: ${totalCost}`)
   console.log(`Taxes cost: ${taxesCost['taxCost']}`)
   console.log(`Taxes PST cost: ${taxesCost['pstTax']}`)
@@ -353,8 +351,8 @@ export const calculateTaxes = (pstChecked, gstHstChecked, taxes, whereProvince, 
     }
   });
   return {
-    'taxCost': parseFloat(taxCost || 0).toFixed(2),
-    'pstTax': parseFloat(pstTaxAmount || 0).toFixed(2),
-    'hstTax': parseFloat(gstTaxAmount || 0).toFixed(2)
+    'taxCost': taxCost,
+    'pstTax': pstTaxAmount,
+    'hstTax': gstTaxAmount
   };
 };
