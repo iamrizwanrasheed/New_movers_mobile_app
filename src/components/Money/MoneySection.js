@@ -1,13 +1,4 @@
 import React from "react";
-import { StyleSheet } from "react-native";
-import {
-  View,
-  Button,
-  Text,
-  ListItem,
-  CheckBox,
-  Body,
-} from "native-base";
 import MoveCost from "./MoveCost";
 import Ferries from "./Ferries";
 import Tip from "./Tip";
@@ -23,10 +14,17 @@ import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
 import Modal from "react-native-modal";
-import {
-  calculateTaxes
-} from "../../../src/utils/screens/Moves/MoveDetailHelper";
+import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
 import { FontAwesome } from "@expo/vector-icons";
+import { StyleSheet } from "react-native";
+import {
+  View,
+  Button,
+  Text,
+  ListItem,
+  CheckBox,
+  Body,
+} from "native-base";
 
 export default class MoneySection extends React.Component {
   constructor(props) {
@@ -37,6 +35,8 @@ export default class MoneySection extends React.Component {
       otherCostSelected: props.move.other_cost_selected,
       surchargeSelected: props.move.surchage_selected,
       tipSelected: props.move.tip_selected,
+      ferriesSelected: props.move.ferries_selected,
+      fuelSelected: props.move.fuel_cost_selected
     };
   }
 
@@ -49,187 +49,188 @@ export default class MoneySection extends React.Component {
   }
 
   acceptChargeModal() {
-    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected } = this.state;
-    const { money, move, where, provinceTaxes } = this.props;
+    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected, fuelSelected, ferriesSelected } = this.state;
+    const { money, move, where, when, provinceTaxes } = this.props;
 
-    let fieldsToUpdate = [];
-    let totalCost = parseFloat(move.total_cost);
-    totalCost = parseFloat(move.total_cost) - parseFloat(move.gst_hst) - parseFloat(move.pst)
+    let timeStart = money.start_time;
+    let timeBreak = money.move_cost.breaks
+    let timeStop = money.stop_time;
+    let timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+    let timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
 
-    let fieldPacking = {
-      fieldId: "move_record[packing_selected]",
-      value: packingSelected
-    };
+    let packingAmount = move.packing_selected != packingSelected ? 0 : money.packing_supplies.total_packing || 0;
+    let otherCostAmount = move.other_cost_selected != otherCostSelected ? 0 : money.other_cost.other_cost || 0;
+    let surchargeAmount =  move.surchage_selected != surchargeSelected ? 0 : money.surcharge.surcharge || 0;
+    let tipAmount =  move.tip_selected != tipSelected ? 0 : money.tip.tip_cost || 0;
+    let ferriesAmount =  move.ferries_selected != ferriesSelected ? 0 : money.ferries.ferry_cost || 0;
+    
+    let fuelAmount =  move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_cost || 0;
+    let fuelKilometers =  move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.kilometers || 0;
+    let fuelType =  move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_type;
 
-    let fieldOther = {
-      fieldId: "move_record[other_cost_selected]",
-      value: otherCostSelected
-    };
+    //let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+    let allCost = recalculateAllCosts(
+      money.move_cost.cost_type,
+      timeStop,
+      timeBreak,
+      money.move_cost.travel,
+      timeDiffDecimal,
+      when.details.estimation_time,
+      money.move_cost.hourly_rate,
 
-    let fieldSurcharge = {
-      fieldId: "move_record[surchage_selected]",
-      value: surchargeSelected
-    };
+      move.discount_selected,
+      money.discount.amount,
+      money.discount.discount_type,
 
-    let fieldTip = {
-      fieldId: "move_record[tip_selected]",
-      value: tipSelected
-    };
+      move.discount2_selected,
+      money.discount.amount2,
+      money.discount.discount_type2,
 
-    let fieldStart = {
-      fieldId: `cost_hourly[${money.move_cost.id}][start]`,
-      value: money.start_time,
-    }
+      move.discount3_selected,
+      money.discount.amount3,
+      money.discount.discount_type3,
 
-    let fieldStop =
-    {
-      fieldId: `cost_hourly[${money.move_cost.id}][stop]`,
-      value: money.stop_time,
-    }
+      fuelSelected,
+      fuelAmount,
+      fuelType,
+      fuelKilometers,
 
-    let fieldBreaks =
-    {
-      fieldId: `cost_hourly[${money.move_cost.id}][breaks]`,
-      value: money.move_cost.breaks,
-    }
+      move.insurance_selected,
+      money.insurance.insurance_type,
+      money.insurance.amount,
+      money.insurance.valuation,
 
-    fieldsToUpdate.push(fieldPacking);
-    fieldsToUpdate.push(fieldOther);
-    fieldsToUpdate.push(fieldSurcharge);
-    fieldsToUpdate.push(fieldTip)
-    fieldsToUpdate.push(fieldStart)
-    fieldsToUpdate.push(fieldStop)
-    fieldsToUpdate.push(fieldBreaks)
+      packingSelected,
+      packingAmount,
 
-    let totalPacking = parseFloat(money.packing_supplies.total_packing || 0)
-    let totalOtherCost = parseFloat(money.other_cost.other_cost || 0)
-    let totalSurcharge = parseFloat(money.surcharge.surcharge || 0)
-    let totalTip = parseFloat(money.tip.amount || 0)
+      otherCostSelected,
+      otherCostAmount,
 
-    if (!packingSelected) {
-      totalCost = totalCost - totalPacking
-      fieldsToUpdate.push({
-        fieldId: `packing[${
-          money.move_cost.id
-          }][other]`,
-        value: 0
-      },
-        {
-          fieldId: `packing[${
-            money.move_cost.id
-            }][total_packing]`,
-          value: 0
-        })
-      totalPacking = 0
-    }
+      surchargeSelected,
+      surchargeAmount,
 
-    if (!otherCostSelected) {
-      totalCost = totalCost - totalOtherCost
-      fieldsToUpdate.push({
-        fieldId: `other_cost[${
-          money.move_cost.id
-          }][other_cost]`,
-        value: 0
-      })
-      totalOtherCost = 0
-    }
+      ferriesSelected,
+      ferriesAmount,
 
-    if (!surchargeSelected) {
-      totalCost = totalCost - totalSurcharge
-      fieldsToUpdate.push({
-        fieldId: `surcharge[${
-          money.move_cost.id
-          }][surcharge]`,
-        value: 0
-      })
-      totalSurcharge = 0
-    }
+      tipSelected,
+      tipAmount,
 
-    if (!tipSelected) {
-      totalCost = totalCost - totalTip
-      fieldsToUpdate.push({
-        fieldId: `tip[${
-          money.tip.id
-          }][amount]`,
-        value: 0
-      })
-      fieldsToUpdate.push({
-        fieldId: `tip[${
-          money.tip.id
-          }][tip_cost]`,
-        value: 0
-      })
-      totalTip = 0
-    }
+      money.desposit,
+      money.payment,
 
-    // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-    let stopLocationListLength = where.location_to.length;
-    let lastStopLocationProvince = stopLocationListLength > 0 ? where.location_to[stopLocationListLength - 1]['province'] : '';
-    if (packingSelected) {
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        move.pst_checked,
-        move.gst_hst_checked,
-        provinceTaxes,
-        lastStopLocationProvince,
-        totalPacking,
-        totalCost - totalTip,
-      )
-    } else {
-      var { taxCost, pstTax, hstTax } = calculateTaxes(
-        move.pst_checked,
-        move.gst_hst_checked,
-        provinceTaxes,
-        lastStopLocationProvince,
-        0,
-        totalCost - totalTip,
-      )
-    }
+      provinceTaxes,
+      move.pst_checked,
+      move.gst_hst_checked,
+      where.location_to
+    );
 
-    totalCost = totalCost + taxCost
-    let balanceDue = parseFloat(move.balance_due) - parseFloat(move.total_cost) + parseFloat(totalCost)
-
-    let fieldTotalCost = {
-      fieldId: 'move_record[total_cost]',
-      value: totalCost
-    }
-
-    let fieldBalanceDue = {
-      fieldId: 'move_record[balance_due]',
-      value: balanceDue
-    }
-
-    let fieldTaxGstHst = {
-      fieldId: 'move_record[gst_hst]',
-      value: hstTax
-    }
-
-    let fieldTaxPst = {
-      fieldId: 'move_record[pst]',
-      value: pstTax
-    }
-
-    fieldsToUpdate.push(fieldTotalCost)
-    fieldsToUpdate.push(fieldBalanceDue)
-    fieldsToUpdate.push(fieldTaxGstHst)
-    fieldsToUpdate.push(fieldTaxPst)
+    let fieldsToUpdate = [
+      {
+        fieldId: "move_record[packing_selected]",
+        value: packingSelected
+      }, {
+        fieldId: "move_record[other_cost_selected]",
+        value: otherCostSelected
+      }, {
+        fieldId: "move_record[surchage_selected]",
+        value: surchargeSelected
+      }, {
+        fieldId: "move_record[tip_selected]",
+        value: tipSelected
+      }, {
+        fieldId: "move_record[fuel_cost_selected]",
+        value: fuelSelected
+      }, {
+        fieldId: "move_record[ferries_selected]",
+        value: ferriesSelected
+      }, {
+        fieldId: `cost_hourly[${money.move_cost.id}][start]`,
+        value: money.start_time,
+      }, {
+        fieldId: `cost_hourly[${money.move_cost.id}][stop]`,
+        value: money.stop_time,
+      }, {
+        fieldId: `cost_hourly[${money.move_cost.id}][breaks]`,
+        value: money.move_cost.breaks,
+      }, {
+        fieldId: `packing[${money.move_cost.id}][other]`,
+        value: packingAmount
+      }, {
+        fieldId: `packing[${money.move_cost.id}][total_packing]`,
+        value: packingAmount
+      }, {
+        fieldId: `other_cost[${money.move_cost.id}][other_cost]`,
+        value: otherCostAmount
+      }, {
+        fieldId: `surcharge[${money.move_cost.id}][surcharge]`,
+        value: surchargeAmount
+      }, {
+        fieldId: `tip[${money.tip.id}][amount]`,
+        value: tipAmount
+      }, {
+        fieldId: `tip[${money.tip.id}][tip_cost]`,
+        value: tipAmount
+      }, {
+        fieldId: `fuel_cost[${money.tip.id}][amount]`,
+        value: fuelAmount
+      }, {
+        fieldId: `fuel_cost[${money.tip.id}][kilometers]`,
+        value: fuelKilometers
+      },{
+        fieldId: `fuel_cost[${money.tip.id}][fuel_type]`,
+        value: fuelType
+      },{
+        fieldId: `fuel_cost[${money.tip.id}][fuel_cost]`,
+        value: allCost['newFuelCost']
+      },{
+        fieldId: `ferries[${money.tip.id}][amount]`,
+        value: ferriesAmount
+      }, {
+        fieldId: `ferries[${money.tip.id}][ferry_cost]`,
+        value: ferriesAmount
+      }, {
+        fieldId: 'move_record[total_cost]',
+        value: allCost['newTotalCost']
+      }, {
+        fieldId: 'move_record[balance_due]',
+        value: allCost['newBalanceDue']
+      }, {
+        fieldId: 'move_record[gst_hst]',
+        value: allCost['hstTax']
+      }, {
+        fieldId: 'move_record[pst]',
+        value: allCost['pstTax']
+      }
+    ];
 
     this.props.updateCostsSelected(
       this.props.move.id,
       fieldsToUpdate,
-      hstTax,
-      pstTax,
-      totalPacking,
-      totalOtherCost,
-      totalSurcharge,
-      totalTip,
-      totalCost,
-      balanceDue
+      allCost['hstTax'],
+      allCost['pstTax'],
+      packingSelected,
+      packingAmount,
+      otherCostSelected,
+      otherCostAmount,
+      surchargeSelected,
+      surchargeAmount,
+      tipSelected,
+      tipAmount,
+      ferriesSelected,
+      ferriesAmount,
+      fuelSelected,
+      fuelKilometers,
+      fuelType,
+      fuelAmount,
+      allCost['newFuelCost'],
+      allCost['newTotalCost'],
+      allCost['newBalanceDue'],
     );
     this.closeAddChargeModal();
   }
 
   onChargeCheck(charge) {
-    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected } = this.state;
+    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected, ferriesSelected, fuelSelected } = this.state;
     if (charge == "packingSelected") {
       this.setState({ packingSelected: !packingSelected });
     }
@@ -241,6 +242,12 @@ export default class MoneySection extends React.Component {
     }
     if (charge == 'tipSelected') {
       this.setState({ tipSelected: !tipSelected });
+    }
+    if (charge == 'ferriesSelected') {
+      this.setState({ ferriesSelected: !ferriesSelected });
+    }
+    if (charge == 'fuelSelected') {
+      this.setState({ fuelSelected: !fuelSelected });
     }
   }
 
@@ -269,6 +276,18 @@ export default class MoneySection extends React.Component {
         <CheckBox checked={this.state.tipSelected} />
         <Body>
           <Text>Tip</Text>
+        </Body>
+      </ListItem>
+      <ListItem onPress={this.onChargeCheck.bind(this, "ferriesSelected")}>
+        <CheckBox checked={this.state.ferriesSelected} />
+        <Body>
+          <Text>Ferries & Tolls</Text>
+        </Body>
+      </ListItem>
+      <ListItem onPress={this.onChargeCheck.bind(this, "fuelSelected")}>
+        <CheckBox checked={this.state.fuelSelected} />
+        <Body>
+          <Text>Fuel</Text>
         </Body>
       </ListItem>
 

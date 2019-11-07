@@ -889,6 +889,12 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           ...state.data,
           move: {
             ...state.data.move,
+            packing_selected: action.packingSelected,
+            other_cost_selected: action.otherCostSelected,
+            surchage_selected: action.surchargeSelected,
+            tip_selected: action.tipSelected,
+            fuel_cost_selected: action.fuelSelected,
+            ferries_selected: action.ferriesSelected,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
             gst_hst: action.gst_hst,
@@ -912,47 +918,21 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.tip,
               amount: action.tipAmount,
               tip_cost: action.tipAmount
+            },
+            ferries: {
+              ...state.data.money.ferries,
+              amount: action.ferriesAmount,
+              ferry_cost: action.ferriesAmount,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              amount: action.fuelAmount,
+              kilometers: action.fuelKilometers,
+              fuel_type: action.fuelType,
+              fuel_cost: action.fuelCost
             }
           },
         };
-        action.fieldsSelected.forEach((field) => {
-          if (field.fieldId == 'move_record[packing_selected]') {
-            data = {
-              ...data,
-              move: {
-                ...data.move,
-                packing_selected: field.value,
-              },
-            };
-          }
-          if (field.fieldId == 'move_record[other_cost_selected]') {
-            data = {
-              ...data,
-              move: {
-                ...data.move,
-                other_cost_selected: field.value,
-              },
-            };
-          }
-          if (field.fieldId == 'move_record[surchage_selected]') {
-            data = {
-              ...data,
-              move: {
-                ...data.move,
-                surchage_selected: field.value,
-              },
-            };
-          }
-          if (field.fieldId == 'move_record[tip_selected]') {
-            data = {
-              ...data,
-              move: {
-                ...data.move,
-                tip_selected: field.value,
-              },
-            };
-          }
-        });
 
         return {
           ...state,
@@ -1130,7 +1110,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false,
         };
 
-        case SET_GST_TAX_CHECKED_SUCCESS:
+      case SET_GST_TAX_CHECKED_SUCCESS:
         data = {
           ...state.data,
           move: {
@@ -1153,7 +1133,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false,
         };
 
-        case SET_PST_TAX_CHECKED_SUCCESS:
+      case SET_PST_TAX_CHECKED_SUCCESS:
         data = {
           ...state.data,
           move: {
