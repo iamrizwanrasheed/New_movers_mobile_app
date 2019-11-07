@@ -32,7 +32,13 @@ export default class ExpandableCard extends React.Component {
                 nextProps.move.other_cost_selected !=
                 this.props.move.other_cost_selected ||
                 nextProps.move.surchage_selected !=
-                this.props.move.surchage_selected) &&
+                this.props.move.surchage_selected ||
+                nextProps.move.tip_selected !=
+                this.props.move.tip_selected ||
+                nextProps.move.fuel_cost_selected !=
+                this.props.move.fuel_cost_selected ||
+                nextProps.move.ferries_selected != 
+                this.props.move.ferries_selected) &&
             nextProps.title == 'Money'
         ) {
             this.toggle();
