@@ -14,7 +14,7 @@ import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
 import Modal from "react-native-modal";
-import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
+import { recalculateAllCosts, getTimeDiff } from "../../utils/screens/Moves/MoveDetailHelper";
 import { FontAwesome } from "@expo/vector-icons";
 import { StyleSheet } from "react-native";
 import {
@@ -464,6 +464,8 @@ export default class MoneySection extends React.Component {
         {/*Taxes section*/}
         {move && move.taxes_selected ?
           <Taxes move={move}
+            permissions={permissions}
+            isComplete={isComplete}
             onChangeTextHandler={onChangeTextHandler} />
           : null}
 
