@@ -1100,7 +1100,6 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           },
           money: {
             ...state.data.money,
-            payment: action.newPayment,
             desposit: action.depositAmount
           },
         };
@@ -1120,12 +1119,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             gst_hst: action.hstTax,
             pst: action.pstTax,
             gst_hst_checked: action.gstTaxChecked
-          },
-          money: {
-            ...state.data.money,
-            payment: action.newPayment,
-            desposit: action.depositAmount
-          },
+          }
         };
         return {
           ...state,
@@ -1143,12 +1137,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             gst_hst: action.hstTax,
             pst: action.pstTax,
             pst_checked: action.pstTaxChecked
-          },
-          money: {
-            ...state.data.money,
-            payment: action.newPayment,
-            desposit: action.depositAmount
-          },
+          }
         };
         return {
           ...state,

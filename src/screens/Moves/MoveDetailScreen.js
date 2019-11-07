@@ -395,7 +395,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -527,7 +527,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -656,7 +656,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -781,7 +781,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -906,7 +906,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1162,7 +1162,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1354,7 +1354,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1409,7 +1409,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1464,7 +1464,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1522,7 +1522,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1653,7 +1653,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1778,7 +1778,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -3609,7 +3609,6 @@ export default class MoveDetailScreen extends React.Component {
               defaultValue={parseFloat(this.state.data.money.payment || 0).toFixed(2)}
               placeholderTextColor="gray"
               onChangeText={text => this.setState({ paymentAmount: text })}
-              defaultValue={"0"}
             />
           </Item>
         )}

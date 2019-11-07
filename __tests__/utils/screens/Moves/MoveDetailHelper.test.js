@@ -54,6 +54,20 @@ describe("calculateMoveCost", () => {
     expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
+  test("with no timeStop, no travel, no breaktime and hourly", () => {
+    var data = {
+      moveCostType: "Hourly",
+      hourlyRate: 200,
+      startStopDiffTime: 0,
+      travelTime: undefined,
+      breakTime: undefined,
+      timeStop: undefined,
+      estimationTime: "01:00",
+    }
+    var expected = 200
+    expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
+  });
+
   test("hourlyRate 0", () => {
     var data = {
       moveCostType: "Hourly",
@@ -594,18 +608,18 @@ describe("recalculateAllCosts", () => {
     var data = {
       moveCostType: "Hourly",
       timeStop: "",
-      timeBreak: "01:00",
-      travel: "03:00",
-      timeDiff: 5,
-      estimationTime: "10:00",
-      moveCostHourlyRate: "100.50",
+      timeBreak: "00:00",
+      travel: "00:00",
+      timeDiff: 0,
+      estimationTime: "01:00",
+      moveCostHourlyRate: "200",
       discount1Selected: false,
       discount1Amount: 150.55,
       discount1Type: "Fixed",
       discount2Selected: false,
       discount2Amount: 150,
       discount2Type: "Hourly",
-      discount3Selected: true,
+      discount3Selected: false,
       discount3Amount: 100,
       discount3Type: "Percent",
       fuelSelected: false,
@@ -616,7 +630,7 @@ describe("recalculateAllCosts", () => {
       insuranceType: null,
       insuranceAmount: null,
       insuranceValuation: null,
-      packingSuppliesSelected: true,
+      packingSuppliesSelected: false,
       packingSuppliesAmount: 150,
       otherCostSelected: false,
       otherCostAmount: null,
@@ -625,9 +639,9 @@ describe("recalculateAllCosts", () => {
       ferriesSelected: false,
       ferriesAmount: null,
       tipSelected: true,
-      tipAmount: 150,
+      tipAmount: 0,
       deposit: 100,
-      payment: 100,
+      payment: 0,
       taxes: [
         {
           description: "enc",
@@ -690,12 +704,12 @@ describe("recalculateAllCosts", () => {
       data.gstHstChecked,
       data.stopLocationList
     )
-    expect(result["newMoveCost"]).toBe(1206.00);
-    expect(result["newTotalCost"]).toBe(300);
-    expect(result["newBalanceDue"]).toBe(100);
+    expect(result["newMoveCost"]).toBe(200);
+    expect(result["newTotalCost"]).toBe(210);
+    expect(result["newBalanceDue"]).toBe(110);
     expect(result["newDiscount1Cost"]).toBe(0);
     expect(result["newDiscount2Cost"]).toBe(0);
-    expect(result["newDiscount3Cost"]).toBe(1206);
+    expect(result["newDiscount3Cost"]).toBe(0);
     expect(result["newFuelCost"]).toBe(0);
     expect(result["newInsuranceCost"]).toBe(0);
     expect(result["hstTax"]).toBe(0);
