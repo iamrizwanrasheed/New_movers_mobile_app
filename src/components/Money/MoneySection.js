@@ -36,7 +36,8 @@ export default class MoneySection extends React.Component {
       surchargeSelected: props.move.surchage_selected,
       tipSelected: props.move.tip_selected,
       ferriesSelected: props.move.ferries_selected,
-      fuelSelected: props.move.fuel_cost_selected
+      fuelSelected: props.move.fuel_cost_selected,
+      insuranceSelected: props.move.insurance_selected
     };
   }
 
@@ -49,7 +50,7 @@ export default class MoneySection extends React.Component {
   }
 
   acceptChargeModal() {
-    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected, fuelSelected, ferriesSelected } = this.state;
+    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected, fuelSelected, ferriesSelected, insuranceSelected } = this.state;
     const { money, move, where, when, provinceTaxes } = this.props;
 
     let timeStart = money.start_time;
@@ -60,13 +61,17 @@ export default class MoneySection extends React.Component {
 
     let packingAmount = move.packing_selected != packingSelected ? 0 : money.packing_supplies.total_packing || 0;
     let otherCostAmount = move.other_cost_selected != otherCostSelected ? 0 : money.other_cost.other_cost || 0;
-    let surchargeAmount =  move.surchage_selected != surchargeSelected ? 0 : money.surcharge.surcharge || 0;
-    let tipAmount =  move.tip_selected != tipSelected ? 0 : money.tip.tip_cost || 0;
-    let ferriesAmount =  move.ferries_selected != ferriesSelected ? 0 : money.ferries.ferry_cost || 0;
-    
-    let fuelAmount =  move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_cost || 0;
-    let fuelKilometers =  move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.kilometers || 0;
-    let fuelType =  move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_type;
+    let surchargeAmount = move.surchage_selected != surchargeSelected ? 0 : money.surcharge.surcharge || 0;
+    let tipAmount = move.tip_selected != tipSelected ? 0 : money.tip.tip_cost || 0;
+    let ferriesAmount = move.ferries_selected != ferriesSelected ? 0 : money.ferries.ferry_cost || 0;
+
+    let fuelAmount = move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_cost || 0;
+    let fuelKilometers = move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.kilometers || 0;
+    let fuelType = move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_type;
+
+    let insuranceAmount = move.insurance_selected != insuranceSelected ? 0 : money.insurance.amount || 0;
+    let insuranceValuation = move.insurance_selected != insuranceSelected ? 0 : money.insurance.valuation || 0;
+    let insuranceType = move.insurance_selected != insuranceSelected ? 0 : money.insurance.insurance_type || 0;
 
     //let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
     let allCost = recalculateAllCosts(
@@ -95,10 +100,10 @@ export default class MoneySection extends React.Component {
       fuelType,
       fuelKilometers,
 
-      move.insurance_selected,
-      money.insurance.insurance_type,
-      money.insurance.amount,
-      money.insurance.valuation,
+      insuranceSelected,
+      insuranceType,
+      insuranceAmount,
+      insuranceValuation,
 
       packingSelected,
       packingAmount,
@@ -144,6 +149,9 @@ export default class MoneySection extends React.Component {
         fieldId: "move_record[ferries_selected]",
         value: ferriesSelected
       }, {
+        fieldId: "move_record[insurance_selected]",
+        value: insuranceSelected
+      }, {
         fieldId: `cost_hourly[${money.move_cost.id}][start]`,
         value: money.start_time,
       }, {
@@ -176,13 +184,25 @@ export default class MoneySection extends React.Component {
       }, {
         fieldId: `fuel_cost[${money.tip.id}][kilometers]`,
         value: fuelKilometers
-      },{
+      }, {
         fieldId: `fuel_cost[${money.tip.id}][fuel_type]`,
         value: fuelType
-      },{
+      }, {
         fieldId: `fuel_cost[${money.tip.id}][fuel_cost]`,
         value: allCost['newFuelCost']
-      },{
+      }, {
+        fieldId: `insurance[${money.tip.id}][insurance_type]`,
+        value: insuranceType
+      }, {
+        fieldId: `insurance[${money.tip.id}][amount]`,
+        value: insuranceAmount
+      }, {
+        fieldId: `insurance[${money.tip.id}][valuation]`,
+        value: insuranceValuation
+      }, {
+        fieldId: `insurance[${money.tip.id}][insurance_cost]`,
+        value: allCost['newInsuranceCost']
+      }, {
         fieldId: `ferries[${money.tip.id}][amount]`,
         value: ferriesAmount
       }, {
@@ -223,6 +243,11 @@ export default class MoneySection extends React.Component {
       fuelType,
       fuelAmount,
       allCost['newFuelCost'],
+      insuranceSelected,
+      insuranceType,
+      insuranceAmount,
+      insuranceValuation,
+      allCost['newInsuranceCost'],
       allCost['newTotalCost'],
       allCost['newBalanceDue'],
     );
@@ -230,7 +255,7 @@ export default class MoneySection extends React.Component {
   }
 
   onChargeCheck(charge) {
-    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected, ferriesSelected, fuelSelected } = this.state;
+    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected, ferriesSelected, fuelSelected, insuranceSelected } = this.state;
     if (charge == "packingSelected") {
       this.setState({ packingSelected: !packingSelected });
     }
@@ -248,6 +273,9 @@ export default class MoneySection extends React.Component {
     }
     if (charge == 'fuelSelected') {
       this.setState({ fuelSelected: !fuelSelected });
+    }
+    if (charge == 'insuranceSelected') {
+      this.setState({ insuranceSelected: !insuranceSelected });
     }
   }
 
@@ -288,6 +316,12 @@ export default class MoneySection extends React.Component {
         <CheckBox checked={this.state.fuelSelected} />
         <Body>
           <Text>Fuel</Text>
+        </Body>
+      </ListItem>
+      <ListItem onPress={this.onChargeCheck.bind(this, "insuranceSelected")}>
+        <CheckBox checked={this.state.insuranceSelected} />
+        <Body>
+          <Text>Insurance</Text>
         </Body>
       </ListItem>
 
