@@ -56,6 +56,10 @@ describe("helper functions", () => {
     timeStart = undefined;
     timeEnd = "14:00";
     expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 0, diffFormatted: '00:00' });
+
+    timeStart = "13:00";
+    timeEnd = "19:35";
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 6.583333333333333, diffFormatted: '06:35' });
   });
 
   test("addTimes", () => {

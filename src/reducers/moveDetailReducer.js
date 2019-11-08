@@ -896,6 +896,9 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             fuel_cost_selected: action.fuelSelected,
             ferries_selected: action.ferriesSelected,
             insurance_selected: action.insuranceSelected,
+            discount_selected: action.discount1Selected,
+            discount2_selected: action.discount2Selected,
+            discount3_selected: action.discount3Selected,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
             gst_hst: action.gst_hst,
@@ -938,7 +941,19 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               insurance_type: action.insuranceType,
               valuation: action.insuranceValuation,
               insurance_cost: action.insuranceCost,
-            }
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount_type: action.discount1Type,
+              amount: action.discount1Amount,
+              discount: action.discount1Cost,
+              discount_type2: action.discount2Type,
+              amount2: action.discount2Amount,
+              discount2: action.discount2Cost,
+              discount_type3: action.discount3Type,
+              amount3: action.discount3Amount,
+              discount3: action.discount3Cost,
+            },
           },
         };
 

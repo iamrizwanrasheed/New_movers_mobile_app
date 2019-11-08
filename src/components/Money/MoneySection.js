@@ -37,7 +37,10 @@ export default class MoneySection extends React.Component {
       tipSelected: props.move.tip_selected,
       ferriesSelected: props.move.ferries_selected,
       fuelSelected: props.move.fuel_cost_selected,
-      insuranceSelected: props.move.insurance_selected
+      insuranceSelected: props.move.insurance_selected,
+      discount1Selected: props.move.discount_selected,
+      discount2Selected: props.move.discount2_selected,
+      discount3Selected: props.move.discount3_selected,
     };
   }
 
@@ -50,11 +53,22 @@ export default class MoneySection extends React.Component {
   }
 
   acceptChargeModal() {
-    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected, fuelSelected, ferriesSelected, insuranceSelected } = this.state;
+    const {
+      packingSelected,
+      otherCostSelected,
+      surchargeSelected,
+      tipSelected,
+      fuelSelected,
+      ferriesSelected,
+      insuranceSelected,
+      discount1Selected,
+      discount2Selected,
+      discount3Selected
+    } = this.state;
     const { money, move, where, when, provinceTaxes } = this.props;
 
     let timeStart = money.start_time;
-    let timeBreak = money.move_cost.breaks
+    let timeBreak = money.move_cost.breaks;
     let timeStop = money.stop_time;
     let timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
     let timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
@@ -73,6 +87,16 @@ export default class MoneySection extends React.Component {
     let insuranceValuation = move.insurance_selected != insuranceSelected ? 0 : money.insurance.valuation || 0;
     let insuranceType = move.insurance_selected != insuranceSelected ? 0 : money.insurance.insurance_type || 0;
 
+    let discount1Amount = move.discount_selected != discount1Selected ? 0 : money.discount.amount || 0;
+    let discount1Type = move.discount_selected != discount1Selected ? 0 : money.discount.discount_type || 0;
+
+    let discount2Amount = move.discount2_selected != discount2Selected ? 0 : money.discount.amount2 || 0;
+    let discount2Type = move.discount2_selected != discount2Selected ? 0 : money.discount.discount_type2 || 0;
+
+    let discount3Amount = move.discount3_selected != discount3Selected ? 0 : money.discount.amount3 || 0;
+    let discount3Type = move.discount3_selected != discount3Selected ? 0 : money.discount.discount_type3 || 0;
+
+
     //let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
     let allCost = recalculateAllCosts(
       money.move_cost.cost_type,
@@ -83,17 +107,17 @@ export default class MoneySection extends React.Component {
       when.details.estimation_time,
       money.move_cost.hourly_rate,
 
-      move.discount_selected,
-      money.discount.amount,
-      money.discount.discount_type,
+      discount1Selected,
+      discount1Amount,
+      discount1Type,
 
-      move.discount2_selected,
-      money.discount.amount2,
-      money.discount.discount_type2,
+      discount2Selected,
+      discount2Amount,
+      discount2Type,
 
-      move.discount3_selected,
-      money.discount.amount3,
-      money.discount.discount_type3,
+      discount3Selected,
+      discount3Amount,
+      discount3Type,
 
       fuelSelected,
       fuelAmount,
@@ -152,6 +176,15 @@ export default class MoneySection extends React.Component {
         fieldId: "move_record[insurance_selected]",
         value: insuranceSelected
       }, {
+        fieldId: "move_record[discount_selected]",
+        value: discount1Selected
+      }, {
+        fieldId: "move_record[discount2_selected]",
+        value: discount2Selected
+      }, {
+        fieldId: "move_record[discount3_selected]",
+        value: discount3Selected
+      }, {
         fieldId: `cost_hourly[${money.move_cost.id}][start]`,
         value: money.start_time,
       }, {
@@ -179,35 +212,62 @@ export default class MoneySection extends React.Component {
         fieldId: `tip[${money.tip.id}][tip_cost]`,
         value: tipAmount
       }, {
-        fieldId: `fuel_cost[${money.tip.id}][amount]`,
+        fieldId: `fuel_cost[${money.move_cost.id}][amount]`,
         value: fuelAmount
       }, {
-        fieldId: `fuel_cost[${money.tip.id}][kilometers]`,
+        fieldId: `fuel_cost[${money.move_cost.id}][kilometers]`,
         value: fuelKilometers
       }, {
-        fieldId: `fuel_cost[${money.tip.id}][fuel_type]`,
+        fieldId: `fuel_cost[${money.move_cost.id}][fuel_type]`,
         value: fuelType
       }, {
-        fieldId: `fuel_cost[${money.tip.id}][fuel_cost]`,
+        fieldId: `fuel_cost[${money.move_cost.id}][fuel_cost]`,
         value: allCost['newFuelCost']
       }, {
-        fieldId: `insurance[${money.tip.id}][insurance_type]`,
+        fieldId: `insurance[${money.move_cost.id}][insurance_type]`,
         value: insuranceType
       }, {
-        fieldId: `insurance[${money.tip.id}][amount]`,
+        fieldId: `insurance[${money.move_cost.id}][amount]`,
         value: insuranceAmount
       }, {
-        fieldId: `insurance[${money.tip.id}][valuation]`,
+        fieldId: `insurance[${money.move_cost.id}][valuation]`,
         value: insuranceValuation
       }, {
-        fieldId: `insurance[${money.tip.id}][insurance_cost]`,
+        fieldId: `insurance[${money.move_cost.id}][insurance_cost]`,
         value: allCost['newInsuranceCost']
       }, {
-        fieldId: `ferries[${money.tip.id}][amount]`,
+        fieldId: `ferry[${money.ferries.id}][amount]`,
         value: ferriesAmount
       }, {
-        fieldId: `ferries[${money.tip.id}][ferry_cost]`,
+        fieldId: `ferry[${money.ferries.id}][ferry_cost]`,
         value: ferriesAmount
+      }, {
+        fieldId: `discount[${money.move_cost.id}][discount_type]`,
+        value: discount1Type
+      }, {
+        fieldId: `discount[${money.move_cost.id}][amount]`,
+        value: discount1Amount
+      }, {
+        fieldId: `discount[${money.move_cost.id}][discount]`,
+        value: allCost['newDiscount1Cost']
+      }, {
+        fieldId: `discount[${money.move_cost.id}][discount_type2]`,
+        value: discount2Type
+      }, {
+        fieldId: `discount[${money.move_cost.id}][amount2]`,
+        value: discount2Amount
+      }, {
+        fieldId: `discount[${money.move_cost.id}][discount2]`,
+        value: allCost['newDiscount2Cost']
+      }, {
+        fieldId: `discount[${money.move_cost.id}][discount_type3]`,
+        value: discount3Type
+      }, {
+        fieldId: `discount[${money.move_cost.id}][amount3]`,
+        value: discount3Amount
+      }, {
+        fieldId: `discount[${money.move_cost.id}][discount3]`,
+        value: allCost['newDiscount3Cost']
       }, {
         fieldId: 'move_record[total_cost]',
         value: allCost['newTotalCost']
@@ -248,6 +308,18 @@ export default class MoneySection extends React.Component {
       insuranceAmount,
       insuranceValuation,
       allCost['newInsuranceCost'],
+      discount1Selected,
+      discount1Type,
+      discount1Amount,
+      allCost['newDiscount1Cost'],
+      discount2Selected,
+      discount2Type,
+      discount2Amount,
+      allCost['newDiscount2Cost'],
+      discount3Selected,
+      discount3Type,
+      discount3Amount,
+      allCost['newDiscount3Cost'],
       allCost['newTotalCost'],
       allCost['newBalanceDue'],
     );
@@ -255,7 +327,18 @@ export default class MoneySection extends React.Component {
   }
 
   onChargeCheck(charge) {
-    const { packingSelected, otherCostSelected, surchargeSelected, tipSelected, ferriesSelected, fuelSelected, insuranceSelected } = this.state;
+    const {
+      packingSelected,
+      otherCostSelected,
+      surchargeSelected,
+      tipSelected,
+      ferriesSelected,
+      fuelSelected,
+      insuranceSelected,
+      discount1Selected,
+      discount2Selected,
+      discount3Selected
+    } = this.state;
     if (charge == "packingSelected") {
       this.setState({ packingSelected: !packingSelected });
     }
@@ -277,11 +360,38 @@ export default class MoneySection extends React.Component {
     if (charge == 'insuranceSelected') {
       this.setState({ insuranceSelected: !insuranceSelected });
     }
+    if (charge == 'discount1Selected') {
+      this.setState({ discount1Selected: !discount1Selected });
+    }
+    if (charge == 'discount2Selected') {
+      this.setState({ discount2Selected: !discount2Selected });
+    }
+    if (charge == 'discount3Selected') {
+      this.setState({ discount3Selected: !discount3Selected });
+    }
   }
 
   renderAddChargeModal = () => (
     <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
       <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#ccc' }}>Add Charges</Text>
+      <ListItem onPress={this.onChargeCheck.bind(this, "discount1Selected")}>
+        <CheckBox checked={this.state.discount1Selected} />
+        <Body>
+          <Text>Discount</Text>
+        </Body>
+      </ListItem>
+      <ListItem onPress={this.onChargeCheck.bind(this, "discount2Selected")}>
+        <CheckBox checked={this.state.discount2Selected} />
+        <Body>
+          <Text>Discount</Text>
+        </Body>
+      </ListItem>
+      <ListItem onPress={this.onChargeCheck.bind(this, "discount3Selected")}>
+        <CheckBox checked={this.state.discount3Selected} />
+        <Body>
+          <Text>Discount</Text>
+        </Body>
+      </ListItem>
       <ListItem onPress={this.onChargeCheck.bind(this, "packingSelected")}>
         <CheckBox checked={this.state.packingSelected} />
         <Body>

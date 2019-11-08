@@ -14,29 +14,29 @@ import {
 describe("calculateMoveCost", () => {
   test("with no timeStop and flat", () => {
     var data = {
-      moveCostType: "Flat",
-      hourlyRate: 50,
-      startStopDiffTime: 10,
+      moveCostType: "Hourly",
+      hourlyRate: 119,
+      startStopDiffTime: 6.583333333333333,
       travelTime: "00:00",
       breakTime: "00:00",
-      timeStop: undefined,
+      timeStop: "01:00",
       estimationTime: "02:00",
     }
-    var expected = 50
+    var expected = 783.42
     expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
   test("with no timeStop and hourly", () => {
     var data = {
       moveCostType: "Hourly",
-      hourlyRate: 50,
+      hourlyRate: 119,
       startStopDiffTime: 0,
       travelTime: "05:00",
       breakTime: "01:00",
       timeStop: undefined,
       estimationTime: "02:00",
     }
-    var expected = 300
+    var expected = 714
     expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
@@ -598,118 +598,6 @@ describe("recalculateAllCosts", () => {
     expect(result["newDiscount1Cost"]).toBe(0);
     expect(result["newDiscount2Cost"]).toBe(0);
     expect(result["newDiscount3Cost"]).toBe(703.50);
-    expect(result["newFuelCost"]).toBe(0);
-    expect(result["newInsuranceCost"]).toBe(0);
-    expect(result["hstTax"]).toBe(0);
-    expect(result["pstTax"]).toBe(0);
-  });
-
-  test("Houryly Move Cost and Estimation time", () => {
-    var data = {
-      moveCostType: "Hourly",
-      timeStop: "",
-      timeBreak: "00:00",
-      travel: "00:00",
-      timeDiff: 0,
-      estimationTime: "01:00",
-      moveCostHourlyRate: "200",
-      discount1Selected: false,
-      discount1Amount: 150.55,
-      discount1Type: "Fixed",
-      discount2Selected: false,
-      discount2Amount: 150,
-      discount2Type: "Hourly",
-      discount3Selected: false,
-      discount3Amount: 100,
-      discount3Type: "Percent",
-      fuelSelected: false,
-      fuelAmount: null,
-      fuelType: null,
-      fuelKilometers: null,
-      insuranceSelected: false,
-      insuranceType: null,
-      insuranceAmount: null,
-      insuranceValuation: null,
-      packingSuppliesSelected: false,
-      packingSuppliesAmount: 150,
-      otherCostSelected: false,
-      otherCostAmount: null,
-      surchargeSelected: false,
-      surchargeAmount: null,
-      ferriesSelected: false,
-      ferriesAmount: null,
-      tipSelected: true,
-      tipAmount: 0,
-      deposit: 100,
-      payment: 0,
-      taxes: [
-        {
-          description: "enc",
-          gst_hst_percent: 5,
-          pst_percent: 10
-        },
-        {
-          description: "asu",
-          gst_hst_percent: 5,
-          pst_percent: 10
-        }],
-      pstChecked: false,
-      gstHstChecked: false,
-      stopLocationList: [
-        {
-          'province': "cde"
-        }
-      ],
-    }
-
-    var result = recalculateAllCosts(
-      data.moveCostType,
-      data.timeStop,
-      data.timeBreak,
-      data.travel,
-      data.timeDiff,
-      data.estimationTime,
-      data.moveCostHourlyRate,
-      data.discount1Selected,
-      data.discount1Amount,
-      data.discount1Type,
-      data.discount2Selected,
-      data.discount2Amount,
-      data.discount2Type,
-      data.discount3Selected,
-      data.discount3Amount,
-      data.discount3Type,
-      data.fuelSelected,
-      data.fuelAmount,
-      data.fuelType,
-      data.fuelKilometers,
-      data.insuranceSelected,
-      data.insuranceType,
-      data.insuranceAmount,
-      data.insuranceValuation,
-      data.packingSuppliesSelected,
-      data.packingSuppliesAmount,
-      data.otherCostSelected,
-      data.otherCostAmount,
-      data.surchargeSelected,
-      data.surchargeAmount,
-      data.ferriesSelected,
-      data.ferriesAmount,
-      data.tipSelected,
-      data.tipAmount,
-      data.deposit,
-      data.payment,
-      data.taxes,
-      data.pstChecked,
-      data.gstHstChecked,
-      data.stopLocationList
-    )
-    expect(result["newMoveCost"]).toBe(200);
-    expect(result["newTotalCost"]).toBe(210);
-    expect(result["newBalanceDue"]).toBe(110);
-    expect(result["newDiscount1Cost"]).toBe(0);
-    expect(result["newDiscount2Cost"]).toBe(0);
-    expect(result["newDiscount3Cost"]).toBe(0);
     expect(result["newFuelCost"]).toBe(0);
     expect(result["newInsuranceCost"]).toBe(0);
     expect(result["hstTax"]).toBe(0);
