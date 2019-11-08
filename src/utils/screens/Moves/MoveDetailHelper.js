@@ -172,7 +172,6 @@ export const isGreaterThan24Hours = (moveTime) => {
 
 /**
  * Recalculate all costs and return =>
- * @param {*} oldMoveCost
  * @param {*} moveCostType
  * @param {*} oldTotalCost
  * @param {*} oldBalanceDue
@@ -226,6 +225,8 @@ export const recalculateAllCosts = (
   surchargeAmount,
   ferriesSelected,
   ferriesAmount,
+  settlementSelected,
+  settlementAmount,
   tipSelected,
   tipAmount,
   deposit,
@@ -275,6 +276,9 @@ export const recalculateAllCosts = (
   let ferriesCost = ferriesSelected ? parseFloat(ferriesAmount || 0.0) : 0.0
   console.log(`Ferries cost: ${ferriesCost}`)
 
+  let settlementCost = settlementSelected ? parseFloat(settlementAmount || 0.0) : 0.0
+  console.log(`Settlement cost: ${settlementCost}`)
+
   let tipCost = tipSelected ? parseFloat(tipAmount || 0.0) : 0.0
   console.log(`Tip cost: ${tipCost}`)
 
@@ -284,7 +288,8 @@ export const recalculateAllCosts = (
   let totalCost = parseFloat(moveCost || 0.0) -
     parseFloat(discount1Cost || 0.0) -
     parseFloat(discount2Cost || 0.0) -
-    parseFloat(discount3Cost || 0.0) +
+    parseFloat(discount3Cost || 0.0) -
+    parseFloat(settlementCost || 0.0) +
     parseFloat(fuelCost || 0.0) +
     parseFloat(insuranceCost || 0.0) +
     parseFloat(packingSuppliesCost || 0.0) +

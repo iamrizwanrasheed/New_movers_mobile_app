@@ -348,6 +348,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -480,6 +483,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -609,6 +615,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -734,6 +743,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -858,6 +870,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -987,6 +1002,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -1115,6 +1133,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -1242,6 +1263,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -1913,6 +1937,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2042,6 +2069,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2170,6 +2200,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2295,6 +2328,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -2425,6 +2461,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2550,6 +2589,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -2820,6 +2862,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2946,6 +2991,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -3071,6 +3119,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -3227,6 +3278,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+          
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -3315,6 +3369,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -3400,6 +3457,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -3483,6 +3543,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,

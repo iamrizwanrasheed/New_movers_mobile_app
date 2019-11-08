@@ -5,6 +5,7 @@ import Tip from "./Tip";
 import Discount1 from "./Discount1";
 import Discount2 from "./Discount2";
 import Discount3 from "./Discount3";
+import Settlement from "./Settlement";
 import Insurance from "./Insurance";
 import Taxes from "./Taxes";
 import Payment from "./Payment";
@@ -140,6 +141,9 @@ export default class MoneySection extends React.Component {
 
       ferriesSelected,
       ferriesAmount,
+
+      move.settlement_selected,
+      money.settlement.amount,
 
       tipSelected,
       tipAmount,
@@ -528,6 +532,18 @@ export default class MoneySection extends React.Component {
               notes={money.discount.notes3}
               discountType={money.discount.discount_type3}
               discount={money.discount.discount3}
+              onChangeTextHandler={onChangeTextHandler}
+            />
+          ) : null}
+
+        {/*Settlement section*/}
+        {move &&
+          money &&
+          move.settlement_selected ? (
+            <Settlement
+              money={money}
+              isComplete={isComplete}
+              permissions={permissions}
               onChangeTextHandler={onChangeTextHandler}
             />
           ) : null}
