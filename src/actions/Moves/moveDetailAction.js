@@ -19,6 +19,7 @@ import {
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   SET_TIP_AMOUNT_DATA_SUCCESS,
+  SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
   SET_PAYMENT_AMOUNT_DATA_SUCCESS,
@@ -870,6 +871,16 @@ export const setTipAmountDataSuccess = (item, tipAmount, totalCostWithTaxes, new
   type: SET_TIP_AMOUNT_DATA_SUCCESS,
   item,
   tipAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+});
+
+export const setSettlementAmountDataSuccess = (item, settlementAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
+  type: SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
+  item,
+  settlementAmount,
   totalCostWithTaxes,
   newBalanceDue,
   pstTax,
@@ -2089,6 +2100,37 @@ export const updateTipCostAmount = (
           if (response.status == 'ok') {
             dispatch(
               setTipAmountDataSuccess('MOVEDETAIL', newTipAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
+export const updateSettlementCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  settlementAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveDetails response:', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setSettlementAmountDataSuccess('MOVEDETAIL', settlementAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
             );
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));

@@ -11,6 +11,7 @@ import {
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   SET_TIP_AMOUNT_DATA_SUCCESS,
+  SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
   SET_PAYMENT_AMOUNT_DATA_SUCCESS,
@@ -1069,6 +1070,30 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.tip,
               tip_cost: action.tipAmount,
               amount: action.tipAmount
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
+      case SET_SETTLEMENT_AMOUNT_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            settlement: {
+              ...state.data.money.settlement,
+              amount: action.settlementAmount
             },
           },
           move: {
