@@ -896,6 +896,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             tip_selected: action.tipSelected,
             fuel_cost_selected: action.fuelSelected,
             ferries_selected: action.ferriesSelected,
+            settlement_selected: action.settlementSelected,
             insurance_selected: action.insuranceSelected,
             discount_selected: action.discount1Selected,
             discount2_selected: action.discount2Selected,
@@ -928,6 +929,10 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.ferries,
               amount: action.ferriesAmount,
               ferry_cost: action.ferriesAmount,
+            },
+            settlement: {
+              ...state.data.money.settlement,
+              amount: action.settlementAmount,
             },
             fuel: {
               ...state.data.money.fuel,

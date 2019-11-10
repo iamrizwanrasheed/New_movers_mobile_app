@@ -34,6 +34,7 @@ export default class ExpandableCard extends React.Component {
         nextProps.move.tip_selected != this.props.move.tip_selected ||
         nextProps.move.fuel_cost_selected != this.props.move.fuel_cost_selected ||
         nextProps.move.ferries_selected != this.props.move.ferries_selected ||
+        nextProps.move.settlement_selected != this.props.move.settlement_selected ||
         nextProps.move.insurance_selected != this.props.move.insurance_selected ||
         nextProps.move.discount_selected != this.props.move.discount_selected ||
         nextProps.move.discount2_selected != this.props.move.discount2_selected ||

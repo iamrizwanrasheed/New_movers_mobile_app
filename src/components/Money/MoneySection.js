@@ -42,6 +42,7 @@ export default class MoneySection extends React.Component {
       discount1Selected: props.move.discount_selected,
       discount2Selected: props.move.discount2_selected,
       discount3Selected: props.move.discount3_selected,
+      settlementSelected: props.move.settlement_selected,
     };
   }
 
@@ -64,7 +65,8 @@ export default class MoneySection extends React.Component {
       insuranceSelected,
       discount1Selected,
       discount2Selected,
-      discount3Selected
+      discount3Selected,
+      settlementSelected,
     } = this.state;
     const { money, move, where, when, provinceTaxes } = this.props;
 
@@ -79,6 +81,7 @@ export default class MoneySection extends React.Component {
     let surchargeAmount = move.surchage_selected != surchargeSelected ? 0 : money.surcharge.surcharge || 0;
     let tipAmount = move.tip_selected != tipSelected ? 0 : money.tip.tip_cost || 0;
     let ferriesAmount = move.ferries_selected != ferriesSelected ? 0 : money.ferries.ferry_cost || 0;
+    let settlementAmount = move.settlement_selected != settlementSelected ? 0 : money.settlement.amount || 0;
 
     let fuelAmount = move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_cost || 0;
     let fuelKilometers = move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.kilometers || 0;
@@ -96,7 +99,6 @@ export default class MoneySection extends React.Component {
 
     let discount3Amount = move.discount3_selected != discount3Selected ? 0 : money.discount.amount3 || 0;
     let discount3Type = move.discount3_selected != discount3Selected ? 0 : money.discount.discount_type3 || 0;
-
 
     //let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
     let allCost = recalculateAllCosts(
@@ -142,8 +144,8 @@ export default class MoneySection extends React.Component {
       ferriesSelected,
       ferriesAmount,
 
-      move.settlement_selected,
-      money.settlement.amount,
+      settlementSelected,
+      settlementAmount,
 
       tipSelected,
       tipAmount,
@@ -188,6 +190,9 @@ export default class MoneySection extends React.Component {
       }, {
         fieldId: "move_record[discount3_selected]",
         value: discount3Selected
+      }, {
+        fieldId: "move_record[settlement_selected]",
+        value: settlementSelected
       }, {
         fieldId: `cost_hourly[${money.move_cost.id}][start]`,
         value: money.start_time,
@@ -246,6 +251,9 @@ export default class MoneySection extends React.Component {
         fieldId: `ferry[${money.ferries.id}][ferry_cost]`,
         value: ferriesAmount
       }, {
+        fieldId: `settlement[${money.settlement.id}][amount]`,
+        value: settlementAmount
+      }, {
         fieldId: `discount[${money.move_cost.id}][discount_type]`,
         value: discount1Type
       }, {
@@ -302,6 +310,8 @@ export default class MoneySection extends React.Component {
       tipAmount,
       ferriesSelected,
       ferriesAmount,
+      settlementSelected,
+      settlementAmount,
       fuelSelected,
       fuelKilometers,
       fuelType,
@@ -341,7 +351,8 @@ export default class MoneySection extends React.Component {
       insuranceSelected,
       discount1Selected,
       discount2Selected,
-      discount3Selected
+      discount3Selected,
+      settlementSelected,
     } = this.state;
     if (charge == "packingSelected") {
       this.setState({ packingSelected: !packingSelected });
@@ -372,6 +383,9 @@ export default class MoneySection extends React.Component {
     }
     if (charge == 'discount3Selected') {
       this.setState({ discount3Selected: !discount3Selected });
+    }
+    if (charge == 'settlementSelected') {
+      this.setState({ settlementSelected: !settlementSelected });
     }
   }
 
@@ -436,6 +450,13 @@ export default class MoneySection extends React.Component {
         <CheckBox checked={this.state.insuranceSelected} />
         <Body>
           <Text>Insurance</Text>
+        </Body>
+      </ListItem>
+      
+      <ListItem onPress={this.onChargeCheck.bind(this, "settlementSelected")}>
+        <CheckBox checked={this.state.settlementSelected} />
+        <Body>
+          <Text>Settlement</Text>
         </Body>
       </ListItem>
 
