@@ -11,6 +11,7 @@ import {
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   SET_TIP_AMOUNT_DATA_SUCCESS,
+  SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
   SET_PAYMENT_AMOUNT_DATA_SUCCESS,
@@ -889,6 +890,17 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           ...state.data,
           move: {
             ...state.data.move,
+            packing_selected: action.packingSelected,
+            other_cost_selected: action.otherCostSelected,
+            surchage_selected: action.surchargeSelected,
+            tip_selected: action.tipSelected,
+            fuel_cost_selected: action.fuelSelected,
+            ferries_selected: action.ferriesSelected,
+            settlement_selected: action.settlementSelected,
+            insurance_selected: action.insuranceSelected,
+            discount_selected: action.discount1Selected,
+            discount2_selected: action.discount2Selected,
+            discount3_selected: action.discount3Selected,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
             gst_hst: action.gst_hst,
@@ -912,47 +924,44 @@ export default (moveDetailsReducer = (state = initialState, action) => {
               ...state.data.money.tip,
               amount: action.tipAmount,
               tip_cost: action.tipAmount
-            }
+            },
+            ferries: {
+              ...state.data.money.ferries,
+              amount: action.ferriesAmount,
+              ferry_cost: action.ferriesAmount,
+            },
+            settlement: {
+              ...state.data.money.settlement,
+              amount: action.settlementAmount,
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              amount: action.fuelAmount,
+              kilometers: action.fuelKilometers,
+              fuel_type: action.fuelType,
+              fuel_cost: action.fuelCost
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              amount: action.insuranceAmount,
+              insurance_type: action.insuranceType,
+              valuation: action.insuranceValuation,
+              insurance_cost: action.insuranceCost,
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount_type: action.discount1Type,
+              amount: action.discount1Amount,
+              discount: action.discount1Cost,
+              discount_type2: action.discount2Type,
+              amount2: action.discount2Amount,
+              discount2: action.discount2Cost,
+              discount_type3: action.discount3Type,
+              amount3: action.discount3Amount,
+              discount3: action.discount3Cost,
+            },
           },
         };
-        action.fieldsSelected.forEach((field) => {
-          if (field.fieldId == 'move_record[packing_selected]') {
-            data = {
-              ...data,
-              move: {
-                ...data.move,
-                packing_selected: field.value,
-              },
-            };
-          }
-          if (field.fieldId == 'move_record[other_cost_selected]') {
-            data = {
-              ...data,
-              move: {
-                ...data.move,
-                other_cost_selected: field.value,
-              },
-            };
-          }
-          if (field.fieldId == 'move_record[surchage_selected]') {
-            data = {
-              ...data,
-              move: {
-                ...data.move,
-                surchage_selected: field.value,
-              },
-            };
-          }
-          if (field.fieldId == 'move_record[tip_selected]') {
-            data = {
-              ...data,
-              move: {
-                ...data.move,
-                tip_selected: field.value,
-              },
-            };
-          }
-        });
 
         return {
           ...state,
@@ -1082,6 +1091,30 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false,
         };
 
+      case SET_SETTLEMENT_AMOUNT_DATA_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            settlement: {
+              ...state.data.money.settlement,
+              amount: action.settlementAmount
+            },
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.newBalanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false,
+        };
+
       case SET_PAYMENT_TYPE_DATA_SUCCESS:
         return {
           ...state,
@@ -1120,7 +1153,6 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           },
           money: {
             ...state.data.money,
-            payment: action.newPayment,
             desposit: action.depositAmount
           },
         };
@@ -1130,7 +1162,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false,
         };
 
-        case SET_GST_TAX_CHECKED_SUCCESS:
+      case SET_GST_TAX_CHECKED_SUCCESS:
         data = {
           ...state.data,
           move: {
@@ -1140,12 +1172,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             gst_hst: action.hstTax,
             pst: action.pstTax,
             gst_hst_checked: action.gstTaxChecked
-          },
-          money: {
-            ...state.data.money,
-            payment: action.newPayment,
-            desposit: action.depositAmount
-          },
+          }
         };
         return {
           ...state,
@@ -1153,7 +1180,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
           updating: false,
         };
 
-        case SET_PST_TAX_CHECKED_SUCCESS:
+      case SET_PST_TAX_CHECKED_SUCCESS:
         data = {
           ...state.data,
           move: {
@@ -1163,12 +1190,7 @@ export default (moveDetailsReducer = (state = initialState, action) => {
             gst_hst: action.hstTax,
             pst: action.pstTax,
             pst_checked: action.pstTaxChecked
-          },
-          money: {
-            ...state.data.money,
-            payment: action.newPayment,
-            desposit: action.depositAmount
-          },
+          }
         };
         return {
           ...state,

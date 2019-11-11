@@ -1,0 +1,83 @@
+import React from 'react';
+import { StyleSheet } from 'react-native';
+import { View, Text, Picker, Input, Item } from 'native-base';
+import { FontAwesome5 } from "@expo/vector-icons";
+
+export default Settlement = (props) => {
+  const { money, permissions, isComplete, onChangeTextHandler } = props;
+  return (
+    <View>
+      {/** Header - Move cost and amount */}
+      <View style={styles.sectionContainer}>
+        <View style={styles.titleAndIcon}>
+          <FontAwesome5 name="clipboard" size={18} style={styles.icon} />
+          <Text style={styles.title}>Settlement</Text>
+        </View>
+        <Text style={styles.amount}>
+          -${parseFloat(money.settlement.amount || 0).toFixed(2)}
+        </Text>
+      </View>
+
+      {/*Gray line*/}
+      <View style={styles.grayLine} />
+
+      {/** Amount */}
+      <View style={styles.sectionContainer}>
+        <View style={{ flex: 1, width: '90%' }}>
+          <Text style={styles.label}>AMOUNT</Text>
+          <Item regular style={styles.input}>
+            <Input
+              placeholderTextColor="gray"
+              defaultValue={`$${parseFloat(money.settlement.amount || 0).toFixed(2)}`}
+              editable={!isComplete && permissions.can_edit_my_moves}
+              onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'settlement_amount')}
+            />
+          </Item>
+        </View>
+
+      </View>
+    </View>
+  );
+};
+
+var styles = StyleSheet.create({
+  sectionContainer: {
+    marginTop: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  titleAndIcon: {
+    flexDirection: 'row',
+    alignItems: 'baseline'
+  },
+  title: {
+    marginLeft: 5,
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  icon: {
+    color: 'gray',
+    paddingBottom: 2
+  },
+  amount: {
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  grayLine: {
+    borderBottomColor: "gray",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 5
+  },
+  input: {
+    width: '99%',
+    height: 55,
+    borderRadius: 5,
+    backgroundColor: '#ffffff'
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: 'gray'
+  },
+})

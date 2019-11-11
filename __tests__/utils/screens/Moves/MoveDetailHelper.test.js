@@ -3,209 +3,846 @@
  * @jest-environment jsdom
  */
 import {
-  recalculateMoveCost,
+  calculateMoveCost,
+  calculateDiscount,
+  calculateFuelCost,
   getTotalHours,
-  isGreaterThan24Hours,
-  getTotalCost,
-  getBalanceDue,
+  calculateTaxes,
   recalculateAllCosts,
-  calculateTotalCost,
-  calculateTaxes
 } from "../../../../src/utils/screens/Moves/MoveDetailHelper";
 
-describe("recalculateMoveCost", () => {
-  test("with no timeStop, case 1", () => {
+describe("calculateMoveCost", () => {
+  test("with no timeStop and flat", () => {
     var data = {
-      hourlyRate: 50,
-      startStopDiffTime: 10,
+      moveCostType: "Hourly",
+      hourlyRate: 119,
+      startStopDiffTime: 6.583333333333333,
       travelTime: "00:00",
       breakTime: "00:00",
-      timeStop: undefined,
+      timeStop: "01:00",
       estimationTime: "02:00",
     }
-    var expected = 600
-    expect(recalculateMoveCost(data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
+    var expected = 783.42
+    expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
-  test("with no timeStop, case 2", () => {
+  test("with no timeStop and hourly", () => {
     var data = {
-      hourlyRate: 50,
-      startStopDiffTime: 10,
+      moveCostType: "Hourly",
+      hourlyRate: 119,
+      startStopDiffTime: 0,
       travelTime: "05:00",
       breakTime: "01:00",
       timeStop: undefined,
       estimationTime: "02:00",
     }
-    var expected = 800
-    expect(recalculateMoveCost(data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
+    var expected = 714
+    expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
-  test("with timeStop, case 1", () => {
+  test("with no timeStop, no travel, no breaktime and hourly", () => {
     var data = {
+      moveCostType: "Hourly",
       hourlyRate: 50,
-      startStopDiffTime: 10,
-      travelTime: "05:00",
-      breakTime: "01:00",
-      timeStop: "10:15",
-      estimationTime: "00:00",
+      startStopDiffTime: 0,
+      travelTime: undefined,
+      breakTime: undefined,
+      timeStop: undefined,
+      estimationTime: "04:00",
     }
-    var expected = 700
-    expect(recalculateMoveCost(data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
+    var expected = 200
+    expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
-  test("with timeStop, case 2", () => {
+  test("with no timeStop, no travel, no breaktime and hourly", () => {
     var data = {
-      hourlyRate: 50,
-      startStopDiffTime: 10,
-      travelTime: "00:00",
-      breakTime: "00:00",
-      timeStop: "12:26",
-      estimationTime: "02:00",
+      moveCostType: "Hourly",
+      hourlyRate: 200,
+      startStopDiffTime: 0,
+      travelTime: undefined,
+      breakTime: undefined,
+      timeStop: undefined,
+      estimationTime: "01:00",
     }
-    var expected = 500
-    expect(recalculateMoveCost(data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
-  });
-});
-
-
-describe("recalculateAllCosts", () => {
-  test("case 1", () => {
-    var data = {
-      oldMoveCost: 100,
-      moveCostType: 'Hourly',
-      oldTotalCost: 200,
-      oldBalanceDue: 200,
-      timeStop: "12:00",
-      timeBreak: "01:00",
-      travel: "01:00",
-      timeDiff: "1:00",
-      estimationTime: "2:00",
-      moveCostHourlyRate: "100",
-      discount1Selected: true,
-      discount1Amount: "10",
-      discount1Type: "Hourly",
-      discount1: "5",
-      discount2Selected: false,
-      discount2Amount: 0,
-      discount2Type: "",
-      discount2: "",
-      discount3Selected: false,
-      discount3Amount: 0,
-      discount3Type: "",
-      discount3: "",
-      fuelCost: 100,
-      fuelType: "Hourly",
-      fuelAmount: 200,
-      insuranceCost: 0,
-      insuranceType: "",
-      insuranceAmount: "",
-    }
-
-    var expected = { 
-        newBalanceDue: "NaN", 
-        newDiscount1Cost: 0, 
-        newDiscount2Cost: 0, 
-        newDiscount3Cost: 100, 
-        newFuelCost: 100, 
-        newInsuranceCost: 0, 
-        newMoveCost: "NaN", 
-        newTotalCost: "NaN" 
-      }
-    expect(recalculateAllCosts(data.oldMoveCost, data.moveCostType, data.oldTotalCost, data.oldBalanceDue, data.timeStop,
-      data.timeBreak, data.travel, data.timeDiff, data.estimationTime, data.moveCostHourlyRate,
-      data.discount1Selected, data.discount1Amount, data.discount1, data.discount2Selected,
-      data.discount2Amount, data.discount2Type, data.discount2, data.discount3Selected, data.discount3Amount, data.discount3Type,
-      data.discount3, data.fuelCost, data.fuelCost, data.fuelType, data.fuelAmount, data.insuranceCost, data.insuranceType, data.insuranceAmount
-    )).toEqual(expected);
-  })
-});
-
-describe("getTotalHours", () => {
-  test("case 1", () => {
-    var data = {
-      timeBreak: "01:00",
-      travel: "01:00",
-      timeDiff: 5
-    }
-    var expected = 5
-    expect(getTotalHours(data.timeBreak, data.travel, data.timeDiff)).toBe(expected);
+    var expected = 200
+    expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 
-  test("case 2", () => {
+  test("hourlyRate 0", () => {
     var data = {
-      timeBreak: "05:00",
-      travel: "00:00",
-      timeDiff: 5
+      moveCostType: "Hourly",
+      hourlyRate: 0,
+      startStopDiffTime: 0,
+      travelTime: undefined,
+      breakTime: undefined,
+      timeStop: undefined,
+      estimationTime: "04:00",
     }
     var expected = 0
-    expect(getTotalHours(data.timeBreak, data.travel, data.timeDiff)).toBe(expected);
+    expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
+  });
+
+  test("hourlyRate undefined", () => {
+    var data = {
+      moveCostType: "",
+      hourlyRate: undefined,
+      startStopDiffTime: 0,
+      travelTime: undefined,
+      breakTime: undefined,
+      timeStop: undefined,
+      estimationTime: "04:00",
+    }
+    var expected = 0
+    expect(calculateMoveCost(data.moveCostType, data.hourlyRate, data.startStopDiffTime, data.travelTime, data.breakTime, data.timeStop, data.estimationTime)).toBe(expected);
   });
 });
 
-describe("isGreaterThan24Hours", () => {
-  test("case 1", () => {
+describe("calculateDiscounts", () => {
+  test("Flat discount", () => {
     var data = {
-      moveTime: "2019-05-01 15:30:00",
+      discountSelected: true,
+      discountAmount: 100,
+      discountType: "Flat",
+      moveCost: 100,
+      totalHours: 10
     }
-    var expected = "for over 24 hours"
-    expect(isGreaterThan24Hours(data.moveTime)).toBe(expected);
+    var expected = 100
+    expect(calculateDiscount(data.discountSelected, data.discountAmount, data.discountType, data.moveCost, data.totalHours)).toBe(expected)
   });
 
-  test("case 2", () => {
+  test("Hourly discount", () => {
     var data = {
-      moveTime: new Date(),
+      discountSelected: true,
+      discountAmount: 100,
+      discountType: "Hourly",
+      moveCost: 100,
+      totalHours: 10
     }
-    var expected = ""
-    expect(isGreaterThan24Hours(data.moveTime)).toBe(expected);
+    var expected = 1000
+    expect(calculateDiscount(data.discountSelected, data.discountAmount, data.discountType, data.moveCost, data.totalHours)).toBe(expected)
   });
 
-  test("case 3", () => {
+  test("Percent discount", () => {
     var data = {
-      moveTime: "2019-05-04 23:20:00",
+      discountSelected: true,
+      discountAmount: 100,
+      discountType: "Percent",
+      moveCost: 100,
+      totalHours: 10
     }
-    var expected = "for over 24 hours"
-    expect(isGreaterThan24Hours(data.moveTime)).toBe(expected);
-  });
-});
-
-
-describe("getTotalCost", () => {
-  test("case 1", () => {
-    var data = {
-      newTotalCost: 100,
-      oldMoveCost: 50,
-      newMoveCost: 100
-    }
-
-    var expected = 150
-    expect(getTotalCost(data.newMoveCost, data.oldMoveCost, data.newMoveCost)).toBe(expected)
+    var expected = 100
+    expect(calculateDiscount(data.discountSelected, data.discountAmount, data.discountType, data.moveCost, data.totalHours)).toBe(expected)
   });
 
-  test("case 2", () => {
+  test("Discount not selected", () => {
     var data = {
-      newTotalCost: 100,
-      oldMoveCost: '',
-      newMoveCost: 100
+      discountSelected: false,
+      discountAmount: 100,
+      discountType: "Percent",
+      moveCost: 100,
+      totalHours: 10
     }
-
-    var expected = 200
-    expect(getTotalCost(data.newMoveCost, data.oldMoveCost, data.newMoveCost)).toBe(expected)
-  });
-
-});
-
-
-describe("getBalanceDue", () => {
-  test("case 1", () => {
-    var data = {
-      balanceDue: 100,
-      oldTotalCost: 50,
-      newTotalCost: 100
-    }
-
-    var expected = 150
-    expect(getBalanceDue(data.balanceDue, data.oldTotalCost, data.newTotalCost)).toBe(expected)
+    var expected = 0
+    expect(calculateDiscount(data.discountSelected, data.discountAmount, data.discountType, data.moveCost, data.totalHours)).toBe(expected)
   });
 });
 
+describe("calculateFuelCost", () => {
+  test("Fixed", () => {
+    var data = {
+      fuelSelected: true,
+      fuelAmount: 100,
+      fuelType: "Fixed",
+      moveCost: 100,
+      kilometers: 10
+    }
+    var expected = 100
+    expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
+  });
 
+  test("$/Km", () => {
+    var data = {
+      fuelSelected: true,
+      fuelAmount: 100,
+      fuelType: "$/Km",
+      moveCost: 100,
+      kilometers: 10
+    }
+    var expected = 1000
+    expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
+  });
+
+  test("% of Move Cost", () => {
+    var data = {
+      fuelSelected: true,
+      fuelAmount: 100,
+      fuelType: "% of Move Cost",
+      moveCost: 100,
+      kilometers: 10
+    }
+    var expected = 100
+    expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
+  });
+
+  test("Fuel not selected", () => {
+    var data = {
+      fuelSelected: false,
+      fuelAmount: 100,
+      fuelType: "% of Move Cost",
+      moveCost: 100,
+      kilometers: 10
+    }
+    var expected = 0
+    expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
+  });
+});
+
+describe("calculateInsuranceCost", () => {
+  test("Fixed", () => {
+    var data = {
+      fuelSelected: true,
+      fuelAmount: 100,
+      fuelType: "Fixed",
+      moveCost: 100,
+      kilometers: 10
+    }
+    var expected = 100
+    expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
+  });
+
+  test("$/Km", () => {
+    var data = {
+      fuelSelected: true,
+      fuelAmount: 100,
+      fuelType: "$/Km",
+      moveCost: 100,
+      kilometers: 10
+    }
+    var expected = 1000
+    expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
+  });
+
+  test("% of Move Cost", () => {
+    var data = {
+      fuelSelected: true,
+      fuelAmount: 100,
+      fuelType: "% of Move Cost",
+      moveCost: 100,
+      kilometers: 10
+    }
+    var expected = 100
+    expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
+  });
+
+  test("Insurance not selected", () => {
+    var data = {
+      fuelSelected: false,
+      fuelAmount: 100,
+      fuelType: "% of Move Cost",
+      moveCost: 100,
+      kilometers: 10
+    }
+    var expected = 0
+    expect(calculateFuelCost(data.fuelSelected, data.fuelAmount, data.fuelType, data.moveCost, data.kilometers)).toBe(expected)
+  });
+});
+
+describe("Get total hours, if not timestop, estimation time + travel", () => {
+  test("Without timestop", () => {
+    var data = {
+      breakTime: "01:00",
+      travelTime: "02:00",
+      estimationTime: "02:00",
+      timeDiff: 10,
+      timeStop: undefined
+    }
+
+    // Travel time + estimation time
+    var expected = 4
+    expect(getTotalHours(data.breakTime, data.travelTime, data.estimationTime, data.timeDiff, data.timeStop)).toBe(expected);
+  });
+
+  test("With timestop", () => {
+    var data = {
+      breakTime: "01:00",
+      travelTime: "02:00",
+      estimationTime: "02:00",
+      timeDiff: 10,
+      timeStop: "01:00"
+    }
+
+    // Travel time - break time + timeDiff
+    var expected = 11
+    expect(getTotalHours(data.breakTime, data.travelTime, data.estimationTime, data.timeDiff, data.timeStop)).toBe(expected);
+  });
+});
+
+describe("calculateTaxes", () => {
+  test("pstChecked", () => {
+    var data = {
+      pstChecked: true,
+      gstHstChecked: true,
+      taxes: [
+        {
+          description: "cde",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      whereProvince: "cde",
+      totalPacking: 150,
+      totalCost: 500
+    }
+    var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
+    expect(result['taxCost']).toBe(40);
+    expect(result['hstTax']).toBe(25);
+    expect(result['pstTax']).toBe(15);
+  });
+
+  test("pstNotChecked", () => {
+    var data = {
+      pstChecked: false,
+      gstHstChecked: true,
+      taxes: [
+        {
+          description: "cde",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      whereProvince: "cde",
+      totalPacking: 150,
+      totalCost: 500
+    }
+    var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
+    expect(result['taxCost']).toBe(25);
+    expect(result['hstTax']).toBe(25);
+    expect(result['pstTax']).toBe(0);
+  });
+
+  test("gstHstpstNotChecked", () => {
+    var data = {
+      pstChecked: false,
+      gstHstChecked: false,
+      taxes: [
+        {
+          description: "cde",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      whereProvince: "cde",
+      totalPacking: 150,
+      totalCost: 500
+    }
+    var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
+    expect(result['taxCost']).toBe(0);
+    expect(result['hstTax']).toBe(0);
+    expect(result['pstTax']).toBe(0);
+  });
+
+  test("no country match", () => {
+    var data = {
+      pstChecked: false,
+      gstHstChecked: false,
+      taxes: [
+        {
+          description: "enc",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      whereProvince: "cde",
+      totalPacking: 150,
+      totalCost: 500
+    }
+    var result = calculateTaxes(data.pstChecked, data.gstHstChecked, data.taxes, data.whereProvince, data.totalPacking, data.totalCost);
+    expect(result['taxCost']).toBe(0);
+    expect(result['hstTax']).toBe(0);
+    expect(result['pstTax']).toBe(0);
+  });
+});
+
+describe("recalculateAllCosts", () => {
+  test("Flat Move Cost", () => {
+    var data = {
+      moveCostType: "Flat",
+      timeStop: "13:55",
+      timeBreak: "01:00",
+      travel: "03:00",
+      timeDiff: 5,
+      estimationTime: "10:00",
+      moveCostHourlyRate: "100.50",
+      discount1Selected: false,
+      discount1Amount: 150.55,
+      discount1Type: "Fixed",
+      discount2Selected: false,
+      discount2Amount: 150,
+      discount2Type: "Hourly",
+      discount3Selected: true,
+      discount3Amount: 100,
+      discount3Type: "Percent",
+      fuelSelected: false,
+      fuelAmount: null,
+      fuelType: null,
+      fuelKilometers: null,
+      insuranceSelected: false,
+      insuranceType: null,
+      insuranceAmount: null,
+      insuranceValuation: null,
+      packingSuppliesSelected: true,
+      packingSuppliesAmount: 150,
+      otherCostSelected: false,
+      otherCostAmount: null,
+      surchargeSelected: false,
+      surchargeAmount: null,
+      ferriesSelected: false,
+      ferriesAmount: null,
+      settlementSelected: false,
+      settlementAmount: 0,
+      tipSelected: true,
+      tipAmount: 150,
+      deposit: 100,
+      payment: 100,
+      taxes: [
+        {
+          description: "enc",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      pstChecked: false,
+      gstHstChecked: false,
+      stopLocationList: [
+        {
+          'province': "cde"
+        }
+      ],
+    }
+
+    var result = recalculateAllCosts(
+      data.moveCostType,
+      data.timeStop,
+      data.timeBreak,
+      data.travel,
+      data.timeDiff,
+      data.estimationTime,
+      data.moveCostHourlyRate,
+      data.discount1Selected,
+      data.discount1Amount,
+      data.discount1Type,
+      data.discount2Selected,
+      data.discount2Amount,
+      data.discount2Type,
+      data.discount3Selected,
+      data.discount3Amount,
+      data.discount3Type,
+      data.fuelSelected,
+      data.fuelAmount,
+      data.fuelType,
+      data.fuelKilometers,
+      data.insuranceSelected,
+      data.insuranceType,
+      data.insuranceAmount,
+      data.insuranceValuation,
+      data.packingSuppliesSelected,
+      data.packingSuppliesAmount,
+      data.otherCostSelected,
+      data.otherCostAmount,
+      data.surchargeSelected,
+      data.surchargeAmount,
+      data.ferriesSelected,
+      data.ferriesAmount,
+      data.settlementSelected,
+      data.settlementAmount,
+      data.tipSelected,
+      data.tipAmount,
+      data.deposit,
+      data.payment,
+      data.taxes,
+      data.pstChecked,
+      data.gstHstChecked,
+      data.stopLocationList
+    )
+    expect(result["newMoveCost"]).toBe(100.50);
+    expect(result["newTotalCost"]).toBe(300);
+    expect(result["newBalanceDue"]).toBe(100);
+    expect(result["newDiscount1Cost"]).toBe(0);
+    expect(result["newDiscount2Cost"]).toBe(0);
+    expect(result["newDiscount3Cost"]).toBe(100.5);
+    expect(result["newFuelCost"]).toBe(0);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(0);
+    expect(result["pstTax"]).toBe(0);
+  });
+
+  test("Houryly Move Cost and Time Stop with timebreak and travel", () => {
+    var data = {
+      moveCostType: "Hourly",
+      timeStop: "13:55",
+      timeBreak: "01:00",
+      travel: "03:00",
+      timeDiff: 5,
+      estimationTime: "10:00",
+      moveCostHourlyRate: "100.50",
+      discount1Selected: false,
+      discount1Amount: 150.55,
+      discount1Type: "Fixed",
+      discount2Selected: false,
+      discount2Amount: 150,
+      discount2Type: "Hourly",
+      discount3Selected: true,
+      discount3Amount: 100,
+      discount3Type: "Percent",
+      fuelSelected: false,
+      fuelAmount: null,
+      fuelType: null,
+      fuelKilometers: null,
+      insuranceSelected: false,
+      insuranceType: null,
+      insuranceAmount: null,
+      insuranceValuation: null,
+      packingSuppliesSelected: true,
+      packingSuppliesAmount: 150,
+      otherCostSelected: false,
+      otherCostAmount: null,
+      surchargeSelected: false,
+      surchargeAmount: null,
+      ferriesSelected: false,
+      ferriesAmount: null,
+      settlementSelected: false,
+      settlementAmount: 0,
+      tipSelected: true,
+      tipAmount: 150,
+      deposit: 100,
+      payment: 100,
+      taxes: [
+        {
+          description: "enc",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      pstChecked: false,
+      gstHstChecked: false,
+      stopLocationList: [
+        {
+          'province': "cde"
+        }
+      ],
+    }
+
+    var result = recalculateAllCosts(
+      data.moveCostType,
+      data.timeStop,
+      data.timeBreak,
+      data.travel,
+      data.timeDiff,
+      data.estimationTime,
+      data.moveCostHourlyRate,
+      data.discount1Selected,
+      data.discount1Amount,
+      data.discount1Type,
+      data.discount2Selected,
+      data.discount2Amount,
+      data.discount2Type,
+      data.discount3Selected,
+      data.discount3Amount,
+      data.discount3Type,
+      data.fuelSelected,
+      data.fuelAmount,
+      data.fuelType,
+      data.fuelKilometers,
+      data.insuranceSelected,
+      data.insuranceType,
+      data.insuranceAmount,
+      data.insuranceValuation,
+      data.packingSuppliesSelected,
+      data.packingSuppliesAmount,
+      data.otherCostSelected,
+      data.otherCostAmount,
+      data.surchargeSelected,
+      data.surchargeAmount,
+      data.ferriesSelected,
+      data.ferriesAmount,
+      data.settlementSelected,
+      data.settlementAmount,
+      data.tipSelected,
+      data.tipAmount,
+      data.deposit,
+      data.payment,
+      data.taxes,
+      data.pstChecked,
+      data.gstHstChecked,
+      data.stopLocationList
+    )
+    expect(result["newMoveCost"]).toBe(703.50);
+    expect(result["newTotalCost"]).toBe(300);
+    expect(result["newBalanceDue"]).toBe(100);
+    expect(result["newDiscount1Cost"]).toBe(0);
+    expect(result["newDiscount2Cost"]).toBe(0);
+    expect(result["newDiscount3Cost"]).toBe(703.50);
+    expect(result["newFuelCost"]).toBe(0);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(0);
+    expect(result["pstTax"]).toBe(0);
+  });
+
+  test("Houryly Move Cost with timestop and taxes", () => {
+    var data = {
+      moveCostType: "Hourly",
+      timeStop: "01:30",
+      timeBreak: "01:00",
+      travel: "03:00",
+      timeDiff: 5,
+      estimationTime: "10:00",
+      moveCostHourlyRate: "100.50",
+      discount1Selected: false,
+      discount1Amount: 150.55,
+      discount1Type: "Fixed",
+      discount2Selected: false,
+      discount2Amount: 150,
+      discount2Type: "Hourly",
+      discount3Selected: true,
+      discount3Amount: 100,
+      discount3Type: "Percent",
+      fuelSelected: false,
+      fuelAmount: null,
+      fuelType: null,
+      fuelKilometers: null,
+      insuranceSelected: false,
+      insuranceType: null,
+      insuranceAmount: null,
+      insuranceValuation: null,
+      packingSuppliesSelected: true,
+      packingSuppliesAmount: 150,
+      otherCostSelected: false,
+      otherCostAmount: null,
+      surchargeSelected: false,
+      surchargeAmount: null,
+      ferriesSelected: false,
+      ferriesAmount: null,
+      settlementSelected: false,
+      settlementAmount: 19,
+      tipSelected: true,
+      tipAmount: 150,
+      deposit: 100,
+      payment: 100,
+      taxes: [
+        {
+          description: "enc",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      pstChecked: true,
+      gstHstChecked: true,
+      stopLocationList: [
+        {
+          'province': "enc"
+        }
+      ],
+    }
+
+    var result = recalculateAllCosts(
+      data.moveCostType,
+      data.timeStop,
+      data.timeBreak,
+      data.travel,
+      data.timeDiff,
+      data.estimationTime,
+      data.moveCostHourlyRate,
+      data.discount1Selected,
+      data.discount1Amount,
+      data.discount1Type,
+      data.discount2Selected,
+      data.discount2Amount,
+      data.discount2Type,
+      data.discount3Selected,
+      data.discount3Amount,
+      data.discount3Type,
+      data.fuelSelected,
+      data.fuelAmount,
+      data.fuelType,
+      data.fuelKilometers,
+      data.insuranceSelected,
+      data.insuranceType,
+      data.insuranceAmount,
+      data.insuranceValuation,
+      data.packingSuppliesSelected,
+      data.packingSuppliesAmount,
+      data.otherCostSelected,
+      data.otherCostAmount,
+      data.surchargeSelected,
+      data.surchargeAmount,
+      data.ferriesSelected,
+      data.ferriesAmount,
+      data.settlementSelected,
+      data.settlementAmount,
+      data.tipSelected,
+      data.tipAmount,
+      data.deposit,
+      data.payment,
+      data.taxes,
+      data.pstChecked,
+      data.gstHstChecked,
+      data.stopLocationList
+    )
+    expect(result["newMoveCost"]).toBe(703.50);
+    expect(result["newTotalCost"]).toBe(322.50);
+    expect(result["newBalanceDue"]).toBe(122.50);
+    expect(result["newDiscount1Cost"]).toBe(0);
+    expect(result["newDiscount2Cost"]).toBe(0);
+    expect(result["newDiscount3Cost"]).toBe(703.50);
+    expect(result["newFuelCost"]).toBe(0);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(7.50);
+    expect(result["pstTax"]).toBe(15);
+  });
+
+  test("Houryly Move Cost with timestop, taxes and fuel", () => {
+    var data = {
+      moveCostType: "Hourly",
+      timeStop: "01:30",
+      timeBreak: "01:00",
+      travel: "03:00",
+      timeDiff: 5,
+      estimationTime: "10:00",
+      moveCostHourlyRate: "100.50",
+      discount1Selected: false,
+      discount1Amount: 150.55,
+      discount1Type: "Fixed",
+      discount2Selected: false,
+      discount2Amount: 150,
+      discount2Type: "Hourly",
+      discount3Selected: true,
+      discount3Amount: 100,
+      discount3Type: "Percent",
+      fuelSelected: true,
+      fuelAmount: 10,
+      fuelType: "% of Move Cost",
+      fuelKilometers: null,
+      insuranceSelected: false,
+      insuranceType: null,
+      insuranceAmount: null,
+      insuranceValuation: null,
+      packingSuppliesSelected: true,
+      packingSuppliesAmount: 150,
+      otherCostSelected: false,
+      otherCostAmount: null,
+      surchargeSelected: false,
+      surchargeAmount: null,
+      ferriesSelected: false,
+      ferriesAmount: null,
+      settlementSelected: false,
+      settlementAmount: 0,
+      tipSelected: true,
+      tipAmount: 150,
+      deposit: 100,
+      payment: 100,
+      taxes: [
+        {
+          description: "enc",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        },
+        {
+          description: "asu",
+          gst_hst_percent: 5,
+          pst_percent: 10
+        }],
+      pstChecked: true,
+      gstHstChecked: true,
+      stopLocationList: [
+        {
+          'province': "enc"
+        }
+      ],
+    }
+
+    var result = recalculateAllCosts(
+      data.moveCostType,
+      data.timeStop,
+      data.timeBreak,
+      data.travel,
+      data.timeDiff,
+      data.estimationTime,
+      data.moveCostHourlyRate,
+      data.discount1Selected,
+      data.discount1Amount,
+      data.discount1Type,
+      data.discount2Selected,
+      data.discount2Amount,
+      data.discount2Type,
+      data.discount3Selected,
+      data.discount3Amount,
+      data.discount3Type,
+      data.fuelSelected,
+      data.fuelAmount,
+      data.fuelType,
+      data.fuelKilometers,
+      data.insuranceSelected,
+      data.insuranceType,
+      data.insuranceAmount,
+      data.insuranceValuation,
+      data.packingSuppliesSelected,
+      data.packingSuppliesAmount,
+      data.otherCostSelected,
+      data.otherCostAmount,
+      data.surchargeSelected,
+      data.surchargeAmount,
+      data.ferriesSelected,
+      data.ferriesAmount,
+      data.settlementSelected,
+      data.settlementAmount,
+      data.tipSelected,
+      data.tipAmount,
+      data.deposit,
+      data.payment,
+      data.taxes,
+      data.pstChecked,
+      data.gstHstChecked,
+      data.stopLocationList
+    )
+    expect(result["newMoveCost"]).toBe(703.50);
+    expect(result["newTotalCost"]).toBe(396.3675);
+    expect(result["newBalanceDue"]).toBe(196.3675);
+    expect(result["newDiscount1Cost"]).toBe(0.00);
+    expect(result["newDiscount2Cost"]).toBe(0.00);
+    expect(result["newDiscount3Cost"]).toBe(703.50);
+    expect(result["newFuelCost"]).toBe(70.35000000000001);
+    expect(result["newInsuranceCost"]).toBe(0);
+    expect(result["hstTax"]).toBe(11.0175);
+    expect(result["pstTax"]).toBe(15);
+  });
+
+
+});

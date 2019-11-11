@@ -19,6 +19,7 @@ import {
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
   SET_TIP_AMOUNT_DATA_SUCCESS,
+  SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
   SET_PAYMENT_TYPE_DATA_SUCCESS,
   SET_PAYMENT_AMOUNT_DATA_SUCCESS,
@@ -46,7 +47,7 @@ import {
 
   SET_FERRY_AMOUNT_SUCCESS,
   SET_DEPOSIT_AMOUNT_SUCCESS,
-  
+
   SET_GST_TAX_CHECKED_SUCCESS,
   SET_PST_TAX_CHECKED_SUCCESS,
 } from '../../constants/ActionType';
@@ -118,25 +119,83 @@ export const setConfirmDataSuccess = (item, response) => ({
 
 export const setCostsSelectedSuccess = (
   item,
-  fieldsSelected,
   gst_hst,
   pst,
-  packingCost,
-  otherCost,
-  surchargeCost,
+  packingSelected,
+  packingAmount,
+  otherCostSelected,
+  otherCostAmount,
+  surchargeSelected,
+  surchargeAmount,
+  tipSelected,
   tipAmount,
+  ferriesSelected,
+  ferriesAmount,
+  settlementSelected,
+  settlementAmount,
+  fuelSelected,
+  fuelKilometers,
+  fuelType,
+  fuelAmount,
+  fuelCost,
+  insuranceSelected,
+  insuranceType,
+  insuranceAmount,
+  insuranceValuation,
+  insuranceCost,
+  discount1Selected,
+  discount1Type,
+  discount1Amount,
+  discount1Cost,
+  discount2Selected,
+  discount2Type,
+  discount2Amount,
+  discount2Cost,
+  discount3Selected,
+  discount3Type,
+  discount3Amount,
+  discount3Cost,
   newTotalCost,
   newBalanceDue,
 ) => ({
   type: SET_COSTS_SELECTED_SUCCESS,
   item,
-  fieldsSelected,
   gst_hst,
   pst,
-  packingCost,
-  otherCost,
-  surchargeCost,
+  packingSelected,
+  packingAmount,
+  otherCostSelected,
+  otherCostAmount,
+  surchargeSelected,
+  surchargeAmount,
+  tipSelected,
   tipAmount,
+  ferriesSelected,
+  ferriesAmount,
+  settlementSelected,
+  settlementAmount,
+  fuelSelected,
+  fuelKilometers,
+  fuelType,
+  fuelAmount,
+  fuelCost,
+  insuranceSelected,
+  insuranceType,
+  insuranceAmount,
+  insuranceValuation,
+  insuranceCost,
+  discount1Selected,
+  discount1Type,
+  discount1Amount,
+  discount1Cost,
+  discount2Selected,
+  discount2Type,
+  discount2Amount,
+  discount2Cost,
+  discount3Selected,
+  discount3Type,
+  discount3Amount,
+  discount3Cost,
   newTotalCost,
   newBalanceDue,
 });
@@ -578,7 +637,20 @@ export const setFuelAmountSuccess = (
     balanceDue
   });
 
-  export const setFuelKilometersSuccess = (
+export const setFuelKilometersSuccess = (
+  item,
+  fuelKilometers,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_FUEL_KILOMETERS_SUCCESS,
     item,
     fuelKilometers,
     moveCost,
@@ -590,105 +662,92 @@ export const setFuelAmountSuccess = (
     totalCostWithTaxes,
     hstTax,
     pstTax,
-    balanceDue) => ({
-      type: SET_FUEL_KILOMETERS_SUCCESS,
-      item,
-      fuelKilometers,
-      moveCost,
-      discount1Cost,
-      discount2Cost,
-      discount3Cost,
-      fuelCost,
-      insuranceCost,
-      totalCostWithTaxes,
-      hstTax,
-      pstTax,
-      balanceDue
-    });
+    balanceDue
+  });
 
-    export const setInsuranceTypeSuccess = (
-      item,
-      insuranceType,
-      moveCost,
-      discount1Cost,
-      discount2Cost,
-      discount3Cost,
-      fuelCost,
-      insuranceCost,
-      totalCostWithTaxes,
-      hstTax,
-      pstTax,
-      balanceDue) => ({
-        type: SET_INSURANCE_TYPE_SUCCESS,
-        item,
-        insuranceType,
-        moveCost,
-        discount1Cost,
-        discount2Cost,
-        discount3Cost,
-        fuelCost,
-        insuranceCost,
-        totalCostWithTaxes,
-        hstTax,
-        pstTax,
-        balanceDue
-      });
-    
-    export const setInsuranceAmountSuccess = (
-      item,
-      insuranceAmount,
-      moveCost,
-      discount1Cost,
-      discount2Cost,
-      discount3Cost,
-      fuelCost,
-      insuranceCost,
-      totalCostWithTaxes,
-      hstTax,
-      pstTax,
-      balanceDue) => ({
-        type: SET_INSURANCE_AMOUNT_SUCCESS,
-        item,
-        insuranceAmount,
-        moveCost,
-        discount1Cost,
-        discount2Cost,
-        discount3Cost,
-        fuelCost,
-        insuranceCost,
-        totalCostWithTaxes,
-        hstTax,
-        pstTax,
-        balanceDue
-      });
-    
-      export const setInsuranceValuationSuccess = (
-        item,
-        insuranceValuation,
-        moveCost,
-        discount1Cost,
-        discount2Cost,
-        discount3Cost,
-        fuelCost,
-        insuranceCost,
-        totalCostWithTaxes,
-        hstTax,
-        pstTax,
-        balanceDue) => ({
-          type: SET_INSURANCE_VALUATION_SUCCESS,
-          item,
-          insuranceValuation,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          totalCostWithTaxes,
-          hstTax,
-          pstTax,
-          balanceDue
-        });
+export const setInsuranceTypeSuccess = (
+  item,
+  insuranceType,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_INSURANCE_TYPE_SUCCESS,
+    item,
+    insuranceType,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  });
+
+export const setInsuranceAmountSuccess = (
+  item,
+  insuranceAmount,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_INSURANCE_AMOUNT_SUCCESS,
+    item,
+    insuranceAmount,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  });
+
+export const setInsuranceValuationSuccess = (
+  item,
+  insuranceValuation,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_INSURANCE_VALUATION_SUCCESS,
+    item,
+    insuranceValuation,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  });
 
 export const setDiscountNotes3Success = (
   item,
@@ -736,7 +795,20 @@ export const setDepositSuccess = (
     balanceDue
   });
 
-  export const setGstTaxCheckedSuccess = (
+export const setGstTaxCheckedSuccess = (
+  item,
+  gstTaxChecked,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_GST_TAX_CHECKED_SUCCESS,
     item,
     gstTaxChecked,
     moveCost,
@@ -748,49 +820,36 @@ export const setDepositSuccess = (
     totalCostWithTaxes,
     hstTax,
     pstTax,
-    balanceDue) => ({
-      type: SET_GST_TAX_CHECKED_SUCCESS,
-      item,
-      gstTaxChecked,
-      moveCost,
-      discount1Cost,
-      discount2Cost,
-      discount3Cost,
-      fuelCost,
-      insuranceCost,
-      totalCostWithTaxes,
-      hstTax,
-      pstTax,
-      balanceDue
-    });
+    balanceDue
+  });
 
-    export const setPstTaxCheckedSuccess = (
-      item,
-      pstTaxChecked,
-      moveCost,
-      discount1Cost,
-      discount2Cost,
-      discount3Cost,
-      fuelCost,
-      insuranceCost,
-      totalCostWithTaxes,
-      hstTax,
-      pstTax,
-      balanceDue) => ({
-        type: SET_PST_TAX_CHECKED_SUCCESS,
-        item,
-        pstTaxChecked,
-        moveCost,
-        discount1Cost,
-        discount2Cost,
-        discount3Cost,
-        fuelCost,
-        insuranceCost,
-        totalCostWithTaxes,
-        hstTax,
-        pstTax,
-        balanceDue
-      });
+export const setPstTaxCheckedSuccess = (
+  item,
+  pstTaxChecked,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue) => ({
+    type: SET_PST_TAX_CHECKED_SUCCESS,
+    item,
+    pstTaxChecked,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  });
 
 export const setOtherCostAmountDataSuccess = (item, newOtherCost, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
   type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
@@ -816,6 +875,16 @@ export const setTipAmountDataSuccess = (item, tipAmount, totalCostWithTaxes, new
   type: SET_TIP_AMOUNT_DATA_SUCCESS,
   item,
   tipAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+});
+
+export const setSettlementAmountDataSuccess = (item, settlementAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax) => ({
+  type: SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
+  item,
+  settlementAmount,
   totalCostWithTaxes,
   newBalanceDue,
   pstTax,
@@ -876,10 +945,40 @@ export const updateCostsSelected = (
   fieldsToUpdate,
   gst_hst,
   pst,
-  packingCost,
-  otherCost,
-  surchargeCost,
+  packingSelected,
+  packingAmount,
+  otherCostSelected,
+  otherCostAmount,
+  surchargeSelected,
+  surchargeAmount,
+  tipSelected,
   tipAmount,
+  ferriesSelected,
+  ferriesAmount,
+  settlementSelected,
+  settlementAmount,
+  fuelSelected,
+  fuelKilometers,
+  fuelType,
+  fuelAmount,
+  fuelCost,
+  insuranceSelected,
+  insuranceType,
+  insuranceAmount,
+  insuranceValuation,
+  insuranceCost,
+  discount1Selected,
+  discount1Type,
+  discount1Amount,
+  discount1Cost,
+  discount2Selected,
+  discount2Type,
+  discount2Amount,
+  discount2Cost,
+  discount3Selected,
+  discount3Type,
+  discount3Amount,
+  discount3Cost,
   newTotalCost,
   newBalanceDue,
 ) => (dispatch) => {
@@ -893,13 +992,42 @@ export const updateCostsSelected = (
             dispatch(
               setCostsSelectedSuccess(
                 'MOVEDETAIL',
-                fieldsToUpdate,
                 gst_hst,
                 pst,
-                packingCost,
-                otherCost,
-                surchargeCost,
+                packingSelected,
+                packingAmount,
+                otherCostSelected,
+                otherCostAmount,
+                surchargeSelected,
+                surchargeAmount,
+                tipSelected,
                 tipAmount,
+                ferriesSelected,
+                ferriesAmount,
+                settlementSelected,
+                settlementAmount,
+                fuelSelected,
+                fuelKilometers,
+                fuelType,
+                fuelAmount,
+                fuelCost,
+                insuranceSelected,
+                insuranceType,
+                insuranceAmount,
+                insuranceValuation,
+                insuranceCost,
+                discount1Selected,
+                discount1Type,
+                discount1Amount,
+                discount1Cost,
+                discount2Selected,
+                discount2Type,
+                discount2Amount,
+                discount2Cost,
+                discount3Selected,
+                discount3Type,
+                discount3Amount,
+                discount3Cost,
                 newTotalCost,
                 newBalanceDue,
               ),
@@ -1993,6 +2121,37 @@ export const updateTipCostAmount = (
   });
 };
 
+export const updateSettlementCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  settlementAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+) => (dispatch) => {
+  dispatch(updateData('MOVEDETAIL'));
+  AsyncStorage.getItem('access_token', (err, token) => {
+    AsyncStorage.getItem('company', (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        .then((response) => {
+          console.log('updateMoveDetails response:', response);
+          if (response.status == 'ok') {
+            dispatch(
+              setSettlementAmountDataSuccess('MOVEDETAIL', settlementAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
+            );
+          } else {
+            dispatch(updateDataError('MOVEDETAIL', response.error));
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+          dispatch(updateDataFailure('MOVEDETAIL'));
+        });
+    });
+  });
+};
+
 export const updateFerryCostAmount = (
   moveId,
   fieldsToUpdate,
@@ -2012,35 +2171,6 @@ export const updateFerryCostAmount = (
             dispatch(
               setFerryAmountSuccess('MOVEDETAIL', ferryAmount, totalCostWithTaxes, newBalanceDue, pstTax, hstTax)
             );
-          } else {
-            dispatch(updateDataError('MOVEDETAIL', response.error));
-          }
-        })
-        .catch((err) => {
-          console.log(err);
-          dispatch(updateDataFailure('MOVEDETAIL'));
-        });
-    });
-  });
-};
-
-
-export const updatePaymentType = (moveId, moveCostId, value) => (dispatch) => {
-  dispatch(updateData('MOVEDETAIL'));
-  AsyncStorage.getItem('access_token', (err, token) => {
-    AsyncStorage.getItem('company', (err, company) => {
-      console.log('token from costhourly start', token);
-      const fieldsToUpdate = [
-        {
-          fieldId: `payment[${moveCostId}][type_payment]`,
-          value,
-        },
-      ];
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
-        .then((response) => {
-          console.log('setPaymentType', response);
-          if (response.status == 'ok') {
-            dispatch(setPaymentTypeDataSuccess('MOVEDETAIL'));
           } else {
             dispatch(updateDataError('MOVEDETAIL', response.error));
           }

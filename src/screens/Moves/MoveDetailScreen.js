@@ -1,7 +1,7 @@
 import React from "react";
 import { FontAwesome } from "@expo/vector-icons";
 import { getTimeDiff, tConv24 } from "../../utils/helperFunction";
-import { calculateTaxes, calculateTotalCost } from "../../utils/screens/Moves/MoveDetailHelper";
+import { calculateTaxes } from "../../utils/screens/Moves/MoveDetailHelper";
 import { getFormattedDate } from "../../utils/helperFunction";
 import { showAlert, singleAlert } from "../../utils/helperFunction";
 import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
@@ -348,6 +348,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -395,7 +398,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -480,6 +483,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -527,7 +533,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -609,6 +615,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -656,7 +665,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -734,6 +743,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -781,7 +793,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -859,6 +871,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -906,7 +921,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -986,6 +1001,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -1115,6 +1133,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -1162,7 +1183,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost['newBalanceDue']
+            value: allCost['newTotalCost']
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1242,6 +1263,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -1354,7 +1378,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1409,7 +1433,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1464,7 +1488,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1522,7 +1546,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1542,7 +1566,7 @@ export default class MoveDetailScreen extends React.Component {
         console.log(`Total cost: ${data.move.total_cost} `)
         newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
         console.log(`Total cost: ${newTotalCost} `)
-        newTotalCost = newTotalCost - parseFloat(data.money.packing_supplies.total_packing) + parseFloat(value)
+        newTotalCost = parseFloat(newTotalCost) - parseFloat(data.money.packing_supplies.total_packing) + parseFloat(value)
         console.log(`Total cost: ${newTotalCost} `)
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
@@ -1558,8 +1582,8 @@ export default class MoveDetailScreen extends React.Component {
         )
 
         console.log(`Taxes cost: ${taxCost}, ${pstTax}, ${hstTax} `);
-        totalCostWithTaxes = newTotalCost + taxCost;
-        console.log(`Total cost: ${newTotalCost} `)
+        totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
+        console.log(`Total cost: ${totalCostWithTaxes} `)
         console.log(`Balance due: ${data.move.balance_due}`)
         newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes);
         console.log(`Balance due: ${newBalanceDue} `)
@@ -1653,7 +1677,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1674,7 +1698,7 @@ export default class MoveDetailScreen extends React.Component {
         value = value.replace("$", "");
         value = value ? value : 0;
         newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-        newTotalCost = newTotalCost - parseFloat(data.money.other_cost.other_cost || 0) + parseFloat(value)
+        newTotalCost = parseFloat(newTotalCost) - parseFloat(data.money.other_cost.other_cost || 0) + parseFloat(value)
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
         let stopLocationListLength = data.where.location_to.length;
@@ -1688,7 +1712,7 @@ export default class MoveDetailScreen extends React.Component {
           newTotalCost - totalTip
         )
 
-        totalCostWithTaxes = newTotalCost + taxCost
+        totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost)
         newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
         let fieldsToUpdate = [
@@ -1778,7 +1802,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: data.move.balance_due
+            value: data.move.total_cost
           },
           {
             fieldId: `move_record[gst_hst]`,
@@ -1797,7 +1821,7 @@ export default class MoveDetailScreen extends React.Component {
         value = value ? value : 0;
 
         newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-        newTotalCost = newTotalCost - parseFloat(data.money.surcharge.surcharge || 0) + parseFloat(value)
+        newTotalCost = parseFloat(newTotalCost) - parseFloat(data.money.surcharge.surcharge || 0) + parseFloat(value)
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
         let stopLocationListLength = data.where.location_to.length;
@@ -1811,7 +1835,7 @@ export default class MoveDetailScreen extends React.Component {
           newTotalCost - totalTip
         )
 
-        totalCostWithTaxes = newTotalCost + taxCost
+        totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
         newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
 
         let fieldsToUpdate = [
@@ -1912,6 +1936,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -2042,6 +2069,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2170,6 +2200,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2295,6 +2328,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -2425,6 +2461,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2551,6 +2590,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -2632,7 +2674,7 @@ export default class MoveDetailScreen extends React.Component {
         value = value ? value : 0;
 
         newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-        newTotalCost = newTotalCost - parseFloat(data.money.ferries.amount || 0) + parseFloat(value)
+        newTotalCost = parseFloat(newTotalCost) - parseFloat(data.money.ferries.amount || 0) + parseFloat(value)
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
         let stopLocationListLength = data.where.location_to.length;
         let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
@@ -2645,7 +2687,7 @@ export default class MoveDetailScreen extends React.Component {
           newTotalCost - totalTip,
         )
 
-        totalCostWithTaxes = newTotalCost + taxCost
+        totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost)
         newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
         let fieldsToUpdate = [
           {
@@ -2703,7 +2745,7 @@ export default class MoveDetailScreen extends React.Component {
         value = value ? value : 0;
 
         newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
-        newTotalCost = newTotalCost - parseFloat(data.money.tip.amount || 0) + parseFloat(value)
+        newTotalCost = parseFloat(newTotalCost) - parseFloat(data.money.tip.amount || 0) + parseFloat(value)
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
         let stopLocationListLength = data.where.location_to.length;
         let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
@@ -2715,7 +2757,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.packing_supplies.total_packing || 0,
           newTotalCost - value,
         )
-        totalCostWithTaxes = newTotalCost + taxCost
+        totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost)
         newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
         let fieldsToUpdate = [
           {
@@ -2757,6 +2799,72 @@ export default class MoveDetailScreen extends React.Component {
         ];
 
         this.props.updateTipCostAmount(
+          data.move.id,
+          fieldsToUpdate,
+          value,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        );
+      }
+
+      /** Tip */
+      if (type == "settlement_amount") {
+        value = value.replace("$", "");
+        value = value ? value : 0;
+
+        newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
+        newTotalCost = parseFloat(newTotalCost) + parseFloat(data.money.settlement.amount || 0) - parseFloat(value)
+        // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
+        let stopLocationListLength = data.where.location_to.length;
+        let lastStopLocationProvince = stopLocationListLength > 0 ? data.where.location_to[stopLocationListLength - 1]['province'] : '';
+        var { taxCost, pstTax, hstTax } = calculateTaxes(
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.province_taxes,
+          lastStopLocationProvince,
+          data.money.packing_supplies.total_packing || 0,
+          newTotalCost - data.money.tip.tip_cost,
+        )
+        totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost)
+        newBalanceDue = parseFloat(data.move.balance_due) - parseFloat(data.move.total_cost) + parseFloat(totalCostWithTaxes)
+        let fieldsToUpdate = [
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
+            value: data.money.start_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][stop]`,
+            value: data.money.stop_time,
+          },
+          {
+            fieldId: `cost_hourly[${data.money.move_cost.id}][breaks]`,
+            value: data.money.move_cost.breaks,
+          },
+          {
+            fieldId: `settlement[${data.money.settlement.id}][amount]`,
+            value,
+          }, 
+          {
+            fieldId: `move_record[total_cost]`,
+            value: totalCostWithTaxes
+          },  
+          {
+            fieldId: `move_record[balance_due]`,
+            value: newBalanceDue
+          },
+          {
+            fieldId: `move_record[pst]`,
+            value: pstTax
+          },
+          {
+            fieldId: `move_record[gst_hst]`,
+            value: hstTax
+          }
+        ];
+
+        this.props.updateSettlementCostAmount(
           data.move.id,
           fieldsToUpdate,
           value,
@@ -2819,6 +2927,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -2946,6 +3057,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -3071,6 +3185,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -3227,6 +3344,9 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
+          
+          data.move.settlement_selected,
+          data.money.settlement.amount,
 
           data.move.tip_selected,
           data.money.tip.tip_cost,
@@ -3315,6 +3435,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -3400,6 +3523,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -3484,6 +3610,9 @@ export default class MoveDetailScreen extends React.Component {
           data.move.ferries_selected,
           data.money.ferries.amount,
 
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
           data.move.tip_selected,
           data.money.tip.tip_cost,
 
@@ -3519,8 +3648,9 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "complete":
         let totalCost = parseFloat(data.move.total_cost || 0)
+        let deposit = parseFloat(data.money.desposit || 0)
         let paymentAmount = parseFloat(this.state.paymentAmount || 0)
-        balanceDue = totalCost - paymentAmount
+        balanceDue = totalCost - deposit - paymentAmount
         this.props.updatePaymentAmount(data.move.id, data.money.move_cost.id, paymentAmount, balanceDue, this.state.receiverSelected, this.state.paymentTypeSelected);
         if (balanceDue <= 0) {
           this.props.setCompleteStage(data.move.id);
@@ -3588,25 +3718,38 @@ export default class MoveDetailScreen extends React.Component {
           marginTop: 10
         }}
       >
+
         <Text style={styles.title}>Total Cost</Text>
-        {this.state.data && this.state.data.move && this.state.data.move.balance_due && (
+        {this.state.data && this.state.data.move && this.state.data.move.total_cost && (
           <Text style={styles.text}>{`$ ${parseFloat(this.state.data.move.total_cost).toFixed(2) || 0}`}</Text>
         )}
+
+        <Text style={styles.title}>Deposit</Text>
+        {this.state.data && this.state.data.move && this.state.data.move.balance_due && (
+          <Text style={styles.text}>{`$ ${parseFloat(this.state.data.money.desposit).toFixed(2) || 0}`}</Text>
+        )}
+
+        <Text style={styles.title}>Payment Received</Text>
+        {this.state.data && this.state.data.money && this.state.data.money && (
+          <Item regular>
+            <Input
+              placeholder="Enter payment"
+              style={styles.textInput}
+              defaultValue={parseFloat(this.state.data.money.payment || 0).toFixed(2)}
+              placeholderTextColor="gray"
+              onChangeText={text => this.setState({ paymentAmount: text })}
+            />
+          </Item>
+        )}
+
+        {/*Gray line*/}
+        <View style={styles.grayLine} />
+        <View style={styles.grayLine} />
+
         <Text style={styles.title}>Balance Due</Text>
         {this.state.data && this.state.data.move && this.state.data.move.balance_due && (
-          <Text style={styles.text}>{`$ ${parseFloat(this.state.data.move.balance_due).toFixed(2) || 0}`}</Text>
+          <Text style={styles.text}>{`$ ${parseFloat(this.state.data.move.total_cost || 0) - parseFloat(this.state.data.money.desposit || 0) - parseFloat(this.state.paymentAmount || 0)}`}</Text>
         )}
-        <Text style={styles.title}>Payment Received</Text>
-        <Item regular>
-          <Input
-            placeholder="Enter payment"
-            style={styles.textInput}
-            value={this.state.paymentAmount}
-            placeholderTextColor="gray"
-            onChangeText={text => this.setState({ paymentAmount: text })}
-            defaultValue={"0"}
-          />
-        </Item>
 
         <Text style={styles.title}>Received By</Text>
         <ListItem onPress={() => this.setState({ receiverSelected: 'Truck' })}>
@@ -3717,8 +3860,6 @@ export default class MoveDetailScreen extends React.Component {
     const {
       getMoveDetails,
       updateCostsSelected,
-      updatePaymentType,
-      updatePaymentAmount
     } = this.props;
     const {
       data,
@@ -3864,8 +4005,6 @@ export default class MoveDetailScreen extends React.Component {
                     isComplete={isComplete}
                     handleActionButton={this.handleActionButton.bind(this)}
                     onChangeTextHandler={this.onChangeTextHandler.bind(this)}
-                    updatePaymentType={updatePaymentType}
-                    updatePaymentAmount={updatePaymentAmount}
                     updateCostsSelected={updateCostsSelected}
                   />
                 </ExpandableCard>
@@ -3923,6 +4062,12 @@ export default class MoveDetailScreen extends React.Component {
 }
 
 var styles = StyleSheet.create({
+  grayLine: {
+    borderBottomColor: "gray",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 5
+  },
   modifiedRadio: {
 
   },

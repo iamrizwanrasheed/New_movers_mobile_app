@@ -4,7 +4,7 @@ import { View, Text, ListItem, CheckBox, Body } from 'native-base';
 import { MaterialIcons } from "@expo/vector-icons";
 
 export default Taxes = (props) => {
-  const { move, onChangeTextHandler } = props;
+  const { move, onChangeTextHandler, isComplete, permissions } = props;
   return (
     <View>
       {/** Header - Move cost and amount */}

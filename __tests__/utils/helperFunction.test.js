@@ -56,6 +56,10 @@ describe("helper functions", () => {
     timeStart = undefined;
     timeEnd = "14:00";
     expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 0, diffFormatted: '00:00' });
+
+    timeStart = "13:00";
+    timeEnd = "19:35";
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 6.583333333333333, diffFormatted: '06:35' });
   });
 
   test("addTimes", () => {
@@ -76,9 +80,7 @@ describe("helper functions", () => {
   test("getFirstTodayIndex", () => {
     expect(getFirstTodayIndex({ move_time: "2019-11-05T00:00:00.000Z" })).toBe(false);
     expect(getFirstTodayIndex({ move_time: "2019-10-23T00:00:00.000Z" })).toBe(false);
-    //Paraguay is -3 hours, so, 2019-11-05T03:00:00.000Z in PY is 2019-11-05T00:00:00.000Z
-    expect(getFirstTodayIndex({ move_time: "2019-11-05T03:00:00.000Z" })).toBe(true);
-    expect(getFirstTodayIndex({ move_time: "2019-11-05T16:50:00.000Z" })).toBe(true);
+    expect(getFirstTodayIndex({ move_time: new Date().toISOString() })).toBe(true);
   });
 
   test("getCommaSeparatedValues", () => {
