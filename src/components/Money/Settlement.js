@@ -1,29 +1,32 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text, Picker, Input, Item } from 'native-base';
-import { FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome5 } from '@expo/vector-icons';
 import { showAlert } from '../../utils/helperFunction';
 
 export default class Settlement extends React.Component {
   constructor(props) {
-    super(props)
+    super(props);
+    this.timeout = 0;
   }
 
-  openSettlementConfirmationModal() {
-    setTimeout(() => {
+  openSettlementConfirmationModal(value) {
+    if (this.timeout) clearTimeout(this.timeout);
+    this.timeout = setTimeout(() => {
+      const { onChangeTextHandler } = this.props;
       showAlert(
-        () => console.log('on press ok'),
-        () => console.log('on press no'),
+        () => onChangeTextHandler(`true_${value}`, 'settlement_amount'),
+        () => onChangeTextHandler(`false_${value}`, 'settlement_amount'),
         () => console.log('on press cancel'),
         'Settlement',
-        'Send Messages?'
+        'Send Messages?',
       );
-    }, 1000)
+    }, 1500);
   }
 
 
   render() {
-    const { money, permissions, isComplete, onChangeTextHandler } = this.props;
+    const { money, permissions, isComplete } = this.props;
     return (
       <View>
         {/** Header - Settlement amount */}
@@ -49,7 +52,7 @@ export default class Settlement extends React.Component {
                 placeholderTextColor="gray"
                 defaultValue={`$${parseFloat(money.settlement.amount || 0).toFixed(2)}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
-                onChange={(event) => this.openSettlementConfirmationModal()}
+                onChange={(event) => this.openSettlementConfirmationModal(event.nativeEvent.text)}
               />
             </Item>
           </View>

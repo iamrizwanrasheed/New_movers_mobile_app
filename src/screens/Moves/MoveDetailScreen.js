@@ -2814,8 +2814,12 @@ export default class MoveDetailScreen extends React.Component {
 
       /** Tip */
       if (type == "settlement_amount") {
+        // Split value to get confirmation (yes)
+        let splittedSettlement = value && value.split('_');
+        let sendConfirm = splittedSettlement.length > 0 ? splittedSettlement[0] : '';
+        value = splittedSettlement.length > 0 ? splittedSettlement[1] : 0;
         value = value.replace("$", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
         newTotalCost = parseFloat(newTotalCost) + parseFloat(data.money.settlement.amount || 0) - parseFloat(value)
@@ -2846,13 +2850,17 @@ export default class MoveDetailScreen extends React.Component {
             value: data.money.move_cost.breaks,
           },
           {
+            fieldId: `settlement[${data.money.settlement.id}][send_settlement_mail]`,
+            value: sendConfirm,
+          },
+          {
             fieldId: `settlement[${data.money.settlement.id}][amount]`,
             value,
-          }, 
+          },
           {
             fieldId: `move_record[total_cost]`,
             value: totalCostWithTaxes
-          },  
+          },
           {
             fieldId: `move_record[balance_due]`,
             value: newBalanceDue
@@ -3347,7 +3355,7 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
-          
+
           data.move.settlement_selected,
           data.money.settlement.amount,
 
