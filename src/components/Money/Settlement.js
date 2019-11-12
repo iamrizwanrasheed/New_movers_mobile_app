@@ -1,44 +1,67 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text, Picker, Input, Item } from 'native-base';
-import { FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome5 } from '@expo/vector-icons';
+import { showAlert } from '../../utils/helperFunction';
 
-export default Settlement = (props) => {
-  const { money, permissions, isComplete, onChangeTextHandler } = props;
-  return (
-    <View>
-      {/** Header - Move cost and amount */}
-      <View style={styles.sectionContainer}>
-        <View style={styles.titleAndIcon}>
-          <FontAwesome5 name="clipboard" size={18} style={styles.icon} />
-          <Text style={styles.title}>Settlement</Text>
+export default class Settlement extends React.Component {
+  constructor(props) {
+    super(props);
+    this.timeout = 0;
+  }
+
+  openSettlementConfirmationModal(value) {
+    if (this.timeout) clearTimeout(this.timeout);
+    this.timeout = setTimeout(() => {
+      const { onChangeTextHandler } = this.props;
+      showAlert(
+        () => onChangeTextHandler(`true_${value}`, 'settlement_amount'),
+        () => onChangeTextHandler(`false_${value}`, 'settlement_amount'),
+        () => console.log('on press cancel'),
+        'Settlement',
+        'Send Messages?',
+      );
+    }, 1500);
+  }
+
+
+  render() {
+    const { money, permissions, isComplete } = this.props;
+    return (
+      <View>
+        {/** Header - Settlement amount */}
+        <View style={styles.sectionContainer}>
+          <View style={styles.titleAndIcon}>
+            <FontAwesome5 name="clipboard" size={18} style={styles.icon} />
+            <Text style={styles.title}>Settlement</Text>
+          </View>
+          <Text style={styles.amount}>
+            -${parseFloat(money.settlement.amount || 0).toFixed(2)}
+          </Text>
         </View>
-        <Text style={styles.amount}>
-          -${parseFloat(money.settlement.amount || 0).toFixed(2)}
-        </Text>
-      </View>
 
-      {/*Gray line*/}
-      <View style={styles.grayLine} />
+        {/*Gray line*/}
+        <View style={styles.grayLine} />
 
-      {/** Amount */}
-      <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, width: '90%' }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
-            <Input
-              placeholderTextColor="gray"
-              defaultValue={`$${parseFloat(money.settlement.amount || 0).toFixed(2)}`}
-              editable={!isComplete && permissions.can_edit_my_moves}
-              onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'settlement_amount')}
-            />
-          </Item>
+        {/** Amount */}
+        <View style={styles.sectionContainer}>
+          <View style={{ flex: 1, width: '90%' }}>
+            <Text style={styles.label}>AMOUNT</Text>
+            <Item regular style={styles.input}>
+              <Input
+                placeholderTextColor="gray"
+                defaultValue={`$${parseFloat(money.settlement.amount || 0).toFixed(2)}`}
+                editable={!isComplete && permissions.can_edit_my_moves}
+                onChange={(event) => this.openSettlementConfirmationModal(event.nativeEvent.text)}
+              />
+            </Item>
+          </View>
+
         </View>
-
       </View>
-    </View>
-  );
-};
+    );
+  }
+}
 
 var styles = StyleSheet.create({
   sectionContainer: {

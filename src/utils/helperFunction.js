@@ -166,26 +166,41 @@ const getTextMonth = (monthNumber) => {
 /**
  * Show alert with custom title, content and confirmation
  * //TODO describe funtion
- * @param {*} onPressOk
- * @param {*} onPressCancel
- * @param {*} alertTitle
- * @param {*} alertContent
+ * @param {function} onPressOk
+ * @param {function} onPressNo (optional)
+ * @param {function} onPressCancel
+ * @param {string} alertTitle
+ * @param {string} alertContent
  */
 export const showAlert = (
   onPressOk,
+  onPressNo,
   onPressCancel,
   alertTitle,
   alertContent,
 ) => {
-  Alert.alert(
-    alertTitle,
-    alertContent,
-    [
-      { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
-      { text: 'Accept', onPress: onPressOk },
-    ],
-    { cancelable: true },
-  );
+  if (onPressNo) {
+    Alert.alert(
+      alertTitle,
+      alertContent,
+      [
+        { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
+        { text: 'Yes', onPress: onPressOk },
+        { text: 'No', onPress: onPressNo, style: 'destructive' },
+      ],
+      { cancelable: true },
+    );
+  } else {
+    Alert.alert(
+      alertTitle,
+      alertContent,
+      [
+        { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
+        { text: 'Accept', onPress: onPressOk },
+      ],
+      { cancelable: true },
+    );
+  }
   return result;
 };
 

@@ -224,6 +224,7 @@ export default class MoveDetailScreen extends React.Component {
     setTimeout(() => {
       showAlert(
         () => this.onPressOk(type, date),
+        undefined,
         () => this.onPressCancel(type),
         title,
         content
@@ -239,6 +240,7 @@ export default class MoveDetailScreen extends React.Component {
     const alertContent = "This will confirm that you have received this move.";
     showAlert(
       () => this.onPressOk("confirm"),
+      undefined,
       this.onPressCancel("confirm"),
       alertTitle,
       alertContent
@@ -267,6 +269,7 @@ export default class MoveDetailScreen extends React.Component {
         "You will no longer be able to edit the move contract.";
       showAlert(
         () => this.onPressOk("complete"),
+        undefined,
         this.onPressCancel("complete"),
         alertTitle,
         alertContent
@@ -2809,10 +2812,14 @@ export default class MoveDetailScreen extends React.Component {
         );
       }
 
-      /** Tip */
+      /** Settlement */
       if (type == "settlement_amount") {
+        // Split value to get confirmation (eg. true_$12345, false_12345)
+        let splittedSettlement = value && value.split('_');
+        let sendConfirm = splittedSettlement.length > 0 ? splittedSettlement[0] : '';
+        value = splittedSettlement.length > 0 ? splittedSettlement[1] : 0;
         value = value.replace("$", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         newTotalCost = parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst) - parseFloat(data.move.pst)
         newTotalCost = parseFloat(newTotalCost) + parseFloat(data.money.settlement.amount || 0) - parseFloat(value)
@@ -2845,11 +2852,11 @@ export default class MoveDetailScreen extends React.Component {
           {
             fieldId: `settlement[${data.money.settlement.id}][amount]`,
             value,
-          }, 
+          },
           {
             fieldId: `move_record[total_cost]`,
             value: totalCostWithTaxes
-          },  
+          },
           {
             fieldId: `move_record[balance_due]`,
             value: newBalanceDue
@@ -2866,12 +2873,14 @@ export default class MoveDetailScreen extends React.Component {
 
         this.props.updateSettlementCostAmount(
           data.move.id,
+          data.money.settlement.id,
           fieldsToUpdate,
           value,
           totalCostWithTaxes,
           newBalanceDue,
           pstTax,
-          hstTax
+          hstTax,
+          sendConfirm
         );
       }
 
@@ -3344,7 +3353,7 @@ export default class MoveDetailScreen extends React.Component {
 
           data.move.ferries_selected,
           data.money.ferries.amount,
-          
+
           data.move.settlement_selected,
           data.money.settlement.amount,
 
