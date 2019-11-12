@@ -224,6 +224,7 @@ export default class MoveDetailScreen extends React.Component {
     setTimeout(() => {
       showAlert(
         () => this.onPressOk(type, date),
+        undefined,
         () => this.onPressCancel(type),
         title,
         content
@@ -239,6 +240,7 @@ export default class MoveDetailScreen extends React.Component {
     const alertContent = "This will confirm that you have received this move.";
     showAlert(
       () => this.onPressOk("confirm"),
+      undefined,
       this.onPressCancel("confirm"),
       alertTitle,
       alertContent
@@ -267,6 +269,7 @@ export default class MoveDetailScreen extends React.Component {
         "You will no longer be able to edit the move contract.";
       showAlert(
         () => this.onPressOk("complete"),
+        undefined,
         this.onPressCancel("complete"),
         alertTitle,
         alertContent

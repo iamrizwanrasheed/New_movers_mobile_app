@@ -173,19 +173,33 @@ const getTextMonth = (monthNumber) => {
  */
 export const showAlert = (
   onPressOk,
+  onPressNo,
   onPressCancel,
   alertTitle,
   alertContent,
 ) => {
-  Alert.alert(
-    alertTitle,
-    alertContent,
-    [
-      { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
-      { text: 'Accept', onPress: onPressOk },
-    ],
-    { cancelable: true },
-  );
+  if (onPressNo) {
+    Alert.alert(
+      alertTitle,
+      alertContent,
+      [
+        { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
+        { text: 'No', onPress: onPressNo, style: 'destructive' },
+        { text: 'Yes', onPress: onPressOk },
+      ],
+      { cancelable: true },
+    );
+  } else {
+    Alert.alert(
+      alertTitle,
+      alertContent,
+      [
+        { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
+        { text: 'Accept', onPress: onPressOk },
+      ],
+      { cancelable: true },
+    );
+  }
   return result;
 };
 
