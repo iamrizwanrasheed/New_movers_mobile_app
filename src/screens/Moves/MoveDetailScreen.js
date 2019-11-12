@@ -2812,9 +2812,9 @@ export default class MoveDetailScreen extends React.Component {
         );
       }
 
-      /** Tip */
+      /** Settlement */
       if (type == "settlement_amount") {
-        // Split value to get confirmation (yes)
+        // Split value to get confirmation (eg. true_$12345, false_12345)
         let splittedSettlement = value && value.split('_');
         let sendConfirm = splittedSettlement.length > 0 ? splittedSettlement[0] : '';
         value = splittedSettlement.length > 0 ? splittedSettlement[1] : 0;
@@ -2850,10 +2850,6 @@ export default class MoveDetailScreen extends React.Component {
             value: data.money.move_cost.breaks,
           },
           {
-            fieldId: `settlement[${data.money.settlement.id}][send_settlement_mail]`,
-            value: sendConfirm,
-          },
-          {
             fieldId: `settlement[${data.money.settlement.id}][amount]`,
             value,
           },
@@ -2877,12 +2873,14 @@ export default class MoveDetailScreen extends React.Component {
 
         this.props.updateSettlementCostAmount(
           data.move.id,
+          data.money.settlement.id,
           fieldsToUpdate,
           value,
           totalCostWithTaxes,
           newBalanceDue,
           pstTax,
-          hstTax
+          hstTax,
+          sendConfirm
         );
       }
 

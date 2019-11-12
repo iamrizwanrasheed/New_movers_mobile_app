@@ -985,7 +985,7 @@ export const updateCostsSelected = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateCostSelected', response);
           if (response.status == 'ok') {
@@ -1062,7 +1062,7 @@ export const updateDiscount1Type = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount1Type', response);
           if (response.status == 'ok') {
@@ -1112,7 +1112,7 @@ export const updateDiscount1Amount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount1Amount', response);
           if (response.status == 'ok') {
@@ -1152,7 +1152,7 @@ export const updateDiscount1Notes = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount1Note', response);
           if (response.status == 'ok') {
@@ -1192,7 +1192,7 @@ export const updateDiscount2Type = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount1Type', response);
           if (response.status == 'ok') {
@@ -1242,7 +1242,7 @@ export const updateDiscount2Amount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount1Amount', response);
           if (response.status == 'ok') {
@@ -1282,7 +1282,7 @@ export const updateDiscount2Notes = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount1Note', response);
           if (response.status == 'ok') {
@@ -1322,7 +1322,7 @@ export const updateDiscount3Type = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount3Type', response);
           if (response.status == 'ok') {
@@ -1372,7 +1372,7 @@ export const updateDiscount3Amount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount3Amount', response);
           if (response.status == 'ok') {
@@ -1412,7 +1412,7 @@ export const updateDiscount3Notes = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDiscount3Note', response);
           if (response.status == 'ok') {
@@ -1452,7 +1452,7 @@ export const updateFuelType = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateFuelType', response);
           if (response.status == 'ok') {
@@ -1502,7 +1502,7 @@ export const updateFuelAmount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateFuelAmount', response);
           if (response.status == 'ok') {
@@ -1552,7 +1552,7 @@ export const updateFuelKilometers = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateFuelKilometers', response);
           if (response.status == 'ok') {
@@ -1602,7 +1602,7 @@ export const updateInsuranceType = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateInsuranceType', response);
           if (response.status == 'ok') {
@@ -1652,7 +1652,7 @@ export const updateInsuranceAmount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateInsuranceAmount', response);
           if (response.status == 'ok') {
@@ -1702,7 +1702,7 @@ export const updateInsuranceValuation = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateInsuranceValution=', response);
           if (response.status == 'ok') {
@@ -1753,7 +1753,7 @@ export const updateMoveCostType = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateMoveCosttype', response);
           if (response.status == 'ok') {
@@ -1801,7 +1801,7 @@ export const updateMoveHourlyRate = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateMoveHourlyRate', response);
           if (response.status == 'ok') {
@@ -1848,7 +1848,7 @@ export const updateDeposit = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateDeposit', response);
           if (response.status == 'ok') {
@@ -1898,7 +1898,7 @@ export const updateGstTaxChecked = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateGstTax', response);
           if (response.status == 'ok') {
@@ -1948,7 +1948,7 @@ export const updatePstTaxChecked = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateGstTax', response);
           if (response.status == 'ok') {
@@ -1984,7 +1984,7 @@ export const updateCharges = (moveId, fieldsToUpdate) => (dispatch) => {
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateChargesID', response);
           if (response.status == 'ok') {
@@ -2013,7 +2013,7 @@ export const updatePackingAmount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
@@ -2042,7 +2042,7 @@ export const updateOtherCostAmount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
@@ -2071,7 +2071,7 @@ export const updateSurchargeCostAmount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
@@ -2102,7 +2102,7 @@ export const updateTipCostAmount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
@@ -2123,17 +2123,22 @@ export const updateTipCostAmount = (
 
 export const updateSettlementCostAmount = (
   moveId,
+  settlementId,
   fieldsToUpdate,
   settlementAmount,
   totalCostWithTaxes,
   newBalanceDue,
   pstTax,
-  hstTax
+  hstTax,
+  sendConfirm
 ) => (dispatch) => {
+  let params = [];
+  params.push(`send_settlement_mail=${sendConfirm}`);
+  params.push(`move_record_settlement_id=${settlementId}`);
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, params)
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
@@ -2164,7 +2169,7 @@ export const updateFerryCostAmount = (
   dispatch(updateData('MOVEDETAIL'));
   AsyncStorage.getItem('access_token', (err, token) => {
     AsyncStorage.getItem('company', (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('updateMoveDetails response:', response);
           if (response.status == 'ok') {
@@ -2207,7 +2212,7 @@ export const updatePaymentAmount = (moveId, moveCostId, payment, newBalanceDue, 
       ];
       console.log('token from costhourly start', token);
       console.log('fields to update', fieldsToUpdate);
-      updateMoveDetails(token, company, moveId, fieldsToUpdate)
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then((response) => {
           console.log('setPaymentAmount', response);
           if (response.status == 'ok') {
@@ -2297,7 +2302,7 @@ export const setCostHourlyStartAction = (
             value: timeDiff
           }
         ];
-        updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
           .then((response) => {
             console.log('setCostHourlyStartResponse', response);
             if (response.status == 'ok') {
@@ -2407,7 +2412,7 @@ export const setCostHourlyStopAction = (
             value: timeDiff
           }
         ];
-        updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
           .then((response) => {
             console.log('setCostHourlyStartResponse', response);
             if (response.status == 'ok') {
@@ -2521,7 +2526,7 @@ export const setCostHourlyBreakAction = (
             value: timeDiff
           }
         ];
-        updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
           .then((response) => {
             console.log('setCostHourlyBreakResponse', response);
             if (response.status == 'ok') {
@@ -2634,7 +2639,7 @@ export const setCostHourlyTravelAction = (
             value: timeDiff
           }
         ];
-        updateMoveDetails(token, company, moveId, fieldsToUpdate)
+        updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
           .then((response) => {
             console.log('setCostHourlyBreakResponse', response);
             if (response.status == 'ok') {
