@@ -5,6 +5,7 @@ import { StyleSheet, FlatList, AsyncStorage, ActivityIndicator, RefreshControl }
 import { AntDesign } from '@expo/vector-icons';
 import DatePicker from 'react-native-datepicker'
 import { getStatement } from '../../api';
+import { FontAwesome } from "@expo/vector-icons";
 ///////////////////////////////////
 
 /////////////////////////////////
@@ -22,9 +23,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     headerText: {
-        color: '#444444',
+        color: '#666',
         fontWeight: 'bold',
-        fontSize: 11,
+        fontSize: 12,
         overflow: 'hidden',
     },
     blockSmall: {
@@ -238,7 +239,7 @@ export default class StatementTable extends React.Component {
 
     datePikerFun(text) {
         return <DatePicker
-            style={{ width: 160 }}
+            style={{ width: 136}}
             date={text === 'from' ? this.state.dateFrom : this.state.dateTo}
             mode="date"
             placeholder="select date"
@@ -247,25 +248,28 @@ export default class StatementTable extends React.Component {
             confirmBtnText="Confirm"
             cancelBtnText="Cancel"
             iconComponent={
-                <AntDesign
-                    size={26}
-                    color='gray'
-                    name='calendar'
-                    style={{
-                        position: 'absolute',
-                        left: 8,
-                        top: 6,
-                    }}
+                <FontAwesome name='calendar' size={20} color='#ccc' style={{position: 'absolute', left: 10, top: 10}}/>
+                // <AntDesign
+                //     size={26}
+                //     color='gray'
+                //     name='calendar'
+                //     style={{
+                //         position: 'absolute',
+                //         left: 12,
+                //         top: 20,
+                //     }}
 
-                />}
+                // />
+            }
             customStyles={{
                 dateInput: {
-                    paddingLeft: 8,
+                    paddingLeft: 25,
                     height: 40,
-                    fontSize: 18,
+                    fontSize: 16,
                     borderRadius: 4,
                     borderWidth: 1,
-                    backgroundColor: '#fff'
+                    backgroundColor: '#fff',
+                    borderColor: '#ccc',
                 },
                 placeholderText: {
                     fontSize: 15,
@@ -305,10 +309,10 @@ export default class StatementTable extends React.Component {
         return (
             data.length > 0 ?
                 <View style={{ flex: 1 }}>
-                    <View style={{ flexDirection: 'row', backgroundColor: '#eeeeee', padding: 5, height: 75, justifyContent: 'space-between', paddingTop: 1 }}>
-                        <View style={{ flexDirection: 'column', padding: 5 }}>
-                            <Text style={{ color: '#444444', paddingLeft: 2 }} >
-                                From: {' '}
+                    <View style={{ flexDirection: 'row', backgroundColor: '#eeeeee', padding: 5, height: 80, justifyContent: 'space-between', paddingTop: 1 }}>
+                        <View style={{ flexDirection: 'column', paddingBottom: 0, paddingTop: 14, paddingLeft: 10 }}>
+                            <Text style={{ color: '#888', fontWeight: '600', fontSize: 12, paddingBottom: 4}} >
+                                FROM: {' '}
                             </Text>
 
                             {this.datePikerFun('from')}
@@ -316,9 +320,9 @@ export default class StatementTable extends React.Component {
                         </View>
 
                         {/* /////////////////// */}
-                        <View style={{ flexDirection: 'column', padding: 5 }}>
-                            <Text style={{ color: '#444444' }} >
-                                To: {' '}
+                        <View style={{ flexDirection: 'column', paddingBottom: 0, paddingTop: 14, paddingRight: 10 }}>
+                            <Text style={{ color: '#888', fontWeight: '600', fontSize: 12, paddingBottom: 4}} >
+                                TO: {' '}
                             </Text>
 
                             {this.datePikerFun('to')}
@@ -333,7 +337,7 @@ export default class StatementTable extends React.Component {
                         <View style={{ flex: 3, flexDirection: 'row', justifyContent: 'space-around' }}>
                             <Text style={[styles.headerText, { marginRight: 0 }]}>{'    '} MY SHARE {'   '}</Text>
                             <Text style={styles.headerText}>RECEIVED {'  '}</Text>
-                            <Text style={styles.headerText}>OWED TO ME {' '}</Text>
+                            <Text style={styles.headerText}>OWED TO ME{' '}</Text>
                         </View>
                     </View>
 
