@@ -42,7 +42,7 @@ const UpcomingMovesStack = createStackNavigator(
 const ScheduleStack = createStackNavigator(
   {
     Schedule: { screen: ScheduleContainer },
-    MoveDetail: { screen: MoveDetailContainer }
+    //MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: 'Schedule',
@@ -56,7 +56,7 @@ const HomeStack = createBottomTabNavigator({
     navigationOptions: {
       tabBarIcon: ({ focused, tintColor }) => {
         const iconName = `truck`;
-        return <FontAwesome name={iconName} size={25} color={tintColor} />;
+        return <FontAwesome name={iconName} size={22} color={tintColor} style={{top: 1}} />;
       },
     },
   },
@@ -65,19 +65,25 @@ const HomeStack = createBottomTabNavigator({
     navigationOptions: {
       tabBarIcon: ({ focused, tintColor }) => {
         const iconName = `calendar`;
-        return <FontAwesome name={iconName} size={25} color={tintColor} />;
+        return <FontAwesome name={iconName} size={20} color={tintColor} style={{top: 1}}/>;
       },
     },
   }
 },
   {
     tabBarOptions: {
-      activeTintColor: '#ea4335',
+      activeTintColor: '#4285f4',
+      inActiveTintColor: '#5f6368',
       labelStyle: {
         fontSize: 12,
+        bottom: 7,
+        //fontFamily: 'open-sans',
+        //fontWeight:
       },
       style: {
         backgroundColor: '#ffffff',
+        height: 56,
+        borderTopColor: '#ccc',
       },
     }
   }
