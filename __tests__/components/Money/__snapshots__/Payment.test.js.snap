@@ -1,0 +1,142 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<Payment /> Snapshot render the component 1`] = `
+<Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "alignItems": "baseline",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
+      }
+    }
+  >
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 15,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      Payment
+    </Styled(Text)>
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 15,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      $
+      100.00
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "borderBottomColor": "gray",
+        "borderBottomWidth": 1,
+        "marginBottom": 5,
+        "marginTop": 5,
+      }
+    }
+  />
+  <Styled(ViewNB)
+    style={
+      Object {
+        "alignItems": "baseline",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        PAYMENT TYPE
+      </Styled(Text)>
+      <Styled(Text)
+        style={
+          Object {
+            "marginTop": 12,
+          }
+        }
+      />
+    </Styled(ViewNB)>
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+          "width": "90%",
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        RECEIVED BY
+      </Styled(Text)>
+      <Styled(Text)
+        style={
+          Object {
+            "marginTop": 12,
+          }
+        }
+      />
+    </Styled(ViewNB)>
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+          "width": "90%",
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        AMOUNT RECEIVED
+      </Styled(Text)>
+      <Styled(Text)
+        style={
+          Object {
+            "marginTop": 12,
+          }
+        }
+      >
+        $
+        100.00
+      </Styled(Text)>
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
+</Styled(ViewNB)>
+`;

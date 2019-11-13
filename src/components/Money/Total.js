@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text, Item, Input } from 'native-base';
 
-export default Total = (props) => {
+export default function Total(props) {
   const { move, money, isComplete, permissions } = props;
   return (
     <View>

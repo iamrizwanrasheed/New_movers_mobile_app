@@ -1,0 +1,197 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<Fuel /> Snapshot render the component 1`] = `
+<Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "alignItems": "baseline",
+          "flexDirection": "row",
+        }
+      }
+    >
+      <Icon
+        allowFontScaling={false}
+        name="fuel"
+        size={18}
+        style={
+          Object {
+            "color": "gray",
+            "paddingBottom": 2,
+          }
+        }
+      />
+      <Styled(Text)
+        style={
+          Object {
+            "fontSize": 15,
+            "fontWeight": "bold",
+            "marginLeft": 5,
+          }
+        }
+      >
+        Fuel
+      </Styled(Text)>
+    </Styled(ViewNB)>
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 15,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      $
+      NaN
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "borderBottomColor": "gray",
+        "borderBottomWidth": 1,
+        "marginBottom": 5,
+        "marginTop": 5,
+      }
+    }
+  />
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        TYPE
+      </Styled(Text)>
+      <Styled(PickerNB)
+        mode="dropdown"
+        onValueChange={[Function]}
+        selectedValue="0"
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+            "width": "99%",
+          }
+        }
+      >
+        <Styled(Item)
+          label="Fixed"
+          value="Fixed"
+        />
+        <Styled(Item)
+          label="$/Km"
+          value="$/Km"
+        />
+        <Styled(Item)
+          label="% of Move Cost"
+          value="% of Move Cost"
+        />
+      </Styled(PickerNB)>
+    </Styled(ViewNB)>
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+          "width": "90%",
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        AMOUNT
+      </Styled(Text)>
+      <Styled(Item)
+        regular={true}
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+            "width": "99%",
+          }
+        }
+      >
+        <Styled(Input)
+          defaultValue="$0.00"
+          onChange={[Function]}
+          placeholderTextColor="gray"
+        />
+      </Styled(Item)>
+    </Styled(ViewNB)>
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+          "width": "90%",
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        KILOMETERS
+      </Styled(Text)>
+      <Styled(Item)
+        regular={true}
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+            "width": "99%",
+          }
+        }
+      >
+        <Styled(Input)
+          defaultValue="0 km"
+          onChange={[Function]}
+          placeholderTextColor="gray"
+        />
+      </Styled(Item)>
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
+</Styled(ViewNB)>
+`;

@@ -1,0 +1,149 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<Surcharge /> Snapshot render the component 1`] = `
+<Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "alignItems": "baseline",
+          "flexDirection": "row",
+        }
+      }
+    >
+      <Icon
+        allowFontScaling={false}
+        name="plus"
+        size={18}
+        style={
+          Object {
+            "color": "gray",
+            "paddingBottom": 2,
+          }
+        }
+      />
+      <Styled(Text)
+        style={
+          Object {
+            "fontSize": 15,
+            "fontWeight": "bold",
+            "marginLeft": 5,
+          }
+        }
+      >
+        Surcharge
+      </Styled(Text)>
+    </Styled(ViewNB)>
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 15,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      $
+      0.00
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "borderBottomColor": "gray",
+        "borderBottomWidth": 1,
+        "marginBottom": 5,
+        "marginTop": 5,
+      }
+    }
+  />
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 2,
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        DESCRIPTION
+      </Styled(Text)>
+      <Styled(Item)
+        regular={true}
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+          }
+        }
+      >
+        <Styled(Input)
+          editable={false}
+          onChange={[Function]}
+          placeholderTextColor="gray"
+        />
+      </Styled(Item)>
+    </Styled(ViewNB)>
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        AMOUNT
+      </Styled(Text)>
+      <Styled(Item)
+        regular={true}
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+          }
+        }
+      >
+        <Styled(Input)
+          defaultValue="$0.00"
+          editable={false}
+          onChange={[Function]}
+          placeholderTextColor="gray"
+        />
+      </Styled(Item)>
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
+</Styled(ViewNB)>
+`;

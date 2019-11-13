@@ -3,7 +3,7 @@ const initialState = {
   error: false,
 };
 
-export default (loginReducer = (state = initialState, action) => {
+export default function loginReducer(state = initialState, action) {
   if (action.item == 'LOGIN') {
     switch (action.type) {
       case 'FETCHING_DATA':
@@ -35,4 +35,4 @@ export default (loginReducer = (state = initialState, action) => {
   } else {
     return state;
   }
-});
+};

@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { View, Text, Picker, Input, Item } from 'native-base';
 import { FontAwesome5 } from "@expo/vector-icons";
 
-export default Ferries = (props) => {
+export default function Ferries(props) {
   const { money, permissions, isComplete, onChangeTextHandler } = props;
   return (
     <View>

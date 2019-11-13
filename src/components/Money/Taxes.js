@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { View, Text, ListItem, CheckBox, Body } from 'native-base';
 import { MaterialIcons } from "@expo/vector-icons";
 
-export default Taxes = (props) => {
+export default function Taxes (props) {
   const { move, onChangeTextHandler, isComplete, permissions } = props;
   return (
     <View>

@@ -2,26 +2,31 @@
  * This config is needed, otherwise throws error
  * @jest-environment jsdom
  */
-//import React from "react";
-//import toJson from "enzyme-to-json";
-//import Fuel from "../../../src/components/Money/Fuel";
-//import { shallow } from "enzyme";
+import React from "react";
+import toJson from "enzyme-to-json";
+import Fuel from "../../../src/components/Money/Fuel";
+import { shallow } from "enzyme";
 
 describe("<Fuel />", () => {
-  let money;
+  let data;
   beforeAll(() => {
-    money = {
-      fuel: {
-        fuel_type: "0",
-        fuel_cost: "test",
-        amount: "0"
+    data = {
+      isComplete: false,
+      permissions: ['can_edit_my_moves'],
+      money: {
+        fuel: {
+          fuel_type: "0",
+          fuel_cost: "test",
+          amount: "0"
+        }
       }
     };
   });
+
   describe("Snapshot", () => {
     test("render the component", () => {
-      //const wrapper = shallow(<Fuel money={money} />);
-      //expect(toJson(wrapper)).toMatchSnapshot();
+      const wrapper = shallow(<Fuel isComplete={data.isComplete} money={data.money} permissions={data.permissions} />);
+      expect(toJson(wrapper)).toMatchSnapshot();
     });
   });
 });
