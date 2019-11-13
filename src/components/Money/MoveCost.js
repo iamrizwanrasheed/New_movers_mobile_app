@@ -1,23 +1,233 @@
 import React from 'react';
-import { View, Text } from 'native-base';
-import { getSymbol } from '../../utils/helperFunction';
+import { View, Text, Item, Input, Picker } from 'native-base';
+import { StyleSheet } from 'react-native';
+import { FontAwesome5 } from "@expo/vector-icons";
+import { addTimes, getTimeDiff } from '../../utils/helperFunction'
+import ButtonTimePicker from "../ButtonTimePicker";
 
-export const MoveCost = props => (
-  <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-    <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-        <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Move cost</Text>
-        <Text style={{ fontSize: 13, color: 'gray', marginLeft: 5 }}>
-          $
-          {props.money.move_cost.hourly_rate}
-/
-          {getSymbol(props.money.move_cost.cost_type)}
-        </Text>
+class MoveCost extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+
+  render() {
+    const { money, permissions, when, actionName, handleActionButton, onChangeTextHandler, isComplete } = this.props;
+    return (
+      <View>
+        {/** Header - Move cost and amount */}
+        <View style={styles.sectionContainer}>
+          <View style={styles.titleAndIcon}>
+            <FontAwesome5 name="cash-register" size={18} style={styles.icon} />
+            <Text style={styles.title}>Move Cost</Text>
+          </View>
+          <Text style={styles.amount}>
+            ${parseFloat(money.move_cost.move_cost || 0).toFixed(2)}
+          </Text>
+        </View>
+
+        {/*Gray line*/}
+        <View style={styles.grayLine} />
+
+        {/** Type, Amount and Estimated Time */}
+        <View style={styles.sectionContainer}>
+          <View>
+            <Text style={styles.label}>TYPE</Text>
+            <Picker
+              mode='dropdown'
+              selectedValue={money.move_cost.cost_type ? money.move_cost.cost_type : 'Hourly'}
+              enabled={!isComplete && permissions.can_edit_my_moves}
+              onValueChange={(value) => onChangeTextHandler(value, 'move_cost_type')}
+              style={styles.input}>
+              <Item label='Hourly' value='Hourly' />
+              <Item label='Flat' value='Flat' />
+            </Picker>
+          </View>
+
+          <View>
+            <Text style={styles.label}>AMOUNT</Text>
+            <Item regular style={styles.input}>
+              <Input
+                placeholderTextColor="gray"
+                defaultValue={'$' + parseFloat(money.move_cost.hourly_rate || 0).toFixed(2)}
+                style={styles.input}
+                editable={!isComplete && permissions.can_edit_my_moves}
+                onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}
+              />
+            </Item>
+          </View>
+
+          <View>
+            <Text style={styles.label}>ESTIMATED TIME</Text>
+            <Text style={styles.total}>{when.details.estimation_time}</Text>
+          </View>
+        </View>
+
+        {/** Travel, Break and Total Time */}
+        <View style={styles.sectionContainer}>
+          <View>
+            <Text style={styles.label}>TRAVEL</Text>
+            <ButtonTimePicker
+              title={"Travel"}
+              type={"travel"}
+              isEditable={(actionName == "start" ||
+                actionName == "stop" ||
+                actionName == 'sendInvoice' ||
+                actionName == "submit") &&
+                permissions.can_edit_my_moves
+                ? true
+                : false}
+              is24Hour={true}
+              value={money.move_cost.travel}
+              handleActionButton={handleActionButton}
+            />
+          </View>
+
+          <View>
+            <Text style={styles.label}>BREAK</Text>
+            <ButtonTimePicker
+              title={"Break"}
+              type={"break"}
+              isEditable={
+                (actionName == "start" ||
+                  actionName == "stop" ||
+                  actionName == 'sendInvoice' ||
+                  actionName == "submit") &&
+                  permissions.can_edit_my_moves
+                  ? true
+                  : false
+              }
+              is24Hour={true}
+              value={money.move_cost.breaks}
+              handleActionButton={handleActionButton}
+            />
+          </View>
+
+          <View>
+            <Text style={styles.label}>TOTAL TIME           </Text>
+            <Text style={styles.total}>{addTimes(getTimeDiff(money.move_cost.breaks, money.move_cost.hours)['diffFormatted'], money.move_cost.travel)}</Text>
+          </View>
+        </View>
+
+        {/** Start, Stop and Work time */}
+        <View style={styles.sectionContainer}>
+          <View>
+            <Text style={styles.label}>START</Text>
+            <ButtonTimePicker
+              title={"Start"}
+              type={"start"}
+              isEditable={
+                (actionName == "start" ||
+                  actionName == "stop" ||
+                  actionName == "sendInvoice" ||
+                  actionName == "submit") &&
+                  permissions.can_edit_my_moves
+                  ? true
+                  : false
+              }
+              is24Hour={false}
+              value={money.start_time}
+              handleActionButton={handleActionButton}
+            />
+          </View>
+
+          <View>
+            <Text style={styles.label}>STOP</Text>
+            <ButtonTimePicker
+              title={"Stop"}
+              type={"stop"}
+              isEditable={
+                (actionName == "start" ||
+                  actionName == "stop" ||
+                  actionName == 'sendInvoice' ||
+                  actionName == "submit") &&
+                  permissions.can_edit_my_moves &&
+                  money.start_time
+                  ? true
+                  : false
+              }
+              is24Hour={false}
+              value={money.stop_time}
+              handleActionButton={handleActionButton}
+            />
+          </View>
+
+          <View>
+            <Text style={styles.label}>WORK TIME           </Text>
+            <Text style={styles.total}>{money.move_cost.hours}</Text>
+          </View>
+        </View>
       </View>
-    <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
-        $
-        {props.money.move_cost.move_cost}
-      </Text>
-  </View>
-);
+
+    )
+  }
+}
+
+var styles = StyleSheet.create({
+  input: {
+    width: 115,
+    height: 55,
+    borderRadius: 5,
+    backgroundColor: '#ffffff'
+  },
+  grayLine: {
+    borderBottomColor: "gray",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 5
+  },
+  sectionContainer: {
+    marginTop: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  titleAndIcon: {
+    flexDirection: 'row',
+    alignItems: 'baseline'
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: 'gray'
+  },
+  total: {
+    marginTop: 12
+  },
+  title: {
+    marginLeft: 5,
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  icon: {
+    color: 'gray',
+    paddingBottom: 2
+  },
+  amount: {
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  modal: {
+    backgroundColor: "white",
+    alignSelf: "center",
+    flex: 1,
+    width: 344,
+    borderRadius: 8,
+  },
+  buttonPickerLabel: {
+    fontSize: 10,
+    textAlign: 'left',
+    textTransform: 'capitalize'
+  },
+  buttonPicker: {
+    borderColor: "#bdbdbd",
+    width: 95,
+    height: 45,
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  buttonPickerPlaceHolder: {
+    color: "black"
+  }
+})
 
 export default MoveCost;

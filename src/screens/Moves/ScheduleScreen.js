@@ -1,21 +1,22 @@
 import React, { Component } from 'react';
 import {
     StyleSheet,
-    RefreshControl
 } from 'react-native';
-import { View, Container, Content, Body, Text, Button, Icon } from 'native-base'
-import WeekView from 'react-native-week-view';
+import { View, Body, Text, Button, Icon } from 'native-base'
 import { withNavigationFocus } from 'react-navigation';
+import { Calendar } from 'react-native-calendars';
+import WeekView from '../../components/Schedule/WeekView/WeekView';
 
 let app = require('../../../app.json');
 class ScheduleScreen extends Component {
     constructor(props) {
         super(props)
         this.state = {
-            events: []
+            events: [],
+            monthViewIsExpanded: false,
+            initialDate: new Date()
         }
     }
-    selectedDate = new Date();
 
     componentDidUpdate(prevProps) {
         if (prevProps.isFocused !== this.props.isFocused) {
@@ -27,6 +28,7 @@ class ScheduleScreen extends Component {
     }
 
     async componentDidMount() {
+        this.props.navigation.setParams({ openMonthView: this.openMonthView })
         this.props.fetchMyMoves(this.props.navigation.navigate)
     }
 
@@ -37,8 +39,9 @@ class ScheduleScreen extends Component {
             let estimationTimeHours = estimationTimeSplitted[0]
             let estimationTimeMinutes = estimationTimeSplitted[1]
             let moveTime = new Date(move.move_time)
-            moveTime.setHours(moveTime.getHours() + parseInt(estimationTimeHours))
-            moveTime.setMinutes(moveTime.getMinutes() + parseInt(estimationTimeMinutes))
+            moveTime.setHours(moveTime.getHours() + parseInt(estimationTimeHours || 0))
+            moveTime.setMinutes(moveTime.getMinutes() + parseInt(estimationTimeMinutes || 0))
+
 
             // Remove timezone from date string
             let startTime = new Date(move.move_time)
@@ -69,48 +72,50 @@ class ScheduleScreen extends Component {
         return { events }
     }
 
+    openMonthView = () => {
+        this.setState({ monthViewIsExpanded: !this.state.monthViewIsExpanded })
+    }
+
     render() {
-        let { events } = this.state
+        let { events, monthViewIsExpanded, initialDate } = this.state
+        console.log("Events", events)
         return (
-            <Container>
-                <Content
-                    refreshControl={(
-                        <RefreshControl
-                            refreshing={this.props.moves.isFetching}
-                            onRefresh={() => this.props.fetchMyMoves(this.props.navigation.navigate)}
-                        />
-                    )}
-                >
-                    <View style={styles.container}>
-                        <WeekView
-                            events={events}
-                            selectedDate={this.selectedDate}
-                            numberOfDays={3}
-                            onEventPress={(event) =>
-                                this.props.navigation.navigate('MoveDetail', {
-                                    id: event.move.id,
-                                    contractName: event.move.contract_name,
-                                    color: event.move.color,
-                                    clientName: event.move.client_name,
-                                    unconfirmed: event.move.unconfirmed,
-                                    moveTime: event.move.move_time,
-                                    received: event.move.received,
-                                    stage: event.move.stage,
-                                    subStage: event.move.sub_stage,
-                                    isStart: event.move.is_start_app,
-                                    isStop: event.move.is_stop_app,
-                                    invoiceSent: event.move.invoice_sent,
-                                    invoiceAccepted: event.move.invoice_accepted,
-                                    payment: event.move.payment,
-                                    refresh: () => this.props.fetchMyMoves(this.props.navigation.navigate)
-                                })}
-                            headerStyle={styles.headerStyle}
-                            formatDateHeader="MMM D"
-                            locale="en"
-                        />
-                    </View>
-                </Content>
-            </Container>
+            <View style={styles.container}>
+                {monthViewIsExpanded && (
+                    <Calendar
+                        current={initialDate}
+                        onDayPress={(day) => { this.setState({ initialDate: new Date(day.timestamp) }) }}
+                        onDayLongPress={(day) => { this.setState({ initialDate: new Date(day.timestamp) }) }}
+                    />
+                )}
+                <WeekView
+                    events={events}
+                    selectedDate={initialDate}
+                    numberOfDays={7}
+                    onEventPress={(event) =>
+                        this.props.navigation.navigate('MoveDetail', {
+                            id: event.move.id,
+                            contractName: event.move.contract_name,
+                            color: event.move.color,
+                            clientName: event.move.client_name,
+                            unconfirmed: event.move.unconfirmed,
+                            moveTime: event.move.move_time,
+                            received: event.move.received,
+                            stage: event.move.stage,
+                            subStage: event.move.sub_stage,
+                            isStart: event.move.is_start_app,
+                            isStop: event.move.is_stop_app,
+                            invoiceSent: event.move.invoice_sent,
+                            invoiceAccepted: event.move.invoice_accepted,
+                            payment: event.move.payment,
+                            refresh: () => this.props.fetchMyMoves(this.props.navigation.navigate)
+                        })}
+                    headerStyle={styles.headerStyle}
+                    formatDateHeader="MMM D"
+                    locale="en"
+                />
+            </View >
+
         );
     }
 }
@@ -119,10 +124,11 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#FFF',
-        paddingTop: 22,
     },
     headerStyle: {
-        backgroundColor: '#4286f4',
+        backgroundColor: '#EEE',
+        color: '#444',
+        //backgroundColor: '#4286f4',
     },
 });
 
@@ -149,16 +155,16 @@ ScheduleScreen.navigationOptions = ({ navigation }) => ({
         </View>
     ),
     headerRight: (
-        <Text style={{ color: '#ccc', fontSize: 12, marginRight: 8, marginTop: 4, alignSelf: 'flex-start' }}>{app.expo.version}</Text>
-        //<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        //<Button transparent>
-        //<Icon
-        //name="ios-notifications-outline"
-        // style={{ color: 'gray', fontSize: 26 }}
-        ///>
-        //</Button>
-        //</View>
-    ),
+        <View>
+            <Button transparent
+                onPress={() => navigation.state.params.openMonthView()}>
+                <Icon
+                    name="md-calendar"
+                    style={{ color: 'gray', fontSize: 25 }}
+                />
+            </Button>
+        </View>
+    )
 });
 
 

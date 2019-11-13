@@ -1,60 +1,218 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`<Discount /> Snapshot render the component 1`] = `
-<Styled(ViewNB)
-  style={
-    Object {
-      "flexDirection": "row",
-      "justifyContent": "space-between",
-      "paddingTop": 15,
-    }
-  }
->
+<Styled(ViewNB)>
   <Styled(ViewNB)
     style={
       Object {
-        "alignItems": "baseline",
         "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
       }
     }
   >
-    <Styled(Text)
+    <Styled(ViewNB)
       style={
         Object {
-          "fontSize": 13,
-          "fontWeight": "bold",
+          "alignItems": "baseline",
+          "flexDirection": "row",
         }
       }
     >
-      Discount
-    </Styled(Text)>
+      <IconClass
+        brand={false}
+        light={false}
+        name="tag"
+        regular={false}
+        size={18}
+        solid={false}
+        style={
+          Object {
+            "color": "gray",
+            "paddingBottom": 2,
+          }
+        }
+      />
+      <Styled(Text)
+        style={
+          Object {
+            "fontSize": 15,
+            "fontWeight": "bold",
+            "marginLeft": 5,
+          }
+        }
+      >
+        Discount
+      </Styled(Text)>
+    </Styled(ViewNB)>
     <Styled(Text)
       style={
         Object {
-          "color": "gray",
-          "fontSize": 13,
-          "marginLeft": 5,
+          "fontSize": 15,
         }
       }
     >
-      0
-       
-      of Move Cost -
-       
-       
-      discount
+      -$
+      0.00
     </Styled(Text)>
   </Styled(ViewNB)>
-  <Styled(Text)
+  <Styled(ViewNB)
     style={
       Object {
-        "fontSize": 13,
-        "fontWeight": "bold",
+        "borderBottomColor": "gray",
+        "borderBottomWidth": 1,
+        "marginBottom": 5,
+        "marginTop": 5,
+      }
+    }
+  />
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
       }
     }
   >
-    -$
-    0
-  </Styled(Text)>
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        TYPE
+      </Styled(Text)>
+      <Styled(PickerNB)
+        mode="dropdown"
+        onValueChange={[Function]}
+        selectedValue="Percent"
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+            "width": "99%",
+          }
+        }
+      >
+        <Styled(Item)
+          label="Percent"
+          value="Percent"
+        />
+        <Styled(Item)
+          label="Hourly"
+          value="Hourly"
+        />
+        <Styled(Item)
+          label="Flat"
+          value="Flat"
+        />
+      </Styled(PickerNB)>
+    </Styled(ViewNB)>
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+          "width": "90%",
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        AMOUNT
+      </Styled(Text)>
+      <Styled(Item)
+        regular={true}
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+            "width": "99%",
+          }
+        }
+      >
+        <Styled(Input)
+          defaultValue="$0.00"
+          onChange={[Function]}
+          placeholderTextColor="gray"
+        />
+      </Styled(Item)>
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "flex": 1,
+          "width": "90%",
+        }
+      }
+    >
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        DESCRIPTION
+      </Styled(Text)>
+      <Styled(PickerNB)
+        mode="dropdown"
+        onValueChange={[Function]}
+        selectedValue="test"
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+            "width": "99%",
+          }
+        }
+      >
+        <Styled(Item)
+          label="Cash"
+          value="Cash"
+        />
+        <Styled(Item)
+          label="Mid Month"
+          value="Mid Month"
+        />
+        <Styled(Item)
+          label="Settlement"
+          value="Settlement"
+        />
+      </Styled(PickerNB)>
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
 </Styled(ViewNB)>
 `;

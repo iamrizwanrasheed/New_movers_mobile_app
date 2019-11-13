@@ -17,10 +17,10 @@ export const getSymbol = (type) => {
         return ` ${type}`;
     }
   }
-  return type;
+  return "";
 };
 
-const zeroPad = (num, places) => {
+export const zeroPad = (num, places) => {
   let zero = places - num.toString().length + 1;
   return Array(+(zero > 0 && zero)).join("0") + num;
 }
@@ -31,21 +31,46 @@ const zeroPad = (num, places) => {
  * @param {*} timeEnd
  */
 export const getTimeDiff = (timeStart, timeEnd) => {
+  if (timeStart && timeEnd) {
+    // Add get month + 1 , getMonth range (0 - 11)
+    const currentDate = `${new Date().getMonth() + 1
+      }/${
+      new Date().getDate()
+      }/${
+      new Date().getYear()}`;
+    timeStart = new Date(`${currentDate} ${timeStart}`);
+    timeEnd = new Date(`${currentDate} ${timeEnd}`);
+    const diff = (timeEnd - timeStart) / 60000;
+    const minutes = diff % 60;
+    let diffMinutes = (minutes * 100 / 60 / 10).toString();
+    diffMinutes = diffMinutes.replace(/[.]/g, '');
+    const hours = (diff - minutes) / 60;
+    return { diffInDecimal: parseFloat(`${hours}.${diffMinutes}`), diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}` };
+  }
+  return { diffInDecimal: 0, diffFormatted: "00:00" }
+};
 
-  // Add get month + 1 , getMonth range (0 - 11)
-  const currentDate = `${new Date().getMonth() + 1
-    }/${
-    new Date().getDate()
-    }/${
-    new Date().getYear()}`;
-  timeStart = new Date(`${currentDate} ${timeStart}`);
-  timeEnd = new Date(`${currentDate} ${timeEnd}`);
-  const diff = (timeEnd - timeStart) / 60000;
-  const minutes = diff % 60;
-  let diffMinutes = (minutes * 100 / 60 / 10).toString();
-  diffMinutes = diffMinutes.replace(/[.]/g, '');
-  const hours = (diff - minutes) / 60;
-  return { diffInDecimal: parseFloat(`${hours}.${diffMinutes}`), diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}` };
+// Convert a time in hh:mm format to minutes
+const timeToMins = (time) => {
+  if (time) {
+    var b = time.split(':');
+    return b[0] * 60 + +b[1];
+  }
+  return 0
+};
+
+// Convert minutes to a time in format hh:mm
+// Returned value is in range 00  to 24 hrs
+const timeFromMins = (mins) => {
+  function z(n) { return (n < 10 ? '0' : '') + n; }
+  var h = (mins / 60 | 0) % 24;
+  var m = mins % 60;
+  return z(h) + ':' + z(m);
+};
+
+// Add two times in hh:mm format
+export const addTimes = (t0, t1) => {
+  return timeFromMins(timeToMins(t0) + timeToMins(t1));
 };
 
 /**
@@ -63,31 +88,16 @@ export const tConv24 = (time24) => {
 };
 
 /**
- * Get current time in hh:mm format
- */
-export const getCurrentTime = () => {
-  const date = new Date();
-  let hh = date.getHours();
-  let mm = date.getMinutes();
-
-  hh = hh < 10 ? `0${hh}` : hh;
-  mm = mm < 10 ? `0${mm}` : mm;
-
-  curr_time = `${hh}:${mm}`;
-  return curr_time;
-};
-
-/**
  * Helper function returns true if move_date received is equal to TODAY date.
  * @param {string} move_date
  */
-export const getFirstTodayIndex = ({ move_date }) => {
-  const today = `${new Date().getDate()}/${new Date().getMonth()}/${new Date().getYear()} `;
-  const moveDate = `${new Date(move_date).getDate()}/${new Date(
-    move_date,
-  ).getMonth()}/${new Date(move_date).getYear()}`;
-  return today == moveDate;
-};
+export const getFirstTodayIndex = ({ move_time }) => {
+  const moveDate = new Date(move_time);
+  const today = new Date();
+  return moveDate.getDate() == today.getDate() &&
+    moveDate.getMonth() == today.getMonth() &&
+    moveDate.getFullYear() == today.getFullYear()
+}
 
 /**
  * Helper function to formatt comma separated value based on three parameters
@@ -97,7 +107,7 @@ export const getFirstTodayIndex = ({ move_date }) => {
  * @param {string} str3
  */
 export const getCommaSeparatedValues = (str1, str2, str3, str4, str5, str6, str7, str8, str9) => {
-  results = [];
+  let results = [];
   str1 ? results.push(str1) : null;
   str2 ? results.push(str2) : null;
   str3 ? results.push(str3) : null;
@@ -156,26 +166,41 @@ const getTextMonth = (monthNumber) => {
 /**
  * Show alert with custom title, content and confirmation
  * //TODO describe funtion
- * @param {*} onPressOk
- * @param {*} onPressCancel
- * @param {*} alertTitle
- * @param {*} alertContent
+ * @param {function} onPressOk
+ * @param {function} onPressNo (optional)
+ * @param {function} onPressCancel
+ * @param {string} alertTitle
+ * @param {string} alertContent
  */
 export const showAlert = (
   onPressOk,
+  onPressNo,
   onPressCancel,
   alertTitle,
   alertContent,
 ) => {
-  Alert.alert(
-    alertTitle,
-    alertContent,
-    [
-      { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
-      { text: 'Accept', onPress: onPressOk },
-    ],
-    { cancelable: true },
-  );
+  if (onPressNo) {
+    Alert.alert(
+      alertTitle,
+      alertContent,
+      [
+        { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
+        { text: 'Yes', onPress: onPressOk },
+        { text: 'No', onPress: onPressNo, style: 'destructive' },
+      ],
+      { cancelable: true },
+    );
+  } else {
+    Alert.alert(
+      alertTitle,
+      alertContent,
+      [
+        { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
+        { text: 'Accept', onPress: onPressOk },
+      ],
+      { cancelable: true },
+    );
+  }
   return result;
 };
 

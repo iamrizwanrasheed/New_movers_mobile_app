@@ -150,7 +150,7 @@ class MovesScreen extends React.Component {
                   marginBottom: 16,
                   overflow: 'hidden'
                 }}>
-                {this.renderTodayDivider(idx)}
+                {/** {this.renderTodayDivider(idx)}*/}
                 <TouchableOpacity
                   onPress={() => this.props.navigation.navigate('MoveDetail', {
                     id: move.id,

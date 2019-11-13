@@ -14,12 +14,19 @@ describe("<Discount />", () => {
       amount: "0",
       notes: "test",
       discount: "0",
-      discount_type: "percent"
+      discount_type: "percent",
+      permissions: ['can_edit_my_moves'],
+      isComplete: false
     };
   });
   describe("Snapshot", () => {
     test("render the component", () => {
-      const wrapper = shallow(<Discount amount={data.amount} notes={data.notes} discount={data.discount} discount_type={data.discount_type} />);
+      const wrapper = shallow(<Discount amount={data.amount} 
+                                        notes={data.notes} 
+                                        discount={data.discount} 
+                                        discount_type={data.discount_type} 
+                                        isComplete={data.isComplete}
+                                        permissions={data.permissions}/>);
       expect(toJson(wrapper)).toMatchSnapshot();
     });
   });

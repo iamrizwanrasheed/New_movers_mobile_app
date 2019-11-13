@@ -1,71 +1,84 @@
+
 import React from 'react';
-import { View, Text, Item, Input } from 'native-base';
+import { StyleSheet } from 'react-native';
+import { View, Text, Picker, Input, Item } from 'native-base';
+import { FontAwesome5 } from "@expo/vector-icons";
 
-export default class Tip extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      isComplete: props.isComplete,
-      onChangeTextHandler: props.onChangeTextHandler,
-      money: props.money,
-      isEditable: props.isEditable
-    };
-  }
-
-  componentWillReceiveProps(nextProps) {
-    if (
-      nextProps.isComplete != this.props.isComplete
-      || nextProps.money != this.props.money
-      || nextProps.isEditable != this.props.isEditable
-    ) {
-      this.setState({
-        isComplete: nextProps.isComplete,
-        money: nextProps.money,
-        isEditable: nextProps.isEditable
-      });
-    }
-  }
-
-  render() {
-    const { money, isComplete, isEditable, onChangeTextHandler } = this.state;
-    return (
-      <View style={{ flexDirection: 'column' }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            paddingTop: 15,
-          }}
-        >
-          <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-            <Text style={{ fontWeight: 'bold', fontSize: 13 }}>Tip</Text>
-            <Text style={{ fontSize: 13, color: 'gray', marginLeft: 5 }} />
-          </View>
-          <Text style={{ fontWeight: 'bold', fontSize: 13 }}>
-            $
-          {money.tip.tip_cost}
-          </Text>
+export default function Tip(props) {
+  const { money, permissions, isComplete, onChangeTextHandler } = props;
+  return (
+    <View>
+      {/** Header - Move cost and amount */}
+      <View style={styles.sectionContainer}>
+        <View style={styles.titleAndIcon}>
+          <FontAwesome5 name="hand-holding-usd" size={18} style={styles.icon} />
+          <Text style={styles.title}>Tip</Text>
         </View>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-around',
-            margin: 5,
-          }}
-        >
-          <Item regular style={{ flex: 1, borderRadius: 5 }}>
+        <Text style={styles.amount}>
+          ${parseFloat(money.tip.tip_cost || 0).toFixed(2)}
+        </Text>
+      </View>
+
+      {/*Gray line*/}
+      <View style={styles.grayLine} />
+
+      {/** Amount */}
+      <View style={styles.sectionContainer}>
+        <View style={{ flex: 1, width: '90%' }}>
+          <Text style={styles.label}>TIP</Text>
+          <Item regular style={styles.input}>
             <Input
-              placeholder="Amount"
               placeholderTextColor="gray"
-              editable={!isComplete && isEditable}
-              defaultValue={`$${money.tip.tip_cost ? money.tip.tip_cost : 0}`}
-              onChange={(event) => {
-                onChangeTextHandler(event.nativeEvent.text, 'tip_cost');
-              }}
+              defaultValue={`$${parseFloat(money.tip.amount || 0).toFixed(2)}`}
+              editable={!isComplete && permissions.can_edit_my_moves}
+              onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'tip_amount')}
             />
           </Item>
         </View>
+
       </View>
-    )
-  }
-}
+    </View>
+  )
+};
+
+var styles = StyleSheet.create({
+  sectionContainer: {
+    marginTop: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  titleAndIcon: {
+    flexDirection: 'row',
+    alignItems: 'baseline'
+  },
+  title: {
+    marginLeft: 5,
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  icon: {
+    color: 'gray',
+    paddingBottom: 2
+  },
+  amount: {
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  grayLine: {
+    borderBottomColor: "gray",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 5
+  },
+  input: {
+    width: '99%',
+    height: 55,
+    borderRadius: 5,
+    backgroundColor: '#ffffff'
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: 'gray'
+  },
+})

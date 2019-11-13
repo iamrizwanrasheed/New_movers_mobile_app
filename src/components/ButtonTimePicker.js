@@ -59,7 +59,6 @@ export default class ButtonTimePicker extends React.Component {
 
     return (
       <View>
-        <Text style={styles.buttonPickerLabel}>{type}</Text>
         <Button
           bordered
           onPress={isEditable ? this._showDateTimePicker : null}
@@ -72,11 +71,11 @@ export default class ButtonTimePicker extends React.Component {
         <DateTimePicker
           mode="time"
           is24Hour={is24Hour}
-          date={type != "break" ? new Date(date) : new Date("0")}
+          date={(type != "break" || type != "travel") ? new Date(date) : new Date("0")}
           isVisible={timePickerVisible}
           onConfirm={this._handleDatePicked.bind(this, type)}
           onCancel={this._hideDateTimePicker}
-          datePickerModeAndroid={type == "break" ? "spinner" : "default"}
+          datePickerModeAndroid={(type == "break" || type == "travel") ? "spinner" : "default"}
           hideTitleContainerIOS={true}
         />
       </View>
@@ -85,18 +84,12 @@ export default class ButtonTimePicker extends React.Component {
 }
 
 var styles = StyleSheet.create({
-  buttonPickerLabel: {
-    fontSize: 10,
-    textAlign: 'left',
-    textTransform: 'capitalize'
-  },
   buttonPicker: {
     borderColor: "#bdbdbd",
-    width: 95,
-    height: 45,
+    backgroundColor: '#ffffff',
+    width: 115,
+    height: 55,
     borderRadius: 5,
-    alignItems: "center",
-    justifyContent: "center"
   },
   buttonPickerPlaceHolder: {
     color: "black"

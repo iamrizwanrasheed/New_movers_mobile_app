@@ -1,55 +1,316 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`<MoveCost /> Snapshot render the component 1`] = `
-<Styled(ViewNB)
-  style={
-    Object {
-      "flexDirection": "row",
-      "justifyContent": "space-between",
-    }
-  }
->
+<Styled(ViewNB)>
   <Styled(ViewNB)
     style={
       Object {
-        "alignItems": "baseline",
         "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 20,
       }
     }
   >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "alignItems": "baseline",
+          "flexDirection": "row",
+        }
+      }
+    >
+      <IconClass
+        brand={false}
+        light={false}
+        name="cash-register"
+        regular={false}
+        size={18}
+        solid={false}
+        style={
+          Object {
+            "color": "gray",
+            "paddingBottom": 2,
+          }
+        }
+      />
+      <Styled(Text)
+        style={
+          Object {
+            "fontSize": 15,
+            "fontWeight": "bold",
+            "marginLeft": 5,
+          }
+        }
+      >
+        Move Cost
+      </Styled(Text)>
+    </Styled(ViewNB)>
     <Styled(Text)
       style={
         Object {
-          "fontSize": 13,
+          "fontSize": 15,
           "fontWeight": "bold",
         }
       }
     >
-      Move cost
-    </Styled(Text)>
-    <Styled(Text)
-      style={
-        Object {
-          "color": "gray",
-          "fontSize": 13,
-          "marginLeft": 5,
-        }
-      }
-    >
       $
-      /
+      0.00
     </Styled(Text)>
   </Styled(ViewNB)>
-  <Styled(Text)
+  <Styled(ViewNB)
     style={
       Object {
-        "fontSize": 13,
-        "fontWeight": "bold",
+        "borderBottomColor": "gray",
+        "borderBottomWidth": 1,
+        "marginBottom": 5,
+        "marginTop": 5,
+      }
+    }
+  />
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 20,
       }
     }
   >
-    $
-    0
-  </Styled(Text)>
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        TYPE
+      </Styled(Text)>
+      <Styled(PickerNB)
+        enabled={false}
+        mode="dropdown"
+        onValueChange={[Function]}
+        selectedValue="Hourly"
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+            "width": 115,
+          }
+        }
+      >
+        <Styled(Item)
+          label="Hourly"
+          value="Hourly"
+        />
+        <Styled(Item)
+          label="Flat"
+          value="Flat"
+        />
+      </Styled(PickerNB)>
+    </Styled(ViewNB)>
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        AMOUNT
+      </Styled(Text)>
+      <Styled(Item)
+        regular={true}
+        style={
+          Object {
+            "backgroundColor": "#ffffff",
+            "borderRadius": 5,
+            "height": 55,
+            "width": 115,
+          }
+        }
+      >
+        <Styled(Input)
+          defaultValue="$0.00"
+          editable={false}
+          onChange={[Function]}
+          placeholderTextColor="gray"
+          style={
+            Object {
+              "backgroundColor": "#ffffff",
+              "borderRadius": 5,
+              "height": 55,
+              "width": 115,
+            }
+          }
+        />
+      </Styled(Item)>
+    </Styled(ViewNB)>
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        ESTIMATED TIME
+      </Styled(Text)>
+      <Styled(Text)
+        style={
+          Object {
+            "marginTop": 12,
+          }
+        }
+      >
+        10:00
+      </Styled(Text)>
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 20,
+      }
+    }
+  >
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        TRAVEL
+      </Styled(Text)>
+      <ButtonTimePicker
+        is24Hour={true}
+        isEditable={false}
+        title="Travel"
+        type="travel"
+      />
+    </Styled(ViewNB)>
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        BREAK
+      </Styled(Text)>
+      <ButtonTimePicker
+        is24Hour={true}
+        isEditable={false}
+        title="Break"
+        type="break"
+      />
+    </Styled(ViewNB)>
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        TOTAL TIME           
+      </Styled(Text)>
+      <Styled(Text)
+        style={
+          Object {
+            "marginTop": 12,
+          }
+        }
+      >
+        00:00
+      </Styled(Text)>
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 20,
+      }
+    }
+  >
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        START
+      </Styled(Text)>
+      <ButtonTimePicker
+        is24Hour={false}
+        isEditable={false}
+        title="Start"
+        type="start"
+      />
+    </Styled(ViewNB)>
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        STOP
+      </Styled(Text)>
+      <ButtonTimePicker
+        is24Hour={false}
+        isEditable={false}
+        title="Stop"
+        type="stop"
+      />
+    </Styled(ViewNB)>
+    <Styled(ViewNB)>
+      <Styled(Text)
+        style={
+          Object {
+            "color": "gray",
+            "fontSize": 12,
+            "fontWeight": "bold",
+          }
+        }
+      >
+        WORK TIME           
+      </Styled(Text)>
+      <Styled(Text)
+        style={
+          Object {
+            "marginTop": 12,
+          }
+        }
+      />
+    </Styled(ViewNB)>
+  </Styled(ViewNB)>
 </Styled(ViewNB)>
 `;

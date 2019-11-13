@@ -135,7 +135,9 @@ export const setConfirmAPI = (token, company, id) => {
 
 // API for driver to save START time in mobile phone
 
-export const updateMoveDetails = (token, company, moveId, fieldsToUpdate) => {
+export const updateMoveDetails = (token, company, moveId, fieldsToUpdate, params) => {
+  // concatenate params in the array and add & between them
+  params = params.join('&');
   // If start time received
   const formData = new FormData();
   fieldsToUpdate.forEach((obj) => {
@@ -143,7 +145,7 @@ export const updateMoveDetails = (token, company, moveId, fieldsToUpdate) => {
   });
   console.log("FOR TO PUDATE", formData, moveId)
   if (company == 'oomovers') {
-    return fetch(`${API_OOMOVERS_URL}update_move_details/${moveId}`, {
+    return fetch(`${API_OOMOVERS_URL}update_move_details/${moveId}?${params}`, {
       method: 'PUT',
       body: formData,
       headers: getHeadersForm(token, API_OOMOVERS_KEY),
@@ -151,7 +153,7 @@ export const updateMoveDetails = (token, company, moveId, fieldsToUpdate) => {
   }
 
   if (company == 'test1') {
-    return fetch(`${API_TEST1_URL}update_move_details/${moveId}`, {
+    return fetch(`${API_TEST1_URL}update_move_details/${moveId}?${params}`, {
       method: 'PUT',
       body: formData,
       headers: getHeadersForm(token, API_TEST1_KEY),
@@ -159,7 +161,7 @@ export const updateMoveDetails = (token, company, moveId, fieldsToUpdate) => {
   }
 
   if (company == 'test2') {
-    return fetch(`${API_TEST2_URL}update_move_details/${moveId}`, {
+    return fetch(`${API_TEST2_URL}update_move_details/${moveId}?${params}`, {
       method: 'PUT',
       body: formData,
       headers: getHeadersForm(token, API_TEST2_KEY),

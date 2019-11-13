@@ -8,18 +8,22 @@ import Insurance from "../../../src/components/Money/Insurance";
 import { shallow } from "enzyme";
 
 describe("<Insurance />", () => {
-  let money;
+  let data;
   beforeAll(() => {
-    money = {
-      insurance: {
-        notes: "test",
-        discount: "0"
+    data = {
+      isComplete: true,
+      permissions: ['can_edit_my_moves'],
+      money: {
+        insurance: {
+          notes: "test",
+          discount: "0"
+        }
       }
     };
   });
   describe("Snapshot", () => {
     test("render the component", () => {
-      const wrapper = shallow(<Insurance money={money} />);
+      const wrapper = shallow(<Insurance isComplete={data.isComplete} permissions={data.permissions} money={data.money} />);
       expect(toJson(wrapper)).toMatchSnapshot();
     });
   });
