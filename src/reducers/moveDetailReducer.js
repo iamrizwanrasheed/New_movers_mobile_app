@@ -58,7 +58,7 @@ const initialState = {
   payment: null,
 };
 
-export default (moveDetailsReducer = (state = initialState, action) => {
+export default function moveDetailsReducer(state = initialState, action) {
   let data;
   if (action.item == 'MOVEDETAIL') {
     switch (action.type) {
@@ -1233,4 +1233,4 @@ export default (moveDetailsReducer = (state = initialState, action) => {
   } else {
     return state;
   }
-});
+};

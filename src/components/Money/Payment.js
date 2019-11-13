@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text } from 'native-base';
 
-export default Payment = (props) => {
+export default function Payment(props) {
   const { money, payment } = props;
   return (
     <View>

@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 import { View, Text, Picker, Input, Item } from 'native-base';
 import { FontAwesome5 } from "@expo/vector-icons";
 
-export default Tip = (props) => {
+export default function Tip(props) {
   const { money, permissions, isComplete, onChangeTextHandler } = props;
   return (
     <View>

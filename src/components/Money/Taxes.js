@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { View, Text, ListItem, CheckBox, Body } from 'native-base';
 import { MaterialIcons } from "@expo/vector-icons";
 
-export default Taxes = (props) => {
+export default function Taxes(props) {
   const { move, onChangeTextHandler, isComplete, permissions } = props;
   return (
     <View>
@@ -23,13 +23,13 @@ export default Taxes = (props) => {
 
       {/** Amount */}
       <View>
-        <ListItem onPress={onChangeTextHandler.bind(this, !move.gst_hst_checked, "tax_gst_checked")}>
+        <ListItem onPress={!isComplete && permissions.can_edit_my_moves ? onChangeTextHandler.bind(this, !move.gst_hst_checked, "tax_gst_checked") : null}>
           <CheckBox checked={move.gst_hst_checked} />
           <Body>
             <Text>GST</Text>
           </Body>
         </ListItem>
-        <ListItem onPress={onChangeTextHandler.bind(this, !move.pst_checked, "tax_pst_checked")}>
+        <ListItem onPress={!isComplete && permissions.can_edit_my_moves ? onChangeTextHandler.bind(this, !move.pst_checked, "tax_pst_checked") : null}>
           <CheckBox checked={move.pst_checked} />
           <Body>
             <Text>PST</Text>

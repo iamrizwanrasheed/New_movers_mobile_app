@@ -1,0 +1,90 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<Taxes /> Snapshot render the component 1`] = `
+<Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginTop": 10,
+      }
+    }
+  >
+    <Styled(ViewNB)
+      style={
+        Object {
+          "alignItems": "baseline",
+          "flexDirection": "row",
+        }
+      }
+    >
+      <Icon
+        allowFontScaling={false}
+        name="account-balance"
+        size={18}
+        style={
+          Object {
+            "color": "gray",
+            "paddingBottom": 2,
+          }
+        }
+      />
+      <Styled(Text)
+        style={
+          Object {
+            "fontSize": 15,
+            "fontWeight": "bold",
+            "marginLeft": 5,
+          }
+        }
+      >
+        Taxes
+      </Styled(Text)>
+    </Styled(ViewNB)>
+    <Styled(Text)
+      style={
+        Object {
+          "fontSize": 15,
+          "fontWeight": "bold",
+        }
+      }
+    >
+      $
+      0.00
+    </Styled(Text)>
+  </Styled(ViewNB)>
+  <Styled(ViewNB)
+    style={
+      Object {
+        "borderBottomColor": "gray",
+        "borderBottomWidth": 1,
+        "marginBottom": 5,
+        "marginTop": 5,
+      }
+    }
+  />
+  <Styled(ViewNB)>
+    <Styled(ListItem)
+      onPress={[Function]}
+    >
+      <Styled(CheckBox) />
+      <Styled(Body)>
+        <Styled(Text)>
+          GST
+        </Styled(Text)>
+      </Styled(Body)>
+    </Styled(ListItem)>
+    <Styled(ListItem)
+      onPress={[Function]}
+    >
+      <Styled(CheckBox) />
+      <Styled(Body)>
+        <Styled(Text)>
+          PST
+        </Styled(Text)>
+      </Styled(Body)>
+    </Styled(ListItem)>
+  </Styled(ViewNB)>
+</Styled(ViewNB)>
+`;
