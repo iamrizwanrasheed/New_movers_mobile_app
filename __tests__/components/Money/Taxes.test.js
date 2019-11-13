@@ -12,6 +12,8 @@ describe("<Taxes />", () => {
   beforeAll(() => {
     data = {
       onChangeTextHandler: jest.fn(),
+      isComplete: true,
+      permissions: ['can_edit_my_moves'],
       move: {
         taxes: {
           gst_hst: '10',
@@ -22,7 +24,7 @@ describe("<Taxes />", () => {
   });
   describe("Snapshot", () => {
     test("render the component", () => {
-      const wrapper = shallow(<Taxes move={data.move} onChangeTextHandler={data.onChangeTextHandler}/>);
+      const wrapper = shallow(<Taxes isComplete={data.isComplete} permissions={data.permissions} move={data.move} onChangeTextHandler={data.onChangeTextHandler}/>);
       expect(toJson(wrapper)).toMatchSnapshot();
     });
   });
