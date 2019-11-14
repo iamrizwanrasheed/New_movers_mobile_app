@@ -1,5 +1,4 @@
 import { Toast } from "native-base";
-
 /**
  * Function to calculate move cost considering the exceptions of when to use the 
  * estimation, travel time, etc.

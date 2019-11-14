@@ -1,6 +1,6 @@
 import React from 'react';
 import { ImageBackground, View, AsyncStorage } from 'react-native';
-import { Ionicons, FontAwesome } from '@expo/vector-icons';
+import { Ionicons, FontAwesome, FontAwesome5, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   Container, Content, Text, List, ListItem,
 } from 'native-base';
@@ -67,6 +67,10 @@ export default class SideBar extends React.Component {
 
                   {data.iconType === 'FontAwesome' && (
                     <FontAwesome name={data.icon} size={18} color="gray" />
+                  )}
+
+                  {data.iconType === 'FontAwesome5' && (
+                      <FontAwesome5 name={data.icon} size={18} color="gray" />
                   )}
                   <Text style={{ marginLeft: 5 }}>{data.title}</Text>
                 </ListItem>

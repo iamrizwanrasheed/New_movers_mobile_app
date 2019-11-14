@@ -1,5 +1,5 @@
 import FormData from 'form-data';
-import { API_OOMOVERS_URL, API_OOMOVERS_KEY } from '../constants/ApiOomovers';
+import { API_OOMOVERS_URL, API_OOMOVERS_KEY, API_GLOBAL_OOMOVERS_URL } from '../constants/ApiOomovers';
 import { API_TEST1_URL, API_TEST1_KEY } from '../constants/ApiTest1';
 import { API_TEST2_URL, API_TEST2_KEY } from '../constants/ApiTest2';
 
@@ -79,6 +79,32 @@ export const pastMoves = (token, company) => {
 
   if (company == 'test2') {
     return fetch(`${API_TEST2_URL}get_move_records?mode=past`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST2_KEY),
+    }).then(response => response.json());
+  }
+  return Promise.reject('Invalid company');
+};
+
+// API for gets statement records for specific token or user
+export const getStatement = (token, company, user_id, startDate, endDate) => {
+  console.log(startDate)
+  console.log(endDate)
+  if (company === 'oomovers') {
+    return fetch(`${API_GLOBAL_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${user_id}`, {
+      method: 'GET',
+      headers: getHeaders(token, API_OOMOVERS_KEY),
+    }).then(response => response.json());
+  }
+  if (company == 'test1') {
+    return fetch(`${API_TEST1_URL}fill_table_statements_report.json/?report_calendar_start=2001/08/19&report_calendar_end=2019/09/18&user_id=${user_id}`, {
+      method: 'GET',
+      headers: getHeaders(token, API_TEST1_KEY),
+    }).then(response => response.json());
+  }
+
+  if (company == 'test2') {
+    return fetch(`${API_TEST2_URL}fill_table_statements_report.json/?report_calendar_start=2001/08/19&report_calendar_end=2019/09/18&user_id=${user_id}`, {
       method: 'GET',
       headers: getHeaders(token, API_TEST2_KEY),
     }).then(response => response.json());

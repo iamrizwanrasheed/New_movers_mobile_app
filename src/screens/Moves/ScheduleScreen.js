@@ -167,5 +167,4 @@ ScheduleScreen.navigationOptions = ({ navigation }) => ({
     )
 });
 
-
 export default withNavigationFocus(ScheduleScreen);

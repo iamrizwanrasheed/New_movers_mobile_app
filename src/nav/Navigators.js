@@ -7,12 +7,13 @@ import { createBottomTabNavigator, createMaterialTopTabNavigator } from 'react-n
 import MovesContainer from '../containers/Moves/MovesContainer';
 import PastMovesContainer from '../containers/Moves/PastMovesContainer';
 import MoveDetailContainer from '../containers/Moves/MoveDetailContainer';
-// import ChatContainer from '../containers/Moves/ChatContainer';
+import StatementContainer from '../containers/Statement/StatementContainer';
+import ChatContainer from '../containers/Moves/ChatContainer';
 import LoginCompanyScreen from '../screens/Auth/LoginCompanyScreen';
 import LoginContainer from '../containers/Auth/LoginContainer';
 import ScheduleContainer from '../containers/Moves/ScheduleContainer';
 import SideBar from '../components/SideBar/SideBar';
-import { FontAwesome } from "@expo/vector-icons";
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 // const PastMovesStack = createStackNavigator(
 //   {
@@ -42,10 +43,22 @@ const UpcomingMovesStack = createStackNavigator(
 const ScheduleStack = createStackNavigator(
   {
     Schedule: { screen: ScheduleContainer },
-    //MoveDetail: { screen: MoveDetailContainer }
+    MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: 'Schedule',
+  },
+);
+
+
+const StatementStack = createStackNavigator(
+  {
+    Statement: { screen: StatementContainer },
+    MoveDetail: { screen: MoveDetailContainer },
+    Chat: { screen: ChatContainer },
+  },
+  {
+    initialRouteName: 'Statement',
   },
 );
 
@@ -56,7 +69,7 @@ const HomeStack = createBottomTabNavigator({
     navigationOptions: {
       tabBarIcon: ({ focused, tintColor }) => {
         const iconName = `truck`;
-        return <FontAwesome name={iconName} size={22} color={tintColor} style={{top: 1}} />;
+        return <FontAwesome name={iconName} size={22} color={tintColor} style={{ top: 1 }} />;
       },
     },
   },
@@ -65,7 +78,16 @@ const HomeStack = createBottomTabNavigator({
     navigationOptions: {
       tabBarIcon: ({ focused, tintColor }) => {
         const iconName = `calendar`;
-        return <FontAwesome name={iconName} size={20} color={tintColor} style={{top: 1}}/>;
+        return <FontAwesome name={iconName} size={20} color={tintColor} style={{ top: 1 }} />;
+      },
+    },
+  },
+  Statement: {
+    screen: StatementStack,
+    navigationOptions: {
+      tabBarIcon: ({ focused, tintColor }) => {
+        const iconName = `file-invoice-dollar`;
+        return <FontAwesome5 name={iconName} size={20} color={tintColor} style={{ top: 1 }} />;
       },
     },
   }
@@ -89,7 +111,6 @@ const HomeStack = createBottomTabNavigator({
   }
 )
 
-
 export const LoginStack = createStackNavigator(
   {
     Login: { screen: LoginContainer },
@@ -103,8 +124,6 @@ export const LoginStack = createStackNavigator(
 export const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: HomeStack },
-    // PastMoves: { screen: PastMovesStack },
-    // Schedule: { screen: ScheduleStack },
     Login: { screen: LoginStack },
   },
   {
