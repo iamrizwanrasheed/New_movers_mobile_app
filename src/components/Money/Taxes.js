@@ -1,6 +1,7 @@
-import React from 'react';
-import { StyleSheet } from 'react-native';
-import { View, Text, ListItem, CheckBox, Body } from 'native-base';
+import React from "react";
+import { StyleSheet } from "react-native";
+import { View, Text, ListItem, Body } from "native-base";
+import { CheckBox } from "react-native-elements";
 import { MaterialIcons } from "@expo/vector-icons";
 
 export default function Taxes(props) {
@@ -14,7 +15,10 @@ export default function Taxes(props) {
           <Text style={styles.title}>Taxes</Text>
         </View>
         <Text style={styles.amount}>
-          ${(parseFloat(move.gst_hst || 0) + parseFloat(move.pst || 0)).toFixed(2)}
+          $
+          {(parseFloat(move.gst_hst || 0) + parseFloat(move.pst || 0)).toFixed(
+            2
+          )}
         </Text>
       </View>
 
@@ -23,45 +27,78 @@ export default function Taxes(props) {
 
       {/** Amount */}
       <View>
-        <ListItem onPress={!isComplete && permissions.can_edit_my_moves ? onChangeTextHandler.bind(this, !move.gst_hst_checked, "tax_gst_checked") : null}>
-          <CheckBox checked={move.gst_hst_checked} />
+        <ListItem>
+          <CheckBox
+            onPress={
+              !isComplete && permissions.can_edit_my_moves
+                ? onChangeTextHandler.bind(
+                    this,
+                    !move.gst_hst_checked,
+                    "tax_gst_checked"
+                  )
+                : null
+            }
+            containerStyle={styles.checkbox}
+            size={30}
+            checkedColor="#4285f4"
+            checked={move.gst_hst_checked}
+          />
           <Body>
             <Text>GST</Text>
           </Body>
         </ListItem>
-        <ListItem onPress={!isComplete && permissions.can_edit_my_moves ? onChangeTextHandler.bind(this, !move.pst_checked, "tax_pst_checked") : null}>
-          <CheckBox checked={move.pst_checked} />
+        <ListItem>
+          <CheckBox
+            onPress={
+              !isComplete && permissions.can_edit_my_moves
+                ? onChangeTextHandler.bind(
+                    this,
+                    !move.pst_checked,
+                    "tax_pst_checked"
+                  )
+                : null
+            }
+            containerStyle={styles.checkbox}
+            size={30}
+            checkedColor="#4285f4"
+            checked={move.pst_checked}
+          />
           <Body>
             <Text>PST</Text>
           </Body>
         </ListItem>
       </View>
     </View>
-  )
-};
+  );
+}
 
 var styles = StyleSheet.create({
   sectionContainer: {
     marginTop: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between'
+    flexDirection: "row",
+    justifyContent: "space-between"
   },
   titleAndIcon: {
-    flexDirection: 'row',
-    alignItems: 'baseline'
+    flexDirection: "row",
+    alignItems: "baseline"
+  },
+  checkbox: {
+    backgroundColor: "transparent",
+    padding: 0,
+    margin: 0
   },
   title: {
     marginLeft: 5,
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: "bold"
   },
   icon: {
-    color: 'gray',
+    color: "gray",
     paddingBottom: 2
   },
   amount: {
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: "bold"
   },
   grayLine: {
     borderBottomColor: "gray",
@@ -70,14 +107,14 @@ var styles = StyleSheet.create({
     marginBottom: 5
   },
   input: {
-    width: '99%',
+    width: "99%",
     height: 55,
     borderRadius: 5,
-    backgroundColor: '#ffffff'
+    backgroundColor: "#ffffff"
   },
   label: {
     fontSize: 12,
-    fontWeight: 'bold',
-    color: 'gray'
-  },
-})
+    fontWeight: "bold",
+    color: "gray"
+  }
+});

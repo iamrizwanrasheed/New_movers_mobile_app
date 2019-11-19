@@ -31,6 +31,17 @@ export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
+      money: props.money,
+      move: props.move,
+      where: props.where,
+      permissions: props.permissions,
+      provinceTaxes: props.provinceTaxes,
+      payment: props.payment,
+      actionName: props.actionName,
+      isComplete: props.isComplete,
+      totalTaxes: props.totalTaxes,
+      totalCost: props.totalCost,
+      balanceDue: props.balanceDue,
       addChargeModalVisible: false,
       packingSelected: props.move.packing_selected,
       otherCostSelected: props.move.other_cost_selected,

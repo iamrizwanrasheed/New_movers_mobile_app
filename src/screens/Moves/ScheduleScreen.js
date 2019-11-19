@@ -1,23 +1,29 @@
 import React, { Component } from 'react';
 import {
     StyleSheet,
-    Alert,
-    View,
-    ScrollView,
-    RefreshControl
 } from 'react-native';
-import { Body, Text, Button, Icon } from 'native-base'
+import { View, Body, Text, Button, Icon } from 'native-base'
+import { withNavigationFocus } from 'react-navigation';
 import { Calendar } from 'react-native-calendars';
 import WeekView from '../../components/Schedule/WeekView/WeekView';
 
 let app = require('../../../app.json');
-export default class ScheduleScreen extends Component {
+class ScheduleScreen extends Component {
     constructor(props) {
         super(props)
         this.state = {
             events: [],
             monthViewIsExpanded: false,
             initialDate: new Date()
+        }
+    }
+
+    componentDidUpdate(prevProps) {
+        if (prevProps.isFocused !== this.props.isFocused) {
+            if (this.props.isFocused) {
+                console.log("FOCUSED SCHEDULE SCREEN")
+                this.props.fetchMyMoves(this.props.navigation.navigate)
+            }
         }
     }
 
@@ -120,8 +126,8 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFF',
     },
     headerStyle: {
-    	backgroundColor: '#EEE',
-    	color: '#444',
+        backgroundColor: '#EEE',
+        color: '#444',
         //backgroundColor: '#4286f4',
     },
 });
@@ -129,7 +135,6 @@ const styles = StyleSheet.create({
 ScheduleScreen.navigationOptions = ({ navigation }) => ({
     headerTitle: (
         <Body>
-
             <Text
                 style={{
                     fontSize: 20,
@@ -161,3 +166,5 @@ ScheduleScreen.navigationOptions = ({ navigation }) => ({
         </View>
     )
 });
+
+export default withNavigationFocus(ScheduleScreen);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ImageBackground, View, AsyncStorage } from 'react-native';
-import { Ionicons, FontAwesome, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons, FontAwesome, FontAwesome5, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   Container, Content, Text, List, ListItem,
 } from 'native-base';
@@ -9,22 +9,10 @@ let app = require('../../../app.json');
 
 const routes = [
   {
-    route: 'Moves',
-    title: 'Upcoming Moves',
-    icon: 'truck',
-    iconType: 'MaterialCommunityIcons',
-  },
-  {
-    route: 'PastMoves',
-    title: 'Past Moves',
-    icon: 'truck',
-    iconType: 'FontAwesome',
-  },
-  {
-    route: 'Schedule',
-    title: 'Schedule',
-    icon: 'calendar',
-    iconType: 'FontAwesome',
+    route: 'Home',
+    title: 'Home',
+    icon: 'md-home',
+    iconType: 'Ionicons',
   },
   {
     route: 'Logout',
@@ -79,6 +67,10 @@ export default class SideBar extends React.Component {
 
                   {data.iconType === 'FontAwesome' && (
                     <FontAwesome name={data.icon} size={18} color="gray" />
+                  )}
+
+                  {data.iconType === 'FontAwesome5' && (
+                      <FontAwesome5 name={data.icon} size={18} color="gray" />
                   )}
                   <Text style={{ marginLeft: 5 }}>{data.title}</Text>
                 </ListItem>

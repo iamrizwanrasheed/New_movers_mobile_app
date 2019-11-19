@@ -69,12 +69,6 @@ export default class MoveDetailScreen extends React.Component {
     this.props.getMoveDetails(moveRecordId);
   }
 
-  /** TODO: Replace this logic with the implemented on new navigations branch */
-  componentWillUnmount() {
-    // Refresh previous screen (Moves, past or future)
-    this.props.navigation.state.params.refresh()
-  }
-
   static getDerivedStateFromProps(props, state) {
     if (!props.move.isFetching && state.data != props.move.data) {
       const { stage, sub_stage, color } = props.move.data;
