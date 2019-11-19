@@ -9,7 +9,7 @@ let app = require('../../../app.json');
 
 const routes = [
   {
-    route: 'HomeStack',
+    route: 'Home',
     title: 'Home',
     icon: 'md-home',
     iconType: 'Ionicons',
