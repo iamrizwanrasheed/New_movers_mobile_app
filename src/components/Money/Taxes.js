@@ -40,7 +40,7 @@ export default function Taxes(props) {
             }
             containerStyle={styles.checkbox}
             size={30}
-            checkedColor="black"
+            checkedColor="#4285f4"
             checked={move.gst_hst_checked}
           />
           <Body>
@@ -60,7 +60,7 @@ export default function Taxes(props) {
             }
             containerStyle={styles.checkbox}
             size={30}
-            checkedColor="black"
+            checkedColor="#4285f4"
             checked={move.pst_checked}
           />
           <Body>
