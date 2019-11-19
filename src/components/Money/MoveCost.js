@@ -1,8 +1,8 @@
-import React from 'react';
-import { View, Text, Item, Input, Picker } from 'native-base';
-import { StyleSheet } from 'react-native';
+import React from "react";
+import { View, Text, Item, Input, Picker } from "native-base";
+import { StyleSheet } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { addTimes, getTimeDiff } from '../../utils/helperFunction'
+import { addTimes, getTimeDiff } from "../../utils/helperFunction";
 import ButtonTimePicker from "../ButtonTimePicker";
 
 class MoveCost extends React.Component {
@@ -11,7 +11,15 @@ class MoveCost extends React.Component {
   }
 
   render() {
-    const { money, permissions, when, actionName, handleActionButton, onChangeTextHandler, isComplete } = this.props;
+    const {
+      money,
+      permissions,
+      when,
+      actionName,
+      handleActionButton,
+      onChangeTextHandler,
+      isComplete
+    } = this.props;
     return (
       <View>
         {/** Header - Move cost and amount */}
@@ -32,15 +40,23 @@ class MoveCost extends React.Component {
         <View style={styles.sectionContainer}>
           <View>
             <Text style={styles.label}>TYPE</Text>
-            <Picker
-              mode='dropdown'
-              selectedValue={money.move_cost.cost_type ? money.move_cost.cost_type : 'Hourly'}
-              enabled={!isComplete && permissions.can_edit_my_moves}
-              onValueChange={(value) => onChangeTextHandler(value, 'move_cost_type')}
-              style={styles.input}>
-              <Item label='Hourly' value='Hourly' />
-              <Item label='Flat' value='Flat' />
-            </Picker>
+            <View style={styles.pickerWrapper}>
+              <Picker
+                mode="dropdown"
+                selectedValue={
+                  money.move_cost.cost_type
+                    ? money.move_cost.cost_type
+                    : "Hourly"
+                }
+                enabled={!isComplete && permissions.can_edit_my_moves}
+                onValueChange={value =>
+                  onChangeTextHandler(value, "move_cost_type")
+                }
+              >
+                <Item label="Hourly" value="Hourly" />
+                <Item label="Flat" value="Flat" />
+              </Picker>
+            </View>
           </View>
 
           <View>
@@ -48,10 +64,16 @@ class MoveCost extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={'$' + parseFloat(money.move_cost.hourly_rate || 0).toFixed(2)}
-                style={styles.input}
+                defaultValue={
+                  "$" + parseFloat(money.move_cost.hourly_rate || 0).toFixed(2)
+                }
                 editable={!isComplete && permissions.can_edit_my_moves}
-                onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'move_hourly_rate')}
+                onChange={event =>
+                  onChangeTextHandler(
+                    event.nativeEvent.text,
+                    "move_hourly_rate"
+                  )
+                }
               />
             </Item>
           </View>
@@ -69,13 +91,15 @@ class MoveCost extends React.Component {
             <ButtonTimePicker
               title={"Travel"}
               type={"travel"}
-              isEditable={(actionName == "start" ||
-                actionName == "stop" ||
-                actionName == 'sendInvoice' ||
-                actionName == "submit") &&
+              isEditable={
+                (actionName == "start" ||
+                  actionName == "stop" ||
+                  actionName == "sendInvoice" ||
+                  actionName == "submit") &&
                 permissions.can_edit_my_moves
-                ? true
-                : false}
+                  ? true
+                  : false
+              }
               is24Hour={true}
               value={money.move_cost.travel}
               handleActionButton={handleActionButton}
@@ -90,9 +114,9 @@ class MoveCost extends React.Component {
               isEditable={
                 (actionName == "start" ||
                   actionName == "stop" ||
-                  actionName == 'sendInvoice' ||
+                  actionName == "sendInvoice" ||
                   actionName == "submit") &&
-                  permissions.can_edit_my_moves
+                permissions.can_edit_my_moves
                   ? true
                   : false
               }
@@ -103,8 +127,15 @@ class MoveCost extends React.Component {
           </View>
 
           <View>
-            <Text style={styles.label}>TOTAL TIME           </Text>
-            <Text style={styles.total}>{addTimes(getTimeDiff(money.move_cost.breaks, money.move_cost.hours)['diffFormatted'], money.move_cost.travel)}</Text>
+            <Text style={styles.label}>TOTAL TIME{"         "}</Text>
+            <Text style={styles.total}>
+              {addTimes(
+                getTimeDiff(money.move_cost.breaks, money.move_cost.hours)[
+                  "diffFormatted"
+                ],
+                money.move_cost.travel
+              )}
+            </Text>
           </View>
         </View>
 
@@ -120,7 +151,7 @@ class MoveCost extends React.Component {
                   actionName == "stop" ||
                   actionName == "sendInvoice" ||
                   actionName == "submit") &&
-                  permissions.can_edit_my_moves
+                permissions.can_edit_my_moves
                   ? true
                   : false
               }
@@ -138,10 +169,10 @@ class MoveCost extends React.Component {
               isEditable={
                 (actionName == "start" ||
                   actionName == "stop" ||
-                  actionName == 'sendInvoice' ||
+                  actionName == "sendInvoice" ||
                   actionName == "submit") &&
-                  permissions.can_edit_my_moves &&
-                  money.start_time
+                permissions.can_edit_my_moves &&
+                money.start_time
                   ? true
                   : false
               }
@@ -152,13 +183,12 @@ class MoveCost extends React.Component {
           </View>
 
           <View>
-            <Text style={styles.label}>WORK TIME           </Text>
+            <Text style={styles.label}>WORK TIME {"       "} </Text>
             <Text style={styles.total}>{money.move_cost.hours}</Text>
           </View>
         </View>
       </View>
-
-    )
+    );
   }
 }
 
@@ -167,7 +197,7 @@ var styles = StyleSheet.create({
     width: 115,
     height: 55,
     borderRadius: 5,
-    backgroundColor: '#ffffff'
+    backgroundColor: "#ffffff"
   },
   grayLine: {
     borderBottomColor: "gray",
@@ -177,17 +207,17 @@ var styles = StyleSheet.create({
   },
   sectionContainer: {
     marginTop: 20,
-    flexDirection: 'row',
-    justifyContent: 'space-between'
+    flexDirection: "row",
+    justifyContent: "space-between"
   },
   titleAndIcon: {
-    flexDirection: 'row',
-    alignItems: 'baseline'
+    flexDirection: "row",
+    alignItems: "baseline"
   },
   label: {
     fontSize: 12,
-    fontWeight: 'bold',
-    color: 'gray'
+    fontWeight: "bold",
+    color: "gray"
   },
   total: {
     marginTop: 12
@@ -195,27 +225,27 @@ var styles = StyleSheet.create({
   title: {
     marginLeft: 5,
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: "bold"
   },
   icon: {
-    color: 'gray',
+    color: "gray",
     paddingBottom: 2
   },
   amount: {
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: "bold"
   },
   modal: {
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
     width: 344,
-    borderRadius: 8,
+    borderRadius: 8
   },
   buttonPickerLabel: {
     fontSize: 10,
-    textAlign: 'left',
-    textTransform: 'capitalize'
+    textAlign: "left",
+    textTransform: "capitalize"
   },
   buttonPicker: {
     borderColor: "#bdbdbd",
@@ -223,11 +253,20 @@ var styles = StyleSheet.create({
     height: 45,
     borderRadius: 5,
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "center"
   },
   buttonPickerPlaceHolder: {
     color: "black"
+  },
+  pickerWrapper: {
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    overflow: "hidden",
+    width: 115,
+    height: 55,
+    backgroundColor: "white"
   }
-})
+});
 
 export default MoveCost;
