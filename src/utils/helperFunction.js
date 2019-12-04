@@ -1,4 +1,4 @@
-import { Alert } from 'react-native';
+import { Alert } from "react-native";
 
 let result;
 
@@ -6,13 +6,13 @@ let result;
  * Helper funtion to get symbol by "hourly" and "percent", the remaining type return itself
  * @param {string} type
  */
-export const getSymbol = (type) => {
+export const getSymbol = type => {
   if (type) {
     switch (type.toLowerCase()) {
-      case 'hourly':
-        return 'h';
-      case 'percent':
-        return '%';
+      case "hourly":
+        return "h";
+      case "percent":
+        return "%";
       default:
         return ` ${type}`;
     }
@@ -23,7 +23,7 @@ export const getSymbol = (type) => {
 export const zeroPad = (num, places) => {
   let zero = places - num.toString().length + 1;
   return Array(+(zero > 0 && zero)).join("0") + num;
-}
+};
 
 /**
  * Get diff in hours by timeEnd and timeStart
@@ -32,40 +32,48 @@ export const zeroPad = (num, places) => {
  */
 export const getTimeDiff = (timeStart, timeEnd) => {
   if (timeStart && timeEnd) {
+    if (timeStart == 0) {
+      timeStart = "00:00";
+    }
+    if (timeEnd == 0) {
+      timeEnd = "00:00";
+    }
     // Add get month + 1 , getMonth range (0 - 11)
-    const currentDate = `${new Date().getMonth() + 1
-      }/${
-      new Date().getDate()
-      }/${
-      new Date().getYear()}`;
+    const currentDate = `${new Date().getMonth() +
+      1}/${new Date().getDate()}/${new Date().getYear()}`;
     timeStart = new Date(`${currentDate} ${timeStart}`);
     timeEnd = new Date(`${currentDate} ${timeEnd}`);
     const diff = (timeEnd - timeStart) / 60000;
     const minutes = diff % 60;
-    let diffMinutes = (minutes * 100 / 60 / 10).toString();
-    diffMinutes = diffMinutes.replace(/[.]/g, '');
+    let diffMinutes = ((minutes * 100) / 60 / 10).toString();
+    diffMinutes = diffMinutes.replace(/[.]/g, "");
     const hours = (diff - minutes) / 60;
-    return { diffInDecimal: parseFloat(`${hours}.${diffMinutes}`), diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}` };
+    return {
+      diffInDecimal: parseFloat(`${hours}.${diffMinutes}`),
+      diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`
+    };
   }
-  return { diffInDecimal: 0, diffFormatted: "00:00" }
+  return { diffInDecimal: 0, diffFormatted: "00:00" };
 };
 
 // Convert a time in hh:mm format to minutes
-const timeToMins = (time) => {
+const timeToMins = time => {
   if (time) {
-    var b = time.split(':');
+    var b = time.split(":");
     return b[0] * 60 + +b[1];
   }
-  return 0
+  return 0;
 };
 
 // Convert minutes to a time in format hh:mm
 // Returned value is in range 00  to 24 hrs
-const timeFromMins = (mins) => {
-  function z(n) { return (n < 10 ? '0' : '') + n; }
-  var h = (mins / 60 | 0) % 24;
+const timeFromMins = mins => {
+  function z(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  var h = ((mins / 60) | 0) % 24;
   var m = mins % 60;
-  return z(h) + ':' + z(m);
+  return z(h) + ":" + z(m);
 };
 
 // Add two times in hh:mm format
@@ -77,12 +85,12 @@ export const addTimes = (t0, t1) => {
  * Convert time to AM, PM
  * @param {*} time24
  */
-export const tConv24 = (time24) => {
+export const tConv24 = time24 => {
   let ts = time24;
   const H = +ts.substr(0, 2);
   let h = H % 12 || 12;
   h = h < 10 ? `0${h}` : h; // leading 0 at the left for 1 digit hours
-  const ampm = H < 12 ? ' AM' : ' PM';
+  const ampm = H < 12 ? " AM" : " PM";
   ts = h + ts.substr(2, 3) + ampm;
   return ts;
 };
@@ -94,10 +102,12 @@ export const tConv24 = (time24) => {
 export const getFirstTodayIndex = ({ move_time }) => {
   const moveDate = new Date(move_time);
   const today = new Date();
-  return moveDate.getDate() == today.getDate() &&
+  return (
+    moveDate.getDate() == today.getDate() &&
     moveDate.getMonth() == today.getMonth() &&
     moveDate.getFullYear() == today.getFullYear()
-}
+  );
+};
 
 /**
  * Helper function to formatt comma separated value based on three parameters
@@ -106,7 +116,17 @@ export const getFirstTodayIndex = ({ move_time }) => {
  * @param {string} str2
  * @param {string} str3
  */
-export const getCommaSeparatedValues = (str1, str2, str3, str4, str5, str6, str7, str8, str9) => {
+export const getCommaSeparatedValues = (
+  str1,
+  str2,
+  str3,
+  str4,
+  str5,
+  str6,
+  str7,
+  str8,
+  str9
+) => {
   let results = [];
   str1 ? results.push(str1) : null;
   str2 ? results.push(str2) : null;
@@ -117,49 +137,47 @@ export const getCommaSeparatedValues = (str1, str2, str3, str4, str5, str6, str7
   str7 ? results.push(str7) : null;
   str8 ? results.push(str8) : null;
   str9 ? results.push(str9) : null;
-  return results.join(', ');
+  return results.join(", ");
 };
 
 /**
  * Helper function return formatted date 30 JUN 10:13
  * @param {date} date
  */
-export const getFormattedDate = date => `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(
-  date,
-)}`;
+export const getFormattedDate = date =>
+  `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}`;
 
 /**
  * Helper function to convert number of month to string
  * @param {number} monthNumber
  */
-const getTextMonth = (monthNumber) => {
+const getTextMonth = monthNumber => {
   switch (monthNumber) {
-    case '01':
-      return 'Jan';
-    case '02':
-      return 'Feb';
-    case '03':
-      return 'Mar';
-    case '04':
-      return 'Apr';
-    case '05':
-      return 'May';
-    case '06':
-      return 'Jun';
-    case '07':
-      return 'Jul';
-    case '08':
-      return 'Aug';
-    case '09':
-      return 'Sep';
-    case '10':
-      return 'Oct';
-    case '11':
-      return 'Nov';
-    case '12':
-      return 'Dec';
+    case "01":
+      return "Jan";
+    case "02":
+      return "Feb";
+    case "03":
+      return "Mar";
+    case "04":
+      return "Apr";
+    case "05":
+      return "May";
+    case "06":
+      return "Jun";
+    case "07":
+      return "Jul";
+    case "08":
+      return "Aug";
+    case "09":
+      return "Sep";
+    case "10":
+      return "Oct";
+    case "11":
+      return "Nov";
+    case "12":
+      return "Dec";
     default:
-
   }
 };
 
@@ -177,28 +195,28 @@ export const showAlert = (
   onPressNo,
   onPressCancel,
   alertTitle,
-  alertContent,
+  alertContent
 ) => {
   if (onPressNo) {
     Alert.alert(
       alertTitle,
       alertContent,
       [
-        { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
-        { text: 'Yes', onPress: onPressOk },
-        { text: 'No', onPress: onPressNo, style: 'destructive' },
+        { text: "Cancel", onPress: onPressCancel, style: "destructive" },
+        { text: "Yes", onPress: onPressOk },
+        { text: "No", onPress: onPressNo, style: "destructive" }
       ],
-      { cancelable: true },
+      { cancelable: true }
     );
   } else {
     Alert.alert(
       alertTitle,
       alertContent,
       [
-        { text: 'Cancel', onPress: onPressCancel, style: 'destructive' },
-        { text: 'Accept', onPress: onPressOk },
+        { text: "Cancel", onPress: onPressCancel, style: "destructive" },
+        { text: "Accept", onPress: onPressOk }
       ],
-      { cancelable: true },
+      { cancelable: true }
     );
   }
   return result;
@@ -212,12 +230,9 @@ export const showAlert = (
  * @param {*} alertContent
  */
 export const singleAlert = (onPress, alertTitle, alertContent) => {
-  Alert.alert(
-    alertTitle,
-    alertContent,
-    [{ text: 'ENTER PAYMENT', onPress }],
-    { cancelable: false },
-  );
+  Alert.alert(alertTitle, alertContent, [{ text: "ENTER PAYMENT", onPress }], {
+    cancelable: false
+  });
   return result;
 };
 
@@ -225,22 +240,22 @@ export const singleAlert = (onPress, alertTitle, alertContent) => {
  * Helper function to get Day from ISOString date format
  * @param {date} date
  */
-const getDay = date => date.split('T')[0].split('-')[2];
+const getDay = date => date.split("T")[0].split("-")[2];
 
 /**
  * Helper function to get Month number from ISOString date format
  * @param {date} date
  */
-const getMonth = date => getTextMonth(date.split('T')[0].split('-')[1]);
+const getMonth = date => getTextMonth(date.split("T")[0].split("-")[1]);
 
 /**
  * Helper function to get Hour from ISOString date format
  * @param {date} date
  */
-const getHour = date => date.split('T')[1].split(':')[0];
+const getHour = date => date.split("T")[1].split(":")[0];
 
 /**
  * Helper function to get minute from ISOString date format
  * @param {date} date
  */
-const getMinute = date => date.split('T')[1].split(':')[1];
+const getMinute = date => date.split("T")[1].split(":")[1];
