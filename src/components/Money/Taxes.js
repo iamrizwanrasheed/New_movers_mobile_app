@@ -44,7 +44,7 @@ export default function Taxes(props) {
             checked={move.gst_hst_checked}
           />
           <Body>
-            <Text>GST</Text>
+            <Text>GST {move.gst_hst_checked ? ` ($${move.gst_hst})` : '' }</Text>
           </Body>
         </ListItem>
         <ListItem>
@@ -64,7 +64,7 @@ export default function Taxes(props) {
             checked={move.pst_checked}
           />
           <Body>
-            <Text>PST</Text>
+            <Text>PST {move.pst_checked ? ` ($${move.pst})` : '' }</Text>
           </Body>
         </ListItem>
       </View>
