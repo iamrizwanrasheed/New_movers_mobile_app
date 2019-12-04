@@ -725,8 +725,7 @@ var styles = StyleSheet.create({
     borderRadius: 200,
     marginLeft: 16,
     marginRight: 16,
-    backgroundColor: '#4285f4',
-    elevation: 0
+      elevation: 0
   },
   modalBtnDisabled: {
     height: 48,

@@ -3827,8 +3827,8 @@ export default class MoveDetailScreen extends React.Component {
           this.state.data.move &&
           this.state.data.move.balance_due && (
             <Text style={styles.text}>{`$ ${parseFloat(
-              this.state.data.money.desposit
-            ).toFixed(2) || 0}`}</Text>
+              this.state.data.money.desposit || 0
+            ).toFixed(2)}`}</Text>
           )}
 
         <Text style={styles.title}>Payment Received</Text>
