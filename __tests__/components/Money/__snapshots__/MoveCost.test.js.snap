@@ -88,29 +88,35 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
       >
         TYPE
       </Styled(Text)>
-      <Styled(PickerNB)
-        enabled={false}
-        mode="dropdown"
-        onValueChange={[Function]}
-        selectedValue="Hourly"
+      <Styled(ViewNB)
         style={
           Object {
-            "backgroundColor": "#ffffff",
+            "backgroundColor": "white",
+            "borderColor": "#ccc",
             "borderRadius": 5,
+            "borderWidth": 1,
             "height": 55,
+            "overflow": "hidden",
             "width": 115,
           }
         }
       >
-        <Styled(Item)
-          label="Hourly"
-          value="Hourly"
-        />
-        <Styled(Item)
-          label="Flat"
-          value="Flat"
-        />
-      </Styled(PickerNB)>
+        <Styled(PickerNB)
+          enabled={false}
+          mode="dropdown"
+          onValueChange={[Function]}
+          selectedValue="Hourly"
+        >
+          <Styled(Item)
+            label="Hourly"
+            value="Hourly"
+          />
+          <Styled(Item)
+            label="Flat"
+            value="Flat"
+          />
+        </Styled(PickerNB)>
+      </Styled(ViewNB)>
     </Styled(ViewNB)>
     <Styled(ViewNB)>
       <Styled(Text)
@@ -140,14 +146,6 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
           editable={false}
           onChange={[Function]}
           placeholderTextColor="gray"
-          style={
-            Object {
-              "backgroundColor": "#ffffff",
-              "borderRadius": 5,
-              "height": 55,
-              "width": 115,
-            }
-          }
         />
       </Styled(Item)>
     </Styled(ViewNB)>
@@ -231,7 +229,8 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
           }
         }
       >
-        TOTAL TIME           
+        TOTAL TIME
+                 
       </Styled(Text)>
       <Styled(Text)
         style={
@@ -301,7 +300,9 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
           }
         }
       >
-        WORK TIME           
+        WORK TIME 
+               
+         
       </Styled(Text)>
       <Styled(Text)
         style={

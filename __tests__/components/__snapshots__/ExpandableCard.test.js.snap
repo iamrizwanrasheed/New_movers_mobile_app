@@ -105,6 +105,8 @@ exports[`<ExpandableCard /> Snapshot render the component 1`] = `
             "backgroundColor": "#eee",
             "borderBottomLeftRadius": 4,
             "borderBottomRightRadius": 4,
+            "borderColor": "#ccc",
+            "borderTopWidth": 1,
             "padding": 16,
           }
         }

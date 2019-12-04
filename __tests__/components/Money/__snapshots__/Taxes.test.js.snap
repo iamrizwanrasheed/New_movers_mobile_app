@@ -65,20 +65,52 @@ exports[`<Taxes /> Snapshot render the component 1`] = `
     }
   />
   <Styled(ViewNB)>
-    <Styled(ListItem)
-      onPress={[Function]}
-    >
-      <Styled(CheckBox) />
+    <Styled(ListItem)>
+      <CheckBox
+        center={false}
+        checked={false}
+        checkedColor="#4285f4"
+        checkedIcon="check-square-o"
+        containerStyle={
+          Object {
+            "backgroundColor": "transparent",
+            "margin": 0,
+            "padding": 0,
+          }
+        }
+        iconRight={false}
+        onPress={null}
+        right={false}
+        size={30}
+        uncheckedColor="#bfbfbf"
+        uncheckedIcon="square-o"
+      />
       <Styled(Body)>
         <Styled(Text)>
           GST
         </Styled(Text)>
       </Styled(Body)>
     </Styled(ListItem)>
-    <Styled(ListItem)
-      onPress={[Function]}
-    >
-      <Styled(CheckBox) />
+    <Styled(ListItem)>
+      <CheckBox
+        center={false}
+        checked={false}
+        checkedColor="#4285f4"
+        checkedIcon="check-square-o"
+        containerStyle={
+          Object {
+            "backgroundColor": "transparent",
+            "margin": 0,
+            "padding": 0,
+          }
+        }
+        iconRight={false}
+        onPress={null}
+        right={false}
+        size={30}
+        uncheckedColor="#bfbfbf"
+        uncheckedIcon="square-o"
+      />
       <Styled(Body)>
         <Styled(Text)>
           PST
