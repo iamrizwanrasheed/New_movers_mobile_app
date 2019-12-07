@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { FontAwesome } from "@expo/vector-icons";
 import { View, Text, Item, Input, CheckBox } from 'native-base';
+import { round } from '../../utils/helperFunction';
 
 export default class OtherCost extends React.Component {
   constructor(props) {
@@ -19,7 +20,7 @@ export default class OtherCost extends React.Component {
             <Text style={styles.title}>Other Cost</Text>
           </View>
           <Text style={styles.amount}>
-            ${parseFloat(money.other_cost.other_cost || 0).toFixed(2)}
+            ${round(parseFloat(money.other_cost.other_cost || 0), 2)}
           </Text>
         </View>
 
@@ -45,7 +46,7 @@ export default class OtherCost extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={`$${parseFloat(money.other_cost.other_cost || 0).toFixed(2)}`}
+                defaultValue={`$${round(parseFloat(money.other_cost.other_cost || 0), 2)}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'other_cost_amount')}
               />

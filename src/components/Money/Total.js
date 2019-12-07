@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text, Item, Input } from 'native-base';
+import { round } from '../../utils/helperFunction';
 
 export default function Total(props) {
   const { move, money, isComplete, permissions } = props;
@@ -17,7 +18,7 @@ export default function Total(props) {
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={`$${parseFloat(money.desposit || 0).toFixed(2)}`}
+              defaultValue={`$${round(parseFloat(money.desposit || 0), 2)}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={(event) => props.onChangeTextHandler(event.nativeEvent.text, 'deposit')}
             />
@@ -26,12 +27,12 @@ export default function Total(props) {
 
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>BALANCE DUE</Text>
-          <Text style={styles.total}>${parseFloat(move.balance_due || 0).toFixed(2)}</Text>
+          <Text style={styles.total}>${round(parseFloat(move.balance_due || 0), 2)}</Text>
         </View>
 
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>TOTAL COST</Text>
-          <Text style={styles.total}>${parseFloat(move.total_cost || 0).toFixed(2)}</Text>
+          <Text style={styles.total}>${round(parseFloat(move.total_cost || 0), 2)}</Text>
         </View>
       </View>
     </View >

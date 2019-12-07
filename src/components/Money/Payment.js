@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text } from 'native-base';
+import { round } from '../../utils/helperFunction';
 
 export default function Payment(props) {
   const { money, payment } = props;
@@ -10,7 +11,7 @@ export default function Payment(props) {
       <View style={styles.sectionContainer}>
         <Text style={styles.title}>Payment</Text>
         <Text style={styles.amount}>
-          ${parseFloat(money.payment || 0).toFixed(2)}
+          ${round(parseFloat(money.payment || 0), 2)}
         </Text>
       </View>
 
@@ -31,7 +32,7 @@ export default function Payment(props) {
 
         <View style={{ flex: 1, width: '90%' }}>
           <Text style={styles.label}>AMOUNT RECEIVED</Text>
-          <Text style={styles.total}>${parseFloat(money.payment || 0).toFixed(2)}</Text>
+          <Text style={styles.total}>${round(parseFloat(money.payment || 0), 2)}</Text>
         </View>
       </View>
     </View >

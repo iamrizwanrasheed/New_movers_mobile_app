@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import { View, Text, Picker, Input, Item } from 'native-base';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { showAlert } from '../../utils/helperFunction';
+import { round } from '../../utils/helperFunction';
 
 export default class Settlement extends React.Component {
   constructor(props) {
@@ -36,7 +37,7 @@ export default class Settlement extends React.Component {
             <Text style={styles.title}>Settlement</Text>
           </View>
           <Text style={styles.amount}>
-            -${parseFloat(money.settlement.amount || 0).toFixed(2)}
+            -${round(parseFloat(money.settlement.amount || 0), 2)}
           </Text>
         </View>
 
@@ -50,7 +51,7 @@ export default class Settlement extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={`$${parseFloat(money.settlement.amount || 0).toFixed(2)}`}
+                defaultValue={`$${round(parseFloat(money.settlement.amount || 0), 2)}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => this.openSettlementConfirmationModal(event.nativeEvent.text)}
               />

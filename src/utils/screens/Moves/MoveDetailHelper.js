@@ -64,7 +64,7 @@ export const calculateDiscount = (discountSelected, discountAmount, discountType
       discount = parseFloat(discountAmount || 0.0)
     } else if (discountType == 'Hourly') {
       discount = parseFloat(discountAmount || 0.0) * parseFloat(totalHours || 0)
-    } else if (discountType == 'Percent') {
+    } else if (discountType == 'Percent' ) {
       discount = (parseFloat(discountAmount || 0.0) / 100) * parseFloat(moveCost || 0.0)
     }
   }

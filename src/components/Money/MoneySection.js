@@ -15,17 +15,13 @@ import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
 import Modal from "react-native-modal";
-import { recalculateAllCosts, getTimeDiff } from "../../utils/screens/Moves/MoveDetailHelper";
+import {
+  recalculateAllCosts,
+  getTimeDiff
+} from "../../utils/screens/Moves/MoveDetailHelper";
 import { FontAwesome } from "@expo/vector-icons";
 import { StyleSheet } from "react-native";
-import {
-  View,
-  Button,
-  Text,
-  ListItem,
-  CheckBox,
-  Body,
-} from "native-base";
+import { View, Button, Text, ListItem, CheckBox, Body } from "native-base";
 
 export default class MoneySection extends React.Component {
   constructor(props) {
@@ -53,7 +49,7 @@ export default class MoneySection extends React.Component {
       discount1Selected: props.move.discount_selected,
       discount2Selected: props.move.discount2_selected,
       discount3Selected: props.move.discount3_selected,
-      settlementSelected: props.move.settlement_selected,
+      settlementSelected: props.move.settlement_selected
     };
   }
 
@@ -63,6 +59,36 @@ export default class MoneySection extends React.Component {
 
   closeAddChargeModal() {
     this.setState({ addChargeModalVisible: false });
+  }
+
+  cancelChargeModal() {
+    const {
+      packing_selected,
+      other_cost_selected,
+      surchage_selected,
+      tip_selected,
+      ferries_selected,
+      fuel_cost_selected,
+      insurance_selected,
+      discount_selected,
+      discount2_selected,
+      discount3_selected,
+      settlement_selected
+    } = this.props.move;
+    this.setState({
+      packingSelected: packing_selected,
+      otherCostSelected: other_cost_selected,
+      surchargeSelected: surchage_selected,
+      tipSelected: tip_selected,
+      ferriesSelected: ferries_selected,
+      fuelSelected: fuel_cost_selected,
+      insuranceSelected: insurance_selected,
+      discount1Selected: discount_selected,
+      discount2Selected: discount2_selected,
+      discount3Selected: discount3_selected,
+      settlementSelected: settlement_selected
+    });
+    this.closeAddChargeModal();
   }
 
   acceptChargeModal() {
@@ -77,7 +103,7 @@ export default class MoneySection extends React.Component {
       discount1Selected,
       discount2Selected,
       discount3Selected,
-      settlementSelected,
+      settlementSelected
     } = this.state;
     const { money, move, where, when, provinceTaxes } = this.props;
 
@@ -85,31 +111,68 @@ export default class MoneySection extends React.Component {
     let timeBreak = money.move_cost.breaks;
     let timeStop = money.stop_time;
     let timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-    let timeDiffDecimal = timeDiff['diffInDecimal'] || 0;
+    let timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
 
-    let packingAmount = move.packing_selected != packingSelected ? 0 : money.packing_supplies.total_packing || 0;
-    let otherCostAmount = move.other_cost_selected != otherCostSelected ? 0 : money.other_cost.other_cost || 0;
-    let surchargeAmount = move.surchage_selected != surchargeSelected ? 0 : money.surcharge.surcharge || 0;
-    let tipAmount = move.tip_selected != tipSelected ? 0 : money.tip.tip_cost || 0;
-    let ferriesAmount = move.ferries_selected != ferriesSelected ? 0 : money.ferries.ferry_cost || 0;
-    let settlementAmount = move.settlement_selected != settlementSelected ? 0 : money.settlement.amount || 0;
+    let packingAmount =
+      move.packing_selected != packingSelected
+        ? 0
+        : money.packing_supplies.total_packing || 0;
+    let otherCostAmount =
+      move.other_cost_selected != otherCostSelected
+        ? 0
+        : money.other_cost.other_cost || 0;
+    let surchargeAmount =
+      move.surchage_selected != surchargeSelected
+        ? 0
+        : money.surcharge.surcharge || 0;
+    let tipAmount =
+      move.tip_selected != tipSelected ? 0 : money.tip.tip_cost || 0;
+    let ferriesAmount =
+      move.ferries_selected != ferriesSelected
+        ? 0
+        : money.ferries.ferry_cost || 0;
+    let settlementAmount =
+      move.settlement_selected != settlementSelected
+        ? 0
+        : money.settlement.amount || 0;
 
-    let fuelAmount = move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_cost || 0;
-    let fuelKilometers = move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.kilometers || 0;
-    let fuelType = move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_type;
+    let fuelAmount =
+      move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_cost || 0;
+    let fuelKilometers =
+      move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.kilometers || 0;
+    let fuelType =
+      move.fuel_cost_selected != fuelSelected ? "Fixed" : money.fuel.fuel_type;
 
-    let insuranceAmount = move.insurance_selected != insuranceSelected ? 0 : money.insurance.amount || 0;
-    let insuranceValuation = move.insurance_selected != insuranceSelected ? 0 : money.insurance.valuation || 0;
-    let insuranceType = move.insurance_selected != insuranceSelected ? 0 : money.insurance.insurance_type || 0;
+    let insuranceAmount =
+      move.insurance_selected != insuranceSelected
+        ? 0
+        : money.insurance.amount || 0;
+    let insuranceValuation =
+      move.insurance_selected != insuranceSelected
+        ? 0
+        : money.insurance.valuation || 0;
+    let insuranceType =
+      move.insurance_selected != insuranceSelected
+        ? "Fixed"
+        : money.insurance.insurance_type;
 
-    let discount1Amount = move.discount_selected != discount1Selected ? 0 : money.discount.amount || 0;
-    let discount1Type = move.discount_selected != discount1Selected ? 0 : money.discount.discount_type || 0;
+    let discount1Amount =
+      move.discount_selected != discount1Selected
+        ? 0
+        : money.discount.amount || 0;
+    let discount1Type = money.discount.discount_type;
 
-    let discount2Amount = move.discount2_selected != discount2Selected ? 0 : money.discount.amount2 || 0;
-    let discount2Type = move.discount2_selected != discount2Selected ? 0 : money.discount.discount_type2 || 0;
+    let discount2Amount =
+      move.discount2_selected != discount2Selected
+        ? 0
+        : money.discount.amount2 || 0;
+    let discount2Type = money.discount.discount_type2;
 
-    let discount3Amount = move.discount3_selected != discount3Selected ? 0 : money.discount.amount3 || 0;
-    let discount3Type = move.discount3_selected != discount3Selected ? 0 : money.discount.discount_type3 || 0;
+    let discount3Amount =
+      move.discount3_selected != discount3Selected
+        ? 0
+        : money.discount.amount3 || 0;
+    let discount3Type = money.discount.discount_type3;
 
     //let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
     let allCost = recalculateAllCosts(
@@ -174,143 +237,186 @@ export default class MoneySection extends React.Component {
       {
         fieldId: "move_record[packing_selected]",
         value: packingSelected
-      }, {
+      },
+      {
         fieldId: "move_record[other_cost_selected]",
         value: otherCostSelected
-      }, {
+      },
+      {
         fieldId: "move_record[surchage_selected]",
         value: surchargeSelected
-      }, {
+      },
+      {
         fieldId: "move_record[tip_selected]",
         value: tipSelected
-      }, {
+      },
+      {
         fieldId: "move_record[fuel_cost_selected]",
         value: fuelSelected
-      }, {
+      },
+      {
         fieldId: "move_record[ferries_selected]",
         value: ferriesSelected
-      }, {
+      },
+      {
         fieldId: "move_record[insurance_selected]",
         value: insuranceSelected
-      }, {
+      },
+      {
         fieldId: "move_record[discount_selected]",
         value: discount1Selected
-      }, {
+      },
+      {
         fieldId: "move_record[discount2_selected]",
         value: discount2Selected
-      }, {
+      },
+      {
         fieldId: "move_record[discount3_selected]",
         value: discount3Selected
-      }, {
+      },
+      {
         fieldId: "move_record[settlement_selected]",
         value: settlementSelected
-      }, {
+      },
+      {
         fieldId: `cost_hourly[${money.move_cost.id}][start]`,
-        value: money.start_time,
-      }, {
+        value: money.start_time
+      },
+      {
         fieldId: `cost_hourly[${money.move_cost.id}][stop]`,
-        value: money.stop_time,
-      }, {
+        value: money.stop_time
+      },
+      {
         fieldId: `cost_hourly[${money.move_cost.id}][breaks]`,
-        value: money.move_cost.breaks,
-      }, {
+        value: money.move_cost.breaks
+      },
+      {
         fieldId: `packing[${money.move_cost.id}][other]`,
         value: packingAmount
-      }, {
+      },
+      {
         fieldId: `packing[${money.move_cost.id}][total_packing]`,
         value: packingAmount
-      }, {
+      },
+      {
         fieldId: `other_cost[${money.move_cost.id}][other_cost]`,
         value: otherCostAmount
-      }, {
+      },
+      {
         fieldId: `surcharge[${money.move_cost.id}][surcharge]`,
         value: surchargeAmount
-      }, {
+      },
+      {
         fieldId: `tip[${money.tip.id}][amount]`,
         value: tipAmount
-      }, {
+      },
+      {
         fieldId: `tip[${money.tip.id}][tip_cost]`,
         value: tipAmount
-      }, {
+      },
+      {
         fieldId: `fuel_cost[${money.move_cost.id}][amount]`,
         value: fuelAmount
-      }, {
+      },
+      {
         fieldId: `fuel_cost[${money.move_cost.id}][kilometers]`,
         value: fuelKilometers
-      }, {
+      },
+      {
         fieldId: `fuel_cost[${money.move_cost.id}][fuel_type]`,
         value: fuelType
-      }, {
+      },
+      {
         fieldId: `fuel_cost[${money.move_cost.id}][fuel_cost]`,
-        value: allCost['newFuelCost']
-      }, {
+        value: allCost["newFuelCost"]
+      },
+      {
         fieldId: `insurance[${money.move_cost.id}][insurance_type]`,
         value: insuranceType
-      }, {
+      },
+      {
         fieldId: `insurance[${money.move_cost.id}][amount]`,
         value: insuranceAmount
-      }, {
+      },
+      {
         fieldId: `insurance[${money.move_cost.id}][valuation]`,
         value: insuranceValuation
-      }, {
+      },
+      {
         fieldId: `insurance[${money.move_cost.id}][insurance_cost]`,
-        value: allCost['newInsuranceCost']
-      }, {
+        value: allCost["newInsuranceCost"]
+      },
+      {
         fieldId: `ferry[${money.ferries.id}][amount]`,
         value: ferriesAmount
-      }, {
+      },
+      {
         fieldId: `ferry[${money.ferries.id}][ferry_cost]`,
         value: ferriesAmount
-      }, {
+      },
+      {
         fieldId: `settlement[${money.settlement.id}][amount]`,
         value: settlementAmount
-      }, {
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][discount_type]`,
         value: discount1Type
-      }, {
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][amount]`,
         value: discount1Amount
-      }, {
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][discount]`,
-        value: allCost['newDiscount1Cost']
-      }, {
+        value: allCost["newDiscount1Cost"]
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][discount_type2]`,
         value: discount2Type
-      }, {
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][amount2]`,
         value: discount2Amount
-      }, {
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][discount2]`,
-        value: allCost['newDiscount2Cost']
-      }, {
+        value: allCost["newDiscount2Cost"]
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][discount_type3]`,
         value: discount3Type
-      }, {
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][amount3]`,
         value: discount3Amount
-      }, {
+      },
+      {
         fieldId: `discount[${money.move_cost.id}][discount3]`,
-        value: allCost['newDiscount3Cost']
-      }, {
-        fieldId: 'move_record[total_cost]',
-        value: allCost['newTotalCost']
-      }, {
-        fieldId: 'move_record[balance_due]',
-        value: allCost['newBalanceDue']
-      }, {
-        fieldId: 'move_record[gst_hst]',
-        value: allCost['hstTax']
-      }, {
-        fieldId: 'move_record[pst]',
-        value: allCost['pstTax']
+        value: allCost["newDiscount3Cost"]
+      },
+      {
+        fieldId: "move_record[total_cost]",
+        value: allCost["newTotalCost"]
+      },
+      {
+        fieldId: "move_record[balance_due]",
+        value: allCost["newBalanceDue"]
+      },
+      {
+        fieldId: "move_record[gst_hst]",
+        value: allCost["hstTax"]
+      },
+      {
+        fieldId: "move_record[pst]",
+        value: allCost["pstTax"]
       }
     ];
 
     this.props.updateCostsSelected(
       this.props.move.id,
       fieldsToUpdate,
-      allCost['hstTax'],
-      allCost['pstTax'],
+      allCost["hstTax"],
+      allCost["pstTax"],
       packingSelected,
       packingAmount,
       otherCostSelected,
@@ -327,26 +433,26 @@ export default class MoneySection extends React.Component {
       fuelKilometers,
       fuelType,
       fuelAmount,
-      allCost['newFuelCost'],
+      allCost["newFuelCost"],
       insuranceSelected,
       insuranceType,
       insuranceAmount,
       insuranceValuation,
-      allCost['newInsuranceCost'],
+      allCost["newInsuranceCost"],
       discount1Selected,
       discount1Type,
       discount1Amount,
-      allCost['newDiscount1Cost'],
+      allCost["newDiscount1Cost"],
       discount2Selected,
       discount2Type,
       discount2Amount,
-      allCost['newDiscount2Cost'],
+      allCost["newDiscount2Cost"],
       discount3Selected,
       discount3Type,
       discount3Amount,
-      allCost['newDiscount3Cost'],
-      allCost['newTotalCost'],
-      allCost['newBalanceDue'],
+      allCost["newDiscount3Cost"],
+      allCost["newTotalCost"],
+      allCost["newBalanceDue"]
     );
     this.closeAddChargeModal();
   }
@@ -363,7 +469,7 @@ export default class MoneySection extends React.Component {
       discount1Selected,
       discount2Selected,
       discount3Selected,
-      settlementSelected,
+      settlementSelected
     } = this.state;
     if (charge == "packingSelected") {
       this.setState({ packingSelected: !packingSelected });
@@ -374,35 +480,46 @@ export default class MoneySection extends React.Component {
     if (charge == "surchargeSelected") {
       this.setState({ surchargeSelected: !surchargeSelected });
     }
-    if (charge == 'tipSelected') {
+    if (charge == "tipSelected") {
       this.setState({ tipSelected: !tipSelected });
     }
-    if (charge == 'ferriesSelected') {
+    if (charge == "ferriesSelected") {
       this.setState({ ferriesSelected: !ferriesSelected });
     }
-    if (charge == 'fuelSelected') {
+    if (charge == "fuelSelected") {
       this.setState({ fuelSelected: !fuelSelected });
     }
-    if (charge == 'insuranceSelected') {
+    if (charge == "insuranceSelected") {
       this.setState({ insuranceSelected: !insuranceSelected });
     }
-    if (charge == 'discount1Selected') {
+    if (charge == "discount1Selected") {
       this.setState({ discount1Selected: !discount1Selected });
     }
-    if (charge == 'discount2Selected') {
+    if (charge == "discount2Selected") {
       this.setState({ discount2Selected: !discount2Selected });
     }
-    if (charge == 'discount3Selected') {
+    if (charge == "discount3Selected") {
       this.setState({ discount3Selected: !discount3Selected });
     }
-    if (charge == 'settlementSelected') {
+    if (charge == "settlementSelected") {
       this.setState({ settlementSelected: !settlementSelected });
     }
   }
 
   renderAddChargeModal = () => (
     <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 8, marginBottom: 24, color: '#ccc' }}>Add Charges</Text>
+      <Text
+        style={{
+          fontSize: 20,
+          fontWeight: "bold",
+          alignSelf: "flex-start",
+          marginTop: 8,
+          marginBottom: 24,
+          color: "#ccc"
+        }}
+      >
+        Add Charges
+      </Text>
       <ListItem onPress={this.onChargeCheck.bind(this, "discount1Selected")}>
         <CheckBox checked={this.state.discount1Selected} />
         <Body>
@@ -463,7 +580,7 @@ export default class MoneySection extends React.Component {
           <Text>Insurance</Text>
         </Body>
       </ListItem>
-      
+
       <ListItem onPress={this.onChargeCheck.bind(this, "settlementSelected")}>
         <CheckBox checked={this.state.settlementSelected} />
         <Body>
@@ -484,7 +601,7 @@ export default class MoneySection extends React.Component {
       >
         <Button
           style={[styles.modalBtn, styles.modalBtnSecondary]}
-          onPress={this.closeAddChargeModal.bind(this)}
+          onPress={this.cancelChargeModal.bind(this)}
         >
           <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
         </Button>
@@ -514,71 +631,67 @@ export default class MoneySection extends React.Component {
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/*Move cost section*/}
-        {money && move && money.move_cost ? <MoveCost money={money}
-          when={when}
-          move={move}
-          isComplete={isComplete}
-          permissions={permissions}
-          handleActionButton={handleActionButton}
-          onChangeTextHandler={onChangeTextHandler}
-          actionName={actionName} /> : null}
+        {money && move && money.move_cost ? (
+          <MoveCost
+            money={money}
+            when={when}
+            move={move}
+            isComplete={isComplete}
+            permissions={permissions}
+            handleActionButton={handleActionButton}
+            onChangeTextHandler={onChangeTextHandler}
+            actionName={actionName}
+          />
+        ) : null}
 
         {/*Discount 1 section*/}
-        {move &&
-          money &&
-          move.discount_selected ? (
-            <Discount1
-              amount={money.discount.amount}
-              isComplete={isComplete}
-              permissions={permissions}
-              notes={money.discount.notes}
-              discountType={money.discount.discount_type}
-              discount={money.discount.discount}
-              onChangeTextHandler={onChangeTextHandler}
-            />
-          ) : null}
+        {move && money && move.discount_selected ? (
+          <Discount1
+            amount={money.discount.amount}
+            isComplete={isComplete}
+            permissions={permissions}
+            notes={money.discount.notes}
+            discountType={money.discount.discount_type}
+            discount={money.discount.discount}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        ) : null}
 
         {/*Discount 2 section*/}
-        {move &&
-          money &&
-          move.discount2_selected ? (
-            <Discount2
-              amount={money.discount.amount2}
-              isComplete={isComplete}
-              permissions={permissions}
-              notes={money.discount.notes2}
-              discountType={money.discount.discount_type2}
-              discount={money.discount.discount2}
-              onChangeTextHandler={onChangeTextHandler}
-            />
-          ) : null}
+        {move && money && move.discount2_selected ? (
+          <Discount2
+            amount={money.discount.amount2}
+            isComplete={isComplete}
+            permissions={permissions}
+            notes={money.discount.notes2}
+            discountType={money.discount.discount_type2}
+            discount={money.discount.discount2}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        ) : null}
 
         {/*Discount 3 section*/}
-        {move &&
-          money &&
-          move.discount3_selected ? (
-            <Discount3
-              amount={money.discount.amount3}
-              isComplete={isComplete}
-              permissions={permissions}
-              notes={money.discount.notes3}
-              discountType={money.discount.discount_type3}
-              discount={money.discount.discount3}
-              onChangeTextHandler={onChangeTextHandler}
-            />
-          ) : null}
+        {move && money && move.discount3_selected ? (
+          <Discount3
+            amount={money.discount.amount3}
+            isComplete={isComplete}
+            permissions={permissions}
+            notes={money.discount.notes3}
+            discountType={money.discount.discount_type3}
+            discount={money.discount.discount3}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        ) : null}
 
         {/*Settlement section*/}
-        {move &&
-          money &&
-          move.settlement_selected ? (
-            <Settlement
-              money={money}
-              isComplete={isComplete}
-              permissions={permissions}
-              onChangeTextHandler={onChangeTextHandler}
-            />
-          ) : null}
+        {move && money && move.settlement_selected ? (
+          <Settlement
+            money={money}
+            isComplete={isComplete}
+            permissions={permissions}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        ) : null}
 
         {/*Packing section*/}
         {move && money && move.packing_selected ? (
@@ -621,65 +734,60 @@ export default class MoneySection extends React.Component {
         ) : null}
 
         {/*Insurance section*/}
-        {move &&
-          money &&
-          move.insurance_selected ? (
-            <Insurance
-              money={money}
-              permissions={permissions}
-              isComplete={isComplete}
-              onChangeTextHandler={onChangeTextHandler} />
-          ) : null}
-
-        {/*Ferries section*/}
-        {move &&
-          money &&
-          move.ferries_selected ? (
-            <Ferries
-              money={money}
-              permissions={permissions}
-              isComplete={isComplete}
-              onChangeTextHandler={onChangeTextHandler} />
-          ) : null}
-
-        {/*Tip section*/}
-        {move &&
-          money &&
-          move.tip_selected ? (
-            <Tip
-              money={money}
-              permissions={permissions}
-              isComplete={isComplete}
-              onChangeTextHandler={onChangeTextHandler} />
-          ) : null}
-
-        {/*Taxes section*/}
-        {move && move.taxes_selected ?
-          <Taxes move={move}
+        {move && money && move.insurance_selected ? (
+          <Insurance
+            money={money}
             permissions={permissions}
             isComplete={isComplete}
-            onChangeTextHandler={onChangeTextHandler} />
-          : null}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        ) : null}
+
+        {/*Ferries section*/}
+        {move && money && move.ferries_selected ? (
+          <Ferries
+            money={money}
+            permissions={permissions}
+            isComplete={isComplete}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        ) : null}
+
+        {/*Tip section*/}
+        {move && money && move.tip_selected ? (
+          <Tip
+            money={money}
+            permissions={permissions}
+            isComplete={isComplete}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        ) : null}
+
+        {/*Taxes section*/}
+        {move && move.taxes_selected ? (
+          <Taxes
+            move={move}
+            permissions={permissions}
+            isComplete={isComplete}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        ) : null}
 
         {/*Actions*/}
         {/*Total section*/}
-        {(move &&
-          money &&
+        {move && money && (
           <Total
             move={move}
             money={money}
             permissions={permissions}
             isComplete={isComplete}
-            onChangeTextHandler={onChangeTextHandler} />)}
+            onChangeTextHandler={onChangeTextHandler}
+          />
+        )}
 
         {/*Payment section*/}
-        {(move &&
-          money &&
-          money.payment &&
-          money.payment != 0 &&
-          <Payment
-            money={money}
-            payment={payment} />
+        {move && money && money.payment && money.payment != 0 && (
+          <Payment money={money} payment={payment} />
         )}
 
         {!isComplete && permissions.can_edit_my_moves && (
@@ -695,16 +803,13 @@ export default class MoneySection extends React.Component {
               onPress={this.openAddChargeModal.bind(this)}
             >
               <FontAwesome name="plus" size={18} />
-              <Text style={{ fontSize: 14, color: '#444' }}>Add Charge</Text>
+              <Text style={{ fontSize: 14, color: "#444" }}>Add Charge</Text>
             </Button>
           </View>
         )}
 
         {/**MODAL FOR ADD CHARGE**/}
-        <Modal
-          isVisible={addChargeModalVisible}
-          style={styles.modal}
-        >
+        <Modal isVisible={addChargeModalVisible} style={styles.modal}>
           {this.renderAddChargeModal()}
         </Modal>
       </View>
@@ -716,34 +821,34 @@ var styles = StyleSheet.create({
   modal: {
     backgroundColor: "white",
     alignSelf: "center",
-    flex: 1,
+    flex: 1
   },
   modalBtn: {
     height: 48,
     width: 160,
-    justifyContent: 'center',
+    justifyContent: "center",
     borderRadius: 200,
     marginLeft: 16,
     marginRight: 16,
-      elevation: 0
+    elevation: 0
   },
   modalBtnDisabled: {
     height: 48,
     width: 160,
-    justifyContent: 'center',
+    justifyContent: "center",
     borderRadius: 200,
     marginLeft: 16,
     marginRight: 16,
-    backgroundColor: '#f8f8f8'
+    backgroundColor: "#f8f8f8"
   },
   modalBtnSecondary: {
-    backgroundColor: "#ccc",
+    backgroundColor: "#ccc"
   },
   modal: {
     backgroundColor: "white",
     alignSelf: "center",
     flex: 1,
     width: 344,
-    borderRadius: 8,
-  },
+    borderRadius: 8
+  }
 });

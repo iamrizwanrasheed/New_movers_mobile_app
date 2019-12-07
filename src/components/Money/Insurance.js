@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, Item, Input, Picker } from 'native-base';
 import { StyleSheet } from 'react-native';
 import { FontAwesome } from "@expo/vector-icons";
+import { round } from '../../utils/helperFunction';
 
 export default class Insurance extends React.Component {
   constructor(props) {
@@ -19,7 +20,7 @@ export default class Insurance extends React.Component {
             <Text style={styles.title}>Insurance</Text>
           </View>
           <Text style={styles.amount}>
-            ${parseFloat(money.insurance.insurance_cost || 0).toFixed(2)}
+            ${round(parseFloat(money.insurance.insurance_cost || 0), 2)}
           </Text>
         </View>
 
@@ -48,7 +49,7 @@ export default class Insurance extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={`$${parseFloat(money.insurance.amount || 0).toFixed(2)}`}
+                defaultValue={(money.insurance.insurance_type === '% of Move Cost' ? '%' : '$') + round(parseFloat(money.insurance.amount || 0), 2)}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'insurance_amount')}
               />

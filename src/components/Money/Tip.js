@@ -3,6 +3,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { View, Text, Picker, Input, Item } from 'native-base';
 import { FontAwesome5 } from "@expo/vector-icons";
+import { round } from '../../utils/helperFunction';
 
 export default function Tip(props) {
   const { money, permissions, isComplete, onChangeTextHandler } = props;
@@ -15,7 +16,7 @@ export default function Tip(props) {
           <Text style={styles.title}>Tip</Text>
         </View>
         <Text style={styles.amount}>
-          ${parseFloat(money.tip.tip_cost || 0).toFixed(2)}
+          ${round(parseFloat(money.tip.tip_cost || 0), 2)}
         </Text>
       </View>
 
@@ -29,7 +30,7 @@ export default function Tip(props) {
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={`$${parseFloat(money.tip.amount || 0).toFixed(2)}`}
+              defaultValue={`$${round(parseFloat(money.tip.amount || 0), 2)}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'tip_amount')}
             />

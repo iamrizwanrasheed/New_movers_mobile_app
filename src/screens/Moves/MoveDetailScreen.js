@@ -42,6 +42,7 @@ import {
   Toast,
   Icon
 } from "native-base";
+import { round } from '../../utils/helperFunction';
 // let app = require('../../../app.json');
 
 export default class MoveDetailScreen extends React.Component {
@@ -961,6 +962,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type == "discount_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
 
         timeStart = data.money.start_time;
@@ -1093,6 +1095,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type == "discount_amount2") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
 
         timeStart = data.money.start_time;
@@ -1225,6 +1228,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type == "discount_amount3") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
 
         timeStart = data.money.start_time;
@@ -1561,6 +1565,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type == "packing_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
         console.log(`Total cost: ${data.move.total_cost} `);
         newTotalCost =
@@ -1703,6 +1708,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type == "other_cost_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
         newTotalCost =
           parseFloat(data.move.total_cost) -
@@ -1833,6 +1839,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type == "surcharge_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
 
         newTotalCost =
@@ -2044,6 +2051,7 @@ export default class MoveDetailScreen extends React.Component {
       /** Fuel amount*/
       if (type == "fuel_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
 
         timeStart = data.money.start_time;
@@ -2439,6 +2447,7 @@ export default class MoveDetailScreen extends React.Component {
       /** Insurance amount*/
       if (type == "insurance_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
 
         timeStart = data.money.start_time;
@@ -2702,6 +2711,7 @@ export default class MoveDetailScreen extends React.Component {
       /** Ferry amount*/
       if (type == "ferry_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
 
         newTotalCost =
@@ -2785,6 +2795,7 @@ export default class MoveDetailScreen extends React.Component {
       /** Tip */
       if (type == "tip_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value ? value : 0;
 
         newTotalCost =
@@ -3817,18 +3828,18 @@ export default class MoveDetailScreen extends React.Component {
         {this.state.data &&
           this.state.data.move &&
           this.state.data.move.total_cost && (
-            <Text style={styles.text}>{`$ ${parseFloat(
-              this.state.data.move.total_cost
-            ).toFixed(2) || 0}`}</Text>
+            <Text style={styles.text}>{`$ ${round(parseFloat(
+              this.state.data.move.total_cost || 0
+            ), 2)}`}</Text>
           )}
 
         <Text style={styles.title}>Deposit</Text>
         {this.state.data &&
           this.state.data.move &&
           this.state.data.move.balance_due && (
-            <Text style={styles.text}>{`$ ${parseFloat(
+            <Text style={styles.text}>{`$ ${round(parseFloat(
               this.state.data.money.desposit || 0
-            ).toFixed(2)}`}</Text>
+            ), 2)}`}</Text>
           )}
 
         <Text style={styles.title}>Payment Received</Text>
@@ -3837,9 +3848,9 @@ export default class MoveDetailScreen extends React.Component {
             <Input
               placeholder="Enter payment"
               style={styles.textInput}
-              defaultValue={parseFloat(
+              defaultValue={round(parseFloat(
                 this.state.data.money.payment || 0
-              ).toFixed(2)}
+              ), 2)}
               placeholderTextColor="gray"
               onChangeText={text => this.setState({ paymentAmount: text })}
             />
@@ -3854,11 +3865,12 @@ export default class MoveDetailScreen extends React.Component {
         {this.state.data &&
           this.state.data.move &&
           this.state.data.move.balance_due && (
-            <Text style={styles.text}>{`$ ${parseFloat(
-              this.state.data.move.total_cost || 0
-            ) -
+            <Text style={styles.text}>{`$ 
+            ${round(parseFloat(this.state.data.move.total_cost || 0) -
               parseFloat(this.state.data.money.desposit || 0) -
-              parseFloat(this.state.paymentAmount || 0)}`}</Text>
+              parseFloat(this.state.paymentAmount || 0), 2)
+            
+            }`}</Text>
           )}
 
         <Text style={styles.title}>Received By</Text>
@@ -4164,7 +4176,7 @@ export default class MoveDetailScreen extends React.Component {
                   icon="dollar"
                   info={
                     "Balance Due: $" +
-                    parseFloat(data.move.balance_due || 0).toFixed(2)
+                    round(parseFloat(data.move.balance_due || 0), 2)
                   }
                   move={data.move}
                 >
