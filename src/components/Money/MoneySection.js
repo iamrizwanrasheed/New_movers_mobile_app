@@ -39,17 +39,17 @@ export default class MoneySection extends React.Component {
       totalCost: props.totalCost,
       balanceDue: props.balanceDue,
       addChargeModalVisible: false,
-      packingSelected: props.move.packing_selected,
-      otherCostSelected: props.move.other_cost_selected,
-      surchargeSelected: props.move.surchage_selected,
-      tipSelected: props.move.tip_selected,
-      ferriesSelected: props.move.ferries_selected,
-      fuelSelected: props.move.fuel_cost_selected,
-      insuranceSelected: props.move.insurance_selected,
-      discount1Selected: props.move.discount_selected,
-      discount2Selected: props.move.discount2_selected,
-      discount3Selected: props.move.discount3_selected,
-      settlementSelected: props.move.settlement_selected
+      packingSelected: props.move.packing_selected || false,
+      otherCostSelected: props.move.other_cost_selected || false,
+      surchargeSelected: props.move.surchage_selected || false,
+      tipSelected: props.move.tip_selected || false,
+      ferriesSelected: props.move.ferries_selected || false,
+      fuelSelected: props.move.fuel_cost_selected || false,
+      insuranceSelected: props.move.insurance_selected || false,
+      discount1Selected: props.move.discount_selected || false,
+      discount2Selected: props.move.discount2_selected || false,
+      discount3Selected: props.move.discount3_selected || false,
+      settlementSelected: props.move.settlement_selected || false
     };
   }
 
