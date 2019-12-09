@@ -181,7 +181,7 @@ export default class MoneySection extends React.Component {
       timeBreak,
       money.move_cost.travel,
       timeDiffDecimal,
-      when.details.estimation_time,
+      money.move_cost.minimum_time,
       money.move_cost.hourly_rate,
 
       discount1Selected,

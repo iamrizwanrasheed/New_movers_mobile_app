@@ -22,17 +22,6 @@ export default class WhenSection extends React.Component {
     const { when } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}>
-        {when && when.details && when.details.estimation_time ? (
-          <View
-            style={{
-              flexDirection: 'row',
-            }}
-          >
-            <Text style={styles.label}>Estimation time</Text>
-            <Text style={styles.text}>{when.details.estimation_time}</Text>
-          </View>
-        ) : null}
-
         {when && when.date && when.time ? (
           <View
             style={{

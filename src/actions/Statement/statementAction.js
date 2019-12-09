@@ -31,7 +31,7 @@ export const getDataFailure = item => ({
   item,
 });
 
-getPreDate = () => {
+const getPreDate = () => {
   var pre = new Date();
   pre.setDate(pre.getDate() - 30);
   console.warn('pre ' + pre);
@@ -49,7 +49,7 @@ getPreDate = () => {
   } 
   return (yyyy2 + '/' + (mm2) + '/' + dd2);
 }
-getCurrentDate = () => {
+const getCurrentDate = () => {
   var today = new Date();
   console.warn('today '+today);
   var dd = today.getDate();

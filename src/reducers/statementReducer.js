@@ -4,7 +4,7 @@ const initialState = {
   error: false
 };
 
-export default (statementReducer = (state = initialState, action) => {
+export default function statementReducer(state = initialState, action) {
   if (action.item == "STATEMENT") {
     switch (action.type) {
       case "FETCHING_DATA":
@@ -39,4 +39,4 @@ export default (statementReducer = (state = initialState, action) => {
   } else {
     return state;
   }
-});
+}

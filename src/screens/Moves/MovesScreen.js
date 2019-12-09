@@ -222,9 +222,9 @@ class MovesScreen extends React.Component {
                           {move.truck_name}
                           ,
                           {' '}
-                          {move.estimation_time != ''
+                          {/* {move.estimation_time != ''
                             ? `${move.estimation_time} hours`
-                            : ' '}
+                            : ' '} */}
                         </Text>
                         {move.driver
                           || move.mover_2_name

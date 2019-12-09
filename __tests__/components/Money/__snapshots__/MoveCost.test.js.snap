@@ -159,7 +159,7 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
           }
         }
       >
-        ESTIMATED TIME
+        MIN TOTAL TIME
       </Styled(Text)>
       <Styled(Text)
         style={
@@ -167,9 +167,7 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
             "marginTop": 12,
           }
         }
-      >
-        10:00
-      </Styled(Text)>
+      />
     </Styled(ViewNB)>
   </Styled(ViewNB)>
   <Styled(ViewNB)
@@ -310,7 +308,9 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
             "marginTop": 12,
           }
         }
-      />
+      >
+        00:00
+      </Styled(Text)>
     </Styled(ViewNB)>
   </Styled(ViewNB)>
 </Styled(ViewNB)>

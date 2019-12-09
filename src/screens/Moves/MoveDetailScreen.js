@@ -319,7 +319,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -454,7 +454,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           value,
 
           data.move.discount_selected,
@@ -586,7 +586,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -715,7 +715,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -844,7 +844,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -977,7 +977,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1110,7 +1110,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1243,7 +1243,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1932,7 +1932,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2066,7 +2066,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2198,7 +2198,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2328,7 +2328,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2462,7 +2462,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2592,7 +2592,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2976,7 +2976,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3100,13 +3100,16 @@ export default class MoveDetailScreen extends React.Component {
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
         timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
         timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+
+        console.log("money estimation time", data.money.move_cost.minimum_time)
+
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3236,7 +3239,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3396,7 +3399,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3486,7 +3489,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3574,7 +3577,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           timeTravel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3661,7 +3664,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -4134,8 +4137,8 @@ export default class MoveDetailScreen extends React.Component {
                   title="When"
                   icon="clock-o"
                   info={
-                    data.when.details.estimation_time != ""
-                      ? "Est: " + data.when.details.estimation_time
+                    data.money.move_cost.minimum_time != ""
+                      ? "Est: " + data.money.move_cost.minimum_time
                       : ""
                   }
                   move={data.move}

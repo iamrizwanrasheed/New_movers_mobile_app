@@ -80,8 +80,8 @@ class MoveCost extends React.Component {
           </View>
 
           <View>
-            <Text style={styles.label}>ESTIMATED TIME</Text>
-            <Text style={styles.total}>{when.details.estimation_time}</Text>
+            <Text style={styles.label}>MIN TOTAL TIME</Text>
+            <Text style={styles.total}>{money.move_cost.minimum_time}</Text>
           </View>
         </View>
 
