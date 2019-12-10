@@ -1,6 +1,6 @@
-import React from 'react';
-import { StyleSheet } from 'react-native';
-import { View, Text, Body } from 'native-base';
+import React from "react";
+import { StyleSheet } from "react-native";
+import { View, Text, Body } from "native-base";
 
 export default class WhoSection extends React.Component {
   constructor(props) {
@@ -12,8 +12,10 @@ export default class WhoSection extends React.Component {
   }
 
   componentWillReceiveProps(nextProps) {
-    if (nextProps.who != this.props.who ||
-      nextProps.permissions != this.props.permissions) {
+    if (
+      nextProps.who != this.props.who ||
+      nextProps.permissions != this.props.permissions
+    ) {
       this.setState({
         who: nextProps.who,
         permissions: nextProps.permissions
@@ -24,11 +26,11 @@ export default class WhoSection extends React.Component {
   render() {
     const { who, permissions } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}>
+      <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {who && who.name && permissions.can_view_customer_contact ? (
           <View
             style={{
-              flexDirection: 'row',
+              flexDirection: "row"
             }}
           >
             <Text style={styles.label}>Customer</Text>
@@ -39,8 +41,8 @@ export default class WhoSection extends React.Component {
         {who && who.home_phone && permissions.can_view_customer_contact ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Home Phone</Text>
@@ -51,8 +53,8 @@ export default class WhoSection extends React.Component {
         {who && who.cell_phone && permissions.can_view_customer_contact ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Cell Phone</Text>
@@ -63,8 +65,8 @@ export default class WhoSection extends React.Component {
         {who && who.work_phone && permissions.can_view_customer_contact ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Work Phone</Text>
@@ -75,8 +77,8 @@ export default class WhoSection extends React.Component {
         {who && who.email && permissions.can_view_customer_contact ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Email</Text>
@@ -87,8 +89,8 @@ export default class WhoSection extends React.Component {
         {who && who.move_type ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Move Type</Text>
@@ -102,14 +104,14 @@ export default class WhoSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
-    color: 'gray',
+    color: "gray",
     fontSize: 14,
-    width: 80,
+    width: 80
   },
   text: {
     flex: 1,
-    textAlign: 'left',
+    textAlign: "left",
     marginLeft: 8,
-    fontSize: 14,
-  },
+    fontSize: 14
+  }
 });

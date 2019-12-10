@@ -1,9 +1,9 @@
 import React, { Component } from "react";
 import { Provider } from "react-redux";
+import * as Expo from "expo";
+import * as Font from "expo-font";
 import store from "./src/store/store";
-import * as Expo from 'expo';
 import AppNavigator from "./src/nav/AppNavigator";
-import * as Font from 'expo-font';
 
 export default class App extends Component {
   constructor() {
@@ -12,6 +12,7 @@ export default class App extends Component {
       isReady: false
     };
   }
+
   async componentWillMount() {
     await Font.loadAsync({
       Roboto: require("native-base/Fonts/Roboto.ttf"),
@@ -20,6 +21,7 @@ export default class App extends Component {
     });
     this.setState({ isReady: true });
   }
+
   render() {
     if (!this.state.isReady) {
       return <Expo.AppLoading />;

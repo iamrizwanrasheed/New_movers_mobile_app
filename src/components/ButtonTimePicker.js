@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, Button } from "native-base";
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 import DateTimePicker from "react-native-modal-datetime-picker";
 
 export default class ButtonTimePicker extends React.Component {
@@ -16,14 +16,13 @@ export default class ButtonTimePicker extends React.Component {
     };
   }
 
-  _showDateTimePicker = type => {
+  _showDateTimePicker = () => {
     this.setState({ timePickerVisible: true });
   };
 
   _hideDateTimePicker = () => this.setState({ timePickerVisible: false });
 
   _handleDatePicked = (type, date) => {
-    console.log("Date picked", date)
     this.props.handleActionButton(type, date);
     this._hideDateTimePicker();
   };
@@ -49,12 +48,13 @@ export default class ButtonTimePicker extends React.Component {
       is24Hour,
       timePickerVisible
     } = this.state;
-    let today = new Date();
+    const today = new Date();
     let date;
     if (timePickerValue) {
-      date = today.getFullYear() + '/' + (today.getMonth() + 1) + '/' + today.getDate() + " " + timePickerValue;
+      date = `${today.getFullYear()}/${today.getMonth() +
+        1}/${today.getDate()} ${timePickerValue}`;
     } else {
-      date = new Date()
+      date = new Date();
     }
 
     return (
@@ -65,18 +65,22 @@ export default class ButtonTimePicker extends React.Component {
           style={styles.buttonPicker}
         >
           <Text style={styles.buttonPickerPlaceHolder}>
-            {timePickerValue ? timePickerValue : title}
+            {timePickerValue || title}
           </Text>
         </Button>
         <DateTimePicker
           mode="time"
           is24Hour={is24Hour}
-          date={(type != "break" || type != "travel") ? new Date(date) : new Date("0")}
+          date={
+            type != "break" || type != "travel" ? new Date(date) : new Date("0")
+          }
           isVisible={timePickerVisible}
           onConfirm={this._handleDatePicked.bind(this, type)}
           onCancel={this._hideDateTimePicker}
-          datePickerModeAndroid={(type == "break" || type == "travel") ? "spinner" : "default"}
-          hideTitleContainerIOS={true}
+          datePickerModeAndroid={
+            type === "break" || type === "travel" ? "spinner" : "default"
+          }
+          hideTitleContainerIOS
         />
       </View>
     );
@@ -86,10 +90,10 @@ export default class ButtonTimePicker extends React.Component {
 var styles = StyleSheet.create({
   buttonPicker: {
     borderColor: "#bdbdbd",
-    backgroundColor: '#ffffff',
-    width: 115,
+    backgroundColor: "#ffffff",
+    width: "100%",
     height: 55,
-    borderRadius: 5,
+    borderRadius: 5
   },
   buttonPickerPlaceHolder: {
     color: "black"

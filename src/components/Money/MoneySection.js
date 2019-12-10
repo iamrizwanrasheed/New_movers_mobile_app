@@ -1,4 +1,8 @@
 import React from "react";
+import Modal from "react-native-modal";
+import { FontAwesome } from "@expo/vector-icons";
+import { StyleSheet } from "react-native";
+import { View, Button, Text, ListItem, CheckBox, Body } from "native-base";
 import MoveCost from "./MoveCost";
 import Ferries from "./Ferries";
 import Tip from "./Tip";
@@ -14,30 +18,15 @@ import Packing from "./Packing";
 import OtherCost from "./OtherCost";
 import Surcharge from "./Surcharge";
 import Fuel from "./Fuel";
-import Modal from "react-native-modal";
 import {
   recalculateAllCosts,
   getTimeDiff
 } from "../../utils/screens/Moves/MoveDetailHelper";
-import { FontAwesome } from "@expo/vector-icons";
-import { StyleSheet } from "react-native";
-import { View, Button, Text, ListItem, CheckBox, Body } from "native-base";
 
 export default class MoneySection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      money: props.money,
-      move: props.move,
-      where: props.where,
-      permissions: props.permissions,
-      provinceTaxes: props.provinceTaxes,
-      payment: props.payment,
-      actionName: props.actionName,
-      isComplete: props.isComplete,
-      totalTaxes: props.totalTaxes,
-      totalCost: props.totalCost,
-      balanceDue: props.balanceDue,
       addChargeModalVisible: false,
       packingSelected: props.move.packing_selected || false,
       otherCostSelected: props.move.other_cost_selected || false,
@@ -53,12 +42,118 @@ export default class MoneySection extends React.Component {
     };
   }
 
+  componentWillReceiveProps(newProps) {
+    if (
+      newProps.move.packing_selected !== this.props.move.packing_selected ||
+      newProps.move.other_cost_selected !==
+        this.props.move.other_cost_selected ||
+      newProps.move.surchage_selected !== this.props.move.surchage_selected ||
+      newProps.move.tip_selected !== this.props.move.tip_selected ||
+      newProps.move.ferries_selected !== this.props.move.ferries_selected ||
+      newProps.move.fuel_cost_selected !== this.props.move.fuel_cost_selected ||
+      newProps.move.insurance_selected !== this.props.move.insurance_selected ||
+      newProps.move.discount_selected !== this.props.move.discount_selected ||
+      newProps.move.discount2_selected !== this.props.move.discount2_selected ||
+      newProps.move.discount3_selected !== this.props.move.discount3_selected ||
+      newProps.move.settlement_selected !== this.props.move.settlement_selected
+    ) {
+      this.setState({
+        packingSelected: newProps.move.packing_selected,
+        otherCostSelected: newProps.move.other_cost_selected,
+        surchargeSelected: newProps.move.surchage_selected,
+        tipSelected: newProps.move.tip_selected,
+        ferriesSelected: newProps.move.ferries_selected,
+        fuelSelected: newProps.move.fuel_cost_selected,
+        insuranceSelected: newProps.move.insurance_selected,
+        discount1Selected: newProps.move.discount_selected,
+        discount2Selected: newProps.move.discount2_selected,
+        discount3Selected: newProps.move.discount3_selected,
+        settlementSelected: newProps.move.settlement_selected
+      });
+    }
+  }
+
+  onChargeCheck(charge) {
+    const {
+      packingSelected,
+      otherCostSelected,
+      surchargeSelected,
+      tipSelected,
+      ferriesSelected,
+      fuelSelected,
+      insuranceSelected,
+      discount1Selected,
+      discount2Selected,
+      discount3Selected,
+      settlementSelected
+    } = this.state;
+    if (charge === "packingSelected") {
+      this.setState({
+        packingSelected: !packingSelected
+      });
+    }
+    if (charge === "otherCostSelected") {
+      this.setState({
+        otherCostSelected: !otherCostSelected
+      });
+    }
+    if (charge === "surchargeSelected") {
+      this.setState({
+        surchargeSelected: !surchargeSelected
+      });
+    }
+    if (charge === "tipSelected") {
+      this.setState({
+        tipSelected: !tipSelected
+      });
+    }
+    if (charge === "ferriesSelected") {
+      this.setState({
+        ferriesSelected: !ferriesSelected
+      });
+    }
+    if (charge === "fuelSelected") {
+      this.setState({
+        fuelSelected: !fuelSelected
+      });
+    }
+    if (charge === "insuranceSelected") {
+      this.setState({
+        insuranceSelected: !insuranceSelected
+      });
+    }
+    if (charge === "discount1Selected") {
+      this.setState({
+        discount1Selected: !discount1Selected
+      });
+    }
+    if (charge === "discount2Selected") {
+      this.setState({
+        discount2Selected: !discount2Selected
+      });
+    }
+    if (charge === "discount3Selected") {
+      this.setState({
+        discount3Selected: !discount3Selected
+      });
+    }
+    if (charge === "settlementSelected") {
+      this.setState({
+        settlementSelected: !settlementSelected
+      });
+    }
+  }
+
   openAddChargeModal() {
-    this.setState({ addChargeModalVisible: true });
+    this.setState({
+      addChargeModalVisible: true
+    });
   }
 
   closeAddChargeModal() {
-    this.setState({ addChargeModalVisible: false });
+    this.setState({
+      addChargeModalVisible: false
+    });
   }
 
   cancelChargeModal() {
@@ -107,75 +202,84 @@ export default class MoneySection extends React.Component {
     } = this.state;
     const { money, move, where, when, provinceTaxes } = this.props;
 
-    let timeStart = money.start_time;
-    let timeBreak = money.move_cost.breaks;
-    let timeStop = money.stop_time;
-    let timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-    let timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
+    const timeStart = money.start_time;
+    const timeBreak = money.move_cost.breaks;
+    const timeStop = money.stop_time;
+    const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+    const timeDiffDecimal = timeDiff.diffInDecimal || 0;
 
-    let packingAmount =
+    const packingAmount =
       move.packing_selected != packingSelected
         ? 0
         : money.packing_supplies.total_packing || 0;
-    let otherCostAmount =
+    const otherCostAmount =
       move.other_cost_selected != otherCostSelected
         ? 0
         : money.other_cost.other_cost || 0;
-    let surchargeAmount =
+    const surchargeAmount =
       move.surchage_selected != surchargeSelected
         ? 0
         : money.surcharge.surcharge || 0;
-    let tipAmount =
+    const tipAmount =
       move.tip_selected != tipSelected ? 0 : money.tip.tip_cost || 0;
-    let ferriesAmount =
+    const ferriesAmount =
       move.ferries_selected != ferriesSelected
         ? 0
         : money.ferries.ferry_cost || 0;
-    let settlementAmount =
+    const settlementAmount =
       move.settlement_selected != settlementSelected
         ? 0
         : money.settlement.amount || 0;
 
-    let fuelAmount =
+    const fuelAmount =
       move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_cost || 0;
-    let fuelKilometers =
+    const fuelKilometers =
       move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.kilometers || 0;
-    let fuelType =
-      move.fuel_cost_selected != fuelSelected ? "Fixed" : money.fuel.fuel_type;
+    const fuelType =
+      move.fuel_cost_selected != fuelSelected ? 0 : money.fuel.fuel_type;
 
-    let insuranceAmount =
+    const insuranceAmount =
       move.insurance_selected != insuranceSelected
         ? 0
         : money.insurance.amount || 0;
-    let insuranceValuation =
+    const insuranceValuation =
       move.insurance_selected != insuranceSelected
         ? 0
         : money.insurance.valuation || 0;
-    let insuranceType =
+    const insuranceType =
       move.insurance_selected != insuranceSelected
-        ? "Fixed"
-        : money.insurance.insurance_type;
+        ? 0
+        : money.insurance.insurance_type || 0;
 
-    let discount1Amount =
+    const discount1Amount =
       move.discount_selected != discount1Selected
         ? 0
         : money.discount.amount || 0;
-    let discount1Type = money.discount.discount_type;
+    const discount1Type =
+      move.discount_selected != discount1Selected
+        ? 0
+        : money.discount.discount_type || 0;
 
-    let discount2Amount =
+    const discount2Amount =
       move.discount2_selected != discount2Selected
         ? 0
         : money.discount.amount2 || 0;
-    let discount2Type = money.discount.discount_type2;
+    const discount2Type =
+      move.discount2_selected != discount2Selected
+        ? 0
+        : money.discount.discount_type2 || 0;
 
-    let discount3Amount =
+    const discount3Amount =
       move.discount3_selected != discount3Selected
         ? 0
         : money.discount.amount3 || 0;
-    let discount3Type = money.discount.discount_type3;
+    const discount3Type =
+      move.discount3_selected != discount3Selected
+        ? 0
+        : money.discount.discount_type3 || 0;
 
-    //let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
-    let allCost = recalculateAllCosts(
+    // let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+    const allCost = recalculateAllCosts(
       money.move_cost.cost_type,
       timeStop,
       timeBreak,
@@ -233,47 +337,17 @@ export default class MoneySection extends React.Component {
       where.location_to
     );
 
-    let fieldsToUpdate = [
-      {
-        fieldId: "move_record[packing_selected]",
-        value: packingSelected
-      },
-      {
-        fieldId: "move_record[other_cost_selected]",
-        value: otherCostSelected
-      },
-      {
-        fieldId: "move_record[surchage_selected]",
-        value: surchargeSelected
-      },
-      {
-        fieldId: "move_record[tip_selected]",
-        value: tipSelected
-      },
-      {
-        fieldId: "move_record[fuel_cost_selected]",
-        value: fuelSelected
-      },
-      {
-        fieldId: "move_record[ferries_selected]",
-        value: ferriesSelected
-      },
-      {
-        fieldId: "move_record[insurance_selected]",
-        value: insuranceSelected
-      },
-      {
-        fieldId: "move_record[discount_selected]",
-        value: discount1Selected
-      },
-      {
-        fieldId: "move_record[discount2_selected]",
-        value: discount2Selected
-      },
-      {
-        fieldId: "move_record[discount3_selected]",
-        value: discount3Selected
-      },
+    const fieldsToUpdate = [
+      { fieldId: "move_record[packing_selected]", value: packingSelected },
+      { fieldId: "move_record[other_cost_selected]", value: otherCostSelected },
+      { fieldId: "move_record[surchage_selected]", value: surchargeSelected },
+      { fieldId: "move_record[tip_selected]", value: tipSelected },
+      { fieldId: "move_record[fuel_cost_selected]", value: fuelSelected },
+      { fieldId: "move_record[ferries_selected]", value: ferriesSelected },
+      { fieldId: "move_record[insurance_selected]", value: insuranceSelected },
+      { fieldId: "move_record[discount_selected]", value: discount1Selected },
+      { fieldId: "move_record[discount2_selected]", value: discount2Selected },
+      { fieldId: "move_record[discount3_selected]", value: discount3Selected },
       {
         fieldId: "move_record[settlement_selected]",
         value: settlementSelected
@@ -306,14 +380,8 @@ export default class MoneySection extends React.Component {
         fieldId: `surcharge[${money.move_cost.id}][surcharge]`,
         value: surchargeAmount
       },
-      {
-        fieldId: `tip[${money.tip.id}][amount]`,
-        value: tipAmount
-      },
-      {
-        fieldId: `tip[${money.tip.id}][tip_cost]`,
-        value: tipAmount
-      },
+      { fieldId: `tip[${money.tip.id}][amount]`, value: tipAmount },
+      { fieldId: `tip[${money.tip.id}][tip_cost]`, value: tipAmount },
       {
         fieldId: `fuel_cost[${money.move_cost.id}][amount]`,
         value: fuelAmount
@@ -328,7 +396,7 @@ export default class MoneySection extends React.Component {
       },
       {
         fieldId: `fuel_cost[${money.move_cost.id}][fuel_cost]`,
-        value: allCost["newFuelCost"]
+        value: allCost.newFuelCost
       },
       {
         fieldId: `insurance[${money.move_cost.id}][insurance_type]`,
@@ -344,12 +412,9 @@ export default class MoneySection extends React.Component {
       },
       {
         fieldId: `insurance[${money.move_cost.id}][insurance_cost]`,
-        value: allCost["newInsuranceCost"]
+        value: allCost.newInsuranceCost
       },
-      {
-        fieldId: `ferry[${money.ferries.id}][amount]`,
-        value: ferriesAmount
-      },
+      { fieldId: `ferry[${money.ferries.id}][amount]`, value: ferriesAmount },
       {
         fieldId: `ferry[${money.ferries.id}][ferry_cost]`,
         value: ferriesAmount
@@ -368,7 +433,7 @@ export default class MoneySection extends React.Component {
       },
       {
         fieldId: `discount[${money.move_cost.id}][discount]`,
-        value: allCost["newDiscount1Cost"]
+        value: allCost.newDiscount1Cost
       },
       {
         fieldId: `discount[${money.move_cost.id}][discount_type2]`,
@@ -380,7 +445,7 @@ export default class MoneySection extends React.Component {
       },
       {
         fieldId: `discount[${money.move_cost.id}][discount2]`,
-        value: allCost["newDiscount2Cost"]
+        value: allCost.newDiscount2Cost
       },
       {
         fieldId: `discount[${money.move_cost.id}][discount_type3]`,
@@ -392,31 +457,19 @@ export default class MoneySection extends React.Component {
       },
       {
         fieldId: `discount[${money.move_cost.id}][discount3]`,
-        value: allCost["newDiscount3Cost"]
+        value: allCost.newDiscount3Cost
       },
-      {
-        fieldId: "move_record[total_cost]",
-        value: allCost["newTotalCost"]
-      },
-      {
-        fieldId: "move_record[balance_due]",
-        value: allCost["newBalanceDue"]
-      },
-      {
-        fieldId: "move_record[gst_hst]",
-        value: allCost["hstTax"]
-      },
-      {
-        fieldId: "move_record[pst]",
-        value: allCost["pstTax"]
-      }
+      { fieldId: "move_record[total_cost]", value: allCost.newTotalCost },
+      { fieldId: "move_record[balance_due]", value: allCost.newBalanceDue },
+      { fieldId: "move_record[gst_hst]", value: allCost.hstTax },
+      { fieldId: "move_record[pst]", value: allCost.pstTax }
     ];
 
     this.props.updateCostsSelected(
       this.props.move.id,
       fieldsToUpdate,
-      allCost["hstTax"],
-      allCost["pstTax"],
+      allCost.hstTax,
+      allCost.pstTax,
       packingSelected,
       packingAmount,
       otherCostSelected,
@@ -433,93 +486,33 @@ export default class MoneySection extends React.Component {
       fuelKilometers,
       fuelType,
       fuelAmount,
-      allCost["newFuelCost"],
+      allCost.newFuelCost,
       insuranceSelected,
       insuranceType,
       insuranceAmount,
       insuranceValuation,
-      allCost["newInsuranceCost"],
+      allCost.newInsuranceCost,
       discount1Selected,
       discount1Type,
       discount1Amount,
-      allCost["newDiscount1Cost"],
+      allCost.newDiscount1Cost,
       discount2Selected,
       discount2Type,
       discount2Amount,
-      allCost["newDiscount2Cost"],
+      allCost.newDiscount2Cost,
       discount3Selected,
       discount3Type,
       discount3Amount,
-      allCost["newDiscount3Cost"],
-      allCost["newTotalCost"],
-      allCost["newBalanceDue"]
+      allCost.newDiscount3Cost,
+      allCost.newTotalCost,
+      allCost.newBalanceDue
     );
     this.closeAddChargeModal();
   }
 
-  onChargeCheck(charge) {
-    const {
-      packingSelected,
-      otherCostSelected,
-      surchargeSelected,
-      tipSelected,
-      ferriesSelected,
-      fuelSelected,
-      insuranceSelected,
-      discount1Selected,
-      discount2Selected,
-      discount3Selected,
-      settlementSelected
-    } = this.state;
-    if (charge == "packingSelected") {
-      this.setState({ packingSelected: !packingSelected });
-    }
-    if (charge == "otherCostSelected") {
-      this.setState({ otherCostSelected: !otherCostSelected });
-    }
-    if (charge == "surchargeSelected") {
-      this.setState({ surchargeSelected: !surchargeSelected });
-    }
-    if (charge == "tipSelected") {
-      this.setState({ tipSelected: !tipSelected });
-    }
-    if (charge == "ferriesSelected") {
-      this.setState({ ferriesSelected: !ferriesSelected });
-    }
-    if (charge == "fuelSelected") {
-      this.setState({ fuelSelected: !fuelSelected });
-    }
-    if (charge == "insuranceSelected") {
-      this.setState({ insuranceSelected: !insuranceSelected });
-    }
-    if (charge == "discount1Selected") {
-      this.setState({ discount1Selected: !discount1Selected });
-    }
-    if (charge == "discount2Selected") {
-      this.setState({ discount2Selected: !discount2Selected });
-    }
-    if (charge == "discount3Selected") {
-      this.setState({ discount3Selected: !discount3Selected });
-    }
-    if (charge == "settlementSelected") {
-      this.setState({ settlementSelected: !settlementSelected });
-    }
-  }
-
   renderAddChargeModal = () => (
     <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
-      <Text
-        style={{
-          fontSize: 20,
-          fontWeight: "bold",
-          alignSelf: "flex-start",
-          marginTop: 8,
-          marginBottom: 24,
-          color: "#ccc"
-        }}
-      >
-        Add Charges
-      </Text>
+      <Text style={styles.modalTitle}>Add Charges</Text>
       <ListItem onPress={this.onChargeCheck.bind(this, "discount1Selected")}>
         <CheckBox checked={this.state.discount1Selected} />
         <Body>
@@ -603,7 +596,14 @@ export default class MoneySection extends React.Component {
           style={[styles.modalBtn, styles.modalBtnSecondary]}
           onPress={this.cancelChargeModal.bind(this)}
         >
-          <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
+          <Text
+            style={{
+              fontSize: 14,
+              color: "#444"
+            }}
+          >
+            Cancel
+          </Text>
         </Button>
         <Button
           style={[styles.modalBtn]}
@@ -630,7 +630,7 @@ export default class MoneySection extends React.Component {
     const { addChargeModalVisible } = this.state;
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
-        {/*Move cost section*/}
+        {/* Move cost section */}
         {money && move && money.move_cost ? (
           <MoveCost
             money={money}
@@ -644,7 +644,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Discount 1 section*/}
+        {/* Discount 1 section */}
         {move && money && move.discount_selected ? (
           <Discount1
             amount={money.discount.amount}
@@ -657,7 +657,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Discount 2 section*/}
+        {/* Discount 2 section */}
         {move && money && move.discount2_selected ? (
           <Discount2
             amount={money.discount.amount2}
@@ -670,7 +670,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Discount 3 section*/}
+        {/* Discount 3 section */}
         {move && money && move.discount3_selected ? (
           <Discount3
             amount={money.discount.amount3}
@@ -683,7 +683,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Settlement section*/}
+        {/* Settlement section */}
         {move && money && move.settlement_selected ? (
           <Settlement
             money={money}
@@ -693,7 +693,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Packing section*/}
+        {/* Packing section */}
         {move && money && move.packing_selected ? (
           <Packing
             money={money}
@@ -703,7 +703,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Other cost section*/}
+        {/* Other cost section */}
         {money && move && move.other_cost_selected ? (
           <OtherCost
             money={money}
@@ -713,7 +713,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Surcharge section*/}
+        {/* Surcharge section */}
         {move && money && move.surchage_selected ? (
           <Surcharge
             money={money}
@@ -723,7 +723,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Fuel section*/}
+        {/* Fuel section */}
         {move && money && move.fuel_cost_selected ? (
           <Fuel
             money={money}
@@ -733,7 +733,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Insurance section*/}
+        {/* Insurance section */}
         {move && money && move.insurance_selected ? (
           <Insurance
             money={money}
@@ -743,7 +743,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Ferries section*/}
+        {/* Ferries section */}
         {move && money && move.ferries_selected ? (
           <Ferries
             money={money}
@@ -753,7 +753,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Tip section*/}
+        {/* Tip section */}
         {move && money && move.tip_selected ? (
           <Tip
             money={money}
@@ -763,7 +763,7 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Taxes section*/}
+        {/* Taxes section */}
         {move && move.taxes_selected ? (
           <Taxes
             move={move}
@@ -773,8 +773,8 @@ export default class MoneySection extends React.Component {
           />
         ) : null}
 
-        {/*Actions*/}
-        {/*Total section*/}
+        {/* Actions */}
+        {/* Total section */}
         {move && money && (
           <Total
             move={move}
@@ -785,7 +785,7 @@ export default class MoneySection extends React.Component {
           />
         )}
 
-        {/*Payment section*/}
+        {/* Payment section */}
         {move && money && money.payment && money.payment != 0 && (
           <Payment money={money} payment={payment} />
         )}
@@ -803,12 +803,19 @@ export default class MoneySection extends React.Component {
               onPress={this.openAddChargeModal.bind(this)}
             >
               <FontAwesome name="plus" size={18} />
-              <Text style={{ fontSize: 14, color: "#444" }}>Add Charge</Text>
+              <Text
+                style={{
+                  fontSize: 14,
+                  color: "#444"
+                }}
+              >
+                Add Charge
+              </Text>
             </Button>
           </View>
         )}
 
-        {/**MODAL FOR ADD CHARGE**/}
+        {/** MODAL FOR ADD CHARGE* */}
         <Modal isVisible={addChargeModalVisible} style={styles.modal}>
           {this.renderAddChargeModal()}
         </Modal>
@@ -830,6 +837,7 @@ var styles = StyleSheet.create({
     borderRadius: 200,
     marginLeft: 16,
     marginRight: 16,
+    backgroundColor: "#4285f4",
     elevation: 0
   },
   modalBtnDisabled: {
@@ -850,5 +858,13 @@ var styles = StyleSheet.create({
     flex: 1,
     width: 344,
     borderRadius: 8
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    alignSelf: "flex-start",
+    marginTop: 8,
+    marginBottom: 24,
+    color: "#444"
   }
 });

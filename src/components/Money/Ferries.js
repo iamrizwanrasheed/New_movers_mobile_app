@@ -1,15 +1,19 @@
-import React from 'react';
-import { StyleSheet } from 'react-native';
-import { View, Text, Picker, Input, Item } from 'native-base';
+import React from "react";
+import { StyleSheet } from "react-native";
+import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { round } from '../../utils/helperFunction';
 
-export default function Ferries(props) {
-  const { money, permissions, isComplete, onChangeTextHandler } = props;
+export default function Ferries({
+  money,
+  permissions,
+  isComplete,
+  onChangeTextHandler
+}) {
   return (
     <View>
       {/** Header - Move cost and amount */}
-      <View style={styles.sectionContainer}>
+      <View style={styles.sectionHeader}>
         <View style={styles.titleAndIcon}>
           <FontAwesome5 name="ship" size={18} style={styles.icon} />
           <Text style={styles.title}>Ferries and Tolls</Text>
@@ -19,66 +23,72 @@ export default function Ferries(props) {
         </Text>
       </View>
 
-      {/*Gray line*/}
+      {/* Gray line */}
       <View style={styles.grayLine} />
 
       {/** Amount */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, width: '90%' }}>
+        <View style={{ flex: 1, width: "90%" }}>
           <Text style={styles.label}>AMOUNT</Text>
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
               defaultValue={`$${round(parseFloat(money.ferries.amount || 0), 2)}`}
               editable={!isComplete && permissions.can_edit_my_moves}
-              onChange={(event) => onChangeTextHandler(event.nativeEvent.text, 'ferry_amount')}
+              onChange={event =>
+                onChangeTextHandler(event.nativeEvent.text, "ferry_amount")
+              }
             />
           </Item>
         </View>
-
       </View>
     </View>
-  )
-};
+  );
+}
 
-var styles = StyleSheet.create({
+const styles = StyleSheet.create({
+  grayLine: {
+    borderBottomColor: "#ccc",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 10
+  },
   sectionContainer: {
-    marginTop: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between'
+    marginBottom: 24,
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  sectionHeader: {
+    marginTop: 8,
+    flexDirection: "row",
+    justifyContent: "space-between"
   },
   titleAndIcon: {
-    flexDirection: 'row',
-    alignItems: 'baseline'
+    flexDirection: "row",
+    alignItems: "baseline"
   },
   title: {
     marginLeft: 5,
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: "bold"
   },
   icon: {
-    color: 'gray',
+    color: "gray",
     paddingBottom: 2
   },
   amount: {
     fontSize: 15,
-    fontWeight: 'bold',
-  },
-  grayLine: {
-    borderBottomColor: "gray",
-    borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 5
+    fontWeight: "bold"
   },
   input: {
-    width: '99%',
+    width: "99%",
     height: 55,
     borderRadius: 5,
-    backgroundColor: '#ffffff'
+    backgroundColor: "#ffffff"
   },
   label: {
     fontSize: 12,
-    fontWeight: 'bold',
-    color: 'gray'
-  },
-})
+    fontWeight: "bold",
+    color: "gray"
+  }
+});

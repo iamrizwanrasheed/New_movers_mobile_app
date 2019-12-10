@@ -16,22 +16,20 @@ export default class Settlement extends React.Component {
     this.timeout = setTimeout(() => {
       const { onChangeTextHandler } = this.props;
       showAlert(
-        () => onChangeTextHandler(`true_${value}`, 'settlement_amount'),
-        () => onChangeTextHandler(`false_${value}`, 'settlement_amount'),
-        () => console.log('on press cancel'),
-        'Settlement',
-        'Send Messages?',
+        () => onChangeTextHandler(`true_${value}`, "settlement_amount"),
+        () => onChangeTextHandler(`false_${value}`, "settlement_amount"),
+        () => "Settlement",
+        "Send Messages?"
       );
     }, 1500);
   }
-
 
   render() {
     const { money, permissions, isComplete } = this.props;
     return (
       <View>
         {/** Header - Settlement amount */}
-        <View style={styles.sectionContainer}>
+        <View style={styles.sectionHeader}>
           <View style={styles.titleAndIcon}>
             <FontAwesome5 name="clipboard" size={18} style={styles.icon} />
             <Text style={styles.title}>Settlement</Text>
@@ -41,23 +39,24 @@ export default class Settlement extends React.Component {
           </Text>
         </View>
 
-        {/*Gray line*/}
+        {/* Gray line */}
         <View style={styles.grayLine} />
 
         {/** Amount */}
         <View style={styles.sectionContainer}>
-          <View style={{ flex: 1, width: '90%' }}>
+          <View style={{ flex: 1, width: "90%" }}>
             <Text style={styles.label}>AMOUNT</Text>
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
                 defaultValue={`$${round(parseFloat(money.settlement.amount || 0), 2)}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
-                onChange={(event) => this.openSettlementConfirmationModal(event.nativeEvent.text)}
+                onChange={event =>
+                  this.openSettlementConfirmationModal(event.nativeEvent.text)
+                }
               />
             </Item>
           </View>
-
         </View>
       </View>
     );
@@ -65,43 +64,48 @@ export default class Settlement extends React.Component {
 }
 
 var styles = StyleSheet.create({
+  grayLine: {
+    borderBottomColor: "#ccc",
+    borderBottomWidth: 1,
+    marginTop: 5,
+    marginBottom: 10
+  },
   sectionContainer: {
-    marginTop: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between'
+    marginBottom: 24,
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  sectionHeader: {
+    marginTop: 8,
+    flexDirection: "row",
+    justifyContent: "space-between"
   },
   titleAndIcon: {
-    flexDirection: 'row',
-    alignItems: 'baseline'
+    flexDirection: "row",
+    alignItems: "baseline"
   },
   title: {
     marginLeft: 5,
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: "bold"
   },
   icon: {
-    color: 'gray',
+    color: "gray",
     paddingBottom: 2
   },
   amount: {
     fontSize: 15,
-    fontWeight: 'bold',
-  },
-  grayLine: {
-    borderBottomColor: "gray",
-    borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 5
+    fontWeight: "bold"
   },
   input: {
-    width: '99%',
+    width: "99%",
     height: 55,
     borderRadius: 5,
-    backgroundColor: '#ffffff'
+    backgroundColor: "#ffffff"
   },
   label: {
     fontSize: 12,
-    fontWeight: 'bold',
-    color: 'gray'
-  },
-})
+    fontWeight: "bold",
+    color: "gray"
+  }
+});

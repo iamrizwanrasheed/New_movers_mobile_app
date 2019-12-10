@@ -1,25 +1,20 @@
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import {
-  View,
-  ScrollView,
-  Dimensions,
-  Text,
-} from 'react-native';
-import moment from 'moment';
-import { setLocale } from '../../../utils/schedule/utils';
-import Events from '../Events/Events';
-import Header from '../Header/Header';
-import styles from './WeekView.styles';
+import React, { Component } from "react";
+import PropTypes from "prop-types";
+import { View, ScrollView, Dimensions, Text } from "react-native";
+import moment from "moment";
+import { setLocale } from "../../../utils/schedule/utils";
+import Events from "../Events/Events";
+import Header from "../Header/Header";
+import styles from "./WeekView.styles";
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const TIME_LABELS_COUNT = 39;
 
 export default class WeekView extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      currentMoment: props.selectedDate,
+      currentMoment: props.selectedDate
     };
     this.calendar = null;
     setLocale(props.locale);
@@ -28,7 +23,11 @@ export default class WeekView extends Component {
 
   componentDidMount() {
     requestAnimationFrame(() => {
-      this.calendar.scrollTo({ y: 0, x: 2 * (SCREEN_WIDTH - 60), animated: false });
+      this.calendar.scrollTo({
+        y: 0,
+        x: 2 * (SCREEN_WIDTH - 60),
+        animated: false
+      });
     });
   }
 
@@ -42,22 +41,28 @@ export default class WeekView extends Component {
   }
 
   componentDidUpdate() {
-    this.calendar.scrollTo({ y: 0, x: 2 * (SCREEN_WIDTH - 60), animated: false });
+    this.calendar.scrollTo({
+      y: 0,
+      x: 2 * (SCREEN_WIDTH - 60),
+      animated: false
+    });
   }
 
   generateTimes = () => {
     const times = [];
     for (let i = 14; i < TIME_LABELS_COUNT; i += 1) {
-      const minutes = i % 2 === 0 ? '00' : '30';
+      const minutes = i % 2 === 0 ? "00" : "30";
       const hour = Math.floor(i / 2);
-      const time = minutes === '30' ? '' : `${hour}:${minutes}`;
+      const time = minutes === "30" ? "" : `${hour}:${minutes}`;
       times.push(time);
     }
     return times;
   };
 
-  scrollEnded = (event) => {
-    const { nativeEvent: { contentOffset, contentSize } } = event;
+  scrollEnded = event => {
+    const {
+      nativeEvent: { contentOffset, contentSize }
+    } = event;
     const { x: position } = contentOffset;
     const { width: innerWidth } = contentSize;
     const newPage = (position / innerWidth) * 5;
@@ -65,7 +70,7 @@ export default class WeekView extends Component {
     const { currentMoment } = this.state;
     requestAnimationFrame(() => {
       const newMoment = moment(currentMoment)
-        .add((newPage - 2) * numberOfDays, 'd')
+        .add((newPage - 2) * numberOfDays, "d")
         .toDate();
 
       this.setState({ currentMoment: newMoment });
@@ -78,14 +83,14 @@ export default class WeekView extends Component {
     });
   };
 
-  scrollViewRef = (ref) => {
+  scrollViewRef = ref => {
     this.calendar = ref;
-  }
+  };
 
   prepareDates = (currentMoment, numberOfDays) => {
     const dates = [];
     for (let i = -2; i < 3; i += 1) {
-      const date = moment(currentMoment).add(numberOfDays * i, 'd');
+      const date = moment(currentMoment).add(numberOfDays * i, "d");
       dates.push(date);
     }
     return dates;
@@ -97,7 +102,7 @@ export default class WeekView extends Component {
       headerStyle,
       formatDateHeader,
       onEventPress,
-      events,
+      events
     } = this.props;
     const { currentMoment } = this.state;
     const dates = this.prepareDates(currentMoment, numberOfDays);
@@ -128,10 +133,7 @@ export default class WeekView extends Component {
               ref={this.scrollViewRef}
             >
               {dates.map(date => (
-                <View
-                  key={date}
-                  style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
-                >
+                <View key={date} style={{ flex: 1, width: SCREEN_WIDTH - 60 }}>
                   <Events
                     key={dates}
                     times={this.times}
@@ -159,10 +161,10 @@ WeekView.propTypes = {
   onEventPress: PropTypes.func,
   headerStyle: PropTypes.object,
   selectedDate: PropTypes.instanceOf(Date).isRequired,
-  locale: PropTypes.string,
+  locale: PropTypes.string
 };
 
 WeekView.defaultProps = {
   events: [],
-  locale: 'en',
+  locale: "en"
 };

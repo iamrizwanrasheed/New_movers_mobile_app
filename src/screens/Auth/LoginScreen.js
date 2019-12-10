@@ -29,7 +29,7 @@ export default class LoginScreen extends React.Component {
     const current_email = await AsyncStorage.getItem("current_email");
     const current_password = await AsyncStorage.getItem("current_password");
     this.setState({
-      company: company,
+      company,
       email: current_email,
       password: current_password
     });
@@ -64,7 +64,7 @@ export default class LoginScreen extends React.Component {
             </Item>
             <Item style={styles.formItem}>
               <Input
-                secureTextEntry={true}
+                secureTextEntry
                 placeholder="Password"
                 style={styles.textInput}
                 onChangeText={text => this.setState({ password: text })}
@@ -82,11 +82,7 @@ export default class LoginScreen extends React.Component {
                 Login
               </Text>
               {this.props.login.isFetching && (
-                <ActivityIndicator
-                  animating={true}
-                  color="#ffff"
-                  size="small"
-                />
+                <ActivityIndicator animating color="#ffff" size="small" />
               )}
             </Button>
           </Form>
@@ -142,11 +138,7 @@ const styles = StyleSheet.create({
   }
 });
 
-LoginScreen.navigationOptions = ({ navigation }) => {
-  return {
-    title:
-      navigation.getParam("company"),
-    headerTintColor: "grey"
-  };
-};
-
+LoginScreen.navigationOptions = ({ navigation }) => ({
+  title: navigation.getParam("company"),
+  headerTintColor: "grey"
+});

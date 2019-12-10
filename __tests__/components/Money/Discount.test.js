@@ -4,8 +4,8 @@
  */
 import React from "react";
 import toJson from "enzyme-to-json";
-import Discount from "../../../src/components/Money/Discount";
 import { shallow } from "enzyme";
+import Discount from "../../../src/components/Money/Discount";
 
 describe("<Discount />", () => {
   let data;
@@ -15,18 +15,22 @@ describe("<Discount />", () => {
       notes: "test",
       discount: "0",
       discount_type: "percent",
-      permissions: ['can_edit_my_moves'],
+      permissions: ["can_edit_my_moves"],
       isComplete: false
     };
   });
   describe("Snapshot", () => {
     test("render the component", () => {
-      const wrapper = shallow(<Discount amount={data.amount} 
-                                        notes={data.notes} 
-                                        discount={data.discount} 
-                                        discount_type={data.discount_type} 
-                                        isComplete={data.isComplete}
-                                        permissions={data.permissions}/>);
+      const wrapper = shallow(
+        <Discount
+          amount={data.amount}
+          notes={data.notes}
+          discount={data.discount}
+          discount_type={data.discount_type}
+          isComplete={data.isComplete}
+          permissions={data.permissions}
+        />
+      );
       expect(toJson(wrapper)).toMatchSnapshot();
     });
   });

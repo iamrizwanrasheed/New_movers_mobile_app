@@ -100,7 +100,7 @@ var styles = StyleSheet.create({
     fontWeight: "bold"
   },
   grayLine: {
-    borderBottomColor: "gray",
+    borderBottomColor: "#ccc",
     borderBottomWidth: 1,
     marginTop: 5,
     marginBottom: 5

@@ -110,8 +110,10 @@ export const getFirstTodayIndex = ({ move_time }) => {
 };
 
 export const round = (value, decimals) => {
-  return Number(Math.round(value+'e'+decimals)+'e-'+decimals).toFixed(2);
-}
+  return Number(Math.round(value + "e" + decimals) + "e-" + decimals).toFixed(
+    2
+  );
+};
 
 /**
  * Helper function to formatt comma separated value based on three parameters

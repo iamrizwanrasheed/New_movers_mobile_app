@@ -5,7 +5,7 @@ const initialState = {
 };
 
 export default function movesReducer(state = initialState, action) {
-  if (action.item == "MOVES") {
+  if (action.item === "MOVES") {
     switch (action.type) {
       case "FETCHING_DATA":
         return {
@@ -39,4 +39,4 @@ export default function movesReducer(state = initialState, action) {
   } else {
     return state;
   }
-};
+}

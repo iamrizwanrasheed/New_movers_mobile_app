@@ -1,15 +1,9 @@
-import React from 'react';
-import Expo from 'expo';
+import React from "react";
+import Expo from "expo";
 import * as Font from "expo-font";
 import { Body, Button, Text, View } from "native-base";
-import {
-  Container,
-  Icon,
-  Content,
-  Card,
-  CardItem,
-} from 'native-base';
-import { connect } from 'react-redux';
+import { Container, Icon, Content, Card, CardItem } from "native-base";
+import { connect } from "react-redux";
 import {
   StyleSheet,
   Image,
@@ -20,14 +14,14 @@ import {
   AsyncStorage,
   ActivityIndicator,
   Dimensions
-} from 'react-native';
+} from "react-native";
 import {
   getFormattedDate,
-  getCommaSeparatedValues,
-} from '../../utils/helperFunction';
-import StatementTable from '../../components/Statement/StatementTable'
+  getCommaSeparatedValues
+} from "../../utils/helperFunction";
+import StatementTable from "../../components/Statement/StatementTable";
 
-let app = require('../../../app.json');
+const app = require("../../../app.json");
 // const _data = [
 //   {
 //     name: 'Name',
@@ -88,36 +82,36 @@ let app = require('../../../app.json');
 //     date: '22/9/19',
 //   },
 // ];
-//json
+// json
 // const _data =[
 // {
 // 'move_contract_name':"IvánC Aug12 Pla",
 // 'date': 'Mon, 12 Aug 2019',
-// 'share_type': "Driver Share", 
-// 'share': "0.00", 
+// 'share_type': "Driver Share",
+// 'share': "0.00",
 // 'cash': "210.00",
 // 'balance': "-34174.51",
 // 'total_shares': 0.0,
 // 'total_cash': 0.3417451e5,
 // 'total_balance': -0.93951908e6,
 // 'payment_type': "Interac",
-// 'payment_bank': "210.00", 
+// 'payment_bank': "210.00",
 // 'payment_cash': "33964.51"
-// }, 
+// },
 // {
-// 'move_contract_name': "D3te Oct03 05", 
-// 'date': 'Tue, 06 Aug 2019', 
-// 'share_type':"Driver Share", 
-// 'share':"0.00", 
-// 'cash':"31782.00", 
-// 'balance':"-33964.51", 
-// 'total_shares':0.0, 
-// 'total_cash':0.3396451e5, 
-// 'total_balance':-0.19208986e6, 
-// 'payment_type':"Cash", 
-// 'payment_bank':"0.00", 
+// 'move_contract_name': "D3te Oct03 05",
+// 'date': 'Tue, 06 Aug 2019',
+// 'share_type':"Driver Share",
+// 'share':"0.00",
+// 'cash':"31782.00",
+// 'balance':"-33964.51",
+// 'total_shares':0.0,
+// 'total_cash':0.3396451e5,
+// 'total_balance':-0.19208986e6,
+// 'payment_type':"Cash",
+// 'payment_bank':"0.00",
 // 'payment_cash':"33964.51"
-// }, 
+// },
 // {
 // 'move_contract_name': "Cust3 Sep01 11",
 // 'date': 'Tue, 18 Jun 2019',
@@ -125,86 +119,90 @@ let app = require('../../../app.json');
 // 'share':"0.00",
 // 'cash':"1000.00",
 // 'balance':"-2182.51",
-// 'total_shares':0.0, 
+// 'total_shares':0.0,
 // 'total_cash':0.218251e4,
-// 'total_balance':-0.3590479e5, 
+// 'total_balance':-0.3590479e5,
 // 'payment_type':"Cash",
 // 'payment_bank':"0.00",
 // 'payment_cash':"2182.51"
 // },
 // {
 // 'move_contract_name': "D1te Oct01 05",
-// 'date': 'Tue, 09 Oct 2018', 
+// 'date': 'Tue, 09 Oct 2018',
 // 'share_type':"Driver Share",
-// 'share':"0.00", 
-// 'cash':"876.51", 
+// 'share':"0.00",
+// 'cash':"876.51",
 // 'balance':"-1182.51",
-// 'total_shares':0.0, 
-// 'total_cash':0.118251e4, 
+// 'total_shares':0.0,
+// 'total_cash':0.118251e4,
 // 'total_balance':-0.179451e4,
 // 'payment_type':"Cash",
-// 'payment_bank':"0.00", 
+// 'payment_bank':"0.00",
 // 'payment_cash':"1182.51"
 // },
 // {
 // 'move_contract_name':"Cust4 Sep14 Tru",
-// 'date': 'Mon, 08 Oct 2018', 
+// 'date': 'Mon, 08 Oct 2018',
 // 'share_type':"Driver Share",
-// 'share':"0.00", 'cash':"306.00", 
-// 'balance':"-306.00", 
-// 'total_shares':0.0, 
-// 'total_cash':0.306e3, 'total_balance':-0.306e3, 
-// 'payment_type':"Cash", 
-// 'payment_bank':"0.00", 
+// 'share':"0.00", 'cash':"306.00",
+// 'balance':"-306.00",
+// 'total_shares':0.0,
+// 'total_cash':0.306e3, 'total_balance':-0.306e3,
+// 'payment_type':"Cash",
+// 'payment_bank':"0.00",
 // 'payment_cash':"306.00"
-// }, 
+// },
 // {
-// 'move_contract_name': "", 
-// 'date':"", 
-// 'share_type':"Previous Balance", 
-// 'share':"", 'cash':"", 
-// 'balance':"0.00", 
-// 'total_shares':"", 
-// 'total_cash':"", 
-// 'total_balance':"0.00", 
-// 'payment_type':"", 
-// 'payment_bank':"0.00", 
+// 'move_contract_name': "",
+// 'date':"",
+// 'share_type':"Previous Balance",
+// 'share':"", 'cash':"",
+// 'balance':"0.00",
+// 'total_shares':"",
+// 'total_cash':"",
+// 'total_balance':"0.00",
+// 'payment_type':"",
+// 'payment_bank':"0.00",
 // 'payment_cash':"0.00"
 // },
 // ];
 class StatementScreen extends React.Component {
-  static navigationOptions = ({ navigation }) => {
-      return {
-        headerTitle: (
-          <Body style={styles.headerTitleBody}>
-            <Image style={styles.headerTitleBodyImage} source={require("../../images/Icon.png")} />
-            <Text style={styles.headerTitleBodyText}>Statement</Text>
-          </Body>
-        ),
-        headerLeft: (
-          <View style={styles.headerLeftContainer}>
-            <Button transparent onPress={() => navigation.openDrawer()}>
-              <Icon name="md-menu" size={26} style={styles.headerLeftContainerIcon} />
-            </Button>
-          </View>
-        ),
-        headerRight: (
-          <Text style={styles.headerRightText}>{app.expo.version}</Text>
-        ),
-      }
-    }
+  static navigationOptions = ({ navigation }) => ({
+    headerTitle: (
+      <Body style={styles.headerTitleBody}>
+        <Image
+          style={styles.headerTitleBodyImage}
+          source={require("../../images/Icon.png")}
+        />
+        <Text style={styles.headerTitleBodyText}>Statement</Text>
+      </Body>
+    ),
+    headerLeft: (
+      <View style={styles.headerLeftContainer}>
+        <Button transparent onPress={() => navigation.openDrawer()}>
+          <Icon
+            name="md-menu"
+            size={26}
+            style={styles.headerLeftContainerIcon}
+          />
+        </Button>
+      </View>
+    ),
+    headerRight: <Text style={styles.headerRightText}>{app.expo.version}</Text>
+  });
+
   constructor() {
     super();
     this.state = {
       fontLoaded: false,
       loading: true
-    }
+    };
   }
 
   async componentWillMount() {
     await Font.loadAsync({
-      'roboto-regular': require('../../assets/fonts/Roboto-Regular.ttf'),
-      'roboto-bold': require('../../assets/fonts/Roboto-Bold.ttf'),
+      "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
+      "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
     });
     this.setState({ fontLoaded: true });
   }
@@ -213,42 +211,49 @@ class StatementScreen extends React.Component {
     const { navigate } = this.props.navigation;
     this.props.fetchStatement(navigate);
   }
-  onRefresh (navigate)
-  {
-    this.props.fetchStatement(navigate)
+
+  onRefresh(navigate) {
+    this.props.fetchStatement(navigate);
   }
 
   render() {
-    console.log("====================================", this.props)
     const { navigate } = this.props.navigation;
-    return (
-      this.props.statement.isFetching ?
-        <ActivityIndicator
-          animating={true}
-          color="#000"
-          size='large'
-          style={{ padding: 10, justifyContent: "center", flex: 1, backgroundColor: '#fff', width: Dimensions.get('window').width }}
+    return this.props.statement.isFetching ? (
+      <ActivityIndicator
+        animating
+        color="#000"
+        size="large"
+        style={{
+          padding: 10,
+          justifyContent: "center",
+          flex: 1,
+          backgroundColor: "#fff",
+          width: Dimensions.get("window").width
+        }}
+      />
+    ) : this.props.statement.data.length === 0 &&
+      this.props.statement.isFetching ? (
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+          <Text style={{ fontSize: 18 }}>No data found </Text>
+        </View>
+    ) : (
+      <View style={{ backgroundColor: "#fff", flex: 1 }}>
+        <StatusBar barStyle="default" />
+        <StatementTable
+          data={this.props.statement.data}
+          loading={this.props.statement.isFetching}
+          onRefresh={() => this.onRefresh(navigate)}
         />
-        :
-        this.props.statement.data.length === 0 && this.props.statement.isFetching ?
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-           <Text style={{fontSize: 18}}>No data found </Text> 
-          </View>
-          :
-
-          <View style={{ backgroundColor: "#fff", flex:  1 }}>
-            <StatusBar barStyle="default" />
-              {<StatementTable
-                data={this.props.statement.data}
-                loading={this.props.statement.isFetching}
-                onRefresh={() =>this.onRefresh(navigate)}
-                />}
-              {<StatementTable onRefresh={() =>this.onRefresh(navigate)}  data={this.props.fetchStatement} loading={this.props.statement.isFetching} />}
-          </View>
-    )
+        <StatementTable
+          onRefresh={() => this.onRefresh(navigate)}
+          data={this.props.fetchStatement}
+          loading={this.props.statement.isFetching}
+        />
+      </View>
+    );
   }
 }
-///////////////////////////////////////////////////
+// /////////////////////////////////////////////////
 
 export default connect(
   null,
@@ -258,36 +263,34 @@ export default connect(
 const styles = StyleSheet.create({
   headerTitleBody: {
     flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center'
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center"
   },
   headerTitleBodyImage: {
     width: 22,
     height: 22,
-    alignSelf: 'center'
+    alignSelf: "center"
   },
   headerTitleBodyText: {
     fontSize: 18,
-    color: 'gray',
+    color: "gray",
     marginLeft: 5,
-    alignSelf: 'center',
+    alignSelf: "center"
   },
   headerLeftContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
+    justifyContent: "center",
+    alignItems: "center"
   },
   headerLeftContainerIcon: {
-    color: 'gray'
+    color: "gray"
   },
   headerRightText: {
-    color: '#ccc',
+    color: "#ccc",
     fontSize: 12,
     marginRight: 8,
     marginTop: 4,
-    alignSelf: 'flex-start'
+    alignSelf: "flex-start"
   }
 });
-
-

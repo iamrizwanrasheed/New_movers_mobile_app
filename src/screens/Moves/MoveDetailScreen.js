@@ -1,5 +1,7 @@
 import React from "react";
 import { FontAwesome } from "@expo/vector-icons";
+import Spinner from "react-native-loading-spinner-overlay";
+import Modal from "react-native-modal";
 import { getTimeDiff, tConv24 } from "../../utils/helperFunction";
 import { calculateTaxes } from "../../utils/screens/Moves/MoveDetailHelper";
 import { getFormattedDate } from "../../utils/helperFunction";
@@ -13,8 +15,6 @@ import WhenSection from "../../components/When/WhenSection";
 import HowSection from "../../components/How/HowSection";
 import ExpandableCard from "../../components/ExpandableCard";
 import FabTimePicker from "../../components/FabTimePicker";
-import Spinner from "react-native-loading-spinner-overlay";
-import Modal from "react-native-modal";
 import { movedetails } from "../../api";
 import {
   StyleSheet,
@@ -42,7 +42,6 @@ import {
   Toast,
   Icon
 } from "native-base";
-import { round } from '../../utils/helperFunction';
 // let app = require('../../../app.json');
 
 export default class MoveDetailScreen extends React.Component {
@@ -50,17 +49,17 @@ export default class MoveDetailScreen extends React.Component {
     super(props);
     this.state = {
       data: (props.move && props.move.data) || {},
-      //Message to show on app
+      // Message to show on app
       alert: "",
-      //Total cost and total taxes amount
+      // Total cost and total taxes amount
       totalCost: 0,
       totalTaxes: 0,
-      //Complete modal values
+      // Complete modal values
       receiverSelected: null,
       paymentTypeSelected: null,
       paymentAmount: 0
     };
-    //Timeout to wait N seconds after each onChangeText to submit to API
+    // Timeout to wait N seconds after each onChangeText to submit to API
     this.timeout = 0;
   }
 
@@ -77,21 +76,24 @@ export default class MoveDetailScreen extends React.Component {
       const { stage, sub_stage, color } = props.move.data;
       const { received } = props.move.data.move;
 
-      let message, actionColor, actionName, actionIcon;
+      let message;
+      let actionColor;
+      let actionName;
+      let actionIcon;
       // Set the header bar color param to the current color returned from API
-      props.navigation.setParams({ color: color });
-      //Conditions checking stage, substage, received, invoice sent and invoice accepted
-      if ((stage === "Book" || stage == null) && sub_stage == "Start") {
-        // Move is Booked and is Started, extra check stage == null because some exceptions
+      props.navigation.setParams({ color });
+      // Conditions checking stage, substage, received, invoice sent and invoice accepted
+      if ((stage === "Book" || stage === null) && sub_stage === "Start") {
+        // Move is Booked and is Started, extra check stage === null because some exceptions
         actionColor = "#ea4335";
         actionName = "stop";
         actionIcon = "stop";
-      } else if ((stage === "Book" || stage == null) && sub_stage == "Stop") {
+      } else if ((stage === "Book" || stage === null) && sub_stage === "Stop") {
         actionColor = "#b8cc00";
         actionName = "sendInvoice";
         actionIcon = "money";
       } else if (
-        (stage === "Book" || stage == null) &&
+        (stage === "Book" || stage === null) &&
         !received &&
         sub_stage != "Invoice"
       ) {
@@ -100,7 +102,7 @@ export default class MoveDetailScreen extends React.Component {
         actionName = "confirm";
         actionIcon = "check";
       } else if (
-        (stage === "Book" || stage == null) &&
+        (stage === "Book" || stage === null) &&
         received &&
         sub_stage != "Invoice"
       ) {
@@ -113,16 +115,16 @@ export default class MoveDetailScreen extends React.Component {
         actionName = "submit";
         actionIcon = "share";
       } else {
-        console.log(
+        alert(
           "conditions not match! stilll remain to check substage payment and post"
         );
       }
-      //Show Unconfirmed by message if "unconfirmed" property has values
+      // Show Unconfirmed by message if "unconfirmed" property has values
       if (props.move.data.unconfirmed) {
-        message = " Unconfirmed by " + props.move.data.unconfirmed;
+        message = ` Unconfirmed by ${props.move.data.unconfirmed}`;
       }
       // Check for substage Payment and Post and overwrite all message built with the following
-      if (sub_stage == "Payment") {
+      if (sub_stage === "Payment") {
         message = "Unposted";
       }
       if (sub_stage === "Post") {
@@ -131,9 +133,9 @@ export default class MoveDetailScreen extends React.Component {
       /* END Total cost and taxes calulation */
       return {
         data: props.move.data || {},
-        actionName: actionName,
-        actionColor: actionColor,
-        actionIcon: actionIcon,
+        actionName,
+        actionColor,
+        actionIcon,
         alert: message
       };
     }
@@ -188,13 +190,13 @@ export default class MoveDetailScreen extends React.Component {
         break;
       case "submit":
         // Get move record to check if move is completed or not
-        let moveId = data.move.id;
+        const moveId = data.move.id;
         AsyncStorage.getItem("access_token", (err, token) => {
           AsyncStorage.getItem("company", (err, company) => {
             movedetails(token, company, moveId)
               .then(response => {
-                if (response.status == "ok") {
-                  let stage = response.data.stage;
+                if (response.status === "ok") {
+                  const stage = response.data.stage;
                   if (stage === "Complete") {
                     Toast.show({
                       text: "Move is already paid",
@@ -207,9 +209,7 @@ export default class MoveDetailScreen extends React.Component {
                   }
                 }
               })
-              .catch(err => {
-                console.log(err);
-              });
+              .catch(err => {});
           });
         });
         break;
@@ -288,7 +288,6 @@ export default class MoveDetailScreen extends React.Component {
    * @param {*} type
    */
   onChangeTextHandler(value, type) {
-    console.log(`Inside onChangeTextHandler: value: ${value}, type: ${type}`);
     let newTotalCost;
     let totalCostWithTaxes;
     let newBalanceDue;
@@ -300,18 +299,18 @@ export default class MoveDetailScreen extends React.Component {
     let timeDiffFormatted;
     let allCost;
     const { data } = this.state;
-    let totalTip =
+    const totalTip =
       (data && data.money && data.money.tip && data.money.tip.amount) || 0;
     if (this.timeout) clearTimeout(this.timeout);
     this.timeout = setTimeout(() => {
       /** Move Cost */
-      if (type == "move_cost_type") {
+      if (type === "move_cost_type") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
         allCost = recalculateAllCosts(
           value,
@@ -319,7 +318,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -371,50 +370,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][cost_type]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -422,31 +421,31 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"],
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue,
           timeBreak,
           timeDiffFormatted
         );
       }
 
-      if (type == "move_hourly_rate") {
+      if (type === "move_hourly_rate") {
         value = value.replace("$", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
@@ -454,7 +453,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           value,
 
           data.move.discount_selected,
@@ -506,50 +505,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][hourly_rate]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -557,36 +556,36 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"],
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue,
           timeBreak,
           timeDiffFormatted
         );
       }
 
       /** Discount */
-      if (type == "discount_type") {
+      if (type === "discount_type") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -638,50 +637,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][discount_type]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -689,33 +688,33 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      if (type == "discount_type2") {
+      if (type === "discount_type2") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -767,50 +766,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][discount_type2]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -818,33 +817,33 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      if (type == "discount_type3") {
+      if (type === "discount_type3") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -896,50 +895,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][discount_type3]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -947,37 +946,36 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      if (type == "discount_amount") {
+      if (type === "discount_amount") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1029,50 +1027,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][amount]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -1080,37 +1078,36 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      if (type == "discount_amount2") {
+      if (type === "discount_amount2") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1162,50 +1159,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][amount2]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -1213,37 +1210,36 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      if (type == "discount_amount3") {
+      if (type === "discount_amount3") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1295,50 +1291,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][amount3]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -1346,24 +1342,24 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      if (type == "discount_notes") {
-        let fieldsToUpdate = [
+      if (type === "discount_notes") {
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][notes]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -1410,11 +1406,11 @@ export default class MoveDetailScreen extends React.Component {
         this.props.updateDiscount1Notes(data.move.id, fieldsToUpdate, value);
       }
 
-      if (type == "discount_notes2") {
-        let fieldsToUpdate = [
+      if (type === "discount_notes2") {
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][notes2]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -1461,11 +1457,11 @@ export default class MoveDetailScreen extends React.Component {
         this.props.updateDiscount2Notes(data.move.id, fieldsToUpdate, value);
       }
 
-      if (type == "discount_notes3") {
-        let fieldsToUpdate = [
+      if (type === "discount_notes3") {
+        const fieldsToUpdate = [
           {
             fieldId: `discount[${data.money.move_cost.id}][notes3]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -1513,11 +1509,11 @@ export default class MoveDetailScreen extends React.Component {
       }
 
       /** Packing */
-      if (type == "packing_description") {
-        let fieldsToUpdate = [
+      if (type === "packing_description") {
+        const fieldsToUpdate = [
           {
             fieldId: `packing[${data.money.move_cost.id}][packing_details]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -1563,27 +1559,25 @@ export default class MoveDetailScreen extends React.Component {
         this.props.updateCharges(data.move.id, fieldsToUpdate);
       }
 
-      if (type == "packing_amount") {
+      if (type === "packing_amount") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
-        console.log(`Total cost: ${data.move.total_cost} `);
+        value = value || 0;
+
         newTotalCost =
           parseFloat(data.move.total_cost) -
           parseFloat(data.move.gst_hst) -
           parseFloat(data.move.pst);
-        console.log(`Total cost: ${newTotalCost} `);
+
         newTotalCost =
           parseFloat(newTotalCost) -
           parseFloat(data.money.packing_supplies.total_packing) +
           parseFloat(value);
-        console.log(`Total cost: ${newTotalCost} `);
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-        let stopLocationListLength = data.where.location_to.length;
-        let lastStopLocationProvince =
+        const stopLocationListLength = data.where.location_to.length;
+        const lastStopLocationProvince =
           stopLocationListLength > 0
-            ? data.where.location_to[stopLocationListLength - 1]["province"]
+            ? data.where.location_to[stopLocationListLength - 1].province
             : "";
         var { taxCost, pstTax, hstTax } = calculateTaxes(
           data.move.pst_checked,
@@ -1594,16 +1588,14 @@ export default class MoveDetailScreen extends React.Component {
           newTotalCost - totalTip
         );
 
-        console.log(`Taxes cost: ${taxCost}, ${pstTax}, ${hstTax} `);
         totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
-        console.log(`Total cost: ${totalCostWithTaxes} `);
-        console.log(`Balance due: ${data.move.balance_due}`);
+
         newBalanceDue =
           parseFloat(data.move.balance_due) -
           parseFloat(data.move.total_cost) +
           parseFloat(totalCostWithTaxes);
-        console.log(`Balance due: ${newBalanceDue} `);
-        let fieldsToUpdate = [
+
+        const fieldsToUpdate = [
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
             value: data.money.start_time
@@ -1618,11 +1610,11 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `packing[${data.money.move_cost.id}][other]`,
-            value: value
+            value
           },
           {
             fieldId: `packing[${data.money.move_cost.id}][total_packing]`,
-            value: value
+            value
           },
           {
             fieldId: `move_record[total_cost]`,
@@ -1653,11 +1645,11 @@ export default class MoveDetailScreen extends React.Component {
       }
 
       /** Other Cost */
-      if (type == "other_cost_description") {
-        let fieldsToUpdate = [
+      if (type === "other_cost_description") {
+        const fieldsToUpdate = [
           {
             fieldId: `other_cost[${data.money.move_cost.id}][description]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -1706,10 +1698,9 @@ export default class MoveDetailScreen extends React.Component {
         this.props.updateCharges(data.move.id, fieldsToUpdate);
       }
 
-      if (type == "other_cost_amount") {
+      if (type === "other_cost_amount") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
         newTotalCost =
           parseFloat(data.move.total_cost) -
           parseFloat(data.move.gst_hst) -
@@ -1720,10 +1711,10 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(value);
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-        let stopLocationListLength = data.where.location_to.length;
-        let lastStopLocationProvince =
+        const stopLocationListLength = data.where.location_to.length;
+        const lastStopLocationProvince =
           stopLocationListLength > 0
-            ? data.where.location_to[stopLocationListLength - 1]["province"]
+            ? data.where.location_to[stopLocationListLength - 1].province
             : "";
         var { taxCost, pstTax, hstTax } = calculateTaxes(
           data.move.pst_checked,
@@ -1740,7 +1731,7 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.move.total_cost) +
           parseFloat(totalCostWithTaxes);
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
             value: data.money.start_time
@@ -1755,7 +1746,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `other_cost[${data.money.move_cost.id}][other_cost]`,
-            value: value
+            value
           },
           {
             fieldId: `move_record[total_cost]`,
@@ -1787,11 +1778,11 @@ export default class MoveDetailScreen extends React.Component {
       }
 
       /** Surcharge */
-      if (type == "surcharge_description") {
-        let fieldsToUpdate = [
+      if (type === "surcharge_description") {
+        const fieldsToUpdate = [
           {
             fieldId: `surcharge[${data.money.move_cost.id}][description]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -1837,10 +1828,9 @@ export default class MoveDetailScreen extends React.Component {
         this.props.updateCharges(data.move.id, fieldsToUpdate);
       }
 
-      if (type == "surcharge_amount") {
+      if (type === "surcharge_amount") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         newTotalCost =
           parseFloat(data.move.total_cost) -
@@ -1852,10 +1842,10 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(value);
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-        let stopLocationListLength = data.where.location_to.length;
-        let lastStopLocationProvince =
+        const stopLocationListLength = data.where.location_to.length;
+        const lastStopLocationProvince =
           stopLocationListLength > 0
-            ? data.where.location_to[stopLocationListLength - 1]["province"]
+            ? data.where.location_to[stopLocationListLength - 1].province
             : "";
         var { taxCost, pstTax, hstTax } = calculateTaxes(
           data.move.pst_checked,
@@ -1872,7 +1862,7 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.move.total_cost) +
           parseFloat(totalCostWithTaxes);
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
             value: data.money.start_time
@@ -1887,7 +1877,7 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `surcharge[${data.money.move_cost.id}][surcharge]`,
-            value: value
+            value
           },
           {
             fieldId: `move_record[total_cost]`,
@@ -1918,21 +1908,21 @@ export default class MoveDetailScreen extends React.Component {
         );
       }
 
-      /** Fuel type*/
-      if (type == "fuel_type") {
+      /** Fuel type */
+      if (type === "fuel_type") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1984,50 +1974,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_type]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -2035,38 +2025,37 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      /** Fuel amount*/
-      if (type == "fuel_amount") {
+      /** Fuel amount */
+      if (type === "fuel_amount") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2118,50 +2107,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][amount]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -2169,36 +2158,36 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      /** Fuel type*/
-      if (type == "fuel_kilometers") {
+      /** Fuel type */
+      if (type === "fuel_kilometers") {
         value = value.replace("km", "");
-        value = value ? value : 0;
+        value = value || 0;
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2250,50 +2239,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][kilometers]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -2301,34 +2290,34 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      /** Insurance type*/
-      if (type == "insurance_type") {
+      /** Insurance type */
+      if (type === "insurance_type") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2380,50 +2369,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_type]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -2431,38 +2420,37 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      /** Insurance amount*/
-      if (type == "insurance_amount") {
+      /** Insurance amount */
+      if (type === "insurance_amount") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2514,50 +2502,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `insurance[${data.money.move_cost.id}][amount]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -2565,34 +2553,34 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      /** Insurance valuation*/
-      if (type == "insurance_valuation") {
+      /** Insurance valuation */
+      if (type === "insurance_valuation") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2644,50 +2632,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `insurance[${data.money.move_cost.id}][valuation]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -2695,24 +2683,23 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      /** Ferry amount*/
-      if (type == "ferry_amount") {
+      /** Ferry amount */
+      if (type === "ferry_amount") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         newTotalCost =
           parseFloat(data.move.total_cost) -
@@ -2723,10 +2710,10 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.money.ferries.amount || 0) +
           parseFloat(value);
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-        let stopLocationListLength = data.where.location_to.length;
-        let lastStopLocationProvince =
+        const stopLocationListLength = data.where.location_to.length;
+        const lastStopLocationProvince =
           stopLocationListLength > 0
-            ? data.where.location_to[stopLocationListLength - 1]["province"]
+            ? data.where.location_to[stopLocationListLength - 1].province
             : "";
         var { taxCost, pstTax, hstTax } = calculateTaxes(
           data.move.pst_checked,
@@ -2742,7 +2729,7 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.move.balance_due) -
           parseFloat(data.move.total_cost) +
           parseFloat(totalCostWithTaxes);
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
             value: data.money.start_time
@@ -2793,10 +2780,9 @@ export default class MoveDetailScreen extends React.Component {
       }
 
       /** Tip */
-      if (type == "tip_amount") {
+      if (type === "tip_amount") {
         value = value.replace("$", "");
-        value = value.replace("%", "");
-        value = value ? value : 0;
+        value = value || 0;
 
         newTotalCost =
           parseFloat(data.move.total_cost) -
@@ -2807,10 +2793,10 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.money.tip.amount || 0) +
           parseFloat(value);
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-        let stopLocationListLength = data.where.location_to.length;
-        let lastStopLocationProvince =
+        const stopLocationListLength = data.where.location_to.length;
+        const lastStopLocationProvince =
           stopLocationListLength > 0
-            ? data.where.location_to[stopLocationListLength - 1]["province"]
+            ? data.where.location_to[stopLocationListLength - 1].province
             : "";
         var { taxCost, pstTax, hstTax } = calculateTaxes(
           data.move.pst_checked,
@@ -2825,7 +2811,7 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.move.balance_due) -
           parseFloat(data.move.total_cost) +
           parseFloat(totalCostWithTaxes);
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
             value: data.money.start_time
@@ -2876,10 +2862,10 @@ export default class MoveDetailScreen extends React.Component {
       }
 
       /** Settlement */
-      if (type == "settlement_amount") {
+      if (type === "settlement_amount") {
         // Split value to get confirmation (eg. true_$12345, false_12345)
-        let splittedSettlement = value && value.split("_");
-        let sendConfirm =
+        const splittedSettlement = value && value.split("_");
+        const sendConfirm =
           splittedSettlement.length > 0 ? splittedSettlement[0] : "";
         value = splittedSettlement.length > 0 ? splittedSettlement[1] : 0;
         value = value.replace("$", "");
@@ -2894,10 +2880,10 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.money.settlement.amount || 0) -
           parseFloat(value);
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
-        let stopLocationListLength = data.where.location_to.length;
-        let lastStopLocationProvince =
+        const stopLocationListLength = data.where.location_to.length;
+        const lastStopLocationProvince =
           stopLocationListLength > 0
-            ? data.where.location_to[stopLocationListLength - 1]["province"]
+            ? data.where.location_to[stopLocationListLength - 1].province
             : "";
         var { taxCost, pstTax, hstTax } = calculateTaxes(
           data.move.pst_checked,
@@ -2912,7 +2898,7 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.move.balance_due) -
           parseFloat(data.move.total_cost) +
           parseFloat(totalCostWithTaxes);
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,
             value: data.money.start_time
@@ -2960,23 +2946,23 @@ export default class MoveDetailScreen extends React.Component {
         );
       }
 
-      /** Insurance valuation*/
-      if (type == "deposit") {
+      /** Insurance valuation */
+      if (type === "deposit") {
         value = value.replace("$", "");
-        value = value ? value : 0;
+        value = value || 0;
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3028,50 +3014,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `move_record[deposit]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -3079,37 +3065,34 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      /** Tax gst checked*/
-      if (type == "tax_gst_checked") {
+      /** Tax gst checked */
+      if (type === "tax_gst_checked") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
-
-        console.log("money estimation time", data.money.move_cost.minimum_time)
-
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3161,50 +3144,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `move_record[gst_hst_checked]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -3212,34 +3195,34 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
 
-      /** Tax gst checked*/
-      if (type == "tax_pst_checked") {
+      /** Tax gst checked */
+      if (type === "tax_pst_checked") {
         timeStart = data.money.start_time;
         timeBreak = data.money.move_cost.breaks;
         timeStop = data.money.stop_time;
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
           timeStop,
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3291,50 +3274,50 @@ export default class MoveDetailScreen extends React.Component {
           data.where.location_to
         );
 
-        let fieldsToUpdate = [
+        const fieldsToUpdate = [
           {
             fieldId: `move_record[pst_checked]`,
-            value: value
+            value
           },
           {
             fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
-            value: allCost["newMoveCost"]
+            value: allCost.newMoveCost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount]`,
-            value: allCost["newDiscount1Cost"]
+            value: allCost.newDiscount1Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount2]`,
-            value: allCost["newDiscount2Cost"]
+            value: allCost.newDiscount2Cost
           },
           {
             fieldId: `discount[${data.money.move_cost.id}][discount3]`,
-            value: allCost["newDiscount3Cost"]
+            value: allCost.newDiscount3Cost
           },
           {
             fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
-            value: allCost["newFuelCost"]
+            value: allCost.newFuelCost
           },
           {
             fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
-            value: allCost["newInsuranceCost"]
+            value: allCost.newInsuranceCost
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: allCost["newBalanceDue"]
+            value: allCost.newBalanceDue
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: allCost["newTotalCost"]
+            value: allCost.newTotalCost
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: allCost["hstTax"]
+            value: allCost.hstTax
           },
           {
             fieldId: `move_record[pst]`,
-            value: allCost["pstTax"]
+            value: allCost.pstTax
           }
         ];
 
@@ -3342,16 +3325,16 @@ export default class MoveDetailScreen extends React.Component {
           data.move.id,
           fieldsToUpdate,
           value,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"]
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue
         );
       }
     }, 1500);
@@ -3375,11 +3358,11 @@ export default class MoveDetailScreen extends React.Component {
     let allCost;
     const { data } = this.state;
     switch (action) {
-      //When confirm, start action and update the response, with received_pending=true
+      // When confirm, start action and update the response, with received_pending=true
       case "confirm":
         this.props.setConfirmAction(data.move.id);
         break;
-      //When confirm,   update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
+      // When confirm,   update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
       case "start":
         time = `${(date.getHours() < 10 ? "0" : "") +
           date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
@@ -3390,8 +3373,8 @@ export default class MoveDetailScreen extends React.Component {
         timeStop = data.money.stop_time;
 
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
@@ -3399,7 +3382,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3454,16 +3437,16 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setCostHourlyStartAction(
           data.move.id,
           data.money.move_cost.id,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"],
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue,
           timeStart,
           // If time stop already set, then the substage will be the same
           timeStop ? "Stop" : "Start",
@@ -3480,8 +3463,8 @@ export default class MoveDetailScreen extends React.Component {
         timeBreak = time;
 
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
@@ -3489,7 +3472,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3544,16 +3527,16 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setCostHourlyBreakAction(
           data.move.id,
           data.money.move_cost.id,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"],
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue,
           timeBreak,
           timeDiffFormatted
         );
@@ -3568,8 +3551,8 @@ export default class MoveDetailScreen extends React.Component {
         timeTravel = time;
 
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
@@ -3577,7 +3560,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           timeTravel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3632,16 +3615,16 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setCostHourlyTravelAction(
           data.move.id,
           data.money.move_cost.id,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"],
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue,
           timeTravel,
           timeDiffFormatted
         );
@@ -3655,8 +3638,8 @@ export default class MoveDetailScreen extends React.Component {
         timeStop = timeConverted;
 
         timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff["diffInDecimal"] || 0;
-        timeDiffFormatted = timeDiff["diffFormatted"] || "00:00";
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
         allCost = recalculateAllCosts(
           data.money.move_cost.cost_type,
@@ -3664,7 +3647,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.money.move_cost.minimum_time,
+          data.when.details.estimation_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3719,16 +3702,16 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setCostHourlyStopAction(
           data.move.id,
           data.money.move_cost.id,
-          allCost["newMoveCost"],
-          allCost["newDiscount1Cost"],
-          allCost["newDiscount2Cost"],
-          allCost["newDiscount3Cost"],
-          allCost["newFuelCost"],
-          allCost["newInsuranceCost"],
-          allCost["newTotalCost"],
-          allCost["hstTax"],
-          allCost["pstTax"],
-          allCost["newBalanceDue"],
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue,
           timeStop,
           timeDiffFormatted
         );
@@ -3738,9 +3721,9 @@ export default class MoveDetailScreen extends React.Component {
         this.props.setSendInvoiceStage(data.move.id, true);
         break;
       case "complete":
-        let totalCost = parseFloat(data.move.total_cost || 0);
-        let deposit = parseFloat(data.money.desposit || 0);
-        let paymentAmount = parseFloat(this.state.paymentAmount || 0);
+        const totalCost = parseFloat(data.move.total_cost || 0);
+        const deposit = parseFloat(data.money.desposit || 0);
+        const paymentAmount = parseFloat(this.state.paymentAmount || 0);
         balanceDue = totalCost - deposit - paymentAmount;
         this.props.updatePaymentAmount(
           data.move.id,
@@ -3755,7 +3738,6 @@ export default class MoveDetailScreen extends React.Component {
         }
         break;
       default:
-        return;
     }
   };
 
@@ -3766,13 +3748,15 @@ export default class MoveDetailScreen extends React.Component {
           <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
-    } else if (importance === "text_warning") {
+    }
+    if (importance === "text_warning") {
       return (
         <Badge style={[styles.badgeContainer, { backgroundColor: "#fbbc05" }]}>
           <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
-    } else if (importance === "text_success") {
+    }
+    if (importance === "text_success") {
       return (
         <Badge success style={styles.badgeContainer}>
           <Text style={styles.badgeText}>{item}</Text>
@@ -3803,24 +3787,12 @@ export default class MoveDetailScreen extends React.Component {
         this.setState({ isStartmove: false });
         break;
       default:
-        return;
     }
   };
 
   renderCompleteMoveModal = () => (
     <View style={{ flex: 1, padding: 24 }}>
-      <Text
-        style={{
-          fontSize: 20,
-          fontWeight: "bold",
-          alignSelf: "flex-start",
-          marginTop: 8,
-          marginBottom: 8,
-          color: "black"
-        }}
-      >
-        Payment
-      </Text>
+      <Text style={styles.modalTitle}>Payment</Text>
       <ScrollView
         style={{
           flexDirection: "column",
@@ -3831,18 +3803,20 @@ export default class MoveDetailScreen extends React.Component {
         {this.state.data &&
           this.state.data.move &&
           this.state.data.move.total_cost && (
-            <Text style={styles.text}>{`$ ${round(parseFloat(
-              this.state.data.move.total_cost || 0
-            ), 2)}`}</Text>
+            <Text style={styles.text}>
+              {`$ ${parseFloat(this.state.data.move.total_cost || 0).toFixed(
+                2
+              )}`}
+            </Text>
           )}
 
         <Text style={styles.title}>Deposit</Text>
         {this.state.data &&
           this.state.data.move &&
           this.state.data.move.balance_due && (
-            <Text style={styles.text}>{`$ ${round(parseFloat(
-              this.state.data.money.desposit || 0
-            ), 2)}`}</Text>
+            <Text style={styles.text}>
+              {`$${parseFloat(this.state.data.money.desposit || 0).toFixed(2)}`}
+            </Text>
           )}
 
         <Text style={styles.title}>Payment Received</Text>
@@ -3851,16 +3825,16 @@ export default class MoveDetailScreen extends React.Component {
             <Input
               placeholder="Enter payment"
               style={styles.textInput}
-              defaultValue={round(parseFloat(
+              defaultValue={parseFloat(
                 this.state.data.money.payment || 0
-              ), 2)}
+              ).toFixed(2)}
               placeholderTextColor="gray"
               onChangeText={text => this.setState({ paymentAmount: text })}
             />
           </Item>
         )}
 
-        {/*Gray line*/}
+        {/* Gray line */}
         <View style={styles.grayLine} />
         <View style={styles.grayLine} />
 
@@ -3868,12 +3842,11 @@ export default class MoveDetailScreen extends React.Component {
         {this.state.data &&
           this.state.data.move &&
           this.state.data.move.balance_due && (
-            <Text style={styles.text}>{`$ 
-            ${round(parseFloat(this.state.data.move.total_cost || 0) -
-              parseFloat(this.state.data.money.desposit || 0) -
-              parseFloat(this.state.paymentAmount || 0), 2)
-            
-            }`}</Text>
+            <Text style={styles.text}>
+              {`$ ${parseFloat(this.state.data.move.total_cost || 0) -
+                parseFloat(this.state.data.money.desposit || 0) -
+                parseFloat(this.state.paymentAmount || 0)}`}
+            </Text>
           )}
 
         <Text style={styles.title}>Received By</Text>
@@ -4023,8 +3996,8 @@ export default class MoveDetailScreen extends React.Component {
   render = () => {
     const { getMoveDetails, updateCostsSelected } = this.props;
     const { data, alert, actionColor, actionIcon, actionName } = this.state;
-    let isComplete = data && data.stage === "Complete" ? true : false;
-    console.log("Data", data);
+    const isComplete = !!(data && data.stage === "Complete");
+
     return (
       <Root>
         <KeyboardAvoidingView
@@ -4084,7 +4057,7 @@ export default class MoveDetailScreen extends React.Component {
                   info={
                     (data.what.cargo_type != "" ? data.what.cargo_type : "") +
                     (data.what.descriptor != ""
-                      ? " | " + data.what.descriptor
+                      ? ` | ${data.what.descriptor}`
                       : "")
                   }
                   move={data.move}
@@ -4108,7 +4081,7 @@ export default class MoveDetailScreen extends React.Component {
                       : "") +
                     (data.where.location_to.length > 0 &&
                     data.where.location_to[0].locale != ""
-                      ? " | " + data.where.location_to[0].locale
+                      ? ` | ${data.where.location_to[0].locale}`
                       : "")
                   }
                   move={data.move}
@@ -4137,8 +4110,8 @@ export default class MoveDetailScreen extends React.Component {
                   title="When"
                   icon="clock-o"
                   info={
-                    data.money.move_cost.minimum_time != ""
-                      ? "Est: " + data.money.move_cost.minimum_time
+                    data.when.details.estimation_time != ""
+                      ? `Est: ${data.when.details.estimation_time}`
                       : ""
                   }
                   move={data.move}
@@ -4156,11 +4129,11 @@ export default class MoveDetailScreen extends React.Component {
                   title="How"
                   icon="truck"
                   info={
-                    (data.how.truck && data.how.truck.description != ""
+                    (data.how.truck.truck.description != ""
                       ? data.how.truck.truck.description
                       : "") +
                     (data.how.truck.user
-                      ? " | " + data.how.truck.user.name
+                      ? ` | ${data.how.truck.user.name}`
                       : "")
                   }
                   move={data.move}
@@ -4175,12 +4148,11 @@ export default class MoveDetailScreen extends React.Component {
 
               {data.money && data.permissions.can_view_money ? (
                 <ExpandableCard
-                  title={"Money"}
+                  title="Money"
                   icon="dollar"
-                  info={
-                    "Balance Due: $" +
-                    round(parseFloat(data.move.balance_due || 0), 2)
-                  }
+                  info={`Balance Due: $${parseFloat(
+                    data.move.balance_due || 0
+                  ).toFixed(2)}`}
                   move={data.move}
                 >
                   <MoneySection
@@ -4200,11 +4172,11 @@ export default class MoveDetailScreen extends React.Component {
                 </ExpandableCard>
               ) : null}
 
-              {/*Empty space to prevent overlap FAB button with the last card*/}
+              {/* Empty space to prevent overlap FAB button with the last card */}
               <View style={{ height: 100 }} />
               <Spinner
                 visible={this.props.move.updating}
-                textContent={"Updating costs..."}
+                textContent="Updating costs..."
                 textStyle={styles.spinnerTextStyle}
               />
               {!this.props.move.isFetching && (
@@ -4233,7 +4205,7 @@ export default class MoveDetailScreen extends React.Component {
 
           {!this.props.move.isFetching &&
           !isComplete &&
-          (actionName == "confirm" ||
+          (actionName === "confirm" ||
             (data.permissions &&
               data.permissions.can_edit_my_moves &&
               data.sub_stage !== "Payment" &&
@@ -4261,7 +4233,7 @@ export default class MoveDetailScreen extends React.Component {
 
 var styles = StyleSheet.create({
   grayLine: {
-    borderBottomColor: "gray",
+    borderBottomColor: "#ccc",
     borderBottomWidth: 1,
     marginTop: 5,
     marginBottom: 5
@@ -4353,6 +4325,14 @@ var styles = StyleSheet.create({
     fontWeight: "100",
     color: "#7a7a7a"
   },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    alignSelf: "flex-start",
+    marginTop: 8,
+    marginBottom: 8,
+    color: "#444"
+  },
   title: {
     fontWeight: "bold",
     color: "#444",
@@ -4387,8 +4367,8 @@ var styles = StyleSheet.create({
     backgroundColor: "#7cbcff",
     borderRadius: 4,
     padding: 12,
-    elevation: 4, //Android Shadow
-    shadowOpacity: 0.3, //IOS Shadow
+    elevation: 4, // Android Shadow
+    shadowOpacity: 0.3, // IOS Shadow
     shadowRadius: 3,
     shadowOffset: {
       height: 0,
@@ -4564,26 +4544,24 @@ var styles = StyleSheet.create({
   }
 });
 
-MoveDetailScreen.navigationOptions = ({ navigation }) => {
-  return {
-    title: `${navigation.getParam("clientName")} . ${getFormattedDate(
-      navigation.getParam("moveTime")
-    )}`,
-    headerTintColor: "#fff",
-    headerStyle: {
-      backgroundColor: navigation.getParam("color")
-    },
-    headerRight: (
-      <View>
-        <Button
-          transparent
-          onPress={() =>
-            navigation.state.params.getMoveDetails(navigation.getParam("id"))
-          }
-        >
-          <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
-        </Button>
-      </View>
-    )
-  };
-};
+MoveDetailScreen.navigationOptions = ({ navigation }) => ({
+  title: `${navigation.getParam("clientName")} . ${getFormattedDate(
+    navigation.getParam("moveTime")
+  )}`,
+  headerTintColor: "#fff",
+  headerStyle: {
+    backgroundColor: navigation.getParam("color")
+  },
+  headerRight: (
+    <View>
+      <Button
+        transparent
+        onPress={() =>
+          navigation.state.params.getMoveDetails(navigation.getParam("id"))
+        }
+      >
+        <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
+      </Button>
+    </View>
+  )
+});

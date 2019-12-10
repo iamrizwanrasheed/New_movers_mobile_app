@@ -59,7 +59,7 @@ exports[`<Discount /> Snapshot render the component 1`] = `
   <Styled(ViewNB)
     style={
       Object {
-        "borderBottomColor": "gray",
+        "borderBottomColor": "#ccc",
         "borderBottomWidth": 1,
         "marginBottom": 5,
         "marginTop": 5,
@@ -93,32 +93,47 @@ exports[`<Discount /> Snapshot render the component 1`] = `
       >
         TYPE
       </Styled(Text)>
-      <Styled(PickerNB)
-        mode="dropdown"
-        onValueChange={[Function]}
-        selectedValue="Percent"
+      <Styled(ViewNB)
         style={
           Object {
-            "backgroundColor": "#ffffff",
+            "backgroundColor": "white",
+            "borderColor": "#ccc",
             "borderRadius": 5,
+            "borderWidth": 1,
             "height": 55,
-            "width": "99%",
+            "overflow": "hidden",
           }
         }
       >
-        <Styled(Item)
-          label="Percent"
-          value="Percent"
-        />
-        <Styled(Item)
-          label="Hourly"
-          value="Hourly"
-        />
-        <Styled(Item)
-          label="Flat"
-          value="Flat"
-        />
-      </Styled(PickerNB)>
+        <Styled(PickerNB)
+          mode="dropdown"
+          onValueChange={[Function]}
+          selectedValue="Percent"
+          style={
+            Object {
+              "backgroundColor": "#ffffff",
+              "borderColor": "#ccc",
+              "borderRadius": 5,
+              "height": 55,
+              "overflow": "hidden",
+              "width": "99%",
+            }
+          }
+        >
+          <Styled(Item)
+            label="Percent"
+            value="Percent"
+          />
+          <Styled(Item)
+            label="Hourly"
+            value="Hourly"
+          />
+          <Styled(Item)
+            label="Flat"
+            value="Flat"
+          />
+        </Styled(PickerNB)>
+      </Styled(ViewNB)>
     </Styled(ViewNB)>
     <Styled(ViewNB)
       style={
@@ -144,8 +159,10 @@ exports[`<Discount /> Snapshot render the component 1`] = `
         style={
           Object {
             "backgroundColor": "#ffffff",
+            "borderColor": "#ccc",
             "borderRadius": 5,
             "height": 55,
+            "overflow": "hidden",
             "width": "99%",
           }
         }
@@ -186,32 +203,47 @@ exports[`<Discount /> Snapshot render the component 1`] = `
       >
         DESCRIPTION
       </Styled(Text)>
-      <Styled(PickerNB)
-        mode="dropdown"
-        onValueChange={[Function]}
-        selectedValue="test"
+      <Styled(ViewNB)
         style={
           Object {
-            "backgroundColor": "#ffffff",
+            "backgroundColor": "white",
+            "borderColor": "#ccc",
             "borderRadius": 5,
+            "borderWidth": 1,
             "height": 55,
-            "width": "99%",
+            "overflow": "hidden",
           }
         }
       >
-        <Styled(Item)
-          label="Cash"
-          value="Cash"
-        />
-        <Styled(Item)
-          label="Mid Month"
-          value="Mid Month"
-        />
-        <Styled(Item)
-          label="Settlement"
-          value="Settlement"
-        />
-      </Styled(PickerNB)>
+        <Styled(PickerNB)
+          mode="dropdown"
+          onValueChange={[Function]}
+          selectedValue="test"
+          style={
+            Object {
+              "backgroundColor": "#ffffff",
+              "borderColor": "#ccc",
+              "borderRadius": 5,
+              "height": 55,
+              "overflow": "hidden",
+              "width": "99%",
+            }
+          }
+        >
+          <Styled(Item)
+            label="Cash"
+            value="Cash"
+          />
+          <Styled(Item)
+            label="Mid Month"
+            value="Mid Month"
+          />
+          <Styled(Item)
+            label="Settlement"
+            value="Settlement"
+          />
+        </Styled(PickerNB)>
+      </Styled(ViewNB)>
     </Styled(ViewNB)>
   </Styled(ViewNB)>
 </Styled(ViewNB)>

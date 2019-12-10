@@ -2,7 +2,16 @@
  * This config is needed, otherwise throws error
  * @jest-environment jsdom
  */
-import { getSymbol, getFormattedDate, zeroPad, getTimeDiff, addTimes, tConv24, getFirstTodayIndex, getCommaSeparatedValues } from "../../src/utils/helperFunction";
+import {
+  getSymbol,
+  getFormattedDate,
+  zeroPad,
+  getTimeDiff,
+  addTimes,
+  tConv24,
+  getFirstTodayIndex,
+  getCommaSeparatedValues
+} from "../../src/utils/helperFunction";
 
 describe("helper functions", () => {
   test("getSymbol", () => {
@@ -35,31 +44,52 @@ describe("helper functions", () => {
 
     timeStart = "10:00";
     timeEnd = "20:30";
-    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 10.5, diffFormatted: '10:30' });
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({
+      diffInDecimal: 10.5,
+      diffFormatted: "10:30"
+    });
 
     timeStart = "10:00";
     timeEnd = "11:30";
-    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 1.5, diffFormatted: '01:30' });
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({
+      diffInDecimal: 1.5,
+      diffFormatted: "01:30"
+    });
 
     timeStart = "14:00";
     timeEnd = "08:00";
-    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: -6, diffFormatted: '-6:00' });
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({
+      diffInDecimal: -6,
+      diffFormatted: "-6:00"
+    });
 
     timeStart = undefined;
     timeEnd = undefined;
-    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 0, diffFormatted: '00:00' });
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({
+      diffInDecimal: 0,
+      diffFormatted: "00:00"
+    });
 
     timeStart = "14:00";
     timeEnd = undefined;
-    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 0, diffFormatted: '00:00' });
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({
+      diffInDecimal: 0,
+      diffFormatted: "00:00"
+    });
 
     timeStart = undefined;
     timeEnd = "14:00";
-    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 0, diffFormatted: '00:00' });
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({
+      diffInDecimal: 0,
+      diffFormatted: "00:00"
+    });
 
     timeStart = "13:00";
     timeEnd = "19:35";
-    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({ diffInDecimal: 6.583333333333333, diffFormatted: '06:35' });
+    expect(getTimeDiff(timeStart, timeEnd)).toStrictEqual({
+      diffInDecimal: 6.583333333333333,
+      diffFormatted: "06:35"
+    });
   });
 
   test("addTimes", () => {
@@ -78,13 +108,21 @@ describe("helper functions", () => {
   });
 
   test("getFirstTodayIndex", () => {
-    expect(getFirstTodayIndex({ move_time: "2019-11-05T00:00:00.000Z" })).toBe(false);
-    expect(getFirstTodayIndex({ move_time: "2019-10-23T00:00:00.000Z" })).toBe(false);
-    expect(getFirstTodayIndex({ move_time: new Date().toISOString() })).toBe(true);
+    expect(getFirstTodayIndex({ move_time: "2019-11-05T00:00:00.000Z" })).toBe(
+      false
+    );
+    expect(getFirstTodayIndex({ move_time: "2019-10-23T00:00:00.000Z" })).toBe(
+      false
+    );
+    expect(getFirstTodayIndex({ move_time: new Date().toISOString() })).toBe(
+      true
+    );
   });
 
   test("getCommaSeparatedValues", () => {
-    expect(getCommaSeparatedValues("Ivan", "Caceres", "123")).toBe("Ivan, Caceres, 123");
+    expect(getCommaSeparatedValues("Ivan", "Caceres", "123")).toBe(
+      "Ivan, Caceres, 123"
+    );
     expect(getCommaSeparatedValues("Ivan", "Caceres")).toBe("Ivan, Caceres");
     expect(getCommaSeparatedValues("Ivan")).toBe("Ivan");
   });

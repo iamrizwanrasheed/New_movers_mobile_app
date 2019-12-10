@@ -1,19 +1,19 @@
-import React from 'react';
+import React from "react";
+import { createDrawerNavigator, createStackNavigator } from "react-navigation";
 import {
-  createDrawerNavigator,
-  createStackNavigator,
-} from 'react-navigation';
-import { createBottomTabNavigator, createMaterialTopTabNavigator } from 'react-navigation-tabs';
-import MovesContainer from '../containers/Moves/MovesContainer';
-import PastMovesContainer from '../containers/Moves/PastMovesContainer';
-import MoveDetailContainer from '../containers/Moves/MoveDetailContainer';
-import StatementContainer from '../containers/Statement/StatementContainer';
-import ChatContainer from '../containers/Moves/ChatContainer';
-import LoginCompanyScreen from '../screens/Auth/LoginCompanyScreen';
-import LoginContainer from '../containers/Auth/LoginContainer';
-import ScheduleContainer from '../containers/Moves/ScheduleContainer';
-import SideBar from '../components/SideBar/SideBar';
+  createBottomTabNavigator,
+  createMaterialTopTabNavigator
+} from "react-navigation-tabs";
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
+import MovesContainer from "../containers/Moves/MovesContainer";
+import PastMovesContainer from "../containers/Moves/PastMovesContainer";
+import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
+import StatementContainer from "../containers/Statement/StatementContainer";
+import ChatContainer from "../containers/Moves/ChatContainer";
+import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
+import LoginContainer from "../containers/Auth/LoginContainer";
+import ScheduleContainer from "../containers/Moves/ScheduleContainer";
+import SideBar from "../components/SideBar/SideBar";
 
 // const PastMovesStack = createStackNavigator(
 //   {
@@ -28,11 +28,11 @@ import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 const UpcomingMovesStack = createStackNavigator(
   {
     UpcomingMoves: { screen: MovesContainer },
-    MoveDetail: { screen: MoveDetailContainer },
+    MoveDetail: { screen: MoveDetailContainer }
   },
   {
-    initialRouteName: 'UpcomingMoves',
-  },
+    initialRouteName: "UpcomingMoves"
+  }
 );
 
 // const MovesStack = createMaterialTopTabNavigator({
@@ -46,98 +46,118 @@ const ScheduleStack = createStackNavigator(
     MoveDetail: { screen: MoveDetailContainer }
   },
   {
-    initialRouteName: 'Schedule',
-  },
+    initialRouteName: "Schedule"
+  }
 );
-
 
 const StatementStack = createStackNavigator(
   {
     Statement: { screen: StatementContainer },
     MoveDetail: { screen: MoveDetailContainer },
-    Chat: { screen: ChatContainer },
+    Chat: { screen: ChatContainer }
   },
   {
-    initialRouteName: 'Statement',
-  },
+    initialRouteName: "Statement"
+  }
 );
 
-
-const HomeStack = createBottomTabNavigator({
-  Moves: {
-    screen: UpcomingMovesStack,
-    navigationOptions: {
-      tabBarIcon: ({ focused, tintColor }) => {
-        const iconName = `truck`;
-        return <FontAwesome name={iconName} size={22} color={tintColor} style={{ top: 1 }} />;
-      },
+const HomeStack = createBottomTabNavigator(
+  {
+    Moves: {
+      screen: UpcomingMovesStack,
+      navigationOptions: {
+        tabBarIcon: ({ focused, tintColor }) => {
+          const iconName = `truck`;
+          return (
+            <FontAwesome
+              name={iconName}
+              size={22}
+              color={tintColor}
+              style={{ top: 1 }}
+            />
+          );
+        }
+      }
     },
+    Schedule: {
+      screen: ScheduleStack,
+      navigationOptions: {
+        tabBarIcon: ({ focused, tintColor }) => {
+          const iconName = `calendar`;
+          return (
+            <FontAwesome
+              name={iconName}
+              size={20}
+              color={tintColor}
+              style={{ top: 1 }}
+            />
+          );
+        }
+      }
+    },
+    Statement: {
+      screen: StatementStack,
+      navigationOptions: {
+        tabBarIcon: ({ focused, tintColor }) => {
+          const iconName = `file-invoice-dollar`;
+          return (
+            <FontAwesome5
+              name={iconName}
+              size={20}
+              color={tintColor}
+              style={{ top: 1 }}
+            />
+          );
+        }
+      }
+    }
   },
-  Schedule: {
-    screen: ScheduleStack,
-    navigationOptions: {
-      tabBarIcon: ({ focused, tintColor }) => {
-        const iconName = `calendar`;
-        return <FontAwesome name={iconName} size={20} color={tintColor} style={{ top: 1 }} />;
-      },
-    },
-  },
-  Statement: {
-    screen: StatementStack,
-    navigationOptions: {
-      tabBarIcon: ({ focused, tintColor }) => {
-        const iconName = `file-invoice-dollar`;
-        return <FontAwesome5 name={iconName} size={20} color={tintColor} style={{ top: 1 }} />;
-      },
-    },
-  }
-},
   {
     tabBarOptions: {
-      activeTintColor: '#4285f4',
-      inActiveTintColor: '#5f6368',
+      activeTintColor: "#4285f4",
+      inActiveTintColor: "#5f6368",
       labelStyle: {
         fontSize: 12,
-        bottom: 7,
-        //fontFamily: 'open-sans',
-        //fontWeight:
+        bottom: 7
+        // fontFamily: 'open-sans',
+        // fontWeight:
       },
       style: {
-        backgroundColor: '#ffffff',
+        backgroundColor: "#ffffff",
         height: 56,
-        borderTopColor: '#ccc',
-      },
+        borderTopColor: "#ccc"
+      }
     }
   }
-)
+);
 
 export const LoginStack = createStackNavigator(
   {
     Login: { screen: LoginContainer },
-    LoginCompany: { screen: LoginCompanyScreen },
+    LoginCompany: { screen: LoginCompanyScreen }
   },
   {
-    initialRouteName: 'LoginCompany',
-  },
+    initialRouteName: "LoginCompany"
+  }
 );
 
 export const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: HomeStack },
-    Login: { screen: LoginStack },
+    Login: { screen: LoginStack }
   },
   {
-    contentComponent: props => <SideBar {...props} />,
-  },
+    contentComponent: props => <SideBar {...props} />
+  }
 );
 
 export const LoggedOutRouter = createStackNavigator(
   {
     LoginStack: { screen: LoginStack },
-    Home: { screen: HomeStack },
+    Home: { screen: HomeStack }
   },
   {
-    headerMode: 'none',
-    initialRouteName: 'LoginStack',
-  },
+    headerMode: "none",
+    initialRouteName: "LoginStack"
+  }
 );

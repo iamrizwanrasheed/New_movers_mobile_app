@@ -42,8 +42,8 @@ import {
   SET_FERRY_AMOUNT_SUCCESS,
   SET_DEPOSIT_AMOUNT_SUCCESS,
   SET_GST_TAX_CHECKED_SUCCESS,
-  SET_PST_TAX_CHECKED_SUCCESS,
-} from '../constants/ActionType';
+  SET_PST_TAX_CHECKED_SUCCESS
+} from "../constants/ActionType";
 
 const initialState = {
   data: [],
@@ -55,55 +55,55 @@ const initialState = {
   costHourlyStopResult: null,
   costHourlyTotalResult: null,
   costHourlyBreakResult: null,
-  payment: null,
+  payment: null
 };
 
 export default function moveDetailsReducer(state = initialState, action) {
   let data;
-  if (action.item == 'MOVEDETAIL') {
+  if (action.item === "MOVEDETAIL") {
     switch (action.type) {
       case FETCHING_DATA:
         return {
           ...state,
           data: [],
-          isFetching: true,
+          isFetching: true
         };
       case FETCHING_DATA_SUCCESS:
         return {
           ...state,
           data: action.data,
           isFetching: false,
-          error: null,
+          error: null
         };
       case FETCHING_DATA_ERROR:
         return {
           ...state,
           error: action.error,
-          isFetching: false,
+          isFetching: false
         };
       case FETCHING_DATA_FAILURE:
         return {
           ...state,
-          error: 'Server Error',
-          isFetching: false,
+          error: "Server Error",
+          isFetching: false
         };
       case UPDATING_DATA:
         return {
           ...state,
-          updating: true,
+          updating: true
         };
 
       case UPDATING_DATA_FAILURE:
         return {
           ...state,
-          error: 'Server Error',
-          updating: false,
+          error: "Server Error",
+          updating: false
         };
       case UPDATING_DATA_ERROR:
         return {
           ...state,
           error: action.error,
-          updating: false,
+          updating: false
         };
 
       case SET_CONFIRM_DATA_SUCCESS:
@@ -116,7 +116,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_COST_HOURLY_START_DATA_SUCCESS:
@@ -131,22 +131,22 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.move_cost,
               start: action.timeStart,
               hours: action.hours,
-              move_cost: action.newMoveCost,
+              move_cost: action.newMoveCost
             },
             discount: {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost,
+              discount3: action.newDiscount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost,
+              fuel_cost: action.newFuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.newInsuranceCost,
-            },
+              insurance_cost: action.newInsuranceCost
+            }
           },
           move: {
             ...state.data.move,
@@ -154,12 +154,12 @@ export default function moveDetailsReducer(state = initialState, action) {
             balance_due: action.newBalanceDue,
             gst_hst: action.hstTax,
             pst: action.pstTax
-          },
+          }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_COST_HOURLY_BREAK_DATA_SUCCESS:
@@ -171,22 +171,22 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.move_cost,
               move_cost: action.newMoveCost,
               hours: action.hours,
-              breaks: action.timeBreak,
+              breaks: action.timeBreak
             },
             discount: {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost,
+              discount3: action.newDiscount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost,
+              fuel_cost: action.newFuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.newInsuranceCost,
-            },
+              insurance_cost: action.newInsuranceCost
+            }
           },
           move: {
             ...state.data.move,
@@ -194,12 +194,12 @@ export default function moveDetailsReducer(state = initialState, action) {
             balance_due: action.newBalanceDue,
             gst_hst: action.hstTax,
             pst: action.pstTax
-          },
+          }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_COST_HOURLY_TRAVEL_DATA_SUCCESS:
@@ -211,22 +211,22 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.move_cost,
               move_cost: action.newMoveCost,
               hours: action.hours,
-              travel: action.timeTravel,
+              travel: action.timeTravel
             },
             discount: {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost,
+              discount3: action.newDiscount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost,
+              fuel_cost: action.newFuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.newInsuranceCost,
-            },
+              insurance_cost: action.newInsuranceCost
+            }
           },
           move: {
             ...state.data.move,
@@ -234,12 +234,12 @@ export default function moveDetailsReducer(state = initialState, action) {
             balance_due: action.newBalanceDue,
             gst_hst: action.hstTax,
             pst: action.pstTax
-          },
+          }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_COST_HOURLY_STOP_DATA_SUCCESS:
@@ -254,22 +254,22 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.move_cost,
               stop: action.timeStop,
               hours: action.hours,
-              move_cost: action.newMoveCost,
+              move_cost: action.newMoveCost
             },
             discount: {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost,
+              discount3: action.newDiscount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.newFuelCost,
+              fuel_cost: action.newFuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.newInsuranceCost,
-            },
+              insurance_cost: action.newInsuranceCost
+            }
           },
           move: {
             ...state.data.move,
@@ -277,12 +277,12 @@ export default function moveDetailsReducer(state = initialState, action) {
             balance_due: action.newBalanceDue,
             gst_hst: action.hstTax,
             pst: action.pstTax
-          },
+          }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_MOVE_COST_TYPE_SUCCESS:
@@ -300,16 +300,16 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
@@ -322,7 +322,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_MOVE_HOURLY_RATE_SUCCESS:
@@ -339,16 +339,16 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
@@ -361,7 +361,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DISCOUNT_TYPE1_SUCCESS:
@@ -371,36 +371,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount_type: action.discountType,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DISCOUNT_AMOUNT1_SUCCESS:
@@ -410,36 +410,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               amount: action.discountAmount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DISCOUNT_NOTES1_SUCCESS:
@@ -456,7 +456,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DISCOUNT_TYPE2_SUCCESS:
@@ -466,36 +466,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount_type2: action.discountType,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DISCOUNT_AMOUNT2_SUCCESS:
@@ -505,36 +505,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               amount2: action.discountAmount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DISCOUNT_NOTES2_SUCCESS:
@@ -551,9 +551,8 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
-
 
       case SET_DISCOUNT_TYPE3_SUCCESS:
         data = {
@@ -562,36 +561,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount_type3: action.discountType,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DISCOUNT_AMOUNT3_SUCCESS:
@@ -601,36 +600,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               amount3: action.discountAmount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DISCOUNT_NOTES3_SUCCESS:
@@ -647,7 +646,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_FUEL_TYPE_SUCCESS:
@@ -657,36 +656,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
               fuel_type: action.fuelType,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_FUEL_AMOUNT_SUCCESS:
@@ -696,36 +695,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
               amount: action.fuelAmount,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_FUEL_KILOMETERS_SUCCESS:
@@ -735,36 +734,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
               kilometers: action.fuelKilometers,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_INSURANCE_TYPE_SUCCESS:
@@ -774,36 +773,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
               insurance_type: action.insuranceType,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_INSURANCE_AMOUNT_SUCCESS:
@@ -813,36 +812,36 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
               amount: action.insuranceAmount,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_INSURANCE_VALUATION_SUCCESS:
@@ -852,38 +851,37 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             move_cost: {
               ...state.data.money.move_cost,
-              move_cost: action.moveCost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost,
+              discount3: action.discount3Cost
             },
             fuel: {
               ...state.data.money.fuel,
-              fuel_cost: action.fuelCost,
+              fuel_cost: action.fuelCost
             },
             insurance: {
               ...state.data.money.insurance,
               valuation: action.insuranceValuation,
-              insurance_cost: action.insuranceCost,
-            },
+              insurance_cost: action.insuranceCost
+            }
           },
           move: {
             ...state.data.move,
             total_cost: action.totalCostWithTaxes,
             balance_due: action.balanceDue,
             gst_hst: action.hstTax,
-            pst: action.pstTax,
+            pst: action.pstTax
           }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
-
 
       case SET_COSTS_SELECTED_SUCCESS:
         data = {
@@ -910,15 +908,15 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             packing_supplies: {
               ...state.data.money.packing_supplies,
-              total_packing: action.packingCost,
+              total_packing: action.packingCost
             },
             other_cost: {
               ...state.data.money.other_cost,
-              other_cost: action.otherCost,
+              other_cost: action.otherCost
             },
             surcharge: {
               ...state.data.money.surcharge,
-              surcharge: action.surchargeCost,
+              surcharge: action.surchargeCost
             },
             tip: {
               ...state.data.money.tip,
@@ -928,11 +926,11 @@ export default function moveDetailsReducer(state = initialState, action) {
             ferries: {
               ...state.data.money.ferries,
               amount: action.ferriesAmount,
-              ferry_cost: action.ferriesAmount,
+              ferry_cost: action.ferriesAmount
             },
             settlement: {
               ...state.data.money.settlement,
-              amount: action.settlementAmount,
+              amount: action.settlementAmount
             },
             fuel: {
               ...state.data.money.fuel,
@@ -946,7 +944,7 @@ export default function moveDetailsReducer(state = initialState, action) {
               amount: action.insuranceAmount,
               insurance_type: action.insuranceType,
               valuation: action.insuranceValuation,
-              insurance_cost: action.insuranceCost,
+              insurance_cost: action.insuranceCost
             },
             discount: {
               ...state.data.money.discount,
@@ -958,15 +956,15 @@ export default function moveDetailsReducer(state = initialState, action) {
               discount2: action.discount2Cost,
               discount_type3: action.discount3Type,
               amount3: action.discount3Amount,
-              discount3: action.discount3Cost,
-            },
-          },
+              discount3: action.discount3Cost
+            }
+          }
         };
 
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_PACKING_AMOUNT_DATA_SUCCESS:
@@ -976,8 +974,8 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             packing_supplies: {
               ...state.data.money.packing_supplies,
-              total_packing: action.newPackingCost,
-            },
+              total_packing: action.newPackingCost
+            }
           },
           move: {
             ...state.data.move,
@@ -990,7 +988,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_OTHER_COST_AMOUNT_DATA_SUCCESS:
@@ -1000,8 +998,8 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             other_cost: {
               ...state.data.money.other_cost,
-              other_cost: action.newOtherCost,
-            },
+              other_cost: action.newOtherCost
+            }
           },
           move: {
             ...state.data.move,
@@ -1014,7 +1012,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_SURCHARGE_AMOUNT_DATA_SUCCESS:
@@ -1024,8 +1022,8 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             surcharge: {
               ...state.data.money.surcharge,
-              surcharge: action.newSurchargeCost,
-            },
+              surcharge: action.newSurchargeCost
+            }
           },
           move: {
             ...state.data.move,
@@ -1038,7 +1036,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_FERRY_AMOUNT_SUCCESS:
@@ -1050,7 +1048,7 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.ferries,
               amount: action.ferryAmount,
               ferry_cost: action.ferryAmount
-            },
+            }
           },
           move: {
             ...state.data.move,
@@ -1063,7 +1061,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_TIP_AMOUNT_DATA_SUCCESS:
@@ -1075,7 +1073,7 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.tip,
               tip_cost: action.tipAmount,
               amount: action.tipAmount
-            },
+            }
           },
           move: {
             ...state.data.move,
@@ -1088,7 +1086,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_SETTLEMENT_AMOUNT_DATA_SUCCESS:
@@ -1099,7 +1097,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             settlement: {
               ...state.data.money.settlement,
               amount: action.settlementAmount
-            },
+            }
           },
           move: {
             ...state.data.move,
@@ -1112,13 +1110,13 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_PAYMENT_TYPE_DATA_SUCCESS:
         return {
           ...state,
-          updating: false,
+          updating: false
         };
 
       case SET_PAYMENT_AMOUNT_DATA_SUCCESS:
@@ -1130,7 +1128,7 @@ export default function moveDetailsReducer(state = initialState, action) {
           },
           money: {
             ...state.data.money,
-            payment: action.newPayment,
+            payment: action.newPayment
           },
           payment: {
             ...state.data.payment,
@@ -1141,7 +1139,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_DEPOSIT_AMOUNT_SUCCESS:
@@ -1154,12 +1152,12 @@ export default function moveDetailsReducer(state = initialState, action) {
           money: {
             ...state.data.money,
             desposit: action.depositAmount
-          },
+          }
         };
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_GST_TAX_CHECKED_SUCCESS:
@@ -1177,7 +1175,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_PST_TAX_CHECKED_SUCCESS:
@@ -1195,7 +1193,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         return {
           ...state,
           data,
-          updating: false,
+          updating: false
         };
 
       case SET_COMPLETE_STAGE_DATA_SUCCESS:
@@ -1203,11 +1201,11 @@ export default function moveDetailsReducer(state = initialState, action) {
           ...state.data,
           stage: action.response.stage,
           sub_stage: action.response.sub_stage,
-          color: action.response.color,
+          color: action.response.color
         };
         return {
           ...state,
-          data,
+          data
         };
 
       case SET_SEND_INVOICE_DATA_SUCCESS:
@@ -1216,16 +1214,16 @@ export default function moveDetailsReducer(state = initialState, action) {
           stage: action.response.stage,
           sub_stage: action.response.sub_stage,
           color: action.response.color
-        }
+        };
         return {
           ...state,
-          data,
-        }
+          data
+        };
 
       case GET_PAYMENT_STATE_DATA_SUCCESS:
         return {
           ...state,
-          payment: action.data,
+          payment: action.data
         };
       default:
         return state;
@@ -1233,4 +1231,4 @@ export default function moveDetailsReducer(state = initialState, action) {
   } else {
     return state;
   }
-};
+}

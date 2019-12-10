@@ -4,15 +4,15 @@
  */
 import React from "react";
 import toJson from "enzyme-to-json";
-import Insurance from "../../../src/components/Money/Insurance";
 import { shallow } from "enzyme";
+import Insurance from "../../../src/components/Money/Insurance";
 
 describe("<Insurance />", () => {
   let data;
   beforeAll(() => {
     data = {
       isComplete: true,
-      permissions: ['can_edit_my_moves'],
+      permissions: ["can_edit_my_moves"],
       money: {
         insurance: {
           notes: "test",
@@ -23,7 +23,13 @@ describe("<Insurance />", () => {
   });
   describe("Snapshot", () => {
     test("render the component", () => {
-      const wrapper = shallow(<Insurance isComplete={data.isComplete} permissions={data.permissions} money={data.money} />);
+      const wrapper = shallow(
+        <Insurance
+          isComplete={data.isComplete}
+          permissions={data.permissions}
+          money={data.money}
+        />
+      );
       expect(toJson(wrapper)).toMatchSnapshot();
     });
   });

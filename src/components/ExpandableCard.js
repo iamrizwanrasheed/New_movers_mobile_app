@@ -16,31 +16,33 @@ export default class ExpandableCard extends React.Component {
   }
 
   componentWillReceiveProps(nextProps) {
-    if (nextProps.info != this.props.info) {
+    if (nextProps.info !== this.props.info) {
       this.setState({
         info: nextProps.info
       });
     }
 
     if (
-      (nextProps.move.packing_selected != this.props.move.packing_selected ||
+      (nextProps.move.packing_selected !== this.props.move.packing_selected ||
         nextProps.move.other_cost_selected !=
           this.props.move.other_cost_selected ||
-        nextProps.move.surchage_selected != this.props.move.surchage_selected ||
-        nextProps.move.tip_selected != this.props.move.tip_selected ||
+        nextProps.move.surchage_selected !==
+          this.props.move.surchage_selected ||
+        nextProps.move.tip_selected !== this.props.move.tip_selected ||
         nextProps.move.fuel_cost_selected !=
           this.props.move.fuel_cost_selected ||
-        nextProps.move.ferries_selected != this.props.move.ferries_selected ||
+        nextProps.move.ferries_selected !== this.props.move.ferries_selected ||
         nextProps.move.settlement_selected !=
           this.props.move.settlement_selected ||
         nextProps.move.insurance_selected !=
           this.props.move.insurance_selected ||
-        nextProps.move.discount_selected != this.props.move.discount_selected ||
+        nextProps.move.discount_selected !==
+          this.props.move.discount_selected ||
         nextProps.move.discount2_selected !=
           this.props.move.discount2_selected ||
         nextProps.move.discount3_selected !=
           this.props.move.discount3_selected) &&
-      nextProps.title == "Money"
+      nextProps.title === "Money"
     ) {
       this.toggle();
     }
@@ -126,7 +128,7 @@ export default class ExpandableCard extends React.Component {
         <View style={styles.alertContainer} onPress={this.toggle.bind(this)}>
           {React.Children.map(this.props.children, (child, i) => {
             // Ignore the second child
-            if (i == 0) return;
+            if (i === 0) return;
             return child;
           })}
           <Text style={{ flex: 1 }} />
@@ -149,7 +151,7 @@ var styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: "#fff",
     borderColor: "#ccc",
-    //borderWidth: StyleSheet.hairlineWidth,
+    // borderWidth: StyleSheet.hairlineWidth,
     borderWidth: 1,
     height: "100%",
     marginLeft: 0,
@@ -182,7 +184,7 @@ var styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center"
-    //paddingBottom: 8,
+    // paddingBottom: 8,
   },
   alertContainer: {
     flexDirection: "row-reverse",

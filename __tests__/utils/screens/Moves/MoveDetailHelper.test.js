@@ -103,14 +103,14 @@ describe("MOVE COST CALCULATION", () => {
 
 describe("DISCOUNTS CALCULATION", () => {
   test("Flat discount", () => {
-    var data = {
+    const data = {
       discountSelected: true,
       discountAmount: 100,
       discountType: "Flat",
       moveCost: 100,
       totalHours: 10
     };
-    var expected = 100;
+    const expected = 100;
     expect(
       calculateDiscount(
         data.discountSelected,
@@ -123,14 +123,14 @@ describe("DISCOUNTS CALCULATION", () => {
   });
 
   test("Hourly discount", () => {
-    var data = {
+    const data = {
       discountSelected: true,
       discountAmount: 100,
       discountType: "Hourly",
       moveCost: 100,
       totalHours: 10
     };
-    var expected = 1000;
+    const expected = 1000;
     expect(
       calculateDiscount(
         data.discountSelected,
@@ -143,14 +143,14 @@ describe("DISCOUNTS CALCULATION", () => {
   });
 
   test("Percent discount", () => {
-    var data = {
+    const data = {
       discountSelected: true,
       discountAmount: 100,
       discountType: "Percent",
       moveCost: 100,
       totalHours: 10
     };
-    var expected = 100;
+    const expected = 100;
     expect(
       calculateDiscount(
         data.discountSelected,
@@ -163,14 +163,14 @@ describe("DISCOUNTS CALCULATION", () => {
   });
 
   test("Discount not selected", () => {
-    var data = {
+    const data = {
       discountSelected: false,
       discountAmount: 100,
       discountType: "Percent",
       moveCost: 100,
       totalHours: 10
     };
-    var expected = 0;
+    const expected = 0;
     expect(
       calculateDiscount(
         data.discountSelected,
@@ -185,14 +185,14 @@ describe("DISCOUNTS CALCULATION", () => {
 
 describe("FUEL COST CALCULATION", () => {
   test("Fixed", () => {
-    var data = {
+    const data = {
       fuelSelected: true,
       fuelAmount: 100,
       fuelType: "Fixed",
       moveCost: 100,
       kilometers: 10
     };
-    var expected = 100;
+    const expected = 100;
     expect(
       calculateFuelCost(
         data.fuelSelected,
@@ -205,14 +205,14 @@ describe("FUEL COST CALCULATION", () => {
   });
 
   test("$/Km", () => {
-    var data = {
+    const data = {
       fuelSelected: true,
       fuelAmount: 100,
       fuelType: "$/Km",
       moveCost: 100,
       kilometers: 10
     };
-    var expected = 1000;
+    const expected = 1000;
     expect(
       calculateFuelCost(
         data.fuelSelected,
@@ -225,14 +225,14 @@ describe("FUEL COST CALCULATION", () => {
   });
 
   test("% of Move Cost", () => {
-    var data = {
+    const data = {
       fuelSelected: true,
       fuelAmount: 100,
       fuelType: "% of Move Cost",
       moveCost: 100,
       kilometers: 10
     };
-    var expected = 100;
+    const expected = 100;
     expect(
       calculateFuelCost(
         data.fuelSelected,
@@ -245,14 +245,14 @@ describe("FUEL COST CALCULATION", () => {
   });
 
   test("Fuel not selected", () => {
-    var data = {
+    const data = {
       fuelSelected: false,
       fuelAmount: 100,
       fuelType: "% of Move Cost",
       moveCost: 100,
       kilometers: 10
     };
-    var expected = 0;
+    const expected = 0;
     expect(
       calculateFuelCost(
         data.fuelSelected,
@@ -267,14 +267,14 @@ describe("FUEL COST CALCULATION", () => {
 
 describe("INSURANCE CALCULATION", () => {
   test("Fixed", () => {
-    var data = {
+    const data = {
       fuelSelected: true,
       fuelAmount: 100,
       fuelType: "Fixed",
       moveCost: 100,
       kilometers: 10
     };
-    var expected = 100;
+    const expected = 100;
     expect(
       calculateFuelCost(
         data.fuelSelected,
@@ -287,14 +287,14 @@ describe("INSURANCE CALCULATION", () => {
   });
 
   test("$/Km", () => {
-    var data = {
+    const data = {
       fuelSelected: true,
       fuelAmount: 100,
       fuelType: "$/Km",
       moveCost: 100,
       kilometers: 10
     };
-    var expected = 1000;
+    const expected = 1000;
     expect(
       calculateFuelCost(
         data.fuelSelected,
@@ -307,14 +307,14 @@ describe("INSURANCE CALCULATION", () => {
   });
 
   test("% of Move Cost", () => {
-    var data = {
+    const data = {
       fuelSelected: true,
       fuelAmount: 100,
       fuelType: "% of Move Cost",
       moveCost: 100,
       kilometers: 10
     };
-    var expected = 100;
+    const expected = 100;
     expect(
       calculateFuelCost(
         data.fuelSelected,
@@ -327,14 +327,14 @@ describe("INSURANCE CALCULATION", () => {
   });
 
   test("Insurance not selected", () => {
-    var data = {
+    const data = {
       fuelSelected: false,
       fuelAmount: 100,
       fuelType: "% of Move Cost",
       moveCost: 100,
       kilometers: 10
     };
-    var expected = 0;
+    const expected = 0;
     expect(
       calculateFuelCost(
         data.fuelSelected,
@@ -349,7 +349,7 @@ describe("INSURANCE CALCULATION", () => {
 
 describe("TAXES CALCULATION", () => {
   test("pstChecked", () => {
-    var data = {
+    const data = {
       pstChecked: true,
       gstHstChecked: true,
       taxes: [
@@ -368,7 +368,7 @@ describe("TAXES CALCULATION", () => {
       totalPacking: 150,
       totalCost: 500
     };
-    var result = calculateTaxes(
+    const result = calculateTaxes(
       data.pstChecked,
       data.gstHstChecked,
       data.taxes,
@@ -376,13 +376,13 @@ describe("TAXES CALCULATION", () => {
       data.totalPacking,
       data.totalCost
     );
-    expect(result["taxCost"]).toBe(40);
-    expect(result["hstTax"]).toBe(25);
-    expect(result["pstTax"]).toBe(15);
+    expect(result.taxCost).toBe(40);
+    expect(result.hstTax).toBe(25);
+    expect(result.pstTax).toBe(15);
   });
 
   test("pstNotChecked", () => {
-    var data = {
+    const data = {
       pstChecked: false,
       gstHstChecked: true,
       taxes: [
@@ -401,7 +401,7 @@ describe("TAXES CALCULATION", () => {
       totalPacking: 150,
       totalCost: 500
     };
-    var result = calculateTaxes(
+    const result = calculateTaxes(
       data.pstChecked,
       data.gstHstChecked,
       data.taxes,
@@ -409,13 +409,13 @@ describe("TAXES CALCULATION", () => {
       data.totalPacking,
       data.totalCost
     );
-    expect(result["taxCost"]).toBe(25);
-    expect(result["hstTax"]).toBe(25);
-    expect(result["pstTax"]).toBe(0);
+    expect(result.taxCost).toBe(25);
+    expect(result.hstTax).toBe(25);
+    expect(result.pstTax).toBe(0);
   });
 
   test("gstHstpstNotChecked", () => {
-    var data = {
+    const data = {
       pstChecked: false,
       gstHstChecked: false,
       taxes: [
@@ -482,5 +482,5 @@ describe("TAXES CALCULATION", () => {
 });
 
 describe("TOTAL COST CALCULATION", () => {
-  test('Empty test', () => {})
+  test("Empty test", () => {});
 });

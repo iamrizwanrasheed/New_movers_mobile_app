@@ -4,15 +4,15 @@
  */
 import React from "react";
 import toJson from "enzyme-to-json";
-import Fuel from "../../../src/components/Money/Fuel";
 import { shallow } from "enzyme";
+import Fuel from "../../../src/components/Money/Fuel";
 
 describe("<Fuel />", () => {
   let data;
   beforeAll(() => {
     data = {
       isComplete: false,
-      permissions: ['can_edit_my_moves'],
+      permissions: ["can_edit_my_moves"],
       money: {
         fuel: {
           fuel_type: "0",
@@ -25,7 +25,13 @@ describe("<Fuel />", () => {
 
   describe("Snapshot", () => {
     test("render the component", () => {
-      const wrapper = shallow(<Fuel isComplete={data.isComplete} money={data.money} permissions={data.permissions} />);
+      const wrapper = shallow(
+        <Fuel
+          isComplete={data.isComplete}
+          money={data.money}
+          permissions={data.permissions}
+        />
+      );
       expect(toJson(wrapper)).toMatchSnapshot();
     });
   });

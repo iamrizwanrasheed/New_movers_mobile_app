@@ -1,16 +1,16 @@
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import { statementAction } from '../../actions/Statement/statementAction';
-import StatementScreen from '../../screens/Statement/StatementScreen';
+import { connect } from "react-redux";
+import { bindActionCreators } from "redux";
+import { statementAction } from "../../actions/Statement/statementAction";
+import StatementScreen from "../../screens/Statement/StatementScreen";
 
 const mapStateToProps = state => ({ statement: state.statement });
 const mapDispatchToProps = dispatch => ({
-  fetchStatement: bindActionCreators(statementAction, dispatch),
+  fetchStatement: bindActionCreators(statementAction, dispatch)
 });
 
 const StatementContainer = connect(
   mapStateToProps,
-  mapDispatchToProps,
+  mapDispatchToProps
 )(StatementScreen);
 
 export default StatementContainer;

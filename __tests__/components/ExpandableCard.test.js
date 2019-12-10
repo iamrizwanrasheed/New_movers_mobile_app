@@ -4,8 +4,8 @@
  */
 import React from "react";
 import toJson from "enzyme-to-json";
+import { shallow } from "enzyme";
 import ExpandableCard from "../../src/components/ExpandableCard";
-import { shallow, mount } from "enzyme";
 
 describe("<ExpandableCard />", () => {
   describe("Snapshot", () => {

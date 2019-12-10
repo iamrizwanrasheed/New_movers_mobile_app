@@ -57,7 +57,7 @@ exports[`<Fuel /> Snapshot render the component 1`] = `
   <Styled(ViewNB)
     style={
       Object {
-        "borderBottomColor": "gray",
+        "borderBottomColor": "#ccc",
         "borderBottomWidth": 1,
         "marginBottom": 5,
         "marginTop": 5,
@@ -91,32 +91,45 @@ exports[`<Fuel /> Snapshot render the component 1`] = `
       >
         TYPE
       </Styled(Text)>
-      <Styled(PickerNB)
-        mode="dropdown"
-        onValueChange={[Function]}
-        selectedValue="0"
+      <Styled(ViewNB)
         style={
           Object {
-            "backgroundColor": "#ffffff",
+            "backgroundColor": "white",
+            "borderColor": "#ccc",
             "borderRadius": 5,
+            "borderWidth": 1,
             "height": 55,
-            "width": "99%",
+            "overflow": "hidden",
           }
         }
       >
-        <Styled(Item)
-          label="Fixed"
-          value="Fixed"
-        />
-        <Styled(Item)
-          label="$/Km"
-          value="$/Km"
-        />
-        <Styled(Item)
-          label="% of Move Cost"
-          value="% of Move Cost"
-        />
-      </Styled(PickerNB)>
+        <Styled(PickerNB)
+          mode="dropdown"
+          onValueChange={[Function]}
+          selectedValue="0"
+          style={
+            Object {
+              "backgroundColor": "#ffffff",
+              "borderRadius": 5,
+              "height": 55,
+              "width": "99%",
+            }
+          }
+        >
+          <Styled(Item)
+            label="Fixed"
+            value="Fixed"
+          />
+          <Styled(Item)
+            label="$/Km"
+            value="$/Km"
+          />
+          <Styled(Item)
+            label="% of Move Cost"
+            value="% of Move Cost"
+          />
+        </Styled(PickerNB)>
+      </Styled(ViewNB)>
     </Styled(ViewNB)>
     <Styled(ViewNB)
       style={

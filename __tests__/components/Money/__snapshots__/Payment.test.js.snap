@@ -37,7 +37,7 @@ exports[`<Payment /> Snapshot render the component 1`] = `
   <Styled(ViewNB)
     style={
       Object {
-        "borderBottomColor": "gray",
+        "borderBottomColor": "#ccc",
         "borderBottomWidth": 1,
         "marginBottom": 5,
         "marginTop": 5,

@@ -1,16 +1,13 @@
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import {
-  View,
-  Dimensions,
-} from 'react-native';
-import moment from 'moment';
+import React, { Component } from "react";
+import PropTypes from "prop-types";
+import { View, Dimensions } from "react-native";
+import moment from "moment";
 
-import Event from '../Event/Event';
+import Event from "../Event/Event";
 
-import styles, { CONTENT_OFFSET } from './Events.styles';
+import styles, { CONTENT_OFFSET } from "./Events.styles";
 
-const { width: screenWidth } = Dimensions.get('window');
+const { width: screenWidth } = Dimensions.get("window");
 const TIME_LABELS_COUNT = 48;
 const MINUTES_IN_HOUR = 60;
 const MINUTES_IN_DAY = MINUTES_IN_HOUR * 24;
@@ -20,7 +17,7 @@ const TIME_LABEL_WIDTH = 20;
 const EVENTS_CONTAINER_WIDTH = screenWidth - TIME_LABEL_WIDTH - 35;
 
 class Events extends Component {
-  onEventPress = (event) => {
+  onEventPress = event => {
     const { onEventPress } = this.props;
     if (onEventPress) {
       onEventPress(event);
@@ -37,24 +34,26 @@ class Events extends Component {
       initial = 1;
       initial -= moment().isoWeekday();
     }
-    for (let i = initial; i < (numberOfDays + initial); i += 1) {
+    for (let i = initial; i < numberOfDays + initial; i += 1) {
       // current date in numberOfDays, calculated from selected date
-      const currenDate = moment(selectedDate).add(i, 'd');
+      const currenDate = moment(selectedDate).add(i, "d");
 
       // filter events that have startDate/endDate in current date
-      let filteredEvents = events.filter((item) => {
-        return currenDate.isSame(item.startDate, 'day') || currenDate.isSame(item.endDate, 'day');
-      });
+      let filteredEvents = events.filter(
+        item =>
+          currenDate.isSame(item.startDate, "day") ||
+          currenDate.isSame(item.endDate, "day")
+      );
 
-      filteredEvents = filteredEvents.map((item) => {
+      filteredEvents = filteredEvents.map(item => {
         let { startDate } = item;
         // if endDate is in next day, set starDate to begin time of current date (00:00)
-        if (!currenDate.isSame(startDate, 'day')) {
-          startDate = currenDate.startOf('day').toDate();
+        if (!currenDate.isSame(startDate, "day")) {
+          startDate = currenDate.startOf("day").toDate();
         }
         return {
           ...item,
-          startDate,
+          startDate
         };
       });
       total.push(filteredEvents);
@@ -62,29 +61,28 @@ class Events extends Component {
     return total;
   };
 
-  getStyleForEvent = (item) => {
+  getStyleForEvent = item => {
     const startHours = moment(item.startDate).hours();
     const startMinutes = moment(item.startDate).minutes();
-    const totalStartMinutes = (startHours * MINUTES_IN_HOUR) + startMinutes;
-    const topOffset = (totalStartMinutes * CONTENT_HEIGHT) / MINUTES_IN_DAY - 560;
-    const height = (moment(item.endDate).diff(item.startDate, 'minutes') * CONTENT_HEIGHT) / MINUTES_IN_DAY;
+    const totalStartMinutes = startHours * MINUTES_IN_HOUR + startMinutes;
+    const topOffset =
+      (totalStartMinutes * CONTENT_HEIGHT) / MINUTES_IN_DAY - 560;
+    const height =
+      (moment(item.endDate).diff(item.startDate, "minutes") * CONTENT_HEIGHT) /
+      MINUTES_IN_DAY;
     const width = this.getEventItemWidth();
-
-    console.log("TOP OFFSET", topOffset)
-    console.log("jheight", height)
-    console.log("width", width)
 
     return {
       top: topOffset + CONTENT_OFFSET,
       left: 0,
       height,
-      width,
+      width
     };
   };
 
-  getEventsWithPosition = (totalEvents) => {
+  getEventsWithPosition = totalEvents => {
     const itemWidth = this.getEventItemWidth();
-    return totalEvents.map((events) => {
+    return totalEvents.map(events => {
       // get position and width for each event
       const eventsWithStyle = events.reduce((eventsAcc, event, i) => {
         let numberOfDuplicate = 1;
@@ -95,18 +93,19 @@ class Events extends Component {
           const previousEvent = eventsAcc[j];
           // if left and top of previous event collides with current item,
           // move current item to the right and update new width for both
-          const foundDuplicate = previousEvent.style.left === style.left
-          && previousEvent.style.top + previousEvent.style.height >= style.top;
+          const foundDuplicate =
+            previousEvent.style.left === style.left &&
+            previousEvent.style.top + previousEvent.style.height >= style.top;
           if (foundDuplicate) {
             numberOfDuplicate += 1;
-            style.left = 5 + (itemWidth / numberOfDuplicate);
+            style.left = 5 + itemWidth / numberOfDuplicate;
             style.width = itemWidth / numberOfDuplicate;
             previousEvent.style.width = itemWidth / numberOfDuplicate;
           }
         }
         eventsAcc.push({
           data: event,
-          style,
+          style
         });
         return eventsAcc;
       }, []);
@@ -119,24 +118,21 @@ class Events extends Component {
     return EVENTS_CONTAINER_WIDTH / numberOfDays;
   };
 
-  sortEventByDates = (events) => {
-    const sortedEvents = events.slice(0)
-      .sort((a, b) => {
-        return moment(a.startDate)
-          .diff(b.startDate, 'minutes');
-      });
+  sortEventByDates = events => {
+    const sortedEvents = events
+      .slice(0)
+      .sort((a, b) => moment(a.startDate).diff(b.startDate, "minutes"));
     return sortedEvents;
   };
 
   render() {
-    const {
-      events,
-      numberOfDays,
-      selectedDate,
-      times,
-    } = this.props;
+    const { events, numberOfDays, selectedDate, times } = this.props;
     const sortedEvents = this.sortEventByDates(events);
-    let totalEvents = this.getEventsByNumberOfDays(numberOfDays, sortedEvents, selectedDate);
+    let totalEvents = this.getEventsByNumberOfDays(
+      numberOfDays,
+      sortedEvents,
+      selectedDate
+    );
     totalEvents = this.getEventsWithPosition(totalEvents);
     return (
       <View style={styles.container}>
@@ -147,10 +143,7 @@ class Events extends Component {
         ))}
         <View style={styles.events}>
           {totalEvents.map((eventsInSection, sectionIndex) => (
-            <View
-              key={sectionIndex}
-              style={styles.event}
-            >
+            <View key={sectionIndex} style={styles.event}>
               {eventsInSection.map(item => (
                 <Event
                   key={item.data.id}
@@ -172,12 +165,12 @@ Events.propTypes = {
   events: PropTypes.arrayOf(Event.propTypes.event),
   onEventPress: PropTypes.func,
   selectedDate: PropTypes.instanceOf(Date),
-  times: PropTypes.arrayOf(PropTypes.string),
+  times: PropTypes.arrayOf(PropTypes.string)
 };
 
 Events.defaultProps = {
   events: [],
-  selectedDate: new Date(),
+  selectedDate: new Date()
 };
 
 export default Events;

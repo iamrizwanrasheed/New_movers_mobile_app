@@ -1,33 +1,33 @@
 const initialState = {
   isFetching: false,
-  error: false,
+  error: false
 };
 
 export default function loginReducer(state = initialState, action) {
-  if (action.item == 'LOGIN') {
+  if (action.item === "LOGIN") {
     switch (action.type) {
-      case 'FETCHING_DATA':
+      case "FETCHING_DATA":
         return {
           ...state,
-          isFetching: true,
+          isFetching: true
         };
-      case 'FETCHING_DATA_SUCCESS':
+      case "FETCHING_DATA_SUCCESS":
         return {
           ...state,
-          isFetching: false,
+          isFetching: false
         };
 
-      case 'FETCHING_DATA_ERROR':
+      case "FETCHING_DATA_ERROR":
         return {
           ...state,
           error: action.error,
-          isFetching: false,
+          isFetching: false
         };
-      case 'FETCHING_DATA_FAILURE':
+      case "FETCHING_DATA_FAILURE":
         return {
           ...state,
           error: action.reason,
-          isFetching: false,
+          isFetching: false
         };
       default:
         return state;
@@ -35,4 +35,4 @@ export default function loginReducer(state = initialState, action) {
   } else {
     return state;
   }
-};
+}

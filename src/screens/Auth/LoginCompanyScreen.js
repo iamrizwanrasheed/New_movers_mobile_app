@@ -1,43 +1,41 @@
-import React from 'react';
+import React from "react";
 import {
   StyleSheet,
   Dimensions,
   Image,
   AsyncStorage,
-  KeyboardAvoidingView,
-} from 'react-native';
+  KeyboardAvoidingView
+} from "react-native";
 
-import {
-  Content, Form, Item, Input, Button, Text,
-} from 'native-base';
+import { Content, Form, Item, Input, Button, Text } from "native-base";
 
-const window = Dimensions.get('window');
+const window = Dimensions.get("window");
 
 export default class LoginCompanyScreen extends React.Component {
   constructor() {
     super();
     this.state = {
-      company: '',
+      company: ""
     };
   }
 
   async componentDidMount() {
     this.props.error = null;
-    const company = await AsyncStorage.getItem('company');
+    const company = await AsyncStorage.getItem("company");
     this.setState({
-      company,
+      company
     });
   }
 
   gotToNextStep = () => {
-    const { company } = this.state
+    const { company } = this.state;
     const { navigate } = this.props.navigation;
     if (company) {
-      navigate('Login', {
+      navigate("Login", {
         company: this.state.company
       });
     }
-  }
+  };
 
   render() {
     return (
@@ -45,7 +43,7 @@ export default class LoginCompanyScreen extends React.Component {
         <Content contentContainerStyle={styles.container}>
           <Image
             style={styles.image}
-            source={require('../../images/logo.png')}
+            source={require("../../images/logo.png")}
           />
           <Form style={styles.form}>
             <Item style={styles.formItem}>
@@ -72,51 +70,49 @@ export default class LoginCompanyScreen extends React.Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffff',
-    justifyContent: 'center',
+    backgroundColor: "#ffff",
+    justifyContent: "center"
   },
   formItem: {
     paddingTop: 16,
     marginLeft: 32,
-    marginRight: 32,
+    marginRight: 32
   },
   textInput: {
     height: 56,
     fontSize: 20,
     paddingLeft: 16,
-    borderColor: '#BDBDBD',
+    borderColor: "#BDBDBD",
     borderWidth: 1,
-    color: 'black',
-    backgroundColor: 'white',
+    color: "black",
+    backgroundColor: "white"
   },
   image: {
     width: 230,
     height: 27,
-    alignSelf: 'center',
-    marginBottom: 32,
+    alignSelf: "center",
+    marginBottom: 32
   },
   textError: {
-    color: 'red',
-    marginLeft: 32,
+    color: "red",
+    marginLeft: 32
   },
   goButton: {
     width: 0.4 * window.width,
     height: 56,
-    backgroundColor: '#4285f4',
+    backgroundColor: "#4285f4",
     borderRadius: 100,
     marginTop: 32,
-    justifyContent: 'center',
-    alignSelf: 'center',
-    flexDirection: 'row',
+    justifyContent: "center",
+    alignSelf: "center",
+    flexDirection: "row"
   },
   goButtonText: {
-    color: 'white',
-    fontSize: 20,
-  },
+    color: "white",
+    fontSize: 20
+  }
 });
 
-LoginCompanyScreen.navigationOptions = ({ navigation }) => {
-  return {
-    header: null
-  };
-};
+LoginCompanyScreen.navigationOptions = ({ navigation }) => ({
+  header: null
+});

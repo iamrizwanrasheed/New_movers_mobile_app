@@ -9,9 +9,7 @@ import statementReducer from "../reducers/statementReducer";
 import moveDetailReducer from "../reducers/moveDetailReducer";
 
 // Middleware
-const middleware = () => {
-  return applyMiddleware(thunk, logger);
-};
+const middleware = () => applyMiddleware(thunk, logger);
 
 export default createStore(
   combineReducers({

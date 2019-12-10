@@ -1,19 +1,19 @@
-import React from 'react';
-import { StyleSheet } from 'react-native';
-import { View, Text, Body } from 'native-base';
+import React from "react";
+import { StyleSheet } from "react-native";
+import { View, Text, Body } from "native-base";
 
 export default class WhatSection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      what: props.what,
+      what: props.what
     };
   }
 
   componentWillReceiveProps(nextProps) {
     if (nextProps.what != this.props.what) {
       this.setState({
-        what: nextProps.what,
+        what: nextProps.what
       });
     }
   }
@@ -21,11 +21,11 @@ export default class WhatSection extends React.Component {
   render() {
     const { what } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}>
+      <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {what && what.cargo_type ? (
           <View
             style={{
-              flexDirection: 'row',
+              flexDirection: "row"
             }}
           >
             <Text style={styles.label}>Cargo Type</Text>
@@ -36,8 +36,8 @@ export default class WhatSection extends React.Component {
         {what && what.descriptor ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Descriptor</Text>
@@ -48,8 +48,8 @@ export default class WhatSection extends React.Component {
         {what && what.cargo_room ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>#Rooms</Text>
@@ -60,8 +60,8 @@ export default class WhatSection extends React.Component {
         {what && what.cargo_weight ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Weight</Text>
@@ -72,8 +72,8 @@ export default class WhatSection extends React.Component {
         {what && what.cargo_cubic ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Volume</Text>
@@ -84,8 +84,8 @@ export default class WhatSection extends React.Component {
         {what && what.cargo_note ? (
           <View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           >
             <Text style={styles.label}>Notes</Text>
@@ -99,14 +99,14 @@ export default class WhatSection extends React.Component {
 
 var styles = StyleSheet.create({
   label: {
-    color: 'gray',
+    color: "gray",
     fontSize: 14,
-    width: 80,
+    width: 80
   },
   text: {
     flex: 1,
-    textAlign: 'left',
+    textAlign: "left",
     marginLeft: 8,
-    fontSize: 14,
-  },
+    fontSize: 14
+  }
 });
