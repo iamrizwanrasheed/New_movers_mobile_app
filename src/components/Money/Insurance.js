@@ -51,7 +51,7 @@ const Insurance = ({ isComplete, permissions, money, onChangeTextHandler }) => (
         <Item regular style={styles.input}>
           <Input
             placeholderTextColor="gray"
-            defaultValue={`$${round(parseFloat(money.insurance.amount || 0), 2)}`}
+            defaultValue={(money.insurance.insurance_type === '% of Move Cost' ? '%' : '$') + round(parseFloat(money.insurance.amount || 0), 2)}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
               onChangeTextHandler(event.nativeEvent.text, "insurance_amount")

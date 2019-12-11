@@ -42,6 +42,7 @@ import {
   Toast,
   Icon
 } from "native-base";
+import { round } from '../../utils/helperFunction';
 // let app = require('../../../app.json');
 
 export default class MoveDetailScreen extends React.Component {
@@ -318,7 +319,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -453,7 +454,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           value,
 
           data.move.discount_selected,
@@ -585,7 +586,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -714,7 +715,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -843,7 +844,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -961,6 +962,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type === "discount_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         timeStart = data.money.start_time;
@@ -975,7 +977,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1093,6 +1095,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type === "discount_amount2") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         timeStart = data.money.start_time;
@@ -1107,7 +1110,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1225,6 +1228,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type === "discount_amount3") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         timeStart = data.money.start_time;
@@ -1239,7 +1243,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -1561,6 +1565,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type === "packing_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         newTotalCost =
@@ -1700,6 +1705,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type === "other_cost_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
         newTotalCost =
           parseFloat(data.move.total_cost) -
@@ -1830,6 +1836,7 @@ export default class MoveDetailScreen extends React.Component {
 
       if (type === "surcharge_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         newTotalCost =
@@ -1922,7 +1929,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2041,6 +2048,7 @@ export default class MoveDetailScreen extends React.Component {
       /** Fuel amount */
       if (type === "fuel_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         timeStart = data.money.start_time;
@@ -2055,7 +2063,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2187,7 +2195,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2317,7 +2325,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2436,6 +2444,7 @@ export default class MoveDetailScreen extends React.Component {
       /** Insurance amount */
       if (type === "insurance_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         timeStart = data.money.start_time;
@@ -2450,7 +2459,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2580,7 +2589,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -2699,6 +2708,7 @@ export default class MoveDetailScreen extends React.Component {
       /** Ferry amount */
       if (type === "ferry_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         newTotalCost =
@@ -2782,6 +2792,7 @@ export default class MoveDetailScreen extends React.Component {
       /** Tip */
       if (type === "tip_amount") {
         value = value.replace("$", "");
+        value = value.replace("%", "");
         value = value || 0;
 
         newTotalCost =
@@ -2962,7 +2973,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3092,7 +3103,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3222,7 +3233,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3382,7 +3393,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3472,7 +3483,7 @@ export default class MoveDetailScreen extends React.Component {
           timeBreak,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3560,7 +3571,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           timeTravel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3647,7 +3658,7 @@ export default class MoveDetailScreen extends React.Component {
           data.money.move_cost.breaks,
           data.money.move_cost.travel,
           timeDiffDecimal,
-          data.when.details.estimation_time,
+          data.money.move_cost.minimum_time,
           data.money.move_cost.hourly_rate,
 
           data.move.discount_selected,
@@ -3804,9 +3815,7 @@ export default class MoveDetailScreen extends React.Component {
           this.state.data.move &&
           this.state.data.move.total_cost && (
             <Text style={styles.text}>
-              {`$ ${parseFloat(this.state.data.move.total_cost || 0).toFixed(
-                2
-              )}`}
+              {`$ ${round(parseFloat(this.state.data.move.total_cost || 0), 2)}`}
             </Text>
           )}
 
@@ -3815,7 +3824,7 @@ export default class MoveDetailScreen extends React.Component {
           this.state.data.move &&
           this.state.data.move.balance_due && (
             <Text style={styles.text}>
-              {`$${parseFloat(this.state.data.money.desposit || 0).toFixed(2)}`}
+              {`$${round(parseFloat(this.state.data.money.desposit || 0), 2)}`}
             </Text>
           )}
 
@@ -3825,9 +3834,7 @@ export default class MoveDetailScreen extends React.Component {
             <Input
               placeholder="Enter payment"
               style={styles.textInput}
-              defaultValue={parseFloat(
-                this.state.data.money.payment || 0
-              ).toFixed(2)}
+              defaultValue={round(parseFloat(this.state.data.money.payment || 0), 2)}
               placeholderTextColor="gray"
               onChangeText={text => this.setState({ paymentAmount: text })}
             />
@@ -3843,9 +3850,9 @@ export default class MoveDetailScreen extends React.Component {
           this.state.data.move &&
           this.state.data.move.balance_due && (
             <Text style={styles.text}>
-              {`$ ${parseFloat(this.state.data.move.total_cost || 0) -
+              {`$ ${round(parseFloat(this.state.data.move.total_cost || 0) -
                 parseFloat(this.state.data.money.desposit || 0) -
-                parseFloat(this.state.paymentAmount || 0)}`}
+                parseFloat(this.state.paymentAmount || 0), 2)}`}
             </Text>
           )}
 
@@ -4110,8 +4117,8 @@ export default class MoveDetailScreen extends React.Component {
                   title="When"
                   icon="clock-o"
                   info={
-                    data.when.details.estimation_time != ""
-                      ? `Est: ${data.when.details.estimation_time}`
+                    data.money.move_cost.minimum_time != ""
+                      ? `Est: ${data.money.move_cost.minimum_time}`
                       : ""
                   }
                   move={data.move}
@@ -4150,9 +4157,9 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title="Money"
                   icon="dollar"
-                  info={`Balance Due: $${parseFloat(
+                  info={`Balance Due: $${round(parseFloat(
                     data.move.balance_due || 0
-                  ).toFixed(2)}`}
+                  ), 2)}`}
                   move={data.move}
                 >
                   <MoneySection

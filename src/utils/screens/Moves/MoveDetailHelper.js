@@ -16,7 +16,6 @@ import { Toast } from "native-base";
 export const calculateMoveCost = (
   moveCostType,
   hourlyRate,
-<<<<<<< HEAD
   totalHours
 ) => {
   console.log("total hours", totalHours);
@@ -48,50 +47,6 @@ export const calculateMoveCost = (
   //       parseFloat(hourlyRate || 0.0);
   //   }
   // }
-=======
-  startStopDiffTime,
-  travelTime,
-  breakTime,
-  timeStop,
-  estimationTime
-) => {
-  const breakTimeHours = breakTime ? breakTime.split(":")[0] : 0;
-  const breakTimeMinutes = breakTime ? (breakTime.split(":")[1] * 100) / 60 : 0;
-  breakTime = parseFloat(`${breakTimeHours}.${breakTimeMinutes}`);
-
-  const travelTimeHours = travelTime ? travelTime.split(":")[0] : 0;
-  const travelTimeMinutes = travelTime
-    ? (travelTime.split(":")[1] * 100) / 60
-    : 0;
-  travelTime = parseFloat(`${travelTimeHours}.${travelTimeMinutes}`);
-
-  const estimationTimeHours = estimationTime ? estimationTime.split(":")[0] : 0;
-  const estimationTimeMinutes = estimationTime
-    ? (estimationTime.split(":")[1] * 100) / 60
-    : 0;
-  estimationTime = parseFloat(
-    `${estimationTimeHours}.${estimationTimeMinutes}`
-  );
-
-  let moveCost = 0.0;
-  if (timeStop && (moveCostType === "Hourly" || moveCostType === "")) {
-    moveCost =
-      (parseFloat(startStopDiffTime || 0) -
-        parseFloat(breakTime || 0) +
-        parseFloat(travelTime || 0)) *
-      parseFloat(hourlyRate || 0.0);
-  } else if (timeStop && moveCostType === "Flat") {
-    moveCost = parseFloat(hourlyRate || 0.0);
-  } else if (moveCostType === "Flat") {
-    moveCost = parseFloat(hourlyRate || 0.0);
-  } else {
-    moveCost =
-      (parseFloat(estimationTime || 0.0) +
-        parseFloat(travelTime || 0) -
-        parseFloat(breakTime || 0)) *
-      parseFloat(hourlyRate || 0.0);
-  }
->>>>>>> 38-revised-layout-for-money-card
   moveCost = Math.round(moveCost * 100) / 100;
   return moveCost;
 };
@@ -112,21 +67,12 @@ export const calculateDiscount = (
 ) => {
   let discount = 0.0;
   if (discountSelected) {
-<<<<<<< HEAD
     if (discountType == "Flat") {
       discount = parseFloat(discountAmount || 0.0);
     } else if (discountType == "Hourly") {
       discount =
         parseFloat(discountAmount || 0.0) * parseFloat(totalHours || 0);
     } else if (discountType == "Percent") {
-=======
-    if (discountType === "Flat") {
-      discount = parseFloat(discountAmount || 0.0);
-    } else if (discountType === "Hourly") {
-      discount =
-        parseFloat(discountAmount || 0.0) * parseFloat(totalHours || 0);
-    } else if (discountType === "Percent") {
->>>>>>> 38-revised-layout-for-money-card
       discount =
         (parseFloat(discountAmount || 0.0) / 100) * parseFloat(moveCost || 0.0);
     }
@@ -151,19 +97,11 @@ export const calculateFuelCost = (
 ) => {
   let fuelCost = 0.0;
   if (fuelSelected) {
-<<<<<<< HEAD
     if (fuelType == "Fixed") {
       fuelCost = parseFloat(fuelAmount || 0.0);
     } else if (fuelType == "$/Km") {
       fuelCost = parseFloat(fuelAmount || 0.0) * parseFloat(kilometers || 0);
     } else if (fuelType == "% of Move Cost") {
-=======
-    if (fuelType === "Fixed") {
-      fuelCost = parseFloat(fuelAmount || 0.0);
-    } else if (fuelType === "$/Km") {
-      fuelCost = parseFloat(fuelAmount || 0.0) * parseFloat(kilometers || 0);
-    } else if (fuelType === "% of Move Cost") {
->>>>>>> 38-revised-layout-for-money-card
       fuelCost =
         (parseFloat(fuelAmount || 0.0) / 100) * parseFloat(moveCost || 0.0);
     }
@@ -187,7 +125,6 @@ export const calculateInsuranceCost = (
 ) => {
   let insuranceCost = 0.0;
   if (insuranceSelected) {
-<<<<<<< HEAD
     if (insuranceType == "Rate/K") {
       insuranceCost =
         parseFloat(insuranceAmount || 0.0) * parseFloat(valuation || 0.0);
@@ -196,16 +133,6 @@ export const calculateInsuranceCost = (
         (parseFloat(insuranceAmount || 0.0) / 100) *
         parseFloat(moveCost || 0.0);
     } else if (insuranceType == "¢60/lb") {
-=======
-    if (insuranceType === "Rate/K") {
-      insuranceCost =
-        parseFloat(insuranceAmount || 0.0) * parseFloat(valuation || 0.0);
-    } else if (insuranceType === "% of Move Cost") {
-      insuranceCost =
-        (parseFloat(insuranceAmount || 0.0) / 100) *
-        parseFloat(moveCost || 0.0);
-    } else if (insuranceType === "¢60/lb") {
->>>>>>> 38-revised-layout-for-money-card
       insuranceCost = 0.0;
     } else {
       insuranceCost = parseFloat(insuranceAmount || 0.0);
@@ -221,11 +148,7 @@ export const calculateInsuranceCost = (
  * @param {number} payment
  */
 export const calculateBalanceDue = (totalCost, deposit, payment) => {
-<<<<<<< HEAD
   let balanceDue =
-=======
-  const balanceDue =
->>>>>>> 38-revised-layout-for-money-card
     parseFloat(totalCost || 0.0) -
     parseFloat(deposit || 0.0) -
     parseFloat(payment || 0.0);
@@ -239,12 +162,7 @@ export const getTotalHours = (
   breakTime,
   travelTime,
   estimationTime,
-<<<<<<< HEAD
   timeDiff
-=======
-  timeDiff,
-  timeStop
->>>>>>> 38-revised-layout-for-money-card
 ) => {
   const breakTimeHours = breakTime.split(":")[0];
   const breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
@@ -259,17 +177,10 @@ export const getTotalHours = (
   estimationTime = parseFloat(
     `${estimationTimeHours}.${estimationTimeMinutes}`
   );
-<<<<<<< HEAD
 
   let totalHours = timeDiff - breakTime + travelTime;
   totalHours = totalHours >= estimationTime ? totalHours : estimationTime;
 
-=======
-
-  let totalHours = timeStop
-    ? timeDiff - breakTime + travelTime
-    : estimationTime + travelTime;
->>>>>>> 38-revised-layout-for-money-card
   if (totalHours < 0.0) {
     Toast.show({
       text: "The total hours is negative.",
@@ -361,29 +272,12 @@ export const recalculateAllCosts = (
   gstHstChecked,
   stopLocationList
 ) => {
-<<<<<<< HEAD
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   let totalHours = getTotalHours(
-=======
-  // Move cost calculation
-  const moveCost = calculateMoveCost(
-    moveCostType,
-    moveCostHourlyRate,
-    timeDiff,
-    travel,
-    timeBreak,
-    timeStop,
-    estimationTime
-  );
-
-  // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
-  const totalHours = getTotalHours(
->>>>>>> 38-revised-layout-for-money-card
     timeBreak,
     travel,
     estimationTime,
     timeDiff,
-<<<<<<< HEAD
   );
   console.log(`Total hours: ${totalHours}`);
 
@@ -397,84 +291,52 @@ export const recalculateAllCosts = (
 
   // Discount 1 cost calculation
   let discount1Cost = calculateDiscount(
-=======
-    timeStop
-  );
-
-  // Discount 1 cost calculation
-  const discount1Cost = calculateDiscount(
->>>>>>> 38-revised-layout-for-money-card
     discount1Selected,
     discount1Amount,
     discount1Type,
     moveCost,
     totalHours
   );
-<<<<<<< HEAD
   console.log(`Discount 1: ${discount1Cost}`);
 
   // Discount 1 cost calculation
   let discount2Cost = calculateDiscount(
-=======
-
-  // Discount 1 cost calculation
-  const discount2Cost = calculateDiscount(
->>>>>>> 38-revised-layout-for-money-card
     discount2Selected,
     discount2Amount,
     discount2Type,
     moveCost,
     totalHours
   );
-<<<<<<< HEAD
   console.log(`Discount 2: ${discount2Cost}`);
 
   // Discount 1 cost calculation
   let discount3Cost = calculateDiscount(
-=======
-
-  // Discount 1 cost calculation
-  const discount3Cost = calculateDiscount(
->>>>>>> 38-revised-layout-for-money-card
     discount3Selected,
     discount3Amount,
     discount3Type,
     moveCost,
     totalHours
   );
-<<<<<<< HEAD
   console.log(`Discount 3: ${discount3Cost}`);
 
   // Fuel cost calculation
   let fuelCost = calculateFuelCost(
-=======
-
-  // Fuel cost calculation
-  const fuelCost = calculateFuelCost(
->>>>>>> 38-revised-layout-for-money-card
     fuelSelected,
     fuelAmount,
     fuelType,
     moveCost,
     fuelKilometers
   );
-<<<<<<< HEAD
   console.log(`Fuel cost: ${fuelCost}`);
 
   // Insurance cost calculation
   let insuranceCost = calculateInsuranceCost(
-=======
-
-  // Insurance cost calculation
-  const insuranceCost = calculateInsuranceCost(
->>>>>>> 38-revised-layout-for-money-card
     insuranceSelected,
     insuranceAmount,
     insuranceType,
     moveCost,
     insuranceValuation
   );
-<<<<<<< HEAD
   console.log(`Insurance cost: ${insuranceCost}`);
 
   let packingSuppliesCost = packingSuppliesSelected
@@ -505,28 +367,6 @@ export const recalculateAllCosts = (
 
   console.log(`Stop location list: `);
   console.log(stopLocationList);
-=======
-
-  const packingSuppliesCost = packingSuppliesSelected
-    ? parseFloat(packingSuppliesAmount || 0.0)
-    : 0.0;
-
-  const otherCostCost = otherCostSelected
-    ? parseFloat(otherCostAmount || 0.0)
-    : 0.0;
-
-  const surchargeCost = surchargeSelected
-    ? parseFloat(surchargeAmount || 0.0)
-    : 0.0;
-
-  const ferriesCost = ferriesSelected ? parseFloat(ferriesAmount || 0.0) : 0.0;
-
-  const settlementCost = settlementSelected
-    ? parseFloat(settlementAmount || 0.0)
-    : 0.0;
-
-  const tipCost = tipSelected ? parseFloat(tipAmount || 0.0) : 0.0;
->>>>>>> 38-revised-layout-for-money-card
 
   let totalCost =
     parseFloat(moveCost || 0.0) -
@@ -541,7 +381,6 @@ export const recalculateAllCosts = (
     parseFloat(surchargeCost || 0.0) +
     parseFloat(ferriesCost || 0.0) +
     parseFloat(tipCost || 0.0);
-<<<<<<< HEAD
 
   console.log(`Total cost: ${totalCost}`);
 
@@ -552,16 +391,6 @@ export const recalculateAllCosts = (
       ? stopLocationList[stopLocationListLength - 1]["province"]
       : "";
   let taxesCost = calculateTaxes(
-=======
-
-  // Calculate taxes without tip cost
-  const stopLocationListLength = stopLocationList.length;
-  const lastStopLocationProvince =
-    stopLocationListLength > 0
-      ? stopLocationList[stopLocationListLength - 1].province
-      : "";
-  const taxesCost = calculateTaxes(
->>>>>>> 38-revised-layout-for-money-card
     pstChecked,
     gstHstChecked,
     taxes,
@@ -570,7 +399,6 @@ export const recalculateAllCosts = (
     parseFloat(totalCost) - parseFloat(tipCost)
   );
   totalCost =
-<<<<<<< HEAD
     parseFloat(totalCost || 0.0) + parseFloat(taxesCost["taxCost"] || 0.0);
   console.log(`Total cost with taxes: ${totalCost}`);
   console.log(`Taxes cost: ${taxesCost["taxCost"]}`);
@@ -579,11 +407,6 @@ export const recalculateAllCosts = (
 
   let balanceDue = calculateBalanceDue(totalCost, deposit, payment);
   console.log(`Balance due: ${balanceDue}`);
-=======
-    parseFloat(totalCost || 0.0) + parseFloat(taxesCost.taxCost || 0.0);
-
-  const balanceDue = calculateBalanceDue(totalCost, deposit, payment);
->>>>>>> 38-revised-layout-for-money-card
 
   return {
     newMoveCost: moveCost,
@@ -594,13 +417,8 @@ export const recalculateAllCosts = (
     newDiscount3Cost: discount3Cost,
     newFuelCost: fuelCost,
     newInsuranceCost: insuranceCost,
-<<<<<<< HEAD
     hstTax: taxesCost["hstTax"],
     pstTax: taxesCost["pstTax"]
-=======
-    hstTax: taxesCost.hstTax,
-    pstTax: taxesCost.pstTax
->>>>>>> 38-revised-layout-for-money-card
   };
 };
 
@@ -642,11 +460,7 @@ export const calculateTaxes = (
     }
   });
   return {
-<<<<<<< HEAD
     taxCost: taxCost,
-=======
-    taxCost,
->>>>>>> 38-revised-layout-for-money-card
     pstTax: pstTaxAmount,
     hstTax: gstTaxAmount
   };

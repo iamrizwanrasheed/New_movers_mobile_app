@@ -9,7 +9,7 @@ const Payment = ({ money, payment }) => (
     <View style={styles.sectionContainer}>
       <Text style={styles.title}>Payment</Text>
       <Text style={styles.amount}>
-        ${round(parseFloat(money.payment || 0).toFixed(2), 2)}
+        ${round(parseFloat(money.payment || 0), 2)}
       </Text>
     </View>
 

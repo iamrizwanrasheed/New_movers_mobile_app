@@ -7,7 +7,7 @@ exports[`<Discount /> Snapshot render the component 1`] = `
       Object {
         "flexDirection": "row",
         "justifyContent": "space-between",
-        "marginTop": 10,
+        "marginTop": 8,
       }
     }
   >
@@ -61,7 +61,7 @@ exports[`<Discount /> Snapshot render the component 1`] = `
       Object {
         "borderBottomColor": "#ccc",
         "borderBottomWidth": 1,
-        "marginBottom": 5,
+        "marginBottom": 10,
         "marginTop": 5,
       }
     }
@@ -71,7 +71,7 @@ exports[`<Discount /> Snapshot render the component 1`] = `
       Object {
         "flexDirection": "row",
         "justifyContent": "space-between",
-        "marginTop": 10,
+        "marginBottom": 24,
       }
     }
   >
@@ -79,6 +79,7 @@ exports[`<Discount /> Snapshot render the component 1`] = `
       style={
         Object {
           "flex": 1,
+          "marginRight": 8,
         }
       }
     >
@@ -180,7 +181,7 @@ exports[`<Discount /> Snapshot render the component 1`] = `
       Object {
         "flexDirection": "row",
         "justifyContent": "space-between",
-        "marginTop": 10,
+        "marginBottom": 24,
       }
     }
   >
