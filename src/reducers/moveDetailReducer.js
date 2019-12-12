@@ -42,7 +42,8 @@ import {
   SET_FERRY_AMOUNT_SUCCESS,
   SET_DEPOSIT_AMOUNT_SUCCESS,
   SET_GST_TAX_CHECKED_SUCCESS,
-  SET_PST_TAX_CHECKED_SUCCESS
+  SET_PST_TAX_CHECKED_SUCCESS,
+  UPDATE_CHARGE_SUCCESS
 } from "../constants/ActionType";
 
 const initialState = {
@@ -106,6 +107,12 @@ export default function moveDetailsReducer(state = initialState, action) {
           updating: false
         };
 
+      case UPDATE_CHARGE_SUCCESS:
+        return {
+          ...state,
+          updating: false
+        };
+        
       case SET_CONFIRM_DATA_SUCCESS:
         data = {
           ...state.data,

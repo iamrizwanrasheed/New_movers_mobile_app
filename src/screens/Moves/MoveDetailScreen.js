@@ -15,7 +15,7 @@ import WhenSection from "../../components/When/WhenSection";
 import HowSection from "../../components/How/HowSection";
 import ExpandableCard from "../../components/ExpandableCard";
 import FabTimePicker from "../../components/FabTimePicker";
-import { movedetails } from "../../api";
+import { movedetails, pastMoves } from "../../api";
 import {
   StyleSheet,
   ScrollView,
@@ -1573,10 +1573,14 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.move.gst_hst) -
           parseFloat(data.move.pst);
 
+          console.log("new tiotal cost", newTotalCost)
+
         newTotalCost =
           parseFloat(newTotalCost) -
           parseFloat(data.money.packing_supplies.total_packing) +
           parseFloat(value);
+
+          console.log("new tiotal cost", newTotalCost)
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
         const stopLocationListLength = data.where.location_to.length;
@@ -1592,6 +1596,10 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(value || 0),
           newTotalCost - totalTip
         );
+
+        console.log("taxt cost", taxCost)
+        console.log("pst tax", pstTax)
+        console.log("gst tax", hstTax)
 
         totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
 
