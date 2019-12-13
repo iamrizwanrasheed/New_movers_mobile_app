@@ -116,7 +116,8 @@ export default class MoveDetailScreen extends React.Component {
         actionName = "submit";
         actionIcon = "share";
       } else {
-        alert(
+        console.log(stage, sub_stage)
+        console.log(
           "conditions not match! stilll remain to check substage payment and post"
         );
       }
