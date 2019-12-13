@@ -253,14 +253,20 @@
 <a name='L205'></a><a href='#L205'>205</a>
 <a name='L206'></a><a href='#L206'>206</a>
 <a name='L207'></a><a href='#L207'>207</a>
-<a name='L208'></a><a href='#L208'>208</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L208'></a><a href='#L208'>208</a>
+<a name='L209'></a><a href='#L209'>209</a>
+<a name='L210'></a><a href='#L210'>210</a>
+<a name='L211'></a><a href='#L211'>211</a>
+<a name='L212'></a><a href='#L212'>212</a>
+<a name='L213'></a><a href='#L213'>213</a>
+<a name='L214'></a><a href='#L214'>214</a>
+<a name='L215'></a><a href='#L215'>215</a>
+<a name='L216'></a><a href='#L216'>216</a>
+<a name='L217'></a><a href='#L217'>217</a>
+<a name='L218'></a><a href='#L218'>218</a>
+<a name='L219'></a><a href='#L219'>219</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
@@ -296,13 +302,20 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -365,6 +378,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -460,15 +479,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
-import { Card, CardItem, View } from 'native-base';
-import {
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  Animated,
-} from 'react-native';
-import { FontAwesome } from '@expo/vector-icons';
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from "react";
+import { Card, CardItem, View } from "native-base";
+import { StyleSheet, Text, TouchableOpacity, Animated } from "react-native";
+import { FontAwesome } from "@expo/vector-icons";
 &nbsp;
 export default class ExpandableCard extends React.Component {
   constructor(props) {
@@ -478,47 +495,54 @@ export default class ExpandableCard extends React.Component {
       icon: props.icon,
       info: props.info,
       expanded: false,
-      animation: new Animated.Value(50),
+      animation: new Animated.Value(50)
     };
   }<span class="fstat-no" title="function not covered" ></span>
 &nbsp;
   componentWillReceiveProps(nextProps) {
-    if<span class="cstat-no" title="statement not covered" > (nextProps.info != this.props.info) {</span>
+    if<span class="cstat-no" title="statement not covered" > (nextProps.info !== this.props.info) {</span>
       th<span class="cstat-no" title="statement not covered" >is.setState({</span>
-        info: nextProps.info,
+        info: nextProps.info
       });
     }
 &nbsp;
     if<span class="cstat-no" title="statement not covered" > (</span>
-      (nextProps.move.packing_selected != this.props.move.packing_selected ||
-        nextProps.move.other_cost_selected != this.props.move.other_cost_selected ||
-        nextProps.move.surchage_selected != this.props.move.surchage_selected ||
-        nextProps.move.tip_selected != this.props.move.tip_selected ||
-        nextProps.move.fuel_cost_selected != this.props.move.fuel_cost_selected ||
-        nextProps.move.ferries_selected != this.props.move.ferries_selected ||
-        nextProps.move.settlement_selected != this.props.move.settlement_selected ||
-        nextProps.move.insurance_selected != this.props.move.insurance_selected ||
-        nextProps.move.discount_selected != this.props.move.discount_selected ||
-        nextProps.move.discount2_selected != this.props.move.discount2_selected ||
-        nextProps.move.discount3_selected != this.props.move.discount3_selected) &amp;&amp;
-      nextProps.title == 'Money'
+      (nextProps.move.packing_selected !== this.props.move.packing_selected ||
+        nextProps.move.other_cost_selected !=
+          this.props.move.other_cost_selected ||
+        nextProps.move.surchage_selected !==
+          this.props.move.surchage_selected ||
+        nextProps.move.tip_selected !== this.props.move.tip_selected ||
+        nextProps.move.fuel_cost_selected !=
+          this.props.move.fuel_cost_selected ||
+        nextProps.move.ferries_selected !== this.props.move.ferries_selected ||
+        nextProps.move.settlement_selected !=
+          this.props.move.settlement_selected ||
+        nextProps.move.insurance_selected !=
+          this.props.move.insurance_selected ||
+        nextProps.move.discount_selected !==
+          this.props.move.discount_selected ||
+        nextProps.move.discount2_selected !=
+          this.props.move.discount2_selected ||
+        nextProps.move.discount3_selected !=
+          this.props.move.discount3_selected) &amp;&amp;
+      nextProps.title === "Money"
     ) {
       th<span class="cstat-no" title="statement not covered" >is.toggle();</span>
     }
   }<span class="fstat-no" title="function not covered" ></span>
 &nbsp;
   toggle() {
-    const initialValue = <span class="cstat-no" title="statement not covered" >this.state.expanded ?</span>
-      this.state.maxHeight + this.state.minHeight :
-      this.state.minHeight;
+    const initialValue = <span class="cstat-no" title="statement not covered" >this.state.expanded</span>
+      ? this.state.maxHeight + this.state.minHeight
+      : this.state.minHeight;
 &nbsp;
-&nbsp;
-    const finalValue = <span class="cstat-no" title="statement not covered" >this.state.expanded ?</span>
-      this.state.minHeight :
-      this.state.maxHeight + this.state.minHeight;
+    const finalValue = <span class="cstat-no" title="statement not covered" >this.state.expanded</span>
+      ? this.state.minHeight
+      : this.state.maxHeight + this.state.minHeight;
 &nbsp;
     th<span class="cstat-no" title="statement not covered" >is.setState({</span>
-      expanded: !this.state.expanded,
+      expanded: !this.state.expanded
     });
 &nbsp;
     th<span class="cstat-no" title="statement not covered" >is.state.animation.setValue(initialValue);</span>
@@ -530,14 +554,14 @@ export default class ExpandableCard extends React.Component {
 &nbsp;
   _setMaxHeight(event) {
     th<span class="cstat-no" title="statement not covered" >is.setState({</span>
-      maxHeight: event.nativeEvent.layout.height,
+      maxHeight: event.nativeEvent.layout.height
     });
   }<span class="fstat-no" title="function not covered" ></span>
 &nbsp;
   _setMinHeight(event) {
     th<span class="cstat-no" title="statement not covered" >is.setState({</span>
       minHeight: event.nativeEvent.layout.height,
-      animation: new Animated.Value(event.nativeEvent.layout.height),
+      animation: new Animated.Value(event.nativeEvent.layout.height)
     });
   }
 &nbsp;
@@ -556,10 +580,16 @@ export default class ExpandableCard extends React.Component {
               &gt;
                 {/* Title container */}
                 &lt;View style={styles.titleContainer}&gt;
-                  &lt;FontAwesome name={this.state.icon} size={16} color="#7a7a7a" /&gt;
+                  &lt;FontAwesome
+                    name={this.state.icon}
+                    size={16}
+                    color="#7a7a7a"
+                  /&gt;
                   &lt;Text style={styles.title}&gt;{this.state.title}&lt;/Text&gt;
                   {this.sta<span class="branch-1 cbranch-no" title="branch not covered" >te.info &amp;&amp; !this.stat</span>e.expanded ? (
-<span class="branch-0 cbranch-no" title="branch not covered" >                    &lt;Text style={{ fontWeight: 'bold' }}&gt;{this.state.info}&lt;/Text&gt;</span>
+<span class="branch-0 cbranch-no" title="branch not covered" >                    &lt;Text style={{ fontWeight: "bold" }}&gt;</span>
+                      {this.state.info}
+                    &lt;/Text&gt;
                   ) : null}
                 &lt;/View&gt;
               &lt;/CardItem&gt;
@@ -582,7 +612,7 @@ export default class ExpandableCard extends React.Component {
         &lt;View style={styles.alertContainer} onPress={this.toggle.bind(this)}&gt;
           {React.Children.map(this.props.children, (child<span class="fstat-no" title="function not covered" >, </span>i) =&gt; {
             // Ignore the second child
-<span class="cstat-no" title="statement not covered" >            if (i == 0<span class="cstat-no" title="statement not covered" >) return</span></span>;
+<span class="cstat-no" title="statement not covered" >            if (i === 0<span class="cstat-no" title="statement not covered" >) return</span></span>;
 <span class="cstat-no" title="statement not covered" >            return child</span>;
           })}
           &lt;Text style={{ flex: 1 }} /&gt;
@@ -594,25 +624,25 @@ export default class ExpandableCard extends React.Component {
 &nbsp;
 var styles = StyleSheet.create({
   container: {
-    position: 'relative',
+    position: "relative",
     marginBottom: 8,
     marginTop: 8,
-    flexDirection: 'column',
-    backgroundColor: 'transparent'
+    flexDirection: "column",
+    backgroundColor: "transparent"
   },
   cardWrapper: {
-    overflow: 'hidden',
+    overflow: "hidden",
     borderRadius: 8,
-    backgroundColor: '#fff',
-    borderColor: '#ccc',
-    //borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: "#fff",
+    borderColor: "#ccc",
+    // borderWidth: StyleSheet.hairlineWidth,
     borderWidth: 1,
-    height: '100%',
+    height: "100%",
     marginLeft: 0,
-    marginRight: 0,
+    marginRight: 0
   },
   modifiedCard: {
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
     borderColor: "transparent",
     borderRadius: 8,
     marginTop: 0,
@@ -628,52 +658,55 @@ var styles = StyleSheet.create({
   },
   cardHeaderContainer: {
     padding: 16,
-    flexDirection: 'column',
+    flexDirection: "column",
     paddingTop: 24,
     paddingBottom: 24,
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
     top: -1
   },
   titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    //paddingBottom: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center"
+    // paddingBottom: 8,
   },
   alertContainer: {
-    flexDirection: 'row-reverse',
-    position: 'absolute',
+    flexDirection: "row-reverse",
+    position: "absolute",
     right: 0,
     top: -8,
-    justifyContent: 'flex-end',
-    alignSelf: 'flex-end',
+    justifyContent: "flex-end",
+    alignSelf: "flex-end",
     zIndex: 1
   },
   title: {
     flex: 1,
     marginLeft: 8,
-    color: '#444',
-    fontWeight: 'bold',
+    color: "#444",
+    fontWeight: "bold",
     fontSize: 16
   },
   button: {},
   buttonImage: {
     width: 30,
-    height: 25,
+    height: 25
   },
   body: {
     padding: 16,
     borderBottomLeftRadius: 4,
     borderBottomRightRadius: 4,
-    backgroundColor: '#eee'
-  },
-});</pre></td></tr>
+    backgroundColor: "#eee",
+    borderColor: "#ccc",
+    borderTopWidth: 1
+  }
+});
+&nbsp;</pre></td></tr>
 </table></pre>
 <div class='push'></div><!-- for sticky footer -->
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Wed Nov 13 2019 14:33:35 GMT-0300 (Paraguay Summer Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Dec 13 2019 15:00:18 GMT-0300 (Paraguay Summer Time)
 </div>
 </div>
 <script src="../../../prettify.js"></script>

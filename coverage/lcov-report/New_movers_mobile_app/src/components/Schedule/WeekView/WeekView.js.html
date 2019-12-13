@@ -214,14 +214,11 @@
 <a name='L166'></a><a href='#L166'>166</a>
 <a name='L167'></a><a href='#L167'>167</a>
 <a name='L168'></a><a href='#L168'>168</a>
-<a name='L169'></a><a href='#L169'>169</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -262,6 +259,14 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -271,6 +276,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -360,9 +367,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -382,28 +386,23 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import {
-  View,
-  ScrollView,
-  Dimensions,
-  Text,
-} from 'react-native';
-import moment from 'moment';
-import { setLocale } from '../../../utils/schedule/utils';
-import Events from '../Events/Events';
-import Header from '../Header/Header';
-import styles from './WeekView.styles';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { Component } from "react";
+import PropTypes from "prop-types";
+import { View, ScrollView, Dimensions, Text } from "react-native";
+import moment from "moment";
+import { setLocale } from "../../../utils/schedule/utils";
+import Events from "../Events/Events";
+import Header from "../Header/Header";
+import styles from "./WeekView.styles";
 &nbsp;
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const TIME_LABELS_COUNT = 39;
 &nbsp;
 export default class WeekView extends Component {
   construct<span class="fstat-no" title="function not covered" >or(props)</span> {<span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >    super(props);<span class="cstat-no" title="statement not covered" ></span></span>
     this.state = {
-      currentMoment: props.selectedDate,
+      currentMoment: props.selectedDate
     };
     this.calendar = null;
     setLocale(props.locale);
@@ -412,7 +411,11 @@ export default class WeekView extends Component {
 &nbsp;
   componentDidMount() {
     requestAnimationFrame(() =&gt; {
-      this.calendar.scrollTo({ y: 0, x: 2 * (SCREEN_WIDTH - 60), animated: false });
+      this.calendar.scrollTo({
+        y: 0,
+        x: 2 * (SCREEN_WIDTH - 60),
+        animated: false
+      });
     });
   }
 &nbsp;
@@ -426,22 +429,28 @@ export default class WeekView extends Component {
   }
 &nbsp;
   componentDidUpdate() {
-    this.calendar.scrollTo({ y: 0, x: 2 * (SCREEN_WIDTH - 60), animated: false });
+    this.calendar.scrollTo({
+      y: 0,
+      x: 2 * (SCREEN_WIDTH - 60),
+      animated: false
+    });
   }
 &nbsp;
   generateTimes = ()<span class="fstat-no" title="function not covered" > =</span>&gt; {
     const times = <span class="cstat-no" title="statement not covered" >[];</span>
     fo<span class="cstat-no" title="statement not covered" >r (let i = 14<span class="cstat-no" title="statement not covered" >; i</span> &lt; TIME_LABELS_COUNT; i += 1) {</span>
-      const minutes = <span class="cstat-no" title="statement not covered" >i % 2 === 0 ? '00' : '30';</span>
+      const minutes = <span class="cstat-no" title="statement not covered" >i % 2 === 0 ? "00" : "30";</span>
       const hour = <span class="cstat-no" title="statement not covered" >Math.floor(i / 2);</span>
-      const time = <span class="cstat-no" title="statement not covered" >minutes === '30' ? '' : `${hour}:${minutes}`;</span>
+      const time = <span class="cstat-no" title="statement not covered" >minutes === "30" ? "" : `${hour}:${minutes}`;</span>
       ti<span class="cstat-no" title="statement not covered" >mes.push(time);</span>
     }
     re<span class="cstat-no" title="statement not covered" >turn times;</span>
   };<span class="cstat-no" title="statement not covered" ></span>
 &nbsp;
-  scrollEnded = (e<span class="fstat-no" title="function not covered" >ve</span>nt) =&gt; {
-    co<span class="cstat-no" title="statement not covered" >nst { nativeEvent:</span> { contentOffset<span class="cstat-no" title="statement not covered" >, contentSize } } = event;<span class="cstat-no" title="statement not covered" ></span></span>
+  scrollEnded = ev<span class="fstat-no" title="function not covered" >en</span>t =&gt; {
+    const {
+      nativeEvent: { contentOffset, contentSize }
+    } <span class="cstat-no" title="statement not covered" >= event;<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span>
     const { x: po<span class="cstat-no" title="statement not covered" >sition } = conte</span>ntOffset;
     const { width: <span class="cstat-no" title="statement not covered" >innerWidth } = con</span>tentSize;
     const newPage = <span class="cstat-no" title="statement not covered" >(position / innerWidth) * </span>5;
@@ -449,7 +458,7 @@ export default class WeekView extends Component {
     const { currentMom<span class="cstat-no" title="statement not covered" >ent } = this.state;</span>
     re<span class="cstat-no" title="statement not covered" >questAnimationFrame(()<span class="fstat-no" title="function not covered" > =</span>&gt; {</span>
       const newMoment = <span class="cstat-no" title="statement not covered" >moment(currentMoment)</span>
-        .add((newPage - 2) * numberOfDays, 'd')
+        .add((newPage - 2) * numberOfDays, "d")
         .toDate();
 &nbsp;
       th<span class="cstat-no" title="statement not covered" >is.setState({ currentMoment: newMoment });</span>
@@ -462,14 +471,14 @@ export default class WeekView extends Component {
     });
   };<span class="cstat-no" title="statement not covered" ></span>
 &nbsp;
-  scrollViewRef = (r<span class="fstat-no" title="function not covered" >ef</span>) =&gt; {
+  scrollViewRef = re<span class="fstat-no" title="function not covered" >f </span>=&gt; {
     th<span class="cstat-no" title="statement not covered" >is.calendar = ref;</span>
-  }<span class="cstat-no" title="statement not covered" ></span>
+  };<span class="cstat-no" title="statement not covered" ></span>
 &nbsp;
   prepareDates = (c<span class="fstat-no" title="function not covered" >ur</span>rentMoment, numberOfDays) =&gt; {
     const dates = <span class="cstat-no" title="statement not covered" >[];</span>
     fo<span class="cstat-no" title="statement not covered" >r (let i = -2<span class="cstat-no" title="statement not covered" >; i</span> &lt; 3; i += 1) {</span>
-      const date = <span class="cstat-no" title="statement not covered" >moment(currentMoment).add(numberOfDays * i, 'd');</span>
+      const date = <span class="cstat-no" title="statement not covered" >moment(currentMoment).add(numberOfDays * i, "d");</span>
       da<span class="cstat-no" title="statement not covered" >tes.push(date);</span>
     }
     re<span class="cstat-no" title="statement not covered" >turn dates;</span>
@@ -481,7 +490,7 @@ export default class WeekView extends Component {
       headerStyle,
       formatDateHeader,
       onEventPress,
-      events,
+      events
     } <span class="cstat-no" title="statement not covered" >= this.prop</span>s;<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span></span></span>
     const { currentMom<span class="cstat-no" title="statement not covered" >ent } = this.state;</span>
     const dates = <span class="cstat-no" title="statement not covered" >this.prepareDates(currentMoment, numberOfDays);</span>
@@ -512,10 +521,7 @@ export default class WeekView extends Component {
               ref={this.scrollViewRef}
             &gt;
               {dat<span class="fstat-no" title="function not covered" >es</span>.map(date =&gt; (<span class="cstat-no" title="statement not covered" ></span>
-                &lt;View
-                  key={date}
-                  style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
-                &gt;
+                &lt;View key={date} style={{ flex: 1, width: SCREEN_WIDTH - 60 }}&gt;
                   &lt;Events
                     key={dates}
                     times={this.times}
@@ -543,12 +549,12 @@ WeekView.propTypes = {
   onEventPress: PropTypes.func,
   headerStyle: PropTypes.object,
   selectedDate: PropTypes.instanceOf(Date).isRequired,
-  locale: PropTypes.string,
+  locale: PropTypes.string
 };
 &nbsp;
 WeekView.defaultProps = {
   events: [],
-  locale: 'en',
+  locale: "en"
 };
 &nbsp;</pre></td></tr>
 </table></pre>
@@ -556,7 +562,7 @@ WeekView.defaultProps = {
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Wed Nov 13 2019 14:33:35 GMT-0300 (Paraguay Summer Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Dec 13 2019 15:00:18 GMT-0300 (Paraguay Summer Time)
 </div>
 </div>
 <script src="../../../../../prettify.js"></script>

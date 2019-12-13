@@ -161,7 +161,9 @@
 <a name='L113'></a><a href='#L113'>113</a>
 <a name='L114'></a><a href='#L114'>114</a>
 <a name='L115'></a><a href='#L115'>115</a>
-<a name='L116'></a><a href='#L116'>116</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -177,6 +179,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -276,9 +280,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
-import { StyleSheet } from 'react-native';
-import { View, Text, Body } from 'native-base';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from "react";
+import { StyleSheet } from "react-native";
+import { View, Text, Body } from "native-base";
 &nbsp;
 export default class WhoSection extends React.Component {
   construct<span class="fstat-no" title="function not covered" >or(props) {<span class="cstat-no" title="statement not covered" ></span></span>
@@ -290,8 +294,10 @@ export default class WhoSection extends React.Component {
   }<span class="fstat-no" title="function not covered" ></span>
 &nbsp;
   componentWillReceiveProps(nextProps) {
-    if<span class="cstat-no" title="statement not covered" > (nextProps.who != this.props.who ||</span>
-      nextProps.permissions != this.props.permissions) {
+    if<span class="cstat-no" title="statement not covered" > (</span>
+      nextProps.who != this.props.who ||
+      nextProps.permissions != this.props.permissions
+    ) {
       th<span class="cstat-no" title="statement not covered" >is.setState({</span>
         who: nextProps.who,
         permissions: nextProps.permissions
@@ -302,11 +308,11 @@ export default class WhoSection extends React.Component {
   render() {
     co<span class="cstat-no" title="statement not covered" >nst { who, </span>permis<span class="cstat-no" title="statement not covered" >sions } = this.s</span>tate;<span class="cstat-no" title="statement not covered" ></span>
     re<span class="cstat-no" title="statement not covered" >turn (</span>
-      &lt;View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}&gt;
+      &lt;View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}&gt;
         {who &amp;&amp; who.name &amp;&amp; permissions.can_view_customer_contact ? (
           &lt;View
             style={{
-              flexDirection: 'row',
+              flexDirection: "row"
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Customer&lt;/Text&gt;
@@ -317,8 +323,8 @@ export default class WhoSection extends React.Component {
         {who &amp;&amp; who.home_phone &amp;&amp; permissions.can_view_customer_contact ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Home Phone&lt;/Text&gt;
@@ -329,8 +335,8 @@ export default class WhoSection extends React.Component {
         {who &amp;&amp; who.cell_phone &amp;&amp; permissions.can_view_customer_contact ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Cell Phone&lt;/Text&gt;
@@ -341,8 +347,8 @@ export default class WhoSection extends React.Component {
         {who &amp;&amp; who.work_phone &amp;&amp; permissions.can_view_customer_contact ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Work Phone&lt;/Text&gt;
@@ -353,8 +359,8 @@ export default class WhoSection extends React.Component {
         {who &amp;&amp; who.email &amp;&amp; permissions.can_view_customer_contact ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Email&lt;/Text&gt;
@@ -365,8 +371,8 @@ export default class WhoSection extends React.Component {
         {who &amp;&amp; who.move_type ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Move Type&lt;/Text&gt;
@@ -380,16 +386,16 @@ export default class WhoSection extends React.Component {
 &nbsp;
 var styles = StyleSheet.create({
   label: {
-    color: 'gray',
+    color: "gray",
     fontSize: 14,
-    width: 80,
+    width: 80
   },
   text: {
     flex: 1,
-    textAlign: 'left',
+    textAlign: "left",
     marginLeft: 8,
-    fontSize: 14,
-  },
+    fontSize: 14
+  }
 });
 &nbsp;</pre></td></tr>
 </table></pre>
@@ -397,7 +403,7 @@ var styles = StyleSheet.create({
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Wed Nov 13 2019 14:33:35 GMT-0300 (Paraguay Summer Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Dec 13 2019 15:00:18 GMT-0300 (Paraguay Summer Time)
 </div>
 </div>
 <script src="../../../../prettify.js"></script>

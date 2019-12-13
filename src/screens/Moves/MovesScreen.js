@@ -223,12 +223,10 @@ class MovesScreen extends React.Component {
                         ) : null}
 
                         <Text style={styles.cardBasicInfo}>
-                          {move.truck_name}
-                          ,
-                          {' '}
-                          {/* {move.estimation_time != ''
-                            ? `${move.estimation_time} hours`
-                            : ' '} */}
+                          {move.truck_name},{" "}
+                          {move.minimum_time != ""
+                            ? `${move.minimum_time} hours`
+                            : " "}
                         </Text>
                         {move.driver ||
                         move.mover_2_name ||

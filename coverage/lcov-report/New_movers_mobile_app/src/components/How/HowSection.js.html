@@ -366,22 +366,22 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
-import { StyleSheet } from 'react-native';
-import { View, Text } from 'native-base';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from "react";
+import { StyleSheet } from "react-native";
+import { View, Text } from "native-base";
 &nbsp;
 export default class HowSection extends React.Component {
   construct<span class="fstat-no" title="function not covered" >or(props) {<span class="cstat-no" title="statement not covered" ></span></span>
 <span class="cstat-no" title="statement not covered" >    super(props);</span>
 <span class="cstat-no" title="statement not covered" >    this.state = {</span>
-      how: props.how,<span class="cstat-no" title="statement not covered" ></span>
+      how: props.how<span class="cstat-no" title="statement not covered" ></span>
     };
   }<span class="fstat-no" title="function not covered" ></span>
 &nbsp;
   componentWillReceiveProps(nextProps) {
     if<span class="cstat-no" title="statement not covered" > (nextProps.how != this.props.how) {</span>
       th<span class="cstat-no" title="statement not covered" >is.setState({</span>
-        how: nextProps.how,
+        how: nextProps.how
       });
     }
   }<span class="fstat-no" title="function not covered" ></span>
@@ -389,11 +389,11 @@ export default class HowSection extends React.Component {
   render() {
     const { <span class="cstat-no" title="statement not covered" >how } = this.st</span>ate;
     re<span class="cstat-no" title="statement not covered" >turn (</span>
-      &lt;View style={{ flex: 1, flexDirection: 'column', paddingBottom: 8 }}&gt;
+      &lt;View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}&gt;
         {how &amp;&amp; how.truck &amp;&amp; how.truck.truck &amp;&amp; how.truck.truck.description ? (
           &lt;View
             style={{
-              flexDirection: 'row',
+              flexDirection: "row"
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Truck&lt;/Text&gt;
@@ -404,8 +404,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.truck &amp;&amp; how.truck.truck &amp;&amp; how.truck.truck.size ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Truck Size&lt;/Text&gt;
@@ -416,8 +416,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.equipment_note ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Notes&lt;/Text&gt;
@@ -428,8 +428,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.truck &amp;&amp; how.truck.number_man_id ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Movers&lt;/Text&gt;
@@ -440,8 +440,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.truck &amp;&amp; how.truck.user &amp;&amp; how.truck.user.name ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Driver&lt;/Text&gt;
@@ -452,8 +452,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.truck &amp;&amp; how.truck.mover2 &amp;&amp; how.truck.mover2.name ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Helper 1&lt;/Text&gt;
@@ -464,8 +464,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.truck &amp;&amp; how.truck.mover3 &amp;&amp; how.truck.mover3.name ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Helper 2&lt;/Text&gt;
@@ -476,8 +476,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.truck &amp;&amp; how.truck.mover4 &amp;&amp; how.truck.mover4.name ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Helper 3&lt;/Text&gt;
@@ -488,8 +488,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.truck &amp;&amp; how.truck.mover5 &amp;&amp; how.truck.mover5.name ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Helper 4&lt;/Text&gt;
@@ -500,8 +500,8 @@ export default class HowSection extends React.Component {
         {how &amp;&amp; how.truck &amp;&amp; how.truck.mover6 &amp;&amp; how.truck.mover6.name ? (
           &lt;View
             style={{
-              flexDirection: 'row',
-              marginTop: 5,
+              flexDirection: "row",
+              marginTop: 5
             }}
           &gt;
             &lt;Text style={styles.label}&gt;Helper 5&lt;/Text&gt;
@@ -515,16 +515,16 @@ export default class HowSection extends React.Component {
 &nbsp;
 var styles = StyleSheet.create({
   label: {
-    color: 'gray',
+    color: "gray",
     fontSize: 14,
-    width: 80,
+    width: 80
   },
   text: {
     flex: 1,
-    textAlign: 'left',
+    textAlign: "left",
     marginLeft: 8,
-    fontSize: 14,
-  },
+    fontSize: 14
+  }
 });
 &nbsp;</pre></td></tr>
 </table></pre>
@@ -532,7 +532,7 @@ var styles = StyleSheet.create({
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Wed Nov 13 2019 14:33:35 GMT-0300 (Paraguay Summer Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Dec 13 2019 15:00:18 GMT-0300 (Paraguay Summer Time)
 </div>
 </div>
 <script src="../../../../prettify.js"></script>

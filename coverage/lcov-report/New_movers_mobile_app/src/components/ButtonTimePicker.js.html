@@ -20,9 +20,9 @@
     </h1>
     <div class='clearfix'>
       <div class='fl pad1y space-right2'>
-        <span class="strong">42.22% </span>
+        <span class="strong">43.18% </span>
         <span class="quiet">Statements</span>
-        <span class='fraction'>19/45</span>
+        <span class='fraction'>19/44</span>
       </div>
       <div class='fl pad1y space-right2'>
         <span class="strong">0% </span>
@@ -35,9 +35,9 @@
         <span class='fraction'>1/7</span>
       </div>
       <div class='fl pad1y space-right2'>
-        <span class="strong">33.33% </span>
+        <span class="strong">34.78% </span>
         <span class="quiet">Lines</span>
-        <span class='fraction'>8/24</span>
+        <span class='fraction'>8/23</span>
       </div>
     </div>
     <p class="quiet">
@@ -143,7 +143,11 @@
 <a name='L95'></a><a href='#L95'>95</a>
 <a name='L96'></a><a href='#L96'>96</a>
 <a name='L97'></a><a href='#L97'>97</a>
-<a name='L98'></a><a href='#L98'>98</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -170,7 +174,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -199,10 +202,15 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -242,7 +250,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from "react";
 import { View, Text, Button } from "native-base";
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 import DateTimePicker from "react-native-modal-datetime-picker";
 &nbsp;
 export default class ButtonTimePicker extends React.Component {
@@ -258,14 +266,13 @@ export default class ButtonTimePicker extends React.Component {
     };
   }
 &nbsp;
-  _showDateTimePicker = ty<span class="fstat-no" title="function not covered" >pe</span> =&gt; {
+  _showDateTimePicker = ()<span class="fstat-no" title="function not covered" > =</span>&gt; {
     th<span class="cstat-no" title="statement not covered" >is.setState({ timePickerVisible: true });</span>
   };<span class="cstat-no" title="statement not covered" ></span>
 &nbsp;
   _hideDateTimePicker = ()<span class="fstat-no" title="function not covered" > =</span>&gt; this.setS<span class="cstat-no" title="statement not covered" >tate({ timePickerVisible: false });<span class="cstat-no" title="statement not covered" ></span></span>
 &nbsp;
   _handleDatePicked = (t<span class="fstat-no" title="function not covered" >yp</span>e, date) =&gt; {
-    co<span class="cstat-no" title="statement not covered" >nsole.log("Date picked", date)</span>
     th<span class="cstat-no" title="statement not covered" >is.props.handleActionButton(type, date);</span>
     th<span class="cstat-no" title="statement not covered" >is._hideDateTimePicker();</span>
   };<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ></span></span></span>
@@ -291,12 +298,13 @@ export default class ButtonTimePicker extends React.Component {
       is24Hour,
       timePickerVisible
     } <span class="cstat-no" title="statement not covered" >= this.stat</span>e;<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span></span></span></span>
-    let today = ne<span class="cstat-no" title="statement not covered" >w Date();</span>
+    const today = <span class="cstat-no" title="statement not covered" >new Date();</span>
     let date;
     if<span class="cstat-no" title="statement not covered" > (timePickerValue) {</span>
-      da<span class="cstat-no" title="statement not covered" >te = today.getFullYear() + '/' + (today.getMonth() + 1) + '/' + today.getDate() + " " + timePickerValue;</span>
+      da<span class="cstat-no" title="statement not covered" >te = `${today.getFullYear()}/${today.getMonth() +</span>
+        1}/${today.getDate()} ${timePickerValue}`;
     } else {
-      da<span class="cstat-no" title="statement not covered" >te = new Date()</span>
+      da<span class="cstat-no" title="statement not covered" >te = new Date();</span>
     }
 &nbsp;
     re<span class="cstat-no" title="statement not covered" >turn (</span>
@@ -307,18 +315,22 @@ export default class ButtonTimePicker extends React.Component {
           style={styles.buttonPicker}
         &gt;
           &lt;Text style={styles.buttonPickerPlaceHolder}&gt;
-            {timePickerValue ? timePickerValue : title}
+            {timePickerValue || title}
           &lt;/Text&gt;
         &lt;/Button&gt;
         &lt;DateTimePicker
           mode="time"
           is24Hour={is24Hour}
-          date={(type != "break" || type != "travel") ? new Date(date) : new Date("0")}
+          date={
+            type != "break" || type != "travel" ? new Date(date) : new Date("0")
+          }
           isVisible={timePickerVisible}
           onConfirm={this._handleDatePicked.bind(this, type)}
           onCancel={this._hideDateTimePicker}
-          datePickerModeAndroid={(type == "break" || type == "travel") ? "spinner" : "default"}
-          hideTitleContainerIOS={true}
+          datePickerModeAndroid={
+            type === "break" || type === "travel" ? "spinner" : "default"
+          }
+          hideTitleContainerIOS
         /&gt;
       &lt;/View&gt;
     );
@@ -328,10 +340,10 @@ export default class ButtonTimePicker extends React.Component {
 var styles = StyleSheet.create({
   buttonPicker: {
     borderColor: "#bdbdbd",
-    backgroundColor: '#ffffff',
-    width: 115,
+    backgroundColor: "#ffffff",
+    width: "100%",
     height: 55,
-    borderRadius: 5,
+    borderRadius: 5
   },
   buttonPickerPlaceHolder: {
     color: "black"
@@ -343,7 +355,7 @@ var styles = StyleSheet.create({
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Wed Nov 13 2019 14:33:35 GMT-0300 (Paraguay Summer Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Dec 13 2019 15:00:18 GMT-0300 (Paraguay Summer Time)
 </div>
 </div>
 <script src="../../../prettify.js"></script>

@@ -20,9 +20,9 @@
     </h1>
     <div class='clearfix'>
       <div class='fl pad1y space-right2'>
-        <span class="strong">37.29% </span>
+        <span class="strong">37.93% </span>
         <span class="quiet">Statements</span>
-        <span class='fraction'>22/59</span>
+        <span class='fraction'>22/58</span>
       </div>
       <div class='fl pad1y space-right2'>
         <span class="strong">15% </span>
@@ -35,9 +35,9 @@
         <span class='fraction'>4/10</span>
       </div>
       <div class='fl pad1y space-right2'>
-        <span class="strong">48.15% </span>
+        <span class="strong">46.43% </span>
         <span class="quiet">Lines</span>
-        <span class='fraction'>13/27</span>
+        <span class='fraction'>13/28</span>
       </div>
     </div>
     <p class="quiet">
@@ -104,7 +104,10 @@
 <a name='L56'></a><a href='#L56'>56</a>
 <a name='L57'></a><a href='#L57'>57</a>
 <a name='L58'></a><a href='#L58'>58</a>
-<a name='L59'></a><a href='#L59'>59</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -137,6 +140,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -158,66 +165,68 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { AsyncStorage } from 'react-native';
-import { login } from '../../api';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { AsyncStorage } from "react-native";
+import { login } from "../../api";
 import {
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_ERROR,
-  FETCHING_DATA_FAILURE,
-} from '../../constants/ActionType';
+  FETCHING_DATA_FAILURE
+} from "../../constants/ActionType";
 &nbsp;
 export const getData = item =&gt; ({
   type: FETCHING_DATA,
-  item,
+  item
 });
 &nbsp;
 export const getDataSuccess = (item, data = null) =&gt; ({<span class="branch-1 cbranch-no" title="branch not covered" ></span>
   type: FETCHING_DATA_SUCCESS,
   item,
-  data,
+  data
 });
 &nbsp;
 export const getDataError = (item, error) =&gt; ({
   type: FETCHING_DATA_ERROR,
   item,
-  error,
+  error
 });
 &nbsp;
 export const getDataFailure = (item, reason) =&gt; ({
   type: FETCHING_DATA_FAILURE,
   item,
-  reason,
+  reason
 });
 &nbsp;
-export const loginAction = <span class="fstat-no" title="function not covered" >(credentials</span>, company, navigate) =&gt; async (di<span class="cstat-no" title="statement not covered" >spatch) =&gt; {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span></span></span>
-  dispatch(g<span class="cstat-no" title="statement not covered" >etData('LOGIN'));</span>
+export const loginAction = <span class="fstat-no" title="function not covered" >(</span>
+  credentials,
+  company,
+  navigate<span class="cstat-no" title="statement not covered" ></span>
+) =&gt; async di<span class="fstat-no" title="function not covered" >spatch =&gt;</span> {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span>
+  dispatch(get<span class="cstat-no" title="statement not covered" >Data("LOGIN"));</span>
 &nbsp;
-  login(cred<span class="cstat-no" title="statement not covered" >entials, company)</span>
-    .then(async (response)<span class="fstat-no" title="function not covered" > =&gt; {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span></span></span>
-      if (response.status == 'ok') {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
-        dispatch(getDa<span class="cstat-no" title="statement not covered" >taSuccess('LOGIN'));<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span></span>
+  login(creden<span class="cstat-no" title="statement not covered" >tials, company)</span>
+    .then(async response =&gt; <span class="fstat-no" title="function not covered" >{<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span></span></span>
+      if (response.status === "ok") {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
+        dispatch(getData<span class="cstat-no" title="statement not covered" >Success("LOGIN"));<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span></span>
         try {
-          await AsyncStorage.setItem('access_token', response.token);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
-          await AsyncStorage.setItem('company', company);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
-          await AsyncStorage.setItem('current_email', credentials.email);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
-          await AsyncStorage.setItem('current_password', credentials.password);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
-          await AsyncStorage.setItem('current_username', response.user.name);
-          navigate('Mo<span class="cstat-no" title="statement not covered" >ves');<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span></span></span>
+          await AsyncStorage.setItem("access_token", response.token);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
+          await AsyncStorage.setItem("company", company);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
+          await AsyncStorage.setItem("current_email", credentials.email);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
+          await AsyncStorage.setItem("current_password", credentials.password);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span>
+          await AsyncStorage.setItem("current_username", response.user.name);
+          navigate("Move<span class="cstat-no" title="statement not covered" >s");<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span></span></span>
         } catch (e) {
-          console.log(<span class="cstat-no" title="statement not covered" >'ERORR LOCAL STORAGE', e);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span>
+          console.error(<span class="cstat-no" title="statement not covered" >e);<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ></span></span></span>
         }
       } else {
-        dispatch(getDa<span class="cstat-no" title="statement not covered" >taError('LOGIN', response.error));<span class="cstat-no" title="statement not covered" ></span></span>
+        dispatch(getData<span class="cstat-no" title="statement not covered" >Error("LOGIN", response.error));<span class="cstat-no" title="statement not covered" ></span></span>
       }
     })
-    .catch((err) =<span class="fstat-no" title="function not covered" >&gt; </span>{
-      console.<span class="cstat-no" title="statement not covered" >log('ERRO ON LOGIN', err);</span>
-      dispatch<span class="cstat-no" title="statement not covered" >(getDataFailure('LOGIN', err));</span>
+    .catch(err =&gt; {<span class="fstat-no" title="function not covered" ></span>
+      dispatch(g<span class="cstat-no" title="statement not covered" >etDataFailure("LOGIN", err));</span>
     });<span class="cstat-no" title="statement not covered" ></span>
 };
 &nbsp;</pre></td></tr>
@@ -226,7 +235,7 @@ export const loginAction = <span class="fstat-no" title="function not covered" >
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Wed Nov 13 2019 14:33:35 GMT-0300 (Paraguay Summer Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Dec 13 2019 15:00:18 GMT-0300 (Paraguay Summer Time)
 </div>
 </div>
 <script src="../../../../prettify.js"></script>

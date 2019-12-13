@@ -132,40 +132,40 @@
 <a name='L84'></a><a href='#L84'>84</a>
 <a name='L85'></a><a href='#L85'>85</a>
 <a name='L86'></a><a href='#L86'>86</a>
-<a name='L87'></a><a href='#L87'>87</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<a name='L87'></a><a href='#L87'>87</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -189,10 +189,10 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -216,90 +216,90 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { AsyncStorage } from 'react-native';
-import { moves, pastMoves } from '../../api';
-import { getFirstTodayIndex } from '../../utils/helperFunction';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { AsyncStorage } from "react-native";
+import { moves, pastMoves } from "../../api";
+import { getFirstTodayIndex } from "../../utils/helperFunction";
 import {
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_ERROR,
-  FETCHING_DATA_FAILURE,
-} from '../../constants/ActionType';
+  FETCHING_DATA_FAILURE
+} from "../../constants/ActionType";
 &nbsp;
 export const getData = item =&gt; ({
   type: FETCHING_DATA,
-  item,
+  item
 });
 &nbsp;
 export const getDataSuccess = (item, data = null, firstTodayIndex) =&gt; ({<span class="branch-0 cbranch-no" title="branch not covered" ><span class="branch-1 cbranch-no" title="branch not covered" ></span></span>
   type: FETCHING_DATA_SUCCESS,
   item,
   data,
-  firstTodayIndex,
+  firstTodayIndex
 });
 &nbsp;
 export const getDataError = (item, error) =&gt; ({
   type: FETCHING_DATA_ERROR,
   item,
-  error,
+  error
 });
 &nbsp;
 export const getDataFailure = item =&gt; ({
   type: FETCHING_DATA_FAILURE,
-  item,
+  item
 });
 &nbsp;
-export const movesAction = <span class="fstat-no" title="function not covered" >navigate =&gt; </span>async (disp<span class="cstat-no" title="statement not covered" >atch) =&gt; {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span></span></span>
-  dispatch(g<span class="cstat-no" title="statement not covered" >etData('MOVES'));</span>
-  AsyncStora<span class="cstat-no" title="statement not covered" >ge.getItem('access_token', (err, token) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
-    AsyncStora<span class="cstat-no" title="statement not covered" >ge.getItem('company', (err, company) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
+export const movesAction = <span class="fstat-no" title="function not covered" >navigate =&gt; </span>async dispa<span class="cstat-no" title="statement not covered" >tch =&gt; {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span></span></span>
+  dispatch(g<span class="cstat-no" title="statement not covered" >etData("MOVES"));</span>
+  AsyncStora<span class="cstat-no" title="statement not covered" >ge.getItem("access_token", (err, token) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
+    AsyncStora<span class="cstat-no" title="statement not covered" >ge.getItem("company", (err, company) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
       moves(toke<span class="cstat-no" title="statement not covered" >n, company)</span>
-        .then((respon<span class="fstat-no" title="function not covered" >se</span>) =&gt; {
-          if (resp<span class="cstat-no" title="statement not covered" >onse.status == 'ok') {</span>
+        .then(respons<span class="fstat-no" title="function not covered" >e </span>=&gt; {
+          if (resp<span class="cstat-no" title="statement not covered" >onse.status === "ok") {</span>
             const firstTodayIndex = respon<span class="cstat-no" title="statement not covered" >se.move_records.findIndex(</span>
-              getFirstTodayIndex,
+              getFirstTodayIndex
             );
             dispatch<span class="cstat-no" title="statement not covered" >(</span>
-              getDataSuccess('MOVES', response.move_records, firstTodayIndex),
+              getDataSuccess("MOVES", response.move_records, firstTodayIndex)
             );
           } else {
-            dispatch<span class="cstat-no" title="statement not covered" >(getDataError('MOVES', response.error));</span>
-            AsyncSto<span class="cstat-no" title="statement not covered" >rage.removeItem('access_token', (err, token) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
-              navigate<span class="cstat-no" title="statement not covered" >('Login');</span>
+            dispatch<span class="cstat-no" title="statement not covered" >(getDataError("MOVES", response.error));</span>
+            AsyncSto<span class="cstat-no" title="statement not covered" >rage.removeItem("access_token", (err, token) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
+              navigate<span class="cstat-no" title="statement not covered" >("Login");</span>
             });
           }
         })
-        .catch((err) =<span class="fstat-no" title="function not covered" >&gt; </span>{
-          dispatch<span class="cstat-no" title="statement not covered" >(getDataFailure('MOVES'));</span>
+        .catch(err =&gt; <span class="fstat-no" title="function not covered" >{</span>
+          dispatch<span class="cstat-no" title="statement not covered" >(getDataFailure("MOVES"));</span>
         });
     });
   });<span class="cstat-no" title="statement not covered" ></span>
 };
 &nbsp;
-export const pastMovesAction = <span class="fstat-no" title="function not covered" >navigate =&gt; asyn</span>c (dispatch<span class="cstat-no" title="statement not covered" >) =&gt; {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span></span></span>
-  dispatch(g<span class="cstat-no" title="statement not covered" >etData('MOVES'));</span>
-  AsyncStora<span class="cstat-no" title="statement not covered" >ge.getItem('access_token', (err, token) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
-    AsyncStora<span class="cstat-no" title="statement not covered" >ge.getItem('company', (err, company) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
+export const pastMovesAction = <span class="fstat-no" title="function not covered" >navigate =&gt; asyn</span>c dispatch <span class="cstat-no" title="statement not covered" >=&gt; {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span></span></span>
+  dispatch(g<span class="cstat-no" title="statement not covered" >etData("MOVES"));</span>
+  AsyncStora<span class="cstat-no" title="statement not covered" >ge.getItem("access_token", (err, token) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
+    AsyncStora<span class="cstat-no" title="statement not covered" >ge.getItem("company", (err, company) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
       pastMoves(<span class="cstat-no" title="statement not covered" >token, company)</span>
-        .then((respon<span class="fstat-no" title="function not covered" >se</span>) =&gt; {
-          if (resp<span class="cstat-no" title="statement not covered" >onse.status == 'ok') {</span>
+        .then(respons<span class="fstat-no" title="function not covered" >e </span>=&gt; {
+          if (resp<span class="cstat-no" title="statement not covered" >onse.status === "ok") {</span>
             const firstTodayIndex = respon<span class="cstat-no" title="statement not covered" >se.move_records.findIndex(</span>
-              getFirstTodayIndex,
+              getFirstTodayIndex
             );
             dispatch<span class="cstat-no" title="statement not covered" >(</span>
-              getDataSuccess('MOVES', response.move_records, firstTodayIndex),
+              getDataSuccess("MOVES", response.move_records, firstTodayIndex)
             );
           } else {
-            dispatch<span class="cstat-no" title="statement not covered" >(getDataError('MOVES', response.error));</span>
-            AsyncSto<span class="cstat-no" title="statement not covered" >rage.removeItem('access_token', (err, token) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
-              navigate<span class="cstat-no" title="statement not covered" >('Login');</span>
+            dispatch<span class="cstat-no" title="statement not covered" >(getDataError("MOVES", response.error));</span>
+            AsyncSto<span class="cstat-no" title="statement not covered" >rage.removeItem("access_token", (err, token) =&gt; {<span class="fstat-no" title="function not covered" ></span></span>
+              navigate<span class="cstat-no" title="statement not covered" >("Login");</span>
             });
           }
         })
-        .catch((err) =<span class="fstat-no" title="function not covered" >&gt; </span>{
-          dispatch<span class="cstat-no" title="statement not covered" >(getDataFailure('MOVES'));</span>
+        .catch(err =&gt; <span class="fstat-no" title="function not covered" >{</span>
+          dispatch<span class="cstat-no" title="statement not covered" >(getDataFailure("MOVES"));</span>
         });
     });
   });<span class="cstat-no" title="statement not covered" ></span>
@@ -310,7 +310,7 @@ export const pastMovesAction = <span class="fstat-no" title="function not covere
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Wed Nov 13 2019 14:33:35 GMT-0300 (Paraguay Summer Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Dec 13 2019 15:00:18 GMT-0300 (Paraguay Summer Time)
 </div>
 </div>
 <script src="../../../../prettify.js"></script>

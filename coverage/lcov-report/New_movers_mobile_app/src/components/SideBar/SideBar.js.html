@@ -27,7 +27,7 @@
       <div class='fl pad1y space-right2'>
         <span class="strong">0% </span>
         <span class="quiet">Branches</span>
-        <span class='fraction'>0/8</span>
+        <span class='fraction'>0/10</span>
       </div>
       <div class='fl pad1y space-right2'>
         <span class="strong">16.67% </span>
@@ -139,10 +139,18 @@
 <a name='L91'></a><a href='#L91'>91</a>
 <a name='L92'></a><a href='#L92'>92</a>
 <a name='L93'></a><a href='#L93'>93</a>
-<a name='L94'></a><a href='#L94'>94</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -152,15 +160,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -230,47 +230,56 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
-import { ImageBackground, View, AsyncStorage } from 'react-native';
-import { Ionicons, FontAwesome, MaterialCommunityIcons } from '@expo/vector-icons';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from "react";
+import { ImageBackground, View, AsyncStorage } from "react-native";
 import {
-  Container, Content, Text, List, ListItem,
-} from 'native-base';
+  Ionicons,
+  FontAwesome,
+  FontAwesome5,
+  MaterialCommunityIcons
+} from "@expo/vector-icons";
+import { Container, Content, Text, List, ListItem } from "native-base";
 &nbsp;
-let app = require('../../../app.json');
+const app = require("../../../app.json");
 &nbsp;
 const routes = [
   {
-    route: 'Moves',
-    title: 'Upcoming Moves',
-    icon: 'truck',
-    iconType: 'MaterialCommunityIcons',
+    route: "Home",
+    title: "Home",
+    icon: "md-home",
+    iconType: "Ionicons"
   },
   {
-    route: 'PastMoves',
-    title: 'Past Moves',
-    icon: 'truck',
-    iconType: 'FontAwesome',
-  },
-  {
-    route: 'Schedule',
-    title: 'Schedule',
-    icon: 'calendar',
-    iconType: 'FontAwesome',
-  },
-  {
-    route: 'Logout',
-    title: 'Logout',
-    icon: 'md-log-out',
-    iconType: 'Ionicons',
-  },
+    route: "Logout",
+    title: "Logout",
+    icon: "md-log-out",
+    iconType: "Ionicons"
+  }
 ];
 export default class SideBar extends React.Component {<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="fstat-no" title="function not covered" ></span></span></span></span>
   logout() {
     As<span class="cstat-no" title="statement not covered" >yncStorage.clear();</span>
-    th<span class="cstat-no" title="statement not covered" >is.props.navigation.navigate('Login');</span>
+    th<span class="cstat-no" title="statement not covered" >is.props.navigation.navigate("Login");</span>
   }<span class="fstat-no" title="function not covered" ></span>
 &nbsp;
   render() {<span class="cstat-no" title="statement not covered" ></span>
@@ -286,9 +295,9 @@ export default class SideBar extends React.Component {<span class="cstat-no" tit
             }}
           &gt;
             &lt;ImageBackground
-              source={require('../../images/logo_dark.png')}
+              source={require("../../images/logo_dark.png")}
               style={{
-                height: '100%',
+                height: "100%"
               }}
             /&gt;
           &lt;/View&gt;
@@ -298,28 +307,46 @@ export default class SideBar extends React.Component {<span class="cstat-no" tit
               renderRow={data <span class="fstat-no" title="function not covered" >=&gt; (<span class="cstat-no" title="statement not covered" ></span></span>
                 &lt;ListItem
                   button
-                  onPress={() =&gt; (<span class="fstat-no" title="function not covered" >data.rou</span>te <span class="cstat-no" title="statement not covered" >== 'Logout'</span>
-                    ? this.logout()
-                    : this.props.navigation.navigate(data.route))
+                  onPress={() =&gt;<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ></span></span>
+                    data.route === "Logout"
+                      ? this.logout()
+                      : this.props.navigation.navigate(data.route)
                   }
                 &gt;
-                  {data.iconType === 'Ionicons' &amp;&amp; (
+                  {data.iconType === "Ionicons" &amp;&amp; (
                     &lt;Ionicons name={data.icon} size={20} color="gray" /&gt;
                   )}
 &nbsp;
-                  {data.iconType === 'MaterialCommunityIcons' &amp;&amp; (
-                    &lt;MaterialCommunityIcons name={data.icon} size={20} color="gray" /&gt;
+                  {data.iconType === "MaterialCommunityIcons" &amp;&amp; (
+                    &lt;MaterialCommunityIcons
+                      name={data.icon}
+                      size={20}
+                      color="gray"
+                    /&gt;
                   )}
 &nbsp;
-                  {data.iconType === 'FontAwesome' &amp;&amp; (
+                  {data.iconType === "FontAwesome" &amp;&amp; (
                     &lt;FontAwesome name={data.icon} size={18} color="gray" /&gt;
+                  )}
+&nbsp;
+                  {data.iconType === "FontAwesome5" &amp;&amp; (
+                    &lt;FontAwesome5 name={data.icon} size={18} color="gray" /&gt;
                   )}
                   &lt;Text style={{ marginLeft: 5 }}&gt;{data.title}&lt;/Text&gt;
                 &lt;/ListItem&gt;
               )}
             /&gt;
           &lt;/View&gt;
-          &lt;Text style={{color: '#ccc', fontSize: 14, marginLeft: 16, marginTop: 16}}&gt;{'Version ' + app.expo.version}&lt;/Text&gt;
+          &lt;Text
+            style={{
+              color: "#ccc",
+              fontSize: 14,
+              marginLeft: 16,
+              marginTop: 16
+            }}
+          &gt;
+            {`Version ${app.expo.version}`}
+          &lt;/Text&gt;
         &lt;/Content&gt;
       &lt;/Container&gt;
     );
@@ -331,7 +358,7 @@ export default class SideBar extends React.Component {<span class="cstat-no" tit
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Wed Nov 13 2019 14:33:35 GMT-0300 (Paraguay Summer Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Dec 13 2019 15:00:18 GMT-0300 (Paraguay Summer Time)
 </div>
 </div>
 <script src="../../../../prettify.js"></script>
