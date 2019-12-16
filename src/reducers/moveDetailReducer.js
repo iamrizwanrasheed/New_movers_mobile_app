@@ -112,7 +112,7 @@ export default function moveDetailsReducer(state = initialState, action) {
           ...state,
           updating: false
         };
-        
+
       case SET_CONFIRM_DATA_SUCCESS:
         data = {
           ...state.data,

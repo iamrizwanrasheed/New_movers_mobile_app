@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 import { View, Text, ListItem, Body } from "native-base";
 import { CheckBox } from "react-native-elements";
 import { MaterialIcons } from "@expo/vector-icons";
-import { round } from '../../utils/helperFunction';
+import { round } from "../../utils/helperFunction";
 
 export default function Taxes(props) {
   const { move, onChangeTextHandler, isComplete, permissions } = props;
@@ -16,8 +16,7 @@ export default function Taxes(props) {
           <Text style={styles.title}>Taxes</Text>
         </View>
         <Text style={styles.amount}>
-          $
-          {round(parseFloat(move.gst_hst || 0) + parseFloat(move.pst || 0), 2)}
+          ${round(parseFloat(move.gst_hst || 0) + parseFloat(move.pst || 0), 2)}
         </Text>
       </View>
 
@@ -43,7 +42,12 @@ export default function Taxes(props) {
             checked={move.gst_hst_checked}
           />
           <Body>
-            <Text>GST {move.gst_hst_checked ? ` ($${round(parseFloat(move.gst_hst || 0), 2)})` : '' }</Text>
+            <Text>
+              GST{" "}
+              {move.gst_hst_checked
+                ? ` ($${round(parseFloat(move.gst_hst || 0), 2)})`
+                : ""}
+            </Text>
           </Body>
         </ListItem>
         <ListItem>
@@ -63,7 +67,10 @@ export default function Taxes(props) {
             checked={move.pst_checked}
           />
           <Body>
-            <Text>PST {move.pst_checked ? ` ($${round(parseFloat(move.pst), 2)})` : '' }</Text>
+            <Text>
+              PST{" "}
+              {move.pst_checked ? ` ($${round(parseFloat(move.pst), 2)})` : ""}
+            </Text>
           </Body>
         </ListItem>
       </View>

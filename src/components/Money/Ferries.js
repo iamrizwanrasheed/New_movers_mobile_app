@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet } from "react-native";
 import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { round } from '../../utils/helperFunction';
+import { round } from "../../utils/helperFunction";
 
 export default function Ferries({
   money,
@@ -33,7 +33,10 @@ export default function Ferries({
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={`$${round(parseFloat(money.ferries.amount || 0), 2)}`}
+              defaultValue={`$${round(
+                parseFloat(money.ferries.amount || 0),
+                2
+              )}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={event =>
                 onChangeTextHandler(event.nativeEvent.text, "ferry_amount")

@@ -87,7 +87,8 @@ exports[`<Taxes /> Snapshot render the component 1`] = `
       />
       <Styled(Body)>
         <Styled(Text)>
-          GST 
+          GST
+           
         </Styled(Text)>
       </Styled(Body)>
     </Styled(ListItem)>
@@ -113,7 +114,8 @@ exports[`<Taxes /> Snapshot render the component 1`] = `
       />
       <Styled(Body)>
         <Styled(Text)>
-          PST 
+          PST
+           
         </Styled(Text)>
       </Styled(Body)>
     </Styled(ListItem)>

@@ -4,7 +4,7 @@ import { StyleSheet } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { addTimes, getTimeDiff } from "../../utils/helperFunction";
 import ButtonTimePicker from "../ButtonTimePicker";
-import { round } from '../../utils/helperFunction';
+import { round } from "../../utils/helperFunction";
 
 class MoveCost extends React.Component {
   constructor(props) {
@@ -65,7 +65,10 @@ class MoveCost extends React.Component {
             <Item regular style={styles.input}>
               <Input
                 placeholderTextColor="gray"
-                defaultValue={`$${round(parseFloat(money.move_cost.hourly_rate || 0), 2)}`}
+                defaultValue={`$${round(
+                  parseFloat(money.move_cost.hourly_rate || 0),
+                  2
+                )}`}
                 editable={!isComplete && permissions.can_edit_my_moves}
                 style={styles.input}
                 onChange={event =>

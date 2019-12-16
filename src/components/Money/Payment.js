@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet } from "react-native";
 import { View, Text } from "native-base";
-import { round } from '../../utils/helperFunction';
+import { round } from "../../utils/helperFunction";
 
 const Payment = ({ money, payment }) => (
   <View>

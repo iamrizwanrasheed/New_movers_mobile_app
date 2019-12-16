@@ -234,8 +234,8 @@ class StatementScreen extends React.Component {
     ) : this.props.statement.data.length === 0 &&
       this.props.statement.isFetching ? (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-          <Text style={{ fontSize: 18 }}>No data found </Text>
-        </View>
+        <Text style={{ fontSize: 18 }}>No data found </Text>
+      </View>
     ) : (
       <View style={{ backgroundColor: "#fff", flex: 1 }}>
         <StatusBar barStyle="default" />

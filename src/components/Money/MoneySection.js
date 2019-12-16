@@ -530,7 +530,6 @@ export default class MoneySection extends React.Component {
     this.closeAddChargeModal();
   }
 
-
   renderAddChargeModal = () => (
     <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
       <Text style={styles.modalTitle}>Add Charges</Text>

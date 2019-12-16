@@ -42,7 +42,7 @@ import {
   Toast,
   Icon
 } from "native-base";
-import { round } from '../../utils/helperFunction';
+import { round } from "../../utils/helperFunction";
 // let app = require('../../../app.json');
 
 export default class MoveDetailScreen extends React.Component {
@@ -116,7 +116,7 @@ export default class MoveDetailScreen extends React.Component {
         actionName = "submit";
         actionIcon = "share";
       } else {
-        console.log(stage, sub_stage)
+        console.log(stage, sub_stage);
         console.log(
           "conditions not match! stilll remain to check substage payment and post"
         );
@@ -1574,14 +1574,14 @@ export default class MoveDetailScreen extends React.Component {
           parseFloat(data.move.gst_hst) -
           parseFloat(data.move.pst);
 
-          console.log("new tiotal cost", newTotalCost)
+        console.log("new tiotal cost", newTotalCost);
 
         newTotalCost =
           parseFloat(newTotalCost) -
           parseFloat(data.money.packing_supplies.total_packing) +
           parseFloat(value);
 
-          console.log("new tiotal cost", newTotalCost)
+        console.log("new tiotal cost", newTotalCost);
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
         const stopLocationListLength = data.where.location_to.length;
@@ -1598,9 +1598,9 @@ export default class MoveDetailScreen extends React.Component {
           newTotalCost - totalTip
         );
 
-        console.log("taxt cost", taxCost)
-        console.log("pst tax", pstTax)
-        console.log("gst tax", hstTax)
+        console.log("taxt cost", taxCost);
+        console.log("pst tax", pstTax);
+        console.log("gst tax", hstTax);
 
         totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
 
@@ -3824,7 +3824,10 @@ export default class MoveDetailScreen extends React.Component {
           this.state.data.move &&
           this.state.data.move.total_cost && (
             <Text style={styles.text}>
-              {`$ ${round(parseFloat(this.state.data.move.total_cost || 0), 2)}`}
+              {`$ ${round(
+                parseFloat(this.state.data.move.total_cost || 0),
+                2
+              )}`}
             </Text>
           )}
 
@@ -3843,7 +3846,10 @@ export default class MoveDetailScreen extends React.Component {
             <Input
               placeholder="Enter payment"
               style={styles.textInput}
-              defaultValue={round(parseFloat(this.state.data.money.payment || 0), 2)}
+              defaultValue={round(
+                parseFloat(this.state.data.money.payment || 0),
+                2
+              )}
               placeholderTextColor="gray"
               onChangeText={text => this.setState({ paymentAmount: text })}
             />
@@ -3859,9 +3865,12 @@ export default class MoveDetailScreen extends React.Component {
           this.state.data.move &&
           this.state.data.move.balance_due && (
             <Text style={styles.text}>
-              {`$ ${round(parseFloat(this.state.data.move.total_cost || 0) -
-                parseFloat(this.state.data.money.desposit || 0) -
-                parseFloat(this.state.paymentAmount || 0), 2)}`}
+              {`$ ${round(
+                parseFloat(this.state.data.move.total_cost || 0) -
+                  parseFloat(this.state.data.money.desposit || 0) -
+                  parseFloat(this.state.paymentAmount || 0),
+                2
+              )}`}
             </Text>
           )}
 
@@ -4166,9 +4175,10 @@ export default class MoveDetailScreen extends React.Component {
                 <ExpandableCard
                   title="Money"
                   icon="dollar"
-                  info={`Balance Due: $${round(parseFloat(
-                    data.move.balance_due || 0
-                  ), 2)}`}
+                  info={`Balance Due: $${round(
+                    parseFloat(data.move.balance_due || 0),
+                    2
+                  )}`}
                   move={data.move}
                 >
                   <MoneySection

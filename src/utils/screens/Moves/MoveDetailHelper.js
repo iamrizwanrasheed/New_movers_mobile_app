@@ -13,20 +13,16 @@ import { Toast } from "native-base";
  *
  * @returns {number} - The total move cost in decimal
  */
-export const calculateMoveCost = (
-  moveCostType,
-  hourlyRate,
-  totalHours
-) => {
+export const calculateMoveCost = (moveCostType, hourlyRate, totalHours) => {
   console.log("total hours", totalHours);
-   let moveCost = 0.0;
-   if (moveCostType === 'Hourly' || moveCostType === '') {
-      moveCost = totalHours * parseFloat(hourlyRate || 0.0);
-   }
+  let moveCost = 0.0;
+  if (moveCostType === "Hourly" || moveCostType === "") {
+    moveCost = totalHours * parseFloat(hourlyRate || 0.0);
+  }
 
-   if (moveCostType === 'Flat') {
+  if (moveCostType === "Flat") {
     moveCost = parseFloat(hourlyRate || 0.0);
-   }
+  }
 
   // if (timeStop && (moveCostType == "Hourly" || moveCostType == "")) {
   //   moveCost =
@@ -273,12 +269,7 @@ export const recalculateAllCosts = (
   stopLocationList
 ) => {
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
-  let totalHours = getTotalHours(
-    timeBreak,
-    travel,
-    estimationTime,
-    timeDiff,
-  );
+  let totalHours = getTotalHours(timeBreak, travel, estimationTime, timeDiff);
   console.log(`Total hours: ${totalHours}`);
 
   // Move cost calculation

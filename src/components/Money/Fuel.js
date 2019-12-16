@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
 import { StyleSheet } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { round } from '../../utils/helperFunction'
+import { round } from "../../utils/helperFunction";
 
 const Fuel = ({ isComplete, permissions, money, onChangeTextHandler }) => (
   <View>
@@ -44,7 +44,10 @@ const Fuel = ({ isComplete, permissions, money, onChangeTextHandler }) => (
         <Item regular style={styles.input}>
           <Input
             placeholderTextColor="gray"
-            defaultValue={(money.fuel.fuel_type === '% of Move Cost' ? '%' : '$') + round(parseFloat(money.fuel.amount || 0), 2)}
+            defaultValue={
+              (money.fuel.fuel_type === "% of Move Cost" ? "%" : "$") +
+              round(parseFloat(money.fuel.amount || 0), 2)
+            }
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
               onChangeTextHandler(event.nativeEvent.text, "fuel_amount")

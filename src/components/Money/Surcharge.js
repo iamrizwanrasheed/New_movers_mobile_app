@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { View, Text, Item, Input } from "native-base";
-import { round } from '../../utils/helperFunction';
+import { round } from "../../utils/helperFunction";
 
 const Surcharge = ({ money, permissions, isComplete, onChangeTextHandler }) => (
   <View>
@@ -44,7 +44,10 @@ const Surcharge = ({ money, permissions, isComplete, onChangeTextHandler }) => (
         <Item regular style={styles.input}>
           <Input
             placeholderTextColor="gray"
-            defaultValue={`$${round(parseFloat(money.surcharge.surcharge || 0), 2)}`}
+            defaultValue={`$${round(
+              parseFloat(money.surcharge.surcharge || 0),
+              2
+            )}`}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
               onChangeTextHandler(event.nativeEvent.text, "surcharge_amount")

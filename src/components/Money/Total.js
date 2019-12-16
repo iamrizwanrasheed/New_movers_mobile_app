@@ -1,9 +1,15 @@
-import React from 'react';
-import { StyleSheet } from 'react-native';
-import { View, Text, Item, Input } from 'native-base';
-import { round } from '../../utils/helperFunction';
+import React from "react";
+import { StyleSheet } from "react-native";
+import { View, Text, Item, Input } from "native-base";
+import { round } from "../../utils/helperFunction";
 
-const Total = ({ move, money, isComplete, permissions, onChangeTextHandler }) => (
+const Total = ({
+  move,
+  money,
+  isComplete,
+  permissions,
+  onChangeTextHandler
+}) => (
   <View>
     {/* Gray line */}
     <View style={styles.grayLine} />

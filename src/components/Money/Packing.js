@@ -2,7 +2,7 @@ import React from "react";
 import { Feather } from "@expo/vector-icons";
 import { StyleSheet } from "react-native";
 import { View, Text, Item, Input } from "native-base";
-import { round } from '../../utils/helperFunction';
+import { round } from "../../utils/helperFunction";
 
 const Packing = ({ isComplete, money, onChangeTextHandler, permissions }) => (
   <View>
@@ -41,7 +41,10 @@ const Packing = ({ isComplete, money, onChangeTextHandler, permissions }) => (
         <Item regular style={styles.input}>
           <Input
             placeholderTextColor="gray"
-            defaultValue={`$${round(parseFloat(money.packing_supplies.other || 0), 2)}`}
+            defaultValue={`$${round(
+              parseFloat(money.packing_supplies.other || 0),
+              2
+            )}`}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
               onChangeTextHandler(event.nativeEvent.text, "packing_amount")

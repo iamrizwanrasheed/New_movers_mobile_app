@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet } from "react-native";
 import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { round } from '../../utils/helperFunction';
+import { round } from "../../utils/helperFunction";
 
 export const Discount = ({
   amount,
@@ -20,9 +20,7 @@ export const Discount = ({
         <FontAwesome5 name="tag" size={18} style={styles.icon} />
         <Text style={styles.title}>Discount</Text>
       </View>
-      <Text style={styles.amount}>
-        -${round(parseFloat(discount || 0), 2)}
-      </Text>
+      <Text style={styles.amount}>-${round(parseFloat(discount || 0), 2)}</Text>
     </View>
 
     {/* Gray line */}
@@ -52,7 +50,10 @@ export const Discount = ({
         <Item regular style={styles.input}>
           <Input
             placeholderTextColor="gray"
-            defaultValue={(discountType === 'Percent' ? '%' : '$') + round(parseFloat(amount || 0), 2)}
+            defaultValue={
+              (discountType === "Percent" ? "%" : "$") +
+              round(parseFloat(amount || 0), 2)
+            }
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
               onChangeTextHandler(event.nativeEvent.text, "amount")
