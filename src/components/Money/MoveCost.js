@@ -289,7 +289,7 @@ var styles = StyleSheet.create({
   },
   pickerWrapper: {
     borderRadius: 5,
-    borderWidth: 1,
+    borderWidth: 0.5,
     borderColor: "#ccc",
     overflow: "hidden",
     height: 55,
