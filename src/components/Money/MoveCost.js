@@ -83,7 +83,22 @@ class MoveCost extends React.Component {
 
           <View style={{ flex: 1 }}>
             <Text style={styles.label}>MIN TOTAL TIME</Text>
-            <Text style={styles.total}>{money.move_cost.minimum_time}</Text>
+            <ButtonTimePicker
+              title="Min Total Time"
+              type="min_total_time"
+              isEditable={
+                !!(
+                  (actionName === "start" ||
+                    actionName === "stop" ||
+                    actionName === "sendInvoice" ||
+                    actionName === "submit") &&
+                  permissions.can_edit_my_moves
+                )
+              }
+              is24Hour
+              value={money.move_cost.minimum_time}
+              handleActionButton={handleActionButton}
+            />
           </View>
         </View>
 

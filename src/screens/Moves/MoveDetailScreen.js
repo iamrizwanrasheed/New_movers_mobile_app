@@ -165,6 +165,12 @@ export default class MoveDetailScreen extends React.Component {
     let alertTitle;
     let alertContent;
     switch (actionName) {
+      case "min_total_time":
+        alertTitle = "Update Minimum time for this move?";
+        alertContent =
+          "The value of the minimum time is used to estimate the cost of the move";
+        this.moveHandleClick(time, "min_total_time", alertTitle, alertContent);
+        break;
       case "start":
         alertTitle = "Start this move?";
         alertContent = "A start time will be recorded on the move contract.";
@@ -3367,11 +3373,13 @@ export default class MoveDetailScreen extends React.Component {
    */
   onPressOk = (action, date) => {
     let time;
+    let minimumTotalTime;
     let timeConverted;
     let timeStart;
     let timeStop;
     let timeBreak;
     let timeDiff;
+    let timeTravel;
     let timeDiffDecimal;
     let timeDiffFormatted;
     let balanceDue;
@@ -3470,6 +3478,94 @@ export default class MoveDetailScreen extends React.Component {
           timeStart,
           // If time stop already set, then the substage will be the same
           timeStop ? "Stop" : "Start",
+          timeDiffFormatted
+        );
+        break;
+      case "min_total_time":
+        time = `${(date.getHours() < 10 ? "0" : "") +
+          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+          date.getMinutes()}`;
+
+        timeStart = data.money.start_time;
+        timeStop = data.money.stop_time;
+        timeTravel = data.money.move_cost.travel;
+        minimumTotalTime = time;
+        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+        timeDiffDecimal = timeDiff.diffInDecimal || 0;
+        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
+
+        allCost = recalculateAllCosts(
+          data.money.move_cost.cost_type,
+          timeStop,
+          data.money.move_cost.breaks,
+          timeTravel,
+          timeDiffDecimal,
+          minimumTotalTime,
+          data.money.move_cost.hourly_rate,
+
+          data.move.discount_selected,
+          data.money.discount.amount,
+          data.money.discount.discount_type,
+
+          data.move.discount2_selected,
+          data.money.discount.amount2,
+          data.money.discount.discount_type2,
+
+          data.move.discount3_selected,
+          data.money.discount.amount3,
+          data.money.discount.discount_type3,
+
+          data.move.fuel_cost_selected,
+          data.money.fuel.amount,
+          data.money.fuel.fuel_type,
+          data.money.fuel.kilometers,
+
+          data.move.insurance_selected,
+          data.money.insurance.insurance_type,
+          data.money.insurance.amount,
+          data.money.insurance.valuation,
+
+          data.move.packing_selected,
+          data.money.packing_supplies.total_packing,
+
+          data.move.other_cost_selected,
+          data.money.other_cost.other_cost,
+
+          data.move.surchage_selected,
+          data.money.surcharge.surcharge,
+
+          data.move.ferries_selected,
+          data.money.ferries.amount,
+
+          data.move.settlement_selected,
+          data.money.settlement.amount,
+
+          data.move.tip_selected,
+          data.money.tip.tip_cost,
+
+          data.money.desposit,
+          data.money.payment,
+
+          data.province_taxes,
+          data.move.pst_checked,
+          data.move.gst_hst_checked,
+          data.where.location_to
+        );
+
+        this.props.setMinimumTotalTimeAction(
+          data.move.id,
+          data.money.move_cost.id,
+          allCost.newMoveCost,
+          allCost.newDiscount1Cost,
+          allCost.newDiscount2Cost,
+          allCost.newDiscount3Cost,
+          allCost.newFuelCost,
+          allCost.newInsuranceCost,
+          allCost.newTotalCost,
+          allCost.hstTax,
+          allCost.pstTax,
+          allCost.newBalanceDue,
+          minimumTotalTime,
           timeDiffFormatted
         );
         break;

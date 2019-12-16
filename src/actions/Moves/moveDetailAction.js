@@ -9,6 +9,7 @@ import {
   SET_MOVE_COST_TYPE_SUCCESS,
   SET_MOVE_HOURLY_RATE_SUCCESS,
   SET_CONFIRM_DATA_SUCCESS,
+  SET_COST_HOURLY_MINIMUM_TIME_DATA_SUCCESS,
   SET_COST_HOURLY_START_DATA_SUCCESS,
   SET_COST_HOURLY_STOP_DATA_SUCCESS,
   SET_COST_HOURLY_BREAK_DATA_SUCCESS,
@@ -303,6 +304,39 @@ export const setCostHourlyBreakDataSuccess = (
   newTotalCost,
   newBalanceDue,
   timeBreak,
+  response,
+  hstTax,
+  pstTax,
+  hours
+});
+
+export const setCostHourlyMinimumTotalTimeDataSuccess = (
+  item,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  newBalanceDue,
+  minimumTotalTime,
+  response,
+  hstTax,
+  pstTax,
+  hours
+) => ({
+  type: SET_COST_HOURLY_MINIMUM_TIME_DATA_SUCCESS,
+  item,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  newBalanceDue,
+  minimumTotalTime,
   response,
   hstTax,
   pstTax,
@@ -2672,6 +2706,107 @@ export const setCostHourlyTravelAction = (
                 totalCostWithTaxes,
                 balanceDue,
                 timeTravel,
+                response.data,
+                hstTax,
+                pstTax,
+                timeDiff
+              )
+            );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
+          }
+        })
+        .catch(err => {
+          dispatch(updateDataFailure("MOVEDETAIL"));
+        });
+    });
+  });
+};
+
+export const setMinimumTotalTimeAction = (
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  minimumTotalTime,
+  timeDiff
+) => dispatch => {
+  dispatch(updateData("MOVEDETAIL"));
+  AsyncStorage.getItem("access_token", (err, token) => {
+    AsyncStorage.getItem("company", (err, company) => {
+      const fieldsToUpdate = [
+        {
+          fieldId: `cost_hourly[${moveCostId}][minimum_time]`,
+          value: minimumTotalTime
+        },
+        {
+          fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+          value: newMoveCost
+        },
+        {
+          fieldId: `discount[${moveCostId}][discount]`,
+          value: newDiscount1Cost
+        },
+        {
+          fieldId: `discount[${moveCostId}][discount2]`,
+          value: newDiscount2Cost
+        },
+        {
+          fieldId: `discount[${moveCostId}][discount3]`,
+          value: newDiscount3Cost
+        },
+        {
+          fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+          value: newFuelCost
+        },
+        {
+          fieldId: `insurance[${moveCostId}][insurance_cost]`,
+          value: newInsuranceCost
+        },
+        {
+          fieldId: `move_record[balance_due]`,
+          value: balanceDue
+        },
+        {
+          fieldId: `move_record[total_cost]`,
+          value: totalCostWithTaxes
+        },
+        {
+          fieldId: `move_record[gst_hst]`,
+          value: hstTax
+        },
+        {
+          fieldId: `move_record[pst]`,
+          value: pstTax
+        },
+        {
+          fieldId: `cost_hourly[${moveCostId}][hours]`,
+          value: timeDiff
+        }
+      ];
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
+        .then(response => {
+          if (response.status === "ok") {
+            dispatch(
+              setCostHourlyMinimumTotalTimeDataSuccess(
+                "MOVEDETAIL",
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                totalCostWithTaxes,
+                balanceDue,
+                minimumTotalTime,
                 response.data,
                 hstTax,
                 pstTax,

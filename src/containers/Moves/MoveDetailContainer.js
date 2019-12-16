@@ -3,6 +3,7 @@ import { bindActionCreators } from "redux";
 import {
   moveDetailsAction,
   setConfirmAction,
+  setMinimumTotalTimeAction,
   setCostHourlyStartAction,
   setCostHourlyStopAction,
   setCostHourlyBreakAction,
@@ -82,6 +83,7 @@ const mapDispatchToProps = dispatch => ({
     setCostHourlyTravelAction,
     dispatch
   ),
+  setMinimumTotalTimeAction: bindActionCreators(setMinimumTotalTimeAction, dispatch),
   setCompleteStage: bindActionCreators(setCompleteStage, dispatch),
   setSendInvoiceStage: bindActionCreators(setSendInvoiceStage, dispatch),
   updateDiscount1Type: bindActionCreators(updateDiscount1Type, dispatch),
