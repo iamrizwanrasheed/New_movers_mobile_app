@@ -51,6 +51,37 @@ export default class MoneySection extends React.Component {
     };
   }
 
+  componentWillReceiveProps(newProps) {
+    if (
+      newProps.move.packing_selected !== this.props.move.packing_selected ||
+      newProps.move.other_cost_selected !==
+        this.props.move.other_cost_selected ||
+      newProps.move.surchage_selected !== this.props.move.surchage_selected ||
+      newProps.move.tip_selected !== this.props.move.tip_selected ||
+      newProps.move.ferries_selected !== this.props.move.ferries_selected ||
+      newProps.move.fuel_cost_selected !== this.props.move.fuel_cost_selected ||
+      newProps.move.insurance_selected !== this.props.move.insurance_selected ||
+      newProps.move.discount_selected !== this.props.move.discount_selected ||
+      newProps.move.discount2_selected !== this.props.move.discount2_selected ||
+      newProps.move.discount3_selected !== this.props.move.discount3_selected ||
+      newProps.move.settlement_selected !== this.props.move.settlement_selected
+    ) {
+      this.setState({
+        packingSelected: newProps.move.packing_selected,
+        otherCostSelected: newProps.move.other_cost_selected,
+        surchargeSelected: newProps.move.surchage_selected,
+        tipSelected: newProps.move.tip_selected,
+        ferriesSelected: newProps.move.ferries_selected,
+        fuelSelected: newProps.move.fuel_cost_selected,
+        insuranceSelected: newProps.move.insurance_selected,
+        discount1Selected: newProps.move.discount_selected,
+        discount2Selected: newProps.move.discount2_selected,
+        discount3Selected: newProps.move.discount3_selected,
+        settlementSelected: newProps.move.settlement_selected
+      });
+    }
+  }
+
   onChargeCheck(charge) {
     const {
       packingSelected,

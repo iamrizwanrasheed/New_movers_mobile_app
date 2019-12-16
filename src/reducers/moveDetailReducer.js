@@ -908,7 +908,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             discount3_selected: action.discount3Selected,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
-            gst_hst: action.gst_hst,
+            gst_hst: action.gstHst,
             pst: action.pst
           },
           money: {
