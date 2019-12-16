@@ -149,17 +149,17 @@ export default class MoneySection extends React.Component {
       settlement_selected
     } = this.props.move;
     this.setState({
-      packingSelected: packing_selected,
-      otherCostSelected: other_cost_selected,
-      surchargeSelected: surchage_selected,
-      tipSelected: tip_selected,
-      ferriesSelected: ferries_selected,
-      fuelSelected: fuel_cost_selected,
-      insuranceSelected: insurance_selected,
-      discount1Selected: discount_selected,
-      discount2Selected: discount2_selected,
-      discount3Selected: discount3_selected,
-      settlementSelected: settlement_selected
+      packingSelected: packing_selected || false,
+      otherCostSelected: other_cost_selected || false,
+      surchargeSelected: surchage_selected || false,
+      tipSelected: tip_selected || false,
+      ferriesSelected: ferries_selected || false,
+      fuelSelected: fuel_cost_selected || false,
+      insuranceSelected: insurance_selected || false,
+      discount1Selected: discount_selected || false,
+      discount2Selected: discount2_selected || false,
+      discount3Selected: discount3_selected || false,
+      settlementSelected: settlement_selected || false
     });
     this.closeAddChargeModal();
   }
@@ -309,47 +309,47 @@ export default class MoneySection extends React.Component {
     let fieldsToUpdate = [
       {
         fieldId: "move_record[packing_selected]",
-        value: packingSelected
+        value: packingSelected || false
       },
       {
         fieldId: "move_record[other_cost_selected]",
-        value: otherCostSelected
+        value: otherCostSelected || false
       },
       {
         fieldId: "move_record[surchage_selected]",
-        value: surchargeSelected
+        value: surchargeSelected || false
       },
       {
         fieldId: "move_record[tip_selected]",
-        value: tipSelected
+        value: tipSelected || false
       },
       {
         fieldId: "move_record[fuel_cost_selected]",
-        value: fuelSelected
+        value: fuelSelected || false
       },
       {
         fieldId: "move_record[ferries_selected]",
-        value: ferriesSelected
+        value: ferriesSelected || false
       },
       {
         fieldId: "move_record[insurance_selected]",
-        value: insuranceSelected
+        value: insuranceSelected || false
       },
       {
         fieldId: "move_record[discount_selected]",
-        value: discount1Selected
+        value: discount1Selected || false
       },
       {
         fieldId: "move_record[discount2_selected]",
-        value: discount2Selected
+        value: discount2Selected || false
       },
       {
         fieldId: "move_record[discount3_selected]",
-        value: discount3Selected
+        value: discount3Selected || false
       },
       {
         fieldId: "move_record[settlement_selected]",
-        value: settlementSelected
+        value: settlementSelected || false
       },
       {
         fieldId: `cost_hourly[${money.move_cost.id}][start]`,

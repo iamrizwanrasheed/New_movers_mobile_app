@@ -4561,7 +4561,7 @@ var styles = StyleSheet.create({
 });
 
 MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-  title: `${navigation.getParam("clientName")} . ${getFormattedDate(
+  title: `${navigation.getParam("clientName")} · ${getFormattedDate(
     navigation.getParam("moveTime")
   )}`,
   headerTintColor: "#fff",
