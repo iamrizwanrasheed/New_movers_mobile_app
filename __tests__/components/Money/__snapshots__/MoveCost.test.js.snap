@@ -231,6 +231,7 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
         isEditable={false}
         title="Travel"
         type="travel"
+        value="00:00"
       />
     </Styled(ViewNB)>
     <Styled(ViewNB)
@@ -257,6 +258,7 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
         isEditable={false}
         title="Break"
         type="break"
+        value="00:00"
       />
     </Styled(ViewNB)>
     <Styled(ViewNB)
@@ -285,7 +287,7 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
           }
         }
       >
-        00:00
+        10:00
       </Styled(Text)>
     </Styled(ViewNB)>
   </Styled(ViewNB)>
@@ -376,7 +378,9 @@ exports[`<MoveCost /> Snapshot render the component 1`] = `
             "marginTop": 12,
           }
         }
-      />
+      >
+        00:00
+      </Styled(Text)>
     </Styled(ViewNB)>
   </Styled(ViewNB)>
 </Styled(ViewNB)>

@@ -15,7 +15,9 @@ describe("<MoveCost />", () => {
       permissions: ["can_edit_my_moves"],
       money: {
         move_cost: {
-          move_cost: "0"
+          move_cost: "0",
+          breaks: "00:00",
+          travel: "00:00"
         }
       },
       when: {

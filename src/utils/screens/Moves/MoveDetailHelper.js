@@ -1,4 +1,6 @@
 import { Toast } from "native-base";
+import { timeToDecimal } from '../../helperFunction'
+
 /**
  * Function to calculate move cost considering the exceptions of when to use the
  * estimation, travel time, etc.
@@ -157,26 +159,41 @@ export const calculateBalanceDue = (totalCost, deposit, payment) => {
 export const getTotalHours = (
   breakTime,
   travelTime,
-  estimationTime,
+  estimatedWorkTime,
+  minimumTotalTime,
   timeDiff
 ) => {
-  const breakTimeHours = breakTime.split(":")[0];
-  const breakTimeMinutes = (breakTime.split(":")[1] * 100) / 60;
-  breakTime = parseFloat(`${breakTimeHours}.${breakTimeMinutes}`);
+  console.log("breka time", breakTime);
+  console.log("travek time", travelTime);
+  console.log("estimated work time", estimatedWorkTime);
+  console.log("minimum total time", minimumTotalTime);
+  console.log("time diff", timeDiff);
 
-  const travelTimeHours = travelTime.split(":")[0];
-  const travelTimeMinutes = (travelTime.split(":")[1] * 100) / 60;
-  travelTime = parseFloat(`${travelTimeHours}.${travelTimeMinutes}`);
+  breakTime = timeToDecimal(breakTime);
+  travelTime = timeToDecimal(travelTime);
+  estimatedWorkTime = timeToDecimal(estimatedWorkTime);
+  minimumTotalTime = timeToDecimal(minimumTotalTime);
 
-  const estimationTimeHours = estimationTime.split(":")[0];
-  const estimationTimeMinutes = (estimationTime.split(":")[1] * 100) / 60;
-  estimationTime = parseFloat(
-    `${estimationTimeHours}.${estimationTimeMinutes}`
-  );
+  console.log("breka time", breakTime);
+  console.log("travek time", travelTime);
+  console.log("estimated work time", estimatedWorkTime);
+  console.log("minimum total time", minimumTotalTime);
 
-  let totalHours = timeDiff - breakTime + travelTime;
-  totalHours = totalHours >= estimationTime ? totalHours : estimationTime;
+  let totalHours = 0;
+  // Start or stop is not set, or stop is less than start
+  if (timeDiff <= 0) {
+    totalHours = estimatedWorkTime - breakTime + travelTime;
+  }
 
+  if (timeDiff > 0) {
+    totalHours = timeDiff - breakTime + travelTime;
+  }
+
+  console.log("total hours", totalHours);
+
+  totalHours = totalHours >= minimumTotalTime ? totalHours : minimumTotalTime;
+
+  console.log("total hours", totalHours);
   if (totalHours < 0.0) {
     Toast.show({
       text: "The total hours is negative.",
@@ -230,7 +247,8 @@ export const recalculateAllCosts = (
   timeBreak,
   travel,
   timeDiff,
-  estimationTime,
+  estimatedWorkTime,
+  minimumTotalTime,
   moveCostHourlyRate,
   discount1Selected,
   discount1Amount,
@@ -269,8 +287,14 @@ export const recalculateAllCosts = (
   stopLocationList
 ) => {
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
-  let totalHours = getTotalHours(timeBreak, travel, estimationTime, timeDiff);
-  console.log(`Total hours: ${totalHours}`);
+  let totalHours = getTotalHours(
+    timeBreak,
+    travel,
+    estimatedWorkTime,
+    minimumTotalTime,
+    timeDiff
+  );
+  console.log(`Total hours: ${timeDiff}`);
 
   // Move cost calculation
   let moveCost = calculateMoveCost(

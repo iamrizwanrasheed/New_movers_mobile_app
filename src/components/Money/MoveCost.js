@@ -2,7 +2,8 @@ import React from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
 import { StyleSheet } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { addTimes, getTimeDiff } from "../../utils/helperFunction";
+import { getTimeDiff, getFormattedHours } from "../../utils/helperFunction";
+import { getTotalHours } from "../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../ButtonTimePicker";
 import { round } from "../../utils/helperFunction";
 
@@ -150,10 +151,14 @@ class MoveCost extends React.Component {
               {"         "}
             </Text>
             <Text style={styles.total}>
-              {addTimes(
-                getTimeDiff(money.move_cost.breaks, money.move_cost.hours)
-                  .diffFormatted,
-                money.move_cost.travel
+              {getFormattedHours(
+                getTotalHours(
+                  money.move_cost.breaks,
+                  money.move_cost.travel,
+                  when.details.estimation_time,
+                  "0:00",
+                  getTimeDiff(money.start_time, money.stop_time).diffInDecimal
+                )
               )}
             </Text>
           </View>
@@ -214,6 +219,29 @@ class MoveCost extends React.Component {
                 ? money.move_cost.hours
                 : "00:00"}
             </Text>
+          </View>
+        </View>
+
+        {/** Estimated Work time */}
+        <View style={styles.sectionContainer}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.label}>ESTIMATED WORK TIME</Text>
+            <ButtonTimePicker
+              title="Estimated Work Time"
+              type="estimated_work_time"
+              isEditable={
+                !!(
+                  (actionName === "start" ||
+                    actionName === "stop" ||
+                    actionName === "sendInvoice" ||
+                    actionName === "submit") &&
+                  permissions.can_edit_my_moves
+                )
+              }
+              is24Hour
+              value={when.details.estimation_time}
+              handleActionButton={handleActionButton}
+            />
           </View>
         </View>
       </View>

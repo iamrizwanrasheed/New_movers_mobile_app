@@ -78,7 +78,12 @@ export default class ButtonTimePicker extends React.Component {
           onConfirm={this._handleDatePicked.bind(this, type)}
           onCancel={this._hideDateTimePicker}
           datePickerModeAndroid={
-            type === "break" || type === "travel" || type === 'min_total_time' ? "spinner" : "default"
+            type === "break" ||
+            type === "travel" ||
+            type === "min_total_time" ||
+            type === "estimated_work_time"
+              ? "spinner"
+              : "default"
           }
           hideTitleContainerIOS
         />

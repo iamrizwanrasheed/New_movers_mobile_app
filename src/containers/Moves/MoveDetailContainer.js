@@ -4,6 +4,7 @@ import {
   moveDetailsAction,
   setConfirmAction,
   setMinimumTotalTimeAction,
+  setEstimatedWorkTimeAction,
   setCostHourlyStartAction,
   setCostHourlyStopAction,
   setCostHourlyBreakAction,
@@ -83,7 +84,14 @@ const mapDispatchToProps = dispatch => ({
     setCostHourlyTravelAction,
     dispatch
   ),
-  setMinimumTotalTimeAction: bindActionCreators(setMinimumTotalTimeAction, dispatch),
+  setMinimumTotalTimeAction: bindActionCreators(
+    setMinimumTotalTimeAction,
+    dispatch
+  ),
+  setEstimatedWorkTimeAction: bindActionCreators(
+    setEstimatedWorkTimeAction,
+    dispatch
+  ),
   setCompleteStage: bindActionCreators(setCompleteStage, dispatch),
   setSendInvoiceStage: bindActionCreators(setSendInvoiceStage, dispatch),
   updateDiscount1Type: bindActionCreators(updateDiscount1Type, dispatch),

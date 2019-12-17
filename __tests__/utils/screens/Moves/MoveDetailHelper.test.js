@@ -16,6 +16,7 @@ describe("TOTAL HOURS", () => {
     var data = {
       breakTime: "01:00",
       travelTime: "02:00",
+      estimatedWorkTime: "01:00",
       minimumTotalTime: "01:00",
       timeDiff: 10
     };
@@ -25,6 +26,7 @@ describe("TOTAL HOURS", () => {
       getTotalHours(
         data.breakTime,
         data.travelTime,
+        data.estimatedWorkTime,
         data.minimumTotalTime,
         data.timeDiff
       )
@@ -35,6 +37,7 @@ describe("TOTAL HOURS", () => {
     var data = {
       breakTime: "00:00",
       travelTime: "00:00",
+      estimatedWorkTime: "01:00",
       minimumTotalTime: "20:00",
       timeDiff: 10
     };
@@ -44,6 +47,49 @@ describe("TOTAL HOURS", () => {
       getTotalHours(
         data.breakTime,
         data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("Get total hours when TIMEDIFF (start, stop) is less than 0 and the TOTAL HOURS is greater than MINIMUM TOTAL TIME", () => {
+    var data = {
+      breakTime: "01:00",
+      travelTime: "02:00",
+      estimatedWorkTime: "05:00",
+      minimumTotalTime: "01:00",
+      timeDiff: 0
+    };
+
+    var expected = 6;
+    expect(
+      getTotalHours(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("Get total hours when TIMEDIFF (start, stop) is less than 0 and the TOTAL HOURS is less than MINIMUM TOTAL TIME", () => {
+    var data = {
+      breakTime: "01:00",
+      travelTime: "02:00",
+      estimatedWorkTime: "05:00",
+      minimumTotalTime: "10:00",
+      timeDiff: 0
+    };
+
+    var expected = 10;
+    expect(
+      getTotalHours(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
         data.minimumTotalTime,
         data.timeDiff
       )

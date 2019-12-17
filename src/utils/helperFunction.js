@@ -81,6 +81,24 @@ export const addTimes = (t0, t1) => {
   return timeFromMins(timeToMins(t0) + timeToMins(t1));
 };
 
+// Return decimal hours to hh:mm format
+export const getFormattedHours = decimalHours => {
+  const n = new Date(0, 0);
+  n.setMinutes(+decimalHours * 60);
+  return n.toTimeString().slice(0, 5);
+};
+
+
+/**
+ * Function to convert hh:mm to decimal
+ */
+export const timeToDecimal = t => {
+  const arr = t.split(":");
+  const dec = parseInt((arr[1] / 6) * 10, 10);
+
+  return parseFloat(parseInt(arr[0], 10) + "." + (dec < 10 ? "0" : "") + dec);
+};
+
 /**
  * Convert time to AM, PM
  * @param {*} time24
