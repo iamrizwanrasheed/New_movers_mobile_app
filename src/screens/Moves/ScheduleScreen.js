@@ -33,7 +33,7 @@ class ScheduleScreen extends Component {
   static getDerivedStateFromProps(props, state) {
     const events = [];
     props.moves.data.forEach(move => {
-      const estimationTimeSplitted = move.minimum_time.split(":");
+      const estimationTimeSplitted = move.estimation_time.split(":");
       const estimationTimeHours = estimationTimeSplitted[0];
       const estimationTimeMinutes = estimationTimeSplitted[1];
       const moveTime = new Date(move.move_time);
