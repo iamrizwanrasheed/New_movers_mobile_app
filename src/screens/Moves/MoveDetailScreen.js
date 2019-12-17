@@ -1576,18 +1576,14 @@ export default class MoveDetailScreen extends React.Component {
         value = value || 0;
 
         newTotalCost =
-          parseFloat(data.move.total_cost) -
-          parseFloat(data.move.gst_hst) -
-          parseFloat(data.move.pst);
-
-        console.log("new tiotal cost", newTotalCost);
+          parseFloat(data.move.total_cost || 0) -
+          parseFloat(data.move.gst_hst || 0) -
+          parseFloat(data.move.pst || 0);
 
         newTotalCost =
-          parseFloat(newTotalCost) -
-          parseFloat(data.money.packing_supplies.total_packing) +
-          parseFloat(value);
-
-        console.log("new tiotal cost", newTotalCost);
+          parseFloat(newTotalCost || 0) -
+          parseFloat(data.money.packing_supplies.total_packing || 0) +
+          parseFloat(value || 0);
 
         // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
         const stopLocationListLength = data.where.location_to.length;
@@ -1604,16 +1600,13 @@ export default class MoveDetailScreen extends React.Component {
           newTotalCost - totalTip
         );
 
-        console.log("taxt cost", taxCost);
-        console.log("pst tax", pstTax);
-        console.log("gst tax", hstTax);
-
-        totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
+        totalCostWithTaxes =
+          parseFloat(newTotalCost || 0) + parseFloat(taxCost || 0);
 
         newBalanceDue =
-          parseFloat(data.move.balance_due) -
-          parseFloat(data.move.total_cost) +
-          parseFloat(totalCostWithTaxes);
+          parseFloat(data.move.balance_due || 0) -
+          parseFloat(data.move.total_cost || 0) +
+          parseFloat(totalCostWithTaxes || 0);
 
         const fieldsToUpdate = [
           {
@@ -1638,29 +1631,29 @@ export default class MoveDetailScreen extends React.Component {
           },
           {
             fieldId: `move_record[total_cost]`,
-            value: totalCostWithTaxes
+            value: parseFloat(totalCostWithTaxes || 0)
           },
           {
             fieldId: `move_record[balance_due]`,
-            value: newBalanceDue
+            value: parseFloat(newBalanceDue || 0)
           },
           {
             fieldId: `move_record[pst]`,
-            value: pstTax
+            value: parseFloat(pstTax || 0)
           },
           {
             fieldId: `move_record[gst_hst]`,
-            value: hstTax
+            value: parseFloat(hstTax || 0)
           }
         ];
         this.props.updatePackingAmount(
           data.move.id,
           fieldsToUpdate,
-          value,
-          totalCostWithTaxes,
-          newBalanceDue,
-          pstTax,
-          hstTax
+          parseFloat(value || 0),
+          parseFloat(totalCostWithTaxes || 0),
+          parseFloat(newBalanceDue || 0),
+          parseFloat(pstTax || 0),
+          parseFloat(hstTax || 0)
         );
       }
 

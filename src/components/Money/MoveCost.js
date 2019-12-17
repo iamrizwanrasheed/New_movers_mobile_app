@@ -207,7 +207,13 @@ class MoveCost extends React.Component {
               WORK TIME
               {"       "}{" "}
             </Text>
-            <Text style={styles.total}>{money.move_cost.hours}</Text>
+            <Text style={styles.total}>
+              {money.move_cost.hours &&
+              money.move_cost.hours !== 0 &&
+              money.move_cost.hours !== "0"
+                ? money.move_cost.hours
+                : "00:00"}
+            </Text>
           </View>
         </View>
       </View>
