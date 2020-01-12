@@ -1,8 +1,8 @@
 import React from "react";
 import Expo from "expo";
 import * as Font from "expo-font";
-import { Body, Button, Text, View } from "native-base";
-import { Container, Icon, Content, Card, CardItem } from "native-base";
+import { Body, Button, Text, View , Container, Icon, Content, Card, CardItem } from "native-base";
+
 import { connect } from "react-redux";
 import {
   StyleSheet,
@@ -179,7 +179,7 @@ class StatementScreen extends React.Component {
     ),
     headerLeft: (
       <View style={styles.headerLeftContainer}>
-        <Button transparent onPress={() => navigation.openDrawer()}>
+        <Button transparent onPress={() => navigation.toggleDrawer()}>
           <Icon
             name="md-menu"
             size={26}
@@ -233,7 +233,7 @@ class StatementScreen extends React.Component {
       />
     ) : this.props.statement.data.length === 0 &&
       this.props.statement.isFetching ? (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <Text style={{ fontSize: 18 }}>No data found </Text>
       </View>
     ) : (

@@ -75,7 +75,8 @@ class MovesScreen extends React.Component {
         <View>
           <Text style={styles.todayDividerText}>
             {/* TODO: Find a best way to solve this */}
-            Today:{" "}
+            Today:
+{" "}
             {`${new Date().getDate()} ${new Date().toLocaleString("en-us", {
               month: "long"
             })}`}
@@ -114,12 +115,12 @@ class MovesScreen extends React.Component {
         <StatusBar barStyle="default" />
         <Content
           padder
-          refreshControl={
+          refreshControl={(
             <RefreshControl
               refreshing={this.props.moves.isFetching}
               onRefresh={() => this.props.fetchMyMoves(navigate)}
             />
-          }
+          )}
         >
           {/* TODO: Create a new component: Empty row to receive a string props */}
           {this.props.moves.data &&
@@ -197,7 +198,11 @@ class MovesScreen extends React.Component {
                       ]}
                     >
                       <Text style={styles.cardHeaderText}>
-                        {getFormattedDate(move.move_time)} ⋅ {move.client_name}
+                        {getFormattedDate(move.move_time)}
+{' '}
+⋅
+{' '}
+{move.client_name}
                       </Text>
                     </CardItem>
 
@@ -217,13 +222,16 @@ class MovesScreen extends React.Component {
                               size={12}
                               color="#e74c3c"
                             />
-                            {` Unconfirmed by ${move.unconfirmed}`}{" "}
+                            {` Unconfirmed by ${move.unconfirmed}`}
+{" "}
                             {this.isGreaterThan24Hours(move.book_date)}
                           </Text>
                         ) : null}
 
                         <Text style={styles.cardBasicInfo}>
-                          {move.truck_name},{" "}
+                          {move.truck_name}
+,
+{" "}
                           {move.minimum_time != ""
                             ? `${move.minimum_time} hours`
                             : " "}
@@ -254,7 +262,8 @@ class MovesScreen extends React.Component {
                               name="md-alert"
                               size={15}
                               color="#F44336"
-                            />{" "}
+                            />
+{" "}
                             {getCommaSeparatedValues(
                               move.move_type_alert_id,
                               move.move_source_alert_id,
@@ -366,7 +375,7 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
   ),
   headerLeft: (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Button transparent onPress={() => navigation.openDrawer()}>
+      <Button transparent onPress={() => navigation.toggleDrawer()}>
         <Icon name="md-menu" size={26} style={{ color: "gray" }} />
       </Button>
     </View>
