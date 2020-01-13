@@ -159,7 +159,7 @@ ScheduleScreen.navigationOptions = ({ navigation }) => ({
   ),
   headerLeft: (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Button transparent onPress={() => navigation.toggleDrawer()}>
+      <Button transparent onPress={() => navigation.openDrawer()}>
         <Icon name="md-menu" size={26} style={{ color: "gray" }} />
       </Button>
     </View>
