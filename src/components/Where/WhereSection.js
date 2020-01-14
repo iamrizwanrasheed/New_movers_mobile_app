@@ -99,10 +99,11 @@ export default class WhereSection extends React.Component {
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/* Location from */}
+
         {where &&
           where.location_from.length > 0 &&
-          where.location_from.map((where, index) => (
-            <View>
+          where.location_from.map((whereLocation, index) => (
+            <View key={`where-location-${whereLocation.start_address}`}>
               <Text style={{ fontWeight: "bold" }}>
                 Start
                 {index + 1}
@@ -116,8 +117,8 @@ export default class WhereSection extends React.Component {
                 <Text style={styles.label}>Address</Text>
                 <Text style={styles.text}>
                   {!permissions.can_view_name_street_no
-                    ? `${where.start_address.substring(4)}`
-                    : `${where.start_address}`}{" "}
+                    ? `${whereLocation.start_address.substring(4)}`
+                    : `${whereLocation.start_address}`}
                 </Text>
               </View>
 
@@ -128,7 +129,7 @@ export default class WhereSection extends React.Component {
                 }}
               >
                 <Text style={styles.label}>Access Details</Text>
-                <Text style={styles.text}>{where.access_details}</Text>
+                <Text style={styles.text}>{whereLocation.access_details}</Text>
               </View>
             </View>
           ))}
@@ -136,8 +137,8 @@ export default class WhereSection extends React.Component {
         {/* Location to */}
         {where &&
           where.location_to.length > 0 &&
-          where.location_to.map((where, index) => (
-            <View>
+          where.location_to.map((whereLocationTo, index) => (
+            <View key={whereLocationTo.stop_address}>
               <Text style={{ fontWeight: "bold", marginTop: 5 }}>
                 Stop {index + 1}
               </Text>
@@ -148,7 +149,7 @@ export default class WhereSection extends React.Component {
                 }}
               >
                 <Text style={styles.label}>Address</Text>
-                <Text style={styles.text}>{where.stop_address}</Text>
+                <Text style={styles.text}>{whereLocationTo.stop_address}</Text>
               </View>
 
               <View
@@ -158,7 +159,9 @@ export default class WhereSection extends React.Component {
                 }}
               >
                 <Text style={styles.label}>Access Details</Text>
-                <Text style={styles.text}>{where.access_details}</Text>
+                <Text style={styles.text}>
+                  {whereLocationTo.access_details}
+                </Text>
               </View>
             </View>
           ))}

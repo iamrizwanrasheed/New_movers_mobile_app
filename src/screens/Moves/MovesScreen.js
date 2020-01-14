@@ -28,6 +28,7 @@ import {
 } from "../../utils/helperFunction";
 
 const app = require("../../../app.json");
+const IconImage = require("../../images/logo.png");
 
 class MovesScreen extends React.Component {
   constructor() {
@@ -75,8 +76,7 @@ class MovesScreen extends React.Component {
         <View>
           <Text style={styles.todayDividerText}>
             {/* TODO: Find a best way to solve this */}
-            Today:
-{" "}
+            Today:{" "}
             {`${new Date().getDate()} ${new Date().toLocaleString("en-us", {
               month: "long"
             })}`}
@@ -115,12 +115,12 @@ class MovesScreen extends React.Component {
         <StatusBar barStyle="default" />
         <Content
           padder
-          refreshControl={(
+          refreshControl={
             <RefreshControl
               refreshing={this.props.moves.isFetching}
               onRefresh={() => this.props.fetchMyMoves(navigate)}
             />
-          )}
+          }
         >
           {/* TODO: Create a new component: Empty row to receive a string props */}
           {this.props.moves.data &&
@@ -199,10 +199,7 @@ class MovesScreen extends React.Component {
                     >
                       <Text style={styles.cardHeaderText}>
                         {getFormattedDate(move.move_time)}
-{' '}
-⋅
-{' '}
-{move.client_name}
+                        {move.client_name}
                       </Text>
                     </CardItem>
 
@@ -223,16 +220,13 @@ class MovesScreen extends React.Component {
                               color="#e74c3c"
                             />
                             {` Unconfirmed by ${move.unconfirmed}`}
-{" "}
                             {this.isGreaterThan24Hours(move.book_date)}
                           </Text>
                         ) : null}
 
                         <Text style={styles.cardBasicInfo}>
                           {move.truck_name}
-,
-{" "}
-                          {move.minimum_time != ""
+                          {move.minimum_time !== ""
                             ? `${move.minimum_time} hours`
                             : " "}
                         </Text>
@@ -263,7 +257,6 @@ class MovesScreen extends React.Component {
                               size={15}
                               color="#F44336"
                             />
-{" "}
                             {getCommaSeparatedValues(
                               move.move_type_alert_id,
                               move.move_source_alert_id,
@@ -350,7 +343,7 @@ MovesScreen.navigationOptions = ({ navigation }) => ({
       {navigation.state.routeName === "UpcomingMoves" ? (
         <View style={{ flex: 1, alignItems: "center" }}>
           <Image
-            source={require("../../images/logo.png")}
+            source={IconImage}
             style={{
               width: 138,
               height: "100%",
