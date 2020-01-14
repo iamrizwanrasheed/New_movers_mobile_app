@@ -24,6 +24,7 @@ export default class WhereSection extends React.Component {
   }
 
   openMaps = type => {
+    const { where } = this.state;
     let srcNo;
     let srcProvince;
     let srcStreetNumber;
@@ -58,15 +59,10 @@ export default class WhereSection extends React.Component {
       //   }
       //   break;
       case "start":
-        srcNo =
-          this.state.where.location_from.length > 0 &&
-          this.state.where.location_from[0].no;
+        srcNo = where.location_from.length > 0 && where.location_from[0].no;
         srcStreetNumber =
-          this.state.where.location_from.length > 0 &&
-          this.state.where.location_from[0].street;
-        srcCity =
-          this.state.where.location_from.length > 0 &&
-          this.state.where.location_from[0].city;
+          where.location_from.length > 0 && where.location_from[0].street;
+        srcCity = where.location_from.length > 0 && where.location_from[0].city;
         if (srcStreetNumber && srcCity && srcNo) {
           Linking.openURL(
             `https://www.google.com/maps/dir/?api=1&destination=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}`
@@ -74,15 +70,10 @@ export default class WhereSection extends React.Component {
         }
         break;
       case "stop":
-        destNo =
-          this.state.where.location_to.length > 0 &&
-          this.state.where.location_to[0].no;
+        destNo = where.location_to.length > 0 && where.location_to[0].no;
         destStreetNumber =
-          this.state.where.location_to.length > 0 &&
-          this.state.where.location_to[0].street;
-        destCity =
-          this.state.where.location_to.length > 0 &&
-          this.state.where.location_to[0].city;
+          where.location_to.length > 0 && where.location_to[0].street;
+        destCity = where.location_to.length > 0 && where.location_to[0].city;
         if (destStreetNumber && destCity && destNo) {
           Linking.openURL(
             `https://www.google.com/maps/dir/?api=1&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
@@ -224,7 +215,7 @@ export default class WhereSection extends React.Component {
   }
 }
 
-var styles = StyleSheet.create({
+const styles = StyleSheet.create({
   label: {
     color: "gray",
     fontSize: 14,
