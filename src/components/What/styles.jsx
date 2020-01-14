@@ -6,7 +6,7 @@ const ContainerWhatSection = styled.View`
   padding-bottom: 8;
 `;
 
-const ContentValues = styled.View`
+const ContentValuesWhatSection = styled.View`
   flex-direction: row;
   margin-top: ${props => (props.isFirst ? 0 : 5)};
 `;
@@ -24,4 +24,4 @@ const TagValue = styled.Text`
   font-size: 14;
 `;
 
-export { ContainerWhatSection, ContentValues, Label, TagValue };
+export { ContainerWhatSection, ContentValuesWhatSection, Label, TagValue };

@@ -1,6 +1,11 @@
 import React from "react";
 
-import { ContainerWhatSection, ContentValues, Label, TagValue } from "./styles";
+import {
+  ContainerWhatSection,
+  ContentValuesWhatSection,
+  Label,
+  TagValue
+} from "./styles";
 
 export default class WhatSection extends React.Component {
   constructor(props) {
@@ -23,45 +28,45 @@ export default class WhatSection extends React.Component {
     return (
       <ContainerWhatSection>
         {what && what.cargo_type ? (
-          <ContentValues isFirst>
+          <ContentValuesWhatSection isFirst>
             <Label>Cargo Type</Label>
             <TagValue>{what.cargo_type}</TagValue>
-          </ContentValues>
+          </ContentValuesWhatSection>
         ) : null}
 
         {what && what.descriptor ? (
-          <ContentValues>
+          <ContentValuesWhatSection>
             <Label>Descriptor</Label>
             <TagValue>{what.descriptor}</TagValue>
-          </ContentValues>
+          </ContentValuesWhatSection>
         ) : null}
 
         {what && what.cargo_room ? (
-          <ContentValues>
+          <ContentValuesWhatSection>
             <Label>#Rooms</Label>
             <TagValue>{what.cargo_room}</TagValue>
-          </ContentValues>
+          </ContentValuesWhatSection>
         ) : null}
 
         {what && what.cargo_weight ? (
-          <ContentValues>
+          <ContentValuesWhatSection>
             <Label>Weight</Label>
             <TagValue>{what.cargo_weight}</TagValue>
-          </ContentValues>
+          </ContentValuesWhatSection>
         ) : null}
 
         {what && what.cargo_cubic ? (
-          <ContentValues>
+          <ContentValuesWhatSection>
             <Label>Volume</Label>
             <TagValue>{what.cargo_cubic}</TagValue>
-          </ContentValues>
+          </ContentValuesWhatSection>
         ) : null}
 
         {what && what.cargo_note ? (
-          <ContentValues>
+          <ContentValuesWhatSection>
             <Label>Notes</Label>
             <TagValue>{what.cargo_note}</TagValue>
-          </ContentValues>
+          </ContentValuesWhatSection>
         ) : null}
       </ContainerWhatSection>
     );

@@ -6,13 +6,9 @@ const ContainerHowSection = styled.View`
   padding-bottom: 8;
 `;
 
-const TruckDescription = styled.View`
+const ContentValuesHowSection = styled.View`
   flex-direction: row;
-`;
-
-const TruckItems = styled.View`
-  flex-direction: row;
-  margin-top: 5;
+  margin-top: ${props => (props.isFirst ? 0 : 5)};
 `;
 
 const Label = styled.Text`
@@ -28,4 +24,4 @@ const TagValue = styled.Text`
   font-size: 14;
 `;
 
-export { ContainerHowSection, TruckDescription, TruckItems, Label, TagValue };
+export { ContainerHowSection, ContentValuesHowSection, Label, TagValue };
