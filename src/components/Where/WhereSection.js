@@ -13,8 +13,8 @@ export default class WhereSection extends React.Component {
 
   componentWillReceiveProps(nextProps) {
     if (
-      nextProps.where != this.props.where ||
-      nextProps.permissions != this.props.permissions
+      nextProps.where !== this.props.where ||
+      nextProps.permissions !== this.props.permissions
     ) {
       this.setState({
         where: nextProps.where,
