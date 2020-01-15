@@ -2,111 +2,18 @@ import React from "react";
 import { Text, View } from "native-base";
 import * as Font from "expo-font";
 import {
-  StyleSheet,
   FlatList,
   AsyncStorage,
   ActivityIndicator,
   RefreshControl
 } from "react-native";
-import { AntDesign } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons"; // AntDesign is comment
 import DatePicker from "react-native-datepicker";
-import { FontAwesome } from "@expo/vector-icons";
 import { getStatement } from "../../api";
-// /////////////////////////////////
 
-// ///////////////////////////////
-const styles = StyleSheet.create({
-  header: {
-    width: "100%",
-    height: 50,
-    paddingVertical: 15,
-    paddingHorizontal: 10,
-    backgroundColor: "#eeeeee",
-    borderBottomWidth: 1,
-    borderColor: "#cccccc",
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center"
-  },
-  headerText: {
-    color: "#666",
-    fontWeight: "bold",
-    fontSize: 12,
-    overflow: "hidden"
-  },
-  blockSmall: {
-    width: "27%",
-    textAlign: "right",
-    alignSelf: "flex-end",
-    alignItems: "flex-end",
-    justifyContent: "flex-end"
-  },
-  block: {
-    width: "32%",
-    textAlign: "right",
-    alignSelf: "flex-end",
-    alignItems: "flex-end",
-    justifyContent: "flex-end"
-  },
-  greyBoldText: {
-    color: "#444444",
-    fontWeight: "bold",
-    fontSize: 14,
-    overflow: "hidden"
-  },
-  textCenter: {
-    textAlign: "center"
-  },
-  textRight: {
-    textAlign: "right"
-  },
-  dataView: {
-    marginTop: 15,
-    textAlign: "center"
-  },
-  dataText: {
-    textAlign: "center",
-    fontSize: 16,
-    color: "grey"
-  },
-  dataContainer: {
-    width: "100%",
-    paddingHorizontal: 5
-  },
-  dataSubContainer: {
-    paddingHorizontal: 10,
-    paddingVertical: 15,
-    borderBottomWidth: 1,
-    borderColor: "#eee",
-    flex: 1,
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center"
-  },
-  dataTopView: {
-    flex: 1,
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center"
-  },
-  dataBottomView: {
-    width: "100%"
-  },
-  blockAlignment: {
-    flex: 1,
-    flexDirection: "column"
-  },
-  greyText: {
-    color: "#444444",
-    fontSize: 14,
-    overflow: "hidden",
-    paddingLeft: 1
-  },
-  notesText: {
-    fontSize: 14,
-    color: "gray"
-  }
-});
+import styles from "./stylesNatives";
+import DataContainerComponent from './DataContainer'
+
 
 const monthNames = [
   "Jan",
@@ -172,80 +79,9 @@ export default class StatementTable extends React.Component {
   }
 
   renderItem(item) {
+    // eslint-disable-next-line prettier/prettier
     return (
-      <View style={styles.dataContainer}>
-        <View style={styles.dataSubContainer}>
-          <View style={styles.dataTopView}>
-            <View style={{ flex: 1, marginRight: 15 }}>
-              {item.share_type === "To Company" ||
-              item.share_type === "From Company" ||
-              item.share_type === "Previous Balance" ? (
-                <Text
-                  style={[
-                    styles.greyText,
-                    { paddingLeft: 0, fontWeight: "bold" }
-                  ]}
-                  numberOfLines={1}
-                >
-                  {item.share_type || ""}
-                </Text>
-              ) : (
-                <Text
-                  style={[
-                    styles.greyText,
-                    { paddingLeft: 0, fontWeight: "bold" }
-                  ]}
-                  numberOfLines={1}
-                >
-                  {item.move_contract_name.replace(/(<([^>]+)>)/gi, "") || ""}
-                </Text>
-              )}
-              <Text
-                style={[styles.greyText, { paddingLeft: 0, fontSize: 13 }]}
-                numberOfLines={1}
-              >
-                {item.date || ""}
-              </Text>
-            </View>
-            <View
-              style={{
-                flex: 3,
-                flexDirection: "row",
-                paddingLeft: 3,
-                justifyContent: "space-around"
-              }}
-            >
-              <View style={styles.blockSmall}>
-                <Text style={[styles.greyText]} numberOfLines={1}>
-                  {(item.share && `$${item.share}`) || ""}
-                </Text>
-              </View>
-              <View style={[styles.block, { width: "27%" }]}>
-                <Text
-                  style={[styles.greyText, styles.textCenter]}
-                  numberOfLines={1}
-                >
-                  {(item.cash && `$${item.cash}`) || ""}
-                </Text>
-              </View>
-
-              <View style={styles.block}>
-                <Text
-                  style={[styles.greyBoldText, styles.textRight]}
-                  numberOfLines={1}
-                >
-                  {(item.balance && `$${item.balance}`) || ""}
-                </Text>
-              </View>
-            </View>
-          </View>
-          {item.note && (
-            <View style={styles.dataBottomView}>
-              <Text style={styles.notesText}>{item.note || ""}</Text>
-            </View>
-          )}
-        </View>
-      </View>
+      <DataContainerComponent item={item} />
     );
   }
 

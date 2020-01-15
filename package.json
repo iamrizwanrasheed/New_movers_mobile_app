@@ -19,7 +19,9 @@
     "prettier": "^1.14.3",
     "react-dom": "^16.10.2",
     "react-test-renderer": "16.3.1",
-    "schedule": "0.4.0"
+    "schedule": "0.4.0",
+    "stylelint": "^13.0.0",
+    "stylelint-react-native": "^2.1.1"
   },
   "main": "./node_modules/expo/AppEntry.js",
   "scripts": {
@@ -63,6 +65,7 @@
     }
   },
   "dependencies": {
+    "@expo/vector-icons": "^10.0.6",
     "enzyme-to-json": "^3.4.2",
     "expo": "^34.0.1",
     "expo-font": "~6.0.1",
