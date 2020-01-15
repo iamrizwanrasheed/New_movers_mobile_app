@@ -133,9 +133,12 @@ export default class WeekView extends Component {
               ref={this.scrollViewRef}
             >
               {dates.map(date => (
-                <View key={date} style={{ flex: 1, width: SCREEN_WIDTH - 60 }}>
+                <View
+                  key={`week-${date}`}
+                  style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
+                >
                   <Events
-                    key={dates}
+                    key={date}
                     times={this.times}
                     selectedDate={date.toDate()}
                     numberOfDays={numberOfDays}
