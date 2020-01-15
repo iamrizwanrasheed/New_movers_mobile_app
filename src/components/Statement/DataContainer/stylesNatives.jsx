@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-const DataStyles = StyleSheet.create({
+const styles = StyleSheet.create({
   dataContainer: {
     paddingHorizontal: 5
   },
@@ -26,4 +26,4 @@ const DataStyles = StyleSheet.create({
   }
 });
 
-export default DataStyles;
+export default styles;

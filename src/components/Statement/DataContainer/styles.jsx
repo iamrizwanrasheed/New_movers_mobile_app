@@ -29,7 +29,6 @@ const TextShareType = styled.Text`
   color: #444444;
   font-size: 14px;
   overflow: hidden;
-  padding-left: 1;
   padding-left: 0;
   font-weight: bold;
 `;
@@ -61,7 +60,7 @@ const GreyText = styled.Text`
   color: #444444;
   font-size: 13px;
   overflow: hidden;
-  padding-left: 1;
+  padding-left: 1px;
 `;
 
 const Block = styled.View`

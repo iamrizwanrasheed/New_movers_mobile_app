@@ -12,8 +12,7 @@ import DatePicker from "react-native-datepicker";
 import { getStatement } from "../../api";
 
 import styles from "./stylesNatives";
-import DataContainerComponent from './DataContainer'
-
+import DataContainerComponent from "./DataContainer";
 
 const monthNames = [
   "Jan",
@@ -29,9 +28,11 @@ const monthNames = [
   "Nov",
   "Dec"
 ];
-var today = new Date();
-var pre = new Date();
+
+let today = new Date();
+let pre = new Date();
 pre.setDate(pre.getDate() - 30);
+
 console.warn(`pre ${pre}`);
 console.warn(`today ${today}`);
 // ///////////////
@@ -45,7 +46,8 @@ if (dd2 < 10) {
 if (mm2 < 10) {
   mm2 = `0${mm2}`;
 }
-var pre = `${dd2} ${monthNames[Number(mm2 - 1)]} ${yyyy2}`;
+
+pre = `${dd2} ${monthNames[Number(mm2 - 1)]} ${yyyy2}`;
 // ///////////////
 let dd = today.getDate();
 let mm = today.getMonth() + 1; // January is 0!
@@ -57,7 +59,8 @@ if (dd < 10) {
 if (mm < 10) {
   mm = `0${mm}`;
 }
-var today = `${dd} ${monthNames[Number(mm - 1)]} ${yyyy}`;
+
+today = `${dd} ${monthNames[Number(mm - 1)]} ${yyyy}`;
 export default class StatementTable extends React.Component {
   constructor(props) {
     super(props);
@@ -229,7 +232,7 @@ export default class StatementTable extends React.Component {
                 paddingBottom: 4
               }}
             >
-              FROM:{" "}
+              FROM:
             </Text>
 
             {this.datePikerFun("from")}
@@ -252,7 +255,7 @@ export default class StatementTable extends React.Component {
                 paddingBottom: 4
               }}
             >
-              TO:{" "}
+              TO:
             </Text>
 
             {this.datePikerFun("to")}
@@ -261,7 +264,6 @@ export default class StatementTable extends React.Component {
         <View style={styles.header}>
           <View style={{ flex: 1, marginRight: 12, flexDirection: "row" }}>
             <Text style={styles.headerText}>
-              {"  "}
               SOURCE
             </Text>
           </View>
@@ -273,12 +275,10 @@ export default class StatementTable extends React.Component {
             }}
           >
             <Text style={[styles.headerText, { marginRight: 0 }]}>
-              {"    "} MY SHARE
-              {"   "}
+              MY SHARE
             </Text>
             <Text style={styles.headerText}>
               RECEIVED
-              {"  "}
             </Text>
             <Text style={styles.headerText}>OWED TO ME </Text>
           </View>

@@ -33,7 +33,6 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
     justifyContent: "flex-end"
   },
-
   dataView: {
     marginTop: 15,
     textAlign: "center"
