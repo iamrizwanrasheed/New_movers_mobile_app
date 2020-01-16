@@ -1,15 +1,39 @@
+/* eslint-disable react/destructuring-assignment */
+/* eslint-disable react/no-unused-state */
 import React from "react";
-import { StyleSheet, Linking } from "react-native";
+import { Linking, TouchableOpacity } from "react-native";
 import { View, Text, Button } from "native-base";
+import Modal from "react-native-modal";
+
+import ModalWhere from "./ModalWhere";
+import {
+  ContainerWhereSection,
+  ContentValuesWhereLocation,
+  TextAddress,
+  ContentLoadingData,
+  LoadingDataTouchableOpacity,
+  TextLoadingData
+} from "./styles";
+import styles from "./stylesNatives";
 
 export default class WhereSection extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       where: props.where,
-      permissions: props.permissions
+      permissions: props.permissions,
+      modalLocation: false,
+      modalLocationTo: false
     };
   }
+
+  toggleModalLocation = () => {
+    this.setState({ modalLocation: !this.state.modalLocation });
+  };
+
+  toggleModalLocationTo = () => {
+    this.setState({ modalLocationTo: !this.state.modalLocationTo });
+  };
 
   componentWillReceiveProps(nextProps) {
     if (
@@ -88,40 +112,43 @@ export default class WhereSection extends React.Component {
   render() {
     const { where, permissions } = this.state;
     return (
-      <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
+      <ContainerWhereSection>
         {/* Location from */}
 
         {where &&
           where.location_from.length > 0 &&
           where.location_from.map((whereLocation, index) => (
             <View key={`where-location-${whereLocation.start_address}`}>
-              <Text style={{ fontWeight: "bold" }}>
+              <Text style={styles.textBold}>
                 Start
                 {index + 1}
               </Text>
-              <View
-                style={{
-                  flexDirection: "row",
-                  marginTop: 5
-                }}
-              >
+              <ContentValuesWhereLocation>
                 <Text style={styles.label}>Address</Text>
                 <Text style={styles.text}>
                   {!permissions.can_view_name_street_no
                     ? `${whereLocation.start_address.substring(4)}`
                     : `${whereLocation.start_address}`}
                 </Text>
-              </View>
+              </ContentValuesWhereLocation>
 
-              <View
-                style={{
-                  flexDirection: "row",
-                  marginTop: 5
-                }}
-              >
+              <ContentValuesWhereLocation>
                 <Text style={styles.label}>Access Details</Text>
                 <Text style={styles.text}>{whereLocation.access_details}</Text>
-              </View>
+              </ContentValuesWhereLocation>
+
+              <ContentLoadingData>
+                <LoadingDataTouchableOpacity onPress={this.toggleModalLocation}>
+                  <TextLoadingData>Loading Details</TextLoadingData>
+                </LoadingDataTouchableOpacity>
+
+                <Modal isVisible={this.state.modalLocation}>
+                  <ModalWhere
+                    whereLocation={whereLocation}
+                    toggleCloseModal={this.toggleModalLocation}
+                  />
+                </Modal>
+              </ContentLoadingData>
             </View>
           ))}
 
@@ -130,47 +157,48 @@ export default class WhereSection extends React.Component {
           where.location_to.length > 0 &&
           where.location_to.map((whereLocationTo, index) => (
             <View key={whereLocationTo.stop_address}>
-              <Text style={{ fontWeight: "bold", marginTop: 5 }}>
-                Stop {index + 1}
+              <Text style={{ ...styles.textBold, marginTop: 5 }}>
+                Stop
+                {index + 1}
               </Text>
-              <View
-                style={{
-                  flexDirection: "row",
-                  marginTop: 5
-                }}
-              >
+              <ContentValuesWhereLocation>
                 <Text style={styles.label}>Address</Text>
                 <Text style={styles.text}>{whereLocationTo.stop_address}</Text>
-              </View>
+              </ContentValuesWhereLocation>
 
-              <View
-                style={{
-                  flexDirection: "row",
-                  marginTop: 5
-                }}
-              >
+              <ContentValuesWhereLocation>
                 <Text style={styles.label}>Access Details</Text>
                 <Text style={styles.text}>
                   {whereLocationTo.access_details}
                 </Text>
-              </View>
+              </ContentValuesWhereLocation>
+
+              <ContentLoadingData>
+                <LoadingDataTouchableOpacity
+                  onPress={this.toggleModalLocationTo}
+                >
+                  <TextLoadingData>Loading Details</TextLoadingData>
+                </LoadingDataTouchableOpacity>
+
+                <Modal isVisible={this.state.modalLocationTo}>
+                  <ModalWhere
+                    whereLocation={whereLocationTo}
+                    toggleCloseModal={this.toggleModalLocationTo}
+                  />
+                </Modal>
+              </ContentLoadingData>
             </View>
           ))}
 
         {where && where.location_notes ? (
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 5
-            }}
-          >
+          <ContentValuesWhereLocation>
             <Text style={styles.label}>Notes</Text>
             <Text style={styles.text}>{where.location_notes}</Text>
-          </View>
+          </ContentValuesWhereLocation>
         ) : null}
 
         {/* Google maps */}
-        <Text style={{ fontWeight: "bold", marginTop: 5 }}>Google maps</Text>
+        <Text style={{ ...styles.textBold, marginTop: 5 }}>Google maps</Text>
 
         <View
           style={{
@@ -184,18 +212,14 @@ export default class WhereSection extends React.Component {
             onPress={this.openMaps.bind(this, "start")}
             disabled={!permissions.can_view_name_street_no}
           >
-            <Text style={{ fontSize: 14, color: "#444" }} uppercase={false}>
-              Address 1
-            </Text>
+            <TextAddress uppercase={false}>Address 1</TextAddress>
           </Button>
           <Button
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "stop")}
             disabled={!permissions.can_view_name_street_no}
           >
-            <Text style={{ fontSize: 14, color: "#444" }} uppercase={false}>
-              Address 2
-            </Text>
+            <TextAddress uppercase={false}>Address 2</TextAddress>
           </Button>
           {/* <Button
             style={{
@@ -210,34 +234,7 @@ export default class WhereSection extends React.Component {
             <Text style={{ fontSize: 8 }}>Trip</Text>
           </Button> */}
         </View>
-      </View>
+      </ContainerWhereSection>
     );
   }
 }
-
-const styles = StyleSheet.create({
-  label: {
-    color: "gray",
-    fontSize: 14,
-    width: 80
-  },
-  text: {
-    flex: 1,
-    textAlign: "left",
-    marginLeft: 8,
-    fontSize: 14
-  },
-  modalBtn: {
-    height: 48,
-    width: 170,
-    justifyContent: "center",
-    borderRadius: 200,
-    marginLeft: 16,
-    marginRight: 16,
-    backgroundColor: "#4285f4",
-    elevation: 0
-  },
-  modalBtnSecondary: {
-    backgroundColor: "#ccc"
-  }
-});

@@ -1,0 +1,164 @@
+import styled from "styled-components";
+
+const ContentModal = styled.View`
+  width: 96%;
+  height: 85%;
+  background-color: #fff;
+  flex-direction: row;
+  align-self: center;
+  justify-content: center;
+  flex-wrap: wrap;
+`;
+
+const ContentTitleModal = styled.View`
+  margin-top: 30px;
+  width: 90%;
+  flex-direction: column;
+  align-self: center;
+  /* align-items: center; */
+  justify-content: center;
+`;
+// 4c4c4c
+
+const TitleLoading = styled.Text`
+  color: #4c4c4c;
+  font-weight: bold;
+  font-size: 16px;
+`;
+
+const StartAddressTextModal = styled.Text`
+  color: gray;
+  font-size: 14px;
+`;
+
+const ContentBuildAndFloor = styled.View`
+  flex-direction: row;
+  justify-content: space-between;
+  width: 90%;
+`;
+
+const ContentValuesBuildAndFloor = styled.View`
+  flex-direction: column;
+  width: 48%;
+`;
+
+const LabelBuildAndFloor = styled.Text`
+  color: gray;
+  font-size: 14px;
+  font-weight: bold;
+`;
+
+const ValueBuildAndFloor = styled.Text`
+  color: gray;
+  font-size: 14px;
+  padding: 5px;
+  border-color: gray;
+  border-radius: 5px;
+  border-width: 0.5px;
+`;
+
+const ContentParking = styled.View`
+  flex-direction: column;
+  width: 90%;
+  margin-top: 5px;
+`;
+
+// const LabelParking = styled.Text``
+const ValueParking = styled.Text`
+  color: gray;
+  font-size: 14px;
+  padding: 5px;
+  border-color: gray;
+  border-radius: 5px;
+  border-width: 0.5px;
+`;
+
+const ContentTruck = styled.View`
+  flex-direction: row;
+  justify-content: space-between;
+  width: 90%;
+`;
+
+const ContentValuesTruck = styled.View`
+  flex-direction: column;
+  width: 48%;
+`;
+
+const LabelTruck = styled.Text`
+  color: gray;
+  font-size: 14px;
+  font-weight: bold;
+`;
+
+const ValueTruck = styled.Text`
+  color: gray;
+  font-size: 14px;
+  padding: 5px;
+  border-color: gray;
+  border-radius: 5px;
+  border-width: 0.5px;
+`;
+
+const ContentWheelchair = styled.View`
+  flex-direction: row;
+  justify-content: space-between;
+  width: 90%;
+  margin-top: 5px;
+`;
+
+const LabelWheelchair = styled.Text`
+  color: gray;
+  font-size: 14px;
+  font-weight: bold;
+  width: 88%;
+`;
+
+const ContentCheckbox = styled.View`
+  width: 12%;
+`;
+
+const ContentButtonModal = styled.View`
+  width: 90%;
+  flex-direction: column;
+  align-self: center;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 5px;
+`;
+
+const ButtonCloseModal = styled.Text`
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+  color: #fff;
+  font-size: 14px;
+  padding: 10px;
+  /* height: 30px; */
+  width: 55%;
+  max-width: 170px;
+  border-radius: 5px;
+  background-color: #4285f4;
+`;
+
+export {
+  ContentModal,
+  ContentTitleModal,
+  TitleLoading,
+  StartAddressTextModal,
+  ContentBuildAndFloor,
+  ContentValuesBuildAndFloor,
+  LabelBuildAndFloor,
+  ValueBuildAndFloor,
+  ContentParking,
+  ValueParking,
+  ContentTruck,
+  ContentValuesTruck,
+  LabelTruck,
+  ValueTruck,
+  ContentWheelchair,
+  LabelWheelchair,
+  ContentCheckbox,
+  ContentButtonModal,
+  ButtonCloseModal
+};
