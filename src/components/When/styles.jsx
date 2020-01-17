@@ -24,4 +24,45 @@ const Values = styled.Text`
   font-size: 14px;
 `;
 
-export { ContainerWhenSection, ContentValuesWhenSection, Label, Values };
+const LocationContent = styled.View`
+  flex-direction: row;
+  margin-top: 10px;
+`;
+
+const LocationTitleContent = styled.View`
+  flex: 1;
+  flex-direction: row;
+  margin-top: 10px;
+  border-bottom-width: 0.5px;
+  border-color: gray;
+  padding-bottom: 3px;
+`;
+
+const LocationTitleText = styled.Text`
+  margin-left: 8px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: bold;
+`;
+
+const LocationInput = styled.TextInput`
+  flex: 1;
+  text-align: center;
+  margin-left: 8px;
+  font-size: 14px;
+  background-color: rgba(255, 255, 255, 03);
+  border-width: 0.5px;
+  border-color: gray;
+  border-radius: 5px;
+`;
+
+export {
+  ContainerWhenSection,
+  ContentValuesWhenSection,
+  Label,
+  Values,
+  LocationContent,
+  LocationTitleContent,
+  LocationTitleText,
+  LocationInput
+};

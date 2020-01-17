@@ -1,11 +1,17 @@
 import React from "react";
 // import { StyleSheet } from "react-native";
-// import { View, Text, Body } from "native-base";
+import { Text } from "native-base";
+import { FontAwesome5 } from "@expo/vector-icons";
+
 import {
   ContainerWhenSection,
   ContentValuesWhenSection,
   Label,
-  Values
+  Values,
+  LocationContent,
+  LocationTitleContent,
+  LocationTitleText,
+  LocationInput
 } from "./styles";
 
 export default class WhenSection extends React.Component {
@@ -51,6 +57,50 @@ export default class WhenSection extends React.Component {
             <Values>{when.note}</Values>
           </ContentValuesWhenSection>
         ) : null}
+
+        <LocationContent>
+          <LocationTitleContent>
+            <FontAwesome5 name="map-marker-alt" color="gray" size={16} />
+            <LocationTitleText>Start Location</LocationTitleText>
+          </LocationTitleContent>
+        </LocationContent>
+
+        <ContentValuesWhenSection>
+          <Label>Vacancy Time</Label>
+          <LocationInput editable={false}>23:49</LocationInput>
+        </ContentValuesWhenSection>
+
+        <ContentValuesWhenSection>
+          <Label>Elevator Booking Start</Label>
+          <LocationInput editable={false}>11:49</LocationInput>
+        </ContentValuesWhenSection>
+
+        <ContentValuesWhenSection>
+          <Label>Elevator Booking Stop</Label>
+          <LocationInput editable={false}>22:49</LocationInput>
+        </ContentValuesWhenSection>
+
+        <LocationContent>
+          <LocationTitleContent>
+            <FontAwesome5 name="map-marker-alt" color="gray" size={16} />
+            <LocationTitleText>Stop Location</LocationTitleText>
+          </LocationTitleContent>
+        </LocationContent>
+
+        <ContentValuesWhenSection>
+          <Label>Possession Time</Label>
+          <LocationInput editable={false}>15:49</LocationInput>
+        </ContentValuesWhenSection>
+
+        <ContentValuesWhenSection>
+          <Label>Elevator Booking Start</Label>
+          <LocationInput editable={false}>21:49</LocationInput>
+        </ContentValuesWhenSection>
+
+        <ContentValuesWhenSection>
+          <Label>Elevator Booking Stop</Label>
+          <LocationInput editable={false}>15:49</LocationInput>
+        </ContentValuesWhenSection>
       </ContainerWhenSection>
     );
   }
