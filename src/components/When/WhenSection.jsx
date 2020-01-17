@@ -1,6 +1,5 @@
 import React from "react";
 // import { StyleSheet } from "react-native";
-import { Text } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import {
@@ -23,7 +22,8 @@ export default class WhenSection extends React.Component {
   }
 
   componentWillReceiveProps(nextProps) {
-    if (nextProps.when !== this.props.when) {
+    const { when } = this.props;
+    if (nextProps.when !== when) {
       this.setState({
         when: nextProps.when
       });
