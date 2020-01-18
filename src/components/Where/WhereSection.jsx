@@ -1,7 +1,7 @@
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable react/no-unused-state */
 import React from "react";
-import { Linking, TouchableOpacity } from "react-native";
+import { Linking } from "react-native";
 import { View, Text, Button } from "native-base";
 import Modal from "react-native-modal";
 
@@ -27,14 +27,6 @@ export default class WhereSection extends React.Component {
     };
   }
 
-  toggleModalLocation = () => {
-    this.setState({ modalLocation: !this.state.modalLocation });
-  };
-
-  toggleModalLocationTo = () => {
-    this.setState({ modalLocationTo: !this.state.modalLocationTo });
-  };
-
   componentWillReceiveProps(nextProps) {
     if (
       nextProps.where !== this.props.where ||
@@ -47,16 +39,24 @@ export default class WhereSection extends React.Component {
     }
   }
 
+  toggleModalLocation = () => {
+    this.setState({ modalLocation: !this.state.modalLocation });
+  };
+
+  toggleModalLocationTo = () => {
+    this.setState({ modalLocationTo: !this.state.modalLocationTo });
+  };
+
   openMaps = type => {
     const { where } = this.state;
     let srcNo;
-    let srcProvince;
+    // let srcProvince;
     let srcStreetNumber;
     let srcCity;
     let destNo;
     let destStreetNumber;
     let destCity;
-    let destProvince;
+    // let destProvince;
 
     switch (type) {
       // case "from_to":

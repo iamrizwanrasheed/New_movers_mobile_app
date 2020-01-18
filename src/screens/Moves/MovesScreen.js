@@ -1,5 +1,5 @@
 import React from "react";
-import Expo from "expo";
+// import Expo from "expo";
 import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import * as Font from "expo-font";
 import {

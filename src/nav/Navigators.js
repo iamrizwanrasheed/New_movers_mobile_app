@@ -1,9 +1,12 @@
 import React from "react";
-import { createDrawerNavigator, createStackNavigator } from "react-navigation";
+import { createAppContainer } from "react-navigation";
 import {
   createBottomTabNavigator,
   createMaterialTopTabNavigator
 } from "react-navigation-tabs";
+import { createStackNavigator } from "react-navigation-stack";
+import { createDrawerNavigator } from "react-navigation-drawer";
+
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import MovesContainer from "../containers/Moves/MovesContainer";
 import PastMovesContainer from "../containers/Moves/PastMovesContainer";
@@ -24,8 +27,8 @@ import SideBar from "../components/SideBar/SideBar";
 //     initialRouteName: 'PastMoves',
 //   },
 // );
-
-const UpcomingMovesStack = createStackNavigator(
+/** TODO: stack navigator => tabsNavigator */
+const UpcomingMovesStack = createMaterialTopTabNavigator(
   {
     UpcomingMoves: { screen: MovesContainer },
     MoveDetail: { screen: MoveDetailContainer }
@@ -161,3 +164,8 @@ export const LoggedOutRouter = createStackNavigator(
     initialRouteName: "LoginStack"
   }
 );
+
+const RootLoggedInRouter = createAppContainer(LoggedInRouter);
+const RootLoggedOutRouter = createAppContainer(LoggedOutRouter);
+
+export { RootLoggedInRouter, RootLoggedOutRouter };

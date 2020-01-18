@@ -4782,10 +4782,15 @@ var styles = StyleSheet.create({
   }
 });
 
+
+/**
+  * this was as a title but it is wrong to review
+  *  ${navigation.getParam("clientName")}
+  * ·
+  * ${getFormattedDate( navigation.getParam("moveTime"))}
+  */
 MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-  title: `${navigation.getParam("clientName")} · ${getFormattedDate(
-    navigation.getParam("moveTime")
-  )}`,
+  title: ` · Test `,
   headerTintColor: "#fff",
   headerStyle: {
     backgroundColor: navigation.getParam("color")
