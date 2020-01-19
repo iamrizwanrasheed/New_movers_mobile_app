@@ -137,13 +137,19 @@ class Events extends Component {
     return (
       <View style={styles.container}>
         {times.map(time => (
-          <View key={time} style={styles.timeRow}>
+          <View
+            key={`time-event${time}${Math.random()}`}
+            style={styles.timeRow}
+          >
             <View style={styles.timeLabelLine} />
           </View>
         ))}
         <View style={styles.events}>
           {totalEvents.map((eventsInSection, sectionIndex) => (
-            <View key={sectionIndex} style={styles.event}>
+            <View
+              key={`total-events${sectionIndex * Math.random()}`}
+              style={styles.event}
+            >
               {eventsInSection.map(item => (
                 <Event
                   key={item.data.id}

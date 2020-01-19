@@ -31,7 +31,8 @@ export default class WeekView extends Component {
     });
   }
 
-  componentWillReceiveProps(nextProps) {
+  /** TODO: See for quit this code */
+  UNSAFE_componentWillReceiveProps(nextProps) {
     if (nextProps.selectedDate) {
       this.setState({ currentMoment: nextProps.selectedDate });
     }
@@ -120,7 +121,7 @@ export default class WeekView extends Component {
           <View style={styles.scrollViewContent}>
             <View style={styles.timeColumn}>
               {this.times.map(time => (
-                <View key={time} style={styles.timeLabel}>
+                <View key={`time-${Math.random()}`} style={styles.timeLabel}>
                   <Text style={styles.timeText}>{time}</Text>
                 </View>
               ))}
