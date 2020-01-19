@@ -178,7 +178,7 @@ const app = require("../../../app.json");
 // ];
 class StatementScreen extends React.Component {
   static navigationOptions = ({ navigation }) => ({
-    headerTitle: (
+    headerTitle: () => (
       <Body style={styles.headerTitleBody}>
         <Image
           style={styles.headerTitleBodyImage}
@@ -187,7 +187,7 @@ class StatementScreen extends React.Component {
         <Text style={styles.headerTitleBodyText}>Statement</Text>
       </Body>
     ),
-    headerLeft: (
+    headerLeft: () => (
       <View style={styles.headerLeftContainer}>
         <Button transparent onPress={() => navigation.openDrawer()}>
           <Icon
@@ -198,7 +198,9 @@ class StatementScreen extends React.Component {
         </Button>
       </View>
     ),
-    headerRight: <Text style={styles.headerRightText}>{app.expo.version}</Text>
+    headerRight: () => (
+      <Text style={styles.headerRightText}>{app.expo.version}</Text>
+    )
   });
 
   constructor() {
@@ -243,7 +245,7 @@ class StatementScreen extends React.Component {
       />
     ) : this.props.statement.data.length === 0 &&
       this.props.statement.isFetching ? (
-        <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <Text style={{ fontSize: 18 }}>No data found </Text>
       </View>
     ) : (
@@ -265,10 +267,7 @@ class StatementScreen extends React.Component {
 }
 // /////////////////////////////////////////////////
 
-export default connect(
-  null,
-  null
-)(StatementScreen);
+export default connect(null, null)(StatementScreen);
 
 const styles = StyleSheet.create({
   headerTitleBody: {

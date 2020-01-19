@@ -9,7 +9,7 @@ const app = require("../../../app.json");
 
 class ScheduleScreen extends Component {
   static navigationOptions = ({ navigation }) => ({
-    headerTitle: (
+    headerTitle: () => (
       <Body>
         <Text
           style={{
@@ -24,14 +24,14 @@ class ScheduleScreen extends Component {
         </Text>
       </Body>
     ),
-    headerLeft: (
+    headerLeft: () => (
       <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
         <Button transparent onPress={() => navigation.openDrawer()}>
           <Icon name="md-menu" size={26} style={{ color: "gray" }} />
         </Button>
       </View>
     ),
-    headerRight: (
+    headerRight: () => (
       <View>
         <Button
           transparent

@@ -32,7 +32,7 @@ const IconImage = require("../../images/logo.png");
 
 class MovesScreen extends React.Component {
   static navigationOptions = ({ navigation }) => ({
-    headerTitle: (
+    headerTitle: () => (
       <Body>
         {navigation.state.routeName === "UpcomingMoves" ? (
           // <Text
@@ -48,7 +48,7 @@ class MovesScreen extends React.Component {
           // </Text>
           <View style={{ flex: 1, alignItems: "center" }}>
             <Image
-              source={require("../../images/logo.png")}
+              source={IconImage}
               style={{
                 width: 138,
                 height: "100%",
@@ -71,7 +71,7 @@ class MovesScreen extends React.Component {
         )}
       </Body>
     ),
-    headerLeft: (
+    headerLeft: () => (
       <View
         style={{
           flex: 1,
@@ -104,7 +104,7 @@ class MovesScreen extends React.Component {
         </Text> */}
       </View>
     ),
-    headerRight: (
+    headerRight: () => (
       <Text
         style={{
           color: "#ccc",

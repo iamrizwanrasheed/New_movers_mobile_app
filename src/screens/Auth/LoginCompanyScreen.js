@@ -13,7 +13,7 @@ const window = Dimensions.get("window");
 
 export default class LoginCompanyScreen extends React.Component {
   static navigationOptions = ({ navigation }) => ({
-    header: null
+    headerShown: false
   });
 
   constructor() {

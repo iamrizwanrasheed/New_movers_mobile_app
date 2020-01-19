@@ -134,7 +134,7 @@ export default class WeekView extends Component {
             >
               {dates.map(date => (
                 <View
-                  key={`week-${date}`}
+                  key={`week-${Math.random()}`}
                   style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
                 >
                   <Events
