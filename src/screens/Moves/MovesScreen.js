@@ -31,6 +31,102 @@ const app = require("../../../app.json");
 const IconImage = require("../../images/logo.png");
 
 class MovesScreen extends React.Component {
+  static navigationOptions = ({ navigation }) => ({
+    headerTitle: (
+      <Body>
+        {navigation.state.routeName === "UpcomingMoves" ? (
+          // <Text
+          //   style={{
+          //     fontSize: 20,
+          //     color: "gray",
+          //     fontWeight: "bold",
+          //     marginLeft: 10,
+          //     alignSelf: "flex-start"
+          //   }}
+          // >
+          //   Details
+          // </Text>
+          <View style={{ flex: 1, alignItems: "center" }}>
+            <Image
+              source={require("../../images/logo.png")}
+              style={{
+                width: 138,
+                height: "100%",
+                resizeMode: "contain"
+              }}
+            />
+          </View>
+        ) : (
+          <Text
+            style={{
+              fontSize: 20,
+              color: "gray",
+              fontWeight: "bold",
+              marginLeft: 10,
+              alignSelf: "flex-start"
+            }}
+          >
+            Past Moves
+          </Text>
+        )}
+      </Body>
+    ),
+    headerLeft: (
+      <View
+        style={{
+          flex: 1,
+          flexDirection: "row",
+          justifyContent: "center",
+          alignItems: "center"
+        }}
+      >
+        <View
+          style={{
+            flex: 1,
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <Button transparent onPress={() => navigation.openDrawer()}>
+            <Icon name="md-menu" size={26} style={{ color: "gray" }} />
+          </Button>
+        </View>
+        {/* <Text
+          style={{
+            fontSize: 20,
+            color: "gray",
+            fontWeight: "bold",
+            marginLeft: 10,
+            alignSelf: "flex-start"
+          }}
+        >
+          Details
+        </Text> */}
+      </View>
+    ),
+    headerRight: (
+      <Text
+        style={{
+          color: "#ccc",
+          fontSize: 12,
+          marginRight: 8,
+          marginTop: 4,
+          alignSelf: "flex-start"
+        }}
+      >
+        {app.expo.version}
+      </Text>
+      // <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      // <Button transparent>
+      // <Icon
+      // name="ios-notifications-outline"
+      // style={{ color: 'gray', fontSize: 26 }}
+      // />
+      // </Button>
+      // </View>
+    )
+  });
+
   constructor() {
     super();
     this.state = {
@@ -55,7 +151,7 @@ class MovesScreen extends React.Component {
   /**
    * Load async Fonts
    */
-  async componentWillMount() {
+  async UNSAFE_componentWillMount() {
     await Font.loadAsync({
       "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
       "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
@@ -76,7 +172,7 @@ class MovesScreen extends React.Component {
         <View>
           <Text style={styles.todayDividerText}>
             {/* TODO: Find a best way to solve this */}
-            Today:{" "}
+            Today:
             {`${new Date().getDate()} ${new Date().toLocaleString("en-us", {
               month: "long"
             })}`}
@@ -115,12 +211,12 @@ class MovesScreen extends React.Component {
         <StatusBar barStyle="default" />
         <Content
           padder
-          refreshControl={
+          refreshControl={(
             <RefreshControl
               refreshing={this.props.moves.isFetching}
               onRefresh={() => this.props.fetchMyMoves(navigate)}
             />
-          }
+          )}
         >
           {/* TODO: Create a new component: Empty row to receive a string props */}
           {this.props.moves.data &&
@@ -335,65 +431,6 @@ const styles = StyleSheet.create({
     marginTop: "50%",
     color: "gray"
   }
-});
-
-MovesScreen.navigationOptions = ({ navigation }) => ({
-  headerTitle: (
-    <Body>
-      {navigation.state.routeName === "UpcomingMoves" ? (
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Image
-            source={IconImage}
-            style={{
-              width: 138,
-              height: "100%",
-              resizeMode: "contain"
-            }}
-          />
-        </View>
-      ) : (
-        <Text
-          style={{
-            fontSize: 20,
-            color: "gray",
-            fontWeight: "bold",
-            marginLeft: 10,
-            alignSelf: "flex-start"
-          }}
-        >
-          Past Moves
-        </Text>
-      )}
-    </Body>
-  ),
-  headerLeft: (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Button transparent onPress={() => navigation.openDrawer()}>
-        <Icon name="md-menu" size={26} style={{ color: "gray" }} />
-      </Button>
-    </View>
-  ),
-  headerRight: (
-    <Text
-      style={{
-        color: "#ccc",
-        fontSize: 12,
-        marginRight: 8,
-        marginTop: 4,
-        alignSelf: "flex-start"
-      }}
-    >
-      {app.expo.version}
-    </Text>
-    // <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    // <Button transparent>
-    // <Icon
-    // name="ios-notifications-outline"
-    // style={{ color: 'gray', fontSize: 26 }}
-    // />
-    // </Button>
-    // </View>
-  )
 });
 
 export default withNavigationFocus(MovesScreen);

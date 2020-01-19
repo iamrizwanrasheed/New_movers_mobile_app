@@ -18,30 +18,44 @@ import LoginContainer from "../containers/Auth/LoginContainer";
 import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
 
-// const PastMovesStack = createStackNavigator(
-//   {
-//     PastMoves: { screen: PastMovesContainer },
-//     MoveDetail: { screen: MoveDetailContainer },
-//   },
-//   {
-//     initialRouteName: 'PastMoves',
-//   },
-// );
-/** TODO: stack navigator => tabsNavigator */
-const UpcomingMovesStack = createMaterialTopTabNavigator(
+const PastMovesStack = createStackNavigator(
+  {
+    PastMoves: { screen: PastMovesContainer },
+    MoveDetail: { screen: MoveDetailContainer }
+  },
+  {
+    initialRouteName: "PastMoves"
+  }
+);
+
+const UpcomingMovesStack = createStackNavigator(
   {
     UpcomingMoves: { screen: MovesContainer },
     MoveDetail: { screen: MoveDetailContainer }
   },
   {
-    initialRouteName: "UpcomingMoves"
+    initialRouteName: "UpcomingMoves",
+    headerMode: "float"
   }
 );
 
-// const MovesStack = createMaterialTopTabNavigator({
-//     UpcomingMovesStack: { screen: UpcomingMovesStack },
-//     PastMovesStack: { screen: PastMovesStack }
-// });
+const MovesStack = createMaterialTopTabNavigator(
+  {
+    UpcomingMovesStack: { screen: UpcomingMovesStack },
+    PastMovesStack: { screen: PastMovesStack }
+  },
+  {
+    tabBarOptions: {
+      labelStyle: {
+        fontSize: 12
+      },
+      style: {
+        backgroundColor: "#4285f4",
+        paddingTop: "6%"
+      }
+    }
+  }
+);
 
 const ScheduleStack = createStackNavigator(
   {
@@ -67,7 +81,7 @@ const StatementStack = createStackNavigator(
 const HomeStack = createBottomTabNavigator(
   {
     Moves: {
-      screen: UpcomingMovesStack,
+      screen: MovesStack,
       navigationOptions: {
         tabBarIcon: ({ focused, tintColor }) => {
           const iconName = `truck`;
@@ -134,7 +148,7 @@ const HomeStack = createBottomTabNavigator(
   }
 );
 
-export const LoginStack = createStackNavigator(
+const LoginStack = createStackNavigator(
   {
     Login: { screen: LoginContainer },
     LoginCompany: { screen: LoginCompanyScreen }
@@ -144,7 +158,7 @@ export const LoginStack = createStackNavigator(
   }
 );
 
-export const LoggedInRouter = createDrawerNavigator(
+const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: HomeStack },
     Login: { screen: LoginStack }
@@ -154,7 +168,7 @@ export const LoggedInRouter = createDrawerNavigator(
   }
 );
 
-export const LoggedOutRouter = createStackNavigator(
+const LoggedOutRouter = createStackNavigator(
   {
     LoginStack: { screen: LoginStack },
     Home: { screen: HomeStack }

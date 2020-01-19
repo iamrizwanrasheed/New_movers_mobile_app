@@ -8,6 +8,41 @@ import WeekView from "../../components/Schedule/WeekView/WeekView";
 const app = require("../../../app.json");
 
 class ScheduleScreen extends Component {
+  static navigationOptions = ({ navigation }) => ({
+    headerTitle: (
+      <Body>
+        <Text
+          style={{
+            fontSize: 20,
+            color: "gray",
+            fontWeight: "bold",
+            marginLeft: 10,
+            alignSelf: "flex-start"
+          }}
+        >
+          Schedule
+        </Text>
+      </Body>
+    ),
+    headerLeft: (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <Button transparent onPress={() => navigation.openDrawer()}>
+          <Icon name="md-menu" size={26} style={{ color: "gray" }} />
+        </Button>
+      </View>
+    ),
+    headerRight: (
+      <View>
+        <Button
+          transparent
+          onPress={() => navigation.state.params.openMonthView()}
+        >
+          <Icon name="md-calendar" style={{ color: "gray", fontSize: 25 }} />
+        </Button>
+      </View>
+    )
+  });
+
   constructor(props) {
     super(props);
     this.state = {
@@ -139,41 +174,6 @@ const styles = StyleSheet.create({
     color: "#444"
     // backgroundColor: '#4286f4',
   }
-});
-
-ScheduleScreen.navigationOptions = ({ navigation }) => ({
-  headerTitle: (
-    <Body>
-      <Text
-        style={{
-          fontSize: 20,
-          color: "gray",
-          fontWeight: "bold",
-          marginLeft: 10,
-          alignSelf: "flex-start"
-        }}
-      >
-        Schedule
-      </Text>
-    </Body>
-  ),
-  headerLeft: (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Button transparent onPress={() => navigation.openDrawer()}>
-        <Icon name="md-menu" size={26} style={{ color: "gray" }} />
-      </Button>
-    </View>
-  ),
-  headerRight: (
-    <View>
-      <Button
-        transparent
-        onPress={() => navigation.state.params.openMonthView()}
-      >
-        <Icon name="md-calendar" style={{ color: "gray", fontSize: 25 }} />
-      </Button>
-    </View>
-  )
 });
 
 export default withNavigationFocus(ScheduleScreen);

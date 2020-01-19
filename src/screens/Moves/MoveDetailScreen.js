@@ -46,6 +46,27 @@ import { round } from "../../utils/helperFunction";
 // let app = require('../../../app.json');
 
 export default class MoveDetailScreen extends React.Component {
+  static navigationOptions = ({ navigation }) => ({
+    title: `${navigation.getParam("clientName")} · ${getFormattedDate(navigation.getParam("moveTime"))} `,
+    headerTintColor: "#fff",
+    headerStyle: {
+      backgroundColor: navigation.getParam("color")
+    },
+    headerRight: (
+      <View>
+        <Button
+          transparent
+          onPress={() =>
+            navigation.state.params.getMoveDetails(navigation.getParam("id"))
+          }
+        >
+          <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
+        </Button>
+      </View>
+    )
+   })
+
+
   constructor(props) {
     super(props);
     this.state = {
@@ -4469,7 +4490,7 @@ export default class MoveDetailScreen extends React.Component {
   };
 }
 
-var styles = StyleSheet.create({
+const styles = StyleSheet.create({
   grayLine: {
     borderBottomColor: "#ccc",
     borderBottomWidth: 1,
@@ -4780,31 +4801,4 @@ var styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: "#4285f4"
   }
-});
-
-
-/**
-  * this was as a title but it is wrong to review
-  *  ${navigation.getParam("clientName")}
-  * ·
-  * ${getFormattedDate( navigation.getParam("moveTime"))}
-  */
-MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-  title: ` · Test `,
-  headerTintColor: "#fff",
-  headerStyle: {
-    backgroundColor: navigation.getParam("color")
-  },
-  headerRight: (
-    <View>
-      <Button
-        transparent
-        onPress={() =>
-          navigation.state.params.getMoveDetails(navigation.getParam("id"))
-        }
-      >
-        <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
-      </Button>
-    </View>
-  )
 });

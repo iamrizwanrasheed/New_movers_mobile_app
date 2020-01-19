@@ -12,6 +12,10 @@ import { Content, Form, Item, Input, Button, Text } from "native-base";
 const window = Dimensions.get("window");
 
 export default class LoginCompanyScreen extends React.Component {
+  static navigationOptions = ({ navigation }) => ({
+    header: null
+  });
+
   constructor() {
     super();
     this.state = {
@@ -111,8 +115,4 @@ const styles = StyleSheet.create({
     color: "white",
     fontSize: 20
   }
-});
-
-LoginCompanyScreen.navigationOptions = ({ navigation }) => ({
-  header: null
 });

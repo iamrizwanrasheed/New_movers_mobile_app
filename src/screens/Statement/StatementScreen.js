@@ -209,7 +209,7 @@ class StatementScreen extends React.Component {
     };
   }
 
-  async componentWillMount() {
+  async UNSAFE_componentWillMount() {
     await Font.loadAsync({
       "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
       "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
@@ -243,7 +243,7 @@ class StatementScreen extends React.Component {
       />
     ) : this.props.statement.data.length === 0 &&
       this.props.statement.isFetching ? (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <Text style={{ fontSize: 18 }}>No data found </Text>
       </View>
     ) : (

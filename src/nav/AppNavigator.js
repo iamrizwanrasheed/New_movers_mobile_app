@@ -1,11 +1,6 @@
 import React from "react";
 import { AsyncStorage } from "react-native";
-import {
-  LoggedInRouter,
-  LoggedOutRouter,
-  RootLoggedInRouter,
-  RootLoggedOutRouter
-} from "./Navigators";
+import { RootLoggedInRouter, RootLoggedOutRouter } from "./Navigators";
 
 export default class AppNavigator extends React.Component {
   constructor() {

@@ -5,6 +5,14 @@ import KeyboardSpacer from "react-native-keyboard-spacer";
 import { GiftedChat } from "react-native-gifted-chat";
 
 export default class ChatScreen extends React.Component {
+  static navigationOptions = ({ navigation }) => ({
+    title: "Chat",
+    headerTintColor: "#fff",
+    headerStyle: {
+      backgroundColor: navigation.getParam("color")
+    }
+  });
+
   constructor(props) {
     super(props);
     this.state = {
@@ -12,7 +20,7 @@ export default class ChatScreen extends React.Component {
     };
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     this.setState({
       messages: [
         {
@@ -51,11 +59,3 @@ export default class ChatScreen extends React.Component {
     );
   }
 }
-
-ChatScreen.navigationOptions = ({ navigation }) => ({
-  title: "Chat",
-  headerTintColor: "#fff",
-  headerStyle: {
-    backgroundColor: navigation.getParam("color")
-  }
-});
