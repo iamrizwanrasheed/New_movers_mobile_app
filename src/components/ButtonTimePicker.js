@@ -27,7 +27,7 @@ export default class ButtonTimePicker extends React.Component {
     this._hideDateTimePicker();
   };
 
-  componentWillReceiveProps(nextProps) {
+  UNSAFE_componentWillReceiveProps(nextProps) {
     if (
       nextProps.value != this.props.value ||
       nextProps.isEditable != this.props.isEditable

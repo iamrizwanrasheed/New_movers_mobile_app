@@ -64,7 +64,7 @@ export default class MoveDetailScreen extends React.Component {
         </Button>
       </View>
     )
-   })
+   });
 
 
   constructor(props) {

@@ -21,7 +21,7 @@ export default class WhenSection extends React.Component {
     };
   }
 
-  componentWillReceiveProps(nextProps) {
+  UNSAFE_componentWillReceiveProps(nextProps) {
     const { when } = this.props;
     if (nextProps.when !== when) {
       this.setState({

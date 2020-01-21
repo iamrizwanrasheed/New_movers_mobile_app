@@ -15,7 +15,7 @@ export default class HowSection extends React.Component {
     };
   }
 
-  componentWillReceiveProps(nextProps) {
+  UNSAFE_componentWillReceiveProps(nextProps) {
     if (nextProps.how !== this.props.how) {
       this.setState({
         how: nextProps.how

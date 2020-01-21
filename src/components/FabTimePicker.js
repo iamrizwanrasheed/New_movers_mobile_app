@@ -23,8 +23,8 @@ export default class FabTimePicker extends React.Component {
     this._hideDateTimePicker();
   };
 
-  componentWillReceiveProps(nextProps) {
-    if (nextProps.type != this.props.type) {
+  UNSAFE_componentWillReceiveProps(nextProps) {
+    if (nextProps.type !== this.props.type) {
       this.setState({ type: nextProps.type });
     }
   }

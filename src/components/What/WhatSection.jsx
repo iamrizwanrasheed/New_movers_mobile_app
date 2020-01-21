@@ -15,7 +15,7 @@ export default class WhatSection extends React.Component {
     };
   }
 
-  componentWillReceiveProps(nextProps) {
+  UNSAFE_componentWillReceiveProps(nextProps) {
     if (nextProps.what !== this.props.what) {
       this.setState({
         what: nextProps.what

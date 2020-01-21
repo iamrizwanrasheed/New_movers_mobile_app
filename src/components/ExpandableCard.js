@@ -15,7 +15,7 @@ export default class ExpandableCard extends React.Component {
     };
   }
 
-  componentWillReceiveProps(nextProps) {
+  UNSAFE_componentWillReceiveProps(nextProps) {
     if (nextProps.info !== this.props.info) {
       this.setState({
         info: nextProps.info

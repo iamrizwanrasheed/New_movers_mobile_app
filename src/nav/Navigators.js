@@ -6,8 +6,8 @@ import {
 } from "react-navigation-tabs";
 import { createStackNavigator } from "react-navigation-stack";
 import { createDrawerNavigator } from "react-navigation-drawer";
-
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
+
 import MovesContainer from "../containers/Moves/MovesContainer";
 import PastMovesContainer from "../containers/Moves/PastMovesContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
@@ -50,8 +50,7 @@ const MovesStack = createMaterialTopTabNavigator(
         fontSize: 12
       },
       style: {
-        backgroundColor: "#4285f4",
-        paddingTop: "6%"
+        backgroundColor: "#ff0000"
       }
     }
   }
@@ -81,7 +80,7 @@ const StatementStack = createStackNavigator(
 const HomeStack = createBottomTabNavigator(
   {
     Moves: {
-      screen: MovesStack,
+      screen: MovesStack, // UpcomingMovesStack,
       navigationOptions: {
         tabBarIcon: ({ focused, tintColor }) => {
           const iconName = `truck`;

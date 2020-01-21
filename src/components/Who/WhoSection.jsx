@@ -10,7 +10,7 @@ export default class WhoSection extends React.Component {
     };
   }
 
-  componentWillReceiveProps(nextProps) {
+  UNSAFE_componentWillReceiveProps(nextProps) {
     if (
       nextProps.who !== this.props.who ||
       nextProps.permissions !== this.props.permissions
