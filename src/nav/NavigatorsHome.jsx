@@ -196,18 +196,6 @@ const AppNavigator = createStackNavigator(
      * ]
      */
 
-    // console.log(navigation.state.index);
-
-    // if (navigation.state.index === 0) {
-    //   return HeaderMoves(navigation);
-    // }
-    // if (navigation.state.index === 1) {
-    //   return HeaderSchedule(navigation);
-    // }
-    // if (navigation.state.index === 2) {
-    //   return HeaderStatement(navigation);
-    // }
-
     defaultNavigationOptions: ({ navigation }) => ({
       headerTitle: () => {
         if (navigation.state.index === 0) {
