@@ -8,7 +8,7 @@ import {
   getCurrentMonth
 } from "../../../utils/schedule/utils";
 
-import styles from "./Header.styles";
+import styles from "./stylesNative";
 
 const getColumns = (numberOfDays, selectedDate) => {
   const columns = [];
@@ -69,6 +69,7 @@ const Title = ({ numberOfDays, selectedDate }) => (
     </Text>
   </View>
 );
+
 const WeekViewHeader = ({ numberOfDays, selectedDate, formatDate, style }) => {
   const columns = getColumns(numberOfDays, selectedDate);
   return (

@@ -1,14 +1,17 @@
 import React from "react";
-import { ImageBackground, View, AsyncStorage } from "react-native";
+import { ImageBackground, AsyncStorage } from "react-native";
 import {
   Ionicons,
   FontAwesome,
   FontAwesome5,
   MaterialCommunityIcons
 } from "@expo/vector-icons";
-import { Container, Content, Text, List, ListItem } from "native-base";
+import { Container, Content, List, ListItem } from "native-base";
+
+import { ContentDarkLogo, TextVersionApp, ContentList, Title } from "./styles";
 
 const app = require("../../../app.json");
+const DarkLogo = require("../../images/logo_dark.png");
 
 const routes = [
   {
@@ -26,30 +29,26 @@ const routes = [
 ];
 export default class SideBar extends React.Component {
   logout() {
+    const { navigation } = this.props;
     AsyncStorage.clear();
-    this.props.navigation.navigate("Login");
+    navigation.navigate("Login");
   }
 
   render() {
+    const { navigation } = this.props;
     return (
       <Container>
         <Content>
-          <View
-            style={{
-              flex: 1,
-              height: 100,
-              paddingTop: 20,
-              marginTop: 24
-            }}
-          >
+          <ContentDarkLogo>
             <ImageBackground
-              source={require("../../images/logo_dark.png")}
+              source={DarkLogo}
               style={{
                 height: "100%"
               }}
             />
-          </View>
-          <View style={{ flex: 1, paddingTop: 10 }}>
+          </ContentDarkLogo>
+
+          <ContentList>
             <List
               dataArray={routes}
               renderRow={data => (
@@ -58,7 +57,7 @@ export default class SideBar extends React.Component {
                   onPress={() =>
                     data.route === "Logout"
                       ? this.logout()
-                      : this.props.navigation.navigate(data.route)
+                      : navigation.navigate(data.route)
                   }
                 >
                   {data.iconType === "Ionicons" && (
@@ -80,21 +79,12 @@ export default class SideBar extends React.Component {
                   {data.iconType === "FontAwesome5" && (
                     <FontAwesome5 name={data.icon} size={18} color="gray" />
                   )}
-                  <Text style={{ marginLeft: 5 }}>{data.title}</Text>
+                  <Title>{data.title}</Title>
                 </ListItem>
               )}
             />
-          </View>
-          <Text
-            style={{
-              color: "#ccc",
-              fontSize: 14,
-              marginLeft: 16,
-              marginTop: 16
-            }}
-          >
-            {`Version ${app.expo.version}`}
-          </Text>
+          </ContentList>
+          <TextVersionApp>{`Version ${app.expo.version}`}</TextVersionApp>
         </Content>
       </Container>
     );
