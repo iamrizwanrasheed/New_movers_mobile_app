@@ -31,8 +31,10 @@ export const getDataFailure = item => ({
   item
 });
 
+// console.log("op");
 export const movesAction = navigate => async dispatch => {
   dispatch(getData("MOVES"));
+
   AsyncStorage.getItem("access_token", (err, token) => {
     AsyncStorage.getItem("company", (err, company) => {
       moves(token, company)

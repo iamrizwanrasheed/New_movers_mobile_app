@@ -12,6 +12,8 @@ import { Content, Form, Item, Input, Button, Text } from "native-base";
 
 const window = Dimensions.get("window");
 
+const LogoImage = require("../../images/logo.png");
+
 export default class LoginScreen extends React.Component {
   static navigationOptions = ({ navigation }) => ({
     title: navigation.getParam("company"),
@@ -21,7 +23,7 @@ export default class LoginScreen extends React.Component {
   constructor() {
     super();
     this.state = {
-      company: "",
+      // company: "",
       email: "",
       password: "",
       errors: []
@@ -29,41 +31,77 @@ export default class LoginScreen extends React.Component {
   }
 
   async componentDidMount() {
+    // const { navigation } = this.props;
+
     this.props.error = null;
-    const company = this.props.navigation.getParam("company");
-    const current_email = await AsyncStorage.getItem("current_email");
-    const current_password = await AsyncStorage.getItem("current_password");
+
+    // const company = navigation.getParam("company");
+
+    const currentEmail = await AsyncStorage.getItem("current_email");
+    const currentPassword = await AsyncStorage.getItem("current_password");
     this.setState({
-      company,
-      email: current_email,
-      password: current_password
+      // company,
+      email: currentEmail,
+      password: currentPassword
     });
   }
 
-  signIn = () => {
-    const { navigate } = this.props.navigation;
-    const credentials = {
-      email: this.state.email,
-      password: this.state.password
-    };
-    this.props.signIn(credentials, this.state.company, navigate);
+  async onChangeEmail(text) {
+    try {
+      this.setState({ email: text });
+      await AsyncStorage.setItem("current_email", text);
+    } catch (err) {
+      //
+    }
+  }
+
+  async onChangePassword(text) {
+    try {
+      this.setState({ password: text });
+      await AsyncStorage.setItem("current_password", text);
+    } catch (err) {
+      //
+    }
+  }
+
+  signInApp = async () => {
+    try {
+      const company = await AsyncStorage.getItem("company");
+      const { email, password } = this.state;
+
+      const {
+        navigation: { navigate },
+        signIn
+      } = this.props;
+
+      const credentials = {
+        email,
+        password
+      };
+
+      signIn(credentials, company, navigate);
+    } catch (err) {
+      // console.log(err);
+    }
   };
 
   render() {
+    const { email, password } = this.state;
+    const {
+      login: { errorLogin, isFetching }
+    } = this.props;
+
     return (
       <KeyboardAvoidingView behavior="padding" style={styles.container}>
         <Content contentContainerStyle={styles.container}>
-          <Image
-            style={styles.image}
-            source={require("../../images/logo.png")}
-          />
+          <Image style={styles.image} source={LogoImage} />
           <Form style={styles.form}>
             <Item style={styles.formItem}>
               <Input
                 placeholder="Email"
                 style={styles.textInput}
-                onChangeText={text => this.setState({ email: text })}
-                value={this.state.email}
+                onChangeText={text => this.onChangeEmail(text)}
+                value={email}
                 placeholderTextColor="gray"
               />
             </Item>
@@ -72,21 +110,23 @@ export default class LoginScreen extends React.Component {
                 secureTextEntry
                 placeholder="Password"
                 style={styles.textInput}
-                onChangeText={text => this.setState({ password: text })}
-                value={this.state.password}
+                onChangeText={text => this.onChangePassword(text)}
+                value={password}
                 placeholderTextColor="gray"
               />
             </Item>
-            <Text style={styles.textError}>{this.props.login.error}</Text>
+            {errorLogin && errorLogin.message && (
+              <Text style={styles.textError}>{errorLogin.message}</Text>
+            )}
             <Button
-              onPress={this.signIn}
-              disabled={this.props.login.isFetching}
+              onPress={this.signInApp}
+              disabled={isFetching}
               style={styles.goButton}
             >
               <Text uppercase={false} style={styles.goButtonText}>
                 Login
               </Text>
-              {this.props.login.isFetching && (
+              {isFetching && (
                 <ActivityIndicator animating color="#ffff" size="small" />
               )}
             </Button>

@@ -10,6 +10,7 @@ import {
 import { Content, Form, Item, Input, Button, Text } from "native-base";
 
 const window = Dimensions.get("window");
+const LogoIcon = require("../../images/logo.png");
 
 export default class LoginCompanyScreen extends React.Component {
   static navigationOptions = ({ navigation }) => ({
@@ -31,31 +32,41 @@ export default class LoginCompanyScreen extends React.Component {
     });
   }
 
-  gotToNextStep = () => {
+  onChangeTextCompany(text) {
+    this.setState({ company: text });
+  }
+
+  gotToNextStep = async () => {
     const { company } = this.state;
-    const { navigate } = this.props.navigation;
-    if (company) {
-      navigate("Login", {
-        company: this.state.company
-      });
+    const {
+      navigation: { navigate }
+    } = this.props;
+
+    try {
+      await AsyncStorage.setItem("company", company);
+      if (company) {
+        navigate("Login", {
+          company
+        });
+      }
+    } catch (err) {
+      // console.log(err);
     }
   };
 
   render() {
+    const { company } = this.state;
     return (
       <KeyboardAvoidingView behavior="padding" style={styles.container}>
         <Content contentContainerStyle={styles.container}>
-          <Image
-            style={styles.image}
-            source={require("../../images/logo.png")}
-          />
+          <Image style={styles.image} source={LogoIcon} />
           <Form style={styles.form}>
             <Item style={styles.formItem}>
               <Input
                 placeholder="Company Name"
                 style={styles.textInput}
-                onChangeText={text => this.setState({ company: text })}
-                value={this.state.company}
+                onChangeText={text => this.onChangeTextCompany(text)}
+                value={company}
                 placeholderTextColor="gray"
               />
             </Item>
