@@ -34,7 +34,7 @@ const getHeadersForm = (token, API_KEY) => ({
 export const login = async (data, company) => {
   function testResult(result) {
     if (result.error && result.status && result.status === "fail") {
-      return Promise.reject(new Error(`Invalid email or password or company`));
+      return Promise.reject(new Error(`Invalid credentials`));
     }
 
     return result;
