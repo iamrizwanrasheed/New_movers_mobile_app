@@ -25,8 +25,8 @@ export default class LoginScreen extends React.Component {
     this.state = {
       // company: "",
       email: "",
-      password: "",
-      errors: []
+      password: ""
+      // errors: []
     };
   }
 

@@ -4,8 +4,8 @@ import {
   API_OOMOVERS_URL,
   API_OOMOVERS_KEY,
   API_GLOBAL_OOMOVERS_URL,
-  API_OOMOVERS_CUSTOM_URL,
-  API_GLOBAL_OOMOVERS_CUSTOM_URL
+  API_OOMOVERS_CUSTOM_URL
+  // API_GLOBAL_OOMOVERS_CUSTOM_URL
 } from "../constants/ApiOomovers";
 import { API_TEST1_URL, API_TEST1_KEY } from "../constants/ApiTest1";
 import { API_TEST2_URL, API_TEST2_KEY } from "../constants/ApiTest2";

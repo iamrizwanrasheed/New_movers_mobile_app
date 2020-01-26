@@ -13,7 +13,7 @@ const window = Dimensions.get("window");
 const LogoIcon = require("../../images/logo.png");
 
 export default class LoginCompanyScreen extends React.Component {
-  static navigationOptions = ({ navigation }) => ({
+  static navigationOptions = () => ({
     headerShown: false
   });
 
