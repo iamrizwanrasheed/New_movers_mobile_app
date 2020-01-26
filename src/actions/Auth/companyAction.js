@@ -6,6 +6,8 @@ import {
   COMPANY_FETCHING_DATA_FAILURE
 } from "../../constants/ActionType";
 
+import { API_OOMOVERS_CUSTOM_URL } from "../../constants/ApiOomovers";
+
 export const getData = item => ({
   type: COMPANY_FETCHING_DATA,
   item
@@ -35,7 +37,8 @@ export const companyAction = (company, navigate) => async dispatch => {
   companyValidation(company)
     .then(async response => {
       if (response) {
-        dispatch(getDataSuccess("COMPANY"));
+        const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+        dispatch(getDataSuccess("COMPANY", customUrl));
         try {
           navigate("Login", {
             company

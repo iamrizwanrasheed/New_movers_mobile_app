@@ -7,7 +7,8 @@ import {
 
 const initialState = {
   isFetching: false,
-  errorCompany: false
+  errorCompany: false,
+  urlCompany: ""
 };
 
 export default function companyReducer(state = initialState, action) {
@@ -21,7 +22,8 @@ export default function companyReducer(state = initialState, action) {
       case COMPANY_FETCHING_DATA_SUCCESS:
         return {
           ...state,
-          isFetching: false
+          isFetching: false,
+          urlCompany: action.data
         };
 
       case COMPANY_FETCHING_DATA_ERROR:

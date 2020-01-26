@@ -36,7 +36,6 @@ export default class LoginCompanyScreen extends React.Component {
       navigation: { navigate },
       validationCompany
     } = this.props;
-    // console.log(this.props);
     // here validation if company exist
 
     try {
@@ -52,8 +51,6 @@ export default class LoginCompanyScreen extends React.Component {
     const {
       company: { errorCompany }
     } = this.props;
-
-    console.log(errorCompany);
 
     return (
       <KeyboardAvoidingView behavior="padding" style={styles.container}>
