@@ -13,10 +13,15 @@ import PastMovesContainer from "../containers/Moves/PastMovesContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
 import StatementContainer from "../containers/Statement/StatementContainer";
 import ChatContainer from "../containers/Moves/ChatContainer";
-import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
-import LoginContainer from "../containers/Auth/LoginContainer";
+// import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
 import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
+
+/**
+ * auth import
+ */
+import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
+import LoginContainer from "../containers/Auth/LoginContainer";
 
 const PastMovesStack = createStackNavigator(
   {
@@ -150,7 +155,7 @@ const HomeStack = createBottomTabNavigator(
 const LoginStack = createStackNavigator(
   {
     Login: { screen: LoginContainer },
-    LoginCompany: { screen: LoginCompanyScreen }
+    LoginCompany: { screen: LoginCompanyContainer }
   },
   {
     initialRouteName: "LoginCompany"

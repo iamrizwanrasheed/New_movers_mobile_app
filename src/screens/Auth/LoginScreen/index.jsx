@@ -1,7 +1,5 @@
 import React from "react";
 import {
-  StyleSheet,
-  Dimensions,
   Image,
   ActivityIndicator,
   AsyncStorage,
@@ -9,10 +7,9 @@ import {
 } from "react-native";
 
 import { Content, Form, Item, Input, Button, Text } from "native-base";
+import styles from "./stylesNative";
 
-const window = Dimensions.get("window");
-
-const LogoImage = require("../../images/logo.png");
+const LogoImage = require("../../../images/logo.png");
 
 export default class LoginScreen extends React.Component {
   static navigationOptions = ({ navigation }) => ({
@@ -115,9 +112,11 @@ export default class LoginScreen extends React.Component {
                 placeholderTextColor="gray"
               />
             </Item>
+
             {errorLogin && errorLogin.message && (
               <Text style={styles.textError}>{errorLogin.message}</Text>
             )}
+
             <Button
               onPress={this.signInApp}
               disabled={isFetching}
@@ -136,49 +135,3 @@ export default class LoginScreen extends React.Component {
     );
   }
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#ffff",
-    justifyContent: "center"
-  },
-  formItem: {
-    paddingTop: 16,
-    marginLeft: 32,
-    marginRight: 32
-  },
-  textInput: {
-    height: 56,
-    fontSize: 20,
-    paddingLeft: 16,
-    borderColor: "#BDBDBD",
-    borderWidth: 1,
-    color: "black",
-    backgroundColor: "white"
-  },
-  image: {
-    width: 230,
-    height: 27,
-    alignSelf: "center",
-    marginBottom: 32
-  },
-  textError: {
-    color: "red",
-    marginLeft: 32
-  },
-  goButton: {
-    width: 0.4 * window.width,
-    height: 56,
-    backgroundColor: "#4285f4",
-    borderRadius: 100,
-    marginTop: 32,
-    justifyContent: "center",
-    alignSelf: "center",
-    flexDirection: "row"
-  },
-  goButtonText: {
-    color: "white",
-    fontSize: 20
-  }
-});

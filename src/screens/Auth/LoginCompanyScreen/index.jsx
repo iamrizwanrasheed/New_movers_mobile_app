@@ -1,16 +1,10 @@
 import React from "react";
-import {
-  StyleSheet,
-  Dimensions,
-  Image,
-  AsyncStorage,
-  KeyboardAvoidingView
-} from "react-native";
+import { Image, AsyncStorage, KeyboardAvoidingView } from "react-native";
 
 import { Content, Form, Item, Input, Button, Text } from "native-base";
+import styles from "./stylesNative";
 
-const window = Dimensions.get("window");
-const LogoIcon = require("../../images/logo.png");
+const LogoIcon = require("../../../images/logo.png");
 
 export default class LoginCompanyScreen extends React.Component {
   static navigationOptions = () => ({
@@ -39,16 +33,15 @@ export default class LoginCompanyScreen extends React.Component {
   gotToNextStep = async () => {
     const { company } = this.state;
     const {
-      navigation: { navigate }
+      navigation: { navigate },
+      validationCompany
     } = this.props;
+    // console.log(this.props);
+    // here validation if company exist
 
     try {
       await AsyncStorage.setItem("company", company);
-      if (company) {
-        navigate("Login", {
-          company
-        });
-      }
+      validationCompany(company, navigate);
     } catch (err) {
       // console.log(err);
     }
@@ -56,6 +49,12 @@ export default class LoginCompanyScreen extends React.Component {
 
   render() {
     const { company } = this.state;
+    const {
+      company: { errorCompany }
+    } = this.props;
+
+    console.log(errorCompany);
+
     return (
       <KeyboardAvoidingView behavior="padding" style={styles.container}>
         <Content contentContainerStyle={styles.container}>
@@ -70,6 +69,12 @@ export default class LoginCompanyScreen extends React.Component {
                 placeholderTextColor="gray"
               />
             </Item>
+            <Item style={styles.textErrorContent}>
+              {errorCompany && errorCompany.message && (
+                <Text style={styles.textError}>{errorCompany.message}</Text>
+              )}
+            </Item>
+
             <Button onPress={this.gotToNextStep} style={styles.goButton}>
               <Text uppercase={false} style={styles.goButtonText}>
                 Next
@@ -81,49 +86,3 @@ export default class LoginCompanyScreen extends React.Component {
     );
   }
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#ffff",
-    justifyContent: "center"
-  },
-  formItem: {
-    paddingTop: 16,
-    marginLeft: 32,
-    marginRight: 32
-  },
-  textInput: {
-    height: 56,
-    fontSize: 20,
-    paddingLeft: 16,
-    borderColor: "#BDBDBD",
-    borderWidth: 1,
-    color: "black",
-    backgroundColor: "white"
-  },
-  image: {
-    width: 230,
-    height: 27,
-    alignSelf: "center",
-    marginBottom: 32
-  },
-  textError: {
-    color: "red",
-    marginLeft: 32
-  },
-  goButton: {
-    width: 0.4 * window.width,
-    height: 56,
-    backgroundColor: "#4285f4",
-    borderRadius: 100,
-    marginTop: 32,
-    justifyContent: "center",
-    alignSelf: "center",
-    flexDirection: "row"
-  },
-  goButtonText: {
-    color: "white",
-    fontSize: 20
-  }
-});

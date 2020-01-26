@@ -102,6 +102,35 @@ export const login = async (data, company) => {
   return Promise.reject(new Error("Invalid company"));
 };
 
+// API for company validation
+export const companyValidation = async company => {
+  if (!company || company === "") {
+    return Promise.reject(new Error("Do not leave empty field"));
+  }
+
+  // here you should check in a url whether or not the company exists
+
+  if (company === "oomovers") {
+    return Promise.resolve(true);
+  }
+
+  // try {
+  //   const loginRespone = await fetch(`${API_OOMOVERS_URL}login`, {
+  //     method: "POST",
+  //     headers: getHeaders(undefined, API_OOMOVERS_KEY),
+  //     body: JSON.stringify(data)
+  //   });
+  //   const loginResponseJson = await loginRespone.json();
+
+  //   return testResult(loginResponseJson);
+  // } catch (err) {
+  //   // return invalid company if fails
+  //   // console.log(err);
+  // }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
 // API for gets moves records for specific token or user
 export const moves = (token, company) => {
   if (company === "oomovers") {
