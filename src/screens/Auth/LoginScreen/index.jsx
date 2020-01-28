@@ -1,3 +1,4 @@
+/* eslint-disable no-underscore-dangle */
 import React, { useRef, useState, useEffect } from "react";
 import {
   Image,
@@ -23,8 +24,8 @@ function LoginScreen({
 
   async function onChangeEmail(text) {
     try {
-      setEmail(text);
       await AsyncStorage.setItem("current_email", text);
+      setEmail(text);
     } catch (err) {
       //
     }
@@ -32,21 +33,22 @@ function LoginScreen({
 
   async function onChangePassword(text) {
     try {
-      setPassword(password);
       await AsyncStorage.setItem("current_password", text);
+      setPassword(text);
     } catch (err) {
       //
     }
   }
 
-  useEffect(() => {
-    async function getCredentials() {
-      const currentEmail = await AsyncStorage.getItem("current_email");
-      const currentPassword = await AsyncStorage.getItem("current_password");
-      setEmail(currentEmail);
-      setPassword(currentPassword);
-    }
+  async function getCredentials() {
+    const currentEmail = await AsyncStorage.getItem("current_email");
+    const currentPassword = await AsyncStorage.getItem("current_password");
 
+    setEmail(currentEmail);
+    setPassword(currentPassword);
+  }
+
+  useEffect(() => {
     getCredentials();
   }, []);
 
@@ -92,7 +94,6 @@ function LoginScreen({
               ref={input => {
                 passwordRef = input;
               }}
-              // ref={passwordRef}
             />
           </Item>
           {errorLogin && errorLogin.message && (
