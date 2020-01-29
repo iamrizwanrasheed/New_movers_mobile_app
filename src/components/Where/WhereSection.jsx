@@ -152,11 +152,13 @@ export default class WhereSection extends React.Component {
             </View>
           ))}
 
+        {console.log(where.location_to)}
+
         {/* Location to */}
         {where &&
           where.location_to.length > 0 &&
           where.location_to.map((whereLocationTo, index) => (
-            <View key={whereLocationTo.stop_address}>
+            <View key={whereLocationTo.id}>
               <Text style={{ ...styles.textBold, marginTop: 5 }}>
                 Stop
                 {index + 1}
