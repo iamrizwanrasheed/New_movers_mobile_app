@@ -85,7 +85,7 @@ const StatementStack = createStackNavigator(
 const HomeStack = createBottomTabNavigator(
   {
     Moves: {
-      screen: MovesStack, // UpcomingMovesStack,
+      screen: UpcomingMovesStack, // MovesStack, // UpcomingMovesStack,
       navigationOptions: {
         tabBarIcon: ({ focused, tintColor }) => {
           const iconName = `truck`;

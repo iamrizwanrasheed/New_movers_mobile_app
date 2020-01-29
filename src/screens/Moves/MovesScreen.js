@@ -4,8 +4,8 @@ import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import * as Font from "expo-font";
 import {
   Container,
-  Icon,
-  Button,
+  // Icon,
+  // Button,
   Body,
   Content,
   Text,
@@ -31,9 +31,9 @@ import {
 // const IconImage = require("../../images/logo.png");
 
 class MovesScreen extends React.Component {
-  static navigationOptions = ({ navigation }) => ({
-    headerShown: false
-  });
+  // static navigationOptions = ({ navigation }) => ({
+  //   headerShown: false
+  // });
   //   headerTitle: () => (
   //     <View
   //       style={{
@@ -182,7 +182,6 @@ class MovesScreen extends React.Component {
     return (
       <Container style={{ backgroundColor: "#fff" }}>
         <StatusBar barStyle="default" />
-        {/* <Text>hola</Text> */}
 
         <Content
           padder
@@ -220,6 +219,7 @@ class MovesScreen extends React.Component {
                 }}
               >
                 {/** {this.renderTodayDivider(idx)} */}
+
                 <TouchableOpacity
                   onPress={() =>
                     this.props.navigation.navigate("MoveDetail", {
@@ -406,6 +406,10 @@ const styles = StyleSheet.create({
     marginTop: "50%",
     color: "gray"
   }
+});
+
+MovesScreen.navigationOptions = () => ({
+  headerShown: false
 });
 
 export default withNavigationFocus(MovesScreen);

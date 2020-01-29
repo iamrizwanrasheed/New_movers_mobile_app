@@ -84,7 +84,10 @@ export default class ExpandableCard extends React.Component {
   render() {
     return (
       <Animated.View
-        style={[styles.container, { height: this.state.animation }]}
+        style={[
+          styles.container,
+          { height: this.state.animation, transform: [{ translateX: 0 }] }
+        ]}
       >
         <View style={styles.cardWrapper}>
           <Card style={styles.modifiedCard}>

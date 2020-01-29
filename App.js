@@ -28,6 +28,7 @@ export default class App extends Component {
     if (!this.state.isReady) {
       return <Expo.AppLoading />;
     }
+
     return (
       <Provider store={store}>
         <AppNavigator />

@@ -58,6 +58,10 @@ export default class WhenSection extends React.Component {
           </ContentValuesWhenSection>
         ) : null}
 
+        {/*
+        
+        this will be commented until the backend returns the data
+
         <LocationContent>
           <LocationTitleContent>
             <FontAwesome5 name="map-marker-alt" color="gray" size={16} />
@@ -100,7 +104,7 @@ export default class WhenSection extends React.Component {
         <ContentValuesWhenSection>
           <Label>Elevator Booking Stop</Label>
           <LocationInput editable={false}>15:49</LocationInput>
-        </ContentValuesWhenSection>
+        </ContentValuesWhenSection> */}
       </ContainerWhenSection>
     );
   }

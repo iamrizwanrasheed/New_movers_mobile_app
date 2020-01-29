@@ -2,29 +2,28 @@ import React from "react";
 import { FontAwesome } from "@expo/vector-icons";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
-import { getTimeDiff, tConv24 } from "../../utils/helperFunction";
-import { calculateTaxes } from "../../utils/screens/Moves/MoveDetailHelper";
-import { getFormattedDate } from "../../utils/helperFunction";
-import { showAlert, singleAlert } from "../../utils/helperFunction";
-import { recalculateAllCosts } from "../../utils/screens/Moves/MoveDetailHelper";
-import MoneySection from "../../components/Money/MoneySection";
-import WhoSection from "../../components/Who/WhoSection";
-import WhatSection from "../../components/What/WhatSection";
-import WhereSection from "../../components/Where/WhereSection";
-import WhenSection from "../../components/When/WhenSection";
-import HowSection from "../../components/How/HowSection";
-import ExpandableCard from "../../components/ExpandableCard";
-import FabTimePicker from "../../components/FabTimePicker";
-import { movedetails, pastMoves } from "../../api";
+import { getTimeDiff, tConv24 } from "../../../utils/helperFunction";
+import { calculateTaxes } from "../../../utils/screens/Moves/MoveDetailHelper";
+import { getFormattedDate } from "../../../utils/helperFunction";
+import { showAlert, singleAlert } from "../../../utils/helperFunction";
+import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
+import MoneySection from "../../../components/Money/MoneySection";
+import WhoSection from "../../../components/Who/WhoSection";
+import WhatSection from "../../../components/What/WhatSection";
+import WhereSection from "../../../components/Where/WhereSection";
+import WhenSection from "../../../components/When/WhenSection";
+import HowSection from "../../../components/How/HowSection";
+import ExpandableCard from "../../../components/ExpandableCard";
+import FabTimePicker from "../../../components/FabTimePicker";
+import { movedetails, pastMoves } from "../../../api";
 import {
-  StyleSheet,
   ScrollView,
-  Dimensions,
   KeyboardAvoidingView,
   AsyncStorage,
   RefreshControl,
   TouchableOpacity
 } from "react-native";
+
 import {
   Root,
   Text,
@@ -42,31 +41,12 @@ import {
   Toast,
   Icon
 } from "native-base";
-import { round } from "../../utils/helperFunction";
+
+import styles from "./stylesNative";
+import { round } from "../../../utils/helperFunction";
 // let app = require('../../../app.json');
 
-export default class MoveDetailScreen extends React.Component {
-  static navigationOptions = ({ navigation }) => ({
-    title: `${navigation.getParam("clientName")} · ${getFormattedDate(navigation.getParam("moveTime"))} `,
-    headerTintColor: "#fff",
-    headerStyle: {
-      backgroundColor: navigation.getParam("color")
-    },
-    headerRight: (
-      <View>
-        <Button
-          transparent
-          onPress={() =>
-            navigation.state.params.getMoveDetails(navigation.getParam("id"))
-          }
-        >
-          <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
-        </Button>
-      </View>
-    )
-   });
-
-
+class MoveDetailScreen extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -3995,29 +3975,41 @@ export default class MoveDetailScreen extends React.Component {
   };
 
   renderBadge(item, importance) {
+    // console.log(item);
     if (importance === "text_danger") {
       return (
-        <Badge style={[styles.badgeContainer, { backgroundColor: "#ea4335" }]}>
+        <Badge
+          key={item}
+          style={[styles.badgeContainer, { backgroundColor: "#ea4335" }]}
+        >
           <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
     }
+
     if (importance === "text_warning") {
       return (
-        <Badge style={[styles.badgeContainer, { backgroundColor: "#fbbc05" }]}>
+        <Badge
+          key={item}
+          style={[styles.badgeContainer, { backgroundColor: "#fbbc05" }]}
+        >
           <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
     }
+
     if (importance === "text_success") {
       return (
-        <Badge success style={styles.badgeContainer}>
+        <Badge key={item} success style={styles.badgeContainer}>
           <Text style={styles.badgeText}>{item}</Text>
         </Badge>
       );
     } else {
       return (
-        <Badge style={[styles.badgeContainer, { backgroundColor: "#cecece" }]}>
+        <Badge
+          key={item}
+          style={[styles.badgeContainer, { backgroundColor: "#cecece" }]}
+        >
           <Text style={[styles.badgeText, { color: "black" }]}>{item}</Text>
         </Badge>
       );
@@ -4025,7 +4017,7 @@ export default class MoveDetailScreen extends React.Component {
   }
 
   renderAlerts = (item, importance) => {
-    if (item != "") {
+    if (item !== "") {
       return this.renderBadge(item, importance);
     }
   };
@@ -4251,7 +4243,7 @@ export default class MoveDetailScreen extends React.Component {
     </View>
   );
 
-  render = () => {
+  render() {
     const { getMoveDetails, updateCostsSelected } = this.props;
     const { data, alert, actionColor, actionIcon, actionName } = this.state;
     const isComplete = !!(data && data.stage === "Complete");
@@ -4289,7 +4281,7 @@ export default class MoveDetailScreen extends React.Component {
                   title="Who"
                   icon="user"
                   info={
-                    data.who.name != "" &&
+                    data.who.name !== "" &&
                     data.permissions.can_view_customer_contact
                       ? data.who.name
                       : ""
@@ -4363,7 +4355,7 @@ export default class MoveDetailScreen extends React.Component {
                 </ExpandableCard>
               ) : null}
 
-              {data.when ? (
+              {data.when && (
                 <ExpandableCard
                   title="When"
                   icon="clock-o"
@@ -4380,9 +4372,9 @@ export default class MoveDetailScreen extends React.Component {
                     data.when.details.time_alert_importance
                   )}
                 </ExpandableCard>
-              ) : null}
+              )}
 
-              {data.how ? (
+              {data.how && (
                 <ExpandableCard
                   title="How"
                   icon="truck"
@@ -4402,9 +4394,9 @@ export default class MoveDetailScreen extends React.Component {
                     data.how.equipment_alert_importance
                   )}
                 </ExpandableCard>
-              ) : null}
+              )}
 
-              {data.money && data.permissions.can_view_money ? (
+              {data.money && data.permissions.can_view_money && (
                 <ExpandableCard
                   title="Money"
                   icon="dollar"
@@ -4429,7 +4421,7 @@ export default class MoveDetailScreen extends React.Component {
                     updateCostsSelected={updateCostsSelected}
                   />
                 </ExpandableCard>
-              ) : null}
+              )}
 
               {/* Empty space to prevent overlap FAB button with the last card */}
               <View style={{ height: 100 }} />
@@ -4450,17 +4442,18 @@ export default class MoveDetailScreen extends React.Component {
               )}
             </Content>
           </Container>
+
           {!this.props.move.isFetching &&
-          data.permissions &&
-          data.permissions.can_edit_my_moves &&
-          (actionName === "start" || actionName === "stop") ? (
-            <FabTimePicker
-              type={actionName}
-              backgroundColor={actionColor}
-              icon={actionIcon}
-              handleActionButton={this.handleActionButton.bind(this)}
-            />
-          ) : null}
+            data.permissions &&
+            data.permissions.can_edit_my_moves &&
+            (actionName === "start" || actionName === "stop") && (
+              <FabTimePicker
+                type={actionName}
+                backgroundColor={actionColor}
+                icon={actionIcon}
+                handleActionButton={this.handleActionButton.bind(this)}
+              />
+            )}
 
           {!this.props.move.isFetching &&
           !isComplete &&
@@ -4487,318 +4480,29 @@ export default class MoveDetailScreen extends React.Component {
         </KeyboardAvoidingView>
       </Root>
     );
-  };
+  }
 }
 
-const styles = StyleSheet.create({
-  grayLine: {
-    borderBottomColor: "#ccc",
-    borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 5
+MoveDetailScreen.navigationOptions = ({ navigation }) => ({
+  title: `${navigation.getParam("clientName")} · ${getFormattedDate(
+    navigation.getParam("moveTime")
+  )} `,
+  headerTintColor: "#fff",
+  headerStyle: {
+    backgroundColor: navigation.getParam("color")
   },
-  modifiedRadio: {},
-  noBottomMargin: {
-    marginBottom: 0
-  },
-  modalBtnTextDisabled: {
-    color: "#ddd",
-    fontSize: 14
-  },
-  modalBtnText: {
-    fontSize: 14
-  },
-  modalBtn: {
-    height: 48,
-    width: 128,
-    justifyContent: "center",
-    borderRadius: 200,
-    marginLeft: 16,
-    marginRight: 16,
-    backgroundColor: "#4285f4",
-    elevation: 0
-  },
-  modalBtnDisabled: {
-    height: 48,
-    width: 128,
-    justifyContent: "center",
-    borderRadius: 200,
-    marginLeft: 16,
-    marginRight: 16,
-    backgroundColor: "#f8f8f8",
-    elevation: 0
-  },
-  modalBtnSecondary: {
-    backgroundColor: "#eeeeee"
-  },
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    padding: 0,
-    marginTop: -8
-  },
-  modal: {
-    backgroundColor: "white",
-    alignSelf: "center",
-    flex: 1,
-    width: 344,
-    borderRadius: 8
-  },
-  row: {
-    // flex: 1,
-    flexDirection: "row",
-    justifyContent: "space-around",
-    marginTop: 40,
-    borderRadius: 8,
-    marginLeft: 8,
-    marginRight: 8
-  },
-  cell: {
-    flex: 1,
-    flexDirection: "row",
-    justifyContent: "flex-start"
-  },
-  cardConfirmationText: {
-    fontFamily: "roboto-bold",
-    fontSize: 12,
-    color: "#7a7a7a",
-    fontWeight: "bold",
-    marginTop: 8,
-    alignSelf: "center"
-  },
-  rowContainer: {
-    flexDirection: "column",
-    justifyContent: "flex-start",
-    paddingLeft: 16,
-    paddingRight: 16
-  },
-  badgeContainer: {
-    marginLeft: 8,
-    justifyContent: "center",
-    alignItems: "center",
-    height: 24
-  },
-  badgeText: { fontSize: 10 },
-  label: {
-    fontSize: 14,
-    fontWeight: "100",
-    color: "#7a7a7a"
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
-    alignSelf: "flex-start",
-    marginTop: 8,
-    marginBottom: 8,
-    color: "#444"
-  },
-  title: {
-    fontWeight: "bold",
-    color: "#444",
-    fontSize: 16,
-    marginTop: 32,
-    marginBottom: 8
-  },
-  value: {
-    fontSize: 14,
-    marginRight: 5,
-    marginTop: 1
-  },
-  divider: {
-    marginBottom: 5
-  },
-  summaryContent: {
-    flexDirection: "row",
-    alignItems: "center"
-  },
-  buttonGroup: {
-    flex: 1,
-    position: "absolute",
-    bottom: 0,
-    right: 0,
-    left: 0,
-    padding: 10,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    backgroundColor: "#21416e"
-  },
-  smallButton: {
-    backgroundColor: "#7cbcff",
-    borderRadius: 4,
-    padding: 12,
-    elevation: 4, // Android Shadow
-    shadowOpacity: 0.3, // IOS Shadow
-    shadowRadius: 3,
-    shadowOffset: {
-      height: 0,
-      width: 0
-    }
-  },
-  smallButtonText: {
-    color: "white",
-    fontSize: 16,
-    fontWeight: "500"
-  },
-  textInput: {
-    color: "#50514c",
-    backgroundColor: "white",
-    fontSize: 16,
-    fontWeight: "300",
-    flex: 1,
-    paddingLeft: 10
-  },
-  textContainer: {
-    color: "white",
-    backgroundColor: "red"
-  },
-  slideView: {
-    backgroundColor: "white",
-    opacity: 0,
-    position: "absolute",
-    flexDirection: "row"
-  },
-  slideBox: {
-    flexDirection: "row",
-    flexWrap: "wrap"
-  },
-  slideText: {
-    backgroundColor: "#f3f3f3",
-    borderRadius: 4,
-    padding: 4,
-    margin: 2,
-    color: "#404040"
-  },
-  goButton: {
-    height: 20
-  },
-  box: {
-    flexDirection: "column",
-    flex: 1
-  },
-  sectionBody: {
-    flexDirection: "row"
-  },
-  sectionHeading: {
-    padding: 3,
-    backgroundColor: "#e9e9e9",
-    borderRadius: 4
-  },
-  heading: {
-    fontSize: 12
-  },
-  sectionFieldBox: {
-    flex: 4,
-    flexDirection: "column"
-  },
-  sectionFieldRow: {
-    flexDirection: "row"
-  },
-  sectionRow: {
-    flexDirection: "column",
-    marginVertical: 3
-  },
-  total: {
-    flexDirection: "column"
-  },
-  totalText: {
-    fontSize: 10
-  },
-  sectionTotal: {
-    flex: 1,
-    marginLeft: 5,
-    borderLeftWidth: 1,
-    borderLeftColor: "#d0d0d0",
-    borderStyle: "dashed",
-    justifyContent: "center",
-    alignItems: "center"
-  },
-  totalVal: {
-    borderBottomWidth: 1
-  },
-  wrapVal: {
-    borderBottomWidth: 1,
-    padding: 1
-  },
-  actionButton: {
-    flex: 1,
-    position: "absolute",
-    bottom: 0,
-    right: 0,
-    padding: 0,
-    height: 45,
-    flexDirection: "row"
-  },
-  confirmButton: {
-    width: Dimensions.get("window").width,
-    height: 45,
-    borderColor: "transparent",
-    borderWidth: 0
-  },
-  confirmName: {
-    fontSize: 12,
-    color: "#ffffff",
-    marginLeft: -7
-  },
-  startmoveButton: {
-    width: Dimensions.get("window").width,
-    height: 45,
-    borderColor: "transparent",
-    borderWidth: 0,
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center"
-  },
-  timerView: {
-    width: Dimensions.get("window").width * 0.4,
-    height: 45,
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row"
-  },
-  pauseORresumeButton: {
-    width: Dimensions.get("window").width * 0.3,
-    height: 45,
-    borderColor: "transparent",
-    borderWidth: 0,
-    justifyContent: "center",
-    borderRadius: 0,
-    flexDirection: "column"
-  },
-  stopButton: {
-    width: Dimensions.get("window").width * 0.3,
-    height: 45,
-    borderColor: "transparent",
-    borderWidth: 0,
-    justifyContent: "center",
-    borderRadius: 0,
-    flexDirection: "column"
-  },
-  completeButton: {
-    backgroundColor: "#4285f4",
-    width: Dimensions.get("window").width,
-    height: 45,
-    borderColor: "transparent",
-    borderWidth: 0
-  },
-  dollarIcon: {
-    flexDirection: "row"
-  },
-  spinnerTextStyle: {
-    color: "#FFF"
-  },
-  circle: {
-    height: 20,
-    width: 20,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: "#ddd",
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  checkedCircle: {
-    width: 14,
-    height: 14,
-    borderRadius: 7,
-    backgroundColor: "#4285f4"
-  }
+  headerRight: () => (
+    <View>
+      <Button
+        transparent
+        onPress={() =>
+          navigation.state.params.getMoveDetails(navigation.getParam("id"))
+        }
+      >
+        <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
+      </Button>
+    </View>
+  )
 });
+
+export default MoveDetailScreen;

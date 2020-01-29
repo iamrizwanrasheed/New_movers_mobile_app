@@ -44,6 +44,17 @@ import {
   HeaderStatementHeaderRight
 } from "./HeaderNavigations/Statement";
 
+const UpcomingMovesStack = createStackNavigator(
+  {
+    UpcomingMoves: { screen: MovesContainer },
+    MoveDetail: { screen: MoveDetailContainer }
+  },
+  {
+    initialRouteName: "UpcomingMoves"
+    // headerMode: "screen"
+  }
+);
+
 const PastMovesStack = createStackNavigator(
   {
     PastMoves: { screen: PastMovesContainer },
@@ -51,17 +62,6 @@ const PastMovesStack = createStackNavigator(
   },
   {
     initialRouteName: "PastMoves"
-  }
-);
-
-const UpcomingMovesStack = createStackNavigator(
-  {
-    UpcomingMoves: { screen: MovesContainer },
-    MoveDetail: { screen: MoveDetailContainer }
-  },
-  {
-    initialRouteName: "UpcomingMoves",
-    headerMode: "float"
   }
 );
 

@@ -21,7 +21,8 @@ export default function loginReducer(state = initialState, action) {
       case FETCHING_DATA_SUCCESS_LOGIN:
         return {
           ...state,
-          isFetching: false
+          isFetching: false,
+          errorLogin: false
         };
 
       case FETCHING_DATA_ERROR_LOGIN:
