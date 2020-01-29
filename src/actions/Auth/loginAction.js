@@ -36,10 +36,8 @@ export const loginAction = (
   navigate
 ) => async dispatch => {
   dispatch(getData("LOGIN"));
-  console.log(credentials);
   login(credentials, company)
     .then(async response => {
-      console.log(response.status);
       if (response.status === "ok") {
         dispatch(getDataSuccess("LOGIN"));
         try {
