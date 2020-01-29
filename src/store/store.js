@@ -6,6 +6,7 @@ import thunk from "redux-thunk";
 import companyReducer from "../reducers/companyReducer";
 import loginReducer from "../reducers/loginReducer";
 import movesReducer from "../reducers/movesReducer";
+import pastMovesReducer from "../reducers/pastMoveReducer";
 import statementReducer from "../reducers/statementReducer";
 import moveDetailReducer from "../reducers/moveDetailReducer";
 
@@ -17,6 +18,7 @@ export default createStore(
     company: companyReducer,
     login: loginReducer,
     moves: movesReducer,
+    pastMove: pastMovesReducer,
     statement: statementReducer,
     moveDetail: moveDetailReducer
   }),
