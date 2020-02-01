@@ -12,7 +12,8 @@ import {
   TextAddress,
   ContentLoadingData,
   LoadingDataTouchableOpacity,
-  TextLoadingData
+  TextLoadingData,
+  ButtonBlue
 } from "./styles";
 import styles from "./stylesNatives";
 
@@ -23,7 +24,9 @@ export default class WhereSection extends React.Component {
       where: props.where,
       permissions: props.permissions,
       modalLocation: false,
-      modalLocationTo: false
+      modalLocationTo: false,
+      indexOpen: -1,
+      indexOpenTo: -1
     };
   }
 
@@ -39,12 +42,18 @@ export default class WhereSection extends React.Component {
     }
   }
 
-  toggleModalLocation = () => {
-    this.setState({ modalLocation: !this.state.modalLocation });
+  toggleModalLocation = index => {
+    this.setState({
+      modalLocation: !this.state.modalLocation,
+      indexOpen: index
+    });
   };
 
-  toggleModalLocationTo = () => {
-    this.setState({ modalLocationTo: !this.state.modalLocationTo });
+  toggleModalLocationTo = index => {
+    this.setState({
+      modalLocationTo: !this.state.modalLocationTo,
+      indexOpenTo: index
+    });
   };
 
   openMaps = type => {
@@ -110,7 +119,14 @@ export default class WhereSection extends React.Component {
   };
 
   render() {
-    const { where, permissions } = this.state;
+    const {
+      where,
+      permissions,
+      indexOpen,
+      indexOpenTo,
+      modalLocation,
+      modalLocationTo
+    } = this.state;
     return (
       <ContainerWhereSection>
         {/* Location from */}
@@ -138,11 +154,13 @@ export default class WhereSection extends React.Component {
               </ContentValuesWhereLocation>
 
               <ContentLoadingData>
-                <LoadingDataTouchableOpacity onPress={this.toggleModalLocation}>
-                  <TextLoadingData>Loading Details</TextLoadingData>
+                <LoadingDataTouchableOpacity
+                  onPress={() => this.toggleModalLocation(index)}
+                >
+                  <ButtonBlue>Loading Details</ButtonBlue>
                 </LoadingDataTouchableOpacity>
 
-                <Modal isVisible={this.state.modalLocation}>
+                <Modal isVisible={indexOpen === index && modalLocation}>
                   <ModalWhere
                     whereLocation={whereLocation}
                     toggleCloseModal={this.toggleModalLocation}
@@ -153,7 +171,6 @@ export default class WhereSection extends React.Component {
           ))}
 
         {/* Location to */}
-        {/* {console.log(where)} */}
         {where &&
           where.location_to.length > 0 &&
           where.location_to.map((whereLocationTo, index) => (
@@ -176,12 +193,12 @@ export default class WhereSection extends React.Component {
 
               <ContentLoadingData>
                 <LoadingDataTouchableOpacity
-                  onPress={this.toggleModalLocationTo}
+                  onPress={() => this.toggleModalLocationTo(index)}
                 >
-                  <TextLoadingData>Loading Details</TextLoadingData>
+                  <ButtonBlue>Loading Details</ButtonBlue>
                 </LoadingDataTouchableOpacity>
 
-                <Modal isVisible={this.state.modalLocationTo}>
+                <Modal isVisible={indexOpenTo === index && modalLocationTo}>
                   <ModalWhere
                     whereLocation={whereLocationTo}
                     toggleCloseModal={this.toggleModalLocationTo}

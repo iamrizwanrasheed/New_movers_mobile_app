@@ -112,7 +112,7 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
       </ContentWheelchair>
 
       <ContentButtonModal>
-        <LoadingDataTouchableOpacity onPress={toggleCloseModal}>
+        <LoadingDataTouchableOpacity onPress={() => toggleCloseModal(-1)}>
           <ButtonCloseModal>Close Details</ButtonCloseModal>
         </LoadingDataTouchableOpacity>
       </ContentButtonModal>

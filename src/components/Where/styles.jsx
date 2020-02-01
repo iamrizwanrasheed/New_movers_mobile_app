@@ -34,11 +34,27 @@ const TextLoadingData = styled.Text`
   font-size: 14px;
 `;
 
+const ButtonBlue = styled.Text`
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+  color: #fff;
+  font-size: 14px;
+  padding: 10px;
+  /* height: 30px; */
+  width: 100%;
+  max-width: 200px;
+  border-radius: 5px;
+  background-color: #4285f4;
+`;
+
 export {
   ContainerWhereSection,
   ContentValuesWhereLocation,
   TextAddress,
   ContentLoadingData,
   LoadingDataTouchableOpacity,
-  TextLoadingData
+  TextLoadingData,
+  ButtonBlue
 };
