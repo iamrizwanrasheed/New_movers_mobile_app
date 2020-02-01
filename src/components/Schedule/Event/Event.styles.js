@@ -7,12 +7,14 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 2,
     borderRadius: 8,
-    flex: 1
+    flex: 1,
+    width: "100%",
+    left: 0
   },
   description: {
     color: "#fff",
     textAlign: "center",
-    fontSize: 16
+    fontSize: 13
   }
 });
 

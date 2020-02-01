@@ -7,13 +7,14 @@ const Event = ({ event, onPress, style }) => (
   <TouchableOpacity
     onPress={() => onPress(event)}
     style={[
-      styles.item,
       style,
+      styles.item,
       {
         backgroundColor: event.color
       }
     ]}
   >
+    {console.log(style)}
     <Text style={styles.description}>{event.description}</Text>
   </TouchableOpacity>
 );
