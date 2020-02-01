@@ -152,9 +152,8 @@ export default class WhereSection extends React.Component {
             </View>
           ))}
 
-        {console.log(where.location_to)}
-
         {/* Location to */}
+        {/* {console.log(where)} */}
         {where &&
           where.location_to.length > 0 &&
           where.location_to.map((whereLocationTo, index) => (

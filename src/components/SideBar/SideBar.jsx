@@ -30,8 +30,12 @@ const routes = [
 export default class SideBar extends React.Component {
   logout() {
     const { navigation } = this.props;
-    AsyncStorage.clear();
-    navigation.navigate("Login");
+    try {
+      AsyncStorage.clear();
+      navigation.navigate("Login");
+    } catch (err) {
+      console.log(err);
+    }
   }
 
   render() {

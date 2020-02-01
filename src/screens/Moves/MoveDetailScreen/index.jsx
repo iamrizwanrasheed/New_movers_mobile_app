@@ -1,5 +1,5 @@
 import React from "react";
-import { FontAwesome } from "@expo/vector-icons";
+import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 import { getTimeDiff, tConv24 } from "../../../utils/helperFunction";
@@ -74,7 +74,7 @@ class MoveDetailScreen extends React.Component {
   }
 
   static getDerivedStateFromProps(props, state) {
-    if (!props.move.isFetching && state.data != props.move.data) {
+    if (!props.move.isFetching && state.data !== props.move.data) {
       const { stage, sub_stage, color } = props.move.data;
       const { received } = props.move.data.move;
 
@@ -4490,6 +4490,17 @@ MoveDetailScreen.navigationOptions = ({ navigation }) => ({
   headerTintColor: "#fff",
   headerStyle: {
     backgroundColor: navigation.getParam("color")
+  },
+  headerLeft: () => {
+    return (
+      <View>
+        <Button transparent onPress={() => navigation.goBack()}>
+          <Text style={{ color: "white", fontSize: 20 }}>
+            <Ionicons name="ios-arrow-round-back" size={30} color="#fff" />
+          </Text>
+        </Button>
+      </View>
+    );
   },
   headerRight: () => (
     <View>

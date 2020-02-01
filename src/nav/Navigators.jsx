@@ -10,6 +10,9 @@ import {
   createBottomTabNavigator,
   createMaterialTopTabNavigator
 } from "react-navigation-tabs";
+// import BottomTabBar from "react-navigation-selective-tab-bar";
+
+import { getFormattedDate } from "../utils/helperFunction";
 
 import MovesContainer from "../containers/Moves/MovesContainer";
 import PastMovesContainer from "../containers/Moves/PastMovesContainer";
@@ -25,6 +28,7 @@ import SideBar from "../components/SideBar/SideBar";
  */
 import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
+// import screenLoginStack from "./NavigatorsLoggetOut";
 
 import {
   MovesHeaderTitle,
@@ -46,8 +50,8 @@ import {
 
 const UpcomingMovesStack = createStackNavigator(
   {
-    UpcomingMoves: { screen: MovesContainer },
-    MoveDetail: { screen: MoveDetailContainer }
+    UpcomingMoves: { screen: MovesContainer }
+    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "UpcomingMoves"
@@ -57,18 +61,23 @@ const UpcomingMovesStack = createStackNavigator(
 
 const PastMovesStack = createStackNavigator(
   {
-    PastMoves: { screen: PastMovesContainer },
-    MoveDetail: { screen: MoveDetailContainer }
+    PastMoves: { screen: PastMovesContainer }
+    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "PastMoves"
+    // defaultNavigationOptions: ({ navigation }) => ({
+    //   headerShown: navigation.state.params ? false : true
+    // })
   }
 );
 
-const MovesStack = createMaterialTopTabNavigator(
+let MovesStack = createMaterialTopTabNavigator(
   {
     UpcomingMovesStack: { screen: UpcomingMovesStack },
-    PastMovesStack: { screen: PastMovesStack }
+    PastMovesStack: {
+      screen: PastMovesStack
+    }
   },
   {
     tabBarOptions: {
@@ -79,13 +88,22 @@ const MovesStack = createMaterialTopTabNavigator(
         backgroundColor: "#4285f4"
       }
     }
+    // defaultNavigationOptions: ({ navigation }) => ({
+    //   headerShown: false
+    // console.log("1");
+    // return {
+    //   headerShown: navigation.state.index === 1 ? false : true
+    //   // console.log(navigation.state.routes[0].routes[0].index);
+    //   // console.log(navigation.state.routes[0].routes[1].index);
+    // };
+    // })
   }
 );
 
 const ScheduleStack = createStackNavigator(
   {
-    Schedule: { screen: ScheduleContainer },
-    MoveDetail: { screen: MoveDetailContainer }
+    Schedule: { screen: ScheduleContainer }
+    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "Schedule"
@@ -95,7 +113,7 @@ const ScheduleStack = createStackNavigator(
 const StatementStack = createStackNavigator(
   {
     Statement: { screen: StatementContainer },
-    MoveDetail: { screen: MoveDetailContainer },
+    // MoveDetail: { screen: MoveDetailContainer },
     Chat: { screen: ChatContainer }
   },
   {
@@ -153,6 +171,7 @@ const TabNavigator = createBottomTabNavigator(
         }
       }
     }
+    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     headerVisible: false,
@@ -171,6 +190,16 @@ const TabNavigator = createBottomTabNavigator(
         borderTopColor: "#ccc"
       }
     }
+
+    // tabBarComponent: props => {
+    //   return (
+    //     <BottomTabBar
+    //       {...props} // Required
+    //       display={["Moves", "Schedule", "Statement"]} // Required
+    //       background="black" // Optional
+    //     />
+    //   );
+    // }
   }
 );
 
@@ -179,9 +208,13 @@ const AppNavigator = createStackNavigator(
     Home: {
       screen: TabNavigator
     },
-    test: {
-      screen: MovesStack
-    }
+    // test: {
+    //   screen: MovesStack
+    // },
+    // test2: {
+    //   screen: MovesStack
+    // },
+    MoveDetail: { screen: MoveDetailContainer }
   },
   {
     /**
@@ -202,7 +235,27 @@ const AppNavigator = createStackNavigator(
      */
 
     defaultNavigationOptions: ({ navigation }) => ({
+      headerShown:
+        navigation.getParam("clientName") && navigation.getParam("moveTime")
+          ? true
+          : navigation.state.routes[0].routes[0].index === 1 ||
+            navigation.state.routes[0].routes[1].index === 1
+          ? false
+          : true,
       headerTitle: () => {
+        if (
+          navigation.getParam("clientName") &&
+          navigation.getParam("moveTime")
+        ) {
+          return (
+            <Text style={{ color: "#fff" }}>
+              {`${navigation.getParam("clientName")} · ${getFormattedDate(
+                navigation.getParam("moveTime")
+              )} `}
+            </Text>
+          );
+        }
+
         if (navigation.state.index === 0) {
           return <MovesHeaderTitle navigation={navigation} />;
         }
@@ -270,4 +323,18 @@ const LoggedInRouter = createDrawerNavigator(
   }
 );
 
-export default createAppContainer(LoggedInRouter);
+const LoggedOutRouter = createStackNavigator(
+  {
+    LoginStack: { screen: LoginStack },
+    Home: { screen: AppNavigator }
+  },
+  {
+    headerMode: "none",
+    initialRouteName: "LoginStack"
+  }
+);
+
+const RootLoggedOutRouter = createAppContainer(LoggedOutRouter);
+const RootLoggedInRouter = createAppContainer(LoggedInRouter);
+
+export { RootLoggedOutRouter, RootLoggedInRouter };
