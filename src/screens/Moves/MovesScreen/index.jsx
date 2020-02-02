@@ -25,10 +25,9 @@ import { withNavigationFocus } from "react-navigation";
 import {
   getFormattedDate,
   getCommaSeparatedValues
-} from "../../utils/helperFunction";
+} from "../../../utils/helperFunction";
 
-// const app = require("../../../app.json");
-// const IconImage = require("../../images/logo.png");
+import NoMoves from "./NoMoves";
 
 class MovesScreen extends React.Component {
   constructor() {
@@ -57,8 +56,8 @@ class MovesScreen extends React.Component {
    */
   async UNSAFE_componentWillMount() {
     await Font.loadAsync({
-      "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
-      "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
+      "roboto-regular": require("../../../assets/fonts/Roboto-Regular.ttf"),
+      "roboto-bold": require("../../../assets/fonts/Roboto-Bold.ttf")
     });
     // Set fontLoaded to true when Fonts is loaded
     this.setState({ fontLoaded: true });
@@ -126,13 +125,7 @@ class MovesScreen extends React.Component {
           {/* TODO: Create a new component: Empty row to receive a string props */}
           {this.props.moves.data &&
             !this.props.moves.isFetching &&
-            this.props.moves.data.length === 0 && (
-              <View style={styles.emptyListContainer}>
-                <Text style={styles.emptyListMessage}>
-                  There are no moves assigned to you!
-                </Text>
-              </View>
-            )}
+            this.props.moves.data.length === 0 && <NoMoves />}
 
           {this.props.moves.data &&
             !this.props.moves.isFetching &&
@@ -327,15 +320,6 @@ const styles = StyleSheet.create({
     color: "gray",
     fontSize: 12,
     alignSelf: "center"
-  },
-  emptyListContainer: {
-    flex: 1,
-    justifyContent: "center"
-  },
-  emptyListMessage: {
-    textAlign: "center",
-    marginTop: "50%",
-    color: "gray"
   }
 });
 

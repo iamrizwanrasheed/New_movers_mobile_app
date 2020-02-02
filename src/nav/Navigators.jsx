@@ -208,12 +208,6 @@ const AppNavigator = createStackNavigator(
     Home: {
       screen: TabNavigator
     },
-    // test: {
-    //   screen: MovesStack
-    // },
-    // test2: {
-    //   screen: MovesStack
-    // },
     MoveDetail: { screen: MoveDetailContainer }
   },
   {
