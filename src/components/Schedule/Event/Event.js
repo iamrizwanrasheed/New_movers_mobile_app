@@ -14,7 +14,6 @@ const Event = ({ event, onPress, style }) => (
       }
     ]}
   >
-    {console.log(style)}
     <Text style={styles.description}>{event.description}</Text>
   </TouchableOpacity>
 );
