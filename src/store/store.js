@@ -9,6 +9,7 @@ import movesReducer from "../reducers/movesReducer";
 import pastMovesReducer from "../reducers/pastMoveReducer";
 import statementReducer from "../reducers/statementReducer";
 import moveDetailReducer from "../reducers/moveDetailReducer";
+import openMonthViewReducer from "../reducers/openMonthView";
 
 // Middleware
 const middleware = () => applyMiddleware(thunk); // logger
@@ -20,7 +21,8 @@ export default createStore(
     moves: movesReducer,
     pastMove: pastMovesReducer,
     statement: statementReducer,
-    moveDetail: moveDetailReducer
+    moveDetail: moveDetailReducer,
+    openMonthView: openMonthViewReducer
   }),
   middleware()
 );

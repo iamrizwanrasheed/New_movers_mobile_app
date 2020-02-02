@@ -1,4 +1,6 @@
 import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { OpenMonthView } from "../../../actions/Schedule/openMonthViewAction";
 
 import { View, Body, Text, Button, Icon } from "native-base";
 
@@ -31,11 +33,14 @@ function ScheduleHeaderLeft({ navigation }) {
 }
 
 function ScheduleHeaderRight({ navigation }) {
+  const { openMonthView } = useSelector(state => state.openMonthView);
+  const dispatch = useDispatch();
   return (
     <View>
       <Button
         transparent
-        onPress={() => navigation.state.params.openMonthView()}
+        onPress={() => dispatch(OpenMonthView(!openMonthView))}
+        // onPress={() => navigation.state.params.openMonthView()}
       >
         <Icon name="md-calendar" style={{ color: "gray", fontSize: 25 }} />
       </Button>

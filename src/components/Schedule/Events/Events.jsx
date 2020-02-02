@@ -77,7 +77,7 @@ const Events = ({
   //   return total;
   // };
 
-  function getEventsByNumberOfDays() {
+  function getEventsByNumberOfDays(sortedEvents) {
     // total stores events in each day of numberOfDays
     // example: [[event1, event2], [event3, event4], [event5]], each child array
     // is events for specific day in range
@@ -91,8 +91,8 @@ const Events = ({
       // current date in numberOfDays, calculated from selected date
       const currenDate = moment(selectedDate).add(i, "d");
 
-      // filter events that have startDate/endDate in current date
-      let filteredEvents = events.filter(
+      // filter sortedEvents that have startDate/endDate in current date
+      let filteredEvents = sortedEvents.filter(
         item =>
           currenDate.isSame(item.startDate, "day") ||
           currenDate.isSame(item.endDate, "day")
@@ -230,7 +230,7 @@ const Events = ({
   //   return sortedEvents;
   // };
 
-  function sortEventByDates(events) {
+  function sortEventByDates() {
     const sortedEvents = events
       .slice(0)
       .sort((a, b) => moment(a.startDate).diff(b.startDate, "minutes"));
@@ -239,13 +239,10 @@ const Events = ({
 
   // render() {
   // const { events, numberOfDays, selectedDate, times } = this.props;
-  const sortedEvents = sortEventByDates(events);
-  let totalEvents = getEventsByNumberOfDays(
-    numberOfDays,
-    sortedEvents,
-    selectedDate
-  );
+  const sortedEvents = sortEventByDates();
+  let totalEvents = getEventsByNumberOfDays(sortedEvents); //numberOfDays, selectedDate
   totalEvents = getEventsWithPosition(totalEvents);
+
   return (
     <View style={styles.container}>
       {times.map(time => (

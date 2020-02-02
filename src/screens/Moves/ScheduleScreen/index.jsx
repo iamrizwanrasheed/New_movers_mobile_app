@@ -30,7 +30,7 @@ class ScheduleScreen extends Component {
   }
 
   async componentDidMount() {
-    this.props.navigation.setParams({ openMonthView: this.openMonthView });
+    // this.props.navigation.setParams({ openMonthView: this.openMonthView });
     this.props.fetchMyMoves(this.props.navigation.navigate);
   }
 
@@ -80,24 +80,40 @@ class ScheduleScreen extends Component {
     return { events };
   }
 
-  openMonthView = () => {
-    this.setState({ monthViewIsExpanded: !this.state.monthViewIsExpanded });
+  // openMonthView = () => {
+  //   this.setState({ monthViewIsExpanded: !this.state.monthViewIsExpanded });
+  // };
+
+  onDayPress = day => {
+    const { OpenMonthView } = this.props;
+    const {
+      openMonthView: { openMonthView }
+    } = this.props;
+    this.setState({ initialDate: new Date(day.timestamp) });
+    OpenMonthView(!openMonthView);
+  };
+  onDayLongPress = day => {
+    const { OpenMonthView } = this.props;
+    const {
+      openMonthView: { openMonthView }
+    } = this.props;
+    this.setState({ initialDate: new Date(day.timestamp) });
+    OpenMonthView(!openMonthView);
   };
 
   render() {
-    const { events, monthViewIsExpanded, initialDate } = this.state;
+    const { events, initialDate } = this.state;
+    const {
+      openMonthView: { openMonthView }
+    } = this.props;
 
     return (
       <View style={styles.container}>
-        {monthViewIsExpanded && (
+        {openMonthView && (
           <Calendar
             current={initialDate}
-            onDayPress={day => {
-              this.setState({ initialDate: new Date(day.timestamp) });
-            }}
-            onDayLongPress={day => {
-              this.setState({ initialDate: new Date(day.timestamp) });
-            }}
+            onDayPress={day => this.onDayPress(day)}
+            onDayLongPress={day => this.onDayLongPress(day)}
           />
         )}
         <WeekView
