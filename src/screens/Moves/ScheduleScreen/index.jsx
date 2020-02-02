@@ -4,6 +4,7 @@ import { View } from "native-base"; // Body, Text, Button, Icon
 import { withNavigationFocus } from "react-navigation";
 import { Calendar } from "react-native-calendars";
 import WeekView from "../../../components/Schedule/WeekView/WeekView";
+// import WeekView from "../../../components/Schedule/WeekView/WeekViewTest";
 
 // const app = require("../../../app.json");
 
