@@ -1,32 +1,40 @@
+import {
+  FETCHING_DATA_LOGIN,
+  FETCHING_DATA_SUCCESS_LOGIN,
+  FETCHING_DATA_ERROR_LOGIN,
+  FETCHING_DATA_FAILURE_LOGIN
+} from "../constants/ActionType";
+
 const initialState = {
   isFetching: false,
-  error: false
+  errorLogin: false
 };
 
 export default function loginReducer(state = initialState, action) {
   if (action.item === "LOGIN") {
     switch (action.type) {
-      case "FETCHING_DATA":
+      case FETCHING_DATA_LOGIN:
         return {
           ...state,
           isFetching: true
         };
-      case "FETCHING_DATA_SUCCESS":
+      case FETCHING_DATA_SUCCESS_LOGIN:
         return {
           ...state,
-          isFetching: false
+          isFetching: false,
+          errorLogin: false
         };
 
-      case "FETCHING_DATA_ERROR":
+      case FETCHING_DATA_ERROR_LOGIN:
         return {
           ...state,
-          error: action.error,
+          errorLogin: action.error,
           isFetching: false
         };
-      case "FETCHING_DATA_FAILURE":
+      case FETCHING_DATA_FAILURE_LOGIN:
         return {
           ...state,
-          error: action.reason,
+          errorLogin: action.reason,
           isFetching: false
         };
       default:

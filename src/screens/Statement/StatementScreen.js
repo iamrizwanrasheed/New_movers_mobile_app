@@ -1,7 +1,17 @@
 import React from "react";
 import Expo from "expo";
 import * as Font from "expo-font";
-import { Body, Button, Text, View , Container, Icon, Content, Card, CardItem } from "native-base";
+import {
+  Body,
+  Button,
+  Text,
+  View,
+  Container,
+  Icon,
+  Content,
+  Card,
+  CardItem
+} from "native-base";
 
 import { connect } from "react-redux";
 import {
@@ -168,28 +178,32 @@ const app = require("../../../app.json");
 // ];
 class StatementScreen extends React.Component {
   static navigationOptions = ({ navigation }) => ({
-    headerTitle: (
-      <Body style={styles.headerTitleBody}>
-        <Image
-          style={styles.headerTitleBodyImage}
-          source={require("../../images/icon.png")}
-        />
-        <Text style={styles.headerTitleBodyText}>Statement</Text>
-      </Body>
-    ),
-    headerLeft: (
-      <View style={styles.headerLeftContainer}>
-        <Button transparent onPress={() => navigation.toggleDrawer()}>
-          <Icon
-            name="md-menu"
-            size={26}
-            style={styles.headerLeftContainerIcon}
-          />
-        </Button>
-      </View>
-    ),
-    headerRight: <Text style={styles.headerRightText}>{app.expo.version}</Text>
+    headerShown: false
   });
+  //   headerTitle: () => (
+  //     <Body style={styles.headerTitleBody}>
+  //       <Image
+  //         style={styles.headerTitleBodyImage}
+  //         source={require("../../images/icon.png")}
+  //       />
+  //       <Text style={styles.headerTitleBodyText}>Statement</Text>
+  //     </Body>
+  //   ),
+  //   headerLeft: () => (
+  //     <View style={styles.headerLeftContainer}>
+  //       <Button transparent onPress={() => navigation.openDrawer()}>
+  //         <Icon
+  //           name="md-menu"
+  //           size={26}
+  //           style={styles.headerLeftContainerIcon}
+  //         />
+  //       </Button>
+  //     </View>
+  //   ),
+  //   headerRight: () => (
+  //     <Text style={styles.headerRightText}>{app.expo.version}</Text>
+  //   )
+  // });
 
   constructor() {
     super();
@@ -199,7 +213,7 @@ class StatementScreen extends React.Component {
     };
   }
 
-  async componentWillMount() {
+  async UNSAFE_componentWillMount() {
     await Font.loadAsync({
       "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
       "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
@@ -233,7 +247,7 @@ class StatementScreen extends React.Component {
       />
     ) : this.props.statement.data.length === 0 &&
       this.props.statement.isFetching ? (
-        <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <Text style={{ fontSize: 18 }}>No data found </Text>
       </View>
     ) : (
@@ -255,10 +269,7 @@ class StatementScreen extends React.Component {
 }
 // /////////////////////////////////////////////////
 
-export default connect(
-  null,
-  null
-)(StatementScreen);
+export default connect(null, null)(StatementScreen);
 
 const styles = StyleSheet.create({
   headerTitleBody: {

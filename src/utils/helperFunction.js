@@ -88,7 +88,6 @@ export const getFormattedHours = decimalHours => {
   return n.toTimeString().slice(0, 5);
 };
 
-
 /**
  * Function to convert hh:mm to decimal
  */

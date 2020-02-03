@@ -1,31 +1,31 @@
 import { AsyncStorage } from "react-native";
 import { login } from "../../api";
 import {
-  FETCHING_DATA,
-  FETCHING_DATA_SUCCESS,
-  FETCHING_DATA_ERROR,
-  FETCHING_DATA_FAILURE
+  FETCHING_DATA_LOGIN,
+  FETCHING_DATA_SUCCESS_LOGIN,
+  FETCHING_DATA_ERROR_LOGIN,
+  FETCHING_DATA_FAILURE_LOGIN
 } from "../../constants/ActionType";
 
 export const getData = item => ({
-  type: FETCHING_DATA,
+  type: FETCHING_DATA_LOGIN,
   item
 });
 
 export const getDataSuccess = (item, data = null) => ({
-  type: FETCHING_DATA_SUCCESS,
+  type: FETCHING_DATA_SUCCESS_LOGIN,
   item,
   data
 });
 
 export const getDataError = (item, error) => ({
-  type: FETCHING_DATA_ERROR,
+  type: FETCHING_DATA_ERROR_LOGIN,
   item,
   error
 });
 
 export const getDataFailure = (item, reason) => ({
-  type: FETCHING_DATA_FAILURE,
+  type: FETCHING_DATA_FAILURE_LOGIN,
   item,
   reason
 });
@@ -36,7 +36,6 @@ export const loginAction = (
   navigate
 ) => async dispatch => {
   dispatch(getData("LOGIN"));
-
   login(credentials, company)
     .then(async response => {
       if (response.status === "ok") {

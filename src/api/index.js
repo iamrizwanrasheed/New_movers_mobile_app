@@ -1,8 +1,11 @@
 import FormData from "form-data";
+
 import {
   API_OOMOVERS_URL,
   API_OOMOVERS_KEY,
-  API_GLOBAL_OOMOVERS_URL
+  API_GLOBAL_OOMOVERS_URL,
+  API_OOMOVERS_CUSTOM_URL
+  // API_GLOBAL_OOMOVERS_CUSTOM_URL
 } from "../constants/ApiOomovers";
 import { API_TEST1_URL, API_TEST1_KEY } from "../constants/ApiTest1";
 import { API_TEST2_URL, API_TEST2_KEY } from "../constants/ApiTest2";
@@ -29,15 +32,35 @@ const getHeadersForm = (token, API_KEY) => ({
 
 // API for signin
 export const login = async (data, company) => {
-  if (company === "oomovers") {
-    const loginRespone = await fetch(`${API_OOMOVERS_URL}login`, {
-      method: "POST",
-      headers: getHeaders(undefined, API_OOMOVERS_KEY),
-      body: JSON.stringify(data)
-    });
-    const loginResponseJson = await loginRespone.json();
-    return loginResponseJson;
+  function testResult(result) {
+    if (result.error && result.status && result.status === "fail") {
+      return Promise.reject(new Error(`Invalid credentials`));
+    }
+
+    return result;
   }
+
+  const { email, password } = data;
+  if (!email || !password) {
+    return Promise.reject(new Error("Do not leave empty fields"));
+  }
+
+  if (company === "oomovers") {
+    try {
+      const loginRespone = await fetch(`${API_OOMOVERS_URL}login`, {
+        method: "POST",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY),
+        body: JSON.stringify(data)
+      });
+      const loginResponseJson = await loginRespone.json();
+
+      return testResult(loginResponseJson);
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
   if (company === "test1") {
     const loginRespone = await fetch(`${API_TEST1_URL}login`, {
       method: "POST",
@@ -47,6 +70,7 @@ export const login = async (data, company) => {
     const loginResponseJson = await loginRespone.json();
     return loginResponseJson;
   }
+
   if (company === "test2") {
     const loginRespone = await fetch(`${API_TEST2_URL}login`, {
       method: "POST",
@@ -57,7 +81,54 @@ export const login = async (data, company) => {
     const loginResponseJson = await loginRespone.json();
     return loginResponseJson;
   }
-  return Promise.reject("Invalid company");
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      const loginRespone = await fetch(`${customUrl}login`, {
+        method: "POST",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY),
+        body: JSON.stringify(data)
+      });
+      const loginResponseJson = await loginRespone.json();
+
+      return testResult(loginResponseJson);
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
+// API for company validation
+export const companyValidation = async company => {
+  if (!company || company === "") {
+    return Promise.reject(new Error("Do not leave empty field"));
+  }
+
+  // here you should check in a url whether or not the company exists
+
+  if (company === "oomovers") {
+    return Promise.resolve(true);
+  }
+
+  // try {
+  //   const loginRespone = await fetch(`${API_OOMOVERS_URL}login`, {
+  //     method: "POST",
+  //     headers: getHeaders(undefined, API_OOMOVERS_KEY),
+  //     body: JSON.stringify(data)
+  //   });
+  //   const loginResponseJson = await loginRespone.json();
+
+  //   return testResult(loginResponseJson);
+  // } catch (err) {
+  //   // return invalid company if fails
+  //   // console.log(err);
+  // }
+
+  return Promise.reject(new Error("Invalid company"));
 };
 
 // API for gets moves records for specific token or user
@@ -68,6 +139,7 @@ export const moves = (token, company) => {
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
   }
+
   if (company === "test1") {
     return fetch(`${API_TEST1_URL}get_move_records`, {
       method: "GET",
@@ -81,6 +153,20 @@ export const moves = (token, company) => {
       headers: getHeaders(token, API_TEST2_KEY)
     }).then(response => response.json());
   }
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(`${customUrl}get_move_records`, {
+        method: "GET",
+        headers: getHeaders(token, API_OOMOVERS_KEY)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
   return Promise.reject("Invalid company");
 };
 
@@ -92,6 +178,7 @@ export const pastMoves = (token, company) => {
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
   }
+
   if (company === "test1") {
     return fetch(`${API_TEST1_URL}get_move_records?mode=past`, {
       method: "GET",
@@ -105,6 +192,20 @@ export const pastMoves = (token, company) => {
       headers: getHeaders(token, API_TEST2_KEY)
     }).then(response => response.json());
   }
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(`${customUrl}get_move_records?mode=past`, {
+        method: "GET",
+        headers: getHeaders(token, API_OOMOVERS_KEY)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
   return Promise.reject("Invalid company");
 };
 
@@ -119,6 +220,7 @@ export const getStatement = (token, company, userId, startDate, endDate) => {
       }
     ).then(response => response.json());
   }
+
   if (company === "test1") {
     return fetch(
       `${API_TEST1_URL}fill_table_statements_report.json/?report_calendar_start=2001/08/19&report_calendar_end=2019/09/18&user_id=${userId}`,
@@ -138,6 +240,23 @@ export const getStatement = (token, company, userId, startDate, endDate) => {
       }
     ).then(response => response.json());
   }
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(
+        `${customUrl}fill_table_statements_report.json/?report_calendar_start=2001/08/19&report_calendar_end=2019/09/18&user_id=${userId}`,
+        {
+          method: "GET",
+          headers: getHeaders(token, API_OOMOVERS_KEY)
+        }
+      ).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
   return Promise.reject("Invalid company");
 };
 
@@ -149,18 +268,34 @@ export const movedetails = (token, company, id) => {
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
   }
+
   if (company === "test1") {
     return fetch(`${API_TEST1_URL}get_move_details/${id}?env=test`, {
       method: "GET",
       headers: getHeaders(token, API_TEST1_KEY)
     }).then(response => response.json());
   }
+
   if (company === "test2") {
     return fetch(`${API_TEST2_URL}get_move_details/${id}?env=test`, {
       method: "GET",
       headers: getHeaders(token, API_TEST2_KEY)
     }).then(response => response.json());
   }
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(`${customUrl}get_move_details/${id}?env=test`, {
+        method: "GET",
+        headers: getHeaders(token, API_OOMOVERS_KEY)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
   return Promise.reject("Invalid company");
 };
 
@@ -172,6 +307,7 @@ export const setConfirmAPI = (token, company, id) => {
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
   }
+
   if (company === "test1") {
     return fetch(`${API_TEST1_URL}set_confirm_move/${id}/receive_pending`, {
       method: "GET",
@@ -185,6 +321,20 @@ export const setConfirmAPI = (token, company, id) => {
       headers: getHeaders(token, API_TEST2_KEY)
     }).then(response => response.json());
   }
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
+        method: "GET",
+        headers: getHeaders(token, API_OOMOVERS_KEY)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
   return Promise.reject("Invalid company");
 };
 
@@ -228,6 +378,21 @@ export const updateMoveDetails = (
       headers: getHeadersForm(token, API_TEST2_KEY)
     }).then(response => response.json());
   }
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(`${customUrl}update_move_details/${moveId}?${params}`, {
+        method: "PUT",
+        body: formData,
+        headers: getHeadersForm(token, API_OOMOVERS_KEY)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
   return Promise.reject("Invalid company");
 };
 
@@ -257,6 +422,20 @@ export const setCompleteStageAPI = (token, company, id) => {
       body: formData,
       headers: getHeadersForm(token, API_TEST2_KEY)
     }).then(response => response.json());
+  }
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(`${customUrl}update_move_stage/${id}`, {
+        method: "POST",
+        body: formData,
+        headers: getHeadersForm(token, API_OOMOVERS_KEY)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
   }
 
   return Promise.reject("Invalid company");
@@ -289,6 +468,21 @@ export const setSendInvoiceStageAPI = (token, company, moveId, payNow) => {
       headers: getHeadersForm(token, API_TEST2_KEY)
     }).then(response => response.json());
   }
+
+  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(`${customUrl}update_move_stage/${moveId}`, {
+        method: "POST",
+        body: formData,
+        headers: getHeadersForm(token, API_OOMOVERS_KEY)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
   return Promise.reject("Invalid company");
 };
 

@@ -1,6 +1,9 @@
 import React from "react";
 import { AsyncStorage } from "react-native";
-import { LoggedInRouter, LoggedOutRouter } from "./Navigators";
+
+// import "../config/ReactotronConfig";
+
+import { RootLoggedOutRouter, RootLoggedInRouter } from "./Navigators";
 
 export default class AppNavigator extends React.Component {
   constructor() {
@@ -19,9 +22,9 @@ export default class AppNavigator extends React.Component {
     const { token } = this.state;
     // AsyncStorage.clear();
     if (token) {
-      return <LoggedInRouter />;
+      return <RootLoggedInRouter />;
     }
 
-    return <LoggedOutRouter />;
+    return <RootLoggedOutRouter />;
   }
 }

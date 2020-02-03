@@ -3,7 +3,7 @@ import { bindActionCreators } from "redux";
 import { pastMovesAction } from "../../actions/Moves/movesAction";
 import MovesScreen from "../../screens/Moves/MovesScreen";
 
-const mapStateToProps = state => ({ moves: state.moves });
+const mapStateToProps = state => ({ moves: state.pastMove });
 const mapDispatchToProps = dispatch => ({
   fetchMyMoves: bindActionCreators(pastMovesAction, dispatch)
 });

@@ -1,5 +1,5 @@
 import { Toast } from "native-base";
-import { timeToDecimal } from '../../helperFunction'
+import { timeToDecimal } from "../../helperFunction";
 
 /**
  * Function to calculate move cost considering the exceptions of when to use the
@@ -16,7 +16,7 @@ import { timeToDecimal } from '../../helperFunction'
  * @returns {number} - The total move cost in decimal
  */
 export const calculateMoveCost = (moveCostType, hourlyRate, totalHours) => {
-  console.log("total hours", totalHours);
+  // console.log("total hours", totalHours);
   let moveCost = 0.0;
   if (moveCostType === "Hourly" || moveCostType === "") {
     moveCost = totalHours * parseFloat(hourlyRate || 0.0);
@@ -163,21 +163,21 @@ export const getTotalHours = (
   minimumTotalTime,
   timeDiff
 ) => {
-  console.log("breka time", breakTime);
-  console.log("travek time", travelTime);
-  console.log("estimated work time", estimatedWorkTime);
-  console.log("minimum total time", minimumTotalTime);
-  console.log("time diff", timeDiff);
+  // console.log("breka time", breakTime);
+  // console.log("travek time", travelTime);
+  // console.log("estimated work time", estimatedWorkTime);
+  // console.log("minimum total time", minimumTotalTime);
+  // console.log("time diff", timeDiff);
 
   breakTime = timeToDecimal(breakTime);
   travelTime = timeToDecimal(travelTime);
   estimatedWorkTime = timeToDecimal(estimatedWorkTime);
   minimumTotalTime = timeToDecimal(minimumTotalTime);
 
-  console.log("breka time", breakTime);
-  console.log("travek time", travelTime);
-  console.log("estimated work time", estimatedWorkTime);
-  console.log("minimum total time", minimumTotalTime);
+  // console.log("breka time", breakTime);
+  // console.log("travek time", travelTime);
+  // console.log("estimated work time", estimatedWorkTime);
+  // console.log("minimum total time", minimumTotalTime);
 
   let totalHours = 0;
   // Start or stop is not set, or stop is less than start
@@ -189,11 +189,11 @@ export const getTotalHours = (
     totalHours = timeDiff - breakTime + travelTime;
   }
 
-  console.log("total hours", totalHours);
+  // console.log("total hours", totalHours);
 
   totalHours = totalHours >= minimumTotalTime ? totalHours : minimumTotalTime;
 
-  console.log("total hours", totalHours);
+  // console.log("total hours", totalHours);
   if (totalHours < 0.0) {
     Toast.show({
       text: "The total hours is negative.",
@@ -294,7 +294,7 @@ export const recalculateAllCosts = (
     minimumTotalTime,
     timeDiff
   );
-  console.log(`Total hours: ${timeDiff}`);
+  // console.log(`Total hours: ${timeDiff}`);
 
   // Move cost calculation
   let moveCost = calculateMoveCost(
@@ -302,7 +302,7 @@ export const recalculateAllCosts = (
     moveCostHourlyRate,
     totalHours
   );
-  console.log(`Move cost: ${moveCost}`);
+  // console.log(`Move cost: ${moveCost}`);
 
   // Discount 1 cost calculation
   let discount1Cost = calculateDiscount(
@@ -312,7 +312,7 @@ export const recalculateAllCosts = (
     moveCost,
     totalHours
   );
-  console.log(`Discount 1: ${discount1Cost}`);
+  // console.log(`Discount 1: ${discount1Cost}`);
 
   // Discount 1 cost calculation
   let discount2Cost = calculateDiscount(
@@ -322,7 +322,7 @@ export const recalculateAllCosts = (
     moveCost,
     totalHours
   );
-  console.log(`Discount 2: ${discount2Cost}`);
+  // console.log(`Discount 2: ${discount2Cost}`);
 
   // Discount 1 cost calculation
   let discount3Cost = calculateDiscount(
@@ -332,7 +332,7 @@ export const recalculateAllCosts = (
     moveCost,
     totalHours
   );
-  console.log(`Discount 3: ${discount3Cost}`);
+  // console.log(`Discount 3: ${discount3Cost}`);
 
   // Fuel cost calculation
   let fuelCost = calculateFuelCost(
@@ -342,7 +342,7 @@ export const recalculateAllCosts = (
     moveCost,
     fuelKilometers
   );
-  console.log(`Fuel cost: ${fuelCost}`);
+  // console.log(`Fuel cost: ${fuelCost}`);
 
   // Insurance cost calculation
   let insuranceCost = calculateInsuranceCost(
@@ -352,36 +352,36 @@ export const recalculateAllCosts = (
     moveCost,
     insuranceValuation
   );
-  console.log(`Insurance cost: ${insuranceCost}`);
+  // console.log(`Insurance cost: ${insuranceCost}`);
 
   let packingSuppliesCost = packingSuppliesSelected
     ? parseFloat(packingSuppliesAmount || 0.0)
     : 0.0;
-  console.log(`Packing cost: ${packingSuppliesCost}`);
+  // console.log(`Packing cost: ${packingSuppliesCost}`);
 
   let otherCostCost = otherCostSelected
     ? parseFloat(otherCostAmount || 0.0)
     : 0.0;
-  console.log(`Other cost: ${otherCostCost}`);
+  // console.log(`Other cost: ${otherCostCost}`);
 
   let surchargeCost = surchargeSelected
     ? parseFloat(surchargeAmount || 0.0)
     : 0.0;
-  console.log(`Surcharge cost: ${surchargeCost}`);
+  // console.log(`Surcharge cost: ${surchargeCost}`);
 
   let ferriesCost = ferriesSelected ? parseFloat(ferriesAmount || 0.0) : 0.0;
-  console.log(`Ferries cost: ${ferriesCost}`);
+  // console.log(`Ferries cost: ${ferriesCost}`);
 
   let settlementCost = settlementSelected
     ? parseFloat(settlementAmount || 0.0)
     : 0.0;
-  console.log(`Settlement cost: ${settlementCost}`);
+  // console.log(`Settlement cost: ${settlementCost}`);
 
   let tipCost = tipSelected ? parseFloat(tipAmount || 0.0) : 0.0;
-  console.log(`Tip cost: ${tipCost}`);
+  // console.log(`Tip cost: ${tipCost}`);
 
-  console.log(`Stop location list: `);
-  console.log(stopLocationList);
+  // console.log(`Stop location list: `);
+  // console.log(stopLocationList);
 
   let totalCost =
     parseFloat(moveCost || 0.0) -
@@ -397,7 +397,7 @@ export const recalculateAllCosts = (
     parseFloat(ferriesCost || 0.0) +
     parseFloat(tipCost || 0.0);
 
-  console.log(`Total cost: ${totalCost}`);
+  // console.log(`Total cost: ${totalCost}`);
 
   // Calculate taxes without tip cost
   let stopLocationListLength = stopLocationList.length;
@@ -415,13 +415,13 @@ export const recalculateAllCosts = (
   );
   totalCost =
     parseFloat(totalCost || 0.0) + parseFloat(taxesCost["taxCost"] || 0.0);
-  console.log(`Total cost with taxes: ${totalCost}`);
-  console.log(`Taxes cost: ${taxesCost["taxCost"]}`);
-  console.log(`Taxes PST cost: ${taxesCost["pstTax"]}`);
-  console.log(`Taxes HST cost: ${taxesCost["hstTax"]}`);
+  // console.log(`Total cost with taxes: ${totalCost}`);
+  // console.log(`Taxes cost: ${taxesCost["taxCost"]}`);
+  // console.log(`Taxes PST cost: ${taxesCost["pstTax"]}`);
+  // console.log(`Taxes HST cost: ${taxesCost["hstTax"]}`);
 
   let balanceDue = calculateBalanceDue(totalCost, deposit, payment);
-  console.log(`Balance due: ${balanceDue}`);
+  // console.log(`Balance due: ${balanceDue}`);
 
   return {
     newMoveCost: moveCost,
