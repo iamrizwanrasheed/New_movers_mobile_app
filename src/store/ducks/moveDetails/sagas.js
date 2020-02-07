@@ -9,49 +9,69 @@ import {
   updateMoveDetails
 } from "../../../api";
 
-function* setConfirmAction({ moveRecordId }) {}
+import { Creators as moveDetailsAction, Types } from "./index";
+
+function* setConfirmAction({ moveRecordId }) {
+  const token = yield call(AsyncStorage.getItem, "access_token");
+  const company = yield call(AsyncStorage.getItem, "company");
+
+  try {
+    const response = yield call(setConfirmAPI, token, company, moveRecordId);
+
+    if (response.status === "ok") {
+      yield put(moveDetailsAction.set_confirm_data_success(response.data));
+    } else {
+      yield put(moveDetailsAction.move_details_error(response.error));
+    }
+  } catch (err) {
+    console.log(err);
+  }
+  details_;
+}
 
 function* updateCostsSelected({
-  moveId,
-  fieldsToUpdate,
-  gstHst,
-  pst,
-  packingSelected,
-  packingAmount,
-  otherCostSelected,
-  otherCostAmount,
-  surchargeSelected,
-  surchargeAmount,
-  tipSelected,
-  tipAmount,
-  ferriesSelected,
-  ferriesAmount,
-  settlementSelected,
-  settlementAmount,
-  fuelSelected,
-  fuelKilometers,
-  fuelType,
-  fuelAmount,
-  fuelCost,
-  insuranceSelected,
-  insuranceType,
-  insuranceAmount,
-  insuranceValuation,
-  insuranceCost,
-  discount1Selected,
-  discount1Type,
-  discount1Amount,
-  discount1Cost,
-  discount2Selected,
-  discount2Type,
-  discount2Amount,
-  discount2Cost,
-  discount3Selected,
-  discount3Type,
-  discount3Amount,
-  discount3Cost,
-  newTotalCost,
-  newBalanceDue
+  data: {
+    moveId,
+    fieldsToUpdate,
+    gstHst,
+    pst,
+    packingSelected,
+    packingAmount,
+    otherCostSelected,
+    otherCostAmount,
+    surchargeSelected,
+    surchargeAmount,
+    tipSelected,
+    tipAmount,
+    ferriesSelected,
+    ferriesAmount,
+    settlementSelected,
+    settlementAmount,
+    fuelSelected,
+    fuelKilometers,
+    fuelType,
+    fuelAmount,
+    fuelCost,
+    insuranceSelected,
+    insuranceType,
+    insuranceAmount,
+    insuranceValuation,
+    insuranceCost,
+    discount1Selected,
+    discount1Type,
+    discount1Amount,
+    discount1Cost,
+    discount2Selected,
+    discount2Type,
+    discount2Amount,
+    discount2Cost,
+    discount3Selected,
+    discount3Type,
+    discount3Amount,
+    discount3Cost,
+    newTotalCost,
+    newBalanceDue
+  }
 }) {
   const token = yield call(AsyncStorage.getItem, "access_token");
   const company = yield call(AsyncStorage.getItem, "company");
@@ -67,9 +87,8 @@ function* updateCostsSelected({
     );
 
     if (response.status === "ok") {
-      dispatch(
-        setCostsSelectedSuccess(
-          "MOVEDETAIL",
+      yield put(
+        moveDetailsAction.set_costs_selected_success({
           gstHst,
           pst,
           packingSelected,
@@ -108,28 +127,30 @@ function* updateCostsSelected({
           discount3Cost,
           newTotalCost,
           newBalanceDue
-        )
+        })
       );
     } else {
-      dispatch(updateDataError("MOVEDETAIL", response.error));
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {}
 }
 
 function* updateDiscount1Type({
-  moveId,
-  fieldsToUpdate,
-  discountType,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  newTotalCost,
-  hstTax,
-  pstTax,
-  newBalanceDue
+  data: {
+    moveId,
+    fieldsToUpdate,
+    discountType,
+    newMoveCost,
+    newDiscount1Cost,
+    newDiscount2Cost,
+    newDiscount3Cost,
+    newFuelCost,
+    newInsuranceCost,
+    newTotalCost,
+    hstTax,
+    pstTax,
+    newBalanceDue
+  }
 }) {}
 
 function* updateDiscount1Amount({
@@ -581,3 +602,8 @@ function* setCompleteStage({ params: { moveRecordId } }) {}
 function* setSendInvoiceStage({ params: { moveRecordId, payNow } }) {}
 
 function* moveDetailsAction({ id }) {}
+
+export default all([
+  takeLatest(Types.SET_CONFIRM_DATA_REQUEST, setConfirmAction),
+  takeLatest(Types.MOVE_DETAILS_UPDATE_REQUEST, updateCostsSelected)
+]);

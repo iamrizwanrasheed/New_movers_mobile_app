@@ -10,13 +10,19 @@ export const { Types, Creators } = createActions({
   move_details_success: ["data"],
   move_details_error: ["error"],
   move_details_failure: ["reason"],
+  //
   move_details_update_request: ["data"],
   move_details_update_success: ["data"],
   move_details_update_error: ["error"],
   move_details_update_failure: ["reason"],
   move_details_update_charges_success: ["data"],
   set_payment_amount_data_success: ["data"],
+  //
+  set_confirm_data_request: ["moveRecordId"],
   set_confirm_data_success: ["response"],
+  //
+  set_costs_selected_request: ["data"],
+  //
   set_costs_selected_success: ["data"],
   set_cost_hourly_start_data_success: ["data"],
   set_cost_hourly_stop_data_success: ["data"],
@@ -55,8 +61,8 @@ export const { Types, Creators } = createActions({
   get_payment_state_data_success: ["data"]
 });
 
-const move_details_request = (state = INITIAL_STATE, action) =>
-  produce(state, draft => {});
+// const move_details_request = (state = INITIAL_STATE, action) =>
+//   produce(state, draft => {});
 
 const move_details_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {});
@@ -67,8 +73,8 @@ const move_details_error = (state = INITIAL_STATE, action) =>
 const move_details_failure = (state = INITIAL_STATE, action) =>
   produce(state, draft => {});
 
-const move_details_update_request = (state = INITIAL_STATE, action) =>
-  produce(state, draft => {});
+// const move_details_update_request = (state = INITIAL_STATE, action) =>
+//   produce(state, draft => {});
 
 const move_details_update_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {});
@@ -201,16 +207,17 @@ const get_payment_state_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {});
 
 export default createReducer(INITIAL_STATE, {
-  [Types.MOVE_DETAILS_REQUEST]: move_details_request,
+  // [Types.MOVE_DETAILS_REQUEST]: move_details_request,
   [Types.MOVE_DETAILS_SUCCESS]: move_details_success,
   [Types.MOVE_DETAILS_ERROR]: move_details_error,
   [Types.MOVE_DETAILS_FAILURE]: move_details_failure,
-  [Types.MOVE_DETAILS_REQUEST]: move_details_update_request,
+  // [Types.MOVE_DETAILS_REQUEST]: move_details_update_request,
   [Types.MOVE_DETAILS_SUCCESS]: move_details_update_success,
   [Types.MOVE_DETAILS_ERROR]: move_details_update_error,
   [Types.MOVE_DETAILS_FAILURE]: move_details_update_failure,
   [Types.MOVE_DETAILS_CHARGES_SUCCESS]: move_details_update_charges_success,
   [Types.SET_PAYMENT_AMOUNT_DATA_SUCCESS]: set_payment_amount_data_success,
+  //
   [Types.SET_CONFIRM_DATA_SUCCESS]: set_confirm_data_success,
   [Types.SET_COSTS_SELECTED_SUCCESS]: set_costs_selected_success,
   [Types.SET_COST_HOURLY_START_DATA_SUCCESS]: set_cost_hourly_start_data_success,
