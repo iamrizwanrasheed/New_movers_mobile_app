@@ -233,6 +233,7 @@ const StatementTable = props => {
 
   // render() {
   const { data, loading } = props;
+
   return data.length > 0 ? (
     <View style={{ flex: 1 }}>
       <View
