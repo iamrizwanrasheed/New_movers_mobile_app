@@ -6,6 +6,10 @@ import { createActions, createReducer } from "reduxsauce";
 import INITIAL_STATE from "./initial_state";
 
 export const { Types, Creators } = createActions({
+  move_details_update_data: ["data"],
+  move_details_update_data_failure: ["data"],
+  move_details_update_data_error: ["data"],
+  //
   move_details_request: ["data"],
   move_details_success: ["data"],
   move_details_error: ["error"],
@@ -63,6 +67,14 @@ export const { Types, Creators } = createActions({
 
 // const move_details_request = (state = INITIAL_STATE, action) =>
 //   produce(state, draft => {});
+const move_details_update_data = (state = INITIAL_STATE, action) =>
+  produce(state, draft => {});
+
+const move_details_update_data_failure = (state = INITIAL_STATE, action) =>
+  produce(state, draft => {});
+
+const move_details_update_data_error = (state = INITIAL_STATE, action) =>
+  produce(state, draft => {});
 
 const move_details_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {});
@@ -207,6 +219,11 @@ const get_payment_state_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {});
 
 export default createReducer(INITIAL_STATE, {
+  //
+  [Types.MOVE_DETAILS_UPDATE_DATA]: move_details_update_data,
+  [Types.MOVE_DETAILS_UPDATE_DATA_FAILURE]: move_details_update_data_failure,
+  [Types.MOVE_DETAILS_UPDATE_DATA_ERROR]: move_details_update_data_error,
+
   // [Types.MOVE_DETAILS_REQUEST]: move_details_request,
   [Types.MOVE_DETAILS_SUCCESS]: move_details_success,
   [Types.MOVE_DETAILS_ERROR]: move_details_error,
