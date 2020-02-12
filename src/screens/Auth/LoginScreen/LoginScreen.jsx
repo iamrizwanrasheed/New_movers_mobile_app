@@ -26,18 +26,18 @@ function LoginScreen({ navigation: { navigate }, signIn }) {
 
   let passwordRef = useRef();
 
-  async function onChangeEmail(text) {
+  function onChangeEmail(text) {
     try {
-      await AsyncStorage.setItem("current_email", text);
+      AsyncStorage.setItem("current_email", text);
       setEmail(text);
     } catch (err) {
       //
     }
   }
 
-  async function onChangePassword(text) {
+  function onChangePassword(text) {
     try {
-      await AsyncStorage.setItem("current_password", text);
+      AsyncStorage.setItem("current_password", text);
       setPassword(text);
     } catch (err) {
       //
