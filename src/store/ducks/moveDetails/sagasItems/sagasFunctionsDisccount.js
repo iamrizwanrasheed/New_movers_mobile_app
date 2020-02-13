@@ -49,13 +49,11 @@ function* updateDiscount1Type({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -101,13 +99,11 @@ function* updateDiscount1Amount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -129,13 +125,11 @@ function* updateDiscount1Notes({ moveId, fieldsToUpdate, discountNote }) {
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -181,13 +175,11 @@ function* updateDiscount2Type({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -233,13 +225,11 @@ function* updateDiscount2Amount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -261,13 +251,11 @@ function* updateDiscount2Notes({ moveId, fieldsToUpdate, discountNote }) {
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -313,13 +301,11 @@ function* updateDiscount3Type({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -365,13 +351,11 @@ function* updateDiscount3Amount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -393,13 +377,11 @@ function* updateDiscount3Notes({ moveId, fieldsToUpdate, discountNote }) {
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 

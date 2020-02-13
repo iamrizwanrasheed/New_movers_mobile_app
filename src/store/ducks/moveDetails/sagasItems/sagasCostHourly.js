@@ -5,6 +5,115 @@ import { updateMoveDetails } from "../../../api";
 
 import { Creators as moveDetailsAction } from "./index";
 
+function* setMinimumTotalTimeAction({
+  params: {
+    moveId,
+    moveCostId,
+    newMoveCost,
+    newDiscount1Cost,
+    newDiscount2Cost,
+    newDiscount3Cost,
+    newFuelCost,
+    newInsuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue,
+    minimumTotalTime,
+    timeDiff
+  }
+}) {
+  yield put(moveDetailsAction.move_details_update_data());
+
+  try {
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
+
+    const fieldsToUpdate = [
+      {
+        fieldId: `cost_hourly[${moveCostId}][minimum_time]`,
+        value: minimumTotalTime
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+        value: newMoveCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount]`,
+        value: newDiscount1Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount2]`,
+        value: newDiscount2Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount3]`,
+        value: newDiscount3Cost
+      },
+      {
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        value: newFuelCost
+      },
+      {
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        value: newInsuranceCost
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: balanceDue
+      },
+      {
+        fieldId: `move_record[total_cost]`,
+        value: totalCostWithTaxes
+      },
+      {
+        fieldId: `move_record[gst_hst]`,
+        value: hstTax
+      },
+      {
+        fieldId: `move_record[pst]`,
+        value: pstTax
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][hours]`,
+        value: timeDiff
+      }
+    ];
+
+    const response = yield call(
+      updateMoveDetails,
+      (token, company, moveId, fieldsToUpdate, [])
+    );
+
+    if (response.status === "ok") {
+      yield put(
+        moveDetailsAction.set_cost_hourly_minimum_total_data_success({
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          totalCostWithTaxes,
+          balanceDue,
+          minimumTotalTime,
+
+          hstTax,
+          pstTax,
+          timeDiff,
+          // TODO: see
+          data: response.data
+        })
+      );
+    } else {
+      yield put(moveDetailsAction.move_details_update_error(response.error));
+    }
+  } catch (err) {
+    // console.log(err);
+    yield put(moveDetailsAction.move_details_update_failure());
+  }
+}
+
 function* setCostHourlyStartAction({
   moveId,
   moveCostId,
@@ -105,13 +214,11 @@ function* setCostHourlyStartAction({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -214,13 +321,11 @@ function* setCostHourlyStopAction({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -324,13 +429,11 @@ function* setCostHourlyBreakAction({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -433,13 +536,172 @@ function* setCostHourlyTravelAction({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
+  }
+}
+
+function* updateMoveHourlyRate({
+  moveId,
+  fieldsToUpdate,
+  value,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  timeDiffFormatted
+}) {
+  yield put(moveDetailsAction.move_details_update_data());
+
+  try {
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
+    const response = yield call(
+      updateMoveDetails,
+      (token, company, moveId, fieldsToUpdate, [])
+    );
+
+    if (response.status === "ok") {
+      yield put(
+        moveDetailsAction.set_move_hourly_rate_success({
+          value,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          totalCostWithTaxes,
+          hstTax,
+          pstTax,
+          balanceDue,
+          timeDiffFormatted
+        })
+      );
+    } else {
+      yield put(moveDetailsAction.move_details_update_error(response.error));
+    }
+  } catch (err) {
+    // console.log(err);
+    yield put(moveDetailsAction.move_details_update_failure());
+  }
+}
+
+function* setEstimatedWorkTimeAction({
+  params: {
+    moveId,
+    moveCostId,
+    newMoveCost,
+    newDiscount1Cost,
+    newDiscount2Cost,
+    newDiscount3Cost,
+    newFuelCost,
+    newInsuranceCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue,
+    estimatedWorkTime,
+    timeDiff
+  }
+}) {
+  yield put(moveDetailsAction.move_details_update_data());
+
+  try {
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
+
+    const fieldsToUpdate = [
+      {
+        fieldId: `move_record_date[${moveCostId}][estimation_time]`,
+        value: estimatedWorkTime
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+        value: newMoveCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount]`,
+        value: newDiscount1Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount2]`,
+        value: newDiscount2Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount3]`,
+        value: newDiscount3Cost
+      },
+      {
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        value: newFuelCost
+      },
+      {
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        value: newInsuranceCost
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: balanceDue
+      },
+      {
+        fieldId: `move_record[total_cost]`,
+        value: totalCostWithTaxes
+      },
+      {
+        fieldId: `move_record[gst_hst]`,
+        value: hstTax
+      },
+      {
+        fieldId: `move_record[pst]`,
+        value: pstTax
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][hours]`,
+        value: timeDiff
+      }
+    ];
+
+    const response = yield call(
+      updateMoveDetails,
+      (token, company, moveId, fieldsToUpdate, [])
+    );
+
+    if (response.status === "ok") {
+      yield put(
+        moveDetailsAction.set_cost_hourly_minimum_total_data_success({
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          totalCostWithTaxes,
+          balanceDue,
+          estimatedWorkTime,
+
+          hstTax,
+          pstTax,
+          timeDiff,
+          // TODO: see
+          data: response.data
+        })
+      );
+    } else {
+      yield put(moveDetailsAction.move_details_update_error(response.error));
+    }
+  } catch (err) {
+    // console.log(err);
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -447,5 +709,8 @@ export {
   setCostHourlyStartAction,
   setCostHourlyStopAction,
   setCostHourlyBreakAction,
-  setCostHourlyTravelAction
+  setCostHourlyTravelAction,
+  setMinimumTotalTimeAction,
+  setEstimatedWorkTimeAction,
+  updateMoveHourlyRate
 };

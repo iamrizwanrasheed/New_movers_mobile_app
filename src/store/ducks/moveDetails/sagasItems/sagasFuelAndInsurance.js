@@ -47,13 +47,11 @@ function* updateFuelType({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -99,13 +97,11 @@ function* updateFuelAmount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -151,13 +147,11 @@ function* updateFuelKilometers({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -203,13 +197,11 @@ function* updateInsuranceType({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -255,13 +247,11 @@ function* updateInsuranceAmount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -307,13 +297,11 @@ function* updateInsuranceValuation({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 

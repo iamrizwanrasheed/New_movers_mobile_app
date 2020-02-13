@@ -35,13 +35,11 @@ function* updatePackingAmount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -75,13 +73,11 @@ function* updateOtherCostAmount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -115,13 +111,11 @@ function* updateSurchargeCostAmount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -155,13 +149,11 @@ function* updateTipCostAmount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -199,53 +191,11 @@ function* updateSettlementCostAmount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
-  }
-}
-
-function* updateFerryCostAmount({
-  moveId,
-  fieldsToUpdate,
-  ferryAmount,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax
-}) {
-  yield put(moveDetailsAction.move_details_update_data());
-
-  try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
-    const response = yield call(
-      updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
-    );
-
-    if (response.status === "ok") {
-      yield put(
-        moveDetailsAction.set_ferry_amount_success({
-          ferryAmount,
-          totalCostWithTaxes,
-          newBalanceDue,
-          pstTax,
-          hstTax
-        })
-      );
-    } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
-    }
-  } catch (err) {
-    // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -298,13 +248,99 @@ function* updatePaymentAmount({
         })
       );
     } else {
-      yield put(
-        moveDetailsAction.move_details_update_data_error(response.error)
-      );
+      yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
     // console.log(err);
-    yield put(moveDetailsAction.move_details_update_data_failure());
+    yield put(moveDetailsAction.move_details_update_failure());
+  }
+}
+
+function* updateFerryCostAmount({
+  moveId,
+  fieldsToUpdate,
+  ferryAmount,
+  totalCostWithTaxes,
+  newBalanceDue,
+  pstTax,
+  hstTax
+}) {
+  yield put(moveDetailsAction.move_details_update_data());
+
+  try {
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
+    const response = yield call(
+      updateMoveDetails,
+      (token, company, moveId, fieldsToUpdate, [])
+    );
+
+    if (response.status === "ok") {
+      yield put(
+        moveDetailsAction.set_ferry_amount_success({
+          ferryAmount,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        })
+      );
+    } else {
+      yield put(moveDetailsAction.move_details_update_error(response.error));
+    }
+  } catch (err) {
+    // console.log(err);
+    yield put(moveDetailsAction.move_details_update_failure());
+  }
+}
+
+function* updateDeposit({
+  moveId,
+  fieldsToUpdate,
+  depositAmount,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
+}) {
+  yield put(moveDetailsAction.move_details_update_data());
+
+  try {
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
+    const response = yield call(
+      updateMoveDetails,
+      (token, company, moveId, fieldsToUpdate, [])
+    );
+
+    if (response.status === "ok") {
+      yield put(
+        moveDetailsAction.set_deposit_success({
+          depositAmount,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        })
+      );
+    } else {
+      yield put(moveDetailsAction.move_details_update_error(response.error));
+    }
+  } catch (err) {
+    // console.log(err);
+    yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
@@ -314,6 +350,7 @@ export {
   updateSurchargeCostAmount,
   updateTipCostAmount,
   updateSettlementCostAmount,
+  updatePaymentAmount,
   updateFerryCostAmount,
-  updatePaymentAmount
+  updateDeposit
 };
