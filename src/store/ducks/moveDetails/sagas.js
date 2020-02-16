@@ -52,7 +52,7 @@ import {
   updateFerryCostAmount,
   updateDeposit
 } from "./sagasItem/sagasCostAmount";
-/** is ok  */
+
 function* setConfirmDataRequest({ moveRecordId }) {
   const token = yield call(AsyncStorage.getItem, "access_token");
   const company = yield call(AsyncStorage.getItem, "company");
@@ -69,7 +69,146 @@ function* setConfirmDataRequest({ moveRecordId }) {
     yield put(moveDetailsAction.move_details_feching_failure());
   }
 }
-/** is ok  */
+
+function* setCompleteStage({ params: { moveRecordId } }) {
+  try {
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
+
+    const response = yield call(
+      setCompleteStageAPI,
+      (token, company, moveRecordId)
+    );
+
+    if (response.status === "ok") {
+      yield put(
+        moveDetailsAction.set_complete_stage_data_success(response.data)
+      );
+    } else {
+      yield put(moveDetailsAction.get_data_failure());
+    }
+  } catch (err) {
+    // console.log(err);
+  }
+}
+
+function* setSendInvoiceStage({ params: { moveRecordId, payNow } }) {
+  const token = yield put(AsyncStorage.getItem, "access_token");
+  const company = yield put(AsyncStorage.getItem, "company");
+
+  const response = yield call(
+    setSendInvoiceStageAPI,
+    (token, company, moveRecordId, payNow)
+  );
+
+  if (response.status === "ok") {
+    yield put(
+      moveDetailsAction.set_send_invoice_stage_data_success(response.data)
+    );
+  } else {
+    yield put(moveDetailsAction.get_data_failure());
+  }
+}
+
+function* updateGstTaxChecked({
+  moveId,
+  fieldsToUpdate,
+  gstTaxChecked,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
+}) {
+  yield put(moveDetailsAction.move_details_update_data());
+
+  try {
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
+    const response = yield call(
+      updateMoveDetails,
+      (token, company, moveId, fieldsToUpdate, [])
+    );
+
+    if (response.status === "ok") {
+      yield put(
+        moveDetailsAction.set_gst_tax_checked_success({
+          gstTaxChecked,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        })
+      );
+    } else {
+      yield put(moveDetailsAction.move_details_update_error(response.error));
+    }
+  } catch (err) {
+    // console.log(err);
+    yield put(moveDetailsAction.move_details_update_failure());
+  }
+}
+
+function* updatePstTaxChecked({
+  moveId,
+  fieldsToUpdate,
+  pstTaxChecked,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
+}) {
+  yield put(moveDetailsAction.move_details_update_data());
+
+  try {
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
+    const response = yield call(
+      updateMoveDetails,
+      (token, company, moveId, fieldsToUpdate, [])
+    );
+
+    if (response.status === "ok") {
+      yield put(
+        moveDetailsAction.set_pst_tax_checked_success({
+          pstTaxChecked,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        })
+      );
+    } else {
+      yield put(moveDetailsAction.move_details_update_error(response.error));
+    }
+  } catch (err) {
+    // console.log(err);
+    yield put(moveDetailsAction.move_details_update_failure());
+  }
+}
 
 function* updateCostsSelected({
   data: {
@@ -206,7 +345,7 @@ function* updateMoveCostType({
 
     if (response.status === "ok") {
       yield put(
-        moveDetailsAction.update_move_cost_type_success({
+        moveDetailsAction.move_cost_type_success({
           value,
           moveCost,
           discount1Cost,
@@ -219,106 +358,6 @@ function* updateMoveCostType({
           pstTax,
           balanceDue,
           timeDiffFormatted
-        })
-      );
-    } else {
-      yield put(moveDetailsAction.move_details_update_error(response.error));
-    }
-  } catch (err) {
-    // console.log(err);
-    yield put(moveDetailsAction.move_details_update_failure());
-  }
-}
-
-function* updateGstTaxChecked({
-  moveId,
-  fieldsToUpdate,
-  gstTaxChecked,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  newTotalCost,
-  hstTax,
-  pstTax,
-  newBalanceDue
-}) {
-  yield put(moveDetailsAction.move_details_update_data());
-
-  try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
-    const response = yield call(
-      updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
-    );
-
-    if (response.status === "ok") {
-      yield put(
-        moveDetailsAction.set_gst_tax_checked_success({
-          gstTaxChecked,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
-          hstTax,
-          pstTax,
-          newBalanceDue
-        })
-      );
-    } else {
-      yield put(moveDetailsAction.move_details_update_error(response.error));
-    }
-  } catch (err) {
-    // console.log(err);
-    yield put(moveDetailsAction.move_details_update_failure());
-  }
-}
-
-function* updatePstTaxChecked({
-  moveId,
-  fieldsToUpdate,
-  pstTaxChecked,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  newTotalCost,
-  hstTax,
-  pstTax,
-  newBalanceDue
-}) {
-  yield put(moveDetailsAction.move_details_update_data());
-
-  try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
-    const response = yield call(
-      updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
-    );
-
-    if (response.status === "ok") {
-      yield put(
-        moveDetailsAction.set_pst_tax_checked_success({
-          pstTaxChecked,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
-          hstTax,
-          pstTax,
-          newBalanceDue
         })
       );
     } else {
@@ -349,46 +388,6 @@ function* updateCharges({ moveId, fieldsToUpdate }) {
   } catch (err) {
     // console.log(err);
     yield put(moveDetailsAction.move_details_update_failure());
-  }
-}
-
-function* setCompleteStage({ params: { moveRecordId } }) {
-  try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
-
-    const response = yield call(
-      setCompleteStageAPI,
-      (token, company, moveRecordId)
-    );
-
-    if (response.status === "ok") {
-      yield put(
-        moveDetailsAction.set_complete_stage_data_success(response.data)
-      );
-    } else {
-      yield put(moveDetailsAction.get_data_failure());
-    }
-  } catch (err) {
-    // console.log(err);
-  }
-}
-
-function* setSendInvoiceStage({ params: { moveRecordId, payNow } }) {
-  const token = yield put(AsyncStorage.getItem, "access_token");
-  const company = yield put(AsyncStorage.getItem, "company");
-
-  const response = yield call(
-    setSendInvoiceStageAPI,
-    (token, company, moveRecordId, payNow)
-  );
-
-  if (response.status === "ok") {
-    yield put(
-      moveDetailsAction.set_send_invoice_stage_data_success(response.data)
-    );
-  } else {
-    yield put(moveDetailsAction.get_data_failure());
   }
 }
 
@@ -461,5 +460,24 @@ export default all([
   takeLatest(Types.CALL_SET_DISCOUNT_NOTES2_SUCCESS, updateDiscount2Notes),
   takeLatest(Types.CALL_SET_DISCOUNT_TYPE3_SUCCESS, updateDiscount3Type),
   takeLatest(Types.CALL_SET_DISCOUNT_AMOUNT3_SUCCESS, updateDiscount3Amount),
-  takeLatest(Types.CALL_SET_DISCOUNT_NOTES3_SUCCESS, updateDiscount3Notes)
+  takeLatest(Types.CALL_SET_DISCOUNT_NOTES3_SUCCESS, updateDiscount3Notes),
+  //
+  takeLatest(Types.CALL_SET_FUEL_TYPE_SUCCESS, updateFuelType),
+  takeLatest(Types.CALL_SET_FUEL_AMOUNT_SUCCESS, updateFuelAmount),
+  takeLatest(Types.CALL_SET_FUEL_KILOMETERS_SUCCESS, updateFuelKilometers),
+  takeLatest(Types.CALL_INSURANCE_TYPE_SUCCESS, updateInsuranceType),
+  takeLatest(Types.CALL_INSURANCE_AMOUNT_SUCCESS, updateInsuranceAmount),
+  takeLatest(Types.CALL_INSURANCE_VALUATION_SUCCESS, updateInsuranceValuation),
+  //
+  takeLatest(Types.CALL_SET_COMPLETE_STAGE_DATA_SUCCESS, setCompleteStage),
+  takeLatest(
+    Types.CALL_SET_SEND_INVOICE_STAGE_DATA_SUCCESS,
+    setSendInvoiceStage
+  ),
+  takeLatest(Types.CALL_SET_GST_TAX_CHECKED_SUCCESS, updateGstTaxChecked),
+  takeLatest(Types.CALL_SET_PST_TAX_CHECKED_SUCCESS, updatePstTaxChecked),
+  //
+  takeLatest(Types.CALL_SET_COSTS_SELECTED_SUCCESS, updateCostsSelected),
+  takeLatest(Types.CALL_UPDATE_CHARGES_SUCCESS, updateCharges),
+  takeLatest(Types.CALL_MOVE_COST_TYPE_SUCCESS, updateMoveCostType)
 ]);
