@@ -10,6 +10,7 @@ import {
 } from "../constants/ApiOomovers";
 import { API_TEST1_URL, API_TEST1_KEY } from "../constants/ApiTest1";
 import { API_TEST2_URL, API_TEST2_KEY } from "../constants/ApiTest2";
+import { AsyncStorage } from "react-native";
 
 const getHeaders = (token, API_KEY) => ({
   Accept: "application/json",
@@ -84,11 +85,15 @@ export const login = async (data, company) => {
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       const loginRespone = await fetch(`${customUrl}login`, {
         method: "POST",
-        headers: getHeaders(undefined, API_OTHER_COMPANY_KEY),
+        headers: getHeaders(undefined, other_company_key),
         body: JSON.stringify(data)
       });
       const loginResponseJson = await loginRespone.json();
@@ -115,34 +120,32 @@ export const companyValidation = async company => {
     return Promise.resolve(true);
   }
 
-  if (company) {
-    return Promise.resolve(true);
+  try {
+    const companyResponse = await fetch(
+      `${API_OOMOVERS_URL}get_api_keys?account_subdomain=${company}`,
+      {
+        method: "GET",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY)
+      }
+    );
+
+    if (companyResponse.status === 200 && companyResponse.ok) {
+      const credentials = await companyResponse.json();
+
+      await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
+      return Promise.resolve(true);
+    } else {
+      return Promise.reject(new Error("Invalid company"));
+    }
+  } catch (err) {
+    console.log(err);
   }
-
-  // try {
-  //   const companyResponse = await fetch(
-  //     `${API_OOMOVERS_URL}get_api_keys?account_subdomain=${company}`,
-  //     {
-  //       method: "POST",
-  //       headers: getHeaders(undefined, undefined)
-  //     }
-  //   );
-
-  //   console.log(companyResponse);
-  //   // const companyResponseJson = await companyRespone.json();
-
-  //   // return testResult(companyResponseJson);
-  // } catch (err) {
-  //   console.log(err);
-  //   // return invalid company if fails
-  //   // console.log(err);
-  // }
 
   return Promise.reject(new Error("Invalid company"));
 };
 
 // API for gets moves records for specific token or user
-export const moves = (token, company) => {
+export const moves = async (token, company) => {
   if (company === "oomovers") {
     return fetch(`${API_OOMOVERS_URL}get_move_records`, {
       method: "GET",
@@ -165,11 +168,15 @@ export const moves = (token, company) => {
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}get_move_records`, {
         method: "GET",
-        headers: getHeaders(token, API_OTHER_COMPANY_KEY)
+        headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
@@ -181,7 +188,7 @@ export const moves = (token, company) => {
 };
 
 // API for gets pasts moves records for specific token or user
-export const pastMoves = (token, company) => {
+export const pastMoves = async (token, company) => {
   if (company === "oomovers") {
     return fetch(`${API_OOMOVERS_URL}get_move_records?mode=past`, {
       method: "GET",
@@ -204,11 +211,15 @@ export const pastMoves = (token, company) => {
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}get_move_records?mode=past`, {
         method: "GET",
-        headers: getHeaders(token, API_OTHER_COMPANY_KEY)
+        headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
@@ -220,7 +231,13 @@ export const pastMoves = (token, company) => {
 };
 
 // API for gets statement records for specific token or user
-export const getStatement = (token, company, userId, startDate, endDate) => {
+export const getStatement = async (
+  token,
+  company,
+  userId,
+  startDate,
+  endDate
+) => {
   if (company === "oomovers") {
     return fetch(
       `${API_GLOBAL_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,
@@ -252,13 +269,17 @@ export const getStatement = (token, company, userId, startDate, endDate) => {
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(
         `${customUrl}fill_table_statements_report.json/?report_calendar_start=2001/08/19&report_calendar_end=2019/09/18&user_id=${userId}`,
         {
           method: "GET",
-          headers: getHeaders(token, API_OTHER_COMPANY_KEY)
+          headers: getHeaders(token, other_company_key)
         }
       ).then(response => response.json());
     } catch (err) {
@@ -271,7 +292,7 @@ export const getStatement = (token, company, userId, startDate, endDate) => {
 };
 
 // API for gets moves records for specific token and move
-export const movedetails = (token, company, id) => {
+export const movedetails = async (token, company, id) => {
   if (company === "oomovers") {
     return fetch(`${API_OOMOVERS_URL}get_move_details/${id}?env=test`, {
       method: "GET",
@@ -294,11 +315,15 @@ export const movedetails = (token, company, id) => {
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}get_move_details/${id}?env=test`, {
         method: "GET",
-        headers: getHeaders(token, API_OTHER_COMPANY_KEY)
+        headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
@@ -310,7 +335,7 @@ export const movedetails = (token, company, id) => {
 };
 
 // API for driver to save CONFIRM STATUS in database
-export const setConfirmAPI = (token, company, id) => {
+export const setConfirmAPI = async (token, company, id) => {
   if (company === "oomovers") {
     return fetch(`${API_OOMOVERS_URL}set_confirm_move/${id}/receive_pending`, {
       method: "GET",
@@ -333,11 +358,15 @@ export const setConfirmAPI = (token, company, id) => {
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
         method: "GET",
-        headers: getHeaders(token, API_OTHER_COMPANY_KEY)
+        headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
@@ -350,7 +379,7 @@ export const setConfirmAPI = (token, company, id) => {
 
 // API for driver to save START time in mobile phone
 
-export const updateMoveDetails = (
+export const updateMoveDetails = async (
   token,
   company,
   moveId,
@@ -390,12 +419,16 @@ export const updateMoveDetails = (
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}update_move_details/${moveId}?${params}`, {
         method: "PUT",
         body: formData,
-        headers: getHeadersForm(token, API_OTHER_COMPANY_KEY)
+        headers: getHeadersForm(token, other_company_key)
       }).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
@@ -407,7 +440,7 @@ export const updateMoveDetails = (
 };
 
 // API to save complete stage
-export const setCompleteStageAPI = (token, company, id) => {
+export const setCompleteStageAPI = async (token, company, id) => {
   const formData = new FormData();
   formData.append("stage_name", "Complete");
   if (company === "oomovers") {
@@ -435,12 +468,16 @@ export const setCompleteStageAPI = (token, company, id) => {
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}update_move_stage/${id}`, {
         method: "POST",
         body: formData,
-        headers: getHeadersForm(token, API_OTHER_COMPANY_KEY)
+        headers: getHeadersForm(token, other_company_key)
       }).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
@@ -451,7 +488,12 @@ export const setCompleteStageAPI = (token, company, id) => {
   return Promise.reject("Invalid company");
 };
 
-export const setSendInvoiceStageAPI = (token, company, moveId, payNow) => {
+export const setSendInvoiceStageAPI = async (
+  token,
+  company,
+  moveId,
+  payNow
+) => {
   const formData = new FormData();
   formData.append("send_pay_now_email", payNow);
   formData.append("stage_name", "Invoice");
@@ -480,12 +522,16 @@ export const setSendInvoiceStageAPI = (token, company, moveId, payNow) => {
   }
 
   if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}update_move_stage/${moveId}`, {
         method: "POST",
         body: formData,
-        headers: getHeadersForm(token, API_OTHER_COMPANY_KEY)
+        headers: getHeadersForm(token, other_company_key)
       }).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
