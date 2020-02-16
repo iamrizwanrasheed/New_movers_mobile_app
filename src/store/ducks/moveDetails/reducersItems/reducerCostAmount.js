@@ -166,27 +166,6 @@ const set_settlement_amount_data_success = (state = INITIAL_STATE, action) =>
     draft.updating = false;
   });
 
-const set_payment_amount_data_success = (state = INITIAL_STATE, action) =>
-  produce(state, draft => {
-    draft.data = {
-      ...draft.data,
-      move: {
-        ...draft.data.move,
-        balance_due: action.data.newBalanceDue
-      },
-      money: {
-        ...draft.data.money,
-        payment: action.data.newPayment
-      },
-      payment: {
-        ...draft.data.payment,
-        type_payment: action.data.paymentTypeSelected,
-        receiver: action.data.receiverSelected
-      }
-    };
-    draft.updating = false;
-  });
-
 const set_deposit_amount_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draft.data = {
@@ -211,6 +190,5 @@ export {
   set_ferry_amount_success,
   set_tip_amount_data_success,
   set_settlement_amount_data_success,
-  set_payment_amount_data_success,
   set_deposit_amount_success
 };

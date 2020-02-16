@@ -21,7 +21,7 @@ import {
   updateDiscount3Type,
   updateDiscount3Amount,
   updateDiscount3Notes
-} from "./sagasItem/sagasFunctionsDisccount";
+} from "./sagasItems/sagasFunctionsDisccount";
 
 import {
   updateFuelType,
@@ -30,7 +30,7 @@ import {
   updateInsuranceType,
   updateInsuranceAmount,
   updateInsuranceValuation
-} from "./sagasItem/sagasFuelAndInsurance";
+} from "./sagasItems/sagasFuelAndInsurance";
 
 import {
   setMinimumTotalTimeAction,
@@ -40,7 +40,7 @@ import {
   setCostHourlyTravelAction,
   updateMoveHourlyRate,
   setEstimatedWorkTimeAction
-} from "./sagasItem/sagasCostHourly";
+} from "./sagasItems/sagasCostHourly";
 
 import {
   updatePackingAmount,
@@ -51,7 +51,7 @@ import {
   updatePaymentAmount,
   updateFerryCostAmount,
   updateDeposit
-} from "./sagasItem/sagasCostAmount";
+} from "./sagasItems/sagasCostAmount";
 
 function* setConfirmDataRequest({ moveRecordId }) {
   const token = yield call(AsyncStorage.getItem, "access_token");
@@ -391,22 +391,22 @@ function* updateCharges({ moveId, fieldsToUpdate }) {
   }
 }
 
-function* moveDetailsAction({ id }) {
-  const token = yield put(AsyncStorage.getItem, "access_token");
-  const company = yield put(AsyncStorage.getItem, "company");
+// function* moveDetailsAction({ id }) {
+//   const token = yield put(AsyncStorage.getItem, "access_token");
+//   const company = yield put(AsyncStorage.getItem, "company");
 
-  const response = yield call(movedetails, (token, company, id));
+//   const response = yield call(movedetails, (token, company, id));
 
-  if (response.status === "ok") {
-    yield put(moveDetailsAction.get_data_success(response.data));
-  } else {
-    yield put(moveDetailsAction.get_data_failure());
-  }
-}
+//   if (response.status === "ok") {
+//     yield put(moveDetailsAction.get_data_success(response.data));
+//   } else {
+//     yield put(moveDetailsAction.get_data_failure());
+//   }
+// }
 
 export default all([
-  takeLatest(Types.CALL_SET_CONFIRM_DATA_REQUEST, setConfirmDataRequest),
-  takeLatest(Types.MOVE_DETAILS_UPDATE_REQUEST, updateCostsSelected),
+  takeLatest(Types.CALL_SET_CONFIRM_DATA, setConfirmDataRequest),
+  // takeLatest(Types.MOVE_DETAILS_UPDATE_REQUEST, updateCostsSelected),
   takeLatest(
     Types.CALL_SET_COST_HOURLY_MINIMUM_TOTAL_TIME_DATA_SUCCESS,
     setMinimumTotalTimeAction
@@ -449,8 +449,8 @@ export default all([
     updateSettlementCostAmount
   ),
   takeLatest(Types.CALL_SET_PAYMENT_AMOUNT_DATA_SUCCESS, updatePaymentAmount),
-  takeLatest(Types.CALL_SET_FERRY_AMOUNT_DATA_SUCCESS, updateFerryCostAmount),
-  takeLatest(Types.CALL_SET_DEPOSIT_AMOUNT_DATA_SUCCESS, updateDeposit),
+  takeLatest(Types.CALL_SET_FERRY_AMOUNT_SUCCESS, updateFerryCostAmount),
+  takeLatest(Types.CALL_SET_DEPOSIT_AMOUNT_SUCCESS, updateDeposit),
   //
   takeLatest(Types.CALL_SET_DISCOUNT_TYPE1_SUCCESS, updateDiscount1Type),
   takeLatest(Types.CALL_SET_DISCOUNT_AMOUNT1_SUCCESS, updateDiscount1Amount),
@@ -465,9 +465,12 @@ export default all([
   takeLatest(Types.CALL_SET_FUEL_TYPE_SUCCESS, updateFuelType),
   takeLatest(Types.CALL_SET_FUEL_AMOUNT_SUCCESS, updateFuelAmount),
   takeLatest(Types.CALL_SET_FUEL_KILOMETERS_SUCCESS, updateFuelKilometers),
-  takeLatest(Types.CALL_INSURANCE_TYPE_SUCCESS, updateInsuranceType),
-  takeLatest(Types.CALL_INSURANCE_AMOUNT_SUCCESS, updateInsuranceAmount),
-  takeLatest(Types.CALL_INSURANCE_VALUATION_SUCCESS, updateInsuranceValuation),
+  takeLatest(Types.CALL_SET_INSURANCE_TYPE_SUCCESS, updateInsuranceType),
+  takeLatest(Types.CALL_SET_INSURANCE_AMOUNT_SUCCESS, updateInsuranceAmount),
+  takeLatest(
+    Types.CALL_SET_INSURANCE_VALUATION_SUCCESS,
+    updateInsuranceValuation
+  ),
   //
   takeLatest(Types.CALL_SET_COMPLETE_STAGE_DATA_SUCCESS, setCompleteStage),
   takeLatest(

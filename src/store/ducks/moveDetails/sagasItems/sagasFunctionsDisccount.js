@@ -1,9 +1,9 @@
 import { put, call } from "redux-saga/effects";
 import { AsyncStorage } from "react-native";
 
-import { updateMoveDetails } from "../../../api";
+import { updateMoveDetails } from "../../../../api";
 
-import { Creators as moveDetailsAction } from "./index";
+import { Creators as moveDetailsAction } from "../index";
 
 function* updateDiscount1Type({
   data: {

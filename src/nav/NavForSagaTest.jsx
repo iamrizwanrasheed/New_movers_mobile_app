@@ -26,8 +26,10 @@ import SideBar from "../components/SideBar/SideBar";
 /**
  * auth import
  */
-import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
-import LoginContainer from "../containers/Auth/LoginContainer";
+// import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
+// import LoginContainer from "../containers/Auth/LoginContainer";
+import LoginCompanyContainer from "../screens/Auth/LoginCompanyScreen/forSaga";
+import LoginContainer from "../screens/Auth/LoginScreen/forSaga";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
 import {

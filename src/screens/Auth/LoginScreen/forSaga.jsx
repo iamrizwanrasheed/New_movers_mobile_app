@@ -10,15 +10,17 @@ import {
 } from "react-native";
 import { Content, Form, Item, Input, Button, Text } from "native-base";
 
-import { Creators as loginActions } from "../../../store/ducks/company";
+import { Creators as loginActions } from "../../../store/ducks/login";
 
 const LogoImage = require("../../../images/logo.png");
 import styles from "./stylesNative";
 
-function LoginScreen({ navigation: { navigate }, signIn }) {
-  const {
-    login: { errorLogin, isFetching }
-  } = useSelector(state => state);
+function LoginScreen({
+  // login: { errorLogin, isFetching },
+  navigation: { navigate }
+  // signIn
+}) {
+  const { errorLogin, isFetching } = useSelector(state => state.login);
   const dispatch = useDispatch();
 
   const [email, setEmail] = useState("");
@@ -26,18 +28,18 @@ function LoginScreen({ navigation: { navigate }, signIn }) {
 
   let passwordRef = useRef();
 
-  function onChangeEmail(text) {
+  async function onChangeEmail(text) {
     try {
-      AsyncStorage.setItem("current_email", text);
+      await AsyncStorage.setItem("current_email", text);
       setEmail(text);
     } catch (err) {
       //
     }
   }
 
-  function onChangePassword(text) {
+  async function onChangePassword(text) {
     try {
-      AsyncStorage.setItem("current_password", text);
+      await AsyncStorage.setItem("current_password", text);
       setPassword(text);
     } catch (err) {
       //
@@ -65,7 +67,8 @@ function LoginScreen({ navigation: { navigate }, signIn }) {
         password
       };
 
-      dispatch(loginActions.login_request({ credentials, company, navigate }));
+      dispatch(loginActions.login_request(credentials, company, navigate));
+
       // signIn(credentials, company, navigate);
     } catch (err) {
       // console.log(err);

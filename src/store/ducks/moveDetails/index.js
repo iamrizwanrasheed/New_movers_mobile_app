@@ -21,11 +21,22 @@ import {
   set_cost_hourly_minimum_total_time_data_success,
   set_cost_hourly_start_data_success,
   set_cost_hourly_stop_data_success,
-  set_cost_hourly_break_data_success,
   set_cost_hourly_travel_data_success,
+  set_cost_hourly_break_data_success,
   set_move_hourly_rate_success,
   set_estimation_time_data_success
 } from "./reducersItems/reducerHourly";
+
+import {
+  set_payment_amount_data_success,
+  set_packing_amount_data_success,
+  set_other_cost_amount_data_success,
+  set_surcharge_cost_amount_data_success,
+  set_ferry_amount_success,
+  set_tip_amount_data_success,
+  set_settlement_amount_data_success,
+  set_deposit_amount_success
+} from "./reducersItems/reducerCostAmount";
 
 import {
   set_fuel_type_success,
@@ -54,8 +65,8 @@ export const { Types, Creators } = createActions({
   set_cost_hourly_minimum_total_time_data_success: ["data"],
   set_cost_hourly_start_data_success: ["data"],
   set_cost_hourly_stop_data_success: ["data"],
-  set_cost_hourly_break_data_success: ["data"],
   set_cost_hourly_travel_data_success: ["data"],
+  set_cost_hourly_break_data_success: ["data"],
   set_move_hourly_rate_success: ["data"],
   set_estimation_time_data_success: ["data"],
   //
@@ -102,8 +113,8 @@ export const { Types, Creators } = createActions({
   call_set_cost_hourly_minimum_total_time_data_success: ["data"],
   call_set_cost_hourly_start_data_success: ["data"],
   call_set_cost_hourly_stop_data_success: ["data"],
-  call_set_cost_hourly_break_data_success: ["data"],
   call_set_cost_hourly_travel_data_success: ["data"],
+  call_set_cost_hourly_break_data_success: ["data"],
   call_set_move_hourly_rate_success: ["data"],
   call_set_estimation_time_data_success: ["data"],
   //
@@ -150,13 +161,13 @@ const move_details_update_data = (state = INITIAL_STATE, action) =>
     draf.updating = true;
   });
 
-const move_details_update_data_failure = (state = INITIAL_STATE, action) =>
+const move_details_update_failure = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draf.error = "Server Error";
     draf.updating = false;
   });
 
-const move_details_update_data_error = (state = INITIAL_STATE, action) =>
+const move_details_update_error = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draf.error = action.error;
     draf.updating = false;
@@ -398,19 +409,20 @@ export default createReducer(INITIAL_STATE, {
   [Types.MOVE_DETAILS_FECHING_FAILURE]: move_details_feching_failure,
   //
   [Types.MOVE_DETAILS_UPDATE_DATA]: move_details_update_data,
-  [Types.MOVE_DETAILS_UPDATE_DATA_FAILURE]: move_details_update_data_failure,
-  [Types.MOVE_DETAILS_UPDATE_DATA_ERROR]: move_details_update_data_error,
+  [Types.MOVE_DETAILS_UPDATE_FAILURE]: move_details_update_failure,
+  [Types.MOVE_DETAILS_UPDATE_ERROR]: move_details_update_error,
   [Types.SET_CONFIRM_DATA_SUCCESS]: set_confirm_data_success,
   //
   [Types.SET_COST_HOURLY_START_DATA_SUCCESS]: set_cost_hourly_start_data_success,
   [Types.SET_COST_HOURLY_STOP_DATA_SUCCESS]: set_cost_hourly_stop_data_success,
   [Types.SET_COST_HOURLY_BREAK_DATA_SUCCESS]: set_cost_hourly_break_data_success,
+  [Types.SET_COST_HOURLY_TRAVEL_DATA_SUCCESS]: set_cost_hourly_travel_data_success,
   [Types.SET_COST_HOURLY_MINIMUM_TOTAL_TIME_DATA_SUCCESS]: set_cost_hourly_minimum_total_time_data_success,
   [Types.SET_MOVE_HOURLY_RATE_SUCCESS]: set_move_hourly_rate_success,
   [Types.SET_ESTIMATION_TIME_DATA_SUCCESS]: set_estimation_time_data_success,
   //
   [Types.SET_PACKING_AMOUNT_DATA_SUCCESS]: set_packing_amount_data_success,
-  [Types.SET_OTHER_COST_AMOUNT_DTA_SUCCESS]: set_other_cost_amount_data_success,
+  [Types.SET_OTHER_COST_AMOUNT_DATA_SUCCESS]: set_other_cost_amount_data_success,
   [Types.SET_SURCHARGE_COST_AMOUNT_DATA_SUCCESS]: set_surcharge_cost_amount_data_success,
   [Types.SET_TIP_AMOUNT_DATA_SUCCESS]: set_tip_amount_data_success,
   [Types.SET_SETTLEMENT_AMOUNT_DATA_SUCCESS]: set_settlement_amount_data_success,
@@ -445,15 +457,4 @@ export default createReducer(INITIAL_STATE, {
   [Types.MOVE_COST_TYPE_SUCCESS]: move_cost_type_success,
   [Types.SET_PAYMENT_TYPE_DATA_SUCCESS]: set_payment_type_data_success,
   [Types.GET_PAYMENT_STATE_DATA_SUCCESS]: get_payment_state_data_success
-
-  // [Types.MOVE_DETAILS_REQUEST]: move_details_update_request,
-
-  // [Types.SET_PAYMENT_AMOUNT_DATA_SUCCESS]: set_payment_amount_data_success,
-  // //
-
-  // [Types.SET_HOURLY_TRAVEL_DATA_SUCCESS]: set_cost_hourly_travel_data_success,
-
-  // // [Types.SET_DEPOSIT_SUCCESS]: set_deposit_success,
-
-  // [Types.SET_SEND_INVOICE_STAGE_DATA_SUCCESS]: set_send_invoice_stage_data_success,
 });

@@ -120,15 +120,20 @@ export const companyValidation = async company => {
   }
 
   // try {
-  //   const loginRespone = await fetch(`${API_OOMOVERS_URL}login`, {
-  //     method: "POST",
-  //     headers: getHeaders(undefined, API_OOMOVERS_KEY),
-  //     body: JSON.stringify(data)
-  //   });
-  //   const loginResponseJson = await loginRespone.json();
+  //   const companyResponse = await fetch(
+  //     `${API_OOMOVERS_URL}get_api_keys?account_subdomain=${company}`,
+  //     {
+  //       method: "POST",
+  //       headers: getHeaders(undefined, undefined)
+  //     }
+  //   );
 
-  //   return testResult(loginResponseJson);
+  //   console.log(companyResponse);
+  //   // const companyResponseJson = await companyRespone.json();
+
+  //   // return testResult(companyResponseJson);
   // } catch (err) {
+  //   console.log(err);
   //   // return invalid company if fails
   //   // console.log(err);
   // }

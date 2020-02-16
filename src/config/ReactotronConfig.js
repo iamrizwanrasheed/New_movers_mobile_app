@@ -4,7 +4,11 @@ import reactotronReduxSaga from "reactotron-redux-saga";
 
 // eslint-disable-next-line no-undef
 if (__DEV__) {
-  const tron = Reactotron.configure({ host: "192.168.43.129" }) // change for your ip
+  const tron = Reactotron.configure({ host: "0.0.0.0" }) // change for your ip
+    .setAsyncStorageHandler(AsyncStorage)
+    .configure({
+      name: "Bookamovers"
+    })
     .useReactNative()
     .use(reactotronRedux())
     .use(reactotronReduxSaga)
