@@ -28,22 +28,12 @@ function LoginScreen({
 
   let passwordRef = useRef();
 
-  async function onChangeEmail(text) {
-    try {
-      await AsyncStorage.setItem("current_email", text);
-      setEmail(text);
-    } catch (err) {
-      //
-    }
+  function onChangeEmail(text) {
+    setEmail(text);
   }
 
-  async function onChangePassword(text) {
-    try {
-      await AsyncStorage.setItem("current_password", text);
-      setPassword(text);
-    } catch (err) {
-      //
-    }
+  function onChangePassword(text) {
+    setPassword(text);
   }
 
   async function getCredentials() {
@@ -59,6 +49,8 @@ function LoginScreen({
   }, []);
 
   async function signInApp() {
+    await AsyncStorage.setItem("current_email", email);
+    await AsyncStorage.setItem("current_password", password);
     try {
       const company = await AsyncStorage.getItem("company");
 
@@ -67,7 +59,7 @@ function LoginScreen({
         password
       };
 
-      dispatch(loginActions.login_request(credentials, company, navigate));
+      dispatch(loginActions.login_request({ credentials, company, navigate }));
 
       // signIn(credentials, company, navigate);
     } catch (err) {
