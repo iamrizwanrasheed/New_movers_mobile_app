@@ -9,7 +9,7 @@ function* movesAction() {
   const token = yield call(AsyncStorage.getItem, "access_token");
   const company = yield call(AsyncStorage.getItem, "company");
   try {
-    const response = yield call(moves, (token, company));
+    const response = yield call(moves, token, company);
     if (response.status === "ok") {
       const firstTodayIndex = response.move_records.findIndex(
         getFirstTodayIndex

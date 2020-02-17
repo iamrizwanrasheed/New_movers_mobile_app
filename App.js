@@ -3,10 +3,10 @@ import { Provider } from "react-redux";
 import * as Expo from "expo";
 import * as Font from "expo-font";
 import "react-native-gesture-handler";
-import "./src/config/ReactotronConfig";
+// import "./src/config/ReactotronConfig";
 
-// import store from "./src/store/store";
-import store from "./src/store/store.saga";
+import store from "./src/store/store";
+// import store from "./src/store/store.saga";
 import AppNavigator from "./src/nav/AppNavigator";
 
 export default class App extends Component {

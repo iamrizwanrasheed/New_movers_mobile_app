@@ -32,7 +32,7 @@ export default class SideBar extends React.Component {
     const { navigation } = this.props;
     try {
       AsyncStorage.clear();
-      navigation.navigate("Login");
+      navigation.navigate("LoginCompany");
     } catch (err) {
       console.log(err);
     }

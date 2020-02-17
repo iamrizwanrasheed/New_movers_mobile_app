@@ -14,8 +14,8 @@ import {
 
 import { getFormattedDate } from "../utils/helperFunction";
 
-import MovesContainer from "../containers/Moves/MovesContainer";
-import PastMovesContainer from "../containers/Moves/PastMovesContainer";
+import MovesContainer from "../containers/Moves/MovesContainerSaga";
+import PastMovesContainer from "../containers/Moves/PastMovesContainerSaga";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
 import StatementContainer from "../containers/Statement/StatementContainer";
 import ChatContainer from "../containers/Moves/ChatContainer";
