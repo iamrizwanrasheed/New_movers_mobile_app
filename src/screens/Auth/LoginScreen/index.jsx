@@ -6,11 +6,10 @@ import {
   AsyncStorage,
   KeyboardAvoidingView
 } from "react-native";
-
 import { Content, Form, Item, Input, Button, Text } from "native-base";
-import styles from "./stylesNative";
 
 const LogoImage = require("../../../images/logo.png");
+import styles from "./stylesNative";
 
 function LoginScreen({
   login: { errorLogin, isFetching },
@@ -22,18 +21,16 @@ function LoginScreen({
 
   let passwordRef = useRef();
 
-  async function onChangeEmail(text) {
+  function onChangeEmail(text) {
     try {
-      await AsyncStorage.setItem("current_email", text);
       setEmail(text);
     } catch (err) {
       //
     }
   }
 
-  async function onChangePassword(text) {
+  function onChangePassword(text) {
     try {
-      await AsyncStorage.setItem("current_password", text);
       setPassword(text);
     } catch (err) {
       //
@@ -53,6 +50,8 @@ function LoginScreen({
   }, []);
 
   async function signInApp() {
+    await AsyncStorage.setItem("current_email", email);
+    await AsyncStorage.setItem("current_password", password);
     try {
       const company = await AsyncStorage.getItem("company");
 

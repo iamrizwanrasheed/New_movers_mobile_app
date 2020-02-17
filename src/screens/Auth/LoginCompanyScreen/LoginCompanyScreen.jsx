@@ -1,0 +1,78 @@
+import React, { useEffect, useState } from "react";
+import { Image, AsyncStorage, KeyboardAvoidingView } from "react-native";
+import { useSelector } from "react-redux";
+
+import { Content, Form, Item, Input, Button, Text } from "native-base";
+import styles from "./stylesNative";
+
+const LogoIcon = require("../../../images/logo.png");
+
+function LoginCompanyScreen({ navigation, validationCompany }) {
+  const {
+    company: { errorCompany }
+  } = useSelector(state => state);
+
+  const [state_company, set_state_company] = useState("");
+
+  async function loadCompany() {
+    // this.props.error = null;
+    const companyStorage = await AsyncStorage.getItem("company");
+    set_state_company(companyStorage);
+  }
+
+  useEffect(() => {
+    loadCompany();
+  }, []);
+
+  function onChangeTextCompany(text) {
+    set_state_company(text);
+  }
+
+  async function gotToNextStep() {
+    const { navigate } = navigation;
+    // here validation if company exist
+
+    try {
+      await AsyncStorage.setItem("company", state_company);
+      validationCompany(state_company, navigate);
+    } catch (err) {
+      // console.log(err);
+    }
+  }
+
+  return (
+    <KeyboardAvoidingView behavior="padding" style={styles.container}>
+      <Content contentContainerStyle={styles.container}>
+        <Image style={styles.image} source={LogoIcon} />
+        <Form style={styles.form}>
+          <Item style={styles.formItem}>
+            <Input
+              placeholder="Company Name"
+              style={styles.textInput}
+              onChangeText={text => onChangeTextCompany(text)}
+              value={company_state}
+              placeholderTextColor="gray"
+            />
+          </Item>
+          <Item style={styles.textErrorContent}>
+            {errorCompany && errorCompany.message && (
+              <Text style={styles.textError}>{errorCompany.message}</Text>
+            )}
+          </Item>
+
+          <Button onPress={gotToNextStep} style={styles.goButton}>
+            <Text uppercase={false} style={styles.goButtonText}>
+              Next
+            </Text>
+          </Button>
+        </Form>
+      </Content>
+    </KeyboardAvoidingView>
+  );
+}
+
+LoginCompanyScreen.navigationOptions = () => ({
+  headerShown: false
+});
+
+export default LoginCompanyScreen;

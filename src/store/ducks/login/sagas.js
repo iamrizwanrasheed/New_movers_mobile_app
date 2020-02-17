@@ -3,24 +3,6 @@ import { AsyncStorage } from "react-native";
 import { login } from "../../../api";
 import { Creators as loginActions, Types } from "./index";
 
-// function* get_blogs() {
-//   try {
-//     let response = yield call(api_blog, {
-//       method: 'get',
-//       url: '/blog/wp-json/wp/v2/posts',
-//     });
-
-//     yield put(
-//       blogsActions.blogs_success({
-//         blogs: response.data,
-//       })
-//     );
-//   } catch (err) {
-//     yield put(blogsActions.blogs_error(true));
-//     // console.log(err);
-//   }
-// }
-
 function* loginAction({ data: { credentials, company, navigate } }) {
   try {
     const response = yield login(credentials, company);
@@ -28,11 +10,19 @@ function* loginAction({ data: { credentials, company, navigate } }) {
     if (response.status === "ok") {
       yield put(loginActions.login_success());
       try {
-        yield AsyncStorage.setItem("access_token", response.token);
-        yield AsyncStorage.setItem("company", company);
-        yield AsyncStorage.setItem("current_email", credentials.email);
-        yield AsyncStorage.setItem("current_password", credentials.password);
-        yield AsyncStorage.setItem("current_username", response.user.name);
+        yield call(AsyncStorage.setItem, "access_token", response.token);
+        yield call(AsyncStorage.setItem, "company", company);
+        yield call(AsyncStorage.setItem, "current_email", credentials.email);
+        yield call(
+          AsyncStorage.setItem,
+          "current_password",
+          credentials.password
+        );
+        yield call(
+          AsyncStorage.setItem,
+          "current_username",
+          response.user.name
+        );
         navigate("Moves");
       } catch (e) {
         console.error(e);

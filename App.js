@@ -5,7 +5,10 @@ import * as Font from "expo-font";
 import "react-native-gesture-handler";
 
 import store from "./src/store/store";
+// import store from "./src/store/store.saga";
 import AppNavigator from "./src/nav/AppNavigator";
+
+// import "./src/config/ReactotronConfig";
 
 export default class App extends Component {
   constructor() {

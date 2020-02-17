@@ -26,8 +26,10 @@ import SideBar from "../components/SideBar/SideBar";
 /**
  * auth import
  */
-import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
-import LoginContainer from "../containers/Auth/LoginContainer";
+// import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
+// import LoginContainer from "../containers/Auth/LoginContainer";
+import LoginCompanyContainer from "../screens/Auth/LoginCompanyScreen/forSaga";
+import LoginContainer from "../screens/Auth/LoginScreen/forSaga";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
 import {
@@ -74,8 +76,8 @@ const PastMovesStack = createStackNavigator(
 
 let MovesStack = createMaterialTopTabNavigator(
   {
-    UpcomingMovesStack: { screen: UpcomingMovesStack },
-    PastMovesStack: {
+    Moves: { screen: UpcomingMovesStack },
+    PastMoves: {
       screen: PastMovesStack
     }
   },
@@ -208,12 +210,6 @@ const AppNavigator = createStackNavigator(
     Home: {
       screen: TabNavigator
     },
-    // test: {
-    //   screen: MovesStack
-    // },
-    // test2: {
-    //   screen: MovesStack
-    // },
     MoveDetail: { screen: MoveDetailContainer }
   },
   {

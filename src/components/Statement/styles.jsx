@@ -27,4 +27,28 @@ const HeaderText = styled.Text`
   overflow: hidden;
 `;
 
-export { DataContainer, DataSubContainer, DataTopView, HeaderText };
+const ButtonData = styled.TouchableOpacity`
+  padding-left: 25px;
+  height: 40px;
+  width: 130px;
+  font-size: 16px;
+  border-radius: 4px;
+  border-width: 1px;
+  background-color: #fff;
+  border-color: #ccc;
+`;
+
+const TextBtnDate = styled.Text`
+  font-size: 15px;
+  left: 10px;
+  top: 10px;
+`;
+
+export {
+  DataContainer,
+  DataSubContainer,
+  DataTopView,
+  HeaderText,
+  ButtonData,
+  TextBtnDate
+};
