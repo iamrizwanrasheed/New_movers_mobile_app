@@ -27,6 +27,7 @@ const routes = [
     iconType: "Ionicons"
   }
 ];
+
 export default class SideBar extends React.Component {
   logout() {
     const { navigation } = this.props;
