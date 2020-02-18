@@ -312,7 +312,7 @@ const LoginStack = createStackNavigator(
 const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: AppNavigator },
-    Login: { screen: LoginStack }
+    LoginStack: { screen: LoginStack }
   },
   {
     contentComponent: props => <SideBar {...props} />
