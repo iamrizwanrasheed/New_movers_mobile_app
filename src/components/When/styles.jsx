@@ -45,7 +45,7 @@ const LocationTitleText = styled.Text`
   font-weight: bold;
 `;
 
-const LocationInput = styled.TextInput`
+const LocationInput = styled.Text`
   flex: 1;
   text-align: center;
   margin-left: 8px;
