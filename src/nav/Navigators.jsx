@@ -72,7 +72,7 @@ const PastMovesStack = createStackNavigator(
   }
 );
 
-let MovesStack = createMaterialTopTabNavigator(
+const MovesStack = createMaterialTopTabNavigator(
   {
     Moves: { screen: UpcomingMovesStack },
     PastMoves: {
@@ -310,7 +310,7 @@ const LoginStack = createStackNavigator(
 const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: AppNavigator },
-    Login: { screen: LoginStack }
+    LoginStack: { screen: LoginStack }
   },
   {
     contentComponent: props => <SideBar {...props} />
