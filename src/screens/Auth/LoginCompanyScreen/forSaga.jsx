@@ -35,7 +35,7 @@ function LoginCompanyScreen({ navigation: { navigate } }) {
 
     try {
       await AsyncStorage.setItem("company", company);
-      dispatch(companyActions.company_request(company, navigate));
+      dispatch(companyActions.company_request({ company, navigate }));
     } catch (err) {
       // console.log(err);
     }

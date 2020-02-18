@@ -10,13 +10,13 @@ function* companyAction({ data: { company, navigate } }) {
 
     if (response) {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-      yield put(companyActions.company_sucess(customUrl));
+      yield put(companyActions.company_success(customUrl));
       try {
         navigate("Login", {
           company
         });
       } catch (e) {
-        console.error(e);
+        // console.error(e);
       }
     } else {
       yield put(companyActions.company_error(response.error));

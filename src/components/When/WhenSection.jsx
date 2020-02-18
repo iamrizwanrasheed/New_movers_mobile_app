@@ -43,24 +43,18 @@ export default class WhenSection extends React.Component {
             </Values>
           </ContentValuesWhenSection>
         ) : null}
-
         {when && when.details && when.details.time_range ? (
           <ContentValuesWhenSection>
             <Label>Range</Label>
             <Values>{when.details.time_range}</Values>
           </ContentValuesWhenSection>
         ) : null}
-
         {when && when.note ? (
           <ContentValuesWhenSection>
             <Label>Notes</Label>
             <Values>{when.note}</Values>
           </ContentValuesWhenSection>
         ) : null}
-
-        {/*
-        
-        this will be commented until the backend returns the data
 
         <LocationContent>
           <LocationTitleContent>
@@ -69,20 +63,36 @@ export default class WhenSection extends React.Component {
           </LocationTitleContent>
         </LocationContent>
 
-        <ContentValuesWhenSection>
-          <Label>Vacancy Time</Label>
-          <LocationInput editable={false}>23:49</LocationInput>
-        </ContentValuesWhenSection>
+        {when && when.start_location && when.start_location.vacancy_time && (
+          <ContentValuesWhenSection>
+            <Label>Vacancy Time</Label>
+            <LocationInput editable={false}>
+              {when.start_location.vacancy_time}
+            </LocationInput>
+          </ContentValuesWhenSection>
+        )}
 
-        <ContentValuesWhenSection>
-          <Label>Elevator Booking Start</Label>
-          <LocationInput editable={false}>11:49</LocationInput>
-        </ContentValuesWhenSection>
+        {when &&
+          when.start_location &&
+          when.start_location.vacancy_elevator_start && (
+            <ContentValuesWhenSection>
+              <Label>Elevator Booking Start</Label>
+              <LocationInput editable={false}>
+                {when.start_location.vacancy_elevator_start}
+              </LocationInput>
+            </ContentValuesWhenSection>
+          )}
 
-        <ContentValuesWhenSection>
-          <Label>Elevator Booking Stop</Label>
-          <LocationInput editable={false}>22:49</LocationInput>
-        </ContentValuesWhenSection>
+        {when &&
+          when.start_location &&
+          when.start_location.vacancy_elevator_stop && (
+            <ContentValuesWhenSection>
+              <Label>Elevator Booking Stop</Label>
+              <LocationInput editable={false}>
+                {when.start_location.vacancy_elevator_stop}
+              </LocationInput>
+            </ContentValuesWhenSection>
+          )}
 
         <LocationContent>
           <LocationTitleContent>
@@ -91,20 +101,36 @@ export default class WhenSection extends React.Component {
           </LocationTitleContent>
         </LocationContent>
 
-        <ContentValuesWhenSection>
-          <Label>Possession Time</Label>
-          <LocationInput editable={false}>15:49</LocationInput>
-        </ContentValuesWhenSection>
+        {when && when.stop_location && when.stop_location.possession_time && (
+          <ContentValuesWhenSection>
+            <Label>Possession Time</Label>
+            <LocationInput editable={false}>
+              {when.stop_location.possession_time}
+            </LocationInput>
+          </ContentValuesWhenSection>
+        )}
 
-        <ContentValuesWhenSection>
-          <Label>Elevator Booking Start</Label>
-          <LocationInput editable={false}>21:49</LocationInput>
-        </ContentValuesWhenSection>
+        {when &&
+          when.stop_location &&
+          when.stop_location.possession_elevator_start && (
+            <ContentValuesWhenSection>
+              <Label>Elevator Booking Start</Label>
+              <LocationInput editable={false}>
+                {when.stop_location.possession_elevator_start}
+              </LocationInput>
+            </ContentValuesWhenSection>
+          )}
 
-        <ContentValuesWhenSection>
-          <Label>Elevator Booking Stop</Label>
-          <LocationInput editable={false}>15:49</LocationInput>
-        </ContentValuesWhenSection> */}
+        {when &&
+          when.stop_location &&
+          when.stop_location.possession_elevator_stop && (
+            <ContentValuesWhenSection>
+              <Label>Elevator Booking Stop</Label>
+              <LocationInput editable={false}>
+                {when.stop_location.possession_elevator_stop}
+              </LocationInput>
+            </ContentValuesWhenSection>
+          )}
       </ContainerWhenSection>
     );
   }

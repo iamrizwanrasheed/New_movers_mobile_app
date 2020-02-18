@@ -8,12 +8,15 @@ import { Creators as pastMovesActions, Types } from "./index";
 function* pastMovesAction() {
   const token = yield call(AsyncStorage.getItem, "access_token");
   const company = yield call(AsyncStorage.getItem, "company");
+
   try {
-    const response = yield call(pastMoves, (token, company));
+    const response = yield call(pastMoves, token, company);
+
     if (response.status === "ok") {
       const firstTodayIndex = response.move_records.findIndex(
         getFirstTodayIndex
       );
+
       yield put(
         pastMovesActions.past_moves_success({
           data: response.move_records,
