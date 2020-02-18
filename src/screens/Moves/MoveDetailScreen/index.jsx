@@ -4494,7 +4494,7 @@ MoveDetailScreen.navigationOptions = ({ navigation }) => ({
   headerLeft: () => {
     return (
       <View>
-        <Button transparent onPress={() => navigation.goBack()}>
+        <Button transparent onPress={() => navigation.navigate("Moves")}>
           <Text style={{ color: "white", fontSize: 20 }}>
             <Ionicons name="ios-arrow-round-back" size={30} color="#fff" />
           </Text>
