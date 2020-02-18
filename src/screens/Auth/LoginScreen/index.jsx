@@ -73,6 +73,10 @@ function LoginScreen({
         <Form style={styles.form}>
           <Item style={styles.formItem}>
             <Input
+              caretHidden={true}
+              autoCapitalize='none'
+              autoCorrect={false}
+              autoCompleteType='email'
               placeholder="Email"
               style={styles.textInput}
               keyboardType="email-address"

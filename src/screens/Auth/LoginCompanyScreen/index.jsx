@@ -60,6 +60,7 @@ export default class LoginCompanyScreen extends React.Component {
             <Item style={styles.formItem}>
               <Input
                 placeholder="Company Name"
+                autoCapitalize='none'
                 style={styles.textInput}
                 onChangeText={text => this.onChangeTextCompany(text)}
                 value={company}
