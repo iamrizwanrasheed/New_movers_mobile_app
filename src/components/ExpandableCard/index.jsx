@@ -93,7 +93,6 @@ function ExpandableCard({ title, icon, info, move, children }) {
               </View>
             </CardItem>
           </TouchableOpacity>
-          {console.log(children)}
 
           {/* Card Body */}
           <CardItem style={styles.body} onLayout={_setMax_height}>

@@ -40,12 +40,12 @@ const LocationTitleContent = styled.View`
 
 const LocationTitleText = styled.Text`
   margin-left: 8px;
-  font-size: 14px;
+  font-size: 16px;
   color: rgba(0, 0, 0, 0.5);
   font-weight: bold;
 `;
 
-const LocationInput = styled.Text`
+const LocationInput = styled.TextInput`
   flex: 1;
   text-align: center;
   margin-left: 8px;
@@ -54,6 +54,7 @@ const LocationInput = styled.Text`
   border-width: 0.5px;
   border-color: gray;
   border-radius: 5px;
+  height: 48px;
 `;
 
 export {

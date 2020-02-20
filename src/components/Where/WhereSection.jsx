@@ -13,7 +13,7 @@ import {
   ContentLoadingData,
   LoadingDataTouchableOpacity,
   TextLoadingData,
-  ButtonBlue
+  TextForButtonBlue
 } from "./styles";
 import styles from "./stylesNatives";
 
@@ -157,7 +157,7 @@ export default class WhereSection extends React.Component {
                 <LoadingDataTouchableOpacity
                   onPress={() => this.toggleModalLocation(index)}
                 >
-                  <ButtonBlue>Loading Details</ButtonBlue>
+                  <TextForButtonBlue>Loading Details</TextForButtonBlue>
                 </LoadingDataTouchableOpacity>
 
                 <Modal isVisible={indexOpen === index && modalLocation}>
@@ -195,7 +195,7 @@ export default class WhereSection extends React.Component {
                 <LoadingDataTouchableOpacity
                   onPress={() => this.toggleModalLocationTo(index)}
                 >
-                  <ButtonBlue>Loading Details</ButtonBlue>
+                  <TextForButtonBlue>Loading Details</TextForButtonBlue>
                 </LoadingDataTouchableOpacity>
 
                 <Modal isVisible={indexOpenTo === index && modalLocationTo}>
@@ -208,11 +208,19 @@ export default class WhereSection extends React.Component {
             </View>
           ))}
 
+        {/* Note */}
+
         {where && where.location_notes ? (
-          <ContentValuesWhereLocation>
-            <Text style={styles.label}>Notes</Text>
-            <Text style={styles.text}>{where.location_notes}</Text>
-          </ContentValuesWhereLocation>
+          <>
+            <Text style={{ ...styles.textBold, marginTop: 5, fontSize: 16 }}>
+              Note
+            </Text>
+            <ContentValuesWhereLocation>
+              <Text style={{ color: "gray", fontSize: 14 }}>
+                {where.location_notes}
+              </Text>
+            </ContentValuesWhereLocation>
+          </>
         ) : null}
 
         {/* Google maps */}
@@ -239,18 +247,6 @@ export default class WhereSection extends React.Component {
           >
             <TextAddress uppercase={false}>Address 2</TextAddress>
           </Button>
-          {/* <Button
-            style={{
-              width: 95,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 100,
-              backgroundColor: "#4285f4"
-            }}
-            onPress={this.openMaps.bind(this, "from_to")}
-          >
-            <Text style={{ fontSize: 8 }}>Trip</Text>
-          </Button> */}
         </View>
       </ContainerWhereSection>
     );

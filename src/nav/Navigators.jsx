@@ -90,15 +90,6 @@ const MovesStack = createMaterialTopTabNavigator(
         backgroundColor: "#4285f4"
       }
     }
-    // defaultNavigationOptions: ({ navigation }) => ({
-    //   headerShown: false
-    // console.log("1");
-    // return {
-    //   headerShown: navigation.state.index === 1 ? false : true
-    //   // console.log(navigation.state.routes[0].routes[0].index);
-    //   // console.log(navigation.state.routes[0].routes[1].index);
-    // };
-    // })
   }
 );
 

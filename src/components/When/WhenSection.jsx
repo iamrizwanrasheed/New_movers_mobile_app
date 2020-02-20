@@ -68,9 +68,10 @@ export default class WhenSection extends React.Component {
         {when && when.start_location && when.start_location.vacancy_time ? (
           <ContentValuesWhenSection>
             <Label>Vacancy Time</Label>
-            <LocationInput editable={false}>
-              {when.start_location.vacancy_time}
-            </LocationInput>
+            <LocationInput
+              editable={false}
+              value={when.start_location.vacancy_time}
+            />
           </ContentValuesWhenSection>
         ) : null}
 
@@ -79,9 +80,10 @@ export default class WhenSection extends React.Component {
         when.start_location.vacancy_elevator_start ? (
           <ContentValuesWhenSection>
             <Label>Elevator Booking Start</Label>
-            <LocationInput editable={false}>
-              {when.start_location.vacancy_elevator_start}
-            </LocationInput>
+            <LocationInput
+              editable={false}
+              value={when.start_location.vacancy_elevator_start}
+            />
           </ContentValuesWhenSection>
         ) : null}
 
@@ -90,9 +92,10 @@ export default class WhenSection extends React.Component {
         when.start_location.vacancy_elevator_stop ? (
           <ContentValuesWhenSection>
             <Label>Elevator Booking Stop</Label>
-            <LocationInput editable={false}>
-              {when.start_location.vacancy_elevator_stop}
-            </LocationInput>
+            <LocationInput
+              editable={false}
+              value={when.start_location.vacancy_elevator_stop}
+            />
           </ContentValuesWhenSection>
         ) : null}
 
@@ -106,9 +109,10 @@ export default class WhenSection extends React.Component {
         {when && when.stop_location && when.stop_location.possession_time ? (
           <ContentValuesWhenSection>
             <Label>Possession Time</Label>
-            <LocationInput editable={false}>
-              {when.stop_location.possession_time}
-            </LocationInput>
+            <LocationInput
+              editable={false}
+              value={when.stop_location.possession_time}
+            />
           </ContentValuesWhenSection>
         ) : null}
 
@@ -117,9 +121,10 @@ export default class WhenSection extends React.Component {
         when.stop_location.possession_elevator_start ? (
           <ContentValuesWhenSection>
             <Label>Elevator Booking Start</Label>
-            <LocationInput editable={false}>
-              {when.stop_location.possession_elevator_start}
-            </LocationInput>
+            <LocationInput
+              editable={false}
+              value={when.stop_location.possession_elevator_start}
+            />
           </ContentValuesWhenSection>
         ) : null}
 
@@ -128,10 +133,26 @@ export default class WhenSection extends React.Component {
         when.stop_location.possession_elevator_stop ? (
           <ContentValuesWhenSection>
             <Label>Elevator Booking Stop</Label>
-            <LocationInput editable={false}>
-              {when.stop_location.possession_elevator_stop}
-            </LocationInput>
+            <LocationInput
+              editable={false}
+              value={when.stop_location.possession_elevator_stop}
+            />
           </ContentValuesWhenSection>
+        ) : null}
+
+        {when && when.note ? (
+          <>
+            <LocationContent>
+              <LocationTitleContent>
+                <FontAwesome5 name="clipboard" color="gray" size={16} />
+                <LocationTitleText>Note</LocationTitleText>
+              </LocationTitleContent>
+            </LocationContent>
+
+            <ContentValuesWhenSection>
+              <Label>{when.note}</Label>
+            </ContentValuesWhenSection>
+          </>
         ) : null}
       </ContainerWhenSection>
     );
