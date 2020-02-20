@@ -208,10 +208,7 @@ class MoveCost extends React.Component {
           </View>
 
           <View style={{ flex: 1 }}>
-            <Text style={styles.label}>
-              WORK TIME
-              {"       "}{" "}
-            </Text>
+            <Text style={styles.label}>WORK TIME</Text>
             <Text style={styles.total}>
               {money.move_cost.hours &&
               money.move_cost.hours !== 0 &&
@@ -285,6 +282,7 @@ var styles = StyleSheet.create({
   },
   total: {
     marginTop: 12
+    // fontSize: 16
   },
   title: {
     marginLeft: 5,

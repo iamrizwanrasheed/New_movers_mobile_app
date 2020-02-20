@@ -838,7 +838,7 @@ export default class MoneySection extends React.Component {
         )}
 
         {/* Payment section */}
-        {move && money && money.payment && money.payment != 0 && (
+        {move && money && money.payment && money.payment !== 0 && (
           <Payment money={money} payment={payment} />
         )}
 

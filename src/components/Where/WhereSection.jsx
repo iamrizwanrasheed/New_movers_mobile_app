@@ -57,15 +57,15 @@ export default class WhereSection extends React.Component {
   };
 
   openMaps = type => {
-    console.log(type);
+    // console.log(type);
     const { where } = this.state;
-    let srcNo;
+    // let srcNo;
     // let srcProvince;
-    let srcStreetNumber;
-    let srcCity;
-    let destNo;
-    let destStreetNumber;
-    let destCity;
+    // let srcStreetNumber;
+    // let srcCity;
+    // let destNo;
+    // let destStreetNumber;
+    // let destCity;
     // let destProvince;
 
     switch (type) {
@@ -258,14 +258,14 @@ export default class WhereSection extends React.Component {
             <TextAddress uppercase={false}>Address 1</TextAddress>
           </Button>
           {/* <TouchableOpacity > */}
+          {/* </TouchableOpacity> */}
           <Button
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "stop")}
-            disabled={false} //!permissions.can_view_name_street_no
+            disabled={!permissions.can_view_name_street_no}
           >
             <TextAddress uppercase={false}>Address 2</TextAddress>
           </Button>
-          {/* </TouchableOpacity> */}
         </View>
       </ContainerWhereSection>
     );
