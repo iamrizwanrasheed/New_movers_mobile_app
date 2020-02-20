@@ -54,7 +54,7 @@ const LocationInput = styled.TextInput`
   border-width: 0.5px;
   border-color: gray;
   border-radius: 5px;
-  height: 48px;
+  height: 40px;
 `;
 
 export {

@@ -56,7 +56,7 @@ const ValueBuildAndFloor = styled.TextInput`
   border-color: gray;
   border-radius: 5px;
   border-width: 0.5px;
-  height: 45px;
+  height: 40px;
 `;
 
 const ContentParking = styled.View`
@@ -73,7 +73,7 @@ const ValueParking = styled.TextInput`
   border-color: gray;
   border-radius: 5px;
   border-width: 0.5px;
-  height: 45px;
+  height: 40px;
 `;
 
 const ContentTruck = styled.View`
@@ -100,7 +100,7 @@ const ValueTruck = styled.TextInput`
   border-color: gray;
   border-radius: 5px;
   border-width: 0.5px;
-  height: 45px;
+  height: 40px;
 `;
 
 const ContentWheelchair = styled.View`
