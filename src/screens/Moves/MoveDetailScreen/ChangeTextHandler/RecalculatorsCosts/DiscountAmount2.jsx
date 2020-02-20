@@ -1,29 +1,29 @@
 import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDetailHelper";
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
-function DiscountAmount2(data, updateDiscount2Amount) {
+function DiscountAmount2(value, data, updateDiscount2Amount) {
   // let newTotalCost;
   // let totalCostWithTaxes;
   // let newBalanceDue;
-  let timeStart;
-  let timeStop;
-  let timeBreak;
-  let timeDiff;
-  let timeDiffDecimal;
+  // let timeStart;
+  // let timeStop;
+  // let timeBreak;
+  // let timeDiff;
+  // let timeDiffDecimal;
   // let timeDiffFormatted;
-  let allCost;
+  // let allCost;
 
-  value = value.replace("$", "");
-  value = value.replace("%", "");
-  value = value || 0;
+  let valueIn = value.replace("$", "");
+  valueIn = valueIn.replace("%", "");
+  valueIn = valueIn || 0;
 
-  timeStart = data.money.start_time;
-  timeBreak = data.money.move_cost.breaks;
-  timeStop = data.money.stop_time;
-  timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-  timeDiffDecimal = timeDiff.diffInDecimal || 0;
-  timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-  allCost = recalculateAllCosts(
+  const timeStart = data.money.start_time;
+  const timeBreak = data.money.move_cost.breaks;
+  const timeStop = data.money.stop_time;
+  const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+  const timeDiffDecimal = timeDiff.diffInDecimal || 0;
+  // const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
+  const allCost = recalculateAllCosts(
     data.money.move_cost.cost_type,
     timeStop,
     timeBreak,
@@ -38,7 +38,7 @@ function DiscountAmount2(data, updateDiscount2Amount) {
     data.money.discount.discount_type,
 
     data.move.discount2_selected,
-    value,
+    valueIn,
     data.money.discount.discount_type2,
 
     data.move.discount3_selected,
@@ -85,7 +85,7 @@ function DiscountAmount2(data, updateDiscount2Amount) {
   const fieldsToUpdate = [
     {
       fieldId: `discount[${data.money.move_cost.id}][amount2]`,
-      value
+      value: valueIn
     },
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -132,7 +132,7 @@ function DiscountAmount2(data, updateDiscount2Amount) {
   updateDiscount2Amount(
     data.move.id,
     fieldsToUpdate,
-    value,
+    valueIn,
     allCost.newMoveCost,
     allCost.newDiscount1Cost,
     allCost.newDiscount2Cost,

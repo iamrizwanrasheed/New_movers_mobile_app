@@ -1,12 +1,16 @@
 import { calculateTaxes } from "../../../../../utils/screens/Moves/MoveDetailHelper";
-function OtherCostAmount(data, updateOtherCostAmount) {
-  let newTotalCost;
-  let totalCostWithTaxes;
-  let newBalanceDue;
 
-  value = value.replace("$", "");
-  value = value.replace("%", "");
-  value = value || 0;
+function OtherCostAmount(value, data, updateOtherCostAmount) {
+  const totalTip =
+    (data && data.money && data.money.tip && data.money.tip.amount) || 0;
+
+  let newTotalCost;
+  // let totalCostWithTaxes;
+  // let newBalanceDue;
+
+  let valueIn = value.replace("$", "");
+  valueIn = valueIn.replace("%", "");
+  valueIn = valueIn || 0;
   newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -
@@ -15,7 +19,7 @@ function OtherCostAmount(data, updateOtherCostAmount) {
   newTotalCost =
     parseFloat(newTotalCost) -
     parseFloat(data.money.other_cost.other_cost || 0) +
-    parseFloat(value);
+    parseFloat(valueIn);
 
   // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
   const stopLocationListLength = data.where.location_to.length;
@@ -23,7 +27,8 @@ function OtherCostAmount(data, updateOtherCostAmount) {
     stopLocationListLength > 0
       ? data.where.location_to[stopLocationListLength - 1].province
       : "";
-  var { taxCost, pstTax, hstTax } = calculateTaxes(
+
+  const { taxCost, pstTax, hstTax } = calculateTaxes(
     data.move.pst_checked,
     data.move.gst_hst_checked,
     data.province_taxes,
@@ -32,8 +37,8 @@ function OtherCostAmount(data, updateOtherCostAmount) {
     newTotalCost - totalTip
   );
 
-  totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
-  newBalanceDue =
+  const totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
+  const newBalanceDue =
     parseFloat(data.move.balance_due) -
     parseFloat(data.move.total_cost) +
     parseFloat(totalCostWithTaxes);
@@ -53,7 +58,7 @@ function OtherCostAmount(data, updateOtherCostAmount) {
     },
     {
       fieldId: `other_cost[${data.money.move_cost.id}][other_cost]`,
-      value
+      value: valueIn
     },
     {
       fieldId: `move_record[total_cost]`,
@@ -76,7 +81,7 @@ function OtherCostAmount(data, updateOtherCostAmount) {
   updateOtherCostAmount(
     data.move.id,
     fieldsToUpdate,
-    value,
+    valueIn,
     totalCostWithTaxes,
     newBalanceDue,
     pstTax,

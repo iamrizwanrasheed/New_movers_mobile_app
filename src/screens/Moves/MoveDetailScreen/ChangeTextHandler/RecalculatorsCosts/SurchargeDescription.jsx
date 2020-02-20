@@ -1,4 +1,4 @@
-function SurchargeDescription(data, updateCharges) {
+function SurchargeDescription(value, data, updateCharges) {
   const fieldsToUpdate = [
     {
       fieldId: `surcharge[${data.money.move_cost.id}][description]`,

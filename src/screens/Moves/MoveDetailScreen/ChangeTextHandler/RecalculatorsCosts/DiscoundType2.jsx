@@ -1,25 +1,25 @@
 import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDetailHelper";
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
-function DiscoundType2(data, updateDiscount2Type) {
+function DiscoundType2(value, data, updateDiscount2Type) {
   // let newTotalCost;
   // let totalCostWithTaxes;
   // let newBalanceDue;
-  let timeStart;
-  let timeStop;
-  let timeBreak;
-  let timeDiff;
-  let timeDiffDecimal;
+  // let timeStart;
+  // let timeStop;
+  // let timeBreak;
+  // let timeDiff;
+  // let timeDiffDecimal;
   // let timeDiffFormatted;
-  let allCost;
+  // let allCost;
 
-  timeStart = data.money.start_time;
-  timeBreak = data.money.move_cost.breaks;
-  timeStop = data.money.stop_time;
-  timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-  timeDiffDecimal = timeDiff.diffInDecimal || 0;
-  timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-  allCost = recalculateAllCosts(
+  const timeStart = data.money.start_time;
+  const timeBreak = data.money.move_cost.breaks;
+  const timeStop = data.money.stop_time;
+  const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+  const timeDiffDecimal = timeDiff.diffInDecimal || 0;
+  // const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
+  const allCost = recalculateAllCosts(
     data.money.move_cost.cost_type,
     timeStop,
     timeBreak,

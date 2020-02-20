@@ -1,29 +1,29 @@
 import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDetailHelper";
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
-function MoveHourlyRate(data, updateMoveHourlyRate) {
+function MoveHourlyRate(value, data, updateMoveHourlyRate) {
   // let newTotalCost;
   // let totalCostWithTaxes;
   // let newBalanceDue;
-  let timeStart;
-  let timeStop;
-  let timeBreak;
-  let timeDiff;
-  let timeDiffDecimal;
-  let timeDiffFormatted;
-  let allCost;
+  // let timeStart;
+  // let timeStop;
+  // let timeBreak;
+  // let timeDiff;
+  // let timeDiffDecimal;
+  // let timeDiffFormatted;
+  // let allCost;
 
-  value = value.replace("$", "");
-  value = value || 0;
+  let valueIn = value.replace("$", "");
+  valueIn = valueIn || 0;
 
-  timeStart = data.money.start_time;
-  timeBreak = data.money.move_cost.breaks;
-  timeStop = data.money.stop_time;
-  timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-  timeDiffDecimal = timeDiff.diffInDecimal || 0;
-  timeDiffFormatted = timeDiff.diffFormatted || "00:00";
+  const timeStart = data.money.start_time;
+  const timeBreak = data.money.move_cost.breaks;
+  const timeStop = data.money.stop_time;
+  const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
+  const timeDiffDecimal = timeDiff.diffInDecimal || 0;
+  const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
-  allCost = recalculateAllCosts(
+  const allCost = recalculateAllCosts(
     data.money.move_cost.cost_type,
     timeStop,
     timeBreak,
@@ -31,7 +31,7 @@ function MoveHourlyRate(data, updateMoveHourlyRate) {
     timeDiffDecimal,
     data.when.details.estimation_time,
     data.money.move_cost.minimum_time,
-    value,
+    valueIn,
 
     data.move.discount_selected,
     data.money.discount.amount,
@@ -85,7 +85,7 @@ function MoveHourlyRate(data, updateMoveHourlyRate) {
   const fieldsToUpdate = [
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][hourly_rate]`,
-      value
+      value: valueIn
     },
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -132,7 +132,7 @@ function MoveHourlyRate(data, updateMoveHourlyRate) {
   updateMoveHourlyRate(
     data.move.id,
     fieldsToUpdate,
-    value,
+    valueIn,
     allCost.newMoveCost,
     allCost.newDiscount1Cost,
     allCost.newDiscount2Cost,

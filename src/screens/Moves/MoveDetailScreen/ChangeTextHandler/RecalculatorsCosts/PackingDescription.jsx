@@ -1,4 +1,4 @@
-function PackingDescription(data, updateCharges) {
+function PackingDescription(value, data, updateCharges) {
   const fieldsToUpdate = [
     {
       fieldId: `packing[${data.money.move_cost.id}][packing_details]`,

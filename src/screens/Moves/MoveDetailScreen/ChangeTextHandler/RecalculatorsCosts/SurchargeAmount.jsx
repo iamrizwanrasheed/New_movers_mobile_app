@@ -1,18 +1,22 @@
 import { calculateTaxes } from "../../../../../utils/screens/Moves/MoveDetailHelper";
 
-function SurchargeAmount(data, updateSurchargeCostAmount) {
-  value = value.replace("$", "");
-  value = value.replace("%", "");
-  value = value || 0;
+function SurchargeAmount(value, data, updateSurchargeCostAmount) {
+  const totalTip =
+    (data && data.money && data.money.tip && data.money.tip.amount) || 0;
 
-  newTotalCost =
+  let valueIn = value.replace("$", "");
+  valueIn = valueIn.replace("%", "");
+  valueIn = valueIn || 0;
+
+  let newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -
     parseFloat(data.move.pst);
+
   newTotalCost =
     parseFloat(newTotalCost) -
     parseFloat(data.money.surcharge.surcharge || 0) +
-    parseFloat(value);
+    parseFloat(valueIn);
 
   // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
   const stopLocationListLength = data.where.location_to.length;
@@ -20,7 +24,8 @@ function SurchargeAmount(data, updateSurchargeCostAmount) {
     stopLocationListLength > 0
       ? data.where.location_to[stopLocationListLength - 1].province
       : "";
-  var { taxCost, pstTax, hstTax } = calculateTaxes(
+
+  const { taxCost, pstTax, hstTax } = calculateTaxes(
     data.move.pst_checked,
     data.move.gst_hst_checked,
     data.province_taxes,
@@ -29,8 +34,8 @@ function SurchargeAmount(data, updateSurchargeCostAmount) {
     newTotalCost - totalTip
   );
 
-  totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
-  newBalanceDue =
+  const totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
+  const newBalanceDue =
     parseFloat(data.move.balance_due) -
     parseFloat(data.move.total_cost) +
     parseFloat(totalCostWithTaxes);
@@ -50,7 +55,7 @@ function SurchargeAmount(data, updateSurchargeCostAmount) {
     },
     {
       fieldId: `surcharge[${data.money.move_cost.id}][surcharge]`,
-      value
+      value: valueIn
     },
     {
       fieldId: `move_record[total_cost]`,
@@ -73,7 +78,7 @@ function SurchargeAmount(data, updateSurchargeCostAmount) {
   updateSurchargeCostAmount(
     data.move.id,
     fieldsToUpdate,
-    value,
+    valueIn,
     totalCostWithTaxes,
     newBalanceDue,
     pstTax,

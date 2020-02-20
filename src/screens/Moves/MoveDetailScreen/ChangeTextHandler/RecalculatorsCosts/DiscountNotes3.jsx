@@ -1,4 +1,4 @@
-function DiscountNotes3(data, updateDiscount3Notes) {
+function DiscountNotes3(value, data, updateDiscount3Notes) {
   const fieldsToUpdate = [
     {
       fieldId: `discount[${data.money.move_cost.id}][notes3]`,

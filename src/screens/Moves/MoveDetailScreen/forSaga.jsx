@@ -2,10 +2,44 @@ import React from "react";
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
-import { getTimeDiff, tConv24 } from "../../../utils/helperFunction";
-import { calculateTaxes } from "../../../utils/screens/Moves/MoveDetailHelper";
-import { getFormattedDate } from "../../../utils/helperFunction";
-import { showAlert, singleAlert } from "../../../utils/helperFunction";
+
+import {
+  // ScrollView,
+  KeyboardAvoidingView,
+  AsyncStorage,
+  RefreshControl
+  // TouchableOpacity
+} from "react-native";
+
+import {
+  Root,
+  Text,
+  View,
+  Fab,
+  Container,
+  Content,
+  // Badge,
+  Button,
+  // Input,
+  // Item,
+  // ListItem,
+  // Left,
+  // Right,
+  Toast,
+  Icon
+} from "native-base";
+
+import {
+  getTimeDiff,
+  tConv24,
+  showAlert,
+  singleAlert,
+  getFormattedDate,
+  round
+} from "../../../utils/helperFunction";
+// import { calculateTaxes } from "../../../utils/screens/Moves/MoveDetailHelper";
+// import { getFormattedDate } from "../../../utils/helperFunction";
+// import { showAlert, singleAlert } from "../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
 import MoneySection from "../../../components/Money/MoneySection";
 import WhoSection from "../../../components/Who/WhoSection";
@@ -16,35 +50,12 @@ import HowSection from "../../../components/How/HowSection";
 // import ExpandableCard from "../../../components/OldExpandableCard";
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
-import { movedetails, pastMoves } from "../../../api";
-import {
-  ScrollView,
-  KeyboardAvoidingView,
-  AsyncStorage,
-  RefreshControl,
-  TouchableOpacity
-} from "react-native";
+import { movedetails } from "../../../api";
 
-import {
-  Root,
-  Text,
-  View,
-  Fab,
-  Container,
-  Content,
-  Badge,
-  Button,
-  Input,
-  Item,
-  ListItem,
-  Left,
-  Right,
-  Toast,
-  Icon
-} from "native-base";
+import onChangeTextHandler from "./ChangeTextHandler";
 
 import styles from "./stylesNative";
-import { round } from "../../../utils/helperFunction";
+// import { round } from "../../../utils/helperFunction";
 // let app = require('../../../app.json');
 
 import RenderBadge from "./Badge";
@@ -1341,7 +1352,7 @@ class MoveDetailScreen extends React.Component {
                     actionName={actionName}
                     isComplete={isComplete}
                     handleActionButton={this.handleActionButton.bind(this)}
-                    onChangeTextHandler={this.onChangeTextHandler.bind(this)}
+                    onChangeTextHandler={onChangeTextHandler}
                     updateCostsSelected={updateCostsSelected}
                   />
                 </ExpandableCard>

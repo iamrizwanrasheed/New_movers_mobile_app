@@ -1,4 +1,4 @@
-function OtherCostDescription(data, updateCharges) {
+function OtherCostDescription(value, data, updateCharges) {
   const fieldsToUpdate = [
     {
       fieldId: `other_cost[${data.money.move_cost.id}][description]`,
