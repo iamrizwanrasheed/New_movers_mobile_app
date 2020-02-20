@@ -13,7 +13,7 @@ import WhatSection from "../../../components/What/WhatSection";
 import WhereSection from "../../../components/Where/WhereSection";
 import WhenSection from "../../../components/When/WhenSection";
 import HowSection from "../../../components/How/HowSection";
-// import ExpandableCard from "../../../components/ExpandableCard";
+// import ExpandableCard from "../../../components/OldExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
 import { movedetails, pastMoves } from "../../../api";
 
