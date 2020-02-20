@@ -61,7 +61,9 @@ const UpcomingMovesStack = createStackNavigator(
 
 const PastMovesStack = createStackNavigator(
   {
-    PastMoves: { screen: PastMovesContainer }
+    PastMoves: {
+      screen: PastMovesContainer
+    }
     // MoveDetail: { screen: MoveDetailContainer }
   },
   {
@@ -75,7 +77,7 @@ const PastMovesStack = createStackNavigator(
 const MovesStack = createMaterialTopTabNavigator(
   {
     Moves: { screen: UpcomingMovesStack },
-    PastMoves: {
+    "Past Moves": {
       screen: PastMovesStack
     }
   },
