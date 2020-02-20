@@ -87,17 +87,6 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
         </ContentValuesTruck>
       </ContentTruck>
 
-      {/* <ContentWheelchair>
-        <LabelWheelchair>WHEELCHAIR ACCESS</LabelWheelchair>
-        <ContentCheckbox>
-          <CheckBox
-            style={{ borderRadius: 5 }}
-            checked={whereLocation.wheelchair_access}
-            color="#4285f4"
-          />
-        </ContentCheckbox>
-      </ContentWheelchair> */}
-
       <ContentTitleModal>
         <TitleLoading style={{ fontSize: 16 }}>
           Building Door To Your Door
@@ -127,17 +116,6 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
           />
         </ContentValuesTruck>
       </ContentTruck>
-
-      {/* <ContentWheelchair>
-        <LabelWheelchair>ELEVATOR</LabelWheelchair>
-        <ContentCheckbox>
-          <CheckBox
-            style={{ borderRadius: 5 }}
-            checked={whereLocation.elevator}
-            color="#4285f4"
-          />
-        </ContentCheckbox>
-      </ContentWheelchair> */}
 
       <ContentButtonModal>
         <LoadingDataTouchableOpacity onPress={() => toggleCloseModal(-1)}>

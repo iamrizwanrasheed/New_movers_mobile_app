@@ -1,7 +1,7 @@
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable react/no-unused-state */
 import React from "react";
-import { Linking } from "react-native";
+import { Linking, TouchableOpacity } from "react-native";
 import { View, Text, Button } from "native-base";
 import Modal from "react-native-modal";
 
@@ -57,6 +57,7 @@ export default class WhereSection extends React.Component {
   };
 
   openMaps = type => {
+    console.log(type);
     const { where } = this.state;
     let srcNo;
     // let srcProvince;
@@ -92,26 +93,42 @@ export default class WhereSection extends React.Component {
       //   }
       //   break;
       case "start":
-        srcNo = where.location_from.length > 0 && where.location_from[0].no;
-        srcStreetNumber =
-          where.location_from.length > 0 && where.location_from[0].street;
-        srcCity = where.location_from.length > 0 && where.location_from[0].city;
-        if (srcStreetNumber && srcCity && srcNo) {
+        if (
+          where.location_from.length > 0 &&
+          where.location_from[0].start_address
+        ) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&destination=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}`
+            `https://www.google.com/maps/dir/?api=1&query=${where.location_from.start_address}`
           );
         }
+
+        // srcNo = where.location_from.length > 0 && where.location_from[0].no;
+        // srcStreetNumber =
+        //   where.location_from.length > 0 && where.location_from[0].street;
+        // srcCity = where.location_from.length > 0 && where.location_from[0].city;
+        // if (srcStreetNumber && srcCity && srcNo) {
+        //   Linking.openURL(
+        //     `https://www.google.com/maps/dir/?api=1&destination=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}`
+        //   );
+        // }
         break;
       case "stop":
-        destNo = where.location_to.length > 0 && where.location_to[0].no;
-        destStreetNumber =
-          where.location_to.length > 0 && where.location_to[0].street;
-        destCity = where.location_to.length > 0 && where.location_to[0].city;
-        if (destStreetNumber && destCity && destNo) {
+        if (where.location_to.length > 0 && where.location_to[0].stop_address) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
+            `https://www.google.com/maps/dir/?api=1&query=${where.location_to.stop_address}`
           );
         }
+        // destNo = where.location_to.length > 0 && where.location_to[0].no;
+
+        // destStreetNumber =
+        //   where.location_to.length > 0 && where.location_to[0].street;
+        // destCity = where.location_to.length > 0 && where.location_to[0].city;
+
+        // if (destStreetNumber && destCity && destNo) {
+        // Linking.openURL(
+        //   `https://www.google.com/maps/dir/?api=1&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
+        // );
+        // }
         break;
       default:
         break;
@@ -240,13 +257,15 @@ export default class WhereSection extends React.Component {
           >
             <TextAddress uppercase={false}>Address 1</TextAddress>
           </Button>
+          {/* <TouchableOpacity > */}
           <Button
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "stop")}
-            disabled={!permissions.can_view_name_street_no}
+            disabled={false} //!permissions.can_view_name_street_no
           >
             <TextAddress uppercase={false}>Address 2</TextAddress>
           </Button>
+          {/* </TouchableOpacity> */}
         </View>
       </ContainerWhereSection>
     );
