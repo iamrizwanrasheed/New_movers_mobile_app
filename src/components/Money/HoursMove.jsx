@@ -4,7 +4,11 @@ import { View, Text } from "native-base";
 
 const HoursMove = ({ data }) => (
   <View style={styles.container}>
-    <Text style={styles.label}>Travel:{data.travel} hr</Text>
+    <Text style={styles.label}>
+      Travel:
+      {data.travel}
+      hr
+    </Text>
   </View>
 );
 

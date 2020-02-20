@@ -30,8 +30,8 @@ import {
 } from "native-base";
 
 import {
-  getTimeDiff,
-  tConv24,
+  // getTimeDiff,
+  // tConv24,
   showAlert,
   singleAlert,
   getFormattedDate,
@@ -40,7 +40,7 @@ import {
 // import { calculateTaxes } from "../../../utils/screens/Moves/MoveDetailHelper";
 // import { getFormattedDate } from "../../../utils/helperFunction";
 // import { showAlert, singleAlert } from "../../../utils/helperFunction";
-import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
+// import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
 import MoneySection from "../../../components/Money/MoneySection";
 import WhoSection from "../../../components/Who/WhoSection";
 import WhatSection from "../../../components/What/WhatSection";
@@ -53,6 +53,7 @@ import FabTimePicker from "../../../components/FabTimePicker";
 import { movedetails } from "../../../api";
 
 import onChangeTextHandler from "./ChangeTextHandler";
+import onPressOk from "./OnPressOk";
 
 import styles from "./stylesNative";
 // import { round } from "../../../utils/helperFunction";
@@ -166,7 +167,7 @@ class MoveDetailScreen extends React.Component {
 
   acceptCompleteModal() {
     setTimeout(() => {
-      this.onPressOk("complete");
+      onPressOk("complete");
       this.toggleCompleteModal();
     }, 1000);
   }
@@ -262,7 +263,7 @@ class MoveDetailScreen extends React.Component {
   moveHandleClick = (date, type, title, content) => {
     setTimeout(() => {
       showAlert(
-        () => this.onPressOk(type, date),
+        () => onPressOk(type, date),
         undefined,
         () => this.onPressCancel(type),
         title,
@@ -278,7 +279,7 @@ class MoveDetailScreen extends React.Component {
     const alertTitle = "Confirm this move?";
     const alertContent = "This will confirm that you have received this move.";
     showAlert(
-      () => this.onPressOk("confirm"),
+      () => onPressOk("confirm"),
       undefined,
       this.onPressCancel("confirm"),
       alertTitle,
@@ -307,7 +308,7 @@ class MoveDetailScreen extends React.Component {
       const alertContent =
         "You will no longer be able to edit the move contract.";
       showAlert(
-        () => this.onPressOk("complete"),
+        () => onPressOk("complete"),
         undefined,
         this.onPressCancel("complete"),
         alertTitle,
@@ -315,641 +316,6 @@ class MoveDetailScreen extends React.Component {
       );
     }
   };
-
-  /**
-   * Catch all text change for packing_supplies, other_cost and other_costs
-   * description and amount
-   * @param {*} value
-   * @param {*} type
-   */
-
-  /**
-   * Manage onPressOk, start, stop, break
-   * @param {*} action
-   * @param {*} date
-   */
-  onPressOk = (action, date) => {
-    let time;
-    let minimumTotalTime;
-    let estimatedWorkTime;
-    let timeConverted;
-    let timeStart;
-    let timeStop;
-    let timeBreak;
-    let timeDiff;
-    let timeTravel;
-    let timeDiffDecimal;
-    let timeDiffFormatted;
-    let balanceDue;
-    let allCost;
-    const { data } = this.state;
-    switch (action) {
-      // When confirm, start action and update the response, with received_pending=true
-      case "confirm":
-        this.props.setConfirmAction(data.move.id);
-        break;
-      // When confirm,   update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
-      case "start":
-        time = `${(date.getHours() < 10 ? "0" : "") +
-          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
-          date.getMinutes()} hs`;
-        timeConverted = tConv24(time);
-
-        timeStart = timeConverted;
-        timeStop = data.money.stop_time;
-
-        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff.diffInDecimal || 0;
-        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-
-        allCost = recalculateAllCosts(
-          data.money.move_cost.cost_type,
-          timeStop,
-          data.money.move_cost.breaks,
-          data.money.move_cost.travel,
-          timeDiffDecimal,
-          data.when.details.estimation_time,
-          data.money.move_cost.minimum_time,
-          data.money.move_cost.hourly_rate,
-
-          data.move.discount_selected,
-          data.money.discount.amount,
-          data.money.discount.discount_type,
-
-          data.move.discount2_selected,
-          data.money.discount.amount2,
-          data.money.discount.discount_type2,
-
-          data.move.discount3_selected,
-          data.money.discount.amount3,
-          data.money.discount.discount_type3,
-
-          data.move.fuel_cost_selected,
-          data.money.fuel.amount,
-          data.money.fuel.fuel_type,
-          data.money.fuel.kilometers,
-
-          data.move.insurance_selected,
-          data.money.insurance.insurance_type,
-          data.money.insurance.amount,
-          data.money.insurance.valuation,
-
-          data.move.packing_selected,
-          data.money.packing_supplies.total_packing,
-
-          data.move.other_cost_selected,
-          data.money.other_cost.other_cost,
-
-          data.move.surchage_selected,
-          data.money.surcharge.surcharge,
-
-          data.move.ferries_selected,
-          data.money.ferries.amount,
-
-          data.move.settlement_selected,
-          data.money.settlement.amount,
-
-          data.move.tip_selected,
-          data.money.tip.tip_cost,
-
-          data.money.desposit,
-          data.money.payment,
-
-          data.province_taxes,
-          data.move.pst_checked,
-          data.move.gst_hst_checked,
-          data.where.location_to
-        );
-
-        this.props.setCostHourlyStartAction(
-          data.move.id,
-          data.money.move_cost.id,
-          allCost.newMoveCost,
-          allCost.newDiscount1Cost,
-          allCost.newDiscount2Cost,
-          allCost.newDiscount3Cost,
-          allCost.newFuelCost,
-          allCost.newInsuranceCost,
-          allCost.newTotalCost,
-          allCost.hstTax,
-          allCost.pstTax,
-          allCost.newBalanceDue,
-          timeStart,
-          // If time stop already set, then the substage will be the same
-          timeStop ? "Stop" : "Start",
-          timeDiffFormatted
-        );
-        break;
-      case "min_total_time":
-        time = `${(date.getHours() < 10 ? "0" : "") +
-          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
-          date.getMinutes()}`;
-
-        timeStart = data.money.start_time;
-        timeStop = data.money.stop_time;
-        timeTravel = data.money.move_cost.travel;
-        minimumTotalTime = time;
-        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff.diffInDecimal || 0;
-        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-
-        allCost = recalculateAllCosts(
-          data.money.move_cost.cost_type,
-          timeStop,
-          data.money.move_cost.breaks,
-          timeTravel,
-          timeDiffDecimal,
-          data.when.details.estimation_time,
-          minimumTotalTime,
-          data.money.move_cost.hourly_rate,
-
-          data.move.discount_selected,
-          data.money.discount.amount,
-          data.money.discount.discount_type,
-
-          data.move.discount2_selected,
-          data.money.discount.amount2,
-          data.money.discount.discount_type2,
-
-          data.move.discount3_selected,
-          data.money.discount.amount3,
-          data.money.discount.discount_type3,
-
-          data.move.fuel_cost_selected,
-          data.money.fuel.amount,
-          data.money.fuel.fuel_type,
-          data.money.fuel.kilometers,
-
-          data.move.insurance_selected,
-          data.money.insurance.insurance_type,
-          data.money.insurance.amount,
-          data.money.insurance.valuation,
-
-          data.move.packing_selected,
-          data.money.packing_supplies.total_packing,
-
-          data.move.other_cost_selected,
-          data.money.other_cost.other_cost,
-
-          data.move.surchage_selected,
-          data.money.surcharge.surcharge,
-
-          data.move.ferries_selected,
-          data.money.ferries.amount,
-
-          data.move.settlement_selected,
-          data.money.settlement.amount,
-
-          data.move.tip_selected,
-          data.money.tip.tip_cost,
-
-          data.money.desposit,
-          data.money.payment,
-
-          data.province_taxes,
-          data.move.pst_checked,
-          data.move.gst_hst_checked,
-          data.where.location_to
-        );
-
-        this.props.setMinimumTotalTimeAction(
-          data.move.id,
-          data.money.move_cost.id,
-          allCost.newMoveCost,
-          allCost.newDiscount1Cost,
-          allCost.newDiscount2Cost,
-          allCost.newDiscount3Cost,
-          allCost.newFuelCost,
-          allCost.newInsuranceCost,
-          allCost.newTotalCost,
-          allCost.hstTax,
-          allCost.pstTax,
-          allCost.newBalanceDue,
-          minimumTotalTime,
-          timeDiffFormatted
-        );
-        break;
-      case "estimated_work_time":
-        time = `${(date.getHours() < 10 ? "0" : "") +
-          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
-          date.getMinutes()}`;
-
-        timeStart = data.money.start_time;
-        timeStop = data.money.stop_time;
-        timeTravel = data.money.move_cost.travel;
-        estimatedWorkTime = time;
-        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff.diffInDecimal || 0;
-        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-
-        allCost = recalculateAllCosts(
-          data.money.move_cost.cost_type,
-          timeStop,
-          data.money.move_cost.breaks,
-          timeTravel,
-          timeDiffDecimal,
-          estimatedWorkTime,
-          data.money.move_cost.minimum_time,
-          data.money.move_cost.hourly_rate,
-
-          data.move.discount_selected,
-          data.money.discount.amount,
-          data.money.discount.discount_type,
-
-          data.move.discount2_selected,
-          data.money.discount.amount2,
-          data.money.discount.discount_type2,
-
-          data.move.discount3_selected,
-          data.money.discount.amount3,
-          data.money.discount.discount_type3,
-
-          data.move.fuel_cost_selected,
-          data.money.fuel.amount,
-          data.money.fuel.fuel_type,
-          data.money.fuel.kilometers,
-
-          data.move.insurance_selected,
-          data.money.insurance.insurance_type,
-          data.money.insurance.amount,
-          data.money.insurance.valuation,
-
-          data.move.packing_selected,
-          data.money.packing_supplies.total_packing,
-
-          data.move.other_cost_selected,
-          data.money.other_cost.other_cost,
-
-          data.move.surchage_selected,
-          data.money.surcharge.surcharge,
-
-          data.move.ferries_selected,
-          data.money.ferries.amount,
-
-          data.move.settlement_selected,
-          data.money.settlement.amount,
-
-          data.move.tip_selected,
-          data.money.tip.tip_cost,
-
-          data.money.desposit,
-          data.money.payment,
-
-          data.province_taxes,
-          data.move.pst_checked,
-          data.move.gst_hst_checked,
-          data.where.location_to
-        );
-
-        this.props.setEstimatedWorkTimeAction(
-          data.move.id,
-          data.money.move_cost.id,
-          allCost.newMoveCost,
-          allCost.newDiscount1Cost,
-          allCost.newDiscount2Cost,
-          allCost.newDiscount3Cost,
-          allCost.newFuelCost,
-          allCost.newInsuranceCost,
-          allCost.newTotalCost,
-          allCost.hstTax,
-          allCost.pstTax,
-          allCost.newBalanceDue,
-          estimatedWorkTime,
-          timeDiffFormatted
-        );
-        break;
-      case "break":
-        time = `${(date.getHours() < 10 ? "0" : "") +
-          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
-          date.getMinutes()}`;
-
-        timeStart = data.money.start_time;
-        timeStop = data.money.stop_time;
-        timeBreak = time;
-
-        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff.diffInDecimal || 0;
-        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-
-        allCost = recalculateAllCosts(
-          data.money.move_cost.cost_type,
-          timeStop,
-          timeBreak,
-          data.money.move_cost.travel,
-          timeDiffDecimal,
-          data.when.details.estimation_time,
-          data.money.move_cost.minimum_time,
-          data.money.move_cost.hourly_rate,
-
-          data.move.discount_selected,
-          data.money.discount.amount,
-          data.money.discount.discount_type,
-
-          data.move.discount2_selected,
-          data.money.discount.amount2,
-          data.money.discount.discount_type2,
-
-          data.move.discount3_selected,
-          data.money.discount.amount3,
-          data.money.discount.discount_type3,
-
-          data.move.fuel_cost_selected,
-          data.money.fuel.amount,
-          data.money.fuel.fuel_type,
-          data.money.fuel.kilometers,
-
-          data.move.insurance_selected,
-          data.money.insurance.insurance_type,
-          data.money.insurance.amount,
-          data.money.insurance.valuation,
-
-          data.move.packing_selected,
-          data.money.packing_supplies.total_packing,
-
-          data.move.other_cost_selected,
-          data.money.other_cost.other_cost,
-
-          data.move.surchage_selected,
-          data.money.surcharge.surcharge,
-
-          data.move.ferries_selected,
-          data.money.ferries.amount,
-
-          data.move.settlement_selected,
-          data.money.settlement.amount,
-
-          data.move.tip_selected,
-          data.money.tip.tip_cost,
-
-          data.money.desposit,
-          data.money.payment,
-
-          data.province_taxes,
-          data.move.pst_checked,
-          data.move.gst_hst_checked,
-          data.where.location_to
-        );
-
-        this.props.setCostHourlyBreakAction(
-          data.move.id,
-          data.money.move_cost.id,
-          allCost.newMoveCost,
-          allCost.newDiscount1Cost,
-          allCost.newDiscount2Cost,
-          allCost.newDiscount3Cost,
-          allCost.newFuelCost,
-          allCost.newInsuranceCost,
-          allCost.newTotalCost,
-          allCost.hstTax,
-          allCost.pstTax,
-          allCost.newBalanceDue,
-          timeBreak,
-          timeDiffFormatted
-        );
-        break;
-      case "travel":
-        time = `${(date.getHours() < 10 ? "0" : "") +
-          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
-          date.getMinutes()}`;
-
-        timeStart = data.money.start_time;
-        timeStop = data.money.stop_time;
-        timeTravel = time;
-
-        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff.diffInDecimal || 0;
-        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-
-        allCost = recalculateAllCosts(
-          data.money.move_cost.cost_type,
-          timeStop,
-          data.money.move_cost.breaks,
-          timeTravel,
-          timeDiffDecimal,
-          data.when.details.estimation_time,
-          data.money.move_cost.minimum_time,
-          data.money.move_cost.hourly_rate,
-
-          data.move.discount_selected,
-          data.money.discount.amount,
-          data.money.discount.discount_type,
-
-          data.move.discount2_selected,
-          data.money.discount.amount2,
-          data.money.discount.discount_type2,
-
-          data.move.discount3_selected,
-          data.money.discount.amount3,
-          data.money.discount.discount_type3,
-
-          data.move.fuel_cost_selected,
-          data.money.fuel.amount,
-          data.money.fuel.fuel_type,
-          data.money.fuel.kilometers,
-
-          data.move.insurance_selected,
-          data.money.insurance.insurance_type,
-          data.money.insurance.amount,
-          data.money.insurance.valuation,
-
-          data.move.packing_selected,
-          data.money.packing_supplies.total_packing,
-
-          data.move.other_cost_selected,
-          data.money.other_cost.other_cost,
-
-          data.move.surchage_selected,
-          data.money.surcharge.surcharge,
-
-          data.move.ferries_selected,
-          data.money.ferries.amount,
-
-          data.move.settlement_selected,
-          data.money.settlement.amount,
-
-          data.move.tip_selected,
-          data.money.tip.tip_cost,
-
-          data.money.desposit,
-          data.money.payment,
-
-          data.province_taxes,
-          data.move.pst_checked,
-          data.move.gst_hst_checked,
-          data.where.location_to
-        );
-
-        this.props.setCostHourlyTravelAction(
-          data.move.id,
-          data.money.move_cost.id,
-          allCost.newMoveCost,
-          allCost.newDiscount1Cost,
-          allCost.newDiscount2Cost,
-          allCost.newDiscount3Cost,
-          allCost.newFuelCost,
-          allCost.newInsuranceCost,
-          allCost.newTotalCost,
-          allCost.hstTax,
-          allCost.pstTax,
-          allCost.newBalanceDue,
-          timeTravel,
-          timeDiffFormatted
-        );
-        break;
-      case "stop":
-        time = `${(date.getHours() < 10 ? "0" : "") +
-          date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
-          date.getMinutes()} hs`;
-        timeConverted = tConv24(time);
-        timeStart = data.money.start_time;
-        timeStop = timeConverted;
-
-        timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
-        timeDiffDecimal = timeDiff.diffInDecimal || 0;
-        timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-
-        allCost = recalculateAllCosts(
-          data.money.move_cost.cost_type,
-          timeStop,
-          data.money.move_cost.breaks,
-          data.money.move_cost.travel,
-          timeDiffDecimal,
-          data.when.details.estimation_time,
-          data.money.move_cost.minimum_time,
-          data.money.move_cost.hourly_rate,
-
-          data.move.discount_selected,
-          data.money.discount.amount,
-          data.money.discount.discount_type,
-
-          data.move.discount2_selected,
-          data.money.discount.amount2,
-          data.money.discount.discount_type2,
-
-          data.move.discount3_selected,
-          data.money.discount.amount3,
-          data.money.discount.discount_type3,
-
-          data.move.fuel_cost_selected,
-          data.money.fuel.amount,
-          data.money.fuel.fuel_type,
-          data.money.fuel.kilometers,
-
-          data.move.insurance_selected,
-          data.money.insurance.insurance_type,
-          data.money.insurance.amount,
-          data.money.insurance.valuation,
-
-          data.move.packing_selected,
-          data.money.packing_supplies.total_packing,
-
-          data.move.other_cost_selected,
-          data.money.other_cost.other_cost,
-
-          data.move.surchage_selected,
-          data.money.surcharge.surcharge,
-
-          data.move.ferries_selected,
-          data.money.ferries.amount,
-
-          data.move.settlement_selected,
-          data.money.settlement.amount,
-
-          data.move.tip_selected,
-          data.money.tip.tip_cost,
-
-          data.money.desposit,
-          data.money.payment,
-
-          data.province_taxes,
-          data.move.pst_checked,
-          data.move.gst_hst_checked,
-          data.where.location_to
-        );
-
-        this.props.setCostHourlyStopAction(
-          data.move.id,
-          data.money.move_cost.id,
-          allCost.newMoveCost,
-          allCost.newDiscount1Cost,
-          allCost.newDiscount2Cost,
-          allCost.newDiscount3Cost,
-          allCost.newFuelCost,
-          allCost.newInsuranceCost,
-          allCost.newTotalCost,
-          allCost.hstTax,
-          allCost.pstTax,
-          allCost.newBalanceDue,
-          timeStop,
-          timeDiffFormatted
-        );
-        break;
-      case "sendInvoice":
-        // Set paynow to true
-        this.props.setSendInvoiceStage(data.move.id, true);
-        break;
-      case "complete":
-        const totalCost = parseFloat(data.move.total_cost || 0);
-        const deposit = parseFloat(data.money.desposit || 0);
-        const paymentAmount = parseFloat(this.state.paymentAmount || 0);
-        balanceDue = round(parseFloat(totalCost - deposit - paymentAmount), 2);
-        this.props.updatePaymentAmount(
-          data.move.id,
-          data.money.move_cost.id,
-          paymentAmount,
-          balanceDue,
-          this.state.receiverSelected,
-          this.state.paymentTypeSelected
-        );
-        if (balanceDue <= 0) {
-          this.props.setCompleteStage(data.move.id);
-        }
-        break;
-      default:
-    }
-  };
-
-  // renderBadge(item, importance) {
-  //   // console.log(item);
-  //   if (importance === "text_danger") {
-  //     return (
-  //       <Badge
-  //         key={item}
-  //         style={[styles.badgeContainer, { backgroundColor: "#ea4335" }]}
-  //       >
-  //         <Text style={styles.badgeText}>{item}</Text>
-  //       </Badge>
-  //     );
-  //   }
-
-  //   if (importance === "text_warning") {
-  //     return (
-  //       <Badge
-  //         key={item}
-  //         style={[styles.badgeContainer, { backgroundColor: "#fbbc05" }]}
-  //       >
-  //         <Text style={styles.badgeText}>{item}</Text>
-  //       </Badge>
-  //     );
-  //   }
-
-  //   if (importance === "text_success") {
-  //     return (
-  //       <Badge key={item} success style={styles.badgeContainer}>
-  //         <Text style={styles.badgeText}>{item}</Text>
-  //       </Badge>
-  //     );
-  //   } else {
-  //     return (
-  //       <Badge
-  //         key={item}
-  //         style={[styles.badgeContainer, { backgroundColor: "#cecece" }]}
-  //       >
-  //         <Text style={[styles.badgeText, { color: "black" }]}>{item}</Text>
-  //       </Badge>
-  //     );
-  //   }
-  // }
 
   renderAlerts = (item, importance) => {
     if (item !== "") {
@@ -969,214 +335,6 @@ class MoveDetailScreen extends React.Component {
       default:
     }
   };
-
-  // renderCompleteMoveModal = () => (
-  //   <View style={{ flex: 1, padding: 24 }}>
-  //     <Text style={styles.modalTitle}>Payment</Text>
-  //     <ScrollView
-  //       style={{
-  //         flexDirection: "column",
-  //         marginTop: 10
-  //       }}
-  //     >
-  //       <Text style={styles.title}>Total Cost</Text>
-  //       {this.state.data &&
-  //         this.state.data.move &&
-  //         this.state.data.move.total_cost && (
-  //           <Text style={styles.text}>
-  //             {`$ ${round(
-  //               parseFloat(this.state.data.move.total_cost || 0),
-  //               2
-  //             )}`}
-  //           </Text>
-  //         )}
-
-  //       <Text style={styles.title}>Deposit</Text>
-  //       {this.state.data &&
-  //         this.state.data.move &&
-  //         this.state.data.move.balance_due && (
-  //           <Text style={styles.text}>
-  //             {`$${round(parseFloat(this.state.data.money.desposit || 0), 2)}`}
-  //           </Text>
-  //         )}
-
-  //       <Text style={styles.title}>Payment Received</Text>
-  //       {this.state.data && this.state.data.money && this.state.data.money && (
-  //         <Item regular>
-  //           <Input
-  //             placeholder="Enter payment"
-  //             style={styles.textInput}
-  //             defaultValue={round(
-  //               parseFloat(this.state.data.money.payment || 0),
-  //               2
-  //             )}
-  //             placeholderTextColor="gray"
-  //             onChangeText={text => this.setState({ paymentAmount: text })}
-  //           />
-  //         </Item>
-  //       )}
-
-  //       {/* Gray line */}
-  //       <View style={styles.grayLine} />
-  //       <View style={styles.grayLine} />
-
-  //       <Text style={styles.title}>Balance Due</Text>
-  //       {this.state.data &&
-  //         this.state.data.move &&
-  //         this.state.data.move.balance_due && (
-  //           <Text style={styles.text}>
-  //             {`$ ${round(
-  //               parseFloat(this.state.data.move.total_cost || 0) -
-  //                 parseFloat(this.state.data.money.desposit || 0) -
-  //                 parseFloat(this.state.paymentAmount || 0),
-  //               2
-  //             )}`}
-  //           </Text>
-  //         )}
-
-  //       <Text style={styles.title}>Received By</Text>
-  //       <ListItem onPress={() => this.setState({ receiverSelected: "Truck" })}>
-  //         <Left>
-  //           <Text>Truck</Text>
-  //         </Left>
-  //         <Right>
-  //           <TouchableOpacity
-  //             style={styles.circle} // we set our value state to key
-  //           >
-  //             {this.state.receiverSelected === "Truck" && (
-  //               <View style={styles.checkedCircle} />
-  //             )}
-  //           </TouchableOpacity>
-  //         </Right>
-  //       </ListItem>
-  //       <ListItem
-  //         onPress={() => this.setState({ receiverSelected: "Company" })}
-  //       >
-  //         <Left>
-  //           <Text>Company</Text>
-  //         </Left>
-  //         <Right>
-  //           <TouchableOpacity
-  //             style={styles.circle} // we set our value state to key
-  //           >
-  //             {this.state.receiverSelected === "Company" && (
-  //               <View style={styles.checkedCircle} />
-  //             )}
-  //           </TouchableOpacity>
-  //         </Right>
-  //       </ListItem>
-
-  //       <Text style={styles.title}>Payment Type</Text>
-  //       <ListItem
-  //         onPress={() => this.setState({ paymentTypeSelected: "Cash" })}
-  //       >
-  //         <Left>
-  //           <Text>Cash</Text>
-  //         </Left>
-  //         <Right>
-  //           <TouchableOpacity
-  //             style={styles.circle} // we set our value state to key
-  //           >
-  //             {this.state.paymentTypeSelected === "Cash" && (
-  //               <View style={styles.checkedCircle} />
-  //             )}
-  //           </TouchableOpacity>
-  //         </Right>
-  //       </ListItem>
-  //       <ListItem
-  //         onPress={() => this.setState({ paymentTypeSelected: "Online" })}
-  //       >
-  //         <Left>
-  //           <Text>Online</Text>
-  //         </Left>
-  //         <Right>
-  //           <TouchableOpacity
-  //             style={styles.circle} // we set our value state to key
-  //           >
-  //             {this.state.paymentTypeSelected === "Online" && (
-  //               <View style={styles.checkedCircle} />
-  //             )}
-  //           </TouchableOpacity>
-  //         </Right>
-  //       </ListItem>
-  //       <ListItem
-  //         onPress={() => this.setState({ paymentTypeSelected: "Debit" })}
-  //       >
-  //         <Left>
-  //           <Text>Debit</Text>
-  //         </Left>
-  //         <Right>
-  //           <TouchableOpacity
-  //             style={styles.circle} // we set our value state to key
-  //           >
-  //             {this.state.paymentTypeSelected === "Debit" && (
-  //               <View style={styles.checkedCircle} />
-  //             )}
-  //           </TouchableOpacity>
-  //         </Right>
-  //       </ListItem>
-  //       <ListItem
-  //         onPress={() => this.setState({ paymentTypeSelected: "Interac" })}
-  //       >
-  //         <Left>
-  //           <Text>Interac</Text>
-  //         </Left>
-  //         <Right>
-  //           <TouchableOpacity
-  //             style={styles.circle} // we set our value state to key
-  //           >
-  //             {this.state.paymentTypeSelected === "Interac" && (
-  //               <View style={styles.checkedCircle} />
-  //             )}
-  //           </TouchableOpacity>
-  //         </Right>
-  //       </ListItem>
-  //     </ScrollView>
-
-  //     {!this.props.isFetching && this.state.data && this.state.data.move && (
-  //       <View
-  //         style={{
-  //           flexDirection: "row",
-  //           justifyContent: "center",
-  //           padding: 8,
-  //           left: 0,
-  //           right: 0,
-  //           bottom: 0,
-  //           marginBottom: 16
-  //         }}
-  //       >
-  //         <Button
-  //           style={[styles.modalBtn, styles.modalBtnSecondary]}
-  //           onPress={this.toggleCompleteModal.bind(this)}
-  //         >
-  //           <Text style={{ fontSize: 14, color: "#444" }}>Cancel</Text>
-  //         </Button>
-  //         <Button
-  //           // style={{ height: 40, width: 150, justifyContent: 'center' }}
-  //           style={
-  //             !this.state.paymentTypeSelected || !this.state.receiverSelected
-  //               ? styles.modalBtnDisabled
-  //               : styles.modalBtn
-  //           }
-  //           disabled={
-  //             !this.state.paymentTypeSelected || !this.state.receiverSelected
-  //           }
-  //           onPress={this.acceptCompleteModal.bind(this)}
-  //         >
-  //           <Text
-  //             style={
-  //               !this.state.paymentTypeSelected || !this.state.receiverSelected
-  //                 ? styles.modalBtnTextDisabled
-  //                 : styles.modalBtnText
-  //             }
-  //           >
-  //             Accept
-  //           </Text>
-  //         </Button>
-  //       </View>
-  //     )}
-  //   </View>
-  // );
 
   render() {
     const { getMoveDetails, updateCostsSelected } = this.props;
@@ -1240,8 +398,8 @@ class MoveDetailScreen extends React.Component {
                   title="What"
                   icon="suitcase"
                   info={
-                    (data.what.cargo_type != "" ? data.what.cargo_type : "") +
-                    (data.what.descriptor != ""
+                    (data.what.cargo_type !== "" ? data.what.cargo_type : "") +
+                    (data.what.descriptor !== ""
                       ? ` | ${data.what.descriptor}`
                       : "")
                   }
@@ -1261,11 +419,11 @@ class MoveDetailScreen extends React.Component {
                   icon="location-arrow"
                   info={
                     (data.where.location_from.length > 0 &&
-                    data.where.location_from[0].locale != ""
+                    data.where.location_from[0].locale !== ""
                       ? data.where.location_from[0].locale
                       : "") +
                     (data.where.location_to.length > 0 &&
-                    data.where.location_to[0].locale != ""
+                    data.where.location_to[0].locale !== ""
                       ? ` | ${data.where.location_to[0].locale}`
                       : "")
                   }
@@ -1295,7 +453,7 @@ class MoveDetailScreen extends React.Component {
                   title="When"
                   icon="clock-o"
                   info={
-                    data.money.move_cost.minimum_time != ""
+                    data.money.move_cost.minimum_time !== ""
                       ? `Est: ${data.money.move_cost.minimum_time}`
                       : ""
                   }
@@ -1314,7 +472,7 @@ class MoveDetailScreen extends React.Component {
                   title="How"
                   icon="truck"
                   info={
-                    (data.how.truck.truck.description != ""
+                    (data.how.truck.truck.description !== ""
                       ? data.how.truck.truck.description
                       : "") +
                     (data.how.truck.user
@@ -1434,17 +592,15 @@ MoveDetailScreen.navigationOptions = ({ navigation }) => ({
   headerStyle: {
     backgroundColor: navigation.getParam("color")
   },
-  headerLeft: () => {
-    return (
-      <View>
-        <Button transparent onPress={() => navigation.navigate("Moves")}>
-          <Text style={{ color: "white", fontSize: 20 }}>
-            <Ionicons name="ios-arrow-round-back" size={30} color="#fff" />
-          </Text>
-        </Button>
-      </View>
-    );
-  },
+  headerLeft: () => (
+    <View>
+      <Button transparent onPress={() => navigation.navigate("Moves")}>
+        <Text style={{ color: "white", fontSize: 20 }}>
+          <Ionicons name="ios-arrow-round-back" size={30} color="#fff" />
+        </Text>
+      </Button>
+    </View>
+  ),
   headerRight: () => (
     <View>
       <Button

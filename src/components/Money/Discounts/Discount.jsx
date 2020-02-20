@@ -1,8 +1,9 @@
+/* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { StyleSheet } from "react-native";
 import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { round } from "../../utils/helperFunction";
+import { round } from "../../../utils/helperFunction";
 
 export const Discount = ({
   amount,

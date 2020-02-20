@@ -13,6 +13,8 @@ import {
   Right
 } from "native-base";
 
+import { round } from "../../../../utils/helperFunction";
+
 import styles from "../stylesNative";
 
 /**
@@ -25,6 +27,19 @@ import styles from "../stylesNative";
  *
  * */
 
+/**
+ * Catch all text change for packing_supplies, other_cost and other_costs
+ * description and amount
+ * @param {*} value
+ * @param {*} type
+ */
+
+/**
+ * Manage onPressOk, start, stop, break
+ * @param {*} action
+ * @param {*} date
+ */
+
 function RenderCompleteMoveModal({
   isFetching,
   data,
@@ -32,7 +47,8 @@ function RenderCompleteMoveModal({
   paymentTypeSelected,
   setState,
   toggleCompleteModal,
-  acceptCompleteModal
+  acceptCompleteModal,
+  paymentAmount
 }) {
   return (
     <View style={{ flex: 1, padding: 24 }}>

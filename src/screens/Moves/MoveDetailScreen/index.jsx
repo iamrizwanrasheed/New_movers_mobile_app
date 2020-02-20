@@ -4428,6 +4428,7 @@ class MoveDetailScreen extends React.Component {
 
               {/* Empty space to prevent overlap FAB button with the last card */}
               <View style={{ height: 100 }} />
+
               <Spinner
                 visible={this.props.move.updating}
                 textContent="Updating costs..."

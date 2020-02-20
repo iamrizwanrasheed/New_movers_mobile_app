@@ -1,8 +1,11 @@
+/* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
-import { StyleSheet } from "react-native";
+
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { round } from "../../utils/helperFunction";
+import { round } from "../../../utils/helperFunction";
+
+import styles from "./stylesNatives";
 
 const Fuel = ({ isComplete, permissions, money, onChangeTextHandler }) => (
   <View>
@@ -72,60 +75,5 @@ const Fuel = ({ isComplete, permissions, money, onChangeTextHandler }) => (
     </View>
   </View>
 );
-
-const styles = StyleSheet.create({
-  grayLine: {
-    borderBottomColor: "#ccc",
-    borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 10
-  },
-  sectionContainer: {
-    marginBottom: 24,
-    flexDirection: "row",
-    justifyContent: "space-between"
-  },
-  sectionHeader: {
-    marginTop: 8,
-    flexDirection: "row",
-    justifyContent: "space-between"
-  },
-  titleAndIcon: {
-    flexDirection: "row",
-    alignItems: "baseline"
-  },
-  title: {
-    marginLeft: 5,
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  icon: {
-    color: "gray",
-    paddingBottom: 2
-  },
-  amount: {
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  input: {
-    width: "99%",
-    height: 55,
-    borderRadius: 5,
-    backgroundColor: "#ffffff"
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: "bold",
-    color: "gray"
-  },
-  pickerWrapper: {
-    borderRadius: 5,
-    borderWidth: 0.5,
-    borderColor: "#ccc",
-    overflow: "hidden",
-    height: 55,
-    backgroundColor: "white"
-  }
-});
 
 export default Fuel;

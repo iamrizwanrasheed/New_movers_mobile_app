@@ -1,19 +1,20 @@
+/* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { StyleSheet } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { View, Text, Item, Input } from "native-base";
 import { round } from "../../utils/helperFunction";
 
-const Surcharge = ({ money, permissions, isComplete, onChangeTextHandler }) => (
+const OtherCost = ({ money, permissions, isComplete, onChangeTextHandler }) => (
   <View>
     {/** Header - Packing supplies amount */}
     <View style={styles.sectionHeader}>
       <View style={styles.titleAndIcon}>
         <FontAwesome name="plus" size={18} style={styles.icon} />
-        <Text style={styles.title}>Surcharge</Text>
+        <Text style={styles.title}>Other Cost</Text>
       </View>
       <Text style={styles.amount}>
-        ${round(parseFloat(money.surcharge.surcharge || 0), 2)}
+        ${round(parseFloat(money.other_cost.other_cost || 0), 2)}
       </Text>
     </View>
 
@@ -27,12 +28,12 @@ const Surcharge = ({ money, permissions, isComplete, onChangeTextHandler }) => (
         <Item regular style={styles.input}>
           <Input
             placeholderTextColor="gray"
-            defaultValue={money.surcharge.description}
+            defaultValue={money.other_cost.description}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
               onChangeTextHandler(
                 event.nativeEvent.text,
-                "surcharge_description"
+                "other_cost_description"
               )
             }
           />
@@ -45,12 +46,12 @@ const Surcharge = ({ money, permissions, isComplete, onChangeTextHandler }) => (
           <Input
             placeholderTextColor="gray"
             defaultValue={`$${round(
-              parseFloat(money.surcharge.surcharge || 0),
+              parseFloat(money.other_cost.other_cost || 0),
               2
             )}`}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "surcharge_amount")
+              onChangeTextHandler(event.nativeEvent.text, "other_cost_amount")
             }
           />
         </Item>
@@ -111,4 +112,4 @@ const styles = StyleSheet.create({
   }
 });
 
-export default Surcharge;
+export default OtherCost;

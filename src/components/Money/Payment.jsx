@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { StyleSheet } from "react-native";
 import { View, Text } from "native-base";

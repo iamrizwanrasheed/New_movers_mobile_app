@@ -1,12 +1,18 @@
+/* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
-import { StyleSheet } from "react-native";
 import { View, Text, ListItem, Body } from "native-base";
 import { CheckBox } from "react-native-elements";
 import { MaterialIcons } from "@expo/vector-icons";
-import { round } from "../../utils/helperFunction";
+import { round } from "../../../utils/helperFunction";
 
-export default function Taxes(props) {
-  const { move, onChangeTextHandler, isComplete, permissions } = props;
+import styles from "./stylesNatives";
+
+export default function Taxes({
+  move,
+  onChangeTextHandler,
+  isComplete,
+  permissions
+}) {
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -20,7 +26,7 @@ export default function Taxes(props) {
         </Text>
       </View>
 
-      {/*Gray line*/}
+      {/* Gray line */}
       <View style={styles.grayLine} />
 
       {/** Amount */}
@@ -29,11 +35,11 @@ export default function Taxes(props) {
           <CheckBox
             onPress={
               !isComplete && permissions.can_edit_my_moves
-                ? onChangeTextHandler.bind(
-                    this,
-                    !move.gst_hst_checked,
-                    "tax_gst_checked"
-                  )
+                ? () =>
+                    onChangeTextHandler(
+                      !move.gst_hst_checked,
+                      "tax_gst_checked"
+                    )
                 : null
             }
             containerStyle={styles.checkbox}
@@ -54,11 +60,8 @@ export default function Taxes(props) {
           <CheckBox
             onPress={
               !isComplete && permissions.can_edit_my_moves
-                ? onChangeTextHandler.bind(
-                    this,
-                    !move.pst_checked,
-                    "tax_pst_checked"
-                  )
+                ? () =>
+                    onChangeTextHandler(!move.pst_checked, "tax_pst_checked")
                 : null
             }
             containerStyle={styles.checkbox}
@@ -77,50 +80,3 @@ export default function Taxes(props) {
     </View>
   );
 }
-
-var styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 10,
-    flexDirection: "row",
-    justifyContent: "space-between"
-  },
-  titleAndIcon: {
-    flexDirection: "row",
-    alignItems: "baseline"
-  },
-  checkbox: {
-    backgroundColor: "transparent",
-    padding: 0,
-    margin: 0
-  },
-  title: {
-    marginLeft: 5,
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  icon: {
-    color: "gray",
-    paddingBottom: 2
-  },
-  amount: {
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  grayLine: {
-    borderBottomColor: "#ccc",
-    borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 5
-  },
-  input: {
-    width: "99%",
-    height: 55,
-    borderRadius: 5,
-    backgroundColor: "#ffffff"
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: "bold",
-    color: "gray"
-  }
-});

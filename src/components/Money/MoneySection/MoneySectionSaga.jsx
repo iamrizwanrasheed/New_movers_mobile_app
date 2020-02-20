@@ -1,0 +1,379 @@
+/* eslint-disable react/destructuring-assignment */
+/* eslint-disable camelcase */
+import React, { useEffect, useState } from "react";
+import Modal from "react-native-modal";
+import { FontAwesome } from "@expo/vector-icons";
+
+import { View, Button, Text } from "native-base";
+
+import MoveCost from "../MoveCost";
+import Ferries from "../Ferries";
+import Tip from "../Tip";
+import Discount1 from "../Discounts/Discount1";
+import Discount2 from "../Discounts/Discount2";
+import Discount3 from "../Discounts/Discount3";
+import Settlement from "../Settlement";
+import Insurance from "../Insurance";
+import Taxes from "../Taxes";
+import Payment from "../Payment";
+import Total from "../Total";
+import Packing from "../Packing";
+import OtherCost from "../OtherCost";
+import Surcharge from "../Surcharge";
+import Fuel from "../Fuel";
+
+import AddChargeModal from "./AddChargeModal";
+import AcceptChargeModal from "./AcceptChargeModal";
+import styles from "./stylesNative";
+
+function MoneySection(props) {
+  const [addChargeModalVisible, set_addChargeModalVisible] = useState(false);
+  const [packingSelected, set_packingSelected] = useState(false);
+  const [otherCostSelected, set_otherCostSelected] = useState(false);
+  const [surchargeSelected, set_surchargeSelected] = useState(false);
+  const [tipSelected, set_tipSelected] = useState(false);
+  const [ferriesSelected, set_ferriesSelected] = useState(false);
+  const [fuelSelected, set_fuelSelected] = useState(false);
+  const [insuranceSelected, set_insuranceSelected] = useState(false);
+  const [discount1Selected, set_discount1Selected] = useState(false);
+  const [discount2Selected, set_discount2Selected] = useState(false);
+  const [discount3Selected, set_discount3Selected] = useState(false);
+  const [settlementSelected, set_settlementSelected] = useState(false);
+
+  useEffect(() => {
+    set_addChargeModalVisible(false);
+    set_packingSelected(props.move.packing_selected || false);
+    set_otherCostSelected(props.move.other_cost_selected || false);
+    set_surchargeSelected(props.move.surchage_selected || false);
+    set_tipSelected(props.move.tip_selected || false);
+    set_ferriesSelected(props.move.ferries_selected || false);
+    set_fuelSelected(props.move.fuel_cost_selected || false);
+    set_insuranceSelected(props.move.insurance_selected || false);
+    set_discount1Selected(props.move.discount_selected || false);
+    set_discount2Selected(props.move.discount2_selected || false);
+    set_discount3Selected(props.move.discount3_selected || false);
+    set_settlementSelected(props.move.settlement_selected || false);
+  }, []);
+
+  useEffect(() => {
+    set_packingSelected(props.move.packing_selected);
+    set_otherCostSelected(props.move.other_cost_selected);
+    set_surchargeSelected(props.move.surchage_selected);
+    set_tipSelected(props.move.tip_selected);
+    set_ferriesSelected(props.move.ferries_selected);
+    set_fuelSelected(props.move.fuel_cost_selected);
+    set_insuranceSelected(props.move.insurance_selected);
+    set_discount1Selected(props.move.discount_selected);
+    set_discount2Selected(props.move.discount2_selected);
+    set_discount3Selected(props.move.discount3_selected);
+    set_settlementSelected(props.move.settlement_selected);
+  }, [props.move]);
+
+  function onChargeCheck(charge) {
+    if (charge === "packingSelected") {
+      set_packingSelected(!packingSelected);
+    }
+    if (charge === "otherCostSelected") {
+      set_otherCostSelected(!otherCostSelected);
+    }
+    if (charge === "surchargeSelected") {
+      set_surchargeSelected(!surchargeSelected);
+    }
+    if (charge === "tipSelected") {
+      set_tipSelected(!tipSelected);
+    }
+    if (charge === "ferriesSelected") {
+      set_ferriesSelected(!ferriesSelected);
+    }
+    if (charge === "fuelSelected") {
+      set_fuelSelected(!fuelSelected);
+    }
+    if (charge === "insuranceSelected") {
+      set_insuranceSelected(!insuranceSelected);
+    }
+    if (charge === "discount1Selected") {
+      set_discount1Selected(!discount1Selected);
+    }
+    if (charge === "discount2Selected") {
+      set_discount2Selected(!discount2Selected);
+    }
+    if (charge === "discount3Selected") {
+      set_discount3Selected(!discount3Selected);
+    }
+    if (charge === "settlementSelected") {
+      set_settlementSelected(!settlementSelected);
+    }
+  }
+
+  function openAddChargeModal() {
+    set_addChargeModalVisible(true);
+  }
+
+  function closeAddChargeModal() {
+    set_addChargeModalVisible(false);
+  }
+
+  function cancelChargeModal() {
+    const {
+      packing_selected,
+      other_cost_selected,
+      surchage_selected,
+      tip_selected,
+      ferries_selected,
+      fuel_cost_selected,
+      insurance_selected,
+      discount_selected,
+      discount2_selected,
+      discount3_selected,
+      settlement_selected
+    } = props.move;
+
+    set_packingSelected(packing_selected || false);
+    set_otherCostSelected(other_cost_selected || false);
+    set_surchargeSelected(surchage_selected || false);
+    set_tipSelected(tip_selected || false);
+    set_ferriesSelected(ferries_selected || false);
+    set_fuelSelected(fuel_cost_selected || false);
+    set_insuranceSelected(insurance_selected || false);
+    set_discount1Selected(discount_selected || false);
+    set_discount2Selected(discount2_selected || false);
+    set_discount3Selected(discount3_selected || false);
+    set_settlementSelected(settlement_selected || false);
+
+    closeAddChargeModal();
+  }
+
+  const {
+    money,
+    move,
+    when,
+    where,
+    payment,
+    permissions,
+    actionName,
+    isComplete,
+    onChangeTextHandler,
+    handleActionButton,
+    updateCostsSelected,
+    provinceTaxes
+  } = props;
+
+  return (
+    <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
+      {/* Move cost section */}
+      {money && move && money.move_cost ? (
+        <MoveCost
+          money={money}
+          when={when}
+          move={move}
+          isComplete={isComplete}
+          permissions={permissions}
+          handleActionButton={handleActionButton}
+          onChangeTextHandler={onChangeTextHandler}
+          actionName={actionName}
+        />
+      ) : null}
+
+      {/* Discount 1 section */}
+      {move && money && move.discount_selected ? (
+        <Discount1
+          amount={money.discount.amount}
+          isComplete={isComplete}
+          permissions={permissions}
+          notes={money.discount.notes}
+          discountType={money.discount.discount_type}
+          discount={money.discount.discount}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Discount 2 section */}
+      {move && money && move.discount2_selected ? (
+        <Discount2
+          amount={money.discount.amount2}
+          isComplete={isComplete}
+          permissions={permissions}
+          notes={money.discount.notes2}
+          discountType={money.discount.discount_type2}
+          discount={money.discount.discount2}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Discount 3 section */}
+      {move && money && move.discount3_selected ? (
+        <Discount3
+          amount={money.discount.amount3}
+          isComplete={isComplete}
+          permissions={permissions}
+          notes={money.discount.notes3}
+          discountType={money.discount.discount_type3}
+          discount={money.discount.discount3}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Settlement section */}
+      {move && money && move.settlement_selected ? (
+        <Settlement
+          money={money}
+          isComplete={isComplete}
+          permissions={permissions}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Packing section */}
+      {move && money && move.packing_selected ? (
+        <Packing
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Other cost section */}
+      {money && move && move.other_cost_selected ? (
+        <OtherCost
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Surcharge section */}
+      {move && money && move.surchage_selected ? (
+        <Surcharge
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Fuel section */}
+      {move && money && move.fuel_cost_selected ? (
+        <Fuel
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Insurance section */}
+      {move && money && move.insurance_selected ? (
+        <Insurance
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Ferries section */}
+      {move && money && move.ferries_selected ? (
+        <Ferries
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Tip section */}
+      {move && money && move.tip_selected ? (
+        <Tip
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Taxes section */}
+      {move && move.taxes_selected ? (
+        <Taxes
+          move={move}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      ) : null}
+
+      {/* Actions */}
+      {/* Total section */}
+      {move && money && (
+        <Total
+          move={move}
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+        />
+      )}
+
+      {/* Payment section */}
+      {move && money && money.payment && money.payment !== 0 && (
+        <Payment money={money} payment={payment} />
+      )}
+
+      {!isComplete && permissions.can_edit_my_moves && (
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-around",
+            marginTop: 20
+          }}
+        >
+          <Button
+            style={[styles.modalBtn, styles.modalBtnSecondary]}
+            onPress={openAddChargeModal}
+          >
+            <FontAwesome name="plus" size={18} />
+            <Text
+              style={{
+                fontSize: 14,
+                color: "#444"
+              }}
+            >
+              Add Charge
+            </Text>
+          </Button>
+        </View>
+      )}
+
+      {/** MODAL FOR ADD CHARGE* */}
+      <Modal isVisible={addChargeModalVisible} style={styles.modal}>
+        <AddChargeModal
+          discount1Selected={discount1Selected}
+          discount2Selected={discount2Selected}
+          discount3Selected={discount3Selected}
+          packingSelected={packingSelected}
+          otherCostSelected={otherCostSelected}
+          surchargeSelected={surchargeSelected}
+          tipSelected={tipSelected}
+          ferriesSelected={ferriesSelected}
+          fuelSelected={fuelSelected}
+          insuranceSelected={insuranceSelected}
+          settlementSelected={settlementSelected}
+          cancelChargeModal={cancelChargeModal}
+          onChargeCheck={onChargeCheck}
+          //
+          acceptChargeModal={AcceptChargeModal}
+          closeAddChargeModal={closeAddChargeModal}
+          updateCostsSelected={updateCostsSelected}
+          money={money}
+          move={move}
+          where={where}
+          when={when}
+          provinceTaxes={provinceTaxes}
+        />
+      </Modal>
+    </View>
+  );
+}
+
+export default MoneySection;

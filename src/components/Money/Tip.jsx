@@ -1,10 +1,11 @@
+/* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { StyleSheet } from "react-native";
-import { View, Text, Picker, Input, Item } from "native-base";
+import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { round } from "../../utils/helperFunction";
 
-const Tip = ({ money, permissions, isComplete, onChangeTextHandler }) => {
+function Tip({ money, permissions, isComplete, onChangeTextHandler }) {
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -39,7 +40,7 @@ const Tip = ({ money, permissions, isComplete, onChangeTextHandler }) => {
       </View>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   grayLine: {

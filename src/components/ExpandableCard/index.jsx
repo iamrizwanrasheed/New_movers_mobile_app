@@ -1,3 +1,6 @@
+/* eslint-disable consistent-return */
+/* eslint-disable camelcase */
+/* eslint-disable no-underscore-dangle */
 import React, { useEffect, useState } from "react";
 import { Card, CardItem, View } from "native-base";
 import { Text, TouchableOpacity, Animated } from "react-native";
