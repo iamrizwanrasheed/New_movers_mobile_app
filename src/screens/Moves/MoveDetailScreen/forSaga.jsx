@@ -113,7 +113,7 @@ class MoveDetailScreen extends React.Component {
       } else if (
         (stage === "Book" || stage === null) &&
         !received &&
-        sub_stage != "Invoice"
+        sub_stage !== "Invoice"
       ) {
         // Move is Booked and need Confirm
         actionColor = "#34a853";
@@ -122,7 +122,7 @@ class MoveDetailScreen extends React.Component {
       } else if (
         (stage === "Book" || stage === null) &&
         received &&
-        sub_stage != "Invoice"
+        sub_stage !== "Invoice"
       ) {
         // Move is Booked and is confirmed
         actionColor = "#34a853";

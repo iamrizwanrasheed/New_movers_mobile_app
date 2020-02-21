@@ -12,7 +12,7 @@ import {
   TextAddress,
   ContentLoadingData,
   LoadingDataTouchableOpacity,
-  TextLoadingData,
+  // TextLoadingData,
   TextForButtonBlue
 } from "./styles";
 import styles from "./stylesNatives";
@@ -98,7 +98,7 @@ export default class WhereSection extends React.Component {
           where.location_from[0].start_address
         ) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&query=${where.location_from.start_address}`
+            `https://www.google.com/maps/dir/?api=1&destination=${where.location_from[0].start_address}`
           );
         }
 
@@ -113,9 +113,10 @@ export default class WhereSection extends React.Component {
         // }
         break;
       case "stop":
+        // console.log(where.location_to);
         if (where.location_to.length > 0 && where.location_to[0].stop_address) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&query=${where.location_to.stop_address}`
+            `https://www.google.com/maps/dir/?api=1&destination=${where.location_to[0].stop_address}`
           );
         }
         // destNo = where.location_to.length > 0 && where.location_to[0].no;
@@ -253,7 +254,7 @@ export default class WhereSection extends React.Component {
           <Button
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "start")}
-            disabled={!permissions.can_view_name_street_no}
+            // disabled={!permissions.can_view_name_street_no}
           >
             <TextAddress uppercase={false}>Address 1</TextAddress>
           </Button>
@@ -262,7 +263,7 @@ export default class WhereSection extends React.Component {
           <Button
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "stop")}
-            disabled={!permissions.can_view_name_street_no}
+            // disabled={!permissions.can_view_name_street_no}
           >
             <TextAddress uppercase={false}>Address 2</TextAddress>
           </Button>
