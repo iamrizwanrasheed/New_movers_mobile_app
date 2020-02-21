@@ -72,6 +72,7 @@ function MoveCost({
               onChange={event =>
                 onChangeTextHandler(event.nativeEvent.text, "move_hourly_rate")
               }
+              keyboardType="decimal-pad"
             />
           </Item>
         </View>

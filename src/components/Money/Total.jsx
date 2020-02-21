@@ -28,6 +28,7 @@ const Total = ({
             onChange={event =>
               onChangeTextHandler(event.nativeEvent.text, "deposit")
             }
+            keyboardType="decimal-pad"
           />
         </Item>
       </View>

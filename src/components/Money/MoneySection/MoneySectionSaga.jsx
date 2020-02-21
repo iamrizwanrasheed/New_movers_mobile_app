@@ -157,6 +157,7 @@ function MoneySection(props) {
     updateCostsSelected,
     provinceTaxes
   } = props;
+  // console.log(money);
 
   return (
     <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>

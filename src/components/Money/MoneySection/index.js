@@ -680,6 +680,8 @@ export default class MoneySection extends React.Component {
       handleActionButton
     } = this.props;
     const { addChargeModalVisible } = this.state;
+
+    // console.log(money);
     return (
       <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
         {/* Move cost section */}
