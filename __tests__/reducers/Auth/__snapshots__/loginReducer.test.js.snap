@@ -2,28 +2,28 @@
 
 exports[`login_reducer getData 1`] = `
 Object {
-  "error": false,
+  "errorLogin": false,
   "isFetching": true,
 }
 `;
 
 exports[`login_reducer getDataError 1`] = `
 Object {
-  "error": "Invalid crendentials",
+  "errorLogin": "Invalid crendentials",
   "isFetching": false,
 }
 `;
 
 exports[`login_reducer getDataFailure 1`] = `
 Object {
-  "error": undefined,
+  "errorLogin": undefined,
   "isFetching": false,
 }
 `;
 
 exports[`login_reducer getDataSuccess 1`] = `
 Object {
-  "error": false,
+  "errorLogin": false,
   "isFetching": false,
 }
 `;
