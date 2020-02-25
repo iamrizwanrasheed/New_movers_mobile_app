@@ -1,3 +1,4 @@
+/* eslint-disable radix */
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, { useState } from "react";
@@ -13,6 +14,7 @@ const Insurance = ({
   permissions,
   money,
   onChangeTextHandler,
+  updateInsuranceType,
   updateInsuranceAmount,
   updateInsuranceValuation,
   stateData,
@@ -20,15 +22,22 @@ const Insurance = ({
   set_timeout
 }) => {
   const [state_insurance_amount, set_state_insurance_amount] = useState(
-    round(parseFloat(money.insurance.amount || 0), 2)
+    money.insurance.insurance_type === "% of Move Cost"
+      ? parseInt(money.insurance.amount) || 0
+      : round(parseFloat(money.insurance.amount || 0), 2)
   );
 
-  function onChangeInsurance(value) {
+  /** TODO: falta ver insurance */
+
+  function onChangeInsuranceAmount(value) {
     set_state_insurance_amount(value.substring(1));
   }
 
-  function onBlurInsurance() {
-    const value = round(parseFloat(state_insurance_amount || 0), 2);
+  function onBlurInsuranceAmount() {
+    const value =
+      money.insurance.insurance_type === "% of Move Cost"
+        ? parseInt(state_insurance_amount)
+        : round(parseFloat(state_insurance_amount || 0), 2);
 
     onChangeTextHandler(
       timeout,
@@ -36,10 +45,45 @@ const Insurance = ({
       value,
       "insurance_amount",
       stateData,
-      updateInsuranceValuation
+      updateInsuranceAmount
     );
 
     set_state_insurance_amount(value);
+  }
+
+  function updateInsuranceAmountInType(value) {
+    /**
+     * value here is fuel type
+     */
+
+    const cleanValue =
+      value === "% of Move Cost"
+        ? parseInt(state_insurance_amount)
+        : round(parseFloat(state_insurance_amount || 0), 2);
+
+    set_state_insurance_amount(cleanValue);
+
+    onChangeTextHandler(
+      timeout,
+      set_timeout,
+      cleanValue,
+      "insurance_amount",
+      stateData,
+      updateInsuranceAmount
+    );
+  }
+
+  function onChangeInsuranceType(value) {
+    onChangeTextHandler(
+      timeout,
+      set_timeout,
+      value,
+      "insurance_type",
+      stateData,
+      updateInsuranceType
+    );
+
+    updateInsuranceAmountInType(value);
   }
 
   return (
@@ -71,16 +115,7 @@ const Insurance = ({
                   : "Fixed"
               }
               enabled={!isComplete && permissions.can_edit_my_moves}
-              onValueChange={value =>
-                onChangeTextHandler(
-                  timeout,
-                  set_timeout,
-                  value,
-                  "insurance_type",
-                  stateData,
-                  updateInsuranceAmount
-                )
-              }
+              onValueChange={value => onChangeInsuranceType(value)}
               style={styles.input}
             >
               <Item label="Fixed" value="Fixed" />
@@ -102,8 +137,10 @@ const Insurance = ({
                   : "$") + state_insurance_amount
               }
               editable={!isComplete && permissions.can_edit_my_moves}
-              onChange={event => onChangeInsurance(event.nativeEvent.text)}
-              onBlur={() => onBlurInsurance()}
+              onChange={event =>
+                onChangeInsuranceAmount(event.nativeEvent.text)
+              }
+              onBlur={() => onBlurInsuranceAmount()}
               keyboardType="decimal-pad"
             />
           </Item>
@@ -118,8 +155,12 @@ const Insurance = ({
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={event =>
                 onChangeTextHandler(
+                  timeout,
+                  set_timeout,
                   event.nativeEvent.text,
-                  "insurance_valuation"
+                  "insurance_valuation",
+                  stateData,
+                  updateInsuranceValuation
                 )
               }
             />

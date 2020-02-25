@@ -59,7 +59,7 @@ function ExpandableCard({ title, icon, info, move, children }) {
       title === "Money"
     ) {
       toggle();
-      toggle();
+      // toggle();
     }
   }, [title, icon, info, move]);
 

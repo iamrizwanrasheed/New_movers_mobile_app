@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React from "react";
+import React, { useState } from "react";
 
 import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -18,6 +18,29 @@ export default function Ferries({
   timeout,
   set_timeout
 }) {
+  const [state_ferries, set_state_ferries] = useState(
+    round(parseFloat(money.ferries.amount || 0), 2)
+  );
+
+  function onChangeFerries(value) {
+    set_state_ferries(value.substring(1));
+  }
+
+  function onBlurFerries() {
+    const value = round(parseFloat(state_ferries || 0), 2);
+
+    onChangeTextHandler(
+      timeout,
+      set_timeout,
+      value,
+      "ferry_amount",
+      stateData,
+      updateFerryCostAmount
+    );
+
+    set_state_ferries(value);
+  }
+
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -41,21 +64,11 @@ export default function Ferries({
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={`$${round(
-                parseFloat(money.ferries.amount || 0),
-                2
-              )}`}
+              defaultValue={`$${state_ferries}`}
               editable={!isComplete && permissions.can_edit_my_moves}
-              onChange={event =>
-                onChangeTextHandler(
-                  timeout,
-                  set_timeout,
-                  event.nativeEvent.text,
-                  "ferry_amount",
-                  stateData,
-                  updateFerryCostAmount
-                )
-              }
+              onChange={event => onChangeFerries(event.nativeEvent.text)}
+              onBlur={() => onBlurFerries()}
+              keyboardType="decimal-pad"
             />
           </Item>
         </View>

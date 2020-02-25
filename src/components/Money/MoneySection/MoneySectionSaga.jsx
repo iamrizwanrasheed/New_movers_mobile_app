@@ -304,6 +304,7 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateInsuranceType={actionsProps.updateInsuranceType}
           updateInsuranceAmount={actionsProps.updateInsuranceAmount}
           updateInsuranceValuation={actionsProps.updateInsuranceValuation}
           stateData={stateData}
