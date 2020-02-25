@@ -58,17 +58,8 @@ function ExpandableCard({ title, icon, info, move, children }) {
         move.discount3_selected !== state_move.discount3_selected) &&
       title === "Money"
     ) {
-      const initialValue = expanded ? max_height + min_height : min_height;
-
-      const finalValue = expanded ? min_height : max_height + min_height;
-
-      set_expanded(true);
-
-      animation.setValue(initialValue);
-      Animated.spring(animation, {
-        toValue: finalValue,
-        friction: 10
-      }).start();
+      toggle();
+      toggle();
     }
   }, [title, icon, info, move]);
 

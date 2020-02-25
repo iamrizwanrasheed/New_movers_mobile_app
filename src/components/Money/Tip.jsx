@@ -1,11 +1,44 @@
+/* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet } from "react-native";
 import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { round } from "../../utils/helperFunction";
 
-function Tip({ money, permissions, isComplete, onChangeTextHandler }) {
+function Tip({
+  money,
+  permissions,
+  isComplete,
+  onChangeTextHandler,
+  updateTipCostAmount,
+  stateData,
+  timeout,
+  set_timeout
+}) {
+  const [state_tip_amount, set_state_tip_amount] = useState(
+    round(parseFloat(money.tip.amount || 0), 2)
+  );
+
+  function onChangeTip(value) {
+    set_state_tip_amount(value.substring(1));
+  }
+
+  function onBlurTip() {
+    const value = round(parseFloat(state_tip_amount || 0), 2);
+
+    onChangeTextHandler(
+      timeout,
+      set_timeout,
+      value,
+      "tip_amount",
+      stateData,
+      updateTipCostAmount
+    );
+
+    set_state_tip_amount(value);
+  }
+
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -29,11 +62,11 @@ function Tip({ money, permissions, isComplete, onChangeTextHandler }) {
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={`$${round(parseFloat(money.tip.amount || 0), 2)}`}
+              defaultValue={`$${state_tip_amount}`}
               editable={!isComplete && permissions.can_edit_my_moves}
-              onChange={event =>
-                onChangeTextHandler(event.nativeEvent.text, "tip_amount")
-              }
+              onChange={event => onChangeTip(event.nativeEvent.text)}
+              onBlur={() => onBlurTip()}
+              keyboardType="decimal-pad"
             />
           </Item>
         </View>
