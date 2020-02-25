@@ -10,19 +10,21 @@ function MovesHeaderTitle({ navigation }) {
   return (
     <View
       style={{
-        height: 30
+        height: 30,
+        // backgroundColor: "#faa",
+        marginLeft: 60
       }}
     >
-      {navigation.state.routes[0].index === 0 ? (
-        <Image
-          source={IconImage}
-          style={{
-            width: 138,
-            height: 30,
-            resizeMode: "contain"
-          }}
-        />
-      ) : (
+      {/* {navigation.state.routes[0].index === 0 ? ( */}
+      <Image
+        source={IconImage}
+        style={{
+          width: 138,
+          height: 30,
+          resizeMode: "contain"
+        }}
+      />
+      {/* ) : (
         <Text
           style={{
             fontSize: 20,
@@ -34,7 +36,7 @@ function MovesHeaderTitle({ navigation }) {
         >
           Past Moves
         </Text>
-      )}
+      )} */}
     </View>
   );
 }

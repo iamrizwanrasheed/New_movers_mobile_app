@@ -1,3 +1,4 @@
+/* eslint-disable react/destructuring-assignment */
 import React, { useEffect, useState } from "react";
 // import Expo from "expo";
 import { Ionicons, FontAwesome } from "@expo/vector-icons";
@@ -183,8 +184,9 @@ function MovesScreen(props) {
                     ]}
                   >
                     <Text style={styles.cardHeaderText}>
-                      {getFormattedDate(move.move_time)}
-                      {move.client_name}
+                      {`${getFormattedDate(move.move_time)} · ${
+                        move.client_name
+                      }`}
                     </Text>
                   </CardItem>
 
