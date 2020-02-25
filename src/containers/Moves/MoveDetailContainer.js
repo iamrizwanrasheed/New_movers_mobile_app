@@ -41,8 +41,8 @@ import {
   updateGstTaxChecked,
   updatePstTaxChecked
 } from "../../actions/Moves/moveDetailAction";
-import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
-// import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen/forSaga";
+// import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
+import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen/forSaga";
 
 const mapStateToProps = state => ({ move: state.moveDetail });
 const mapDispatchToProps = dispatch => ({

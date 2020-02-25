@@ -13,9 +13,9 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
   // let timeDiffFormatted;
   // let allCost;
 
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
+  // let valueIn = value.replace("$", "");
+  // valueIn = valueIn.replace("%", "");
+  // valueIn = valueIn || 0;
 
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
@@ -34,7 +34,7 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
     data.money.move_cost.hourly_rate,
 
     data.move.discount_selected,
-    valueIn,
+    value,
     data.money.discount.discount_type,
 
     data.move.discount2_selected,
@@ -85,7 +85,7 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
   const fieldsToUpdate = [
     {
       fieldId: `discount[${data.money.move_cost.id}][amount]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -132,7 +132,7 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
   updateDiscount1Amount(
     data.move.id,
     fieldsToUpdate,
-    valueIn,
+    value,
     allCost.newMoveCost,
     allCost.newDiscount1Cost,
     allCost.newDiscount2Cost,

@@ -630,7 +630,7 @@ function MoveDetailScreen(props) {
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
-              <FontAwesome name={stateActionIcon} />
+              <FontAwesome name={stateActionIcon || "spinner"} />
             </Fab>
           </View>
         ) : null}

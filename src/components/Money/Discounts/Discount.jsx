@@ -1,3 +1,4 @@
+/* eslint-disable radix */
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, { useState } from "react";
@@ -16,7 +17,9 @@ export const Discount = ({
   handleOnChangeTextHandler
 }) => {
   const [state_amount, set_state_amount] = useState(
-    round(parseFloat(amount || 0), 2)
+    discountType === "Percent"
+      ? parseInt(amount)
+      : round(parseFloat(amount || 0), 2)
   );
 
   function onChangeMount(value) {
@@ -25,10 +28,25 @@ export const Discount = ({
   }
 
   function onBlurMount() {
-    const value = round(parseFloat(state_amount || 0), 2);
+    const value =
+      discountType === "Percent"
+        ? parseInt(state_amount)
+        : round(parseFloat(state_amount || 0), 2);
+
     handleOnChangeTextHandler(value, "amount");
     set_state_amount(value);
   }
+
+  function onChangeDropdown(value) {
+    handleOnChangeTextHandler(value, "type");
+
+    set_state_amount(
+      value === "Percent"
+        ? parseInt(state_amount)
+        : round(parseFloat(state_amount || 0), 2)
+    );
+  }
+
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -46,6 +64,7 @@ export const Discount = ({
       <View style={styles.grayLine} />
 
       {/** Type and Amount */}
+
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 8 }}>
           <Text style={styles.label}>TYPE</Text>
@@ -54,7 +73,7 @@ export const Discount = ({
               mode="dropdown"
               selectedValue={discountType || "Percent"}
               enabled={!isComplete && permissions.can_edit_my_moves}
-              onValueChange={value => handleOnChangeTextHandler(value, "type")}
+              onValueChange={value => onChangeDropdown(value)}
               style={styles.input}
             >
               <Item label="Percent" value="Percent" />
@@ -70,8 +89,7 @@ export const Discount = ({
             <Input
               placeholderTextColor="gray"
               defaultValue={
-                (discountType === "Percent" ? "%" : "$") +
-                round(parseFloat(amount || 0), 2)
+                (discountType === "Percent" ? "%" : "$") + state_amount
               }
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={event => onChangeMount(event.nativeEvent.text)}
