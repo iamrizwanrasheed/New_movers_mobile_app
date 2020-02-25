@@ -13,9 +13,11 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
   // let timeDiffFormatted;
   // let allCost;
 
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
+  console.log(value);
+
+  // let valueIn = value.replace("$", "");
+  // valueIn = valueIn.replace("%", "");
+  // valueIn = valueIn || 0;
 
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
@@ -42,7 +44,7 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
     data.money.discount.discount_type2,
 
     data.move.discount3_selected,
-    valueIn,
+    value,
     data.money.discount.discount_type3,
 
     data.move.fuel_cost_selected,
@@ -85,7 +87,7 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
   const fieldsToUpdate = [
     {
       fieldId: `discount[${data.money.move_cost.id}][amount3]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -144,7 +146,6 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
     allCost.pstTax,
     allCost.newBalanceDue
   );
-
 }
 
-export function DiscoundAmoun3;
+export default DiscoundAmoun3;

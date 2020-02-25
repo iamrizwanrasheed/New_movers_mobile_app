@@ -23,7 +23,7 @@ const Fuel = ({
 }) => {
   const [state_fuel_amount, set_state_fuel_amount] = useState(
     money.fuel.fuel_type === "% of Move Cost"
-      ? parseInt(money.fuel.amount)
+      ? parseInt(money.fuel.amount) || 0
       : round(parseFloat(money.fuel.amount || 0), 2)
   );
 
@@ -36,7 +36,10 @@ const Fuel = ({
   }
 
   function onBlurFuelAmount() {
-    const value = round(parseFloat(state_fuel_amount || 0), 2);
+    const value =
+      money.fuel.fuel_type === "% of Move Cost"
+        ? parseInt(state_fuel_amount) || 0
+        : round(parseFloat(state_fuel_amount || 0), 2);
 
     onChangeTextHandler(
       timeout,
@@ -77,6 +80,7 @@ const Fuel = ({
       value === "% of Move Cost"
         ? parseInt(state_fuel_amount)
         : round(parseFloat(state_fuel_amount || 0), 2);
+
     set_state_fuel_amount(cleanValue);
 
     onChangeTextHandler(

@@ -100,6 +100,7 @@ function MoveCost({
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>MIN TOTAL TIME</Text>
           <ButtonTimePicker
+            style={styles.input}
             title="Min Total Time"
             type="min_total_time"
             isEditable={
