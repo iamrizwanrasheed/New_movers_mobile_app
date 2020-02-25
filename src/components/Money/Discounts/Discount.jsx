@@ -1,5 +1,6 @@
+/* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet } from "react-native";
 import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -12,79 +13,97 @@ export const Discount = ({
   discount,
   permissions,
   isComplete,
-  onChangeTextHandler
-}) => (
-  <View>
-    {/** Header - Move cost and amount */}
-    <View style={styles.sectionHeader}>
-      <View style={styles.titleAndIcon}>
-        <FontAwesome5 name="tag" size={18} style={styles.icon} />
-        <Text style={styles.title}>Discount</Text>
+  handleOnChangeTextHandler
+}) => {
+  const [state_amount, set_state_amount] = useState(
+    round(parseFloat(amount || 0), 2)
+  );
+
+  function onChangeMount(value) {
+    const cleanValue = value.substring(1);
+    set_state_amount(cleanValue);
+  }
+
+  function onBlurMount() {
+    const value = round(parseFloat(state_amount || 0), 2);
+    handleOnChangeTextHandler(value, "amount");
+    set_state_amount(value);
+  }
+  return (
+    <View>
+      {/** Header - Move cost and amount */}
+      <View style={styles.sectionHeader}>
+        <View style={styles.titleAndIcon}>
+          <FontAwesome5 name="tag" size={18} style={styles.icon} />
+          <Text style={styles.title}>Discount</Text>
+        </View>
+        <Text style={styles.amount}>
+          -${round(parseFloat(discount || 0), 2)}
+        </Text>
       </View>
-      <Text style={styles.amount}>-${round(parseFloat(discount || 0), 2)}</Text>
-    </View>
 
-    {/* Gray line */}
-    <View style={styles.grayLine} />
+      {/* Gray line */}
+      <View style={styles.grayLine} />
 
-    {/** Type and Amount */}
-    <View style={styles.sectionContainer}>
-      <View style={{ flex: 1, marginRight: 8 }}>
-        <Text style={styles.label}>TYPE</Text>
-        <View style={styles.pickerWrapper}>
-          <Picker
-            mode="dropdown"
-            selectedValue={discountType || "Percent"}
-            enabled={!isComplete && permissions.can_edit_my_moves}
-            onValueChange={value => onChangeTextHandler(value, "type")}
-            style={styles.input}
-          >
-            <Item label="Percent" value="Percent" />
-            <Item label="Hourly" value="Hourly" />
-            <Item label="Flat" value="Flat" />
-          </Picker>
+      {/** Type and Amount */}
+      <View style={styles.sectionContainer}>
+        <View style={{ flex: 1, marginRight: 8 }}>
+          <Text style={styles.label}>TYPE</Text>
+          <View style={styles.pickerWrapper}>
+            <Picker
+              mode="dropdown"
+              selectedValue={discountType || "Percent"}
+              enabled={!isComplete && permissions.can_edit_my_moves}
+              onValueChange={value => handleOnChangeTextHandler(value, "type")}
+              style={styles.input}
+            >
+              <Item label="Percent" value="Percent" />
+              <Item label="Hourly" value="Hourly" />
+              <Item label="Flat" value="Flat" />
+            </Picker>
+          </View>
+        </View>
+
+        <View style={{ flex: 1, width: "90%" }}>
+          <Text style={styles.label}>AMOUNT</Text>
+          <Item regular style={styles.input}>
+            <Input
+              placeholderTextColor="gray"
+              defaultValue={
+                (discountType === "Percent" ? "%" : "$") +
+                round(parseFloat(amount || 0), 2)
+              }
+              editable={!isComplete && permissions.can_edit_my_moves}
+              onChange={event => onChangeMount(event.nativeEvent.text)}
+              onBlur={() => onBlurMount()}
+              keyboardType="decimal-pad"
+            />
+          </Item>
         </View>
       </View>
 
-      <View style={{ flex: 1, width: "90%" }}>
-        <Text style={styles.label}>AMOUNT</Text>
-        <Item regular style={styles.input}>
-          <Input
-            placeholderTextColor="gray"
-            defaultValue={
-              (discountType === "Percent" ? "%" : "$") +
-              round(parseFloat(amount || 0), 2)
-            }
-            editable={!isComplete && permissions.can_edit_my_moves}
-            onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "amount")
-            }
-          />
-        </Item>
-      </View>
-    </View>
-
-    {/** Description */}
-    <View style={styles.sectionContainer}>
-      <View style={{ flex: 1, width: "90%" }}>
-        <Text style={styles.label}>DESCRIPTION</Text>
-        <View style={styles.pickerWrapper}>
-          <Picker
-            mode="dropdown"
-            selectedValue={notes || "Cash"}
-            enabled={!isComplete && permissions.can_edit_my_moves}
-            onValueChange={value => onChangeTextHandler(value, "notes")}
-            style={styles.input}
-          >
-            <Item label="Cash" value="Cash" />
-            <Item label="Mid Month" value="Mid Month" />
-            <Item label="Settlement" value="Settlement" />
-          </Picker>
+      {/** Description */}
+      <View style={styles.sectionContainer}>
+        <View style={{ flex: 1, width: "90%" }}>
+          <Text style={styles.label}>DESCRIPTION</Text>
+          <View style={styles.pickerWrapper}>
+            <Picker
+              mode="dropdown"
+              selectedValue={notes || "Cash"}
+              enabled={!isComplete && permissions.can_edit_my_moves}
+              onValueChange={value => handleOnChangeTextHandler(value, "notes")}
+              style={styles.input}
+            >
+              <Item label="Cash" value="Cash" />
+              <Item label="Mid Month" value="Mid Month" />
+              <Item label="Settlement" value="Settlement" />
+            </Picker>
+          </View>
         </View>
       </View>
     </View>
-  </View>
-);
+  );
+};
 
 const styles = StyleSheet.create({
   grayLine: {

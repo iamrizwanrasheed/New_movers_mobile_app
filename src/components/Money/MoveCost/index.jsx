@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
@@ -18,8 +19,13 @@ function MoveCost({
   when,
   actionName,
   handleActionButton,
+  isComplete,
   onChangeTextHandler,
-  isComplete
+  updateMoveCostType,
+  updateMoveHourlyRate,
+  stateData,
+  timeout,
+  set_timeout
 }) {
   return (
     <View>
@@ -49,7 +55,14 @@ function MoveCost({
               }
               enabled={!isComplete && permissions.can_edit_my_moves}
               onValueChange={value =>
-                onChangeTextHandler(value, "move_cost_type")
+                onChangeTextHandler(
+                  timeout,
+                  set_timeout,
+                  value,
+                  "move_cost_type",
+                  stateData,
+                  updateMoveCostType
+                )
               }
             >
               <Item label="Hourly" value="Hourly" />
@@ -70,7 +83,14 @@ function MoveCost({
               editable={!isComplete && permissions.can_edit_my_moves}
               style={styles.input}
               onChange={event =>
-                onChangeTextHandler(event.nativeEvent.text, "move_hourly_rate")
+                onChangeTextHandler(
+                  timeout,
+                  set_timeout,
+                  event.nativeEvent.text,
+                  "move_hourly_rate",
+                  stateData,
+                  updateMoveHourlyRate
+                )
               }
               keyboardType="decimal-pad"
             />

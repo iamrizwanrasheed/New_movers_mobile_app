@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { View, Text, ListItem, Body } from "native-base";
@@ -10,6 +11,11 @@ import styles from "./stylesNatives";
 export default function Taxes({
   move,
   onChangeTextHandler,
+  updateGstTaxChecked,
+  updatePstTaxChecked,
+  stateData,
+  timeout,
+  set_timeout,
   isComplete,
   permissions
 }) {
@@ -30,6 +36,7 @@ export default function Taxes({
       <View style={styles.grayLine} />
 
       {/** Amount */}
+      {/* {console.log(move)} */}
       <View>
         <ListItem>
           <CheckBox
@@ -37,8 +44,12 @@ export default function Taxes({
               !isComplete && permissions.can_edit_my_moves
                 ? () =>
                     onChangeTextHandler(
+                      timeout,
+                      set_timeout,
                       !move.gst_hst_checked,
-                      "tax_gst_checked"
+                      "tax_gst_checked",
+                      stateData,
+                      updateGstTaxChecked
                     )
                 : null
             }
@@ -61,7 +72,14 @@ export default function Taxes({
             onPress={
               !isComplete && permissions.can_edit_my_moves
                 ? () =>
-                    onChangeTextHandler(!move.pst_checked, "tax_pst_checked")
+                    onChangeTextHandler(
+                      timeout,
+                      set_timeout,
+                      !move.pst_checked,
+                      "tax_pst_checked",
+                      stateData,
+                      updatePstTaxChecked
+                    )
                 : null
             }
             containerStyle={styles.checkbox}

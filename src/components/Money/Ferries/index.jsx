@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 
@@ -11,7 +12,11 @@ export default function Ferries({
   money,
   permissions,
   isComplete,
-  onChangeTextHandler
+  onChangeTextHandler,
+  updateFerryCostAmount,
+  stateData,
+  timeout,
+  set_timeout
 }) {
   return (
     <View>
@@ -42,7 +47,14 @@ export default function Ferries({
               )}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={event =>
-                onChangeTextHandler(event.nativeEvent.text, "ferry_amount")
+                onChangeTextHandler(
+                  timeout,
+                  set_timeout,
+                  event.nativeEvent.text,
+                  "ferry_amount",
+                  stateData,
+                  updateFerryCostAmount
+                )
               }
             />
           </Item>

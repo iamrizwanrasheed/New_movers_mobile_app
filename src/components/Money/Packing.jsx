@@ -5,7 +5,17 @@ import { StyleSheet } from "react-native";
 import { View, Text, Item, Input } from "native-base";
 import { round } from "../../utils/helperFunction";
 
-const Packing = ({ isComplete, money, onChangeTextHandler, permissions }) => (
+const Packing = ({
+  isComplete,
+  money,
+  onChangeTextHandler,
+  permissions,
+  updateCharges,
+  updatePackingAmount,
+  stateData,
+  timeout,
+  set_timeout
+}) => (
   <View>
     {/** Header - Packing supplies amount */}
     <View style={styles.sectionHeader}>
@@ -31,7 +41,14 @@ const Packing = ({ isComplete, money, onChangeTextHandler, permissions }) => (
             defaultValue={money.packing_supplies.packing_details}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "packing_description")
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                event.nativeEvent.text,
+                "packing_description",
+                stateData,
+                updateCharges
+              )
             }
           />
         </Item>
@@ -48,7 +65,14 @@ const Packing = ({ isComplete, money, onChangeTextHandler, permissions }) => (
             )}`}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "packing_amount")
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                event.nativeEvent.text,
+                "packing_amount",
+                stateData,
+                updatePackingAmount
+              )
             }
           />
         </Item>

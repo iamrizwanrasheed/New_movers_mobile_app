@@ -7,7 +7,18 @@ import { round } from "../../../utils/helperFunction";
 
 import styles from "./stylesNatives";
 
-const Fuel = ({ isComplete, permissions, money, onChangeTextHandler }) => (
+const Fuel = ({
+  isComplete,
+  permissions,
+  money,
+  onChangeTextHandler,
+  updateFuelType,
+  updateFuelAmount,
+  updateFuelKilometers,
+  stateData,
+  timeout,
+  set_timeout
+}) => (
   <View>
     {/** Header - Packing supplies amount */}
     <View style={styles.sectionHeader}>
@@ -32,7 +43,16 @@ const Fuel = ({ isComplete, permissions, money, onChangeTextHandler }) => (
               money.fuel.fuel_type ? money.fuel.fuel_type : "Percent"
             }
             enabled={!isComplete && permissions.can_edit_my_moves}
-            onValueChange={value => onChangeTextHandler(value, "fuel_type")}
+            onValueChange={value =>
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                value,
+                "fuel_type",
+                stateData,
+                updateFuelType
+              )
+            }
             style={styles.input}
           >
             <Item label="Fixed" value="Fixed" />
@@ -53,7 +73,14 @@ const Fuel = ({ isComplete, permissions, money, onChangeTextHandler }) => (
             }
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "fuel_amount")
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                event.nativeEvent.text,
+                "fuel_amount",
+                stateData,
+                updateFuelAmount
+              )
             }
           />
         </Item>
@@ -67,7 +94,14 @@ const Fuel = ({ isComplete, permissions, money, onChangeTextHandler }) => (
             defaultValue={`${money.fuel.kilometers || 0} km`}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "fuel_kilometers")
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                event.nativeEvent.text,
+                "fuel_kilometers",
+                stateData,
+                updateFuelKilometers
+              )
             }
           />
         </Item>

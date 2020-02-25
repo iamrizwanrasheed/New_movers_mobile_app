@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { StyleSheet } from "react-native";
@@ -5,7 +6,17 @@ import { FontAwesome } from "@expo/vector-icons";
 import { View, Text, Item, Input } from "native-base";
 import { round } from "../../utils/helperFunction";
 
-const Surcharge = ({ money, permissions, isComplete, onChangeTextHandler }) => (
+const Surcharge = ({
+  money,
+  permissions,
+  isComplete,
+  onChangeTextHandler,
+  updateSurchargeCostAmount,
+  updateCharges,
+  stateData,
+  timeout,
+  set_timeout
+}) => (
   <View>
     {/** Header - Packing supplies amount */}
     <View style={styles.sectionHeader}>
@@ -32,8 +43,12 @@ const Surcharge = ({ money, permissions, isComplete, onChangeTextHandler }) => (
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
               onChangeTextHandler(
+                timeout,
+                set_timeout,
                 event.nativeEvent.text,
-                "surcharge_description"
+                "surcharge_description",
+                stateData,
+                updateCharges
               )
             }
           />
@@ -51,7 +66,14 @@ const Surcharge = ({ money, permissions, isComplete, onChangeTextHandler }) => (
             )}`}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "surcharge_amount")
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                event.nativeEvent.text,
+                "surcharge_amount",
+                stateData,
+                updateSurchargeCostAmount
+              )
             }
           />
         </Item>

@@ -46,6 +46,9 @@ function RenderCompleteMoveModal({
   receiverSelected,
   paymentTypeSelected,
   setState,
+  setStateReceiverSelected,
+  setStatePaymentTypeSelected,
+  setStatePaymentAmount,
   toggleCompleteModal,
   acceptCompleteModal,
   paymentAmount
@@ -81,7 +84,7 @@ function RenderCompleteMoveModal({
               style={styles.textInput}
               defaultValue={round(parseFloat(data.money.payment || 0), 2)}
               placeholderTextColor="gray"
-              onChangeText={text => setState({ paymentAmount: text })}
+              onChangeText={text => setStatePaymentAmount(text)}
             />
           </Item>
         )}
@@ -103,7 +106,7 @@ function RenderCompleteMoveModal({
         )}
 
         <Text style={styles.title}>Received By</Text>
-        <ListItem onPress={() => setState({ receiverSelected: "Truck" })}>
+        <ListItem onPress={() => setStateReceiverSelected("Truck")}>
           <Left>
             <Text>Truck</Text>
           </Left>
@@ -117,7 +120,7 @@ function RenderCompleteMoveModal({
             </TouchableOpacity>
           </Right>
         </ListItem>
-        <ListItem onPress={() => setState({ receiverSelected: "Company" })}>
+        <ListItem onPress={() => setStateReceiverSelected("Company")}>
           <Left>
             <Text>Company</Text>
           </Left>
@@ -133,7 +136,7 @@ function RenderCompleteMoveModal({
         </ListItem>
 
         <Text style={styles.title}>Payment Type</Text>
-        <ListItem onPress={() => setState({ paymentTypeSelected: "Cash" })}>
+        <ListItem onPress={() => setStatePaymentTypeSelected("Cash")}>
           <Left>
             <Text>Cash</Text>
           </Left>
@@ -147,7 +150,7 @@ function RenderCompleteMoveModal({
             </TouchableOpacity>
           </Right>
         </ListItem>
-        <ListItem onPress={() => setState({ paymentTypeSelected: "Online" })}>
+        <ListItem onPress={() => setStatePaymentTypeSelected("Online")}>
           <Left>
             <Text>Online</Text>
           </Left>
@@ -161,7 +164,7 @@ function RenderCompleteMoveModal({
             </TouchableOpacity>
           </Right>
         </ListItem>
-        <ListItem onPress={() => setState({ paymentTypeSelected: "Debit" })}>
+        <ListItem onPress={() => setStatePaymentTypeSelected("Debit")}>
           <Left>
             <Text>Debit</Text>
           </Left>
@@ -175,7 +178,7 @@ function RenderCompleteMoveModal({
             </TouchableOpacity>
           </Right>
         </ListItem>
-        <ListItem onPress={() => setState({ paymentTypeSelected: "Interac" })}>
+        <ListItem onPress={() => setStatePaymentTypeSelected("Interac")}>
           <Left>
             <Text>Interac</Text>
           </Left>

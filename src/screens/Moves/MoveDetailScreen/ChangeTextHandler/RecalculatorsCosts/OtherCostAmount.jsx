@@ -8,9 +8,9 @@ function OtherCostAmount(value, data, updateOtherCostAmount) {
   // let totalCostWithTaxes;
   // let newBalanceDue;
 
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
+  // let valueIn = value.replace("$", "");
+  // valueIn = valueIn.replace("%", "");
+  // valueIn = valueIn || 0;
   newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -
@@ -19,7 +19,7 @@ function OtherCostAmount(value, data, updateOtherCostAmount) {
   newTotalCost =
     parseFloat(newTotalCost) -
     parseFloat(data.money.other_cost.other_cost || 0) +
-    parseFloat(valueIn);
+    parseFloat(value);
 
   // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
   const stopLocationListLength = data.where.location_to.length;
@@ -58,7 +58,7 @@ function OtherCostAmount(value, data, updateOtherCostAmount) {
     },
     {
       fieldId: `other_cost[${data.money.move_cost.id}][other_cost]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `move_record[total_cost]`,
@@ -81,7 +81,7 @@ function OtherCostAmount(value, data, updateOtherCostAmount) {
   updateOtherCostAmount(
     data.move.id,
     fieldsToUpdate,
-    valueIn,
+    value,
     totalCostWithTaxes,
     newBalanceDue,
     pstTax,

@@ -12,7 +12,11 @@ export default function Settlement({
   money,
   permissions,
   isComplete,
-  onChangeTextHandler
+  onChangeTextHandler,
+  updateSettlementCostAmount,
+  stateData,
+  state_timeout,
+  state_set_timeout
 }) {
   const [timeout, set_timeout] = useState(0);
 
@@ -21,8 +25,24 @@ export default function Settlement({
     set_timeout(
       setTimeout(() => {
         showAlert(
-          () => onChangeTextHandler(`true_${value}`, "settlement_amount"),
-          () => onChangeTextHandler(`false_${value}`, "settlement_amount"),
+          () =>
+            onChangeTextHandler(
+              state_timeout,
+              state_set_timeout,
+              `true_${value}`,
+              "settlement_amount",
+              stateData,
+              updateSettlementCostAmount
+            ),
+          () =>
+            onChangeTextHandler(
+              state_timeout,
+              state_set_timeout,
+              `false_${value}`,
+              "settlement_amount",
+              stateData,
+              updateSettlementCostAmount
+            ),
           () => "Settlement",
           "Send Messages?"
         );

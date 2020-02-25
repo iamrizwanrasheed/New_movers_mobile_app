@@ -9,8 +9,8 @@ import { showAlert, singleAlert } from "../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
 
 // TODO: look validation
-// import MoneySection from "../../../components/Money/MoneySection";
-import MoneySection from "../../../components/Money/MoneySection/MoneySectionSaga";
+import MoneySection from "../../../components/Money/MoneySection";
+// import MoneySection from "../../../components/Money/MoneySection/MoneySectionSaga";
 // TODO: look validation
 
 import WhoSection from "../../../components/Who/WhoSection";

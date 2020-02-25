@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
@@ -7,7 +8,17 @@ import { round } from "../../../utils/helperFunction";
 
 import styles from "./stylesNatives";
 
-const Insurance = ({ isComplete, permissions, money, onChangeTextHandler }) => (
+const Insurance = ({
+  isComplete,
+  permissions,
+  money,
+  onChangeTextHandler,
+  updateInsuranceAmount,
+  updateInsuranceValuation,
+  stateData,
+  timeout,
+  set_timeout
+}) => (
   <View>
     {/** Header - Packing supplies amount */}
     <View style={styles.sectionHeader}>
@@ -37,7 +48,14 @@ const Insurance = ({ isComplete, permissions, money, onChangeTextHandler }) => (
             }
             enabled={!isComplete && permissions.can_edit_my_moves}
             onValueChange={value =>
-              onChangeTextHandler(value, "insurance_type")
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                value,
+                "insurance_type",
+                stateData,
+                updateInsuranceAmount
+              )
             }
             style={styles.input}
           >
@@ -61,7 +79,14 @@ const Insurance = ({ isComplete, permissions, money, onChangeTextHandler }) => (
             }
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "insurance_amount")
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                event.nativeEvent.text,
+                "insurance_amount",
+                stateData,
+                updateInsuranceValuation
+              )
             }
           />
         </Item>

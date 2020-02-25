@@ -1,7 +1,7 @@
 import { getTimeDiff } from "../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
 
-export default function AcceptChargeModal({
+export default function AcceptChargeModal(
   packingSelected,
   otherCostSelected,
   surchargeSelected,
@@ -21,23 +21,8 @@ export default function AcceptChargeModal({
   where,
   when,
   provinceTaxes
-}) {
-  // const {
-  //   packingSelected,
-  //   otherCostSelected,
-  //   surchargeSelected,
-  //   tipSelected,
-  //   fuelSelected,
-  //   ferriesSelected,
-  //   insuranceSelected,
-  //   discount1Selected,
-  //   discount2Selected,
-  //   discount3Selected,
-  //   settlementSelected
-  // } = this.state;
-  // const { money, move, where, when, provinceTaxes } = this.props;
-
-  const timeStart = money.start_time;
+) {
+  const timeStart = money.start_time || 0;
   const timeBreak = money.move_cost.breaks;
   const timeStop = money.stop_time;
   const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;

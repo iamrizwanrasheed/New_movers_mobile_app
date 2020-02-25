@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Button, Text, ListItem, CheckBox, Body } from "native-base";
 
+import AcceptChargeModal from "./AcceptChargeModal";
 import styles from "./stylesNative";
 
 function AddChargeModal({
@@ -18,7 +19,7 @@ function AddChargeModal({
   cancelChargeModal,
   onChargeCheck,
   //
-  acceptChargeModal,
+  // acceptChargeModal,
   closeAddChargeModal,
   updateCostsSelected,
   money,
@@ -28,7 +29,7 @@ function AddChargeModal({
   provinceTaxes
 }) {
   function handleAcceptChargeModal() {
-    acceptChargeModal(
+    AcceptChargeModal(
       packingSelected,
       otherCostSelected,
       surchargeSelected,

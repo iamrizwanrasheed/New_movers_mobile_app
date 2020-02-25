@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import React from "react";
 import { Discount } from "./Discount";
 
@@ -8,17 +9,42 @@ export default function Discount3({
   discount,
   permissions,
   isComplete,
-  onChangeTextHandler
+  onChangeTextHandler,
+  updateDiscount3Type,
+  stateData,
+  timeout,
+  set_timeout
 }) {
   function handleOnChangeTextHandler(value, type) {
     if (type === "type") {
-      onChangeTextHandler(value, "discount_type3");
+      onChangeTextHandler(
+        timeout,
+        set_timeout,
+        value,
+        "discount_type3",
+        stateData,
+        updateDiscount3Type
+      );
     }
     if (type === "amount") {
-      onChangeTextHandler(value, "discount_amount3");
+      onChangeTextHandler(
+        timeout,
+        set_timeout,
+        value,
+        "discount_amount3",
+        stateData,
+        updateDiscount3Type
+      );
     }
     if (type === "notes") {
-      onChangeTextHandler(value, "discount_notes3");
+      onChangeTextHandler(
+        timeout,
+        set_timeout,
+        value,
+        "discount_notes3",
+        stateData,
+        updateDiscount3Type
+      );
     }
   }
 
@@ -30,7 +56,7 @@ export default function Discount3({
       discount={discount}
       permissions={permissions}
       isComplete={isComplete}
-      onChangeTextHandler={handleOnChangeTextHandler}
+      handleOnChangeTextHandler={handleOnChangeTextHandler}
     />
   );
 }

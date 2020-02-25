@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
 import { StyleSheet } from "react-native";
@@ -9,7 +10,11 @@ const Total = ({
   money,
   isComplete,
   permissions,
-  onChangeTextHandler
+  onChangeTextHandler,
+  updateDeposit,
+  stateData,
+  timeout,
+  set_timeout
 }) => (
   <View>
     {/* Gray line */}
@@ -26,7 +31,14 @@ const Total = ({
             defaultValue={`$${round(parseFloat(money.desposit || 0), 2)}`}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChange={event =>
-              onChangeTextHandler(event.nativeEvent.text, "deposit")
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                event.nativeEvent.text,
+                "deposit",
+                stateData,
+                updateDeposit
+              )
             }
             keyboardType="decimal-pad"
           />

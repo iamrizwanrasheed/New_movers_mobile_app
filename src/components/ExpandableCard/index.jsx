@@ -58,7 +58,8 @@ function ExpandableCard({ title, icon, info, move, children }) {
         move.discount3_selected !== state_move.discount3_selected) &&
       title === "Money"
     ) {
-      toggle();
+      set_expanded(true);
+      // toggle();
     }
   }, [title, icon, info, move]);
 
@@ -88,7 +89,11 @@ function ExpandableCard({ title, icon, info, move, children }) {
             >
               {/* Title container */}
               <View style={styles.titleContainer}>
-                <FontAwesome name={state_icon} size={16} color="#7a7a7a" />
+                <FontAwesome
+                  name={state_icon || "support"}
+                  size={16}
+                  color="#7a7a7a"
+                />
                 <Text style={styles.title}>{state_title}</Text>
                 {state_info && !expanded ? (
                   <Text style={{ fontWeight: "bold" }}>{state_info}</Text>

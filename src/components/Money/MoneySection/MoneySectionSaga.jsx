@@ -23,7 +23,7 @@ import Surcharge from "../Surcharge";
 import Fuel from "../Fuel";
 
 import AddChargeModal from "./AddChargeModal";
-import AcceptChargeModal from "./AcceptChargeModal";
+
 import styles from "./stylesNative";
 
 function MoneySection(props) {
@@ -53,20 +53,6 @@ function MoneySection(props) {
     set_discount2Selected(props.move.discount2_selected || false);
     set_discount3Selected(props.move.discount3_selected || false);
     set_settlementSelected(props.move.settlement_selected || false);
-  }, []);
-
-  useEffect(() => {
-    set_packingSelected(props.move.packing_selected);
-    set_otherCostSelected(props.move.other_cost_selected);
-    set_surchargeSelected(props.move.surchage_selected);
-    set_tipSelected(props.move.tip_selected);
-    set_ferriesSelected(props.move.ferries_selected);
-    set_fuelSelected(props.move.fuel_cost_selected);
-    set_insuranceSelected(props.move.insurance_selected);
-    set_discount1Selected(props.move.discount_selected);
-    set_discount2Selected(props.move.discount2_selected);
-    set_discount3Selected(props.move.discount3_selected);
-    set_settlementSelected(props.move.settlement_selected);
   }, [props.move]);
 
   function onChargeCheck(charge) {
@@ -153,11 +139,14 @@ function MoneySection(props) {
     actionName,
     isComplete,
     onChangeTextHandler,
+    actionsProps,
+    stateData,
+    timeout,
+    set_timeout,
     handleActionButton,
     updateCostsSelected,
     provinceTaxes
   } = props;
-  // console.log(money);
 
   return (
     <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
@@ -171,9 +160,16 @@ function MoneySection(props) {
           permissions={permissions}
           handleActionButton={handleActionButton}
           onChangeTextHandler={onChangeTextHandler}
+          updateMoveCostType={actionsProps.updateMoveCostType}
+          updateMoveHourlyRate={actionsProps.updateMoveHourlyRate}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
           actionName={actionName}
         />
       ) : null}
+
+      {/* {console.log(money)} */}
 
       {/* Discount 1 section */}
       {move && money && move.discount_selected ? (
@@ -185,6 +181,10 @@ function MoneySection(props) {
           discountType={money.discount.discount_type}
           discount={money.discount.discount}
           onChangeTextHandler={onChangeTextHandler}
+          updateDiscount1Type={actionsProps.updateDiscount1Type}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -198,6 +198,10 @@ function MoneySection(props) {
           discountType={money.discount.discount_type2}
           discount={money.discount.discount2}
           onChangeTextHandler={onChangeTextHandler}
+          updateDiscount2Type={actionsProps.updateDiscount2Type}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -211,6 +215,10 @@ function MoneySection(props) {
           discountType={money.discount.discount_type3}
           discount={money.discount.discount3}
           onChangeTextHandler={onChangeTextHandler}
+          updateDiscount3Type={actionsProps.updateDiscount3Type}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -221,6 +229,10 @@ function MoneySection(props) {
           isComplete={isComplete}
           permissions={permissions}
           onChangeTextHandler={onChangeTextHandler}
+          updateSettlementCostAmount={actionsProps.updateSettlementCostAmount}
+          stateData={stateData}
+          state_timeout={timeout}
+          state_set_timeout={set_timeout}
         />
       ) : null}
 
@@ -231,6 +243,11 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateCharges={actionsProps.updateCharges}
+          updatePackingAmount={actionsProps.updatePackingAmount}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -241,6 +258,11 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateOtherCostAmount={actionsProps.updateOtherCostAmount}
+          updateCharges={actionsProps.updateCharges}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -251,6 +273,11 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateSurchargeCostAmount={actionsProps.updateSurchargeCostAmount}
+          updateCharges={actionsProps.updateCharges}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -261,6 +288,12 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateFuelType={actionsProps.updateFuelType}
+          updateFuelAmount={actionsProps.updateFuelAmount}
+          updateFuelKilometers={actionsProps.updateFuelKilometers}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -271,6 +304,11 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateInsuranceAmount={actionsProps.updateInsuranceAmount}
+          updateInsuranceValuation={actionsProps.updateInsuranceValuation}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -281,6 +319,10 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateFerryCostAmount={actionsProps.updateFerryCostAmount}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -291,6 +333,10 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateTipCostAmount={actionsProps.updateTipCostAmount}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -301,6 +347,11 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateGstTaxChecked={actionsProps.updateGstTaxChecked}
+          updatePstTaxChecked={actionsProps.updatePstTaxChecked}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       ) : null}
 
@@ -313,6 +364,10 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
+          updateDeposit={actionsProps.updateDeposit}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
         />
       )}
 
@@ -363,7 +418,7 @@ function MoneySection(props) {
           cancelChargeModal={cancelChargeModal}
           onChargeCheck={onChargeCheck}
           //
-          acceptChargeModal={AcceptChargeModal}
+          // acceptChargeModal={AcceptChargeModal}
           closeAddChargeModal={closeAddChargeModal}
           updateCostsSelected={updateCostsSelected}
           money={money}
