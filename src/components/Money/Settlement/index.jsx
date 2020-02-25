@@ -81,6 +81,7 @@ export default function Settlement({
               onChange={event =>
                 openSettlementConfirmationModal(event.nativeEvent.text)
               }
+              keyboardType="decimal-pad"
             />
           </Item>
         </View>

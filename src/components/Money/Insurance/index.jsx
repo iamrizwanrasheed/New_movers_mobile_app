@@ -153,6 +153,7 @@ const Insurance = ({
               placeholderTextColor="gray"
               defaultValue={money.insurance.valuation || 0}
               editable={!isComplete && permissions.can_edit_my_moves}
+              keyboardType="decimal-pad"
               onChange={event =>
                 onChangeTextHandler(
                   timeout,

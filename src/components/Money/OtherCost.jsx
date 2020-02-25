@@ -101,17 +101,8 @@ const OtherCost = ({
               defaultValue={`$${state_other_cost_amount}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               keyboardType="decimal-pad"
-              onChange={
-                event => onChangeOtherCostAmount(event.nativeEvent.text)
-
-                // onChangeTextHandler(
-                //   timeout,
-                //   set_timeout,
-                //   event.nativeEvent.text,
-                //   "other_cost_amount",
-                //   stateData,
-                //   updateOtherCostAmount
-                // )
+              onChange={event =>
+                onChangeOtherCostAmount(event.nativeEvent.text)
               }
               onBlur={() => onBlurOtherCostAmount()}
             />
