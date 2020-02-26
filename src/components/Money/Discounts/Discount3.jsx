@@ -11,6 +11,8 @@ export default function Discount3({
   isComplete,
   onChangeTextHandler,
   updateDiscount3Type,
+  updateDiscount3Amount,
+  updateDiscount3Notes,
   stateData,
   timeout,
   set_timeout
@@ -33,7 +35,7 @@ export default function Discount3({
         value,
         "discount_amount3",
         stateData,
-        updateDiscount3Type
+        updateDiscount3Amount
       );
     }
     if (type === "notes") {
@@ -43,10 +45,12 @@ export default function Discount3({
         value,
         "discount_notes3",
         stateData,
-        updateDiscount3Type
+        updateDiscount3Notes
       );
     }
   }
+
+  // console.log(amount);
 
   return (
     <Discount

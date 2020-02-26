@@ -1,7 +1,7 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -18,9 +18,17 @@ export const Discount = ({
 }) => {
   const [state_amount, set_state_amount] = useState(
     discountType === "Percent"
-      ? parseInt(amount)
+      ? parseInt(amount) || 0
       : round(parseFloat(amount || 0), 2)
   );
+
+  useEffect(() => {
+    set_state_amount(
+      discountType === "Percent"
+        ? parseInt(amount) || 0
+        : round(parseFloat(amount || 0), 2)
+    );
+  }, [amount, discountType, discount]);
 
   function onChangeMount(value) {
     const cleanValue = value.substring(1);
