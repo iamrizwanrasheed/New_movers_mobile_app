@@ -46,7 +46,10 @@ import {
   SET_FERRY_AMOUNT_SUCCESS,
   SET_DEPOSIT_AMOUNT_SUCCESS,
   SET_GST_TAX_CHECKED_SUCCESS,
-  SET_PST_TAX_CHECKED_SUCCESS
+  SET_PST_TAX_CHECKED_SUCCESS,
+  SET_STAIR_CHARGE_AMOUNT_SUCCESS,
+  SET_STAIR_CHARGE_TYPE_SUCCESS,
+  SET_STAIR_CHARGE_STAIRS_SUCCESS
 } from "../../constants/ActionType";
 import {
   movedetails,
@@ -55,6 +58,12 @@ import {
   setSendInvoiceStageAPI,
   updateMoveDetails
 } from "../../api";
+
+// import {
+//   updateStairChargeType,
+//   updateStairChargeAmount,
+//   updateStairChargeStair
+// } from "./stairChargeActions";
 
 export const getData = item => ({
   type: FETCHING_DATA,
@@ -164,7 +173,10 @@ export const setCostsSelectedSuccess = (
   discount3Amount,
   discount3Cost,
   newTotalCost,
-  newBalanceDue
+  newBalanceDue,
+  stairChargeAmount,
+  stairChargeType,
+  stairChargeStairs
 ) => ({
   type: SET_COSTS_SELECTED_SUCCESS,
   item,
@@ -205,7 +217,10 @@ export const setCostsSelectedSuccess = (
   discount3Amount,
   discount3Cost,
   newTotalCost,
-  newBalanceDue
+  newBalanceDue,
+  stairChargeAmount,
+  stairChargeType,
+  stairChargeStairs
 });
 
 export const setCostHourlyStartDataSuccess = (
@@ -216,6 +231,7 @@ export const setCostHourlyStartDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   timeStart,
@@ -233,6 +249,7 @@ export const setCostHourlyStartDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   timeStart,
@@ -251,6 +268,7 @@ export const setCostHourlyStopDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   timeStop,
@@ -268,6 +286,7 @@ export const setCostHourlyStopDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   timeStop,
@@ -286,6 +305,7 @@ export const setCostHourlyBreakDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   timeBreak,
@@ -302,6 +322,7 @@ export const setCostHourlyBreakDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   timeBreak,
@@ -319,6 +340,7 @@ export const setCostHourlyMinimumTotalTimeDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   minimumTotalTime,
@@ -335,6 +357,7 @@ export const setCostHourlyMinimumTotalTimeDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   minimumTotalTime,
@@ -352,6 +375,7 @@ export const setEstimationTimeDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   estimatedWorkTime,
@@ -368,6 +392,7 @@ export const setEstimationTimeDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   estimatedWorkTime,
@@ -385,6 +410,7 @@ export const setCostHourlyTravelDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   timeTravel,
@@ -401,6 +427,7 @@ export const setCostHourlyTravelDataSuccess = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   newBalanceDue,
   timeTravel,
@@ -419,6 +446,7 @@ export const updateMoveCostTypeSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -434,6 +462,7 @@ export const updateMoveCostTypeSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -450,6 +479,7 @@ export const updateMoveHourlyRateSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -465,6 +495,7 @@ export const updateMoveHourlyRateSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -481,6 +512,7 @@ export const setDiscountType1Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -495,6 +527,7 @@ export const setDiscountType1Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -510,6 +543,7 @@ export const setDiscountAmount1Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -524,6 +558,7 @@ export const setDiscountAmount1Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -545,6 +580,7 @@ export const setDiscountType2Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -559,6 +595,7 @@ export const setDiscountType2Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -574,6 +611,7 @@ export const setDiscountAmount2Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -588,6 +626,7 @@ export const setDiscountAmount2Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -609,6 +648,7 @@ export const setDiscountType3Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -623,6 +663,7 @@ export const setDiscountType3Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -638,6 +679,7 @@ export const setDiscountAmount3Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -652,6 +694,7 @@ export const setDiscountAmount3Success = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -667,6 +710,7 @@ export const setFuelTypeSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -681,6 +725,7 @@ export const setFuelTypeSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -696,6 +741,7 @@ export const setFuelAmountSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -710,6 +756,7 @@ export const setFuelAmountSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -725,6 +772,7 @@ export const setFuelKilometersSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -739,6 +787,7 @@ export const setFuelKilometersSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -754,6 +803,7 @@ export const setInsuranceTypeSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -768,6 +818,7 @@ export const setInsuranceTypeSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -783,6 +834,7 @@ export const setInsuranceAmountSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -797,6 +849,7 @@ export const setInsuranceAmountSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -812,6 +865,7 @@ export const setInsuranceValuationSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -826,6 +880,7 @@ export const setInsuranceValuationSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -864,6 +919,7 @@ export const setDepositSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -878,6 +934,7 @@ export const setDepositSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -893,6 +950,7 @@ export const setGstTaxCheckedSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -907,6 +965,7 @@ export const setGstTaxCheckedSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -922,6 +981,7 @@ export const setPstTaxCheckedSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -936,6 +996,7 @@ export const setPstTaxCheckedSuccess = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -1063,6 +1124,7 @@ export const setConfirmAction = moveRecordId => dispatch => {
   });
 };
 
+/* see whats */
 export const updateCostsSelected = (
   moveId,
   fieldsToUpdate,
@@ -1103,7 +1165,10 @@ export const updateCostsSelected = (
   discount3Amount,
   discount3Cost,
   newTotalCost,
-  newBalanceDue
+  newBalanceDue,
+  stairChargeAmount,
+  stairChargeType,
+  stairChargeStairs
 ) => dispatch => {
   dispatch(updateData("MOVEDETAIL"));
   AsyncStorage.getItem("access_token", (err, token) => {
@@ -1151,7 +1216,10 @@ export const updateCostsSelected = (
                 discount3Amount,
                 discount3Cost,
                 newTotalCost,
-                newBalanceDue
+                newBalanceDue,
+                stairChargeAmount,
+                stairChargeType,
+                stairChargeStairs
               )
             );
           } else {
@@ -1175,6 +1243,7 @@ export const updateDiscount1Type = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1196,6 +1265,7 @@ export const updateDiscount1Type = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1223,6 +1293,7 @@ export const updateDiscount1Amount = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1244,6 +1315,7 @@ export const updateDiscount1Amount = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1294,6 +1366,7 @@ export const updateDiscount2Type = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1315,6 +1388,7 @@ export const updateDiscount2Type = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1342,6 +1416,7 @@ export const updateDiscount2Amount = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1363,6 +1438,7 @@ export const updateDiscount2Amount = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1413,6 +1489,7 @@ export const updateDiscount3Type = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1434,6 +1511,7 @@ export const updateDiscount3Type = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1461,6 +1539,7 @@ export const updateDiscount3Amount = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1482,6 +1561,7 @@ export const updateDiscount3Amount = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1532,6 +1612,7 @@ export const updateFuelType = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1553,6 +1634,7 @@ export const updateFuelType = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1580,6 +1662,7 @@ export const updateFuelAmount = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1601,6 +1684,7 @@ export const updateFuelAmount = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1628,6 +1712,7 @@ export const updateFuelKilometers = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1649,6 +1734,7 @@ export const updateFuelKilometers = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1676,6 +1762,7 @@ export const updateInsuranceType = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1697,6 +1784,7 @@ export const updateInsuranceType = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1724,6 +1812,7 @@ export const updateInsuranceAmount = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1745,6 +1834,7 @@ export const updateInsuranceAmount = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1772,6 +1862,7 @@ export const updateInsuranceValuation = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1793,6 +1884,7 @@ export const updateInsuranceValuation = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1820,6 +1912,7 @@ export const updateMoveCostType = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -1842,6 +1935,7 @@ export const updateMoveCostType = (
                 discount3Cost,
                 fuelCost,
                 insuranceCost,
+                newStairChargeCost,
                 totalCostWithTaxes,
                 hstTax,
                 pstTax,
@@ -1870,6 +1964,7 @@ export const updateMoveHourlyRate = (
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -1892,6 +1987,7 @@ export const updateMoveHourlyRate = (
                 discount3Cost,
                 fuelCost,
                 insuranceCost,
+                newStairChargeCost,
                 totalCostWithTaxes,
                 hstTax,
                 pstTax,
@@ -1920,6 +2016,7 @@ export const updateDeposit = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1941,6 +2038,7 @@ export const updateDeposit = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -1968,6 +2066,7 @@ export const updateGstTaxChecked = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -1989,6 +2088,7 @@ export const updateGstTaxChecked = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -2016,6 +2116,7 @@ export const updatePstTaxChecked = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -2037,6 +2138,7 @@ export const updatePstTaxChecked = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 hstTax,
                 pstTax,
@@ -2356,6 +2458,7 @@ export const setCostHourlyStartAction = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -2429,6 +2532,7 @@ export const setCostHourlyStartAction = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 newTotalCost,
                 newBalanceDue,
                 timeStart,
@@ -2462,6 +2566,7 @@ export const setCostHourlyStopAction = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -2534,6 +2639,7 @@ export const setCostHourlyStopAction = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 totalCostWithTaxes,
                 balanceDue,
                 timeStop,
@@ -2564,6 +2670,7 @@ export const setCostHourlyBreakAction = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -2636,6 +2743,7 @@ export const setCostHourlyBreakAction = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 totalCostWithTaxes,
                 balanceDue,
                 timeBreak,
@@ -2665,6 +2773,7 @@ export const setCostHourlyTravelAction = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -2737,6 +2846,7 @@ export const setCostHourlyTravelAction = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 totalCostWithTaxes,
                 balanceDue,
                 timeTravel,
@@ -2766,6 +2876,7 @@ export const setMinimumTotalTimeAction = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -2838,6 +2949,7 @@ export const setMinimumTotalTimeAction = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 totalCostWithTaxes,
                 balanceDue,
                 minimumTotalTime,
@@ -2867,6 +2979,7 @@ export const setEstimatedWorkTimeAction = (
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -2939,6 +3052,7 @@ export const setEstimatedWorkTimeAction = (
                 newDiscount3Cost,
                 newFuelCost,
                 newInsuranceCost,
+                newStairChargeCost,
                 totalCostWithTaxes,
                 balanceDue,
                 estimatedWorkTime,
@@ -3005,6 +3119,252 @@ export const moveDetailsAction = id => dispatch => {
         })
         .catch(err => {
           dispatch(getDataFailure("MOVEDETAIL"));
+        });
+    });
+  });
+};
+
+/* Stair here */
+
+export const setStairChargeTypeSuccess = (
+  item,
+  stairChargeType,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue
+) => ({
+  type: SET_STAIR_CHARGE_TYPE_SUCCESS,
+  item,
+  stairChargeType,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue
+});
+
+export const setStairChargeAmountSuccess = (
+  item,
+  stairChargeAmount,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue
+) => ({
+  type: SET_STAIR_CHARGE_AMOUNT_SUCCESS,
+  item,
+  stairChargeAmount,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue
+});
+
+const setStairChargeStairsSuccess = (
+  item,
+  stairChargeStairs,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue
+) => ({
+  type: SET_STAIR_CHARGE_STAIRS_SUCCESS,
+  item,
+  stairChargeStairs,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue
+});
+
+export const updateStairChargeType = (
+  moveId,
+  fieldsToUpdate,
+  stairChargeType,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
+) => dispatch => {
+  dispatch(updateData("MOVEDETAIL"));
+  AsyncStorage.getItem("access_token", (err, token) => {
+    AsyncStorage.getItem("company", (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
+        .then(response => {
+          if (response.status === "ok") {
+            dispatch(
+              setStairChargeTypeSuccess(
+                "MOVEDETAIL",
+                stairChargeType,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newStairChargeCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue
+              )
+            );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
+          }
+        })
+        .catch(err => {
+          dispatch(updateDataFailure("MOVEDETAIL"));
+        });
+    });
+  });
+};
+
+export const updateStairChargeAmount = (
+  moveId,
+  fieldsToUpdate,
+  stairChargeAmount,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
+) => dispatch => {
+  dispatch(updateData("MOVEDETAIL"));
+  AsyncStorage.getItem("access_token", (err, token) => {
+    AsyncStorage.getItem("company", (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
+        .then(response => {
+          // console.log(response);
+          if (response.status === "ok") {
+            dispatch(
+              setStairChargeAmountSuccess(
+                "MOVEDETAIL",
+                stairChargeAmount,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newStairChargeCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue
+              )
+            );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
+          }
+        })
+        .catch(err => {
+          dispatch(updateDataFailure("MOVEDETAIL"));
+        });
+    });
+  });
+};
+
+export const updateStairChargeStairs = (
+  moveId,
+  fieldsToUpdate,
+  stairChargeStairs,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
+) => dispatch => {
+  dispatch(updateData("MOVEDETAIL"));
+  AsyncStorage.getItem("access_token", (err, token) => {
+    AsyncStorage.getItem("company", (err, company) => {
+      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
+        .then(response => {
+          if (response.status === "ok") {
+            dispatch(
+              setStairChargeStairsSuccess(
+                "MOVEDETAIL",
+                stairChargeStairs,
+                newMoveCost,
+                newDiscount1Cost,
+                newDiscount2Cost,
+                newDiscount3Cost,
+                newFuelCost,
+                newInsuranceCost,
+                newStairChargeCost,
+                newTotalCost,
+                hstTax,
+                pstTax,
+                newBalanceDue
+              )
+            );
+          } else {
+            dispatch(updateDataError("MOVEDETAIL", response.error));
+          }
+        })
+        .catch(err => {
+          dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });
   });

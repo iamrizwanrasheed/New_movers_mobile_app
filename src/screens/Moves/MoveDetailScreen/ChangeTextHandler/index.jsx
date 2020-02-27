@@ -29,7 +29,10 @@ import {
   SettlementAmount,
   Deposit,
   TaxGstChecked,
-  TaxPstChecked
+  TaxPstChecked,
+  StairChargeAmount,
+  StairChargeStairs,
+  StairChargeType
 } from "./RecalculatorsCosts";
 
 function onChangeTextHandler(
@@ -245,6 +248,18 @@ function onChangeTextHandler(
       if (type === "tax_pst_checked") {
         // TaxPstChecked(value, data, updatePstTaxChecked);
         TaxPstChecked(value, data, actionForChange);
+      }
+
+      if (type === "stair_charge_amount") {
+        StairChargeAmount(value, data, actionForChange);
+      }
+
+      if (type === "stair_charge_stairs") {
+        StairChargeStairs(value, data, actionForChange);
+      }
+
+      if (type === "stair_charge_type") {
+        StairChargeType(value, data, actionForChange);
       }
     }, 1500)
   );

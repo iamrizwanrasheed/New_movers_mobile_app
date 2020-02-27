@@ -84,6 +84,7 @@ function PackingAmount(value, data, updatePackingAmount) {
     }
   ];
 
+  // here packing
   updatePackingAmount(
     data.move.id,
     fieldsToUpdate,

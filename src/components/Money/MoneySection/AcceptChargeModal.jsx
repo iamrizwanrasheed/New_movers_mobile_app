@@ -13,6 +13,7 @@ export default function AcceptChargeModal(
   discount2Selected,
   discount3Selected,
   settlementSelected,
+  stairChargeSelected,
   closeAddChargeModal,
   updateCostsSelected,
   //
@@ -28,24 +29,31 @@ export default function AcceptChargeModal(
   const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
   const timeDiffDecimal = timeDiff.diffInDecimal || 0;
 
+  // console.log(stairChargeSelected);
+
   const packingAmount =
     move.packing_selected !== packingSelected
       ? 0
       : money.packing_supplies.total_packing || 0;
+
   const otherCostAmount =
     move.other_cost_selected !== otherCostSelected
       ? 0
       : money.other_cost.other_cost || 0;
+
   const surchargeAmount =
     move.surchage_selected !== surchargeSelected
       ? 0
       : money.surcharge.surcharge || 0;
+
   const tipAmount =
     move.tip_selected !== tipSelected ? 0 : money.tip.tip_cost || 0;
+
   const ferriesAmount =
     move.ferries_selected !== ferriesSelected
       ? 0
       : money.ferries.ferry_cost || 0;
+
   const settlementAmount =
     move.settlement_selected !== settlementSelected
       ? 0
@@ -53,8 +61,10 @@ export default function AcceptChargeModal(
 
   const fuelAmount =
     move.fuel_cost_selected !== fuelSelected ? 0 : money.fuel.fuel_cost || 0;
+
   const fuelKilometers =
     move.fuel_cost_selected !== fuelSelected ? 0 : money.fuel.kilometers || 0;
+
   const fuelType =
     move.fuel_cost_selected !== fuelSelected ? "Fixed" : money.fuel.fuel_type;
 
@@ -62,10 +72,12 @@ export default function AcceptChargeModal(
     move.insurance_selected !== insuranceSelected
       ? 0
       : money.insurance.amount || 0;
+
   const insuranceValuation =
     move.insurance_selected !== insuranceSelected
       ? 0
       : money.insurance.valuation || 0;
+
   const insuranceType =
     move.insurance_selected !== insuranceSelected
       ? "Fixed"
@@ -81,12 +93,14 @@ export default function AcceptChargeModal(
     move.discount2_selected !== discount2Selected
       ? 0
       : money.discount.amount2 || 0;
+
   const discount2Type = money.discount.discount_type2;
 
   const discount3Amount =
     move.discount3_selected !== discount3Selected
       ? 0
       : money.discount.amount3 || 0;
+
   const discount3Type = money.discount.discount_type3;
 
   // let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';

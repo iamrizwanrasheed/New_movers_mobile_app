@@ -28,6 +28,10 @@ import Deposit from "./Deposit";
 import TaxGstChecked from "./TaxGstChecked";
 import TaxPstChecked from "./TaxPstChecked";
 
+import StairChargeAmount from "./StairChargeAmount";
+import StairChargeStairs from "./StairChargeStairs";
+import StairChargeType from "./StairChargeType";
+
 export {
   MoveCostType,
   MoveHourlyRate,
@@ -57,5 +61,8 @@ export {
   SettlementAmount,
   Deposit,
   TaxGstChecked,
-  TaxPstChecked
+  TaxPstChecked,
+  StairChargeAmount,
+  StairChargeStairs,
+  StairChargeType
 };

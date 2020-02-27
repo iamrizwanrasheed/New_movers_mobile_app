@@ -108,6 +108,10 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
       value: allCost.newFuelCost
     },
     {
+      fieldId: `stair_charge[${data.money.stair_charge.id}][stair_charge_cost]`,
+      value: allCost.newStairChargeCost
+    },
+    {
       fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
       value: allCost.newInsuranceCost
     },
@@ -139,6 +143,7 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
     allCost.newDiscount3Cost,
     allCost.newFuelCost,
     allCost.newInsuranceCost,
+    allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
     allCost.pstTax,

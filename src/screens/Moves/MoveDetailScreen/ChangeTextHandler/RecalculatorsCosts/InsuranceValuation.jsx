@@ -64,7 +64,11 @@ function InsuranceValuation(value, data, updateInsuranceValuation) {
     data.province_taxes,
     data.move.pst_checked,
     data.move.gst_hst_checked,
-    data.where.location_to
+    data.where.location_to,
+
+    data.money.stair_charge.amount,
+    data.money.stair_charge.type_stair,
+    data.money.stair_charge.stairs
   );
 
   const fieldsToUpdate = [
@@ -91,6 +95,10 @@ function InsuranceValuation(value, data, updateInsuranceValuation) {
     {
       fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
       value: allCost.newFuelCost
+    },
+    {
+      fieldId: `stair_charge[${data.money.stair_charge.id}][stair_charge_cost]`,
+      value: allCost.newStairChargeCost
     },
     {
       fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
@@ -124,6 +132,7 @@ function InsuranceValuation(value, data, updateInsuranceValuation) {
     allCost.newDiscount3Cost,
     allCost.newFuelCost,
     allCost.newInsuranceCost,
+    allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
     allCost.pstTax,

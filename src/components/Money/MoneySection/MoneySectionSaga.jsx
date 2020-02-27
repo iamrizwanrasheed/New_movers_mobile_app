@@ -21,6 +21,7 @@ import Packing from "../Packing";
 import OtherCost from "../OtherCost";
 import Surcharge from "../Surcharge";
 import Fuel from "../Fuel";
+import StairCharge from "../StairCharge";
 
 import AddChargeModal from "./AddChargeModal";
 
@@ -39,8 +40,10 @@ function MoneySection(props) {
   const [discount2Selected, set_discount2Selected] = useState(false);
   const [discount3Selected, set_discount3Selected] = useState(false);
   const [settlementSelected, set_settlementSelected] = useState(false);
+  const [stairChargeSelected, set_stairChargeSelected] = useState(false);
 
   useEffect(() => {
+    // console.log(props.move);
     set_addChargeModalVisible(false);
     set_packingSelected(props.move.packing_selected || false);
     set_otherCostSelected(props.move.other_cost_selected || false);
@@ -53,41 +56,56 @@ function MoneySection(props) {
     set_discount2Selected(props.move.discount2_selected || false);
     set_discount3Selected(props.move.discount3_selected || false);
     set_settlementSelected(props.move.settlement_selected || false);
+    set_stairChargeSelected(props.move.stair_charge_selected || false);
   }, [props.move]);
 
   function onChargeCheck(charge) {
     if (charge === "packingSelected") {
       set_packingSelected(!packingSelected);
     }
+
     if (charge === "otherCostSelected") {
       set_otherCostSelected(!otherCostSelected);
     }
+
     if (charge === "surchargeSelected") {
       set_surchargeSelected(!surchargeSelected);
     }
+
     if (charge === "tipSelected") {
       set_tipSelected(!tipSelected);
     }
+
     if (charge === "ferriesSelected") {
       set_ferriesSelected(!ferriesSelected);
     }
+
     if (charge === "fuelSelected") {
       set_fuelSelected(!fuelSelected);
     }
+
     if (charge === "insuranceSelected") {
       set_insuranceSelected(!insuranceSelected);
     }
+
     if (charge === "discount1Selected") {
       set_discount1Selected(!discount1Selected);
     }
+
     if (charge === "discount2Selected") {
       set_discount2Selected(!discount2Selected);
     }
+
     if (charge === "discount3Selected") {
       set_discount3Selected(!discount3Selected);
     }
+
     if (charge === "settlementSelected") {
       set_settlementSelected(!settlementSelected);
+    }
+
+    if (charge === "stairChargeSelected") {
+      set_stairChargeSelected(!stairChargeSelected);
     }
   }
 
@@ -182,6 +200,8 @@ function MoneySection(props) {
           discount={money.discount.discount}
           onChangeTextHandler={onChangeTextHandler}
           updateDiscount1Type={actionsProps.updateDiscount1Type}
+          updateDiscount1Amount={actionsProps.updateDiscount1Amount}
+          updateDiscount1Notes={actionsProps.updateDiscount1Notes}
           stateData={stateData}
           timeout={timeout}
           set_timeout={set_timeout}
@@ -199,6 +219,8 @@ function MoneySection(props) {
           discount={money.discount.discount2}
           onChangeTextHandler={onChangeTextHandler}
           updateDiscount2Type={actionsProps.updateDiscount2Type}
+          updateDiscount2Amount={actionsProps.updateDiscount2Amount}
+          updateDiscount2Notes={actionsProps.updateDiscount2Notes}
           stateData={stateData}
           timeout={timeout}
           set_timeout={set_timeout}
@@ -216,6 +238,8 @@ function MoneySection(props) {
           discount={money.discount.discount3}
           onChangeTextHandler={onChangeTextHandler}
           updateDiscount3Type={actionsProps.updateDiscount3Type}
+          updateDiscount3Amount={actionsProps.updateDiscount3Amount}
+          updateDiscount3Notes={actionsProps.updateDiscount3Notes}
           stateData={stateData}
           timeout={timeout}
           set_timeout={set_timeout}
@@ -341,6 +365,22 @@ function MoneySection(props) {
         />
       ) : null}
 
+      {move && move.stair_charge_selected ? (
+        <StairCharge
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+          updateStairChargeType={actionsProps.updateStairChargeType}
+          updateStairChargeAmount={actionsProps.updateStairChargeAmount}
+          updateStairChargeStairs={actionsProps.updateStairChargeStairs}
+          // updateTipCostAmount={actionsProps.updateTipCostAmount}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
+        />
+      ) : null}
+
       {/* Taxes section */}
       {move && move.taxes_selected ? (
         <Taxes
@@ -416,6 +456,7 @@ function MoneySection(props) {
           fuelSelected={fuelSelected}
           insuranceSelected={insuranceSelected}
           settlementSelected={settlementSelected}
+          stairChargeSelected={stairChargeSelected}
           cancelChargeModal={cancelChargeModal}
           onChargeCheck={onChargeCheck}
           //

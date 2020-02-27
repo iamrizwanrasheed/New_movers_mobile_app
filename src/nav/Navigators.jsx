@@ -1,5 +1,6 @@
 import React from "react";
 import { Text } from "native-base";
+
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import { createAppContainer } from "react-navigation";

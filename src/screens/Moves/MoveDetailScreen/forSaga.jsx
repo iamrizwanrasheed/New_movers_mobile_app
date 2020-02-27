@@ -128,6 +128,8 @@ function MoveDetailScreen(props) {
 
   useEffect(() => {
     if (!props.move.isFetching && stateData !== props.move.data) {
+      // console.log(props.move.data); err here
+
       const { stage, sub_stage, color } = props.move.data;
       const { received } = props.move.data.move;
 

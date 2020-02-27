@@ -64,7 +64,11 @@ function TaxGstChecked(value, data, updateGstTaxChecked) {
     data.province_taxes,
     data.move.pst_checked,
     value,
-    data.where.location_to
+    data.where.location_to,
+
+    data.money.stair_charge.amount,
+    data.money.stair_charge.type_stair,
+    data.money.stair_charge.stairs
   );
 
   const fieldsToUpdate = [
@@ -91,6 +95,10 @@ function TaxGstChecked(value, data, updateGstTaxChecked) {
     {
       fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
       value: allCost.newFuelCost
+    },
+    {
+      fieldId: `stair_charge[${data.money.stair_charge.id}][stair_charge_cost]`,
+      value: allCost.newStairChargeCost
     },
     {
       fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
@@ -124,6 +132,7 @@ function TaxGstChecked(value, data, updateGstTaxChecked) {
     allCost.newDiscount3Cost,
     allCost.newFuelCost,
     allCost.newInsuranceCost,
+    allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
     allCost.pstTax,

@@ -13,9 +13,9 @@ function DiscountAmount2(value, data, updateDiscount2Amount) {
   // let timeDiffFormatted;
   // let allCost;
 
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
+  // let valueIn = value.replace("$", "");
+  // valueIn = valueIn.replace("%", "");
+  // valueIn = valueIn || 0;
 
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
@@ -38,7 +38,7 @@ function DiscountAmount2(value, data, updateDiscount2Amount) {
     data.money.discount.discount_type,
 
     data.move.discount2_selected,
-    valueIn,
+    value,
     data.money.discount.discount_type2,
 
     data.move.discount3_selected,
@@ -79,13 +79,17 @@ function DiscountAmount2(value, data, updateDiscount2Amount) {
     data.province_taxes,
     data.move.pst_checked,
     data.move.gst_hst_checked,
-    data.where.location_to
+    data.where.location_to,
+
+    data.money.stair_charge.amount,
+    data.money.stair_charge.type_stair,
+    data.money.stair_charge.stairs
   );
 
   const fieldsToUpdate = [
     {
       fieldId: `discount[${data.money.move_cost.id}][amount2]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -106,6 +110,10 @@ function DiscountAmount2(value, data, updateDiscount2Amount) {
     {
       fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
       value: allCost.newFuelCost
+    },
+    {
+      fieldId: `stair_charge[${data.money.stair_charge.id}][stair_charge_cost]`,
+      value: allCost.newStairChargeCost
     },
     {
       fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
@@ -132,13 +140,14 @@ function DiscountAmount2(value, data, updateDiscount2Amount) {
   updateDiscount2Amount(
     data.move.id,
     fieldsToUpdate,
-    valueIn,
+    value,
     allCost.newMoveCost,
     allCost.newDiscount1Cost,
     allCost.newDiscount2Cost,
     allCost.newDiscount3Cost,
     allCost.newFuelCost,
     allCost.newInsuranceCost,
+    allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
     allCost.pstTax,

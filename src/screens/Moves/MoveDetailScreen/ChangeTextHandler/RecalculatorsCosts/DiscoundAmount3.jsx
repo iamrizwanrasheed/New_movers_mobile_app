@@ -13,7 +13,7 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
   // let timeDiffFormatted;
   // let allCost;
 
-  console.log(value);
+  // console.log(value);
 
   // let valueIn = value.replace("$", "");
   // valueIn = valueIn.replace("%", "");
@@ -81,7 +81,11 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
     data.province_taxes,
     data.move.pst_checked,
     data.move.gst_hst_checked,
-    data.where.location_to
+    data.where.location_to,
+
+    data.money.stair_charge.amount,
+    data.money.stair_charge.type_stair,
+    data.money.stair_charge.stairs
   );
 
   const fieldsToUpdate = [
@@ -108,6 +112,10 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
     {
       fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
       value: allCost.newFuelCost
+    },
+    {
+      fieldId: `stair_charge[${data.money.stair_charge.id}][stair_charge_cost]`,
+      value: allCost.newStairChargeCost
     },
     {
       fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
@@ -141,6 +149,7 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
     allCost.newDiscount3Cost,
     allCost.newFuelCost,
     allCost.newInsuranceCost,
+    allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
     allCost.pstTax,

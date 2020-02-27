@@ -39,7 +39,10 @@ import {
   updateFerryCostAmount,
   updateDeposit,
   updateGstTaxChecked,
-  updatePstTaxChecked
+  updatePstTaxChecked,
+  updateStairChargeType,
+  updateStairChargeAmount,
+  updateStairChargeStair
 } from "../../actions/Moves/moveDetailAction";
 // import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
 import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen/forSaga";
@@ -111,8 +114,18 @@ const mapDispatchToProps = dispatch => ({
   ),
   updateDeposit: bindActionCreators(updateDeposit, dispatch),
   updateGstTaxChecked: bindActionCreators(updateGstTaxChecked, dispatch),
-  updatePstTaxChecked: bindActionCreators(updatePstTaxChecked, dispatch)
+  updatePstTaxChecked: bindActionCreators(updatePstTaxChecked, dispatch),
+  updateStairChargeType: bindActionCreators(updateStairChargeType, dispatch),
+  updateStairChargeAmount: bindActionCreators(
+    updateStairChargeAmount,
+    dispatch
+  ),
+  updateStairChargeStair: bindActionCreators(updateStairChargeStair, dispatch)
 });
+
+/**
+ * three update values for Stair Charge
+ */
 
 const MoveDetailContainer = connect(
   mapStateToProps,
