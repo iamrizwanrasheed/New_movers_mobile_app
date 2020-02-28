@@ -103,6 +103,24 @@ export default function AcceptChargeModal(
 
   const discount3Type = money.discount.discount_type3;
 
+  const stairChargeAmount =
+    move.stair_charge_selected !== stairChargeSelected
+      ? 0
+      : money.stair_charge.amount || 0;
+
+  const stairChargeType =
+    move.stair_charge_selected !== stairChargeSelected
+      ? "Per Stair"
+      : money.stair_charge.type_stair;
+
+  const stairChargeStairs =
+    move.stair_charge_selected !== stairChargeSelected
+      ? 0
+      : money.stair_charge.stairs || 0;
+
+  // console.log(money.stair_charge);
+  // console.log(money.discount.discount_type3);
+
   // let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
   const allCost = recalculateAllCosts(
     money.move_cost.cost_type,
@@ -160,7 +178,11 @@ export default function AcceptChargeModal(
     provinceTaxes,
     move.pst_checked,
     move.gst_hst_checked,
-    where.location_to
+    where.location_to,
+
+    stairChargeAmount,
+    stairChargeType,
+    stairChargeStairs
   );
 
   const fieldsToUpdate = [
@@ -207,6 +229,10 @@ export default function AcceptChargeModal(
     {
       fieldId: "move_record[settlement_selected]",
       value: settlementSelected || false
+    },
+    {
+      fieldId: "move_record[stair_charge_selected]",
+      value: stairChargeSelected || false
     },
     {
       fieldId: `cost_hourly[${money.move_cost.id}][start]`,
@@ -259,6 +285,22 @@ export default function AcceptChargeModal(
     {
       fieldId: `fuel_cost[${money.move_cost.id}][fuel_cost]`,
       value: allCost.newFuelCost
+    },
+    {
+      fieldId: `stair_charge[${money.stair_charge.id}][amount]`,
+      value: stairChargeAmount
+    },
+    {
+      fieldId: `stair_charge[${money.stair_charge.id}][stairs]`,
+      value: stairChargeStairs
+    },
+    {
+      fieldId: `stair_charge[${money.stair_charge.id}][type_stair]`,
+      value: stairChargeType
+    },
+    {
+      fieldId: `stair_charge[${money.stair_charge.id}][stair_charge_cost]`,
+      value: allCost.newStairChargeCost
     },
     {
       fieldId: `insurance[${money.move_cost.id}][insurance_type]`,
@@ -382,7 +424,12 @@ export default function AcceptChargeModal(
     discount3Amount,
     allCost.newDiscount3Cost,
     allCost.newTotalCost,
-    allCost.newBalanceDue
+    allCost.newBalanceDue,
+    stairChargeAmount,
+    stairChargeType,
+    stairChargeStairs,
+    stairChargeSelected,
+    allCost.newStairChargeCost
   );
   closeAddChargeModal();
 }

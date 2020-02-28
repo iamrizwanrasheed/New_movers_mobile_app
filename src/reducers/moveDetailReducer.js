@@ -1203,6 +1203,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             fuel_cost_selected: action.fuelSelected,
             ferries_selected: action.ferriesSelected,
             settlement_selected: action.settlementSelected,
+            stair_charge_selected: action.stairChargeSelected,
             insurance_selected: action.insuranceSelected,
             discount_selected: action.discount1Selected,
             discount2_selected: action.discount2Selected,
@@ -1256,6 +1257,9 @@ export default function moveDetailsReducer(state = initialState, action) {
             },
             stair_charge: {
               ...state.data.money.stair_charge,
+              amount: action.stairChargeAmount,
+              type: action.stairChargeType,
+              stairs: action.stairChargeStairs,
               stair_charge_cost: action.stairChargeCost
             },
             discount: {

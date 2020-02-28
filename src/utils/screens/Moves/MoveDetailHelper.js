@@ -126,14 +126,6 @@ export const calculateStairChargeCost = (
   const stairAmount = parseFloat(stairChargeAmount) || 0.0;
   const stairStairs = parseInt(stairChargeStairs) || 0;
 
-  console.log("****");
-  console.log(stairChargeAmount);
-  console.log(stairChargeStairs);
-  console.log("****");
-  // console.log(stairChargeAmount && stairChargeStairs);
-  // console.log(stairChargeType);
-  // console.log("****");
-
   if (stairChargeType === "Per Stair" || stairChargeType === "Per Flight") {
     stairChargeCost = stairAmount * stairStairs;
   }
@@ -386,7 +378,7 @@ export const recalculateAllCosts = (
     stairChargeType,
     stairChargeStairs
   );
-  console.log(`Stair Cost: ${stairChargeCost}`);
+  // console.log(`Stair Cost: ${stairChargeCost}`);
 
   // Insurance cost calculation
   const insuranceCost = calculateInsuranceCost(

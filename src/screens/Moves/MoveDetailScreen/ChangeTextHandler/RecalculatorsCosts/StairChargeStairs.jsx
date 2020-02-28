@@ -2,10 +2,6 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function StairChargeStair(value, data, updateStairChargeStairs) {
-  // let valueIn = value.replace("$", "");
-  // valueIn = valueIn.replace("%", "");
-  // valueIn = valueIn || 0;
-
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
   const timeStop = data.money.stop_time;

@@ -129,7 +129,8 @@ function MoneySection(props) {
       discount_selected,
       discount2_selected,
       discount3_selected,
-      settlement_selected
+      settlement_selected,
+      stair_charge_selected
     } = props.move;
 
     set_packingSelected(packing_selected || false);
@@ -143,6 +144,7 @@ function MoneySection(props) {
     set_discount2Selected(discount2_selected || false);
     set_discount3Selected(discount3_selected || false);
     set_settlementSelected(settlement_selected || false);
+    set_stairChargeSelected(stair_charge_selected || false);
 
     closeAddChargeModal();
   }

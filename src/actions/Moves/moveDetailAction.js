@@ -59,12 +59,6 @@ import {
   updateMoveDetails
 } from "../../api";
 
-// import {
-//   updateStairChargeType,
-//   updateStairChargeAmount,
-//   updateStairChargeStair
-// } from "./stairChargeActions";
-
 export const getData = item => ({
   type: FETCHING_DATA,
   item
@@ -176,7 +170,9 @@ export const setCostsSelectedSuccess = (
   newBalanceDue,
   stairChargeAmount,
   stairChargeType,
-  stairChargeStairs
+  stairChargeStairs,
+  stairChargeSelected,
+  newStairChargeCost
 ) => ({
   type: SET_COSTS_SELECTED_SUCCESS,
   item,
@@ -220,7 +216,9 @@ export const setCostsSelectedSuccess = (
   newBalanceDue,
   stairChargeAmount,
   stairChargeType,
-  stairChargeStairs
+  stairChargeStairs,
+  stairChargeSelected,
+  newStairChargeCost
 });
 
 export const setCostHourlyStartDataSuccess = (
@@ -1168,7 +1166,9 @@ export const updateCostsSelected = (
   newBalanceDue,
   stairChargeAmount,
   stairChargeType,
-  stairChargeStairs
+  stairChargeStairs,
+  stairChargeSelected,
+  stairChargeCost
 ) => dispatch => {
   dispatch(updateData("MOVEDETAIL"));
   AsyncStorage.getItem("access_token", (err, token) => {
@@ -1219,7 +1219,9 @@ export const updateCostsSelected = (
                 newBalanceDue,
                 stairChargeAmount,
                 stairChargeType,
-                stairChargeStairs
+                stairChargeStairs,
+                stairChargeSelected,
+                stairChargeCost
               )
             );
           } else {
