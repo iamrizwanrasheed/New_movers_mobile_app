@@ -161,7 +161,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             },
             stair_charge: {
               ...state.data.money.stair_charge,
-              stair_charge_cost: action.stairChargeCost
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -205,7 +205,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             },
             stair_charge: {
               ...state.data.money.stair_charge,
-              stair_charge_cost: action.stairChargeCost
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -249,7 +249,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             },
             stair_charge: {
               ...state.data.money.stair_charge,
-              stair_charge_cost: action.stairChargeCost
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -299,7 +299,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             },
             stair_charge: {
               ...state.data.money.stair_charge,
-              stair_charge_cost: action.stairChargeCost
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -343,7 +343,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             },
             stair_charge: {
               ...state.data.money.stair_charge,
-              stair_charge_cost: action.stairChargeCost
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -390,7 +390,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             },
             stair_charge: {
               ...state.data.money.stair_charge,
-              stair_charge_cost: action.stairChargeCost
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {

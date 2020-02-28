@@ -30,7 +30,7 @@ export const Discount = ({
     );
   }, [amount, discountType, discount]);
 
-  function onChangeMount(value) {
+  function onChangeAmount(value) {
     const cleanValue = value.substring(1);
     set_state_amount(cleanValue);
   }
@@ -100,7 +100,7 @@ export const Discount = ({
                 (discountType === "Percent" ? "%" : "$") + state_amount
               }
               editable={!isComplete && permissions.can_edit_my_moves}
-              onChange={event => onChangeMount(event.nativeEvent.text)}
+              onChange={event => onChangeAmount(event.nativeEvent.text)}
               onBlur={() => onBlurMount()}
               keyboardType="decimal-pad"
             />

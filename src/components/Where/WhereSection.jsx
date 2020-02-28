@@ -102,6 +102,11 @@ export default class WhereSection extends React.Component {
           );
         }
 
+        // this is for test only
+        // Linking.openURL(
+        //   `https://www.google.com/maps/dir/?api=1&origin=${where.location_from[0].start_address}&destination=${where.location_to[0].stop_address}`
+        // );
+
         // srcNo = where.location_from.length > 0 && where.location_from[0].no;
         // srcStreetNumber =
         //   where.location_from.length > 0 && where.location_from[0].street;
@@ -254,7 +259,7 @@ export default class WhereSection extends React.Component {
           <Button
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "start")}
-            disabled={!permissions.can_view_name_street_no}
+            // disabled={!permissions.can_view_name_street_no}
           >
             <TextAddress uppercase={false}>Address 1</TextAddress>
           </Button>
