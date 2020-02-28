@@ -2,10 +2,6 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function DiscountAmount3(value, data, updateDiscount3Amount) {
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
-
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
   const timeStop = data.money.stop_time;
@@ -31,7 +27,7 @@ function DiscountAmount3(value, data, updateDiscount3Amount) {
     data.money.discount.discount_type2,
 
     data.move.discount3_selected,
-    valueIn,
+    value,
     data.money.discount.discount_type3,
 
     data.move.fuel_cost_selected,
@@ -78,7 +74,7 @@ function DiscountAmount3(value, data, updateDiscount3Amount) {
   const fieldsToUpdate = [
     {
       fieldId: `discount[${data.money.move_cost.id}][amount3]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -129,7 +125,7 @@ function DiscountAmount3(value, data, updateDiscount3Amount) {
   updateDiscount3Amount(
     data.move.id,
     fieldsToUpdate,
-    valueIn,
+    value,
     allCost.newMoveCost,
     allCost.newDiscount1Cost,
     allCost.newDiscount2Cost,
