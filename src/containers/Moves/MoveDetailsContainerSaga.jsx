@@ -42,10 +42,9 @@ import {
   updatePstTaxChecked,
   updateStairChargeType,
   updateStairChargeAmount,
-  updateStairChargeStair
+  updateStairChargeStairs
 } from "../../actions/Moves/moveDetailAction";
-// import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
-import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen/forSaga";
+import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
 
 const mapStateToProps = state => ({ move: state.moveDetail });
 const mapDispatchToProps = dispatch => ({
@@ -120,12 +119,8 @@ const mapDispatchToProps = dispatch => ({
     updateStairChargeAmount,
     dispatch
   ),
-  updateStairChargeStair: bindActionCreators(updateStairChargeStair, dispatch)
+  updateStairChargeStairs: bindActionCreators(updateStairChargeStairs, dispatch)
 });
-
-/**
- * three update values for Stair Charge
- */
 
 const MoveDetailContainer = connect(
   mapStateToProps,
