@@ -43,7 +43,7 @@ import {
 // import { getFormattedDate } from "../../../utils/helperFunction";
 // import { showAlert, singleAlert } from "../../../utils/helperFunction";
 // import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
-import MoneySection from "../../../components/Money/MoneySection/MoneySectionSaga";
+import MoneySection from "../../../components/Money/MoneySection/index";
 import WhoSection from "../../../components/Who/WhoSection";
 import WhatSection from "../../../components/What/WhatSection";
 import WhereSection from "../../../components/Where/WhereSection";
