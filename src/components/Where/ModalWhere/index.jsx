@@ -1,5 +1,6 @@
 import React from "react";
 import { CheckBox } from "native-base";
+import { Text, ScrollView } from "react-native";
 
 import { LoadingDataTouchableOpacity, TextForButtonBlue } from "../styles";
 import {
@@ -17,11 +18,11 @@ import {
   ContentValuesTruck,
   LabelTruck,
   ValueTruck,
-  ContentWheelchair,
-  LabelWheelchair,
-  ContentCheckbox,
-  ContentButtonModal,
-  ButtonCloseModal
+  // ContentWheelchair,
+  // LabelWheelchair,
+  // ContentCheckbox,
+  ContentButtonModal
+  // ButtonCloseModal
 } from "./styles";
 
 export default function ModalWhere({ whereLocation, toggleCloseModal }) {
@@ -116,6 +117,24 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
           />
         </ContentValuesTruck>
       </ContentTruck>
+
+      <ContentParking>
+        <LabelBuildAndFloor>Notes</LabelBuildAndFloor>
+        <ScrollView
+          style={{
+            color: "#4c4c4c",
+            borderColor: "gray",
+            borderRadius: 5,
+            borderWidth: 0.5,
+            maxHeight: 70,
+            paddingLeft: 5,
+            paddingRight: 5
+          }}
+        >
+          <Text>{whereLocation.loading_detail}</Text>
+        </ScrollView>
+        {/* <ValueParking ditable={false} value={whereLocation.loading_detail} /> */}
+      </ContentParking>
 
       <ContentButtonModal>
         <LoadingDataTouchableOpacity onPress={() => toggleCloseModal(-1)}>
