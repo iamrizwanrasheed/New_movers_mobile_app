@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { View, Text, Item, Input } from "native-base";
@@ -23,6 +23,16 @@ const OtherCost = ({
   const [state_other_cost_amount, set_state_other_cost_amount] = useState(
     round(parseFloat(money.other_cost.other_cost || 0), 2)
   );
+
+  useEffect(() => {
+    set_state_other_cost_amount(
+      round(parseFloat(money.other_cost.other_cost || 0), 2)
+    );
+  }, [money.other_cost.other_cost]);
+
+  useEffect(() => {
+    set_state_description(money.other_cost.description || "");
+  }, [money.other_cost.description]);
 
   function onChangeOtherCostAmount(value) {
     const cleanValue = value.substring(1);

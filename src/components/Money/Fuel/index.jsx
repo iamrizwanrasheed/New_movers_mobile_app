@@ -1,7 +1,7 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -30,6 +30,18 @@ const Fuel = ({
   const [state_fuel_kilometers, set_state_fuel_kilometers] = useState(
     money.fuel.kilometers || 0
   );
+
+  useEffect(() => {
+    set_state_fuel_amount(
+      money.fuel.fuel_type === "% of Move Cost"
+        ? parseInt(money.fuel.amount) || 0
+        : round(parseFloat(money.fuel.amount || 0), 2)
+    );
+  }, [money.fuel.amount, money.fuel.fuel_type]);
+
+  useEffect(() => {
+    set_state_fuel_kilometers(money.fuel.kilometers || 0);
+  }, [money.fuel.kilometers]);
 
   function onChangeFuelAmount(value) {
     set_state_fuel_amount(value.substring(1));

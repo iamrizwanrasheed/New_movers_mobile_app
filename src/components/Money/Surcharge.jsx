@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { View, Text, Item, Input } from "native-base";
@@ -20,6 +20,10 @@ const Surcharge = ({
   const [state_surcharge, set_state_surcharge] = useState(
     round(parseFloat(money.surcharge.surcharge || 0), 2)
   );
+
+  useEffect(() => {
+    set_state_surcharge(round(parseFloat(money.surcharge.surcharge || 0), 2));
+  }, [money.surcharge.surcharge]);
 
   function onChangeSurcharge(value) {
     set_state_surcharge(value.substring(1));

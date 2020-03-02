@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Feather } from "@expo/vector-icons";
 import { StyleSheet } from "react-native";
 import { View, Text, Item, Input } from "native-base";
@@ -21,6 +21,12 @@ const Packing = ({
     state_packing_supplies_other,
     set_state_packing_supplies_other
   ] = useState(round(parseFloat(money.packing_supplies.other || 0), 2));
+
+  useEffect(() => {
+    set_state_packing_supplies_other(
+      round(parseFloat(money.packing_supplies.other || 0), 2)
+    );
+  }, [money.packing_supplies.other]);
 
   function onChangePacking(value) {
     const cleanValue = value.substring(1);

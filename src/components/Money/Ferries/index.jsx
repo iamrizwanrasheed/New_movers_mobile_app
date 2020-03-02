@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -25,6 +25,10 @@ export default function Ferries({
   function onChangeFerries(value) {
     set_state_ferries(value.substring(1));
   }
+
+  useEffect(() => {
+    set_state_ferries(round(parseFloat(money.ferries.amount || 0), 2));
+  }, [money.ferries.amount]);
 
   function onBlurFerries() {
     const value = round(parseFloat(state_ferries || 0), 2);

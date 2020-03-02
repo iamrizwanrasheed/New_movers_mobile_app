@@ -1,7 +1,7 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -29,6 +29,16 @@ const StairCharge = ({
   const [state_stair_charge_stairs, set_state_stair_charge_stairs] = useState(
     money.stair_charge.stairs
   );
+
+  useEffect(() => {
+    set_state_stair_charge_amount(
+      round(parseFloat(money.stair_charge.amount || 0), 2)
+    );
+  }, [money.stair_charge.amount]);
+
+  useEffect(() => {
+    set_state_stair_charge_stairs(money.stair_charge.stairs);
+  }, [money.stair_charge.stairs]);
 
   function onChangeStairChargeAmount(value) {
     const newValue = value.indexOf("$") === -1 ? value : value.substring(1);

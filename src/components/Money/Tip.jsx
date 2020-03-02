@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -23,6 +23,10 @@ function Tip({
   function onChangeTip(value) {
     set_state_tip_amount(value.substring(1));
   }
+
+  useEffect(() => {
+    set_state_tip_amount(round(parseFloat(money.tip.amount || 0), 2));
+  }, [money.tip.amount]);
 
   function onBlurTip() {
     const value = round(parseFloat(state_tip_amount || 0), 2);
