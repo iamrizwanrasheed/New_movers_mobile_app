@@ -37,10 +37,7 @@ export default class WhenSection extends React.Component {
         {when && when.date && when.time ? (
           <ContentValuesWhenSection>
             <Label>Date and Time</Label>
-            <Values>
-              {when.date}
-              {when.time}
-            </Values>
+            <Values>{`${when.date} ${when.time}`}</Values>
           </ContentValuesWhenSection>
         ) : null}
 
