@@ -105,7 +105,7 @@ const mapDispatchToProps = dispatch => ({
   updateDiscount2Notes: bindActionCreators(updateDiscount2Notes, dispatch),
   updateDiscount3Type: bindActionCreators(updateDiscount3Type, dispatch),
   updateDiscount3Amount: bindActionCreators(updateDiscount3Amount, dispatch),
-  updateDiscount33Notes: bindActionCreators(updateDiscount3Notes, dispatch),
+  updateDiscount3Notes: bindActionCreators(updateDiscount3Notes, dispatch),
   updateFerryCostAmount: bindActionCreators(updateFerryCostAmount, dispatch),
   updateSettlementCostAmount: bindActionCreators(
     updateSettlementCostAmount,
