@@ -35,7 +35,7 @@ export default class SideBar extends React.Component {
       AsyncStorage.clear();
       navigation.navigate("LoginCompany");
     } catch (err) {
-      console.log(err);
+      // console.log(err);
     }
   }
 

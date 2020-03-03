@@ -361,6 +361,7 @@ export default function moveDetailsReducer(state = initialState, action) {
         };
 
       case SET_COST_HOURLY_STOP_DATA_SUCCESS:
+        console.log("in reducer", action.timeStop);
         data = {
           ...state.data,
           sub_stage: action.subStage,

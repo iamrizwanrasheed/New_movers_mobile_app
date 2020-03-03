@@ -73,7 +73,7 @@ function ButtonTimePicker({
             : new Date("0")
         }
         isVisible={state_timePickerVisible}
-        onConfirm={() => _handleDatePicked(state_type)}
+        onConfirm={datePick => _handleDatePicked(state_type, datePick)}
         onCancel={_hideDateTimePicker}
         datePickerModeAndroid={
           state_type === "break" ||

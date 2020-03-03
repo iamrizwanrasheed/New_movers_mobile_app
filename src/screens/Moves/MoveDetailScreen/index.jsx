@@ -211,7 +211,11 @@ function MoveDetailScreen(props) {
 
   function acceptCompleteModal() {
     setTimeout(() => {
-      onPressOk("complete");
+      onPressOk("complete", undefined, stateData, props, {
+        paymentAmount: statePaymentAmount,
+        receiverSelected: stateReceiverSelected,
+        paymentTypeSelected: statePaymentAmount
+      });
       toggleCompleteModal();
     }, 1000);
   }
@@ -233,9 +237,10 @@ function MoveDetailScreen(props) {
    * Generic move handleclick,
    */
   function moveHandleClick(date, type, title, content) {
+    // console.log("is move handle", date);
     setTimeout(() => {
       showAlert(
-        () => onPressOk(type, date),
+        () => onPressOk(type, date, stateData, props),
         undefined,
         () => onPressCancel(type),
         title,
@@ -251,7 +256,7 @@ function MoveDetailScreen(props) {
     const alertTitle = "Confirm this move?";
     const alertContent = "This will confirm that you have received this move.";
     showAlert(
-      () => onPressOk("confirm"),
+      () => onPressOk("confirm", undefined, stateData, props),
       undefined,
       onPressCancel("confirm"),
       alertTitle,
@@ -522,7 +527,11 @@ function MoveDetailScreen(props) {
                 title="How"
                 icon="truck"
                 info={
-                  (stateData.how.truck.truck.description !== ""
+                  (stateData &&
+                  stateData.how &&
+                  stateData.how.truck &&
+                  stateData.how.truck.truck &&
+                  stateData.how.truck.truck.description !== ""
                     ? stateData.how.truck.truck.description
                     : "") +
                   (stateData.how.truck.user

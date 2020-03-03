@@ -2,9 +2,9 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function FuelAmount(value, data, updateFuelAmount) {
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
+  // let value = value.replace("$", "");
+  // valueIn = valueIn.replace("%", "");
+  // valueIn = valueIn || 0;
 
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
@@ -35,7 +35,7 @@ function FuelAmount(value, data, updateFuelAmount) {
     data.money.discount.discount_type3,
 
     data.move.fuel_cost_selected,
-    valueIn,
+    value,
     data.money.fuel.fuel_type,
     data.money.fuel.kilometers,
 
@@ -78,7 +78,7 @@ function FuelAmount(value, data, updateFuelAmount) {
   const fieldsToUpdate = [
     {
       fieldId: `fuel_cost[${data.money.move_cost.id}][amount]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,

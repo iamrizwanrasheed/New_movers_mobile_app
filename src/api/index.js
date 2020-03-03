@@ -436,11 +436,11 @@ export const updateMoveDetails = async (
       );
       //.then(response => response.json());
 
-      console.log(response);
+      // console.log(response);
       return response.json();
     } catch (err) {
       // return invalid company if fails
-      console.log(err);
+      // console.log(err);
     }
   }
 

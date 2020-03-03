@@ -81,6 +81,7 @@ function Stop(data, date, setCostHourlyStopAction) {
     allCost.newDiscount3Cost,
     allCost.newFuelCost,
     allCost.newInsuranceCost,
+    allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
     allCost.pstTax,

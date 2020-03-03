@@ -202,8 +202,6 @@ function MoveCost({
           />
         </View>
 
-        {console.log(money.stop_time)}
-
         <View style={{ flex: 1, marginRight: 8 }}>
           <Text style={styles.label}>STOP</Text>
           <ButtonTimePicker
