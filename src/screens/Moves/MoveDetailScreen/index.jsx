@@ -206,7 +206,7 @@ function MoveDetailScreen(props) {
   }, [props.move]);
 
   function toggleCompleteModal() {
-    setStateIsCompleteMoveModal(stateIsCompleteMoveModal);
+    setStateIsCompleteMoveModal(!stateIsCompleteMoveModal);
   }
 
   function acceptCompleteModal() {
@@ -237,7 +237,6 @@ function MoveDetailScreen(props) {
    * Generic move handleclick,
    */
   function moveHandleClick(date, type, title, content) {
-    // console.log("is move handle", date);
     setTimeout(() => {
       showAlert(
         () => onPressOk(type, date, stateData, props),
@@ -316,14 +315,12 @@ function MoveDetailScreen(props) {
         const moveId = stateData.move.id;
         try {
           const token = await AsyncStorage.getItem("access_token");
-          const company = AsyncStorage.getItem("company");
+          const company = await AsyncStorage.getItem("company");
 
           const response = await movedetails(token, company, moveId);
 
           if (response.status === "ok") {
-            const {
-              data: { stage }
-            } = response;
+            const { stage } = response.data;
 
             if (stage === "Complete") {
               Toast.show({

@@ -68,6 +68,7 @@ function onPressOk(
         parseFloat(totalCost - deposit - paymentAmount),
         2
       );
+
       props.updatePaymentAmount(
         data.move.id,
         data.money.move_cost.id,

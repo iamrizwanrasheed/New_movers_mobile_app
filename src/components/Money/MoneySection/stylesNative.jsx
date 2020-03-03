@@ -37,6 +37,11 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 24,
     color: "#444"
+  },
+  moneySectionView: {
+    flex: 1,
+    flexDirection: "column",
+    paddingBottom: 8
   }
 });
 

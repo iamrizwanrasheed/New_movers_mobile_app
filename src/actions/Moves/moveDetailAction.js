@@ -2405,50 +2405,48 @@ export const updatePaymentAmount = (
   newBalanceDue,
   receiverSelected,
   paymentTypeSelected
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      const fieldsToUpdate = [
-        {
-          fieldId: "move_record[payment]",
-          value: payment
-        },
-        {
-          fieldId: "move_record[balance_due]",
-          value: newBalanceDue
-        },
-        {
-          fieldId: `payment[${moveCostId}][receiver]`,
-          value: receiverSelected
-        },
-        {
-          fieldId: `payment[${moveCostId}][type_payment]`,
-          value: paymentTypeSelected
-        }
-      ];
+  const token = await AsyncStorage.getItem("access_token");
+  const company = await AsyncStorage.getItem("company");
+  const fieldsToUpdate = [
+    {
+      fieldId: "move_record[payment]",
+      value: payment
+    },
+    {
+      fieldId: "move_record[balance_due]",
+      value: newBalanceDue
+    },
+    {
+      fieldId: `payment[${moveCostId}][receiver]`,
+      value: receiverSelected
+    },
+    {
+      fieldId: `payment[${moveCostId}][type_payment]`,
+      value: paymentTypeSelected
+    }
+  ];
 
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setPaymentAmountDataSuccess(
-                "MOVEDETAIL",
-                payment,
-                newBalanceDue,
-                receiverSelected,
-                paymentTypeSelected
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
+  updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
+    .then(response => {
+      if (response.status === "ok") {
+        dispatch(
+          setPaymentAmountDataSuccess(
+            "MOVEDETAIL",
+            payment,
+            newBalanceDue,
+            receiverSelected,
+            paymentTypeSelected
+          )
+        );
+      } else {
+        dispatch(updateDataError("MOVEDETAIL", response.error));
+      }
+    })
+    .catch(err => {
+      dispatch(updateDataFailure("MOVEDETAIL"));
     });
-  });
 };
 
 export const setCostHourlyStartAction = (
@@ -3109,21 +3107,21 @@ export const setSendInvoiceStage = (moveRecordId, payNow) => dispatch => {
   });
 };
 
-export const moveDetailsAction = id => dispatch => {
+export const moveDetailsAction = id => async dispatch => {
   dispatch(getData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      movedetails(token, company, id)
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(getDataSuccess("MOVEDETAIL", response.data));
-          }
-        })
-        .catch(err => {
-          dispatch(getDataFailure("MOVEDETAIL"));
-        });
+
+  const token = await AsyncStorage.getItem("access_token");
+  const company = await AsyncStorage.getItem("company");
+
+  movedetails(token, company, id)
+    .then(response => {
+      if (response.status === "ok") {
+        dispatch(getDataSuccess("MOVEDETAIL", response.data));
+      }
+    })
+    .catch(err => {
+      dispatch(getDataFailure("MOVEDETAIL"));
     });
-  });
 };
 
 /* Stair here */

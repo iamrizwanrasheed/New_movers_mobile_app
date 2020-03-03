@@ -169,7 +169,7 @@ function MoneySection(props) {
   } = props;
 
   return (
-    <View style={{ flex: 1, flexDirection: "column", paddingBottom: 8 }}>
+    <View style={styles.moneySectionView}>
       {/* Move cost section */}
       {money && move && money.move_cost ? (
         <MoveCost
@@ -188,8 +188,6 @@ function MoneySection(props) {
           actionName={actionName}
         />
       ) : null}
-
-      {/* {console.log(money)} */}
 
       {/* Discount 1 section */}
       {move && money && move.discount_selected ? (

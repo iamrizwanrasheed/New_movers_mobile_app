@@ -45,7 +45,6 @@ function RenderCompleteMoveModal({
   data,
   receiverSelected,
   paymentTypeSelected,
-  setState,
   setStateReceiverSelected,
   setStatePaymentTypeSelected,
   setStatePaymentAmount,
@@ -72,7 +71,7 @@ function RenderCompleteMoveModal({
         <Text style={styles.title}>Deposit</Text>
         {data && data.move && data.move.balance_due && (
           <Text style={styles.text}>
-            {`$${round(parseFloat(data.money.desposit || 0), 2)}`}
+            {`$ ${round(parseFloat(data.money.desposit || 0), 2)}`}
           </Text>
         )}
 
@@ -85,6 +84,7 @@ function RenderCompleteMoveModal({
               defaultValue={round(parseFloat(data.money.payment || 0), 2)}
               placeholderTextColor="gray"
               onChangeText={text => setStatePaymentAmount(text)}
+              keyboardType="decimal-pad"
             />
           </Item>
         )}
@@ -94,6 +94,7 @@ function RenderCompleteMoveModal({
         <View style={styles.grayLine} />
 
         <Text style={styles.title}>Balance Due</Text>
+
         {data && data.move && data.move.balance_due && (
           <Text style={styles.text}>
             {`$ ${round(
