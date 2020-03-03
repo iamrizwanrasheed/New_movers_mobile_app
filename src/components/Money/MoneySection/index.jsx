@@ -413,9 +413,9 @@ function MoneySection(props) {
       )}
 
       {/* Payment section */}
-      {move && money && money.payment && money.payment !== 0 && (
+      {move && money && money.payment && money.payment !== 0 ? (
         <Payment money={money} payment={payment} />
-      )}
+      ) : null}
 
       {!isComplete && permissions.can_edit_my_moves && (
         <View
