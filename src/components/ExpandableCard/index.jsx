@@ -53,13 +53,14 @@ function ExpandableCard({ title, icon, info, move, children }) {
         move.ferries_selected !== state_move.ferries_selected ||
         move.settlement_selected !== state_move.settlement_selected ||
         move.insurance_selected !== state_move.insurance_selected ||
+        move.stair_charge_selected !== state_move.stair_charge_selected ||
         move.discount_selected !== state_move.discount_selected ||
         move.discount2_selected !== state_move.discount2_selected ||
         move.discount3_selected !== state_move.discount3_selected) &&
       title === "Money"
     ) {
+      set_state_move(move);
       toggle();
-      // toggle();
     }
   }, [title, icon, info, move]);
 

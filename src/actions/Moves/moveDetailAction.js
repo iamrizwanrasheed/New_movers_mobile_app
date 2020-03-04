@@ -1919,6 +1919,7 @@ export const updateMoveCostType = (
   hstTax,
   pstTax,
   balanceDue,
+  timeBreak,
   timeDiffFormatted
 ) => dispatch => {
   dispatch(updateData("MOVEDETAIL"));
