@@ -98,7 +98,7 @@ export default class WhereSection extends React.Component {
           where.location_from[0].start_address
         ) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&destination=${where.location_from[0].start_address}`
+            `https://www.google.com/maps/dir/?api=1&destination=${where.location_from[0].start_address}&travelmode=driving`
           );
         }
 
@@ -121,7 +121,7 @@ export default class WhereSection extends React.Component {
         // console.log(where.location_to);
         if (where.location_to.length > 0 && where.location_to[0].stop_address) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&destination=${where.location_to[0].stop_address}`
+            `https://www.google.com/maps/dir/?api=1&destination=${where.location_to[0].stop_address}&travelmode=driving`
           );
         }
         // destNo = where.location_to.length > 0 && where.location_to[0].no;
