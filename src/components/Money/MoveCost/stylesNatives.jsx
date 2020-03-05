@@ -6,7 +6,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
     borderColor: "#ccc",
     borderRadius: 5,
-    overflow: "hidden"
+    overflow: "hidden",
+    fontSize: 16
   },
   grayLine: {
     borderBottomColor: "#ccc",

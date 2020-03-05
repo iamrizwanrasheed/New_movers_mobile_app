@@ -9,7 +9,7 @@ Object {
 
 exports[`login_reducer getDataError 1`] = `
 Object {
-  "errorLogin": "Invalid crendentials",
+  "errorLogin": false,
   "isFetching": false,
 }
 `;
