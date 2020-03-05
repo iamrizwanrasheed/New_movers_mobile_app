@@ -76,12 +76,13 @@ function LoginScreen({
             <Input
               caretHidden
               autoCapitalize="none"
+              autoCorrect={false}
+              autoCompleteType="email"
               placeholder="Email"
               style={styles.textInput}
               keyboardType="email-address"
               onChangeText={text => onChangeEmail(text)}
               value={email}
-              autoCorrect={false}
               placeholderTextColor="gray"
               onSubmitEditing={() => passwordRef._root.focus()}
             />

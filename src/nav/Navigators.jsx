@@ -84,11 +84,21 @@ const MovesStack = createMaterialTopTabNavigator(
   },
   {
     tabBarOptions: {
+      indicatorStyle: {
+        backgroundColor: '#4285f4'
+      },
+      activeTintColor: '#4285f4',
+      inactiveTintColor: '#aaa',
       labelStyle: {
-        fontSize: 12
+        fontSize: 12,
+        //color: '#888',
+        fontWeight: "bold"
       },
       style: {
-        backgroundColor: "#4285f4"
+        //backgroundColor: "#4285f4"
+        backgroundColor: '#eee',
+        borderBottomColor: '#ccc',
+        borderBottomWidth: 1
       }
     }
   }
