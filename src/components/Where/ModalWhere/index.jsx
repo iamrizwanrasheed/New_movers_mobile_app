@@ -1,6 +1,6 @@
 import React from "react";
 import { CheckBox } from "native-base";
-import { Text, ScrollView } from "react-native";
+import { ScrollView } from "react-native";
 
 import { LoadingDataTouchableOpacity, TextForButtonBlue } from "../styles";
 import {
@@ -21,7 +21,8 @@ import {
   // ContentWheelchair,
   // LabelWheelchair,
   // ContentCheckbox,
-  ContentButtonModal
+  ContentButtonModal,
+  NotesContent
   // ButtonCloseModal
 } from "./styles";
 
@@ -30,9 +31,12 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
     <ContentModal>
       <ContentTitleModal>
         <TitleLoading>Loading Details</TitleLoading>
-        <StartAddressTextModal>
-          {whereLocation.start_address}
-        </StartAddressTextModal>
+
+        {whereLocation && whereLocation.start_address ? (
+          <StartAddressTextModal>
+            {whereLocation.start_address}
+          </StartAddressTextModal>
+        ) : null}
       </ContentTitleModal>
 
       <ContentBuildAndFloor>
@@ -131,7 +135,7 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
             paddingRight: 5
           }}
         >
-          <Text>{whereLocation.loading_detail}</Text>
+          <NotesContent>{whereLocation.loading_detail}</NotesContent>
         </ScrollView>
         {/* <ValueParking ditable={false} value={whereLocation.loading_detail} /> */}
       </ContentParking>
