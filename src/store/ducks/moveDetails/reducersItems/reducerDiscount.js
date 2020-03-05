@@ -3,36 +3,55 @@ import INITIAL_STATE from "../initial_state";
 
 const set_discount_type1_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      discountType,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: action.data.moveCost
+          move_cost: moveCost
         },
         discount: {
           ...draft.data.money.discount,
-          discount_type: action.data.discountType,
-          discount: action.data.discount1Cost,
-          discount2: action.data.discount2Cost,
-          discount3: action.data.discount3Cost
+          discount_type: discountType,
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: action.data.fuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: action.data.insuranceCost
+          insurance_cost: insuranceCost
+        },
+        stair_charge: {
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax
+        total_cost: totalCostWithTaxes,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax
       }
     };
 
@@ -41,36 +60,55 @@ const set_discount_type1_success = (state = INITIAL_STATE, action) =>
 
 const set_discount_amount1_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      discountAmount,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: action.data.moveCost
+          move_cost: moveCost
         },
         discount: {
           ...draft.data.money.discount,
-          amount: action.data.discountAmount,
-          discount: action.data.discount1Cost,
-          discount2: action.data.discount2Cost,
-          discount3: action.data.discount3Cost
+          amount: discountAmount,
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: action.data.fuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: action.data.insuranceCost
+          insurance_cost: insuranceCost
+        },
+        stair_charge: {
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax
+        total_cost: totalCostWithTaxes,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax
       }
     };
 
@@ -95,36 +133,55 @@ const set_discount_notes1_success = (state = INITIAL_STATE, action) =>
 
 const set_discount_type2_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      discountType,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: action.data.moveCost
+          move_cost: moveCost
         },
         discount: {
           ...draft.data.money.discount,
-          discount_type2: action.data.discountType,
-          discount: action.data.discount1Cost,
-          discount2: action.data.discount2Cost,
-          discount3: action.data.discount3Cost
+          discount_type2: discountType,
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: action.data.fuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: action.data.insuranceCost
+          insurance_cost: insuranceCost
+        },
+        stair_charge: {
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax
+        total_cost: totalCostWithTaxes,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax
       }
     };
 
@@ -133,36 +190,55 @@ const set_discount_type2_success = (state = INITIAL_STATE, action) =>
 
 const set_discount_amount2_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      discountAmount,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: action.data.moveCost
+          move_cost: moveCost
         },
         discount: {
           ...draft.data.money.discount,
-          amount2: action.data.discountAmount,
-          discount: action.data.discount1Cost,
-          discount2: action.data.discount2Cost,
-          discount3: action.data.discount3Cost
+          amount2: discountAmount,
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: action.data.fuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: action.data.insuranceCost
+          insurance_cost: insuranceCost
+        },
+        stair_charge: {
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax
+        total_cost: totalCostWithTaxes,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax
       }
     };
     draft.updating = false;
@@ -186,36 +262,55 @@ const set_discount_notes2_success = (state = INITIAL_STATE, action) =>
 
 const set_discount_type3_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      discountType,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: action.data.moveCost
+          move_cost: moveCost
         },
         discount: {
           ...draft.data.money.discount,
-          discount_type3: action.data.discountType,
-          discount: action.data.discount1Cost,
-          discount2: action.data.discount2Cost,
-          discount3: action.data.discount3Cost
+          discount_type3: discountType,
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: action.data.fuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: action.data.insuranceCost
+          insurance_cost: insuranceCost
+        },
+        stair_charge: {
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax
+        total_cost: totalCostWithTaxes,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax
       }
     };
 
@@ -224,36 +319,55 @@ const set_discount_type3_success = (state = INITIAL_STATE, action) =>
 
 const set_discount_amount3_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      discountAmount,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: action.data.moveCost
+          move_cost: moveCost
         },
         discount: {
           ...draft.data.money.discount,
-          amount3: action.data.discountAmount,
-          discount: action.data.discount1Cost,
-          discount2: action.data.discount2Cost,
-          discount3: action.data.discount3Cost
+          amount3: discountAmount,
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: action.data.fuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: action.data.insuranceCost
+          insurance_cost: insuranceCost
+        },
+        stair_charge: {
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax
+        total_cost: totalCostWithTaxes,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax
       }
     };
 

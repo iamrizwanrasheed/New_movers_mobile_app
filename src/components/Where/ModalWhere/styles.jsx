@@ -8,6 +8,7 @@ const ContentModal = styled.View`
   align-self: center;
   justify-content: center;
   flex-wrap: wrap;
+  border-radius: 8px;
 `;
 
 const ContentTitleModal = styled.View`
@@ -44,17 +45,18 @@ const ContentValuesBuildAndFloor = styled.View`
 
 const LabelBuildAndFloor = styled.Text`
   color: gray;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
 `;
 
-const ValueBuildAndFloor = styled.Text`
+const ValueBuildAndFloor = styled.TextInput`
   color: gray;
-  font-size: 14px;
+  font-size: 20px;
   padding: 5px;
   border-color: gray;
   border-radius: 5px;
   border-width: 0.5px;
+  height: 40px;
 `;
 
 const ContentParking = styled.View`
@@ -64,13 +66,14 @@ const ContentParking = styled.View`
 `;
 
 // const LabelParking = styled.Text``
-const ValueParking = styled.Text`
+const ValueParking = styled.TextInput`
   color: gray;
-  font-size: 14px;
+  font-size: 20px;
   padding: 5px;
   border-color: gray;
   border-radius: 5px;
   border-width: 0.5px;
+  height: 40px;
 `;
 
 const ContentTruck = styled.View`
@@ -81,29 +84,31 @@ const ContentTruck = styled.View`
 
 const ContentValuesTruck = styled.View`
   flex-direction: column;
-  width: 48%;
+  width: 30%;
 `;
 
 const LabelTruck = styled.Text`
   color: gray;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
 `;
 
-const ValueTruck = styled.Text`
+const ValueTruck = styled.TextInput`
   color: gray;
-  font-size: 14px;
+  font-size: 20px;
   padding: 5px;
   border-color: gray;
   border-radius: 5px;
   border-width: 0.5px;
+  height: 40px;
 `;
 
 const ContentWheelchair = styled.View`
   flex-direction: row;
   justify-content: space-between;
-  width: 90%;
+  width: 25%;
   margin-top: 5px;
+  background-color: red;
 `;
 
 const LabelWheelchair = styled.Text`
@@ -123,7 +128,7 @@ const ContentButtonModal = styled.View`
   align-self: center;
   align-items: flex-end;
   justify-content: center;
-  margin-top: 5px;
+  margin-top: 20px;
 `;
 
 const ButtonCloseModal = styled.Text`

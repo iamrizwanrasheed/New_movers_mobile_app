@@ -6,22 +6,20 @@ import { updateMoveDetails } from "../../../../api";
 import { Creators as moveDetailsAction } from "../index";
 
 function* setMinimumTotalTimeAction({
-  params: {
-    moveId,
-    moveCostId,
-    newMoveCost,
-    newDiscount1Cost,
-    newDiscount2Cost,
-    newDiscount3Cost,
-    newFuelCost,
-    newInsuranceCost,
-    totalCostWithTaxes,
-    hstTax,
-    pstTax,
-    balanceDue,
-    minimumTotalTime,
-    timeDiff
-  }
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  minimumTotalTime,
+  timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -123,6 +121,7 @@ function* setCostHourlyStartAction({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -195,18 +194,18 @@ function* setCostHourlyStartAction({
 
     if (response.status === "ok") {
       yield put(
-        moveDetailsAction.set_hourly_start_data_success({
+        moveDetailsAction.set_cost_hourly_start_data_success({
           newMoveCost,
           newDiscount1Cost,
           newDiscount2Cost,
           newDiscount3Cost,
           newFuelCost,
           newInsuranceCost,
+          newStairChargeCost,
           newTotalCost,
           newBalanceDue,
           timeStart,
-          // TODO: see
-          data: response.data,
+          response: response.data,
           subStage,
           hstTax,
           pstTax,
@@ -231,6 +230,7 @@ function* setCostHourlyStopAction({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -309,15 +309,15 @@ function* setCostHourlyStopAction({
           newDiscount3Cost,
           newFuelCost,
           newInsuranceCost,
+          newStairChargeCost,
           totalCostWithTaxes,
           balanceDue,
           timeStop,
+          response: response.data,
+          subStage: "Stop", // Keep substage on stop
           hstTax,
           pstTax,
-          timeDiff,
-          // TODO: see
-          data: response.data,
-          stop: "Stop" // Keep substage on stop
+          timeDiff
         })
       );
     } else {
@@ -411,7 +411,6 @@ function* setCostHourlyBreakAction({
       yield put(
         moveDetailsAction.set_cost_hourly_break_data_success({
           newMoveCost,
-          newMoveCost,
           newDiscount1Cost,
           newDiscount2Cost,
           newDiscount3Cost,
@@ -446,6 +445,7 @@ function* setCostHourlyTravelAction({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -524,15 +524,14 @@ function* setCostHourlyTravelAction({
           newDiscount3Cost,
           newFuelCost,
           newInsuranceCost,
+          newStairChargeCost,
           totalCostWithTaxes,
           balanceDue,
           timeTravel,
-
+          response: response.data,
           hstTax,
           pstTax,
-          timeDiff,
-          // TODO: see
-          data: response.data
+          timeDiff
         })
       );
     } else {
@@ -554,6 +553,7 @@ function* updateMoveHourlyRate({
   discount3Cost,
   fuelCost,
   insuranceCost,
+  newStairChargeCost,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -580,6 +580,7 @@ function* updateMoveHourlyRate({
           discount3Cost,
           fuelCost,
           insuranceCost,
+          stairChargeCost: newStairChargeCost,
           totalCostWithTaxes,
           hstTax,
           pstTax,
@@ -597,22 +598,21 @@ function* updateMoveHourlyRate({
 }
 
 function* setEstimatedWorkTimeAction({
-  params: {
-    moveId,
-    moveCostId,
-    newMoveCost,
-    newDiscount1Cost,
-    newDiscount2Cost,
-    newDiscount3Cost,
-    newFuelCost,
-    newInsuranceCost,
-    totalCostWithTaxes,
-    hstTax,
-    pstTax,
-    balanceDue,
-    estimatedWorkTime,
-    timeDiff
-  }
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  estimatedWorkTime,
+  timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -678,22 +678,21 @@ function* setEstimatedWorkTimeAction({
 
     if (response.status === "ok") {
       yield put(
-        moveDetailsAction.set_cost_hourly_minimum_total_data_success({
+        moveDetailsAction.set_estimation_time_data_success({
           newMoveCost,
           newDiscount1Cost,
           newDiscount2Cost,
           newDiscount3Cost,
           newFuelCost,
           newInsuranceCost,
+          newStairChargeCost,
           totalCostWithTaxes,
           balanceDue,
           estimatedWorkTime,
-
+          response: response.data,
           hstTax,
           pstTax,
-          timeDiff,
-          // TODO: see
-          data: response.data
+          timeDiff
         })
       );
     } else {

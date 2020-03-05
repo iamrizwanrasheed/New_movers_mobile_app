@@ -1,7 +1,7 @@
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable react/no-unused-state */
 import React from "react";
-import { Linking } from "react-native";
+import { Linking, TouchableOpacity } from "react-native";
 import { View, Text, Button } from "native-base";
 import Modal from "react-native-modal";
 
@@ -12,8 +12,8 @@ import {
   TextAddress,
   ContentLoadingData,
   LoadingDataTouchableOpacity,
-  TextLoadingData,
-  ButtonBlue
+  // TextLoadingData,
+  TextForButtonBlue
 } from "./styles";
 import styles from "./stylesNatives";
 
@@ -57,14 +57,15 @@ export default class WhereSection extends React.Component {
   };
 
   openMaps = type => {
+    // console.log(type);
     const { where } = this.state;
-    let srcNo;
+    // let srcNo;
     // let srcProvince;
-    let srcStreetNumber;
-    let srcCity;
-    let destNo;
-    let destStreetNumber;
-    let destCity;
+    // let srcStreetNumber;
+    // let srcCity;
+    // let destNo;
+    // let destStreetNumber;
+    // let destCity;
     // let destProvince;
 
     switch (type) {
@@ -92,26 +93,48 @@ export default class WhereSection extends React.Component {
       //   }
       //   break;
       case "start":
-        srcNo = where.location_from.length > 0 && where.location_from[0].no;
-        srcStreetNumber =
-          where.location_from.length > 0 && where.location_from[0].street;
-        srcCity = where.location_from.length > 0 && where.location_from[0].city;
-        if (srcStreetNumber && srcCity && srcNo) {
+        if (
+          where.location_from.length > 0 &&
+          where.location_from[0].start_address
+        ) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&destination=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}`
+            `https://www.google.com/maps/dir/?api=1&destination=${where.location_from[0].start_address}&travelmode=driving`
           );
         }
+
+        // this is for test only
+        // Linking.openURL(
+        //   `https://www.google.com/maps/dir/?api=1&origin=${where.location_from[0].start_address}&destination=${where.location_to[0].stop_address}`
+        // );
+
+        // srcNo = where.location_from.length > 0 && where.location_from[0].no;
+        // srcStreetNumber =
+        //   where.location_from.length > 0 && where.location_from[0].street;
+        // srcCity = where.location_from.length > 0 && where.location_from[0].city;
+        // if (srcStreetNumber && srcCity && srcNo) {
+        //   Linking.openURL(
+        //     `https://www.google.com/maps/dir/?api=1&destination=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}`
+        //   );
+        // }
         break;
       case "stop":
-        destNo = where.location_to.length > 0 && where.location_to[0].no;
-        destStreetNumber =
-          where.location_to.length > 0 && where.location_to[0].street;
-        destCity = where.location_to.length > 0 && where.location_to[0].city;
-        if (destStreetNumber && destCity && destNo) {
+        // console.log(where.location_to);
+        if (where.location_to.length > 0 && where.location_to[0].stop_address) {
           Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
+            `https://www.google.com/maps/dir/?api=1&destination=${where.location_to[0].stop_address}&travelmode=driving`
           );
         }
+        // destNo = where.location_to.length > 0 && where.location_to[0].no;
+
+        // destStreetNumber =
+        //   where.location_to.length > 0 && where.location_to[0].street;
+        // destCity = where.location_to.length > 0 && where.location_to[0].city;
+
+        // if (destStreetNumber && destCity && destNo) {
+        // Linking.openURL(
+        //   `https://www.google.com/maps/dir/?api=1&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
+        // );
+        // }
         break;
       default:
         break;
@@ -157,7 +180,7 @@ export default class WhereSection extends React.Component {
                 <LoadingDataTouchableOpacity
                   onPress={() => this.toggleModalLocation(index)}
                 >
-                  <ButtonBlue>Loading Details</ButtonBlue>
+                  <TextForButtonBlue>Loading Details</TextForButtonBlue>
                 </LoadingDataTouchableOpacity>
 
                 <Modal isVisible={indexOpen === index && modalLocation}>
@@ -195,7 +218,7 @@ export default class WhereSection extends React.Component {
                 <LoadingDataTouchableOpacity
                   onPress={() => this.toggleModalLocationTo(index)}
                 >
-                  <ButtonBlue>Loading Details</ButtonBlue>
+                  <TextForButtonBlue>Loading Details</TextForButtonBlue>
                 </LoadingDataTouchableOpacity>
 
                 <Modal isVisible={indexOpenTo === index && modalLocationTo}>
@@ -208,11 +231,19 @@ export default class WhereSection extends React.Component {
             </View>
           ))}
 
+        {/* Note */}
+
         {where && where.location_notes ? (
-          <ContentValuesWhereLocation>
-            <Text style={styles.label}>Notes</Text>
-            <Text style={styles.text}>{where.location_notes}</Text>
-          </ContentValuesWhereLocation>
+          <>
+            <Text style={{ ...styles.textBold, marginTop: 5, fontSize: 16 }}>
+              Note
+            </Text>
+            <ContentValuesWhereLocation>
+              <Text style={{ color: "gray", fontSize: 14 }}>
+                {where.location_notes}
+              </Text>
+            </ContentValuesWhereLocation>
+          </>
         ) : null}
 
         {/* Google maps */}
@@ -232,6 +263,8 @@ export default class WhereSection extends React.Component {
           >
             <TextAddress uppercase={false}>Address 1</TextAddress>
           </Button>
+          {/* <TouchableOpacity > */}
+          {/* </TouchableOpacity> */}
           <Button
             style={[styles.modalBtn, styles.modalBtnSecondary]}
             onPress={this.openMaps.bind(this, "stop")}
@@ -239,18 +272,6 @@ export default class WhereSection extends React.Component {
           >
             <TextAddress uppercase={false}>Address 2</TextAddress>
           </Button>
-          {/* <Button
-            style={{
-              width: 95,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 100,
-              backgroundColor: "#4285f4"
-            }}
-            onPress={this.openMaps.bind(this, "from_to")}
-          >
-            <Text style={{ fontSize: 8 }}>Trip</Text>
-          </Button> */}
         </View>
       </ContainerWhereSection>
     );

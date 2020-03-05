@@ -74,6 +74,8 @@ function LoginScreen({
         <Form style={styles.form}>
           <Item style={styles.formItem}>
             <Input
+              caretHidden
+              autoCapitalize="none"
               placeholder="Email"
               style={styles.textInput}
               keyboardType="email-address"
@@ -85,6 +87,7 @@ function LoginScreen({
           </Item>
           <Item style={styles.formItem}>
             <Input
+              autoCapitalize="none"
               secureTextEntry
               placeholder="Password"
               style={styles.textInput}

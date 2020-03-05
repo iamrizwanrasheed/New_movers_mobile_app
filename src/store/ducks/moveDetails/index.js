@@ -217,37 +217,57 @@ const set_confirm_data_success = (state = INITIAL_STATE, action) =>
 
 const move_cost_type_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      value,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostWithTaxes,
+      hstTax,
+      pstTax,
+      balanceDue,
+      timeDiffFormatted
+    } = action.data;
+
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          cost_type: action.data.value,
-          hours: action.data.timeDiffFormatted,
-          move_cost: action.data.moveCost
+          cost_type: value,
+          hours: timeDiffFormatted,
+          move_cost: moveCost
         },
         discount: {
           ...draft.data.money.discount,
-          discount: action.data.discount1Cost,
-          discount2: action.data.discount2Cost,
-          discount3: action.data.discount3Cost
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: action.data.fuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: action.data.insuranceCost
+          insurance_cost: insuranceCost
+        },
+        stair_charge: {
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax
+        total_cost: totalCostWithTaxes,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax
       }
     };
 
@@ -256,79 +276,132 @@ const move_cost_type_success = (state = INITIAL_STATE, action) =>
 
 const set_costs_selected_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      gstHst,
+      pst,
+      packingSelected,
+      packingAmount,
+      otherCostSelected,
+      otherCostAmount,
+      surchargeSelected,
+      surchargeAmount,
+      tipSelected,
+      tipAmount,
+      ferriesSelected,
+      ferriesAmount,
+      settlementSelected,
+      settlementAmount,
+      fuelSelected,
+      fuelKilometers,
+      fuelType,
+      fuelAmount,
+      fuelCost,
+      insuranceSelected,
+      insuranceType,
+      insuranceAmount,
+      insuranceValuation,
+      insuranceCost,
+      discount1Selected,
+      discount1Type,
+      discount1Amount,
+      discount1Cost,
+      discount2Selected,
+      discount2Type,
+      discount2Amount,
+      discount2Cost,
+      discount3Selected,
+      discount3Type,
+      discount3Amount,
+      discount3Cost,
+      newTotalCost,
+      newBalanceDue,
+      stairChargeAmount,
+      stairChargeType,
+      stairChargeStairs,
+      stairChargeSelected,
+      stairChargeCost
+    } = action.data;
+
     data = {
       ...draft.data,
       move: {
         ...draft.data.move,
-        packing_selected: action.data.packingSelected,
-        other_cost_selected: action.data.otherCostSelected,
-        surchage_selected: action.data.surchargeSelected,
-        tip_selected: action.data.tipSelected,
-        fuel_cost_selected: action.data.fuelSelected,
-        ferries_selected: action.data.ferriesSelected,
-        settlement_selected: action.data.settlementSelected,
-        insurance_selected: action.data.insuranceSelected,
-        discount_selected: action.data.discount1Selected,
-        discount2_selected: action.data.discount2Selected,
-        discount3_selected: action.data.discount3Selected,
-        total_cost: action.data.newTotalCost,
-        balance_due: action.data.newBalanceDue,
-        gst_hst: action.data.gstHst,
-        pst: action.data.pst
+        packing_selected: packingSelected,
+        other_cost_selected: otherCostSelected,
+        surchage_selected: surchargeSelected,
+        tip_selected: tipSelected,
+        fuel_cost_selected: fuelSelected,
+        ferries_selected: ferriesSelected,
+        settlement_selected: settlementSelected,
+        insurance_selected: insuranceSelected,
+        discount_selected: discount1Selected,
+        discount2_selected: discount2Selected,
+        discount3_selected: discount3Selected,
+        total_cost: newTotalCost,
+        balance_due: newBalanceDue,
+        gst_hst: gstHst,
+        pst
       },
       money: {
         ...draft.data.money,
         packing_supplies: {
           ...draft.data.money.packing_supplies,
-          total_packing: action.data.packingCost
+          total_packing: packingAmount
         },
         other_cost: {
           ...draft.data.money.other_cost,
-          other_cost: action.data.otherCost
+          other_cost: otherCostAmount
         },
         surcharge: {
           ...draft.data.money.surcharge,
-          surcharge: action.data.surchargeCost
+          surcharge: surchargeAmount
         },
         tip: {
           ...draft.data.money.tip,
-          amount: action.data.tipAmount,
-          tip_cost: action.data.tipAmount
+          amount: tipAmount,
+          tip_cost: tipAmount
         },
         ferries: {
           ...draft.data.money.ferries,
-          amount: action.data.ferriesAmount,
-          ferry_cost: action.data.ferriesAmount
+          amount: ferriesAmount,
+          ferry_cost: ferriesAmount
         },
         settlement: {
           ...draft.data.money.settlement,
-          amount: action.data.settlementAmount
+          amount: settlementAmount
         },
         fuel: {
           ...draft.data.money.fuel,
-          amount: action.data.fuelAmount,
-          kilometers: action.data.fuelKilometers,
-          fuel_type: action.data.fuelType,
-          fuel_cost: action.data.fuelCost
+          amount: fuelAmount,
+          kilometers: fuelKilometers,
+          fuel_type: fuelType,
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          amount: action.data.insuranceAmount,
-          insurance_type: action.data.insuranceType,
-          valuation: action.data.insuranceValuation,
-          insurance_cost: action.data.insuranceCost
+          amount: insuranceAmount,
+          insurance_type: insuranceType,
+          valuation: insuranceValuation,
+          insurance_cost: insuranceCost
+        },
+        stair_charge: {
+          ...state.data.money.stair_charge,
+          amount: stairChargeAmount,
+          type: stairChargeType,
+          stairs: stairChargeStairs,
+          stair_charge_cost: stairChargeCost
         },
         discount: {
           ...draft.data.money.discount,
-          discount_type: action.data.discount1Type,
-          amount: action.data.discount1Amount,
-          discount: action.data.discount1Cost,
-          discount_type2: action.data.discount2Type,
-          amount2: action.data.discount2Amount,
-          discount2: action.data.discount2Cost,
-          discount_type3: action.data.discount3Type,
-          amount3: action.data.discount3Amount,
-          discount3: action.data.discount3Cost
+          discount_type: discount1Type,
+          amount: discount1Amount,
+          discount: discount1Cost,
+          discount_type2: discount2Type,
+          amount2: discount2Amount,
+          discount2: discount2Cost,
+          discount_type3: discount3Type,
+          amount3: discount3Amount,
+          discount3: discount3Cost
         }
       }
     };

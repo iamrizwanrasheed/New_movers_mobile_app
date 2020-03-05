@@ -1,5 +1,6 @@
 import React from "react";
 import { Text } from "native-base";
+
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import { createAppContainer } from "react-navigation";
@@ -61,7 +62,9 @@ const UpcomingMovesStack = createStackNavigator(
 
 const PastMovesStack = createStackNavigator(
   {
-    PastMoves: { screen: PastMovesContainer }
+    PastMoves: {
+      screen: PastMovesContainer
+    }
     // MoveDetail: { screen: MoveDetailContainer }
   },
   {
@@ -72,10 +75,10 @@ const PastMovesStack = createStackNavigator(
   }
 );
 
-let MovesStack = createMaterialTopTabNavigator(
+const MovesStack = createMaterialTopTabNavigator(
   {
     Moves: { screen: UpcomingMovesStack },
-    PastMoves: {
+    "Past Moves": {
       screen: PastMovesStack
     }
   },
@@ -98,15 +101,6 @@ let MovesStack = createMaterialTopTabNavigator(
         borderBottomWidth: 1
       }
     }
-    // defaultNavigationOptions: ({ navigation }) => ({
-    //   headerShown: false
-    // console.log("1");
-    // return {
-    //   headerShown: navigation.state.index === 1 ? false : true
-    //   // console.log(navigation.state.routes[0].routes[0].index);
-    //   // console.log(navigation.state.routes[0].routes[1].index);
-    // };
-    // })
   }
 );
 
@@ -320,7 +314,7 @@ const LoginStack = createStackNavigator(
 const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: AppNavigator },
-    Login: { screen: LoginStack }
+    LoginStack: { screen: LoginStack }
   },
   {
     contentComponent: props => <SideBar {...props} />

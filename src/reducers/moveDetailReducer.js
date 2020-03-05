@@ -45,6 +45,9 @@ import {
   SET_DEPOSIT_AMOUNT_SUCCESS,
   SET_GST_TAX_CHECKED_SUCCESS,
   SET_PST_TAX_CHECKED_SUCCESS,
+  SET_STAIR_CHARGE_AMOUNT_SUCCESS,
+  SET_STAIR_CHARGE_TYPE_SUCCESS,
+  SET_STAIR_CHARGE_STAIRS_SUCCESS,
   UPDATE_CHARGE_SUCCESS
 } from "../constants/ActionType";
 
@@ -155,6 +158,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.newInsuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -195,6 +202,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.newInsuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -235,6 +246,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.newInsuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -281,6 +296,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.newInsuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -321,6 +340,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.newInsuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -364,6 +387,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.newInsuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.newStairChargeCost
             }
           },
           move: {
@@ -404,6 +431,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -443,6 +474,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -482,6 +517,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -521,6 +560,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -577,6 +620,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -616,6 +663,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -672,6 +723,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -711,6 +766,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -744,6 +803,136 @@ export default function moveDetailsReducer(state = initialState, action) {
           updating: false
         };
 
+      case SET_STAIR_CHARGE_AMOUNT_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              amount: action.stairChargeAmount,
+              stair_charge_cost: action.stairChargeCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+
+        return {
+          ...state,
+          data,
+          updating: false
+        };
+
+      case SET_STAIR_CHARGE_TYPE_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              type_stair: action.stairChargeType,
+              stair_charge_cost: action.stairChargeCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+
+        return {
+          ...state,
+          data,
+          updating: false
+        };
+      case SET_STAIR_CHARGE_STAIRS_SUCCESS:
+        data = {
+          ...state.data,
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stairs: action.stairChargeStairs,
+              stair_charge_cost: action.stairChargeCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+
+        return {
+          ...state,
+          data,
+          updating: false
+        };
       case SET_FUEL_TYPE_SUCCESS:
         data = {
           ...state.data,
@@ -767,6 +956,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -806,6 +999,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -845,6 +1042,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             insurance: {
               ...state.data.money.insurance,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -884,6 +1085,10 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.insurance,
               insurance_type: action.insuranceType,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -923,6 +1128,10 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.insurance,
               amount: action.insuranceAmount,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -962,6 +1171,10 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.insurance,
               valuation: action.insuranceValuation,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
             }
           },
           move: {
@@ -990,6 +1203,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             fuel_cost_selected: action.fuelSelected,
             ferries_selected: action.ferriesSelected,
             settlement_selected: action.settlementSelected,
+            stair_charge_selected: action.stairChargeSelected,
             insurance_selected: action.insuranceSelected,
             discount_selected: action.discount1Selected,
             discount2_selected: action.discount2Selected,
@@ -1040,6 +1254,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               insurance_type: action.insuranceType,
               valuation: action.insuranceValuation,
               insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              amount: action.stairChargeAmount,
+              type: action.stairChargeType,
+              stairs: action.stairChargeStairs,
+              stair_charge_cost: action.stairChargeCost
             },
             discount: {
               ...state.data.money.discount,

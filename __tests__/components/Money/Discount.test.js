@@ -5,7 +5,7 @@
 import React from "react";
 import toJson from "enzyme-to-json";
 import { shallow } from "enzyme";
-import Discount from "../../../src/components/Money/Discount";
+import Discount from "../../../src/components/Money/Discounts/Discount";
 
 describe("<Discount />", () => {
   let data;

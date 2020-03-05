@@ -29,6 +29,7 @@ import SideBar from "../components/SideBar/SideBar";
 // import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 // import LoginContainer from "../containers/Auth/LoginContainer";
 import LoginCompanyContainer from "../screens/Auth/LoginCompanyScreen/forSaga";
+
 import LoginContainer from "../screens/Auth/LoginScreen/forSaga";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
@@ -312,7 +313,7 @@ const LoginStack = createStackNavigator(
 const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: AppNavigator },
-    Login: { screen: LoginStack }
+    LoginStack: { screen: LoginStack }
   },
   {
     contentComponent: props => <SideBar {...props} />

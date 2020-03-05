@@ -23,6 +23,7 @@
     "linebreak-style": 0,
     "class-methods-use-this": "off",
     "eslint no-underscore-dangle": "off",
+    "camelcase": ["error", { "properties": "never" }],
     "react/prop-types": [
       0,
       { "ignore": [], "customValidators": [], "skipUndeclared": [] }

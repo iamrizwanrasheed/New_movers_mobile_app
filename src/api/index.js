@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import FormData from "form-data";
 
 import {
@@ -425,11 +426,18 @@ export const updateMoveDetails = async (
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-      return fetch(`${customUrl}update_move_details/${moveId}?${params}`, {
-        method: "PUT",
-        body: formData,
-        headers: getHeadersForm(token, other_company_key)
-      }).then(response => response.json());
+      const response = await fetch(
+        `${customUrl}update_move_details/${moveId}?${params}`,
+        {
+          method: "PUT",
+          body: formData,
+          headers: getHeadersForm(token, other_company_key)
+        }
+      );
+      //.then(response => response.json());
+
+      // console.log(response);
+      return response.json();
     } catch (err) {
       // return invalid company if fails
       // console.log(err);

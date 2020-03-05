@@ -6,21 +6,20 @@ import { updateMoveDetails } from "../../../../api";
 import { Creators as moveDetailsAction } from "../index";
 
 function* updateDiscount1Type({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    discountType,
-    newMoveCost,
-    newDiscount1Cost,
-    newDiscount2Cost,
-    newDiscount3Cost,
-    newFuelCost,
-    newInsuranceCost,
-    newTotalCost,
-    hstTax,
-    pstTax,
-    newBalanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  discountType,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -36,16 +35,17 @@ function* updateDiscount1Type({
       yield put(
         moveDetailsAction.set_discount_type1_success({
           discountType,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          newBalanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -67,6 +67,7 @@ function* updateDiscount1Amount({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -86,16 +87,17 @@ function* updateDiscount1Amount({
       yield put(
         moveDetailsAction.set_discount_amount1_success({
           discountAmount,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          newBalanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -143,6 +145,7 @@ function* updateDiscount2Type({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -162,16 +165,17 @@ function* updateDiscount2Type({
       yield put(
         moveDetailsAction.set_discount_type2_success({
           discountType,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          newBalanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -193,6 +197,7 @@ function* updateDiscount2Amount({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -212,16 +217,17 @@ function* updateDiscount2Amount({
       yield put(
         moveDetailsAction.set_discount_amount2_success({
           discountAmount,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          newBalanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -269,6 +275,7 @@ function* updateDiscount3Type({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -288,16 +295,17 @@ function* updateDiscount3Type({
       yield put(
         moveDetailsAction.set_discount_type3_success({
           discountType,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          newBalanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -319,6 +327,7 @@ function* updateDiscount3Amount({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -338,16 +347,17 @@ function* updateDiscount3Amount({
       yield put(
         moveDetailsAction.set_discount_amount3_success({
           discountAmount,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          newBalanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {

@@ -159,8 +159,8 @@ function* updateTipCostAmount({
 
 function* updateSettlementCostAmount({
   moveId,
-  fieldsToUpdate,
   settlementId,
+  fieldsToUpdate,
   settlementAmount,
   totalCostWithTaxes,
   newBalanceDue,
@@ -170,24 +170,26 @@ function* updateSettlementCostAmount({
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
+  const params = [];
+  params.push(`send_settlement_mail=${sendConfirm}`);
+  params.push(`move_record_settlement_id=${settlementId}`);
+
   try {
     const token = yield put(AsyncStorage.getItem, "access_token");
     const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      (token, company, moveId, fieldsToUpdate, params)
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_settlement_amount_data_success({
-          settlementId,
           settlementAmount,
           totalCostWithTaxes,
           newBalanceDue,
           pstTax,
-          hstTax,
-          sendConfirm
+          hstTax
         })
       );
     } else {
@@ -240,7 +242,6 @@ function* updatePaymentAmount({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_payment_amount_data_success({
-          moveCostId,
           payment,
           newBalanceDue,
           receiverSelected,
@@ -304,6 +305,7 @@ function* updateDeposit({
   newDiscount3Cost,
   newFuelCost,
   newInsuranceCost,
+  newStairChargeCost,
   newTotalCost,
   hstTax,
   pstTax,
@@ -323,16 +325,17 @@ function* updateDeposit({
       yield put(
         moveDetailsAction.set_deposit_success({
           depositAmount,
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newTotalCost,
-          hstTax,
-          pstTax,
-          newBalanceDue
+          // newMoveCost,
+          // newDiscount1Cost,
+          // newDiscount2Cost,
+          // newDiscount3Cost,
+          // newFuelCost,
+          // newInsuranceCost,
+          // newStairChargeCost,
+          // newTotalCost,
+          // hstTax,
+          // pstTax,
+          balanceDue: newBalanceDue
         })
       );
     } else {

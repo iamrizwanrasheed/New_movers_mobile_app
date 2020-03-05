@@ -8,8 +8,9 @@ import {
 } from "react-native";
 import { Content, Form, Item, Input, Button, Text } from "native-base";
 
-const LogoImage = require("../../../images/logo.png");
 import styles from "./stylesNative";
+
+const LogoImage = require("../../../images/logo.png");
 
 function LoginScreen({
   login: { errorLogin, isFetching },
@@ -73,21 +74,21 @@ function LoginScreen({
         <Form style={styles.form}>
           <Item style={styles.formItem}>
             <Input
-              caretHidden={true}
-              autoCapitalize='none'
-              autoCorrect={false}
-              autoCompleteType='email'
+              caretHidden
+              autoCapitalize="none"
               placeholder="Email"
               style={styles.textInput}
               keyboardType="email-address"
               onChangeText={text => onChangeEmail(text)}
               value={email}
+              autoCorrect={false}
               placeholderTextColor="gray"
               onSubmitEditing={() => passwordRef._root.focus()}
             />
           </Item>
           <Item style={styles.formItem}>
             <Input
+              autoCapitalize="none"
               secureTextEntry
               placeholder="Password"
               style={styles.textInput}

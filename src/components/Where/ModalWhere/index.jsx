@@ -1,7 +1,8 @@
 import React from "react";
 import { CheckBox } from "native-base";
+import { Text, ScrollView } from "react-native";
 
-import { LoadingDataTouchableOpacity } from "../styles";
+import { LoadingDataTouchableOpacity, TextForButtonBlue } from "../styles";
 import {
   ContentModal,
   ContentTitleModal,
@@ -17,11 +18,11 @@ import {
   ContentValuesTruck,
   LabelTruck,
   ValueTruck,
-  ContentWheelchair,
-  LabelWheelchair,
-  ContentCheckbox,
-  ContentButtonModal,
-  ButtonCloseModal
+  // ContentWheelchair,
+  // LabelWheelchair,
+  // ContentCheckbox,
+  ContentButtonModal
+  // ButtonCloseModal
 } from "./styles";
 
 export default function ModalWhere({ whereLocation, toggleCloseModal }) {
@@ -37,22 +38,28 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
       <ContentBuildAndFloor>
         <ContentValuesBuildAndFloor>
           <LabelBuildAndFloor>BUILDING TYPE</LabelBuildAndFloor>
-          <ValueBuildAndFloor>{whereLocation.building_type}</ValueBuildAndFloor>
+          <ValueBuildAndFloor
+            editable={false}
+            value={whereLocation.building_type}
+          />
         </ContentValuesBuildAndFloor>
 
         <ContentValuesBuildAndFloor>
           <LabelBuildAndFloor>FLOOR LEVEL</LabelBuildAndFloor>
-          <ValueBuildAndFloor>{whereLocation.floor_level}</ValueBuildAndFloor>
+          <ValueBuildAndFloor
+            editable={false}
+            value={whereLocation.floor_level}
+          />
         </ContentValuesBuildAndFloor>
       </ContentBuildAndFloor>
 
       <ContentParking>
         <LabelBuildAndFloor>PARKING</LabelBuildAndFloor>
-        <ValueParking>{whereLocation.parking}</ValueParking>
+        <ValueParking ditable={false} value={whereLocation.parking} />
       </ContentParking>
 
       <ContentTitleModal>
-        <TitleLoading style={{ fontSize: 14 }}>
+        <TitleLoading style={{ fontSize: 16 }}>
           Truck To Building Door
         </TitleLoading>
       </ContentTitleModal>
@@ -60,30 +67,29 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
       <ContentTruck>
         <ContentValuesTruck>
           <LabelTruck>STAIRS</LabelTruck>
-          <ValueTruck>{whereLocation.stairs_inside}</ValueTruck>
+          <ValueTruck ditable={false} value={whereLocation.stairs_inside} />
         </ContentValuesTruck>
 
         <ContentValuesTruck>
           <LabelBuildAndFloor>PACES</LabelBuildAndFloor>
-          <ValueBuildAndFloor>
-            {whereLocation.stairs_outside}
-          </ValueBuildAndFloor>
+          <ValueBuildAndFloor
+            editable={false}
+            value={whereLocation.stairs_outside}
+          />
         </ContentValuesTruck>
-      </ContentTruck>
 
-      <ContentWheelchair>
-        <LabelWheelchair>WHEELCHAIR ACCESS</LabelWheelchair>
-        <ContentCheckbox>
+        <ContentValuesTruck style={{ width: "35%" }}>
+          <LabelBuildAndFloor>WHEELCHAIR ACCESS</LabelBuildAndFloor>
           <CheckBox
             style={{ borderRadius: 5 }}
             checked={whereLocation.wheelchair_access}
             color="#4285f4"
           />
-        </ContentCheckbox>
-      </ContentWheelchair>
+        </ContentValuesTruck>
+      </ContentTruck>
 
       <ContentTitleModal>
-        <TitleLoading style={{ fontSize: 14 }}>
+        <TitleLoading style={{ fontSize: 16 }}>
           Building Door To Your Door
         </TitleLoading>
       </ContentTitleModal>
@@ -96,24 +102,43 @@ export default function ModalWhere({ whereLocation, toggleCloseModal }) {
 
         <ContentValuesTruck>
           <LabelBuildAndFloor>PACES</LabelBuildAndFloor>
-          <ValueBuildAndFloor>{whereLocation.paces_outside}</ValueBuildAndFloor>
+          <ValueBuildAndFloor
+            editable={false}
+            value={whereLocation.paces_outside}
+          />
         </ContentValuesTruck>
-      </ContentTruck>
 
-      <ContentWheelchair>
-        <LabelWheelchair>ELEVATOR</LabelWheelchair>
-        <ContentCheckbox>
+        <ContentValuesTruck>
+          <LabelBuildAndFloor>ELEVATOR</LabelBuildAndFloor>
           <CheckBox
             style={{ borderRadius: 5 }}
             checked={whereLocation.elevator}
             color="#4285f4"
           />
-        </ContentCheckbox>
-      </ContentWheelchair>
+        </ContentValuesTruck>
+      </ContentTruck>
+
+      <ContentParking>
+        <LabelBuildAndFloor>Notes</LabelBuildAndFloor>
+        <ScrollView
+          style={{
+            color: "#4c4c4c",
+            borderColor: "gray",
+            borderRadius: 5,
+            borderWidth: 0.5,
+            maxHeight: 70,
+            paddingLeft: 5,
+            paddingRight: 5
+          }}
+        >
+          <Text>{whereLocation.loading_detail}</Text>
+        </ScrollView>
+        {/* <ValueParking ditable={false} value={whereLocation.loading_detail} /> */}
+      </ContentParking>
 
       <ContentButtonModal>
         <LoadingDataTouchableOpacity onPress={() => toggleCloseModal(-1)}>
-          <ButtonCloseModal>Close Details</ButtonCloseModal>
+          <TextForButtonBlue>Done</TextForButtonBlue>
         </LoadingDataTouchableOpacity>
       </ContentButtonModal>
     </ContentModal>

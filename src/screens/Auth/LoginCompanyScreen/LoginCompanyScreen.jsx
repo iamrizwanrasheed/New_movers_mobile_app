@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { Image, AsyncStorage, KeyboardAvoidingView } from "react-native";
 import { useSelector } from "react-redux";
@@ -50,7 +51,7 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
               placeholder="Company Name"
               style={styles.textInput}
               onChangeText={text => onChangeTextCompany(text)}
-              value={company_state}
+              value={state_company}
               placeholderTextColor="gray"
             />
           </Item>

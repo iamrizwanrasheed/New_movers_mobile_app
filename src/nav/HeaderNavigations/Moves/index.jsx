@@ -1,28 +1,50 @@
-import React from "react";
+/* eslint-disable camelcase */
+/* eslint-disable radix */
+import React, { useState } from "react";
 import { Text, Icon, View, Button } from "native-base";
 
-import { Image } from "react-native";
+import { Image, Dimensions } from "react-native";
 
 const app = require("../../../../app.json");
 const IconImage = require("../../../images/logo.png");
 
 function MovesHeaderTitle({ navigation }) {
+  const screenWidth = Math.round(Dimensions.get("window").width);
+
+  const [margin_for_logo, set_margin_for_logo] = useState(
+    parseInt(screenWidth) * 0.1
+  );
+
+  Dimensions.addEventListener("change", dimensions => {
+    if (dimensions.window) {
+      const { width, height } = dimensions.window;
+      const screenWidthDimensions = Math.round(width);
+      if (width > height) {
+        set_margin_for_logo(screenWidthDimensions * 0.25);
+      } else {
+        set_margin_for_logo(screenWidthDimensions * 0.1);
+      }
+    }
+  });
+
   return (
     <View
       style={{
-        height: 30
+        height: 30,
+        // backgroundColor: "#faa",
+        marginLeft: margin_for_logo
       }}
     >
-      {navigation.state.routes[0].index === 0 ? (
-        <Image
-          source={IconImage}
-          style={{
-            width: 138,
-            height: 30,
-            resizeMode: "contain"
-          }}
-        />
-      ) : (
+      {/* {navigation.state.routes[0].index === 0 ? ( */}
+      <Image
+        source={IconImage}
+        style={{
+          width: 138,
+          height: 30,
+          resizeMode: "contain"
+        }}
+      />
+      {/* ) : (
         <Text
           style={{
             fontSize: 20,
@@ -34,7 +56,7 @@ function MovesHeaderTitle({ navigation }) {
         >
           Past Moves
         </Text>
-      )}
+      )} */}
     </View>
   );
 }

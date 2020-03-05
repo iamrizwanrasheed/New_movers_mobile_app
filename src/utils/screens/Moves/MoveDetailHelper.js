@@ -1,3 +1,4 @@
+/* eslint-disable radix */
 import { Toast } from "native-base";
 import { timeToDecimal } from "../../helperFunction";
 
@@ -95,17 +96,42 @@ export const calculateFuelCost = (
 ) => {
   let fuelCost = 0.0;
   if (fuelSelected) {
-    if (fuelType == "Fixed") {
+    if (fuelType === "Fixed") {
       fuelCost = parseFloat(fuelAmount || 0.0);
-    } else if (fuelType == "$/Km") {
+    } else if (fuelType === "$/Km") {
       fuelCost = parseFloat(fuelAmount || 0.0) * parseFloat(kilometers || 0);
-    } else if (fuelType == "% of Move Cost") {
+    } else if (fuelType === "% of Move Cost") {
       fuelCost =
         (parseFloat(fuelAmount || 0.0) / 100) * parseFloat(moveCost || 0.0);
     }
   }
   return fuelCost;
 };
+
+/**
+ * Function to calculate Stair Charge Cost
+ * @param {number} stairChargeAmount
+ * @param {string} stairChargeType
+ * @param {number} stairChargeStairs
+ * @param {number} moveCost
+ *
+ */
+export const calculateStairChargeCost = (
+  stairChargeAmount,
+  stairChargeType,
+  stairChargeStairs
+  // moveCost
+) => {
+  let stairChargeCost = 0.0;
+  const stairAmount = parseFloat(stairChargeAmount) || 0.0;
+  const stairStairs = parseInt(stairChargeStairs) || 0;
+
+  if (stairChargeType === "Per Stair" || stairChargeType === "Per Flight") {
+    stairChargeCost = stairAmount * stairStairs;
+  }
+  return stairChargeCost;
+};
+
 /**
  * Function to calculate Insurance Cost
  * @param {boolean} insuranceSelected
@@ -123,14 +149,14 @@ export const calculateInsuranceCost = (
 ) => {
   let insuranceCost = 0.0;
   if (insuranceSelected) {
-    if (insuranceType == "Rate/K") {
+    if (insuranceType === "Rate/K") {
       insuranceCost =
         parseFloat(insuranceAmount || 0.0) * parseFloat(valuation || 0.0);
-    } else if (insuranceType == "% of Move Cost") {
+    } else if (insuranceType === "% of Move Cost") {
       insuranceCost =
         (parseFloat(insuranceAmount || 0.0) / 100) *
         parseFloat(moveCost || 0.0);
-    } else if (insuranceType == "¢60/lb") {
+    } else if (insuranceType === "¢60/lb") {
       insuranceCost = 0.0;
     } else {
       insuranceCost = parseFloat(insuranceAmount || 0.0);
@@ -284,10 +310,13 @@ export const recalculateAllCosts = (
   taxes,
   pstChecked,
   gstHstChecked,
-  stopLocationList
+  stopLocationList,
+  stairChargeAmount,
+  stairChargeType,
+  stairChargeStairs
 ) => {
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
-  let totalHours = getTotalHours(
+  const totalHours = getTotalHours(
     timeBreak,
     travel,
     estimatedWorkTime,
@@ -297,7 +326,7 @@ export const recalculateAllCosts = (
   // console.log(`Total hours: ${timeDiff}`);
 
   // Move cost calculation
-  let moveCost = calculateMoveCost(
+  const moveCost = calculateMoveCost(
     moveCostType,
     moveCostHourlyRate,
     totalHours
@@ -305,7 +334,7 @@ export const recalculateAllCosts = (
   // console.log(`Move cost: ${moveCost}`);
 
   // Discount 1 cost calculation
-  let discount1Cost = calculateDiscount(
+  const discount1Cost = calculateDiscount(
     discount1Selected,
     discount1Amount,
     discount1Type,
@@ -315,7 +344,7 @@ export const recalculateAllCosts = (
   // console.log(`Discount 1: ${discount1Cost}`);
 
   // Discount 1 cost calculation
-  let discount2Cost = calculateDiscount(
+  const discount2Cost = calculateDiscount(
     discount2Selected,
     discount2Amount,
     discount2Type,
@@ -325,7 +354,7 @@ export const recalculateAllCosts = (
   // console.log(`Discount 2: ${discount2Cost}`);
 
   // Discount 1 cost calculation
-  let discount3Cost = calculateDiscount(
+  const discount3Cost = calculateDiscount(
     discount3Selected,
     discount3Amount,
     discount3Type,
@@ -335,7 +364,7 @@ export const recalculateAllCosts = (
   // console.log(`Discount 3: ${discount3Cost}`);
 
   // Fuel cost calculation
-  let fuelCost = calculateFuelCost(
+  const fuelCost = calculateFuelCost(
     fuelSelected,
     fuelAmount,
     fuelType,
@@ -344,8 +373,15 @@ export const recalculateAllCosts = (
   );
   // console.log(`Fuel cost: ${fuelCost}`);
 
+  const stairChargeCost = calculateStairChargeCost(
+    stairChargeAmount,
+    stairChargeType,
+    stairChargeStairs
+  );
+  // console.log(`Stair Cost: ${stairChargeCost}`);
+
   // Insurance cost calculation
-  let insuranceCost = calculateInsuranceCost(
+  const insuranceCost = calculateInsuranceCost(
     insuranceSelected,
     insuranceAmount,
     insuranceType,
@@ -354,30 +390,30 @@ export const recalculateAllCosts = (
   );
   // console.log(`Insurance cost: ${insuranceCost}`);
 
-  let packingSuppliesCost = packingSuppliesSelected
+  const packingSuppliesCost = packingSuppliesSelected
     ? parseFloat(packingSuppliesAmount || 0.0)
     : 0.0;
   // console.log(`Packing cost: ${packingSuppliesCost}`);
 
-  let otherCostCost = otherCostSelected
+  const otherCostCost = otherCostSelected
     ? parseFloat(otherCostAmount || 0.0)
     : 0.0;
   // console.log(`Other cost: ${otherCostCost}`);
 
-  let surchargeCost = surchargeSelected
+  const surchargeCost = surchargeSelected
     ? parseFloat(surchargeAmount || 0.0)
     : 0.0;
   // console.log(`Surcharge cost: ${surchargeCost}`);
 
-  let ferriesCost = ferriesSelected ? parseFloat(ferriesAmount || 0.0) : 0.0;
+  const ferriesCost = ferriesSelected ? parseFloat(ferriesAmount || 0.0) : 0.0;
   // console.log(`Ferries cost: ${ferriesCost}`);
 
-  let settlementCost = settlementSelected
+  const settlementCost = settlementSelected
     ? parseFloat(settlementAmount || 0.0)
     : 0.0;
   // console.log(`Settlement cost: ${settlementCost}`);
 
-  let tipCost = tipSelected ? parseFloat(tipAmount || 0.0) : 0.0;
+  const tipCost = tipSelected ? parseFloat(tipAmount || 0.0) : 0.0;
   // console.log(`Tip cost: ${tipCost}`);
 
   // console.log(`Stop location list: `);
@@ -395,17 +431,18 @@ export const recalculateAllCosts = (
     parseFloat(otherCostCost || 0.0) +
     parseFloat(surchargeCost || 0.0) +
     parseFloat(ferriesCost || 0.0) +
-    parseFloat(tipCost || 0.0);
+    parseFloat(tipCost || 0.0) +
+    parseFloat(stairChargeCost || 0.0);
 
   // console.log(`Total cost: ${totalCost}`);
 
   // Calculate taxes without tip cost
-  let stopLocationListLength = stopLocationList.length;
-  let lastStopLocationProvince =
+  const stopLocationListLength = stopLocationList.length;
+  const lastStopLocationProvince =
     stopLocationListLength > 0
       ? stopLocationList[stopLocationListLength - 1]["province"]
       : "";
-  let taxesCost = calculateTaxes(
+  const taxesCost = calculateTaxes(
     pstChecked,
     gstHstChecked,
     taxes,
@@ -420,7 +457,7 @@ export const recalculateAllCosts = (
   // console.log(`Taxes PST cost: ${taxesCost["pstTax"]}`);
   // console.log(`Taxes HST cost: ${taxesCost["hstTax"]}`);
 
-  let balanceDue = calculateBalanceDue(totalCost, deposit, payment);
+  const balanceDue = calculateBalanceDue(totalCost, deposit, payment);
   // console.log(`Balance due: ${balanceDue}`);
 
   return {
@@ -431,6 +468,7 @@ export const recalculateAllCosts = (
     newDiscount2Cost: discount2Cost,
     newDiscount3Cost: discount3Cost,
     newFuelCost: fuelCost,
+    newStairChargeCost: stairChargeCost,
     newInsuranceCost: insuranceCost,
     hstTax: taxesCost["hstTax"],
     pstTax: taxesCost["pstTax"]
@@ -475,7 +513,7 @@ export const calculateTaxes = (
     }
   });
   return {
-    taxCost: taxCost,
+    taxCost,
     pstTax: pstTaxAmount,
     hstTax: gstTaxAmount
   };

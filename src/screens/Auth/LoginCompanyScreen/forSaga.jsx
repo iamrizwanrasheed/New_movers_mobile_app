@@ -6,9 +6,9 @@ import { Image, AsyncStorage, KeyboardAvoidingView } from "react-native";
 import { Content, Form, Item, Input, Button, Text } from "native-base";
 
 import { Creators as companyActions } from "../../../store/ducks/company";
-const LogoIcon = require("../../../images/logo.png");
-
 import styles from "./stylesNative";
+
+const LogoIcon = require("../../../images/logo.png");
 
 // class LoginCompanyScreen extends React.Component {
 function LoginCompanyScreen({ navigation: { navigate } }) {
