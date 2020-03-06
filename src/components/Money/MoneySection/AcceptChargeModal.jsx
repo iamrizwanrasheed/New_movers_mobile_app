@@ -113,14 +113,6 @@ export default function AcceptChargeModal(
       ? "Per Stair"
       : money.stair_charge.type_stair;
 
-  console.log("===");
-  console.log(stairChargeType);
-  console.log("===");
-
-  console.log(move.stair_charge_selected);
-  console.log("selected");
-  console.log(stairChargeSelected);
-
   const stairChargeStairs =
     move.stair_charge_selected !== stairChargeSelected
       ? 0
