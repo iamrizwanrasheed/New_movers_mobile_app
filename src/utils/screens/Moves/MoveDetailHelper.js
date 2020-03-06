@@ -129,6 +129,7 @@ export const calculateStairChargeCost = (
   if (stairChargeType === "Per Stair" || stairChargeType === "Per Flight") {
     stairChargeCost = stairAmount * stairStairs;
   }
+
   return stairChargeCost;
 };
 

@@ -1258,7 +1258,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             stair_charge: {
               ...state.data.money.stair_charge,
               amount: action.stairChargeAmount,
-              type: action.stairChargeType,
+              type_stair: action.stairChargeType,
               stairs: action.stairChargeStairs,
               stair_charge_cost: action.stairChargeCost
             },

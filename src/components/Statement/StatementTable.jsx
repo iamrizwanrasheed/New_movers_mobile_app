@@ -221,7 +221,7 @@ const StatementTable = props => {
     setFontLoaded(false);
     setDateFrom(pre);
     setDateTo(today);
-    setData([]);
+    setStateData([]);
     setStateLoading(false);
 
     props.onRefresh();

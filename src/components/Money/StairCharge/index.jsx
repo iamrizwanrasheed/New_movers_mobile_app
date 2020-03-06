@@ -142,7 +142,7 @@ const StairCharge = ({
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={state_stair_charge_stairs}
+              defaultValue={`${state_stair_charge_stairs}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={event =>
                 onChangeStairChangeStairs(event.nativeEvent.text)

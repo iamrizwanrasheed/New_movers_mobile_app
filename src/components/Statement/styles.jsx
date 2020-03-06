@@ -30,7 +30,7 @@ const HeaderText = styled.Text`
 const ButtonData = styled.TouchableOpacity`
   padding-left: 25px;
   height: 40px;
-  width: 130px;
+  width: 140px;
   font-size: 16px;
   border-radius: 4px;
   border-width: 1px;
