@@ -4,59 +4,52 @@ import INITIAL_STATE from "../initial_state";
 const set_cost_hourly_start_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      subStage,
-      response,
-      timeStart,
-      hours,
-      newMoveCost,
-      newDiscount1Cost,
-      newDiscount2Cost,
-      newDiscount3Cost,
-      newFuelCost,
-      newInsuranceCost,
-      newStairChargeCost,
-      newTotalCost,
-      newBalanceDue,
+      hourlyRate,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCost,
       hstTax,
-      pstTax
+      pstTax,
+      balanceDue
     } = action.data;
 
     draft.data = {
-      ...draft.data,
-      sub_stage: subStage,
-      color: response.color,
+      ...state.data,
       money: {
-        ...draft.data.money,
-        start_time: timeStart,
+        ...state.data.money,
         move_cost: {
-          ...draft.data.money.move_cost,
-          start: timeStart,
-          hours,
-          move_cost: newMoveCost
+          ...state.data.money.move_cost,
+          move_cost: moveCost,
+          hourly_rate: hourlyRate
         },
         discount: {
-          ...draft.data.money.discount,
-          discount: newDiscount1Cost,
-          discount2: newDiscount2Cost,
-          discount3: newDiscount3Cost
+          ...state.data.money.discount,
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost
         },
         fuel: {
-          ...draft.data.money.fuel,
-          fuel_cost: newFuelCost
+          ...state.data.money.fuel,
+          fuel_cost: fuelCost
         },
         insurance: {
-          ...draft.data.money.insurance,
-          insurance_cost: newInsuranceCost
+          ...state.data.money.insurance,
+          insurance_cost: insuranceCost
         },
         stair_charge: {
-          ...draft.data.money.stair_charge,
-          stair_charge_cost: newStairChargeCost
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
-        ...draft.data.move,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        ...state.data.move,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }

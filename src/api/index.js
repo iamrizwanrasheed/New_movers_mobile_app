@@ -138,9 +138,7 @@ export const companyValidation = async company => {
     } else {
       return Promise.reject(new Error("Invalid company"));
     }
-  } catch (err) {
-    console.log(err);
-  }
+  } catch (err) {}
 
   return Promise.reject(new Error("Invalid company"));
 };
@@ -436,7 +434,6 @@ export const updateMoveDetails = async (
       );
       //.then(response => response.json());
 
-      // console.log(response);
       return response.json();
     } catch (err) {
       // return invalid company if fails
@@ -543,7 +540,6 @@ export const setSendInvoiceStageAPI = async (
       }).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
-      // console.log(err);
     }
   }
 

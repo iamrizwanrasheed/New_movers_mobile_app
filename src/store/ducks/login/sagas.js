@@ -24,9 +24,7 @@ function* loginAction({ data: { credentials, company, navigate } }) {
           response.user.name
         );
         navigate("Moves");
-      } catch (e) {
-        console.error(e);
-      }
+      } catch (e) {}
     } else {
       yield put(loginActions.login_success(response.error));
     }

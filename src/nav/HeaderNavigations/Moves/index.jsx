@@ -8,7 +8,7 @@ import { Image, Dimensions } from "react-native";
 const app = require("../../../../app.json");
 const IconImage = require("../../../images/logo.png");
 
-function MovesHeaderTitle({ navigation }) {
+function MovesHeaderTitle() {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_logo, set_margin_for_logo] = useState(
@@ -77,7 +77,7 @@ function MovesHeaderLeft({ navigation }) {
   );
 }
 
-function MovesHeaderRight({ navigation }) {
+function MovesHeaderRight() {
   return (
     <Text
       style={{

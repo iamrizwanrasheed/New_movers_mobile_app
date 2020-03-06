@@ -74,8 +74,8 @@ function MoveDetailScreen(props) {
   // Message to show on app
   const [stateAlert, setStateAlert] = useState("");
   // Total cost and total taxes amount
-  const [totalCost, setTotalCost] = useState(0);
-  const [totalTaxes, setTotalTaxes] = useState(0);
+  // const [totalCost, setTotalCost] = useState(0);
+  // const [totalTaxes, setTotalTaxes] = useState(0);
   // Complete modal values
   const [stateReceiverSelected, setStateReceiverSelected] = useState(null);
   const [statePaymentTypeSelected, setStatePaymentTypeSelected] = useState(

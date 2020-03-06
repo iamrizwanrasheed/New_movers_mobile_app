@@ -29,8 +29,6 @@ export default function AcceptChargeModal(
   const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
   const timeDiffDecimal = timeDiff.diffInDecimal || 0;
 
-  // console.log(stairChargeSelected);
-
   const packingAmount =
     move.packing_selected !== packingSelected
       ? 0
@@ -117,9 +115,6 @@ export default function AcceptChargeModal(
     move.stair_charge_selected !== stairChargeSelected
       ? 0
       : money.stair_charge.stairs || 0;
-
-  // console.log(money.stair_charge);
-  // console.log(money.discount.discount_type3);
 
   // let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
   const allCost = recalculateAllCosts(

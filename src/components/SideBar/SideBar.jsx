@@ -34,9 +34,7 @@ export default function SideBar({ navigation }) {
     try {
       AsyncStorage.clear();
       navigation.navigate("LoginCompany");
-    } catch (err) {
-      // console.log(err);
-    }
+    } catch (err) {}
   }
 
   // render() {
@@ -133,7 +131,6 @@ export default function SideBar({ navigation }) {
 //       AsyncStorage.clear();
 //       navigation.navigate("LoginCompany");
 //     } catch (err) {
-//       // console.log(err);
 //     }
 //   }
 

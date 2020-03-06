@@ -1,5 +1,9 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable no-nested-ternary */
+/* eslint-disable no-unneeded-ternary */
 import React from "react";
 import { Text } from "native-base";
+
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import { createAppContainer } from "react-navigation";
@@ -16,7 +20,7 @@ import { getFormattedDate } from "../utils/helperFunction";
 
 import MovesContainer from "../containers/Moves/MovesContainerSaga";
 import PastMovesContainer from "../containers/Moves/PastMovesContainerSaga";
-import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
+import MoveDetailContainer from "../containers/Moves/MoveDetailsContainerSaga";
 import StatementContainer from "../containers/Statement/StatementContainer";
 import ChatContainer from "../containers/Moves/ChatContainer";
 // import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
@@ -26,10 +30,7 @@ import SideBar from "../components/SideBar/SideBar";
 /**
  * auth import
  */
-// import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
-// import LoginContainer from "../containers/Auth/LoginContainer";
 import LoginCompanyContainer from "../screens/Auth/LoginCompanyScreen/forSaga";
-
 import LoginContainer from "../screens/Auth/LoginScreen/forSaga";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
@@ -64,7 +65,9 @@ const UpcomingMovesStack = createStackNavigator(
 
 const PastMovesStack = createStackNavigator(
   {
-    PastMoves: { screen: PastMovesContainer }
+    PastMoves: {
+      screen: PastMovesContainer
+    }
     // MoveDetail: { screen: MoveDetailContainer }
   },
   {
@@ -75,31 +78,30 @@ const PastMovesStack = createStackNavigator(
   }
 );
 
-let MovesStack = createMaterialTopTabNavigator(
+const MovesStack = createMaterialTopTabNavigator(
   {
     Moves: { screen: UpcomingMovesStack },
-    PastMoves: {
+    "Past Moves": {
       screen: PastMovesStack
     }
   },
   {
     tabBarOptions: {
+      indicatorStyle: {
+        backgroundColor: "#4285f4"
+      },
+      activeTintColor: "#4285f4",
+      inactiveTintColor: "#aaa",
       labelStyle: {
-        fontSize: 12
+        fontSize: 12,
+        fontWeight: "bold"
       },
       style: {
-        backgroundColor: "#4285f4"
+        backgroundColor: "#eee",
+        borderBottomColor: "#ccc",
+        borderBottomWidth: 1
       }
     }
-    // defaultNavigationOptions: ({ navigation }) => ({
-    //   headerShown: false
-    // console.log("1");
-    // return {
-    //   headerShown: navigation.state.index === 1 ? false : true
-    //   // console.log(navigation.state.routes[0].routes[0].index);
-    //   // console.log(navigation.state.routes[0].routes[1].index);
-    // };
-    // })
   }
 );
 

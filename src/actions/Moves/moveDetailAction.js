@@ -2545,12 +2545,12 @@ export const setCostHourlyStartAction = (
               )
             );
           } else {
-            alert(response.error);
+            // alert(response.error);
             dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
         .catch(err => {
-          alert(err);
+          // alert(err);
 
           dispatch(updateDataFailure("MOVEDETAIL"));
         });

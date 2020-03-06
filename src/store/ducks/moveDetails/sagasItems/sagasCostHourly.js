@@ -24,8 +24,8 @@ function* setMinimumTotalTimeAction({
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -133,8 +133,8 @@ function* setCostHourlyStartAction({
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -241,8 +241,8 @@ function* setCostHourlyStopAction({
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -348,8 +348,8 @@ function* setCostHourlyBreakAction({
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -456,8 +456,8 @@ function* setCostHourlyTravelAction({
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -544,47 +544,55 @@ function* setCostHourlyTravelAction({
 }
 
 function* updateMoveHourlyRate({
-  moveId,
-  fieldsToUpdate,
-  value,
-  moveCost,
-  discount1Cost,
-  discount2Cost,
-  discount3Cost,
-  fuelCost,
-  insuranceCost,
-  newStairChargeCost,
-  totalCostWithTaxes,
-  hstTax,
-  pstTax,
-  balanceDue,
-  timeDiffFormatted
+  data: {
+    moveId,
+    fieldsToUpdate,
+    hourlyRate,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    stairChargeCost,
+    totalCost,
+    hstTax,
+    pstTax,
+    balanceDue,
+    timeBreak,
+    timeDiffFormatted
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_move_hourly_rate_success({
-          value,
+          hourlyRate,
           moveCost,
           discount1Cost,
           discount2Cost,
           discount3Cost,
           fuelCost,
           insuranceCost,
-          stairChargeCost: newStairChargeCost,
-          totalCostWithTaxes,
+          stairChargeCost,
+          totalCost,
           hstTax,
           pstTax,
           balanceDue,
+          timeBreak,
           timeDiffFormatted
         })
       );
@@ -617,8 +625,8 @@ function* setEstimatedWorkTimeAction({
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {

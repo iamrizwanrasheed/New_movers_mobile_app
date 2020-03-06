@@ -128,7 +128,6 @@
 //     AsyncStorage.getItem("company", (err, company) => {
 //       updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
 //         .then(response => {
-//           console.log(response);
 //           if (response.status === "ok") {
 //             dispatch(
 //               setStairChargeTypeSuccess(

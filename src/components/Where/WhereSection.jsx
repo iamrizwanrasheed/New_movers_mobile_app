@@ -57,7 +57,6 @@ export default class WhereSection extends React.Component {
   };
 
   openMaps = type => {
-    // console.log(type);
     const { where } = this.state;
     // let srcNo;
     // let srcProvince;

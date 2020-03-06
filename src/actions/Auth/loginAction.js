@@ -47,9 +47,7 @@ export const loginAction = (
           await AsyncStorage.setItem("current_password", credentials.password);
           await AsyncStorage.setItem("current_username", response.user.name);
           navigate("Moves");
-        } catch (e) {
-          console.error(e);
-        }
+        } catch (e) {}
       } else {
         dispatch(getDataError("LOGIN", response.error));
       }

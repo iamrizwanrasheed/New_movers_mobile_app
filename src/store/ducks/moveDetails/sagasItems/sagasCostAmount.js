@@ -6,19 +6,21 @@ import { updateMoveDetails } from "../../../../api";
 import { Creators as moveDetailsAction } from "../index";
 
 function* updatePackingAmount({
-  moveId,
-  fieldsToUpdate,
-  newPackingCost,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax
+  data: {
+    moveId,
+    fieldsToUpdate,
+    packingCost,
+    totalCostWithTaxes,
+    balanceDue,
+    pstTax,
+    hstTax
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
       (token, company, moveId, fieldsToUpdate, [])
@@ -27,9 +29,9 @@ function* updatePackingAmount({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_packing_amount_data_success({
-          newPackingCost,
+          packingCost,
           totalCostWithTaxes,
-          newBalanceDue,
+          balanceDue,
           pstTax,
           hstTax
         })
@@ -44,19 +46,21 @@ function* updatePackingAmount({
 }
 
 function* updateOtherCostAmount({
-  moveId,
-  fieldsToUpdate,
-  newOtherCost,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax
+  data: {
+    moveId,
+    fieldsToUpdate,
+    otherCost,
+    totalCostWithTaxes,
+    balanceDue,
+    pstTax,
+    hstTax
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
       (token, company, moveId, fieldsToUpdate, [])
@@ -65,9 +69,9 @@ function* updateOtherCostAmount({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_others_cost_amount_data_success({
-          newOtherCost,
+          otherCost,
           totalCostWithTaxes,
-          newBalanceDue,
+          balanceDue,
           pstTax,
           hstTax
         })
@@ -82,19 +86,21 @@ function* updateOtherCostAmount({
 }
 
 function* updateSurchargeCostAmount({
-  moveId,
-  fieldsToUpdate,
-  newSurchargeCost,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax
+  data: {
+    moveId,
+    fieldsToUpdate,
+    surchargeCost,
+    totalCostWithTaxes,
+    balanceDue,
+    pstTax,
+    hstTax
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
       (token, company, moveId, fieldsToUpdate, [])
@@ -103,9 +109,9 @@ function* updateSurchargeCostAmount({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_surcharge_cost_amount_data_success({
-          newSurchargeCost,
+          surchargeCost,
           totalCostWithTaxes,
-          newBalanceDue,
+          balanceDue,
           pstTax,
           hstTax
         })
@@ -120,19 +126,21 @@ function* updateSurchargeCostAmount({
 }
 
 function* updateTipCostAmount({
-  moveId,
-  fieldsToUpdate,
-  newTipAmount,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax
+  data: {
+    moveId,
+    fieldsToUpdate,
+    tipAmount,
+    totalCostWithTaxes,
+    balanceDue,
+    pstTax,
+    hstTax
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
       (token, company, moveId, fieldsToUpdate, [])
@@ -141,9 +149,9 @@ function* updateTipCostAmount({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_tip_amount_data_success({
-          newTipAmount,
+          tipAmount,
           totalCostWithTaxes,
-          newBalanceDue,
+          balanceDue,
           pstTax,
           hstTax
         })
@@ -158,15 +166,17 @@ function* updateTipCostAmount({
 }
 
 function* updateSettlementCostAmount({
-  moveId,
-  settlementId,
-  fieldsToUpdate,
-  settlementAmount,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax,
-  sendConfirm
+  data: {
+    moveId,
+    settlementId,
+    fieldsToUpdate,
+    settlementAmount,
+    totalCostWithTaxes,
+    balanceDue,
+    pstTax,
+    hstTax,
+    sendConfirm
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -175,8 +185,8 @@ function* updateSettlementCostAmount({
   params.push(`move_record_settlement_id=${settlementId}`);
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
       (token, company, moveId, fieldsToUpdate, params)
@@ -187,7 +197,7 @@ function* updateSettlementCostAmount({
         moveDetailsAction.set_settlement_amount_data_success({
           settlementAmount,
           totalCostWithTaxes,
-          newBalanceDue,
+          balanceDue,
           pstTax,
           hstTax
         })
@@ -212,8 +222,8 @@ function* updatePaymentAmount({
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -258,19 +268,21 @@ function* updatePaymentAmount({
 }
 
 function* updateFerryCostAmount({
-  moveId,
-  fieldsToUpdate,
-  ferryAmount,
-  totalCostWithTaxes,
-  newBalanceDue,
-  pstTax,
-  hstTax
+  data: {
+    moveId,
+    fieldsToUpdate,
+    ferryAmount,
+    totalCostWithTaxes,
+    balanceDue,
+    pstTax,
+    hstTax
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
       (token, company, moveId, fieldsToUpdate, [])
@@ -281,7 +293,7 @@ function* updateFerryCostAmount({
         moveDetailsAction.set_ferry_amount_success({
           ferryAmount,
           totalCostWithTaxes,
-          newBalanceDue,
+          balanceDue,
           pstTax,
           hstTax
         })
@@ -296,26 +308,28 @@ function* updateFerryCostAmount({
 }
 
 function* updateDeposit({
-  moveId,
-  fieldsToUpdate,
-  depositAmount,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  newStairChargeCost,
-  newTotalCost,
-  hstTax,
-  pstTax,
-  newBalanceDue
+  data: {
+    moveId,
+    fieldsToUpdate,
+    depositAmount,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    stairChargeCost,
+    totalCostWithTaxes,
+    hstTax,
+    pstTax,
+    balanceDue
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield put(AsyncStorage.getItem, "access_token");
-    const company = yield put(AsyncStorage.getItem, "company");
+    const token = yield call(AsyncStorage.getItem, "access_token");
+    const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
       (token, company, moveId, fieldsToUpdate, [])
@@ -325,17 +339,17 @@ function* updateDeposit({
       yield put(
         moveDetailsAction.set_deposit_success({
           depositAmount,
-          // newMoveCost,
-          // newDiscount1Cost,
-          // newDiscount2Cost,
-          // newDiscount3Cost,
-          // newFuelCost,
-          // newInsuranceCost,
-          // newStairChargeCost,
-          // newTotalCost,
-          // hstTax,
-          // pstTax,
-          balanceDue: newBalanceDue
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          stairChargeCost,
+          totalCostWithTaxes,
+          hstTax,
+          pstTax,
+          balanceDue
         })
       );
     } else {

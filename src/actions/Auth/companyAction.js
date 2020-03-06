@@ -43,9 +43,7 @@ export const companyAction = (company, navigate) => async dispatch => {
           navigate("Login", {
             company
           });
-        } catch (e) {
-          console.error(e);
-        }
+        } catch (e) {}
       } else {
         dispatch(getDataError("COMPANY", response.error));
       }

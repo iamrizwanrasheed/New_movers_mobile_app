@@ -50,8 +50,6 @@ export default function Discount3({
     }
   }
 
-  // console.log(amount);
-
   return (
     <Discount
       amount={amount}
