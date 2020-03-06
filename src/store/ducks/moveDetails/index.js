@@ -235,7 +235,7 @@ const set_confirm_data_success = (state = INITIAL_STATE, action) =>
 const move_cost_type_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      value,
+      costType,
       moveCost,
       discount1Cost,
       discount2Cost,
@@ -256,7 +256,7 @@ const move_cost_type_success = (state = INITIAL_STATE, action) =>
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          cost_type: value,
+          cost_type: costType,
           hours: timeDiffFormatted,
           move_cost: moveCost
         },
@@ -330,8 +330,8 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
       discount3Type,
       discount3Amount,
       discount3Cost,
-      newTotalCost,
-      newBalanceDue,
+      totalCost,
+      balanceDue,
       stairChargeAmount,
       stairChargeType,
       stairChargeStairs,
@@ -351,11 +351,12 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
         ferries_selected: ferriesSelected,
         settlement_selected: settlementSelected,
         insurance_selected: insuranceSelected,
+        stair_charge_selected: stairChargeSelected,
         discount_selected: discount1Selected,
         discount2_selected: discount2Selected,
         discount3_selected: discount3Selected,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: gstHst,
         pst
       },

@@ -61,7 +61,7 @@ export default function Taxes({
           />
           <Body>
             <Text>
-              GST{" "}
+              GST
               {move.gst_hst_checked
                 ? ` ($${round(parseFloat(move.gst_hst || 0), 2)})`
                 : ""}

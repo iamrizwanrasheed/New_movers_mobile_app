@@ -279,8 +279,8 @@ function* updateCostsSelected({
   discount3Type,
   discount3Amount,
   discount3Cost,
-  newTotalCost,
-  newBalanceDue,
+  totalCost,
+  balanceDue,
   stairChargeAmount,
   stairChargeType,
   stairChargeStairs,
@@ -337,8 +337,8 @@ function* updateCostsSelected({
           discount3Type,
           discount3Amount,
           discount3Cost,
-          newTotalCost,
-          newBalanceDue,
+          totalCost,
+          balanceDue,
           stairChargeAmount,
           stairChargeType,
           stairChargeStairs,
@@ -359,7 +359,7 @@ function* updateMoveCostType({
   data: {
     moveId,
     fieldsToUpdate,
-    value,
+    costType,
     moveCost,
     discount1Cost,
     discount2Cost,
@@ -391,7 +391,7 @@ function* updateMoveCostType({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.move_cost_type_success({
-          value,
+          costType,
           moveCost,
           discount1Cost,
           discount2Cost,

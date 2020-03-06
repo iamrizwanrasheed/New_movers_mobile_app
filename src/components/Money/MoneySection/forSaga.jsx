@@ -23,7 +23,7 @@ import Surcharge from "../Surcharge";
 import Fuel from "../Fuel/forSaga";
 import StairCharge from "../StairCharge/forSaga";
 
-import AddChargeModal from "./AddChargeModal";
+import AddChargeModal from "./AddChargeModalSaga";
 
 import styles from "./stylesNative";
 
@@ -473,6 +473,7 @@ function MoneySection(props) {
           stairChargeSelected={stairChargeSelected}
           cancelChargeModal={cancelChargeModal}
           onChargeCheck={onChargeCheck}
+          dispatch={actionsProps.dispatch}
           //
           // acceptChargeModal={AcceptChargeModal}
           closeAddChargeModal={closeAddChargeModal}

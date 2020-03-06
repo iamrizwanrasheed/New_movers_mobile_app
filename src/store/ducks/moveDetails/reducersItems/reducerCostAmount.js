@@ -222,20 +222,7 @@ const set_settlement_amount_data_success = (state = INITIAL_STATE, action) =>
 
 const set_deposit_amount_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    const {
-      depositAmount,
-      // newMoveCost,
-      // newDiscount1Cost,
-      // newDiscount2Cost,
-      // newDiscount3Cost,
-      // newFuelCost,
-      // newInsuranceCost,
-      // newStairChargeCost,
-      // newTotalCost,
-      // hstTax,
-      // pstTax,
-      balanceDue
-    } = action.data;
+    const { depositAmount, balanceDue } = action.data;
 
     draft.data = {
       ...draft.data,
@@ -248,6 +235,7 @@ const set_deposit_amount_success = (state = INITIAL_STATE, action) =>
         desposit: depositAmount
       }
     };
+
     draft.updating = false;
   });
 

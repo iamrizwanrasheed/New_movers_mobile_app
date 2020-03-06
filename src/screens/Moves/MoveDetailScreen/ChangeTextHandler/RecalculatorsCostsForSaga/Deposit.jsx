@@ -2,9 +2,6 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function Deposit(value, data, updateDeposit, dispatch) {
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn || 0;
-
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
   const timeStop = data.money.stop_time;
@@ -61,7 +58,7 @@ function Deposit(value, data, updateDeposit, dispatch) {
     data.move.tip_selected,
     data.money.tip.tip_cost,
 
-    valueIn,
+    value,
     data.money.payment,
 
     data.province_taxes,
@@ -77,7 +74,7 @@ function Deposit(value, data, updateDeposit, dispatch) {
   const fieldsToUpdate = [
     {
       fieldId: `move_record[deposit]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][move_cost]`,
@@ -129,17 +126,7 @@ function Deposit(value, data, updateDeposit, dispatch) {
     updateDeposit({
       moveId: data.move.id,
       fieldsToUpdate,
-      depositAmount: valueIn,
-      moveCost: allCost.newMoveCost,
-      discount1Cost: allCost.newDiscount1Cost,
-      discount2Cost: allCost.newDiscount2Cost,
-      discount3Cost: allCost.newDiscount3Cost,
-      fuelCost: allCost.newFuelCost,
-      insuranceCost: allCost.newInsuranceCost,
-      stairChargeCost: allCost.newStairChargeCost,
-      totalCostWithTaxes: allCost.newTotalCost,
-      hstTax: allCost.hstTax,
-      pstTax: allCost.pstTax,
+      depositAmount: value,
       balanceDue: allCost.newBalanceDue
     })
   );

@@ -129,7 +129,7 @@ function MoveCostType(value, data, updateMoveCostType, dispatch) {
     updateMoveCostType({
       moveId: data.move.id,
       fieldsToUpdate,
-      value,
+      costType: value,
       moveCost: allCost.newMoveCost,
       discount1Cost: allCost.newDiscount1Cost,
       discount2Cost: allCost.newDiscount2Cost,

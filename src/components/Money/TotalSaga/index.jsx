@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { View, Text, Item, Input } from "native-base";
 import { round } from "../../../utils/helperFunction";
@@ -16,55 +16,74 @@ const Total = ({
   stateData,
   timeout,
   set_timeout
-}) => (
-  <View>
-    {/* Gray line */}
-    <View style={styles.grayLine} />
-    <View style={styles.grayLine} />
+}) => {
+  const [stateDeposit, setStateDeposit] = useState(
+    round(parseFloat(money.desposit || 0), 2)
+  );
 
-    {/** Type and Amount */}
-    <View style={styles.sectionContainer}>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.label}>DEPOSIT</Text>
-        <Item regular style={styles.input}>
-          <Input
-            placeholderTextColor="gray"
-            defaultValue={`$${round(parseFloat(money.desposit || 0), 2)}`}
-            editable={!isComplete && permissions.can_edit_my_moves}
-            onChange={event =>
-              onChangeTextHandler(
-                timeout,
-                set_timeout,
-                event.nativeEvent.text,
-                "deposit",
-                stateData,
-                updateDeposit,
-                dispatch
-              )
-            }
-            keyboardType="decimal-pad"
-          />
-        </Item>
-      </View>
+  useEffect(() => {
+    setStateDeposit(round(parseFloat(money.desposit || 0), 2));
+  }, [money.desposit]);
 
-      <View style={{ flex: 1 }}>
-        <Text style={styles.label}>BALANCE DUE</Text>
-        <Text style={styles.total}>
-          ${round(parseFloat(move.balance_due || 0), 2)}
-        </Text>
-      </View>
+  function onChangeDeposit(value) {
+    const newValue = value.indexOf("$") === -1 ? value : value.substring(1);
+    setStateDeposit(newValue.trim());
+  }
 
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.label, { textAlign: "right" }]}>TOTAL COST</Text>
-        <Text
-          style={[styles.total, { textAlign: "right", fontWeight: "bold" }]}
-        >
-          ${round(parseFloat(move.total_cost || 0), 2)}
-        </Text>
+  function onBlurDeposit() {
+    onChangeTextHandler(
+      timeout,
+      set_timeout,
+      stateDeposit,
+      "deposit",
+      stateData,
+      updateDeposit,
+      dispatch
+    );
+    setStateDeposit(round(parseFloat(stateDeposit || 0), 2));
+  }
+
+  return (
+    <View>
+      {/* Gray line */}
+      <View style={styles.grayLine} />
+      <View style={styles.grayLine} />
+
+      {/** Type and Amount */}
+      <View style={styles.sectionContainer}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.label}>DEPOSIT</Text>
+          <Item regular style={styles.input}>
+            <Input
+              placeholderTextColor="gray"
+              defaultValue={`$ ${round(parseFloat(money.desposit || 0), 2)}`}
+              editable={!isComplete && permissions.can_edit_my_moves}
+              onChange={event => onChangeDeposit(event.nativeEvent.text)}
+              onBlur={onBlurDeposit}
+              keyboardType="decimal-pad"
+            />
+          </Item>
+        </View>
+
+        <View style={{ flex: 1 }}>
+          <Text style={styles.label}>BALANCE DUE</Text>
+          <Text style={styles.total}>
+            {`$ ${round(parseFloat(move.balance_due || 0), 2)}`}
+          </Text>
+        </View>
+
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.label, { textAlign: "right" }]}>TOTAL COST</Text>
+          <Text
+            style={[styles.total, { textAlign: "right", fontWeight: "bold" }]}
+          >
+            ${round(parseFloat(move.total_cost || 0), 2)}
+          </Text>
+        </View>
       </View>
     </View>
-  </View>
-);
+  );
+};
 
 const styles = StyleSheet.create({
   sectionContainer: {

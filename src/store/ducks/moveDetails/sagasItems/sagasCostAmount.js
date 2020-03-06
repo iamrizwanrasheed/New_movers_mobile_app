@@ -308,22 +308,7 @@ function* updateFerryCostAmount({
 }
 
 function* updateDeposit({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    depositAmount,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostWithTaxes,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  data: { moveId, fieldsToUpdate, depositAmount, balanceDue }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -332,23 +317,17 @@ function* updateDeposit({
     const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
       yield put(
-        moveDetailsAction.set_deposit_success({
+        moveDetailsAction.set_deposit_amount_success({
           depositAmount,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostWithTaxes,
-          hstTax,
-          pstTax,
           balanceDue
         })
       );
