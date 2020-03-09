@@ -19,7 +19,7 @@ describe("login_reducer", () => {
     const action = {
       type: "FETCHING_DATA_ERROR",
       item: "LOGIN",
-      error: "Invalid crendentials"
+      error: false
     };
     expect(loginReducer(undefined, action)).toMatchSnapshot();
   });

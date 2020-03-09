@@ -60,7 +60,7 @@ function ButtonTimePicker({
         bordered
         onPress={state_isEditable ? _showDateTimePicker : null}
       >
-        <ButtonPickerPlaceHolder style={{ fontSize: 18, marginLeft: 5 }}>
+        <ButtonPickerPlaceHolder style={{ fontSize: 16, marginLeft: 5 }}>
           {state_timePickerValue || state_title}
         </ButtonPickerPlaceHolder>
       </Button>

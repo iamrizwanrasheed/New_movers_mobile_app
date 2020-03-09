@@ -19,12 +19,11 @@ const ContentTitleModal = styled.View`
   /* align-items: center; */
   justify-content: center;
 `;
-// 4c4c4c
 
 const TitleLoading = styled.Text`
   color: #4c4c4c;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 20px;
 `;
 
 const StartAddressTextModal = styled.Text`
@@ -146,6 +145,12 @@ const ButtonCloseModal = styled.Text`
   background-color: #4285f4;
 `;
 
+const NotesContent = styled.Text`
+  font-size: 20px;
+  padding: 5px;
+  height: 40px;
+`;
+
 export {
   ContentModal,
   ContentTitleModal,
@@ -165,5 +170,6 @@ export {
   LabelWheelchair,
   ContentCheckbox,
   ContentButtonModal,
-  ButtonCloseModal
+  ButtonCloseModal,
+  NotesContent
 };
