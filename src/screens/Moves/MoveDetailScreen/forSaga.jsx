@@ -55,7 +55,7 @@ import FabTimePicker from "../../../components/FabTimePicker";
 import { movedetails } from "../../../api";
 
 import onChangeTextHandler from "./ChangeTextHandler/forSaga";
-import onPressOk from "./OnPressOk";
+import onPressOk from "./OnPressOkSaga";
 
 import styles from "./stylesNative";
 // import { round } from "../../../utils/helperFunction";

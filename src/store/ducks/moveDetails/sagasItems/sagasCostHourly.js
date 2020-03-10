@@ -104,7 +104,7 @@ function* setMinimumTotalTimeAction({
           pstTax,
           timeDiff,
           // TODO: see
-          data: response.data
+          response: response.data
         })
       );
     } else {
@@ -440,7 +440,7 @@ function* setCostHourlyBreakAction({
           pstTax,
           timeDiff,
           // TODO: see
-          data: response.data
+          response: response.data
         })
       );
     } else {
