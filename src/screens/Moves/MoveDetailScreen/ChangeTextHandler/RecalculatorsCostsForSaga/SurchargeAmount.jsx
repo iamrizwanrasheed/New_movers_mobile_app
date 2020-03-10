@@ -71,8 +71,6 @@ function SurchargeAmount(value, data, updateSurchargeCostAmount, dispatch) {
     }
   ];
 
-  console.log(dispatch);
-
   dispatch(
     updateSurchargeCostAmount({
       moveId: data.move.id,

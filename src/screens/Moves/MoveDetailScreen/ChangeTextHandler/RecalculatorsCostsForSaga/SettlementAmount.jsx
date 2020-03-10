@@ -38,6 +38,7 @@ function SettlementAmount(value, data, updateSettlementCostAmount, dispatch) {
     parseFloat(data.move.balance_due) -
     parseFloat(data.move.total_cost) +
     parseFloat(totalCostWithTaxes);
+
   const fieldsToUpdate = [
     {
       fieldId: `cost_hourly[${data.money.move_cost.id}][start]`,

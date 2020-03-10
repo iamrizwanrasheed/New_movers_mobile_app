@@ -195,7 +195,7 @@ const set_settlement_amount_data_success = (state = INITIAL_STATE, action) =>
     const {
       settlementAmount,
       totalCostWithTaxes,
-      newBalanceDue,
+      balanceDue,
       pstTax,
       hstTax
     } = action.data;
@@ -212,7 +212,7 @@ const set_settlement_amount_data_success = (state = INITIAL_STATE, action) =>
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: newBalanceDue,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }

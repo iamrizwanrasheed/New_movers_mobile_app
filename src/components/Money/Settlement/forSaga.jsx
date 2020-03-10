@@ -49,7 +49,7 @@ export default function Settlement({
           () => "Settlement",
           "Send Messages?"
         );
-      }, 1500)
+      }, 2000)
     );
   }
 

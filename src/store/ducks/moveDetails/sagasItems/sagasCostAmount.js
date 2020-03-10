@@ -205,7 +205,11 @@ function* updateSettlementCostAmount({
     const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, params)
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      params
     );
 
     if (response.status === "ok") {

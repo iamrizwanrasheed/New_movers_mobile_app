@@ -40,7 +40,7 @@ function* updateStairChargeType({
 
     if (response.status === "ok") {
       yield put(
-        moveDetailsAction.set_stair_charge_type_success(
+        moveDetailsAction.set_stair_charge_type_success({
           stairChargeType,
           moveCost,
           discount1Cost,
@@ -53,7 +53,7 @@ function* updateStairChargeType({
           hstTax,
           pstTax,
           balanceDue
-        )
+        })
       );
     } else {
       yield put(moveDetailsAction.move_details_update_error(response.error));
@@ -99,7 +99,7 @@ function* updateStairChargeAmount({
 
     if (response.status === "ok") {
       yield put(
-        moveDetailsAction.set_stair_charge_amount_success(
+        moveDetailsAction.set_stair_charge_amount_success({
           stairChargeAmount,
           moveCost,
           discount1Cost,
@@ -112,7 +112,7 @@ function* updateStairChargeAmount({
           hstTax,
           pstTax,
           balanceDue
-        )
+        })
       );
     } else {
       yield put(moveDetailsAction.move_details_update_error(response.error));
@@ -158,7 +158,7 @@ function* updateStairChargeStairs({
 
     if (response.status === "ok") {
       yield put(
-        moveDetailsAction.set_stair_charge_stairs_success(
+        moveDetailsAction.set_stair_charge_stairs_success({
           stairChargeStairs,
           moveCost,
           discount1Cost,
@@ -171,7 +171,7 @@ function* updateStairChargeStairs({
           hstTax,
           pstTax,
           balanceDue
-        )
+        })
       );
     } else {
       yield put(moveDetailsAction.move_details_update_error(response.error));

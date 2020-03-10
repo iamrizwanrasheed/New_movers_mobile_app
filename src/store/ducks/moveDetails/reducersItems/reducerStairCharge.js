@@ -12,7 +12,7 @@ const set_stair_charge_type_success = (state = INITIAL_STATE, action) =>
       insuranceCost,
       stairChargeType,
       stairChargeCost,
-      totalCostWithTaxes,
+      totalCost,
       balanceDue,
       hstTax,
       pstTax
@@ -48,7 +48,7 @@ const set_stair_charge_type_success = (state = INITIAL_STATE, action) =>
       },
       move: {
         ...draft.data.move,
-        total_cost: totalCostWithTaxes,
+        total_cost: totalCost,
         balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
@@ -69,7 +69,7 @@ const set_stair_charge_amount_success = (state = INITIAL_STATE, action) =>
       insuranceCost,
       stairChargeAmount,
       stairChargeCost,
-      totalCostWithTaxes,
+      totalCost,
       balanceDue,
       hstTax,
       pstTax
@@ -105,7 +105,7 @@ const set_stair_charge_amount_success = (state = INITIAL_STATE, action) =>
       },
       move: {
         ...draft.data.move,
-        total_cost: totalCostWithTaxes,
+        total_cost: totalCost,
         balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
@@ -126,7 +126,7 @@ const set_stair_charge_stairs_success = (state = INITIAL_STATE, action) =>
       insuranceCost,
       stairChargeStairs,
       stairChargeCost,
-      totalCostWithTaxes,
+      totalCost,
       balanceDue,
       hstTax,
       pstTax
@@ -162,7 +162,7 @@ const set_stair_charge_stairs_success = (state = INITIAL_STATE, action) =>
       },
       move: {
         ...draft.data.move,
-        total_cost: totalCostWithTaxes,
+        total_cost: totalCost,
         balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
