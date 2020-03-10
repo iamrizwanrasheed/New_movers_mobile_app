@@ -80,7 +80,11 @@ function* setMinimumTotalTimeAction({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
@@ -189,7 +193,11 @@ function* setCostHourlyStartAction({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
@@ -297,7 +305,11 @@ function* setCostHourlyStopAction({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
@@ -404,7 +416,11 @@ function* setCostHourlyBreakAction({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
@@ -512,7 +528,11 @@ function* setCostHourlyTravelAction({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
@@ -681,7 +701,11 @@ function* setEstimatedWorkTimeAction({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {

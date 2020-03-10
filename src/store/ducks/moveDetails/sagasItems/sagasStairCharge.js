@@ -31,7 +31,11 @@ function* updateStairChargeType({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
@@ -86,7 +90,11 @@ function* updateStairChargeAmount({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
@@ -141,7 +149,11 @@ function* updateStairChargeStairs({
 
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {

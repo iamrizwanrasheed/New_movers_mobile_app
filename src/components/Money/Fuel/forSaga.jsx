@@ -86,29 +86,6 @@ const Fuel = ({
     );
   }
 
-  function updateAmountInFuelType(value) {
-    /**
-     * value here is fuel type
-     */
-
-    const cleanValue =
-      value === "% of Move Cost"
-        ? parseInt(state_fuel_amount)
-        : round(parseFloat(state_fuel_amount || 0), 2);
-
-    set_state_fuel_amount(cleanValue);
-
-    onChangeTextHandler(
-      timeout,
-      set_timeout,
-      cleanValue,
-      "fuel_amount",
-      stateData,
-      updateFuelAmount,
-      dispatch
-    );
-  }
-
   function onChangeFuelType(value) {
     onChangeTextHandler(
       timeout,
@@ -119,8 +96,6 @@ const Fuel = ({
       updateFuelType,
       dispatch
     );
-
-    updateAmountInFuelType(value);
   }
 
   return (
