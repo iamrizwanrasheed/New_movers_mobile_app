@@ -161,26 +161,27 @@ const set_ferry_amount_success = (state = INITIAL_STATE, action) =>
 const set_tip_amount_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      newTipAmount,
+      tipAmount,
       totalCostWithTaxes,
-      newBalanceDue,
+      balanceDue,
       pstTax,
       hstTax
     } = action.data;
+
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         tip: {
           ...draft.data.money.tip,
-          tip_cost: newTipAmount,
-          amount: newTipAmount
+          tip_cost: tipAmount,
+          amount: tipAmount
         }
       },
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: newBalanceDue,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }

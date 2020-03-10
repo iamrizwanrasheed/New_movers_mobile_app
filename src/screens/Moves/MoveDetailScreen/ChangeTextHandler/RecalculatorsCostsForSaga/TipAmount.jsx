@@ -1,10 +1,6 @@
 import { calculateTaxes } from "../../../../../utils/screens/Moves/MoveDetailHelper";
 
 function TipAmount(value, data, updateTipCostAmount, dispatch) {
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
-
   let newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -
@@ -12,7 +8,7 @@ function TipAmount(value, data, updateTipCostAmount, dispatch) {
   newTotalCost =
     parseFloat(newTotalCost) -
     parseFloat(data.money.tip.amount || 0) +
-    parseFloat(valueIn);
+    parseFloat(value);
   // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
   const stopLocationListLength = data.where.location_to.length;
   const lastStopLocationProvince =
@@ -25,7 +21,7 @@ function TipAmount(value, data, updateTipCostAmount, dispatch) {
     data.province_taxes,
     lastStopLocationProvince,
     data.money.packing_supplies.total_packing || 0,
-    newTotalCost - valueIn
+    newTotalCost - value
   );
 
   const totalCostWithTaxes = parseFloat(newTotalCost) + parseFloat(taxCost);
@@ -49,11 +45,11 @@ function TipAmount(value, data, updateTipCostAmount, dispatch) {
     },
     {
       fieldId: `tip[${data.money.tip.id}][amount]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `tip[${data.money.tip.id}][tip_cost]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `move_record[total_cost]`,
@@ -77,7 +73,7 @@ function TipAmount(value, data, updateTipCostAmount, dispatch) {
     updateTipCostAmount({
       moveId: data.move.id,
       fieldsToUpdate,
-      tipAmount: valueIn,
+      tipAmount: value,
       totalCostWithTaxes,
       balanceDue: newBalanceDue,
       pstTax,
