@@ -19,7 +19,7 @@ import Payment from "../PaymentSaga";
 import Total from "../TotalSaga";
 import Packing from "../PackingSaga";
 import OtherCost from "../OtherCostSaga";
-import Surcharge from "../Surcharge";
+import Surcharge from "../SurchargeSaga";
 import Fuel from "../Fuel/forSaga";
 import StairCharge from "../StairCharge/forSaga";
 

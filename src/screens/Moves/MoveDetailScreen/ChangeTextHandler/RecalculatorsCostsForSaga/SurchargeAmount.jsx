@@ -4,10 +4,6 @@ function SurchargeAmount(value, data, updateSurchargeCostAmount, dispatch) {
   const totalTip =
     (data && data.money && data.money.tip && data.money.tip.amount) || 0;
 
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
-
   let newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -
@@ -16,7 +12,7 @@ function SurchargeAmount(value, data, updateSurchargeCostAmount, dispatch) {
   newTotalCost =
     parseFloat(newTotalCost) -
     parseFloat(data.money.surcharge.surcharge || 0) +
-    parseFloat(valueIn);
+    parseFloat(value);
 
   // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
   const stopLocationListLength = data.where.location_to.length;
@@ -55,7 +51,7 @@ function SurchargeAmount(value, data, updateSurchargeCostAmount, dispatch) {
     },
     {
       fieldId: `surcharge[${data.money.move_cost.id}][surcharge]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `move_record[total_cost]`,
@@ -75,11 +71,13 @@ function SurchargeAmount(value, data, updateSurchargeCostAmount, dispatch) {
     }
   ];
 
+  console.log(dispatch);
+
   dispatch(
     updateSurchargeCostAmount({
       moveId: data.move.id,
       fieldsToUpdate,
-      surchargeCost: valueIn,
+      surchargeCost: value,
       totalCostWithTaxes,
       balanceDue: newBalanceDue,
       pstTax,

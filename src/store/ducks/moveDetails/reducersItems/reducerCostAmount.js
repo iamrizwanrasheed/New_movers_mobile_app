@@ -98,9 +98,9 @@ const set_surcharge_cost_amount_data_success = (
 ) =>
   produce(state, draft => {
     const {
-      newSurchargeCost,
+      surchargeCost,
       totalCostWithTaxes,
-      newBalanceDue,
+      balanceDue,
       pstTax,
       hstTax
     } = action.data;
@@ -111,13 +111,13 @@ const set_surcharge_cost_amount_data_success = (
         ...draft.data.money,
         surcharge: {
           ...draft.data.money.surcharge,
-          surcharge: newSurchargeCost
+          surcharge: surchargeCost
         }
       },
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: newBalanceDue,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
