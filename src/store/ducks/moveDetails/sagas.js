@@ -88,6 +88,7 @@ function* moveDetails({ id }) {
       yield put(moveDetailsAction.move_details_feching_failure());
     }
   } catch (err) {
+    // console.log(err);
     yield put(moveDetailsAction.move_details_feching_error());
   }
 }
@@ -430,7 +431,11 @@ function* updateCharges({ data: { moveId, fieldsToUpdate } }) {
     const company = yield call(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {

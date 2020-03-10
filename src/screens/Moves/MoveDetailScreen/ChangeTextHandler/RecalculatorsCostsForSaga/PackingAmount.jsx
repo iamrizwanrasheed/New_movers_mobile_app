@@ -8,10 +8,6 @@ function PackingAmount(value, data, updatePackingAmount, dispatch) {
   // let totalCostWithTaxes;
   // let newBalanceDue;
 
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
-
   newTotalCost =
     parseFloat(data.move.total_cost || 0) -
     parseFloat(data.move.gst_hst || 0) -
@@ -20,7 +16,7 @@ function PackingAmount(value, data, updatePackingAmount, dispatch) {
   newTotalCost =
     parseFloat(newTotalCost || 0) -
     parseFloat(data.money.packing_supplies.total_packing || 0) +
-    parseFloat(valueIn || 0);
+    parseFloat(value || 0);
 
   // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
   const stopLocationListLength = data.where.location_to.length;
@@ -33,7 +29,7 @@ function PackingAmount(value, data, updatePackingAmount, dispatch) {
     data.move.gst_hst_checked,
     data.province_taxes,
     lastStopLocationProvince,
-    parseFloat(valueIn || 0),
+    parseFloat(value || 0),
     newTotalCost - totalTip
   );
 
@@ -60,11 +56,11 @@ function PackingAmount(value, data, updatePackingAmount, dispatch) {
     },
     {
       fieldId: `packing[${data.money.move_cost.id}][other]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `packing[${data.money.move_cost.id}][total_packing]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `move_record[total_cost]`,
@@ -89,7 +85,7 @@ function PackingAmount(value, data, updatePackingAmount, dispatch) {
     updatePackingAmount({
       moveId: data.move.id,
       fieldsToUpdate,
-      packingCost: parseFloat(valueIn || 0),
+      packingCost: parseFloat(value || 0),
       totalCostWithTaxes: parseFloat(totalCostWithTaxes || 0),
       balanceDue: parseFloat(newBalanceDue || 0),
       pstTax: parseFloat(pstTax || 0),

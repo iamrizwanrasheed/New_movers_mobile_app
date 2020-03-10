@@ -33,9 +33,9 @@ const set_payment_amount_data_success = (state = INITIAL_STATE, action) =>
 const set_packing_amount_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      newPackingCost,
+      packingCost,
       totalCostWithTaxes,
-      newBalanceDue,
+      balanceDue,
       pstTax,
       hstTax
     } = action.data;
@@ -46,13 +46,13 @@ const set_packing_amount_data_success = (state = INITIAL_STATE, action) =>
         ...draft.data.money,
         packing_supplies: {
           ...draft.data.money.packing_supplies,
-          total_packing: newPackingCost
+          total_packing: packingCost
         }
       },
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: newBalanceDue,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
