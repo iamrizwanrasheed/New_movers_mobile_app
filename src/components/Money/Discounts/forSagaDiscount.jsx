@@ -7,7 +7,7 @@ import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { round } from "../../../utils/helperFunction";
 
-export const Discount = ({
+const Discount = ({
   amount,
   notes,
   discountType,
@@ -28,7 +28,7 @@ export const Discount = ({
         ? parseInt(amount) || 0
         : round(parseFloat(amount || 0), 2)
     );
-  }, [amount, discountType, discount]);
+  }, [amount, discountType]);
 
   function onChangeAmount(value) {
     const cleanValue = value.substring(1);
@@ -40,6 +40,8 @@ export const Discount = ({
       discountType === "Percent"
         ? parseInt(state_amount)
         : round(parseFloat(state_amount || 0), 2);
+
+    console.log(value);
 
     handleOnChangeTextHandler(value, "amount");
     set_state_amount(value);

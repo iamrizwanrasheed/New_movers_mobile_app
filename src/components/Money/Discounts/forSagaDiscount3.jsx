@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 import React from "react";
-import { Discount } from "./forSagaDiscount";
+import Discount from "./forSagaDiscount";
 
 export default function Discount3({
   amount,

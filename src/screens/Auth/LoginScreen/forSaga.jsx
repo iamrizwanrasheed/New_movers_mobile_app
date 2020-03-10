@@ -12,8 +12,9 @@ import { Content, Form, Item, Input, Button, Text } from "native-base";
 
 import { Creators as loginActions } from "../../../store/ducks/login";
 
-const LogoImage = require("../../../images/logo.png");
 import styles from "./stylesNative";
+
+const LogoImage = require("../../../images/logo.png");
 
 function LoginScreen({
   // login: { errorLogin, isFetching },

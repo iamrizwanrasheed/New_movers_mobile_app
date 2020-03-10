@@ -99,7 +99,9 @@ function* setCompleteStage({ params: { moveRecordId } }) {
 
     const response = yield call(
       setCompleteStageAPI,
-      (token, company, moveRecordId)
+      token,
+      company,
+      moveRecordId
     );
 
     if (response.status === "ok") {
@@ -241,51 +243,53 @@ function* updatePstTaxChecked({
 }
 
 function* updateCostsSelected({
-  moveId,
-  fieldsToUpdate,
-  gstHst,
-  pst,
-  packingSelected,
-  packingAmount,
-  otherCostSelected,
-  otherCostAmount,
-  surchargeSelected,
-  surchargeAmount,
-  tipSelected,
-  tipAmount,
-  ferriesSelected,
-  ferriesAmount,
-  settlementSelected,
-  settlementAmount,
-  fuelSelected,
-  fuelKilometers,
-  fuelType,
-  fuelAmount,
-  fuelCost,
-  insuranceSelected,
-  insuranceType,
-  insuranceAmount,
-  insuranceValuation,
-  insuranceCost,
-  discount1Selected,
-  discount1Type,
-  discount1Amount,
-  discount1Cost,
-  discount2Selected,
-  discount2Type,
-  discount2Amount,
-  discount2Cost,
-  discount3Selected,
-  discount3Type,
-  discount3Amount,
-  discount3Cost,
-  totalCost,
-  balanceDue,
-  stairChargeAmount,
-  stairChargeType,
-  stairChargeStairs,
-  stairChargeSelected,
-  stairChargeCost
+  data: {
+    moveId,
+    fieldsToUpdate,
+    gstHst,
+    pst,
+    packingSelected,
+    packingAmount,
+    otherCostSelected,
+    otherCostAmount,
+    surchargeSelected,
+    surchargeAmount,
+    tipSelected,
+    tipAmount,
+    ferriesSelected,
+    ferriesAmount,
+    settlementSelected,
+    settlementAmount,
+    fuelSelected,
+    fuelKilometers,
+    fuelType,
+    fuelAmount,
+    fuelCost,
+    insuranceSelected,
+    insuranceType,
+    insuranceAmount,
+    insuranceValuation,
+    insuranceCost,
+    discount1Selected,
+    discount1Type,
+    discount1Amount,
+    discount1Cost,
+    discount2Selected,
+    discount2Type,
+    discount2Amount,
+    discount2Cost,
+    discount3Selected,
+    discount3Type,
+    discount3Amount,
+    discount3Cost,
+    totalCost,
+    balanceDue,
+    stairChargeAmount,
+    stairChargeType,
+    stairChargeStairs,
+    stairChargeSelected,
+    stairChargeCost
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -295,7 +299,11 @@ function* updateCostsSelected({
   try {
     const response = yield call(
       updateMoveDetails,
-      (token, company, moveId, fieldsToUpdate, [])
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
     );
 
     if (response.status === "ok") {
@@ -350,7 +358,6 @@ function* updateCostsSelected({
       yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
-    // console.log(err);
     yield put(moveDetailsAction.move_details_update_failure());
   }
 }

@@ -122,6 +122,8 @@ function DiscountAmount(value, data, updateDiscount1Amount, dispatch) {
     }
   ];
 
+  console.log(allCost.newDiscount1Cost);
+
   dispatch(
     updateDiscount1Amount({
       moveId: data.move.id,

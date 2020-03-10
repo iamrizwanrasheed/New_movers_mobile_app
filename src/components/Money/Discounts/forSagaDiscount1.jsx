@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 import React from "react";
-import { Discount } from "./forSagaDiscount";
+import Discount from "./forSagaDiscount";
 
 export default function Discount1({
   amount,
@@ -19,6 +19,7 @@ export default function Discount1({
   set_timeout
 }) {
   function handleOnChangeTextHandler(value, type) {
+    console.log(value, type);
     if (type === "type") {
       onChangeTextHandler(
         timeout,
@@ -31,6 +32,7 @@ export default function Discount1({
       );
     }
     if (type === "amount") {
+      console.log("hello");
       onChangeTextHandler(
         timeout,
         set_timeout,

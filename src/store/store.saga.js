@@ -4,7 +4,7 @@
 // this will not be used for now
 
 import { createStore, applyMiddleware, compose } from "redux";
-import { createLogger } from "redux-logger";
+// import { createLogger } from "redux-logger";
 import createSagaMiddleware from "redux-saga";
 
 // Imports: Redux Root Reducer
@@ -22,9 +22,9 @@ const sagaMiddleware = createSagaMiddleware({ sagaMonitor });
 const enhacer = __DEV__
   ? compose(
       console.tron.createEnhancer(),
-      applyMiddleware(sagaMiddleware, createLogger())
+      applyMiddleware(sagaMiddleware) // createLogger()
     )
-  : applyMiddleware(createLogger());
+  : applyMiddleware();
 
 const store = createStore(rootReducer, enhacer);
 

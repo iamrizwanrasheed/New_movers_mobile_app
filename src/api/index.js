@@ -389,6 +389,7 @@ export const updateMoveDetails = async (
   params = params.join("&");
   // If start time received
   const formData = new FormData();
+
   fieldsToUpdate.forEach(obj => {
     formData.append(obj.fieldId, obj.value);
   });

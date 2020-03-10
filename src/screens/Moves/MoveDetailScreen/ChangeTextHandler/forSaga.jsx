@@ -77,6 +77,7 @@ function onChangeTextHandler(
 
       if (type === "discount_amount") {
         // DiscountAmount(value, data, updateDiscount1Amount);
+
         DiscountAmount(value, data, actionForChange, dispatch);
       }
 
