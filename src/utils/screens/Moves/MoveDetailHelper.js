@@ -1,3 +1,4 @@
+/* eslint-disable operator-assignment */
 /* eslint-disable radix */
 import { Toast } from "native-base";
 import { timeToDecimal } from "../../helperFunction";
@@ -247,6 +248,13 @@ export const isGreaterThan24Hours = moveTime => {
 };
 
 /**
+ * Return mount cost discount of 3 percent
+ * @param {*} moveTime
+ */
+export const calculateDiscountThreePercent = moveCost =>
+  Math.floor(moveCost * 3) / 100;
+
+/**
  * Recalculate all costs and return =>
  * @param {*} moveCostType
  * @param {*} oldTotalCost
@@ -314,7 +322,9 @@ export const recalculateAllCosts = (
   stopLocationList,
   stairChargeAmount,
   stairChargeType,
-  stairChargeStairs
+  stairChargeStairs,
+  //
+  threePCashDiscountSelected
 ) => {
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   const totalHours = getTotalHours(
@@ -419,6 +429,10 @@ export const recalculateAllCosts = (
 
   // console.log(`Stop location list: `);
   // console.log(stopLocationList);
+  // here need move cost
+  const totalCostCalculateThreePercent = calculateDiscountThreePercent(
+    moveCost
+  );
 
   let totalCost =
     parseFloat(moveCost || 0.0) -
@@ -435,7 +449,9 @@ export const recalculateAllCosts = (
     parseFloat(tipCost || 0.0) +
     parseFloat(stairChargeCost || 0.0);
 
-  // console.log(`Total cost: ${totalCost}`);
+  if (threePCashDiscountSelected) {
+    totalCost = totalCost - totalCostCalculateThreePercent;
+  }
 
   // Calculate taxes without tip cost
   const stopLocationListLength = stopLocationList.length;
@@ -451,6 +467,7 @@ export const recalculateAllCosts = (
     packingSuppliesAmount,
     parseFloat(totalCost) - parseFloat(tipCost)
   );
+
   totalCost =
     parseFloat(totalCost || 0.0) + parseFloat(taxesCost["taxCost"] || 0.0);
   // console.log(`Total cost with taxes: ${totalCost}`);
@@ -471,6 +488,9 @@ export const recalculateAllCosts = (
     newFuelCost: fuelCost,
     newStairChargeCost: stairChargeCost,
     newInsuranceCost: insuranceCost,
+    newTotalCostCalculateThreePercent: threePCashDiscountSelected
+      ? totalCostCalculateThreePercent
+      : 0,
     hstTax: taxesCost["hstTax"],
     pstTax: taxesCost["pstTax"]
   };

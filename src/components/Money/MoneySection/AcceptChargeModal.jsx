@@ -9,6 +9,7 @@ export default function AcceptChargeModal(
   fuelSelected,
   ferriesSelected,
   insuranceSelected,
+  threePCashDiscountSelected,
   discount1Selected,
   discount2Selected,
   discount3Selected,
@@ -118,10 +119,59 @@ export default function AcceptChargeModal(
       ? 0
       : money.stair_charge.stairs || 0;
 
-  // console.log(money.stair_charge);
-  // console.log(money.discount.discount_type3);
+  /**  */
 
-  // let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+  const amountThreePCashDiscount =
+    move.three_p_cash_discount_selected !== threePCashDiscountSelected
+      ? "3%"
+      : money.discount.amountthree_p_cash_discount || "3%";
+
+  const notesthreePCashDiscount =
+    move.three_p_cash_discount_selected !== threePCashDiscountSelected
+      ? "3% Cash Discount"
+      : money.discount.notesthree_p_cash_discount || "3% Cash Discount";
+
+  const discountTypethreePCashDiscount =
+    move.three_p_cash_discount_selected !== threePCashDiscountSelected
+      ? "Percent"
+      : money.discount.discount_typethree_p_cash_discount || "Percent";
+
+  // const moveCost = parseInt(money.move_cost.move_cost) || 0;
+  // const fuelCost = parseInt(money.fuel.fuel_cost) || 0;
+  // const stairChargeCost = parseInt(money.stair_charge.stair_charge_cost) || 0;
+  // const packingSuppliesCost =
+  //   parseInt(money.packing_supplies.total_packing) || 0;
+  // const otherCostCost = parseInt(money.other_cost.other_cost) || 0;
+  // const surchargeCost = parseInt(money.surcharge.surcharge) || 0;
+  // const ferriesCost = parseInt(money.ferries.ferry_cost) || 0;
+  // const tipCost = parseInt(money.tip.tip_cost) || 0;
+
+  // let totalCostCalculateThreePercent =
+  //   moveCost +
+  //   fuelCost +
+  //   stairChargeCost +
+  //   packingSuppliesCost +
+  //   otherCostCost +
+  //   surchargeCost +
+  //   ferriesCost +
+  //   tipCost;
+
+  // totalCostCalculateThreePercent =
+  //   Math.floor(totalCostCalculateThreePercent * 3) / 100;
+
+  // const discountThreePCashDiscount =
+  //   move.three_p_cash_discount_selected !== threePCashDiscountSelected
+  //     ? totalCostCalculateThreePercent
+  //     : money.discount.discountthree_p_cash_discount ||
+  //       totalCostCalculateThreePercent;
+
+  // console.log("percent result 3%");
+  // // console.log(discountThreePCashDiscount);
+  // console.log(amountThreePCashDiscount);
+  // console.log(notesthreePCashDiscount);
+  // console.log(discountTypethreePCashDiscount);
+  // console.log(discountThreePCashDiscount);
+
   const allCost = recalculateAllCosts(
     money.move_cost.cost_type,
     timeStop,
@@ -182,8 +232,13 @@ export default function AcceptChargeModal(
 
     stairChargeAmount,
     stairChargeType,
-    stairChargeStairs
+    stairChargeStairs,
+
+    threePCashDiscountSelected
   );
+
+  console.log(allCost.newTotalCost);
+  console.log(allCost.newTotalCostCalculateThreePercent);
 
   const fieldsToUpdate = [
     {
@@ -234,6 +289,28 @@ export default function AcceptChargeModal(
       fieldId: "move_record[stair_charge_selected]",
       value: stairChargeSelected || false
     },
+    // init 3% discount
+    {
+      fieldId: "move_record[three_p_cash_discount_selected]",
+      value: threePCashDiscountSelected || false
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][discountthree_p_cash_discount]`,
+      value: allCost.newTotalCostCalculateThreePercent
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][discount_typethree_p_cash_discount]`,
+      value: discountTypethreePCashDiscount
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][amountthree_p_cash_discount]`,
+      value: amountThreePCashDiscount
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][notesthree_p_cash_discount]`,
+      value: notesthreePCashDiscount
+    },
+    // end 3% discount
     {
       fieldId: `cost_hourly[${money.move_cost.id}][start]`,
       value: money.start_time
@@ -429,7 +506,15 @@ export default function AcceptChargeModal(
     stairChargeType,
     stairChargeStairs,
     stairChargeSelected,
-    allCost.newStairChargeCost
+    allCost.newStairChargeCost,
+    // init 3% discount
+    threePCashDiscountSelected,
+    allCost.newTotalCostCalculateThreePercent,
+    discountTypethreePCashDiscount,
+    amountThreePCashDiscount,
+    notesthreePCashDiscount
+    // end 3% discount
   );
+
   closeAddChargeModal();
 }

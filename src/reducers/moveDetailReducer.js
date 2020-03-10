@@ -1208,6 +1208,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             discount_selected: action.discount1Selected,
             discount2_selected: action.discount2Selected,
             discount3_selected: action.discount3Selected,
+            three_p_cash_discount_selected: action.threePCashDiscountSelected,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
             gst_hst: action.gstHst,
@@ -1272,7 +1273,15 @@ export default function moveDetailsReducer(state = initialState, action) {
               discount2: action.discount2Cost,
               discount_type3: action.discount3Type,
               amount3: action.discount3Amount,
-              discount3: action.discount3Cost
+              discount3: action.discount3Cost,
+              // init 3% discount
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discount_typethree_p_cash_discount:
+                action.discountTypethreePCashDiscount,
+              amountthree_p_cash_discount: action.amountThreePCashDiscount,
+              notesthree_p_cash_discount: action.notesthreePCashDiscount
+              // end 3% discount
             }
           }
         };

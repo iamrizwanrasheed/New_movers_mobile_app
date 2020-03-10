@@ -211,7 +211,7 @@ function MoneySection(props) {
         <CashDiscount
           amount={money.discount.amountthree_p_cash_discount}
           discount={money.discount.discountthree_p_cash_discount}
-          discountType={money.discount.notesthree_p_cash_discount}
+          discountType={money.discount.discount_typethree_p_cash_discount}
           description={money.discount.notesthree_p_cash_discount}
         />
       ) : null}

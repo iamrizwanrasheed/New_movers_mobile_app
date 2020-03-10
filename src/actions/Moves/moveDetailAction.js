@@ -172,7 +172,14 @@ export const setCostsSelectedSuccess = (
   stairChargeType,
   stairChargeStairs,
   stairChargeSelected,
-  stairChargeCost
+  stairChargeCost,
+  // init 3% discount
+  threePCashDiscountSelected,
+  newTotalCostCalculateThreePercent,
+  discountTypethreePCashDiscount,
+  amountThreePCashDiscount,
+  notesthreePCashDiscount
+  // end 3% discount
 ) => ({
   type: SET_COSTS_SELECTED_SUCCESS,
   item,
@@ -218,7 +225,14 @@ export const setCostsSelectedSuccess = (
   stairChargeType,
   stairChargeStairs,
   stairChargeSelected,
-  stairChargeCost
+  stairChargeCost,
+  // init 3% discount
+  threePCashDiscountSelected,
+  newTotalCostCalculateThreePercent,
+  discountTypethreePCashDiscount,
+  amountThreePCashDiscount,
+  notesthreePCashDiscount
+  // end 3% discount
 });
 
 export const setCostHourlyStartDataSuccess = (
@@ -1168,7 +1182,14 @@ export const updateCostsSelected = (
   stairChargeType,
   stairChargeStairs,
   stairChargeSelected,
-  stairChargeCost
+  stairChargeCost,
+  // init 3% discount
+  threePCashDiscountSelected,
+  newTotalCostCalculateThreePercent,
+  discountTypethreePCashDiscount,
+  amountThreePCashDiscount,
+  notesthreePCashDiscount
+  // end 3% discount
 ) => dispatch => {
   dispatch(updateData("MOVEDETAIL"));
   AsyncStorage.getItem("access_token", (err, token) => {
@@ -1221,7 +1242,14 @@ export const updateCostsSelected = (
                 stairChargeType,
                 stairChargeStairs,
                 stairChargeSelected,
-                stairChargeCost
+                stairChargeCost,
+                // init 3% discount
+                threePCashDiscountSelected,
+                newTotalCostCalculateThreePercent,
+                discountTypethreePCashDiscount,
+                amountThreePCashDiscount,
+                notesthreePCashDiscount
+                // end 3% discount
               )
             );
           } else {

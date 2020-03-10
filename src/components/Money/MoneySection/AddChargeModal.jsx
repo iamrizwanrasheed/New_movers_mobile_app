@@ -40,6 +40,7 @@ function AddChargeModal({
       fuelSelected,
       ferriesSelected,
       insuranceSelected,
+      threePCashDiscountSelected,
       discount1Selected,
       discount2Selected,
       discount3Selected,

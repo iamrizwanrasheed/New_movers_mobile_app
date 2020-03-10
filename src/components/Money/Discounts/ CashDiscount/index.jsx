@@ -75,3 +75,11 @@ const CashDiscount = ({ amount, discount, discountType, description }) => (
 );
 
 export default CashDiscount;
+
+// packing Supplies
+// Other Cost
+// Surcharge
+// Fuel
+// Ferries & Tolls
+// Tip
+// Stair Charge
