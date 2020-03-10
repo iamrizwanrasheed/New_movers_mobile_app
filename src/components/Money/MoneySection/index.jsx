@@ -12,6 +12,7 @@ import Tip from "../Tip";
 import Discount1 from "../Discounts/Discount1";
 import Discount2 from "../Discounts/Discount2";
 import Discount3 from "../Discounts/Discount3";
+import CashDiscount from "../Discounts/ CashDiscount";
 import Settlement from "../Settlement";
 import Insurance from "../Insurance";
 import Taxes from "../Taxes";
@@ -36,6 +37,9 @@ function MoneySection(props) {
   const [ferriesSelected, set_ferriesSelected] = useState(false);
   const [fuelSelected, set_fuelSelected] = useState(false);
   const [insuranceSelected, set_insuranceSelected] = useState(false);
+  const [threePCashDiscountSelected, set_threePCashDiscountSelected] = useState(
+    false
+  );
   const [discount1Selected, set_discount1Selected] = useState(false);
   const [discount2Selected, set_discount2Selected] = useState(false);
   const [discount3Selected, set_discount3Selected] = useState(false);
@@ -52,6 +56,9 @@ function MoneySection(props) {
     set_ferriesSelected(props.move.ferries_selected || false);
     set_fuelSelected(props.move.fuel_cost_selected || false);
     set_insuranceSelected(props.move.insurance_selected || false);
+    set_threePCashDiscountSelected(
+      props.move.three_p_cash_discount_selected || false
+    );
     set_discount1Selected(props.move.discount_selected || false);
     set_discount2Selected(props.move.discount2_selected || false);
     set_discount3Selected(props.move.discount3_selected || false);
@@ -86,6 +93,10 @@ function MoneySection(props) {
 
     if (charge === "insuranceSelected") {
       set_insuranceSelected(!insuranceSelected);
+    }
+
+    if (charge === "threePCashDiscountSelected") {
+      set_threePCashDiscountSelected(!threePCashDiscountSelected);
     }
 
     if (charge === "discount1Selected") {
@@ -126,6 +137,7 @@ function MoneySection(props) {
       ferries_selected,
       fuel_cost_selected,
       insurance_selected,
+      three_p_cash_discount_selected,
       discount_selected,
       discount2_selected,
       discount3_selected,
@@ -140,6 +152,7 @@ function MoneySection(props) {
     set_ferriesSelected(ferries_selected || false);
     set_fuelSelected(fuel_cost_selected || false);
     set_insuranceSelected(insurance_selected || false);
+    set_threePCashDiscountSelected(three_p_cash_discount_selected || false);
     set_discount1Selected(discount_selected || false);
     set_discount2Selected(discount2_selected || false);
     set_discount3Selected(discount3_selected || false);
@@ -148,6 +161,11 @@ function MoneySection(props) {
 
     closeAddChargeModal();
   }
+
+  // new fields
+  // "three_p_cash_discount_selected": true,
+  //           "ten_p_mid_month_discount_selected": false,
+  //           "five_p_seniors_discount_selected": false
 
   const {
     money,
@@ -186,6 +204,15 @@ function MoneySection(props) {
           timeout={timeout}
           set_timeout={set_timeout}
           actionName={actionName}
+        />
+      ) : null}
+
+      {move && money && move.three_p_cash_discount_selected ? (
+        <CashDiscount
+          amount={money.discount.amountthree_p_cash_discount}
+          discount={money.discount.discountthree_p_cash_discount}
+          discountType={money.discount.notesthree_p_cash_discount}
+          description={money.discount.notesthree_p_cash_discount}
         />
       ) : null}
 
@@ -445,6 +472,7 @@ function MoneySection(props) {
       {/** MODAL FOR ADD CHARGE* */}
       <Modal isVisible={addChargeModalVisible} style={styles.modal}>
         <AddChargeModal
+          threePCashDiscountSelected={threePCashDiscountSelected}
           discount1Selected={discount1Selected}
           discount2Selected={discount2Selected}
           discount3Selected={discount3Selected}

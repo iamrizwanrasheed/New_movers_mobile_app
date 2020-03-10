@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 import React from "react";
-import { Discount } from "./Discount";
+import Discount from "./Discount";
 
 export default function Discount1({
   amount,
