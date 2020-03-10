@@ -435,15 +435,22 @@ const set_payment_type_data_success = (state = INITIAL_STATE, action) =>
 
 const set_gst_tax_checked_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      gstTaxChecked,
+      totalCost,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
     draft.data = {
       ...draft.data,
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax,
-        gst_hst_checked: action.data.gstTaxChecked
+        total_cost: totalCost,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax,
+        gst_hst_checked: gstTaxChecked
       }
     };
 
@@ -452,15 +459,23 @@ const set_gst_tax_checked_success = (state = INITIAL_STATE, action) =>
 
 const set_pst_tax_checked_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
+    const {
+      pstTaxChecked,
+      totalCost,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+
     draft.data = {
       ...draft.data,
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax,
-        pst_checked: action.data.pstTaxChecked
+        total_cost: totalCost,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax,
+        pst_checked: pstTaxChecked
       }
     };
 
