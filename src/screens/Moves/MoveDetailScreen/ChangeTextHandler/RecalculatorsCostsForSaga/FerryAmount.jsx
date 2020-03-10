@@ -4,10 +4,6 @@ function FerryAmount(value, data, updateFerryCostAmount, dispatch) {
   const totalTip =
     (data && data.money && data.money.tip && data.money.tip.amount) || 0;
 
-  let valueIn = value.replace("$", "");
-  valueIn = valueIn.replace("%", "");
-  valueIn = valueIn || 0;
-
   let newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -
@@ -15,7 +11,7 @@ function FerryAmount(value, data, updateFerryCostAmount, dispatch) {
   newTotalCost =
     parseFloat(newTotalCost) -
     parseFloat(data.money.ferries.amount || 0) +
-    parseFloat(valueIn);
+    parseFloat(value);
   // Calculate total taxes to show on app, provide to the function the total cost - the total tip (not affect on taxes calculation)
   const stopLocationListLength = data.where.location_to.length;
   const lastStopLocationProvince =
@@ -51,11 +47,11 @@ function FerryAmount(value, data, updateFerryCostAmount, dispatch) {
     },
     {
       fieldId: `ferry[${data.money.ferries.id}][amount]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `ferry[${data.money.ferries.id}][ferry_cost]`,
-      value: valueIn
+      value
     },
     {
       fieldId: `move_record[total_cost]`,
@@ -79,7 +75,7 @@ function FerryAmount(value, data, updateFerryCostAmount, dispatch) {
     updateFerryCostAmount({
       moveId: data.move.id,
       fieldsToUpdate,
-      ferryAmount: valueIn,
+      ferryAmount: value,
       totalCostWithTaxes,
       balanceDue: newBalanceDue,
       pstTax,

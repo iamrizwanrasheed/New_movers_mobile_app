@@ -5,13 +5,13 @@ import MovesScreen from "../../screens/Moves/MovesScreen/forSaga";
 
 function MovesContainer() {
   const { pastMoves } = useSelector(state => state);
-  const dispath = useDispatch();
+  const dispatch = useDispatch();
 
   return (
     <MovesScreen
       moves={pastMoves}
       fetchMyMoves={pastMovesActions.past_moves_request}
-      dispath={dispath}
+      dispatch={dispatch}
     />
   );
 }

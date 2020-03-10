@@ -41,8 +41,6 @@ const Discount = ({
         ? parseInt(state_amount)
         : round(parseFloat(state_amount || 0), 2);
 
-    console.log(value);
-
     handleOnChangeTextHandler(value, "amount");
     set_state_amount(value);
   }

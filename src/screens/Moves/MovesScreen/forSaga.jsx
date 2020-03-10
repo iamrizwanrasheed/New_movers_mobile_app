@@ -29,8 +29,16 @@ import {
 import NoMoves from "./NoMoves";
 import styles from "./stylesNative";
 
-function MovesScreen(props) {
+function MovesScreen({
+  dispatch,
+  fetchMyMoves,
+  isFocused,
+  moves,
+  navigation: { navigate }
+}) {
   const [fontLoaded, setFontLoaded] = useState(false);
+  // const { navigate } = navigation;
+  // const  = props;
 
   async function loadFont() {
     await Font.loadAsync({
@@ -42,19 +50,19 @@ function MovesScreen(props) {
   }
 
   useEffect(() => {
-    const { dispath, fetchMyMoves } = props;
+    // const { dispatch, fetchMyMoves } = props;
     loadFont();
-    const { navigate } = props.navigation;
+    // const { navigate } = navigation;
     // Fetch moves from action, dispatching Actions
-    dispath(fetchMyMoves(navigate));
+    dispatch(fetchMyMoves(navigate));
   }, []);
 
   useEffect(() => {
-    const { dispath, fetchMyMoves, isFocused } = props;
+    // const { dispatch, fetchMyMoves, isFocused } = props;
     if (isFocused) {
-      dispath(fetchMyMoves(props.navigation.navigate));
+      dispatch(fetchMyMoves(navigate));
     }
-  }, [props.isFocused]);
+  }, [isFocused]);
 
   /**
    * This function returns the Today: Date() divider if
@@ -62,7 +70,7 @@ function MovesScreen(props) {
    * @param {*} idx
    */
   function renderTodayDivider(idx) {
-    const { firstTodayIndex } = props.moves;
+    const { firstTodayIndex } = moves;
     if (idx === firstTodayIndex) {
       return (
         <View>
@@ -100,7 +108,6 @@ function MovesScreen(props) {
     return null;
   }
 
-  const { navigate } = props.navigation;
   return (
     <Container style={{ backgroundColor: "#fff" }}>
       <StatusBar barStyle="default" />
@@ -109,21 +116,21 @@ function MovesScreen(props) {
         padder
         refreshControl={
           <RefreshControl
-            refreshing={props.moves.isFetching}
-            onRefresh={() => props.fetchMyMoves(navigate)}
+            refreshing={moves.isFetching}
+            onRefresh={() => dispatch(fetchMyMoves(navigate))}
           />
         }
       >
         {/* TODO: Create a new component: Empty row to receive a string props */}
-        {props.moves.data &&
-          !props.moves.isFetching &&
-          props.moves.data.length === 0 && <NoMoves />}
+        {moves.data && !moves.isFetching && moves.data.length === 0 && (
+          <NoMoves />
+        )}
 
-        {props.moves.data &&
-          !props.moves.isFetching &&
-          props.moves.data.length > 0 &&
+        {moves.data &&
+          !moves.isFetching &&
+          moves.data.length > 0 &&
           fontLoaded &&
-          props.moves.data.map((move, idx) => (
+          moves.data.map((move, idx) => (
             <View
               key={move.id}
               style={{
@@ -138,7 +145,7 @@ function MovesScreen(props) {
 
               <TouchableOpacity
                 onPress={() =>
-                  props.navigation.navigate("MoveDetail", {
+                  navigate("MoveDetail", {
                     id: move.id,
                     contractName: move.contract_name,
                     color: move.color,

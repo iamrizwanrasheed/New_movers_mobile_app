@@ -339,8 +339,6 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
       stairChargeCost
     } = action.data;
 
-    console.log("op");
-
     draft.data = {
       ...draft.data,
       move: {

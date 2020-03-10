@@ -81,7 +81,6 @@ function* updateDiscount1Amount({
   }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
-  console.log(discountAmount);
   try {
     const token = yield call(AsyncStorage.getItem, "access_token");
     const company = yield call(AsyncStorage.getItem, "company");
