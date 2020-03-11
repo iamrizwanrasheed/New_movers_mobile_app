@@ -399,6 +399,7 @@ function MoveDetailScreen(props) {
           <Content
             padder
             refreshControl={
+              // eslint-disable-next-line react/jsx-wrap-multilines
               <RefreshControl
                 refreshing={move.isFetching}
                 onRefresh={() => getMoveDetails(stateData.move.id)}

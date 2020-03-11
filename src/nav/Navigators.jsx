@@ -1,3 +1,5 @@
+/* eslint-disable no-nested-ternary */
+/* eslint-disable no-unneeded-ternary */
 import React from "react";
 import { Text } from "native-base";
 
@@ -15,6 +17,7 @@ import {
 
 import { getFormattedDate } from "../utils/helperFunction";
 
+import PerfilContainer from "../containers/Perfil";
 import MovesContainer from "../containers/Moves/MovesContainer";
 import PastMovesContainer from "../containers/Moves/PastMovesContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
@@ -91,11 +94,11 @@ const MovesStack = createMaterialTopTabNavigator(
       inactiveTintColor: "#aaa",
       labelStyle: {
         fontSize: 12,
-        //color: '#888',
+        // color: '#888',
         fontWeight: "bold"
       },
       style: {
-        //backgroundColor: "#4285f4"
+        // backgroundColor: "#4285f4"
         backgroundColor: "#eee",
         borderBottomColor: "#ccc",
         borderBottomWidth: 1
@@ -311,9 +314,19 @@ const LoginStack = createStackNavigator(
   }
 );
 
+const PerfilStack = createStackNavigator(
+  {
+    Perfil: { screen: PerfilContainer }
+  },
+  {
+    initialRouteName: "Perfil"
+  }
+);
+
 const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: AppNavigator },
+    Perfil: { screen: PerfilStack },
     LoginStack: { screen: LoginStack }
   },
   {

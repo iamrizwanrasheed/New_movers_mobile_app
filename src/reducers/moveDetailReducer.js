@@ -149,7 +149,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -193,7 +199,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -237,7 +249,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -287,7 +305,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -331,7 +355,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -378,7 +408,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -1208,6 +1244,11 @@ export default function moveDetailsReducer(state = initialState, action) {
             discount_selected: action.discount1Selected,
             discount2_selected: action.discount2Selected,
             discount3_selected: action.discount3Selected,
+            three_p_cash_discount_selected: action.threePCashDiscountSelected,
+            five_p_seniors_discount_selected:
+              action.fivePSeniorsDiscountSelected,
+            ten_p_mid_month_discount_selected:
+              action.tenPMidMonthDiscountSelected,
             total_cost: action.newTotalCost,
             balance_due: action.newBalanceDue,
             gst_hst: action.gstHst,
@@ -1272,7 +1313,34 @@ export default function moveDetailsReducer(state = initialState, action) {
               discount2: action.discount2Cost,
               discount_type3: action.discount3Type,
               amount3: action.discount3Amount,
-              discount3: action.discount3Cost
+              discount3: action.discount3Cost,
+              // init 3% discount
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discount_typethree_p_cash_discount:
+                action.discountTypethreePCashDiscount,
+              amountthree_p_cash_discount: action.amountThreePCashDiscount,
+              notesthree_p_cash_discount: action.notesthreePCashDiscount,
+              // end 3% discount
+
+              // init 5% discount
+
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discount_typefive_p_seniors_discount:
+                action.discountTypeFivePSeniorsDiscount,
+              amountfive_p_seniors_discount: action.amountFivePSeniorsDiscount,
+              notesfive_p_seniors_discount: action.notesFivePSeniorsDiscount,
+              // end 5% discount
+
+              // init 10% discount
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent,
+              discount_typeten_p_mid_month_discount:
+                action.discountTypeTenPMidMonthDiscount,
+              amountten_p_mid_month_discount: action.amountPMidMonthDiscount,
+              notesten_p_mid_month_discount: action.notesPMidMonthDiscount
+              // end 10% discount
             }
           }
         };

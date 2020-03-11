@@ -83,27 +83,27 @@ const Fuel = ({
     );
   }
 
-  function updateAmountInFuelType(value) {
-    /**
-     * value here is fuel type
-     */
+  // function updateAmountInFuelType(value) {
+  //   /**
+  //    * value here is fuel type
+  //    */
 
-    const cleanValue =
-      value === "% of Move Cost"
-        ? parseInt(state_fuel_amount)
-        : round(parseFloat(state_fuel_amount || 0), 2);
+  //   const cleanValue =
+  //     value === "% of Move Cost"
+  //       ? parseInt(state_fuel_amount)
+  //       : round(parseFloat(state_fuel_amount || 0), 2);
 
-    set_state_fuel_amount(cleanValue);
+  //   set_state_fuel_amount(cleanValue);
 
-    onChangeTextHandler(
-      timeout,
-      set_timeout,
-      cleanValue,
-      "fuel_amount",
-      stateData,
-      updateFuelAmount
-    );
-  }
+  //   onChangeTextHandler(
+  //     timeout,
+  //     set_timeout,
+  //     cleanValue,
+  //     "fuel_amount",
+  //     stateData,
+  //     updateFuelAmount
+  //   );
+  // }
 
   function onChangeFuelType(value) {
     onChangeTextHandler(
@@ -115,7 +115,7 @@ const Fuel = ({
       updateFuelType
     );
 
-    updateAmountInFuelType(value);
+    // updateAmountInFuelType(value);
   }
 
   return (

@@ -9,6 +9,9 @@ export default function AcceptChargeModal(
   fuelSelected,
   ferriesSelected,
   insuranceSelected,
+  threePCashDiscountSelected,
+  fivePSeniorsDiscountSelected,
+  tenPMidMonthDiscountSelected,
   discount1Selected,
   discount2Selected,
   discount3Selected,
@@ -116,7 +119,65 @@ export default function AcceptChargeModal(
       ? 0
       : money.stair_charge.stairs || 0;
 
-  // let timeDiffFormatted = timeDiff['diffFormatted'] || '00:00';
+  /** init 3% Discount */
+
+  const amountThreePCashDiscount =
+    move.three_p_cash_discount_selected !== threePCashDiscountSelected
+      ? "3%"
+      : money.discount.amountthree_p_cash_discount || "3%";
+
+  const notesthreePCashDiscount =
+    move.three_p_cash_discount_selected !== threePCashDiscountSelected
+      ? "3% Cash Discount"
+      : money.discount.notesthree_p_cash_discount || "3% Cash Discount";
+
+  const discountTypethreePCashDiscount =
+    move.three_p_cash_discount_selected !== threePCashDiscountSelected
+      ? "Percent"
+      : money.discount.discount_typethree_p_cash_discount || "Percent";
+
+  /** end 3% Discount */
+
+  /** init 5% Discount */
+
+  const amountFivePSeniorsDiscount =
+    move.five_p_seniors_discount_selected !== fivePSeniorsDiscountSelected
+      ? "10%"
+      : money.discount.amountten_p_mid_month_discount || "10%";
+
+  const notesFivePSeniorsDiscount =
+    move.five_p_seniors_discount_selected !== fivePSeniorsDiscountSelected
+      ? "5% Seniors 55+ Discount"
+      : money.discount.notesfive_p_seniors_discount ||
+        "5% Seniors 55+ Discount";
+
+  const discountTypeFivePSeniorsDiscount =
+    move.five_p_seniors_discount_selected !== fivePSeniorsDiscountSelected
+      ? "Percent"
+      : money.discount.discount_typeten_p_mid_month_discount || "Percent";
+
+  /** end 5% Discount */
+
+  /** init 10% Discount */
+
+  const amountPMidMonthDiscount =
+    move.ten_p_mid_month_discount_selected !== tenPMidMonthDiscountSelected
+      ? "10%"
+      : money.discount.amountten_p_mid_month_discount || "10%";
+
+  const notesPMidMonthDiscount =
+    move.ten_p_mid_month_discount_selected !== tenPMidMonthDiscountSelected
+      ? "10% Mid Month 3-25 Discount"
+      : money.discount.notesten_p_mid_month_discount ||
+        "10% Mid Month 3-25 Discount";
+
+  const discountTypeTenPMidMonthDiscount =
+    move.ten_p_mid_month_discount_selected !== tenPMidMonthDiscountSelected
+      ? "Percent"
+      : money.discount.discount_typeten_p_mid_month_discount || "Percent";
+
+  /** end 10% Discount */
+
   const allCost = recalculateAllCosts(
     money.move_cost.cost_type,
     timeStop,
@@ -177,7 +238,11 @@ export default function AcceptChargeModal(
 
     stairChargeAmount,
     stairChargeType,
-    stairChargeStairs
+    stairChargeStairs,
+
+    threePCashDiscountSelected,
+    fivePSeniorsDiscountSelected,
+    tenPMidMonthDiscountSelected
   );
 
   const fieldsToUpdate = [
@@ -229,6 +294,74 @@ export default function AcceptChargeModal(
       fieldId: "move_record[stair_charge_selected]",
       value: stairChargeSelected || false
     },
+    // init 3% discount
+    {
+      fieldId: "move_record[three_p_cash_discount_selected]",
+      value: threePCashDiscountSelected || false
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][discountthree_p_cash_discount]`,
+      value: allCost.newTotalCostCalculateThreePercent
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][discount_typethree_p_cash_discount]`,
+      value: discountTypethreePCashDiscount
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][amountthree_p_cash_discount]`,
+      value: amountThreePCashDiscount
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][notesthree_p_cash_discount]`,
+      value: notesthreePCashDiscount
+    },
+    // end 3% discount
+
+    // init 5% discount
+    {
+      fieldId: "move_record[five_p_seniors_discount_selected]",
+      value: fivePSeniorsDiscountSelected || false
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][discountfive_p_seniors_discount]`,
+      value: allCost.newTotalCostCalculateFiveSeniorsPercent
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][discount_typefive_p_seniors_discount]`,
+      value: discountTypeFivePSeniorsDiscount
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][amountfive_p_seniors_discount]`,
+      value: amountFivePSeniorsDiscount
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][notesfive_p_seniors_discount]`,
+      value: notesFivePSeniorsDiscount
+    },
+    // end 5% discount
+
+    // init 10% discount
+    {
+      fieldId: "move_record[ten_p_mid_month_discount_selected]",
+      value: tenPMidMonthDiscountSelected || false
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][discountten_p_mid_month_discount]`,
+      value: allCost.newTotalCostCalculateTenMidMonthPercent
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][discount_typeten_p_mid_month_discount]`,
+      value: discountTypeTenPMidMonthDiscount
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][amountten_p_mid_month_discount]`,
+      value: amountPMidMonthDiscount
+    },
+    {
+      fieldId: `discount[${money.move_cost.id}][notesten_p_mid_month_discount]`,
+      value: notesPMidMonthDiscount
+    },
+    // end 10% discount
     {
       fieldId: `cost_hourly[${money.move_cost.id}][start]`,
       value: money.start_time
@@ -424,7 +557,30 @@ export default function AcceptChargeModal(
     stairChargeType,
     stairChargeStairs,
     stairChargeSelected,
-    allCost.newStairChargeCost
+    allCost.newStairChargeCost,
+    // init 3% discount
+    threePCashDiscountSelected,
+    allCost.newTotalCostCalculateThreePercent,
+    discountTypethreePCashDiscount,
+    amountThreePCashDiscount,
+    notesthreePCashDiscount,
+    // end 3% discount
+
+    // init 5% discount
+    fivePSeniorsDiscountSelected,
+    allCost.newTotalCostCalculateFiveSeniorsPercent,
+    discountTypeFivePSeniorsDiscount,
+    amountFivePSeniorsDiscount,
+    notesFivePSeniorsDiscount,
+    // end 5% discount
+
+    // init 10% discount
+    tenPMidMonthDiscountSelected,
+    allCost.newTotalCostCalculateTenMidMonthPercent,
+    discountTypeTenPMidMonthDiscount,
+    amountPMidMonthDiscount,
+    notesPMidMonthDiscount
+    // end 10% discount
   );
 
   closeAddChargeModal();

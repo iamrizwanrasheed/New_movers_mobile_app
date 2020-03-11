@@ -18,6 +18,7 @@ import {
 
 import { getFormattedDate } from "../utils/helperFunction";
 
+import PerfilContainer from "../containers/Perfil";
 import MovesContainer from "../containers/Moves/MovesContainerSaga";
 import PastMovesContainer from "../containers/Moves/PastMovesContainerSaga";
 import MoveDetailContainer from "../containers/Moves/MoveDetailsContainerSaga";
@@ -312,9 +313,19 @@ const LoginStack = createStackNavigator(
   }
 );
 
+const PerfilStack = createStackNavigator(
+  {
+    Perfil: { screen: PerfilContainer }
+  },
+  {
+    initialRouteName: "Perfil"
+  }
+);
+
 const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: AppNavigator },
+    Perfil: { screen: PerfilStack },
     LoginStack: { screen: LoginStack }
   },
   {

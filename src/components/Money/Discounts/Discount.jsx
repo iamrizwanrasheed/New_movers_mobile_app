@@ -7,7 +7,7 @@ import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { round } from "../../../utils/helperFunction";
 
-export const Discount = ({
+const Discount = ({
   amount,
   notes,
   discountType,
