@@ -26,7 +26,6 @@ import {
   Text,
   Picker,
   Input,
-  CheckBox,
   Item
 } from "native-base";
 
