@@ -178,8 +178,15 @@ export const setCostsSelectedSuccess = (
   newTotalCostCalculateThreePercent,
   discountTypethreePCashDiscount,
   amountThreePCashDiscount,
-  notesthreePCashDiscount
+  notesthreePCashDiscount,
   // end 3% discount
+  // init 10% discount
+  tenPMidMonthDiscountSelected,
+  newTotalCostCalculateTenMidMonthPercent,
+  discountTypeTenPMidMonthDiscount,
+  amountPMidMonthDiscount,
+  notesPMidMonthDiscount
+  // end 10% discount
 ) => ({
   type: SET_COSTS_SELECTED_SUCCESS,
   item,
@@ -231,8 +238,15 @@ export const setCostsSelectedSuccess = (
   newTotalCostCalculateThreePercent,
   discountTypethreePCashDiscount,
   amountThreePCashDiscount,
-  notesthreePCashDiscount
+  notesthreePCashDiscount,
   // end 3% discount
+  // init 10% discount
+  tenPMidMonthDiscountSelected,
+  newTotalCostCalculateTenMidMonthPercent,
+  discountTypeTenPMidMonthDiscount,
+  amountPMidMonthDiscount,
+  notesPMidMonthDiscount
+  // end 10% discount
 });
 
 export const setCostHourlyStartDataSuccess = (
@@ -1188,8 +1202,15 @@ export const updateCostsSelected = (
   newTotalCostCalculateThreePercent,
   discountTypethreePCashDiscount,
   amountThreePCashDiscount,
-  notesthreePCashDiscount
+  notesthreePCashDiscount,
   // end 3% discount
+  // init 10% discount
+  tenPMidMonthDiscountSelected,
+  newTotalCostCalculateTenMidMonthPercent,
+  discountTypeTenPMidMonthDiscount,
+  amountPMidMonthDiscount,
+  notesPMidMonthDiscount
+  // end 10% discount
 ) => dispatch => {
   dispatch(updateData("MOVEDETAIL"));
   AsyncStorage.getItem("access_token", (err, token) => {
@@ -1248,8 +1269,15 @@ export const updateCostsSelected = (
                 newTotalCostCalculateThreePercent,
                 discountTypethreePCashDiscount,
                 amountThreePCashDiscount,
-                notesthreePCashDiscount
+                notesthreePCashDiscount,
                 // end 3% discount
+                // init 10% discount
+                tenPMidMonthDiscountSelected,
+                newTotalCostCalculateTenMidMonthPercent,
+                discountTypeTenPMidMonthDiscount,
+                amountPMidMonthDiscount,
+                notesPMidMonthDiscount
+                // end 10% discount
               )
             );
           } else {

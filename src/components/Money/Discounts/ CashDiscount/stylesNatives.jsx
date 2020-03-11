@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
   input: {
     width: "99%",
     height: 55,
-    backgroundColor: "#ffffff",
+    backgroundColor: "#f5f5f5",
     borderColor: "#ccc",
     borderRadius: 5,
     overflow: "hidden"
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     overflow: "hidden",
     height: 55,
-    backgroundColor: "white"
+    backgroundColor: "#f5f5f5"
   }
 });
 

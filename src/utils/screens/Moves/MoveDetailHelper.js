@@ -255,6 +255,13 @@ export const calculateDiscountThreePercent = moveCost =>
   Math.floor(moveCost * 3) / 100;
 
 /**
+ * Return mount cost discount of 3 percent
+ * @param {*} moveTime
+ */
+export const calculateDiscountTenMidMonthPercent = moveCost =>
+  Math.floor(moveCost * 10) / 100;
+
+/**
  * Recalculate all costs and return =>
  * @param {*} moveCostType
  * @param {*} oldTotalCost
@@ -323,8 +330,10 @@ export const recalculateAllCosts = (
   stairChargeAmount,
   stairChargeType,
   stairChargeStairs,
-  //
-  threePCashDiscountSelected
+  // 3% Discount
+  threePCashDiscountSelected,
+  // 10% Discount
+  tenPMidMonthDiscountSelected
 ) => {
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   const totalHours = getTotalHours(
@@ -429,8 +438,11 @@ export const recalculateAllCosts = (
 
   // console.log(`Stop location list: `);
   // console.log(stopLocationList);
-  // here need move cost
   const totalCostCalculateThreePercent = calculateDiscountThreePercent(
+    moveCost
+  );
+
+  const totalCostCalculateTenMidMonthPercent = calculateDiscountTenMidMonthPercent(
     moveCost
   );
 
@@ -451,6 +463,10 @@ export const recalculateAllCosts = (
 
   if (threePCashDiscountSelected) {
     totalCost = totalCost - totalCostCalculateThreePercent;
+  }
+
+  if (tenPMidMonthDiscountSelected) {
+    totalCost = totalCost - totalCostCalculateTenMidMonthPercent;
   }
 
   // Calculate taxes without tip cost
@@ -490,6 +506,9 @@ export const recalculateAllCosts = (
     newInsuranceCost: insuranceCost,
     newTotalCostCalculateThreePercent: threePCashDiscountSelected
       ? totalCostCalculateThreePercent
+      : 0,
+    newTotalCostCalculateTenMidMonthPercent: tenPMidMonthDiscountSelected
+      ? totalCostCalculateTenMidMonthPercent
       : 0,
     hstTax: taxesCost["hstTax"],
     pstTax: taxesCost["pstTax"]
