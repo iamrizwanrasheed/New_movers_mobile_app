@@ -1,3 +1,4 @@
+/* eslint-disable operator-assignment */
 /* eslint-disable radix */
 import { Toast } from "native-base";
 import { timeToDecimal } from "../../helperFunction";
@@ -247,6 +248,27 @@ export const isGreaterThan24Hours = moveTime => {
 };
 
 /**
+ * Return mount cost discount of 3 percent
+ * @param {*} moveTime
+ */
+export const calculateDiscountThreePercent = moveCost =>
+  Math.floor(moveCost * 3) / 100;
+
+/**
+ * Return mount cost discount of 5 percent
+ * @param {*} moveTime
+ */
+export const calculateDiscountFiveSeniorsPercent = moveCost =>
+  Math.floor(moveCost * 5) / 100;
+
+/**
+ * Return mount cost discount of 10 percent
+ * @param {*} moveTime
+ */
+export const calculateDiscountTenMidMonthPercent = moveCost =>
+  Math.floor(moveCost * 10) / 100;
+
+/**
  * Recalculate all costs and return =>
  * @param {*} moveCostType
  * @param {*} oldTotalCost
@@ -267,6 +289,12 @@ export const isGreaterThan24Hours = moveTime => {
  * @param {*} discount3Amount
  * @param {*} discount3Type
  * @param {*} discount3
+ * @param {*} stairChargeAmount,
+ * @param {*} stairChargeType,
+ * @param {*} stairChargeStairs,
+ * @param {*} threePCashDiscountSelected,
+ * @param {*} fivePSeniorsDiscountSelected,
+
  */
 export const recalculateAllCosts = (
   moveCostType,
@@ -314,7 +342,13 @@ export const recalculateAllCosts = (
   stopLocationList,
   stairChargeAmount,
   stairChargeType,
-  stairChargeStairs
+  stairChargeStairs,
+  // 3% Discount
+  threePCashDiscountSelected,
+  // 5% Discount
+  fivePSeniorsDiscountSelected,
+  // 10% Discount
+  tenPMidMonthDiscountSelected
 ) => {
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   const totalHours = getTotalHours(
@@ -419,6 +453,17 @@ export const recalculateAllCosts = (
 
   // console.log(`Stop location list: `);
   // console.log(stopLocationList);
+  const totalCostCalculateThreePercent = calculateDiscountThreePercent(
+    moveCost
+  );
+
+  const totalCostCalculateFiveSeniorsPercent = calculateDiscountFiveSeniorsPercent(
+    moveCost
+  );
+
+  const totalCostCalculateTenMidMonthPercent = calculateDiscountTenMidMonthPercent(
+    moveCost
+  );
 
   let totalCost =
     parseFloat(moveCost || 0.0) -
@@ -435,7 +480,17 @@ export const recalculateAllCosts = (
     parseFloat(tipCost || 0.0) +
     parseFloat(stairChargeCost || 0.0);
 
-  // console.log(`Total cost: ${totalCost}`);
+  if (threePCashDiscountSelected) {
+    totalCost = totalCost - totalCostCalculateThreePercent;
+  }
+
+  if (fivePSeniorsDiscountSelected) {
+    totalCost = totalCost - totalCostCalculateFiveSeniorsPercent;
+  }
+
+  if (tenPMidMonthDiscountSelected) {
+    totalCost = totalCost - totalCostCalculateTenMidMonthPercent;
+  }
 
   // Calculate taxes without tip cost
   const stopLocationListLength = stopLocationList.length;
@@ -451,6 +506,7 @@ export const recalculateAllCosts = (
     packingSuppliesAmount,
     parseFloat(totalCost) - parseFloat(tipCost)
   );
+
   totalCost =
     parseFloat(totalCost || 0.0) + parseFloat(taxesCost["taxCost"] || 0.0);
   // console.log(`Total cost with taxes: ${totalCost}`);
@@ -471,6 +527,15 @@ export const recalculateAllCosts = (
     newFuelCost: fuelCost,
     newStairChargeCost: stairChargeCost,
     newInsuranceCost: insuranceCost,
+    newTotalCostCalculateThreePercent: threePCashDiscountSelected
+      ? totalCostCalculateThreePercent
+      : 0,
+    newTotalCostCalculateFiveSeniorsPercent: fivePSeniorsDiscountSelected
+      ? totalCostCalculateFiveSeniorsPercent
+      : 0,
+    newTotalCostCalculateTenMidMonthPercent: tenPMidMonthDiscountSelected
+      ? totalCostCalculateTenMidMonthPercent
+      : 0,
     hstTax: taxesCost["hstTax"],
     pstTax: taxesCost["pstTax"]
   };

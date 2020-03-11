@@ -6,6 +6,9 @@ import AcceptChargeModal from "./AcceptChargeModal";
 import styles from "./stylesNative";
 
 function AddChargeModal({
+  threePCashDiscountSelected,
+  fivePSeniorsDiscountSelected,
+  tenPMidMonthDiscountSelected,
   discount1Selected,
   discount2Selected,
   discount3Selected,
@@ -39,6 +42,9 @@ function AddChargeModal({
       fuelSelected,
       ferriesSelected,
       insuranceSelected,
+      threePCashDiscountSelected,
+      fivePSeniorsDiscountSelected,
+      tenPMidMonthDiscountSelected,
       discount1Selected,
       discount2Selected,
       discount3Selected,
@@ -59,6 +65,27 @@ function AddChargeModal({
     <View style={{ flex: 1, padding: 24, borderRadius: 8 }}>
       <Text style={styles.modalTitle}>Add Charges</Text>
       <ScrollView style={{ maxHeight: "85%" }}>
+        <ListItem onPress={() => onChargeCheck("threePCashDiscountSelected")}>
+          <CheckBox checked={threePCashDiscountSelected} />
+          <Body>
+            <Text>3% Cash Discount</Text>
+          </Body>
+        </ListItem>
+
+        <ListItem onPress={() => onChargeCheck("fivePSeniorsDiscountSelected")}>
+          <CheckBox checked={fivePSeniorsDiscountSelected} />
+          <Body>
+            <Text>5% Seniors Discount</Text>
+          </Body>
+        </ListItem>
+
+        <ListItem onPress={() => onChargeCheck("tenPMidMonthDiscountSelected")}>
+          <CheckBox checked={tenPMidMonthDiscountSelected} />
+          <Body>
+            <Text>10% Mid Month 3-25 Discount</Text>
+          </Body>
+        </ListItem>
+
         <ListItem onPress={() => onChargeCheck("discount1Selected")}>
           <CheckBox checked={discount1Selected} />
           <Body>
