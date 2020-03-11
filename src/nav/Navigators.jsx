@@ -15,6 +15,7 @@ import {
 
 import { getFormattedDate } from "../utils/helperFunction";
 
+import PerfilContainer from "../containers/Perfil";
 import MovesContainer from "../containers/Moves/MovesContainer";
 import PastMovesContainer from "../containers/Moves/PastMovesContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
@@ -85,10 +86,10 @@ const MovesStack = createMaterialTopTabNavigator(
   {
     tabBarOptions: {
       indicatorStyle: {
-        backgroundColor: '#4285f4'
+        backgroundColor: "#4285f4"
       },
-      activeTintColor: '#4285f4',
-      inactiveTintColor: '#aaa',
+      activeTintColor: "#4285f4",
+      inactiveTintColor: "#aaa",
       labelStyle: {
         fontSize: 12,
         //color: '#888',
@@ -96,8 +97,8 @@ const MovesStack = createMaterialTopTabNavigator(
       },
       style: {
         //backgroundColor: "#4285f4"
-        backgroundColor: '#eee',
-        borderBottomColor: '#ccc',
+        backgroundColor: "#eee",
+        borderBottomColor: "#ccc",
         borderBottomWidth: 1
       }
     }
@@ -311,9 +312,19 @@ const LoginStack = createStackNavigator(
   }
 );
 
+const PerfilStack = createStackNavigator(
+  {
+    Perfil: { screen: PerfilContainer }
+  },
+  {
+    initialRouteName: "Perfil"
+  }
+);
+
 const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: AppNavigator },
+    Perfil: { screen: PerfilStack },
     LoginStack: { screen: LoginStack }
   },
   {

@@ -21,6 +21,12 @@ const routes = [
     iconType: "Ionicons"
   },
   {
+    route: "Perfil",
+    title: "Perfil",
+    icon: "md-person",
+    iconType: "Ionicons"
+  },
+  {
     route: "Logout",
     title: "Logout",
     icon: "md-log-out",
