@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { AsyncStorage } from "react-native";
 import {
   FETCHING_DATA,
@@ -276,6 +277,9 @@ export const setCostHourlyStartDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   timeStart,
@@ -294,6 +298,9 @@ export const setCostHourlyStartDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   timeStart,
@@ -313,6 +320,9 @@ export const setCostHourlyStopDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   timeStop,
@@ -331,6 +341,9 @@ export const setCostHourlyStopDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   timeStop,
@@ -350,6 +363,9 @@ export const setCostHourlyBreakDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   timeBreak,
@@ -367,6 +383,9 @@ export const setCostHourlyBreakDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   timeBreak,
@@ -385,6 +404,9 @@ export const setCostHourlyMinimumTotalTimeDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   minimumTotalTime,
@@ -402,6 +424,9 @@ export const setCostHourlyMinimumTotalTimeDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   minimumTotalTime,
@@ -420,6 +445,9 @@ export const setEstimationTimeDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   estimatedWorkTime,
@@ -437,6 +465,9 @@ export const setEstimationTimeDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   estimatedWorkTime,
@@ -455,6 +486,9 @@ export const setCostHourlyTravelDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   timeTravel,
@@ -472,6 +506,9 @@ export const setCostHourlyTravelDataSuccess = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   newBalanceDue,
   timeTravel,
@@ -2552,6 +2589,9 @@ export const setCostHourlyStartAction = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   hstTax,
   pstTax,
@@ -2593,6 +2633,18 @@ export const setCostHourlyStartAction = (
           value: newInsuranceCost
         },
         {
+          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+          value: newTotalCostCalculateThreePercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+          value: newTotalCostCalculateFiveSeniorsPercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+          value: newTotalCostCalculateTenMidMonthPercent
+        },
+        {
           fieldId: `move_record[balance_due]`,
           value: newBalanceDue
         },
@@ -2626,6 +2678,9 @@ export const setCostHourlyStartAction = (
                 newFuelCost,
                 newInsuranceCost,
                 newStairChargeCost,
+                newTotalCostCalculateThreePercent,
+                newTotalCostCalculateFiveSeniorsPercent,
+                newTotalCostCalculateTenMidMonthPercent,
                 newTotalCost,
                 newBalanceDue,
                 timeStart,
@@ -2660,6 +2715,9 @@ export const setCostHourlyStopAction = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -2700,6 +2758,18 @@ export const setCostHourlyStopAction = (
           value: newInsuranceCost
         },
         {
+          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+          value: newTotalCostCalculateThreePercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+          value: newTotalCostCalculateFiveSeniorsPercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+          value: newTotalCostCalculateTenMidMonthPercent
+        },
+        {
           fieldId: `move_record[balance_due]`,
           value: balanceDue
         },
@@ -2733,6 +2803,9 @@ export const setCostHourlyStopAction = (
                 newFuelCost,
                 newInsuranceCost,
                 newStairChargeCost,
+                newTotalCostCalculateThreePercent,
+                newTotalCostCalculateFiveSeniorsPercent,
+                newTotalCostCalculateTenMidMonthPercent,
                 totalCostWithTaxes,
                 balanceDue,
                 timeStop,
@@ -2764,6 +2837,9 @@ export const setCostHourlyBreakAction = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -2804,6 +2880,18 @@ export const setCostHourlyBreakAction = (
           value: newInsuranceCost
         },
         {
+          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+          value: newTotalCostCalculateThreePercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+          value: newTotalCostCalculateFiveSeniorsPercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+          value: newTotalCostCalculateTenMidMonthPercent
+        },
+        {
           fieldId: `move_record[balance_due]`,
           value: balanceDue
         },
@@ -2837,6 +2925,9 @@ export const setCostHourlyBreakAction = (
                 newFuelCost,
                 newInsuranceCost,
                 newStairChargeCost,
+                newTotalCostCalculateThreePercent,
+                newTotalCostCalculateFiveSeniorsPercent,
+                newTotalCostCalculateTenMidMonthPercent,
                 totalCostWithTaxes,
                 balanceDue,
                 timeBreak,
@@ -2867,6 +2958,9 @@ export const setCostHourlyTravelAction = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -2901,6 +2995,18 @@ export const setCostHourlyTravelAction = (
         {
           fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
           value: newFuelCost
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+          value: newTotalCostCalculateThreePercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+          value: newTotalCostCalculateFiveSeniorsPercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+          value: newTotalCostCalculateTenMidMonthPercent
         },
         {
           fieldId: `insurance[${moveCostId}][insurance_cost]`,
@@ -2940,6 +3046,9 @@ export const setCostHourlyTravelAction = (
                 newFuelCost,
                 newInsuranceCost,
                 newStairChargeCost,
+                newTotalCostCalculateThreePercent,
+                newTotalCostCalculateFiveSeniorsPercent,
+                newTotalCostCalculateTenMidMonthPercent,
                 totalCostWithTaxes,
                 balanceDue,
                 timeTravel,
@@ -2970,6 +3079,9 @@ export const setMinimumTotalTimeAction = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -3010,6 +3122,18 @@ export const setMinimumTotalTimeAction = (
           value: newInsuranceCost
         },
         {
+          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+          value: newTotalCostCalculateThreePercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+          value: newTotalCostCalculateFiveSeniorsPercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+          value: newTotalCostCalculateTenMidMonthPercent
+        },
+        {
           fieldId: `move_record[balance_due]`,
           value: balanceDue
         },
@@ -3043,6 +3167,9 @@ export const setMinimumTotalTimeAction = (
                 newFuelCost,
                 newInsuranceCost,
                 newStairChargeCost,
+                newTotalCostCalculateThreePercent,
+                newTotalCostCalculateFiveSeniorsPercent,
+                newTotalCostCalculateTenMidMonthPercent,
                 totalCostWithTaxes,
                 balanceDue,
                 minimumTotalTime,
@@ -3073,6 +3200,9 @@ export const setEstimatedWorkTimeAction = (
   newFuelCost,
   newInsuranceCost,
   newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
   pstTax,
@@ -3113,6 +3243,18 @@ export const setEstimatedWorkTimeAction = (
           value: newInsuranceCost
         },
         {
+          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+          value: newTotalCostCalculateThreePercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+          value: newTotalCostCalculateFiveSeniorsPercent
+        },
+        {
+          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+          value: newTotalCostCalculateTenMidMonthPercent
+        },
+        {
           fieldId: `move_record[balance_due]`,
           value: balanceDue
         },
@@ -3146,6 +3288,9 @@ export const setEstimatedWorkTimeAction = (
                 newFuelCost,
                 newInsuranceCost,
                 newStairChargeCost,
+                newTotalCostCalculateThreePercent,
+                newTotalCostCalculateFiveSeniorsPercent,
+                newTotalCostCalculateTenMidMonthPercent,
                 totalCostWithTaxes,
                 balanceDue,
                 estimatedWorkTime,
@@ -3455,7 +3600,7 @@ export const updateStairChargeStairs = (
             dispatch(updateDataError("MOVEDETAIL", response.error));
           }
         })
-        .catch(err => {
+        .catch(error => {
           dispatch(updateDataFailure("MOVEDETAIL"));
         });
     });

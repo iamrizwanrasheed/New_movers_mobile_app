@@ -289,6 +289,12 @@ export const calculateDiscountTenMidMonthPercent = moveCost =>
  * @param {*} discount3Amount
  * @param {*} discount3Type
  * @param {*} discount3
+ * @param {*} stairChargeAmount,
+ * @param {*} stairChargeType,
+ * @param {*} stairChargeStairs,
+ * @param {*} threePCashDiscountSelected,
+ * @param {*} fivePSeniorsDiscountSelected,
+
  */
 export const recalculateAllCosts = (
   moveCostType,

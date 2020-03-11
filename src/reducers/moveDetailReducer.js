@@ -149,7 +149,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -193,7 +199,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -237,7 +249,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -287,7 +305,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -331,7 +355,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -378,7 +408,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.newDiscount1Cost,
               discount2: action.newDiscount2Cost,
-              discount3: action.newDiscount3Cost
+              discount3: action.newDiscount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
