@@ -1209,6 +1209,8 @@ export default function moveDetailsReducer(state = initialState, action) {
             discount2_selected: action.discount2Selected,
             discount3_selected: action.discount3Selected,
             three_p_cash_discount_selected: action.threePCashDiscountSelected,
+            five_p_seniors_discount_selected:
+              action.fivePSeniorsDiscountSelected,
             ten_p_mid_month_discount_selected:
               action.tenPMidMonthDiscountSelected,
             total_cost: action.newTotalCost,
@@ -1284,6 +1286,17 @@ export default function moveDetailsReducer(state = initialState, action) {
               amountthree_p_cash_discount: action.amountThreePCashDiscount,
               notesthree_p_cash_discount: action.notesthreePCashDiscount,
               // end 3% discount
+
+              // init 5% discount
+
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discount_typefive_p_seniors_discount:
+                action.discountTypeFivePSeniorsDiscount,
+              amountfive_p_seniors_discount: action.amountFivePSeniorsDiscount,
+              notesfive_p_seniors_discount: action.notesFivePSeniorsDiscount,
+              // end 5% discount
+
               // init 10% discount
               discountten_p_mid_month_discount:
                 action.newTotalCostCalculateTenMidMonthPercent,

@@ -7,6 +7,7 @@ import styles from "./stylesNative";
 
 function AddChargeModal({
   threePCashDiscountSelected,
+  fivePSeniorsDiscountSelected,
   tenPMidMonthDiscountSelected,
   discount1Selected,
   discount2Selected,
@@ -42,6 +43,7 @@ function AddChargeModal({
       ferriesSelected,
       insuranceSelected,
       threePCashDiscountSelected,
+      fivePSeniorsDiscountSelected,
       tenPMidMonthDiscountSelected,
       discount1Selected,
       discount2Selected,
@@ -67,6 +69,13 @@ function AddChargeModal({
           <CheckBox checked={threePCashDiscountSelected} />
           <Body>
             <Text>3% Cash Discount</Text>
+          </Body>
+        </ListItem>
+
+        <ListItem onPress={() => onChargeCheck("fivePSeniorsDiscountSelected")}>
+          <CheckBox checked={fivePSeniorsDiscountSelected} />
+          <Body>
+            <Text>5% Seniors Discount</Text>
           </Body>
         </ListItem>
 

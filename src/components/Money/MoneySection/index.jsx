@@ -12,8 +12,7 @@ import Tip from "../Tip";
 import Discount1 from "../Discounts/Discount1";
 import Discount2 from "../Discounts/Discount2";
 import Discount3 from "../Discounts/Discount3";
-import CashDiscount from "../Discounts/ CashDiscount";
-import TenMidMonthDiscount from "../Discounts/TenMidMonthDiscount";
+import PercentDiscount from "../Discounts/PercentDiscount";
 import Settlement from "../Settlement";
 import Insurance from "../Insurance";
 import Taxes from "../Taxes";
@@ -45,6 +44,10 @@ function MoneySection(props) {
     tenPMidMonthDiscountSelected,
     set_tenPMidMonthDiscountSelected
   ] = useState(false);
+  const [
+    fivePSeniorsDiscountSelected,
+    set_fivePSeniorsDiscountSelected
+  ] = useState(false);
 
   const [discount1Selected, set_discount1Selected] = useState(false);
   const [discount2Selected, set_discount2Selected] = useState(false);
@@ -68,6 +71,9 @@ function MoneySection(props) {
     );
     set_tenPMidMonthDiscountSelected(
       props.move.ten_p_mid_month_discount_selected || false
+    );
+    set_fivePSeniorsDiscountSelected(
+      props.move.five_p_seniors_discount_selected || false
     );
 
     set_discount1Selected(props.move.discount_selected || false);
@@ -114,6 +120,10 @@ function MoneySection(props) {
       set_tenPMidMonthDiscountSelected(!tenPMidMonthDiscountSelected);
     }
 
+    if (charge === "fivePSeniorsDiscountSelected") {
+      set_fivePSeniorsDiscountSelected(!fivePSeniorsDiscountSelected);
+    }
+
     if (charge === "discount1Selected") {
       set_discount1Selected(!discount1Selected);
     }
@@ -154,6 +164,7 @@ function MoneySection(props) {
       insurance_selected,
       three_p_cash_discount_selected,
       ten_p_mid_month_discount_selected,
+      five_p_seniors_discount_selected,
       discount_selected,
       discount2_selected,
       discount3_selected,
@@ -172,6 +183,8 @@ function MoneySection(props) {
     set_tenPMidMonthDiscountSelected(
       ten_p_mid_month_discount_selected || false
     );
+    set_fivePSeniorsDiscountSelected(five_p_seniors_discount_selected || false);
+
     set_discount1Selected(discount_selected || false);
     set_discount2Selected(discount2_selected || false);
     set_discount3Selected(discount3_selected || false);
@@ -180,9 +193,6 @@ function MoneySection(props) {
 
     closeAddChargeModal();
   }
-
-  // new fields
-  //           "five_p_seniors_discount_selected": false
 
   const {
     money,
@@ -224,8 +234,10 @@ function MoneySection(props) {
         />
       ) : null}
 
+      {/** 3% Discount */}
       {move && money && move.three_p_cash_discount_selected ? (
-        <CashDiscount
+        <PercentDiscount
+          title="3% Cash Discount"
           amount={money.discount.amountthree_p_cash_discount}
           discount={money.discount.discountthree_p_cash_discount}
           discountType={money.discount.discount_typethree_p_cash_discount}
@@ -233,8 +245,21 @@ function MoneySection(props) {
         />
       ) : null}
 
+      {/** 5% Discount */}
+      {move && money && move.five_p_seniors_discount_selected ? (
+        <PercentDiscount
+          title="5% Seniors Discount"
+          amount={money.discount.amountfive_p_seniors_discount}
+          discount={money.discount.discountfive_p_seniors_discount}
+          discountType={money.discount.discount_typefive_p_seniors_discount}
+          description={money.discount.notesfive_p_seniors_discount}
+        />
+      ) : null}
+
+      {/** 10% Discount */}
       {move && money && move.ten_p_mid_month_discount_selected ? (
-        <TenMidMonthDiscount
+        <PercentDiscount
+          title="10% Mid Month 3-25 Discount"
           amount={money.discount.amountten_p_mid_month_discount}
           discount={money.discount.discountten_p_mid_month_discount}
           discountType={money.discount.discount_typeten_p_mid_month_discount}
@@ -260,7 +285,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Discount 2 section */}
       {move && money && move.discount2_selected ? (
         <Discount2
@@ -279,7 +303,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Discount 3 section */}
       {move && money && move.discount3_selected ? (
         <Discount3
@@ -298,7 +321,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Settlement section */}
       {move && money && move.settlement_selected ? (
         <Settlement
@@ -312,7 +334,6 @@ function MoneySection(props) {
           state_set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Packing section */}
       {move && money && move.packing_selected ? (
         <Packing
@@ -327,7 +348,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Other cost section */}
       {money && move && move.other_cost_selected ? (
         <OtherCost
@@ -342,7 +362,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Surcharge section */}
       {move && money && move.surchage_selected ? (
         <Surcharge
@@ -357,7 +376,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Fuel section */}
       {move && money && move.fuel_cost_selected ? (
         <Fuel
@@ -373,7 +391,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Insurance section */}
       {move && money && move.insurance_selected ? (
         <Insurance
@@ -389,7 +406,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Ferries section */}
       {move && money && move.ferries_selected ? (
         <Ferries
@@ -403,7 +419,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Tip section */}
       {move && money && move.tip_selected ? (
         <Tip
@@ -417,7 +432,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {move && move.stair_charge_selected ? (
         <StairCharge
           money={money}
@@ -433,7 +447,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Taxes section */}
       {move && move.taxes_selected ? (
         <Taxes
@@ -448,7 +461,6 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-
       {/* Actions */}
       {/* Total section */}
       {move && money && (
@@ -464,12 +476,10 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       )}
-
       {/* Payment section */}
       {move && money && money.payment && money.payment !== 0 ? (
         <Payment money={money} payment={payment} />
       ) : null}
-
       {!isComplete && permissions.can_edit_my_moves && (
         <View
           style={{
@@ -494,12 +504,12 @@ function MoneySection(props) {
           </Button>
         </View>
       )}
-
       {/** MODAL FOR ADD CHARGE* */}
       <Modal isVisible={addChargeModalVisible} style={styles.modal}>
         <AddChargeModal
-          threePCashDiscountSelected={threePCashDiscountSelected}
           tenPMidMonthDiscountSelected={tenPMidMonthDiscountSelected}
+          fivePSeniorsDiscountSelected={fivePSeniorsDiscountSelected}
+          threePCashDiscountSelected={threePCashDiscountSelected}
           discount1Selected={discount1Selected}
           discount2Selected={discount2Selected}
           discount3Selected={discount3Selected}

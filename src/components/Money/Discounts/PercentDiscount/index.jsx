@@ -7,7 +7,8 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import styles from "./stylesNatives";
 import { round } from "../../../../utils/helperFunction";
 
-const TenMidMonthDiscount = ({
+const CashDiscount = ({
+  title,
   amount,
   discount,
   discountType,
@@ -18,7 +19,7 @@ const TenMidMonthDiscount = ({
     <View style={styles.sectionHeader}>
       <View style={styles.titleAndIcon}>
         <FontAwesome5 name="tag" size={18} style={styles.icon} />
-        <Text style={styles.title}>10% Mid Month 3-25 Discount</Text>
+        <Text style={styles.title}>{title}</Text>
       </View>
       <Text style={styles.amount}>
         {`-${round(parseFloat(discount || 0), 2)}`}
@@ -79,7 +80,7 @@ const TenMidMonthDiscount = ({
   </View>
 );
 
-export default TenMidMonthDiscount;
+export default CashDiscount;
 
 // packing Supplies
 // Other Cost

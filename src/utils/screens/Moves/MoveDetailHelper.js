@@ -255,7 +255,14 @@ export const calculateDiscountThreePercent = moveCost =>
   Math.floor(moveCost * 3) / 100;
 
 /**
- * Return mount cost discount of 3 percent
+ * Return mount cost discount of 5 percent
+ * @param {*} moveTime
+ */
+export const calculateDiscountFiveSeniorsPercent = moveCost =>
+  Math.floor(moveCost * 5) / 100;
+
+/**
+ * Return mount cost discount of 10 percent
  * @param {*} moveTime
  */
 export const calculateDiscountTenMidMonthPercent = moveCost =>
@@ -332,6 +339,8 @@ export const recalculateAllCosts = (
   stairChargeStairs,
   // 3% Discount
   threePCashDiscountSelected,
+  // 5% Discount
+  fivePSeniorsDiscountSelected,
   // 10% Discount
   tenPMidMonthDiscountSelected
 ) => {
@@ -442,6 +451,10 @@ export const recalculateAllCosts = (
     moveCost
   );
 
+  const totalCostCalculateFiveSeniorsPercent = calculateDiscountFiveSeniorsPercent(
+    moveCost
+  );
+
   const totalCostCalculateTenMidMonthPercent = calculateDiscountTenMidMonthPercent(
     moveCost
   );
@@ -463,6 +476,10 @@ export const recalculateAllCosts = (
 
   if (threePCashDiscountSelected) {
     totalCost = totalCost - totalCostCalculateThreePercent;
+  }
+
+  if (fivePSeniorsDiscountSelected) {
+    totalCost = totalCost - totalCostCalculateFiveSeniorsPercent;
   }
 
   if (tenPMidMonthDiscountSelected) {
@@ -506,6 +523,9 @@ export const recalculateAllCosts = (
     newInsuranceCost: insuranceCost,
     newTotalCostCalculateThreePercent: threePCashDiscountSelected
       ? totalCostCalculateThreePercent
+      : 0,
+    newTotalCostCalculateFiveSeniorsPercent: fivePSeniorsDiscountSelected
+      ? totalCostCalculateFiveSeniorsPercent
       : 0,
     newTotalCostCalculateTenMidMonthPercent: tenPMidMonthDiscountSelected
       ? totalCostCalculateTenMidMonthPercent

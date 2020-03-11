@@ -180,6 +180,15 @@ export const setCostsSelectedSuccess = (
   amountThreePCashDiscount,
   notesthreePCashDiscount,
   // end 3% discount
+
+  // init 5% discount
+  fivePSeniorsDiscountSelected,
+  newTotalCostCalculateFiveSeniorsPercent,
+  discountTypeFivePSeniorsDiscount,
+  amountFivePSeniorsDiscount,
+  notesFivePSeniorsDiscount,
+  // end 5% discount
+
   // init 10% discount
   tenPMidMonthDiscountSelected,
   newTotalCostCalculateTenMidMonthPercent,
@@ -240,6 +249,15 @@ export const setCostsSelectedSuccess = (
   amountThreePCashDiscount,
   notesthreePCashDiscount,
   // end 3% discount
+
+  // init 5% discount
+  fivePSeniorsDiscountSelected,
+  newTotalCostCalculateFiveSeniorsPercent,
+  discountTypeFivePSeniorsDiscount,
+  amountFivePSeniorsDiscount,
+  notesFivePSeniorsDiscount,
+  // end 5% discount
+
   // init 10% discount
   tenPMidMonthDiscountSelected,
   newTotalCostCalculateTenMidMonthPercent,
@@ -1204,6 +1222,15 @@ export const updateCostsSelected = (
   amountThreePCashDiscount,
   notesthreePCashDiscount,
   // end 3% discount
+
+  // init 5% discount
+  fivePSeniorsDiscountSelected,
+  newTotalCostCalculateFiveSeniorsPercent,
+  discountTypeFivePSeniorsDiscount,
+  amountFivePSeniorsDiscount,
+  notesFivePSeniorsDiscount,
+  // end 5% discount
+
   // init 10% discount
   tenPMidMonthDiscountSelected,
   newTotalCostCalculateTenMidMonthPercent,
@@ -1271,6 +1298,15 @@ export const updateCostsSelected = (
                 amountThreePCashDiscount,
                 notesthreePCashDiscount,
                 // end 3% discount
+
+                // init 5% discount
+                fivePSeniorsDiscountSelected,
+                newTotalCostCalculateFiveSeniorsPercent,
+                discountTypeFivePSeniorsDiscount,
+                amountFivePSeniorsDiscount,
+                notesFivePSeniorsDiscount,
+                // end 5% discount
+
                 // init 10% discount
                 tenPMidMonthDiscountSelected,
                 newTotalCostCalculateTenMidMonthPercent,
