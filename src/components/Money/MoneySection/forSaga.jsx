@@ -12,6 +12,7 @@ import Tip from "../TipSaga";
 import Discount1 from "../Discounts/forSagaDiscount1";
 import Discount2 from "../Discounts/forSagaDiscount2";
 import Discount3 from "../Discounts/forSagaDiscount3";
+import PercentDiscount from "../Discounts/PercentDiscount";
 import Settlement from "../Settlement/forSaga";
 import Insurance from "../Insurance/forSaga";
 import Taxes from "../Taxes/forSaga";
@@ -36,6 +37,19 @@ function MoneySection(props) {
   const [ferriesSelected, set_ferriesSelected] = useState(false);
   const [fuelSelected, set_fuelSelected] = useState(false);
   const [insuranceSelected, set_insuranceSelected] = useState(false);
+
+  const [threePCashDiscountSelected, set_threePCashDiscountSelected] = useState(
+    false
+  );
+  const [
+    tenPMidMonthDiscountSelected,
+    set_tenPMidMonthDiscountSelected
+  ] = useState(false);
+  const [
+    fivePSeniorsDiscountSelected,
+    set_fivePSeniorsDiscountSelected
+  ] = useState(false);
+
   const [discount1Selected, set_discount1Selected] = useState(false);
   const [discount2Selected, set_discount2Selected] = useState(false);
   const [discount3Selected, set_discount3Selected] = useState(false);
@@ -51,6 +65,17 @@ function MoneySection(props) {
     set_ferriesSelected(props.move.ferries_selected || false);
     set_fuelSelected(props.move.fuel_cost_selected || false);
     set_insuranceSelected(props.move.insurance_selected || false);
+
+    set_threePCashDiscountSelected(
+      props.move.three_p_cash_discount_selected || false
+    );
+    set_tenPMidMonthDiscountSelected(
+      props.move.ten_p_mid_month_discount_selected || false
+    );
+    set_fivePSeniorsDiscountSelected(
+      props.move.five_p_seniors_discount_selected || false
+    );
+
     set_discount1Selected(props.move.discount_selected || false);
     set_discount2Selected(props.move.discount2_selected || false);
     set_discount3Selected(props.move.discount3_selected || false);
@@ -85,6 +110,18 @@ function MoneySection(props) {
 
     if (charge === "insuranceSelected") {
       set_insuranceSelected(!insuranceSelected);
+    }
+
+    if (charge === "threePCashDiscountSelected") {
+      set_threePCashDiscountSelected(!threePCashDiscountSelected);
+    }
+
+    if (charge === "tenPMidMonthDiscountSelected") {
+      set_tenPMidMonthDiscountSelected(!tenPMidMonthDiscountSelected);
+    }
+
+    if (charge === "fivePSeniorsDiscountSelected") {
+      set_fivePSeniorsDiscountSelected(!fivePSeniorsDiscountSelected);
     }
 
     if (charge === "discount1Selected") {
@@ -125,6 +162,9 @@ function MoneySection(props) {
       ferries_selected,
       fuel_cost_selected,
       insurance_selected,
+      three_p_cash_discount_selected,
+      ten_p_mid_month_discount_selected,
+      five_p_seniors_discount_selected,
       discount_selected,
       discount2_selected,
       discount3_selected,
@@ -139,6 +179,12 @@ function MoneySection(props) {
     set_ferriesSelected(ferries_selected || false);
     set_fuelSelected(fuel_cost_selected || false);
     set_insuranceSelected(insurance_selected || false);
+    set_threePCashDiscountSelected(three_p_cash_discount_selected || false);
+    set_tenPMidMonthDiscountSelected(
+      ten_p_mid_month_discount_selected || false
+    );
+    set_fivePSeniorsDiscountSelected(five_p_seniors_discount_selected || false);
+
     set_discount1Selected(discount_selected || false);
     set_discount2Selected(discount2_selected || false);
     set_discount3Selected(discount3_selected || false);
@@ -186,6 +232,39 @@ function MoneySection(props) {
           timeout={timeout}
           set_timeout={set_timeout}
           actionName={actionName}
+        />
+      ) : null}
+
+      {/** 3% Discount */}
+      {move && money && move.three_p_cash_discount_selected ? (
+        <PercentDiscount
+          title="3% Cash Discount"
+          amount={money.discount.amountthree_p_cash_discount}
+          discount={money.discount.discountthree_p_cash_discount}
+          discountType={money.discount.discount_typethree_p_cash_discount}
+          description={money.discount.notesthree_p_cash_discount}
+        />
+      ) : null}
+
+      {/** 5% Discount */}
+      {move && money && move.five_p_seniors_discount_selected ? (
+        <PercentDiscount
+          title="5% Seniors Discount"
+          amount={money.discount.amountfive_p_seniors_discount}
+          discount={money.discount.discountfive_p_seniors_discount}
+          discountType={money.discount.discount_typefive_p_seniors_discount}
+          description={money.discount.notesfive_p_seniors_discount}
+        />
+      ) : null}
+
+      {/** 10% Discount */}
+      {move && money && move.ten_p_mid_month_discount_selected ? (
+        <PercentDiscount
+          title="10% Mid Month 3-25 Discount"
+          amount={money.discount.amountten_p_mid_month_discount}
+          discount={money.discount.discountten_p_mid_month_discount}
+          discountType={money.discount.discount_typeten_p_mid_month_discount}
+          description={money.discount.notesten_p_mid_month_discount}
         />
       ) : null}
 
@@ -459,6 +538,9 @@ function MoneySection(props) {
       {/** MODAL FOR ADD CHARGE* */}
       <Modal isVisible={addChargeModalVisible} style={styles.modal}>
         <AddChargeModal
+          tenPMidMonthDiscountSelected={tenPMidMonthDiscountSelected}
+          fivePSeniorsDiscountSelected={fivePSeniorsDiscountSelected}
+          threePCashDiscountSelected={threePCashDiscountSelected}
           discount1Selected={discount1Selected}
           discount2Selected={discount2Selected}
           discount3Selected={discount3Selected}

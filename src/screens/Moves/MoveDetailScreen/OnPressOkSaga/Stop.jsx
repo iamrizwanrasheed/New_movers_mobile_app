@@ -69,7 +69,23 @@ function Stop(data, date, setCostHourlyStopAction) {
     data.province_taxes,
     data.move.pst_checked,
     data.move.gst_hst_checked,
-    data.where.location_to
+    data.where.location_to,
+
+    data.money.stair_charge.amount,
+    data.money.stair_charge.type_stair,
+    data.money.stair_charge.stairs,
+
+    data.move.three_p_cash_discount_selected,
+    data.move.five_p_seniors_discount_selected,
+    data.move.ten_p_mid_month_discount_selected,
+
+    data.money.stair_charge.amount,
+    data.money.stair_charge.type_stair,
+    data.money.stair_charge.stairs,
+
+    data.move.three_p_cash_discount_selected,
+    data.move.five_p_seniors_discount_selected,
+    data.move.ten_p_mid_month_discount_selected
   );
 
   setCostHourlyStopAction(
@@ -82,6 +98,9 @@ function Stop(data, date, setCostHourlyStopAction) {
     allCost.newFuelCost,
     allCost.newInsuranceCost,
     allCost.newStairChargeCost,
+    allCost.newTotalCostCalculateThreePercent,
+    allCost.newTotalCostCalculateFiveSeniorsPercent,
+    allCost.newTotalCostCalculateTenMidMonthPercent,
     allCost.newTotalCost,
     allCost.hstTax,
     allCost.pstTax,

@@ -336,7 +336,30 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
       stairChargeType,
       stairChargeStairs,
       stairChargeSelected,
-      stairChargeCost
+      stairChargeCost,
+      // init 3% discount
+      threePCashDiscountSelected,
+      totalCostCalculateThreePercent,
+      discountTypethreePCashDiscount,
+      amountThreePCashDiscount,
+      notesthreePCashDiscount,
+      // end 3% discount
+
+      // init 5% discount
+      fivePSeniorsDiscountSelected,
+      totalCostCalculateFiveSeniorsPercent,
+      discountTypeFivePSeniorsDiscount,
+      amountFivePSeniorsDiscount,
+      notesFivePSeniorsDiscount,
+      // end 5% discount
+
+      // init 10% discount
+      tenPMidMonthDiscountSelected,
+      totalCostCalculateTenMidMonthPercent,
+      discountTypeTenPMidMonthDiscount,
+      amountPMidMonthDiscount,
+      notesPMidMonthDiscount
+      // end 10% discount
     } = action.data;
 
     draft.data = {
@@ -355,6 +378,9 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
         discount_selected: discount1Selected,
         discount2_selected: discount2Selected,
         discount3_selected: discount3Selected,
+        three_p_cash_discount_selected: threePCashDiscountSelected,
+        five_p_seniors_discount_selected: fivePSeniorsDiscountSelected,
+        ten_p_mid_month_discount_selected: tenPMidMonthDiscountSelected,
         total_cost: totalCost,
         balance_due: balanceDue,
         gst_hst: gstHst,
@@ -419,7 +445,28 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
           discount2: discount2Cost,
           discount_type3: discount3Type,
           amount3: discount3Amount,
-          discount3: discount3Cost
+          discount3: discount3Cost,
+          // init 3% discount
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discount_typethree_p_cash_discount: discountTypethreePCashDiscount,
+          amountthree_p_cash_discount: amountThreePCashDiscount,
+          notesthree_p_cash_discount: notesthreePCashDiscount,
+          // end 3% discount
+
+          // init 5% discount
+
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discount_typefive_p_seniors_discount: discountTypeFivePSeniorsDiscount,
+          amountfive_p_seniors_discount: amountFivePSeniorsDiscount,
+          notesfive_p_seniors_discount: notesFivePSeniorsDiscount,
+          // end 5% discount
+
+          // init 10% discount
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent,
+          discount_typeten_p_mid_month_discount: discountTypeTenPMidMonthDiscount,
+          amountten_p_mid_month_discount: amountPMidMonthDiscount,
+          notesten_p_mid_month_discount: notesPMidMonthDiscount
+          // end 10% discount
         }
       }
     };

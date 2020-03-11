@@ -297,7 +297,30 @@ function* updateCostsSelected({
     stairChargeType,
     stairChargeStairs,
     stairChargeSelected,
-    stairChargeCost
+    stairChargeCost,
+    // init 3% discount
+    threePCashDiscountSelected,
+    totalCostCalculateThreePercent,
+    discountTypethreePCashDiscount,
+    amountThreePCashDiscount,
+    notesthreePCashDiscount,
+    // end 3% discount
+
+    // init 5% discount
+    fivePSeniorsDiscountSelected,
+    totalCostCalculateFiveSeniorsPercent,
+    discountTypeFivePSeniorsDiscount,
+    amountFivePSeniorsDiscount,
+    notesFivePSeniorsDiscount,
+    // end 5% discount
+
+    // init 10% discount
+    tenPMidMonthDiscountSelected,
+    totalCostCalculateTenMidMonthPercent,
+    discountTypeTenPMidMonthDiscount,
+    amountPMidMonthDiscount,
+    notesPMidMonthDiscount
+    // end 10% discount
   }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
@@ -360,7 +383,30 @@ function* updateCostsSelected({
           stairChargeType,
           stairChargeStairs,
           stairChargeSelected,
-          stairChargeCost
+          stairChargeCost,
+          // init 3% discount
+          threePCashDiscountSelected,
+          totalCostCalculateThreePercent,
+          discountTypethreePCashDiscount,
+          amountThreePCashDiscount,
+          notesthreePCashDiscount,
+          // end 3% discount
+
+          // init 5% discount
+          fivePSeniorsDiscountSelected,
+          totalCostCalculateFiveSeniorsPercent,
+          discountTypeFivePSeniorsDiscount,
+          amountFivePSeniorsDiscount,
+          notesFivePSeniorsDiscount,
+          // end 5% discount
+
+          // init 10% discount
+          tenPMidMonthDiscountSelected,
+          totalCostCalculateTenMidMonthPercent,
+          discountTypeTenPMidMonthDiscount,
+          amountPMidMonthDiscount,
+          notesPMidMonthDiscount
+          // end 10% discount
         })
       );
     } else {
