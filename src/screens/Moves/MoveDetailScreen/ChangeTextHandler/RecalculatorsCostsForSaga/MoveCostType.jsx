@@ -71,7 +71,11 @@ function MoveCostType(value, data, updateMoveCostType, dispatch) {
 
     data.money.stair_charge.amount,
     data.money.stair_charge.type_stair,
-    data.money.stair_charge.stairs
+    data.money.stair_charge.stairs,
+
+    data.move.three_p_cash_discount_selected,
+    data.move.five_p_seniors_discount_selected,
+    data.move.ten_p_mid_month_discount_selected
   );
 
   const fieldsToUpdate = [
@@ -102,6 +106,18 @@ function MoveCostType(value, data, updateMoveCostType, dispatch) {
     {
       fieldId: `stair_charge[${data.money.stair_charge.id}][stair_charge_cost]`,
       value: allCost.newStairChargeCost
+    },
+    {
+      fieldId: `discount[${data.money.move_cost.id}][discountthree_p_cash_discount]`,
+      value: allCost.newTotalCostCalculateThreePercent
+    },
+    {
+      fieldId: `discount[${data.money.move_cost.id}][discountfive_p_seniors_discount]`,
+      value: allCost.newTotalCostCalculateFiveSeniorsPercent
+    },
+    {
+      fieldId: `discount[${data.money.move_cost.id}][discountten_p_mid_month_discount]`,
+      value: allCost.newTotalCostCalculateTenMidMonthPercent
     },
     {
       fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
@@ -137,6 +153,11 @@ function MoveCostType(value, data, updateMoveCostType, dispatch) {
       fuelCost: allCost.newFuelCost,
       insuranceCost: allCost.newInsuranceCost,
       stairChargeCost: allCost.newStairChargeCost,
+      totalCostCalculateThreePercent: allCost.newTotalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent:
+        allCost.newTotalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent:
+        allCost.newTotalCostCalculateTenMidMonthPercent,
       totalCostWithTaxes: allCost.newTotalCost,
       hstTax: allCost.hstTax,
       pstTax: allCost.pstTax,

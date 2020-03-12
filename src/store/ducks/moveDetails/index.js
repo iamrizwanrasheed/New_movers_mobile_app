@@ -243,6 +243,9 @@ const move_cost_type_success = (state = INITIAL_STATE, action) =>
       fuelCost,
       insuranceCost,
       stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
       totalCostWithTaxes,
       hstTax,
       pstTax,
@@ -264,7 +267,10 @@ const move_cost_type_success = (state = INITIAL_STATE, action) =>
           ...draft.data.money.discount,
           discount: discount1Cost,
           discount2: discount2Cost,
-          discount3: discount3Cost
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
           ...draft.data.money.fuel,
