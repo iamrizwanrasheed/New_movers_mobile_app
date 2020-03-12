@@ -373,7 +373,7 @@ const set_cost_hourly_travel_data_success = (state = INITIAL_STATE, action) =>
 const set_move_hourly_rate_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      value,
+      hourlyRate,
       moveCost,
       discount1Cost,
       discount2Cost,
@@ -398,7 +398,7 @@ const set_move_hourly_rate_success = (state = INITIAL_STATE, action) =>
         move_cost: {
           ...draft.data.money.move_cost,
           move_cost: moveCost,
-          hourly_rate: value
+          hourly_rate: hourlyRate
         },
         discount: {
           ...draft.data.money.discount,
