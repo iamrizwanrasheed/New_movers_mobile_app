@@ -17,7 +17,7 @@ import {
 
 import { getFormattedDate } from "../utils/helperFunction";
 
-import PerfilContainer from "../containers/Perfil";
+import ProfileContainer from "../containers/Profile";
 import MovesContainer from "../containers/Moves/MovesContainer";
 import PastMovesContainer from "../containers/Moves/PastMovesContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
@@ -33,6 +33,11 @@ import SideBar from "../components/SideBar/SideBar";
 import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
 // import screenLoginStack from "./NavigatorsLoggetOut";
+
+import {
+  ProfileHeaderTitle,
+  ProfileHeaderLeft
+} from "./HeaderNavigations/Profile";
 
 import {
   MovesHeaderTitle,
@@ -128,12 +133,37 @@ const StatementStack = createStackNavigator(
   }
 );
 
+const ProfileStack = createStackNavigator(
+  {
+    Profile: { screen: ProfileContainer }
+  },
+  {
+    initialRouteName: "Profile"
+  }
+);
+
 const TabNavigator = createBottomTabNavigator(
   {
+    Statement: {
+      screen: StatementStack,
+      navigationOptions: {
+        tabBarIcon: ({ tintColor }) => {
+          const iconName = `file-invoice-dollar`;
+          return (
+            <FontAwesome5
+              name={iconName}
+              size={20}
+              color={tintColor}
+              style={{ top: 1 }}
+            />
+          );
+        }
+      }
+    },
     Moves: {
       screen: MovesStack, // UpcomingMovesStack,
       navigationOptions: {
-        tabBarIcon: ({ focused, tintColor }) => {
+        tabBarIcon: ({ tintColor }) => {
           const iconName = `truck`;
           return (
             <FontAwesome
@@ -149,7 +179,7 @@ const TabNavigator = createBottomTabNavigator(
     Schedule: {
       screen: ScheduleStack,
       navigationOptions: {
-        tabBarIcon: ({ focused, tintColor }) => {
+        tabBarIcon: ({ tintColor }) => {
           const iconName = `calendar`;
           return (
             <FontAwesome
@@ -162,13 +192,13 @@ const TabNavigator = createBottomTabNavigator(
         }
       }
     },
-    Statement: {
-      screen: StatementStack,
+    Profile: {
+      screen: ProfileStack,
       navigationOptions: {
-        tabBarIcon: ({ focused, tintColor }) => {
-          const iconName = `file-invoice-dollar`;
+        tabBarIcon: ({ tintColor }) => {
+          const iconName = `user`;
           return (
-            <FontAwesome5
+            <FontAwesome
               name={iconName}
               size={20}
               color={tintColor}
@@ -178,6 +208,7 @@ const TabNavigator = createBottomTabNavigator(
         }
       }
     }
+
     // MoveDetail: { screen: MoveDetailContainer }
   },
   {
@@ -236,13 +267,13 @@ const AppNavigator = createStackNavigator(
      */
 
     defaultNavigationOptions: ({ navigation }) => ({
-      headerShown:
-        navigation.getParam("clientName") && navigation.getParam("moveTime")
-          ? true
-          : navigation.state.routes[0].routes[0].index === 1 ||
-            navigation.state.routes[0].routes[1].index === 1
-          ? false
-          : true,
+      headerShown: true,
+      // navigation.getParam("clientName") && navigation.getParam("moveTime")
+      //   ? true
+      //   : navigation.state.routes[0].routes[0].index === 1 ||
+      //     navigation.state.routes[0].routes[1].index === 1
+      //   ? false
+      //   : true,
       headerTitle: () => {
         if (
           navigation.getParam("clientName") &&
@@ -258,30 +289,38 @@ const AppNavigator = createStackNavigator(
         }
 
         if (navigation.state.index === 0) {
-          return <MovesHeaderTitle navigation={navigation} />;
+          return <StatementHeaderTitle navigation={navigation} />;
         }
 
         if (navigation.state.index === 1) {
-          return <ScheduleHeaderTitle navigation={navigation} />;
+          return <MovesHeaderTitle navigation={navigation} />;
         }
 
         if (navigation.state.index === 2) {
-          return <StatementHeaderTitle navigation={navigation} />;
+          return <ScheduleHeaderTitle navigation={navigation} />;
+        }
+
+        if (navigation.state.index === 3) {
+          return <ProfileHeaderTitle navigation={navigation} />;
         }
 
         return <Text />;
       },
       headerLeft: () => {
         if (navigation.state.index === 0) {
-          return <MovesHeaderLeft navigation={navigation} />;
+          return <StatementHeaderLeft navigation={navigation} />;
         }
 
         if (navigation.state.index === 1) {
-          return <ScheduleHeaderLeft navigation={navigation} />;
+          return <MovesHeaderLeft navigation={navigation} />;
         }
 
         if (navigation.state.index === 2) {
-          return <StatementHeaderLeft navigation={navigation} />;
+          return <ScheduleHeaderLeft navigation={navigation} />;
+        }
+
+        if (navigation.state.index === 3) {
+          return <ProfileHeaderLeft navigation={navigation} />;
         }
 
         return <Text />;
@@ -314,19 +353,9 @@ const LoginStack = createStackNavigator(
   }
 );
 
-const PerfilStack = createStackNavigator(
-  {
-    Perfil: { screen: PerfilContainer }
-  },
-  {
-    initialRouteName: "Perfil"
-  }
-);
-
 const LoggedInRouter = createDrawerNavigator(
   {
     Home: { screen: AppNavigator },
-    Perfil: { screen: PerfilStack },
     LoginStack: { screen: LoginStack }
   },
   {

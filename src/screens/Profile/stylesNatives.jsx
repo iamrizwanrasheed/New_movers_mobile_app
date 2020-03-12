@@ -4,7 +4,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    padding: 15
+    padding: 15,
+    paddingBottom: 0
     // marginTop: 8
   },
   sectionContainer: {

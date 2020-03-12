@@ -1,12 +1,13 @@
 /* eslint-disable no-nested-ternary */
-import React, { useState } from "react";
+import React from "react";
 // import Expo from "expo";
 import { Ionicons, FontAwesome5 } from "@expo/vector-icons";
 import {
   KeyboardAvoidingView,
   ScrollView,
-  Switch,
-  Platform
+  AsyncStorage
+  // Switch,
+  // Platform
   // Image,
   // TouchableOpacity,
   // RefreshControl,
@@ -29,10 +30,20 @@ import {
   Item
 } from "native-base";
 
+import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
 
-function Perfil() {
-  const [switchStatus, setSwitchStatus] = useState(false);
+function Profile({ navigation }) {
+  // const [switchStatus, setSwitchStatus] = useState(false);
+
+  function logout() {
+    try {
+      AsyncStorage.clear();
+      navigation.navigate("LoginCompany");
+    } catch (err) {
+      // console.log(err);
+    }
+  }
   return (
     <Root>
       <KeyboardAvoidingView
@@ -54,11 +65,12 @@ function Perfil() {
                   flex: 3,
                   marginRight: 8,
                   alignItems: "center",
-                  justifyContent: "center"
+                  justifyContent: "flex-end"
                 }}
               >
                 <Text
                   style={{ ...styles.label, fontSize: 16, color: "#4285f4" }}
+                  onPress={() => navigation.navigate("Statement")}
                 >
                   <FontAwesome5 name="balance-scale" />
                   {` Statement`}
@@ -101,37 +113,30 @@ function Perfil() {
             </View>
 
             <View style={styles.sectionContainer}>
-              <View style={{ flex: 3, marginRight: 8 }}>
-                <Text style={styles.label}>ROLE</Text>
-                <View style={styles.pickerWrapper}>
-                  <Picker
-                    mode="dropdown"
-                    selectedValue="Helper"
-                    enabled={false} // change when is posible edith
-                    style={[styles.input, { fontSize: 16, fontWeight: "bold" }]}
-                  >
-                    <Item label="Helper" value="Helper" />
-                    <Item label="Driver" value="Driver" />
-                    {/* <Item label="Flat" value="Flat" /> */}
-                  </Picker>
-                </View>
+              <View style={{ flex: 1, marginRight: 8 }}>
+                <Text style={styles.label}>EMAIL</Text>
+                <Item regular style={styles.input}>
+                  <Input
+                    placeholderTextColor="gray"
+                    placeholder="Email"
+                    defaultValue=""
+                    editable={false}
+                  />
+                </Item>
               </View>
+            </View>
 
-              <View style={{ flex: 1, width: "90%" }}>
+            {/* <View style={{ flex: 1, width: "90%" }}>
                 <Text style={[styles.label, { paddingLeft: 10 }]}>ACTIVE</Text>
-                {/* <CheckBox
-                  style={{ borderRadius: 5, width: 25, height: 25 }}
-                  checked={false}
-                  color="#4285f4"
-                /> */}
+        
 
                 <Switch
-                  // style={{ }}
                   style={{
                     width: 50,
                     height: 50,
                     transform: [{ scaleX: 1.5 }, { scaleY: 1.5 }]
                   }}
+                  editable={false}
                   value={switchStatus}
                   trackColor={{
                     true: "#4285f4",
@@ -146,8 +151,7 @@ function Perfil() {
                   ]}
                   onValueChange={() => setSwitchStatus(!switchStatus)}
                 />
-              </View>
-            </View>
+              </View> */}
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
@@ -164,15 +168,19 @@ function Perfil() {
               </View>
 
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>EMAIL</Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="gray"
-                    placeholder="Email"
-                    defaultValue=""
-                    editable={false}
-                  />
-                </Item>
+                <Text style={styles.label}>ROLE</Text>
+                <View style={styles.pickerWrapper}>
+                  <Picker
+                    mode="dropdown"
+                    selectedValue="Helper"
+                    enabled={false} // change when is posible edith
+                    style={[styles.input, { fontSize: 16, fontWeight: "bold" }]}
+                  >
+                    <Item label="Helper" value="Helper" />
+                    <Item label="Driver" value="Driver" />
+                    {/* <Item label="Flat" value="Flat" /> */}
+                  </Picker>
+                </View>
               </View>
             </View>
 
@@ -236,6 +244,14 @@ function Perfil() {
             </View>
 
             <View style={styles.sectionContainer}>
+              <View style={{ flex: 1, marginRight: 8, alignItems: "flex-end" }}>
+                <SignOutTouchableOpacity onPress={() => logout()}>
+                  <TextForButtonBlue>Sign Out</TextForButtonBlue>
+                </SignOutTouchableOpacity>
+              </View>
+            </View>
+
+            {/* <View style={styles.sectionContainer}>
               <View
                 style={{
                   flex: 1,
@@ -334,7 +350,7 @@ function Perfil() {
                   />
                 </Item>
               </View>
-            </View>
+            </View> */}
           </Content>
         </Container>
       </KeyboardAvoidingView>
@@ -342,33 +358,4 @@ function Perfil() {
   );
 }
 
-Perfil.navigationOptions = () => ({
-  title: `Name User`,
-  headerTintColor: "#fff"
-  // headerStyle: {
-  //   backgroundColor: navigation.getParam("color")
-  // },
-  // headerLeft: () => (
-  //   <View>
-  //     <Button transparent onPress={() => navigation.navigate("Moves")}>
-  //       <Text style={{ color: "white", fontSize: 20 }}>
-  //         <Ionicons name="ios-arrow-round-back" size={30} color="#fff" />
-  //       </Text>
-  //     </Button>
-  //   </View>
-  // ),
-  // headerRight: () => (
-  //   <View>
-  //     <Button
-  //       transparent
-  //       onPress={() =>
-  //         navigation.state.params.getMoveDetails(navigation.getParam("id"))
-  //       }
-  //     >
-  //       <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
-  //     </Button>
-  //   </View>
-  // )
-});
-
-export default Perfil;
+export default Profile;

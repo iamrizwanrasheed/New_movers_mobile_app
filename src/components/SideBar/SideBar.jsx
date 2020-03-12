@@ -20,12 +20,12 @@ const routes = [
     icon: "md-home",
     iconType: "Ionicons"
   },
-  {
-    route: "Perfil",
-    title: "Perfil",
-    icon: "md-person",
-    iconType: "Ionicons"
-  },
+  // {
+  //   route: "Profile",
+  //   title: "Profile",
+  //   icon: "md-person",
+  //   iconType: "Ionicons"
+  // },
   {
     route: "Logout",
     title: "Logout",
@@ -40,7 +40,9 @@ export default function SideBar({ navigation }) {
     try {
       AsyncStorage.clear();
       navigation.navigate("LoginCompany");
-    } catch (err) {}
+    } catch (err) {
+      // console.log(err);
+    }
   }
 
   // render() {
