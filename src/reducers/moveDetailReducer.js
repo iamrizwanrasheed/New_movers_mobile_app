@@ -458,7 +458,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost
+              discount3: action.discount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
@@ -501,7 +507,13 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.discount,
               discount: action.discount1Cost,
               discount2: action.discount2Cost,
-              discount3: action.discount3Cost
+              discount3: action.discount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
             },
             fuel: {
               ...state.data.money.fuel,
