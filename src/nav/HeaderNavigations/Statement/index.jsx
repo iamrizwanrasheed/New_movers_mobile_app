@@ -1,16 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
 import { Body, Button, Text, View, Icon } from "native-base";
 
-import { Image } from "react-native";
+import { Dimensions } from "react-native"; // Image,
 import styles from "./stylesNative";
 
 const app = require("../../../../app.json");
 const IconImage = require("../../../images/icon.png");
 
 function StatementHeaderTitle({ navigation }) {
+  const screenWidth = Math.round(Dimensions.get("window").width);
+
+  const [margin_for_logo, set_margin_for_logo] = useState(
+    parseInt(screenWidth) * 0.17
+  );
+
+  Dimensions.addEventListener("change", dimensions => {
+    if (dimensions.window) {
+      const { width, height } = dimensions.window;
+      const screenWidthDimensions = Math.round(width);
+      const screenHeightDimensions = Math.round(height);
+      if (screenWidthDimensions > screenHeightDimensions) {
+        set_margin_for_logo(screenWidthDimensions * 0.25);
+      } else {
+        set_margin_for_logo(screenWidthDimensions * 0.13);
+      }
+    }
+  });
+
   return (
-    <Body style={styles.headerTitleBody}>
-      <Image style={styles.headerTitleBodyImage} source={IconImage} />
+    <Body style={{ ...styles.headerTitleBody, marginLeft: margin_for_logo }}>
+      {/* <Image style={styles.headerTitleBodyImage} source={IconImage} /> */}
       <Text style={styles.headerTitleBodyText}>Statement</Text>
     </Body>
   );

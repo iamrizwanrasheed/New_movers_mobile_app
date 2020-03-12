@@ -13,8 +13,11 @@ const styles = StyleSheet.create({
     alignSelf: "center"
   },
   headerTitleBodyText: {
-    fontSize: 18,
+    fontSize: 20,
     color: "gray",
+    fontWeight: "bold",
+    // fontSize: 18,
+    // color: "gray",
     marginLeft: 5,
     alignSelf: "center"
   },

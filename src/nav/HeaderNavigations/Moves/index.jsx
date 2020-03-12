@@ -12,14 +12,16 @@ function MovesHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_logo, set_margin_for_logo] = useState(
-    parseInt(screenWidth) * 0.15
+    parseInt(screenWidth) * 0.17
   );
 
   Dimensions.addEventListener("change", dimensions => {
     if (dimensions.window) {
       const { width, height } = dimensions.window;
       const screenWidthDimensions = Math.round(width);
-      if (width > height) {
+      const screenHeightDimensions = Math.round(height);
+
+      if (screenWidthDimensions > screenHeightDimensions) {
         set_margin_for_logo(screenWidthDimensions * 0.25);
       } else {
         set_margin_for_logo(screenWidthDimensions * 0.13);
