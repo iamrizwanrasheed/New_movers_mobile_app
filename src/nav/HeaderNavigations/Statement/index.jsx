@@ -1,3 +1,6 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable radix */
+/* eslint-disable camelcase */
 import React, { useState } from "react";
 import { Body, Button, Text, View, Icon } from "native-base";
 
@@ -5,12 +8,12 @@ import { Dimensions } from "react-native"; // Image,
 import styles from "./stylesNative";
 
 const app = require("../../../../app.json");
-const IconImage = require("../../../images/icon.png");
+// const IconImage = require("../../../images/icon.png");
 
 function StatementHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
-  const [margin_for_logo, set_margin_for_logo] = useState(
+  const [margin_for_title, set_margin_for_title] = useState(
     parseInt(screenWidth) * 0.17
   );
 
@@ -20,15 +23,15 @@ function StatementHeaderTitle({ navigation }) {
       const screenWidthDimensions = Math.round(width);
       const screenHeightDimensions = Math.round(height);
       if (screenWidthDimensions > screenHeightDimensions) {
-        set_margin_for_logo(screenWidthDimensions * 0.25);
+        set_margin_for_title(screenWidthDimensions * 0.25);
       } else {
-        set_margin_for_logo(screenWidthDimensions * 0.13);
+        set_margin_for_title(screenWidthDimensions * 0.13);
       }
     }
   });
 
   return (
-    <Body style={{ ...styles.headerTitleBody, marginLeft: margin_for_logo }}>
+    <Body style={{ ...styles.headerTitleBody, marginLeft: margin_for_title }}>
       {/* <Image style={styles.headerTitleBodyImage} source={IconImage} /> */}
       <Text style={styles.headerTitleBodyText}>Statement</Text>
     </Body>

@@ -49,25 +49,8 @@ const TextLoadingData = styled.Text`
 `;
 
 const TextForButtonBlue = styled.Text`
-  /* text-align: center;
-  align-items: center;
-  justify-content: center; */
-  /* margin-top: 5px; */
   color: #fff;
   font-size: 14px;
-  /* padding: 10px; */
-  /* height: 30px; */
-  /* width: 100%; */
-  /* max-width: 200px; */
-  /* border-radius: 5px; */
-
-  /* height: 48px;
-  /* width: 49%; 
-  max-width: 170px;
-  justify-content: center;
-  border-radius: 200px;
-  margin-left: 16px;
-  margin-right: 16px; */
   elevation: 0;
 `;
 

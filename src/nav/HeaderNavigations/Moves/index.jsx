@@ -8,7 +8,7 @@ import { Image, Dimensions } from "react-native";
 const app = require("../../../../app.json");
 const IconImage = require("../../../images/logo.png");
 
-function MovesHeaderTitle({ navigation }) {
+function MovesHeaderTitle() {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_logo, set_margin_for_logo] = useState(
@@ -24,7 +24,7 @@ function MovesHeaderTitle({ navigation }) {
       if (screenWidthDimensions > screenHeightDimensions) {
         set_margin_for_logo(screenWidthDimensions * 0.25);
       } else {
-        set_margin_for_logo(screenWidthDimensions * 0.13);
+        set_margin_for_logo(screenWidthDimensions * 0.17);
       }
     }
   });
@@ -79,7 +79,7 @@ function MovesHeaderLeft({ navigation }) {
   );
 }
 
-function MovesHeaderRight({ navigation }) {
+function MovesHeaderRight() {
   return (
     <Text
       style={{
