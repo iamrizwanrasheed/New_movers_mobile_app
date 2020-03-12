@@ -56,7 +56,13 @@ function ExpandableCard({ title, icon, info, move, children }) {
         move.stair_charge_selected !== state_move.stair_charge_selected ||
         move.discount_selected !== state_move.discount_selected ||
         move.discount2_selected !== state_move.discount2_selected ||
-        move.discount3_selected !== state_move.discount3_selected) &&
+        move.discount3_selected !== state_move.discount3_selected ||
+        move.three_p_cash_discount_selected !==
+          state_move.three_p_cash_discount_selected ||
+        move.amountthree_p_cash_discount !==
+          state_move.amountthree_p_cash_discount ||
+        move.five_p_seniors_discount_selected !==
+          state_move.five_p_seniors_discount_selected) &&
       title === "Money"
     ) {
       set_state_move(move);
