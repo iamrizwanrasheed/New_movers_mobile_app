@@ -33,7 +33,7 @@ export const getDataFailure = item => ({
 const getPreDate = () => {
   const pre = new Date();
   pre.setDate(pre.getDate() - 30);
-  console.warn(`pre ${pre}`);
+  // console.warn(`pre ${pre}`);
 
   // ///////////////
   let dd2 = pre.getDate();
@@ -51,7 +51,7 @@ const getPreDate = () => {
 
 const getCurrentDate = () => {
   const today = new Date();
-  console.warn(`today ${today}`);
+  // console.warn(`today ${today}`);
   let dd = today.getDate();
   let mm = today.getMonth() + 1; // January is 0!
   const yyyy = today.getFullYear();
@@ -69,8 +69,8 @@ export const statementAction = navigate => async dispatch => {
   AsyncStorage.getItem("access_token", (err, token) => {
     AsyncStorage.getItem("company", (err, company) => {
       AsyncStorage.getItem("user_id", (err, userId) => {
-        console.warn(`pre ${getPreDate()}`);
-        console.warn(`today ${getCurrentDate()}`);
+        // console.warn(`pre ${getPreDate()}`);
+        // console.warn(`today ${getCurrentDate()}`);
         getStatement(token, company, userId, getPreDate(), getCurrentDate())
           .then(response => {
             if (response.status === "ok") {
