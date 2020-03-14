@@ -25,7 +25,7 @@ import MoveDetailContainer from "../containers/Moves/MoveDetailsContainerSaga";
 import StatementContainer from "../containers/Statement/StatementForSaga";
 import ChatContainer from "../containers/Moves/ChatContainer";
 // import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
-import ScheduleContainer from "../containers/Moves/ScheduleContainer";
+import ScheduleContainer from "../containers/Moves/ScheduleForSaga";
 import SideBar from "../components/SideBar/SideBar";
 
 /**

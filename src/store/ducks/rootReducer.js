@@ -6,6 +6,7 @@ import moveDetails from "./moveDetails";
 import moves from "./moves";
 import pastMoves from "./pastMoves";
 import statement from "./statement";
+import schedule from "./schedule";
 
 export default combineReducers({
   login,
@@ -13,5 +14,6 @@ export default combineReducers({
   moveDetails,
   moves,
   pastMoves,
-  statement
+  statement,
+  schedule
 });
