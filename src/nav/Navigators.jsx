@@ -327,14 +327,14 @@ const AppNavigator = createStackNavigator(
       },
       headerRight: () => {
         if (navigation.state.index === 0) {
-          return <MovesHeaderRight navigation={navigation} />;
-        }
-        if (navigation.state.index === 1) {
-          return <ScheduleHeaderRight navigation={navigation} />;
+          return <HeaderStatementHeaderRight navigation={navigation} />;
         }
 
+        if (navigation.state.index === 1) {
+          return <MovesHeaderRight navigation={navigation} />;
+        }
         if (navigation.state.index === 2) {
-          return <HeaderStatementHeaderRight navigation={navigation} />;
+          return <ScheduleHeaderRight navigation={navigation} />;
         }
 
         return <Text />;

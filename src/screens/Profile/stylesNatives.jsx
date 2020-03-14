@@ -19,7 +19,8 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     overflow: "hidden",
     height: 55,
-    backgroundColor: "#fff"
+    backgroundColor: "#fff",
+    paddingLeft: 5
   },
   input: {
     width: "99%",
@@ -28,13 +29,14 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     color: "gray",
     borderRadius: 5,
-    overflow: "hidden"
+    overflow: "hidden",
+    paddingLeft: 5
   },
   label: {
     paddingLeft: 5,
     fontSize: 14,
     fontWeight: "bold",
-    color: "gray"
+    color: "#aaaaaa"
   }
 });
 

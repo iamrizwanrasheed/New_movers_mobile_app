@@ -19,7 +19,8 @@ const SignOutTouchableOpacity = styled.TouchableOpacity`
 
 const TextForButtonBlue = styled.Text`
   color: #fff;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: bold;
   elevation: 0;
 `;
 

@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import React from "react";
 // import Expo from "expo";
-import { Ionicons, FontAwesome5 } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import {
   KeyboardAvoidingView,
   ScrollView,
@@ -54,30 +54,6 @@ function Profile({ navigation }) {
         <Container padder>
           <Content>
             <View style={styles.sectionContainer}>
-              <View style={{ flex: 3, marginRight: 8 }}>
-                <Text style={{ ...styles.label, fontSize: 22 }}>
-                  Mover Profile
-                </Text>
-              </View>
-
-              <View
-                style={{
-                  flex: 3,
-                  marginRight: 8,
-                  alignItems: "center",
-                  justifyContent: "flex-end"
-                }}
-              >
-                <Text
-                  style={{ ...styles.label, fontSize: 16, color: "#4285f4" }}
-                  onPress={() => navigation.navigate("Statement")}
-                >
-                  <FontAwesome5 name="balance-scale" />
-                  {` Statement`}
-                </Text>
-              </View>
-            </View>
-            <View style={styles.sectionContainer}>
               <View
                 style={{
                   flex: 1,
@@ -125,33 +101,6 @@ function Profile({ navigation }) {
                 </Item>
               </View>
             </View>
-
-            {/* <View style={{ flex: 1, width: "90%" }}>
-                <Text style={[styles.label, { paddingLeft: 10 }]}>ACTIVE</Text>
-        
-
-                <Switch
-                  style={{
-                    width: 50,
-                    height: 50,
-                    transform: [{ scaleX: 1.5 }, { scaleY: 1.5 }]
-                  }}
-                  editable={false}
-                  value={switchStatus}
-                  trackColor={{
-                    true: "#4285f4",
-                    false: Platform.OS === "android" ? "#ccc" : "#fbfbfb"
-                  }}
-                  thumbColor={[
-                    Platform.OS === "ios"
-                      ? "#FFFFFF"
-                      : switchStatus
-                      ? "#4285f4"
-                      : "#ffffff"
-                  ]}
-                  onValueChange={() => setSwitchStatus(!switchStatus)}
-                />
-              </View> */}
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
@@ -236,7 +185,7 @@ function Profile({ navigation }) {
                       editable={false}
                       multiline
                       numberOfLines={3}
-                      style={{ textAlignVertical: "center" }}
+                      style={{ textAlignVertical: "top" }}
                     />
                   </ScrollView>
                 </Item>
