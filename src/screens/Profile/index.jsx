@@ -52,7 +52,7 @@ function Profile({ navigation }) {
         keyboardVerticalOffset={80}
       >
         <Container padder>
-          <Content>
+          <Content style={{ padding: 15 }}>
             <View style={styles.sectionContainer}>
               <View
                 style={{
