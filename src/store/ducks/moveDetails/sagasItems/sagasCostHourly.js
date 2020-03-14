@@ -8,13 +8,17 @@ import { Creators as moveDetailsAction } from "../index";
 function* setMinimumTotalTimeAction({
   moveId,
   moveCostId,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  totalCostWithTaxes,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostCalculateThreePercent,
+  totalCostCalculateFiveSeniorsPercent,
+  totalCostCalculateTenMidMonthPercent,
+  totalCost,
   hstTax,
   pstTax,
   balanceDue,
@@ -34,27 +38,39 @@ function* setMinimumTotalTimeAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: newMoveCost
+        value: moveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: newDiscount1Cost
+        value: discount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: newDiscount2Cost
+        value: discount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: newDiscount3Cost
+        value: discount3Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: totalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: totalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: totalCostCalculateTenMidMonthPercent
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: newFuelCost
+        value: fuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: newInsuranceCost
+        value: insuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -62,7 +78,7 @@ function* setMinimumTotalTimeAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCostWithTaxes
+        value: totalCost
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -90,20 +106,22 @@ function* setMinimumTotalTimeAction({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_minimum_total_data_success({
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          totalCostWithTaxes,
-          balanceDue,
-          minimumTotalTime,
-
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          stairChargeCost,
+          totalCostCalculateThreePercent,
+          totalCostCalculateFiveSeniorsPercent,
+          totalCostCalculateTenMidMonthPercent,
+          totalCost,
           hstTax,
           pstTax,
+          balanceDue,
+          minimumTotalTime,
           timeDiff,
-          // TODO: see
           response: response.data
         })
       );
@@ -119,19 +137,22 @@ function* setMinimumTotalTimeAction({
 function* setCostHourlyStartAction({
   moveId,
   moveCostId,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  newStairChargeCost,
-  newTotalCost,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostCalculateThreePercent,
+  totalCostCalculateFiveSeniorsPercent,
+  totalCostCalculateTenMidMonthPercent,
+  totalCost,
   hstTax,
   pstTax,
-  newBalanceDue,
+  balanceDue,
   timeStart,
-  subStage,
+  timeStop,
   timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
@@ -147,35 +168,47 @@ function* setCostHourlyStartAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: newMoveCost
+        value: moveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: newDiscount1Cost
+        value: discount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: newDiscount2Cost
+        value: discount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: newDiscount3Cost
+        value: discount3Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: totalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: totalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: totalCostCalculateTenMidMonthPercent
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: newFuelCost
+        value: fuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: newInsuranceCost
+        value: insuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
-        value: newBalanceDue
+        value: balanceDue
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: newTotalCost
+        value: totalCost
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -203,21 +236,24 @@ function* setCostHourlyStartAction({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_start_data_success({
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newStairChargeCost,
-          newTotalCost,
-          newBalanceDue,
-          timeStart,
-          response: response.data,
-          subStage,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          stairChargeCost,
+          totalCostCalculateThreePercent,
+          totalCostCalculateFiveSeniorsPercent,
+          totalCostCalculateTenMidMonthPercent,
+          totalCost,
           hstTax,
           pstTax,
-          timeDiff
+          balanceDue,
+          timeStart,
+          timeStop,
+          timeDiff,
+          response: response.data
         })
       );
     } else {
@@ -232,14 +268,17 @@ function* setCostHourlyStartAction({
 function* setCostHourlyStopAction({
   moveId,
   moveCostId,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  newStairChargeCost,
-  totalCostWithTaxes,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostCalculateThreePercent,
+  totalCostCalculateFiveSeniorsPercent,
+  totalCostCalculateTenMidMonthPercent,
+  totalCost,
   hstTax,
   pstTax,
   balanceDue,
@@ -259,27 +298,43 @@ function* setCostHourlyStopAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: newMoveCost
+        value: moveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: newDiscount1Cost
+        value: discount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: newDiscount2Cost
+        value: discount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: newDiscount3Cost
+        value: discount3Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: totalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: totalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: totalCostCalculateTenMidMonthPercent
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: balanceDue
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: newFuelCost
+        value: fuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: newInsuranceCost
+        value: insuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -287,7 +342,7 @@ function* setCostHourlyStopAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCostWithTaxes
+        value: totalCost
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -315,21 +370,26 @@ function* setCostHourlyStopAction({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_stop_data_success({
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newStairChargeCost,
-          totalCostWithTaxes,
-          balanceDue,
-          timeStop,
-          response: response.data,
-          subStage: "Stop", // Keep substage on stop
+          moveId,
+          moveCostId,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          stairChargeCost,
+          totalCostCalculateThreePercent,
+          totalCostCalculateFiveSeniorsPercent,
+          totalCostCalculateTenMidMonthPercent,
+          totalCost,
           hstTax,
           pstTax,
-          timeDiff
+          balanceDue,
+          timeStop,
+          timeDiff,
+          response: response.data,
+          subStage: "Stop" // Keep substage on stop
         })
       );
     } else {
@@ -344,13 +404,17 @@ function* setCostHourlyStopAction({
 function* setCostHourlyBreakAction({
   moveId,
   moveCostId,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  totalCostWithTaxes,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostCalculateThreePercent,
+  totalCostCalculateFiveSeniorsPercent,
+  totalCostCalculateTenMidMonthPercent,
+  totalCost,
   hstTax,
   pstTax,
   balanceDue,
@@ -370,27 +434,39 @@ function* setCostHourlyBreakAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: newMoveCost
+        value: moveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: newDiscount1Cost
+        value: discount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: newDiscount2Cost
+        value: discount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: newDiscount3Cost
+        value: discount3Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: totalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: totalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: totalCostCalculateTenMidMonthPercent
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: newFuelCost
+        value: fuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: newInsuranceCost
+        value: insuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -398,7 +474,7 @@ function* setCostHourlyBreakAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCostWithTaxes
+        value: totalCost
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -426,18 +502,21 @@ function* setCostHourlyBreakAction({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_break_data_success({
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          totalCostWithTaxes,
-          balanceDue,
-          timeBreak,
-
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          stairChargeCost,
+          totalCostCalculateThreePercent,
+          totalCostCalculateFiveSeniorsPercent,
+          totalCostCalculateTenMidMonthPercent,
+          totalCost,
           hstTax,
           pstTax,
+          balanceDue,
+          timeBreak,
           timeDiff,
           // TODO: see
           response: response.data
@@ -455,14 +534,17 @@ function* setCostHourlyBreakAction({
 function* setCostHourlyTravelAction({
   moveId,
   moveCostId,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  newStairChargeCost,
-  totalCostWithTaxes,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostCalculateThreePercent,
+  totalCostCalculateFiveSeniorsPercent,
+  totalCostCalculateTenMidMonthPercent,
+  totalCost,
   hstTax,
   pstTax,
   balanceDue,
@@ -482,27 +564,39 @@ function* setCostHourlyTravelAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: newMoveCost
+        value: moveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: newDiscount1Cost
+        value: discount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: newDiscount2Cost
+        value: discount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: newDiscount3Cost
+        value: discount3Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: totalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: totalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: totalCostCalculateTenMidMonthPercent
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: newFuelCost
+        value: fuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: newInsuranceCost
+        value: insuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -510,7 +604,7 @@ function* setCostHourlyTravelAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCostWithTaxes
+        value: totalCost
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -538,20 +632,23 @@ function* setCostHourlyTravelAction({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_travel_data_success({
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newStairChargeCost,
-          totalCostWithTaxes,
-          balanceDue,
-          timeTravel,
-          response: response.data,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          stairChargeCost,
+          totalCostCalculateThreePercent,
+          totalCostCalculateFiveSeniorsPercent,
+          totalCostCalculateTenMidMonthPercent,
+          totalCost,
           hstTax,
           pstTax,
-          timeDiff
+          balanceDue,
+          timeTravel,
+          timeDiff,
+          response: response.data
         })
       );
     } else {
@@ -634,14 +731,17 @@ function* updateMoveHourlyRate({
 function* setEstimatedWorkTimeAction({
   moveId,
   moveCostId,
-  newMoveCost,
-  newDiscount1Cost,
-  newDiscount2Cost,
-  newDiscount3Cost,
-  newFuelCost,
-  newInsuranceCost,
-  newStairChargeCost,
-  totalCostWithTaxes,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  totalCostCalculateThreePercent,
+  totalCostCalculateFiveSeniorsPercent,
+  totalCostCalculateTenMidMonthPercent,
+  totalCost,
   hstTax,
   pstTax,
   balanceDue,
@@ -661,27 +761,39 @@ function* setEstimatedWorkTimeAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: newMoveCost
+        value: moveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: newDiscount1Cost
+        value: discount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: newDiscount2Cost
+        value: discount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: newDiscount3Cost
+        value: discount3Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: totalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: totalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: totalCostCalculateTenMidMonthPercent
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: newFuelCost
+        value: fuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: newInsuranceCost
+        value: insuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -689,7 +801,7 @@ function* setEstimatedWorkTimeAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCostWithTaxes
+        value: totalCost
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -717,20 +829,23 @@ function* setEstimatedWorkTimeAction({
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_estimation_time_data_success({
-          newMoveCost,
-          newDiscount1Cost,
-          newDiscount2Cost,
-          newDiscount3Cost,
-          newFuelCost,
-          newInsuranceCost,
-          newStairChargeCost,
-          totalCostWithTaxes,
-          balanceDue,
-          estimatedWorkTime,
-          response: response.data,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          stairChargeCost,
+          totalCostCalculateThreePercent,
+          totalCostCalculateFiveSeniorsPercent,
+          totalCostCalculateTenMidMonthPercent,
+          totalCost,
           hstTax,
           pstTax,
-          timeDiff
+          balanceDue,
+          estimatedWorkTime,
+          timeDiff,
+          response: response.data
         })
       );
     } else {

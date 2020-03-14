@@ -88,26 +88,28 @@ function Stop(data, date, setCostHourlyStopAction) {
     data.move.ten_p_mid_month_discount_selected
   );
 
-  setCostHourlyStopAction(
-    data.move.id,
-    data.money.move_cost.id,
-    allCost.newMoveCost,
-    allCost.newDiscount1Cost,
-    allCost.newDiscount2Cost,
-    allCost.newDiscount3Cost,
-    allCost.newFuelCost,
-    allCost.newInsuranceCost,
-    allCost.newStairChargeCost,
-    allCost.newTotalCostCalculateThreePercent,
-    allCost.newTotalCostCalculateFiveSeniorsPercent,
-    allCost.newTotalCostCalculateTenMidMonthPercent,
-    allCost.newTotalCost,
-    allCost.hstTax,
-    allCost.pstTax,
-    allCost.newBalanceDue,
+  setCostHourlyStopAction({
+    moveId: data.move.id,
+    moveCostId: data.money.move_cost.id,
+    moveCost: allCost.newMoveCost,
+    discount1Cost: allCost.newDiscount1Cost,
+    discount2Cost: allCost.newDiscount2Cost,
+    discount3Cost: allCost.newDiscount3Cost,
+    fuelCost: allCost.newFuelCost,
+    insuranceCost: allCost.newInsuranceCost,
+    stairChargeCost: allCost.newStairChargeCost,
+    totalCostCalculateThreePercent: allCost.newTotalCostCalculateThreePercent,
+    totalCostCalculateFiveSeniorsPercent:
+      allCost.newTotalCostCalculateFiveSeniorsPercent,
+    totalCostCalculateTenMidMonthPercent:
+      allCost.newTotalCostCalculateTenMidMonthPercent,
+    totalCost: allCost.newTotalCost,
+    hstTax: allCost.hstTax,
+    pstTax: allCost.pstTax,
+    balanceDue: allCost.newBalanceDue,
     timeStop,
-    timeDiffFormatted
-  );
+    timeDiff: timeDiffFormatted
+  });
 }
 
 export default Stop;
