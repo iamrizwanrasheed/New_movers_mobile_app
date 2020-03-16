@@ -235,7 +235,7 @@ function* updatePaymentAmount({
   moveId,
   moveCostId,
   payment,
-  newBalanceDue,
+  balanceDue,
   receiverSelected,
   paymentTypeSelected
 }) {
@@ -252,7 +252,7 @@ function* updatePaymentAmount({
       },
       {
         fieldId: "move_record[balance_due]",
-        value: newBalanceDue
+        value: balanceDue
       },
       {
         fieldId: `payment[${moveCostId}][receiver]`,
@@ -277,7 +277,7 @@ function* updatePaymentAmount({
       yield put(
         moveDetailsAction.set_payment_amount_data_success({
           payment,
-          newBalanceDue,
+          balanceDue,
           receiverSelected,
           paymentTypeSelected
         })

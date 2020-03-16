@@ -33,7 +33,6 @@ function onPressOk(
   // setSendInvoiceStage
 ) {
   const { dispatch } = props;
-  console.log(action);
   switch (action) {
     // When confirm, start action and update the response, with received_pending=true
     case "confirm":
@@ -60,7 +59,9 @@ function onPressOk(
       break;
     case "sendInvoice":
       // Set paynow to true
-      props.setSendInvoiceStage(data.move.id, true);
+      dispatch(
+        props.setSendInvoiceStage({ moveRecordId: data.move.id, payNow: true })
+      );
       break;
     case "complete":
       const totalCost = parseFloat(data.move.total_cost || 0);
@@ -72,18 +73,18 @@ function onPressOk(
       );
 
       dispatch(
-        props.updatePaymentAmount(
-          data.move.id,
-          data.money.move_cost.id,
-          paymentAmount,
+        props.updatePaymentAmount({
+          moveId: data.move.id,
+          moveCostId: data.money.move_cost.id,
+          payment: paymentAmount,
           balanceDue,
-          othersState.receiverSelected,
-          othersState.paymentTypeSelected
-        )
+          receiverSelected: othersState.receiverSelected,
+          paymentTypeSelected: othersState.paymentTypeSelected
+        })
       );
 
       if (balanceDue <= 0) {
-        props.setCompleteStage(data.move.id);
+        dispatch(props.setCompleteStage({ moveRecordId: data.move.id }));
       }
       break;
     default:

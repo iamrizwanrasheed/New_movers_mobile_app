@@ -533,13 +533,14 @@ const set_pst_tax_checked_success = (state = INITIAL_STATE, action) =>
     draft.updating = false;
   });
 
+// here changes
 const set_complete_stage_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draft.data = {
       ...draft.data,
-      stage: action.data.response.stage,
-      sub_stage: action.data.response.sub_stage,
-      color: action.data.response.color
+      stage: action.data.stage,
+      sub_stage: action.data.sub_stage,
+      color: action.data.color
     };
   });
 
@@ -547,9 +548,9 @@ const set_send_invoice_stage_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draft.data = {
       ...state.data,
-      stage: action.data.response.stage,
-      sub_stage: action.data.response.sub_stage,
-      color: action.data.response.color
+      stage: action.data.stage,
+      sub_stage: action.data.sub_stage,
+      color: action.data.color
     };
   });
 

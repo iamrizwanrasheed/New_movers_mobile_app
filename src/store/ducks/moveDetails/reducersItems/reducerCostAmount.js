@@ -5,7 +5,7 @@ const set_payment_amount_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
       payment,
-      newBalanceDue,
+      balanceDue,
       receiverSelected,
       paymentTypeSelected
     } = action.data;
@@ -14,7 +14,7 @@ const set_payment_amount_data_success = (state = INITIAL_STATE, action) =>
       ...draft.data,
       move: {
         ...draft.data.move,
-        balance_due: newBalanceDue
+        balance_due: balanceDue
       },
       money: {
         ...draft.data.money,

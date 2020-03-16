@@ -93,7 +93,7 @@ function* moveDetails({ id }) {
   }
 }
 
-function* setCompleteStage({ params: { moveRecordId } }) {
+function* setCompleteStage({ data: { moveRecordId } }) {
   try {
     const token = yield call(AsyncStorage.getItem, "access_token");
     const company = yield call(AsyncStorage.getItem, "company");
@@ -117,13 +117,16 @@ function* setCompleteStage({ params: { moveRecordId } }) {
   }
 }
 
-function* setSendInvoiceStage({ params: { moveRecordId, payNow } }) {
+function* setSendInvoiceStage({ data: { moveRecordId, payNow } }) {
   const token = yield call(AsyncStorage.getItem, "access_token");
   const company = yield call(AsyncStorage.getItem, "company");
 
   const response = yield call(
     setSendInvoiceStageAPI,
-    (token, company, moveRecordId, payNow)
+    token,
+    company,
+    moveRecordId,
+    payNow
   );
 
   if (response.status === "ok") {
