@@ -1,7 +1,7 @@
 import { getTimeDiff } from "../../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../../utils/screens/Moves/MoveDetailHelper";
 
-function Break(data, date, setCostHourlyBreakAction) {
+function Break(data, date, setCostHourlyBreakAction, dispatch) {
   const time = `${(date.getHours() < 10 ? "0" : "") +
     date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
     date.getMinutes()}`;
@@ -81,28 +81,30 @@ function Break(data, date, setCostHourlyBreakAction) {
     data.move.ten_p_mid_month_discount_selected
   );
 
-  setCostHourlyBreakAction({
-    moveId: data.move.id,
-    moveCostId: data.money.move_cost.id,
-    moveCost: allCost.newMoveCost,
-    discount1Cost: allCost.newDiscount1Cost,
-    discount2Cost: allCost.newDiscount2Cost,
-    discount3Cost: allCost.newDiscount3Cost,
-    fuelCost: allCost.newFuelCost,
-    insuranceCost: allCost.newInsuranceCost,
-    stairChargeCost: allCost.newStairChargeCost,
-    totalCostCalculateThreePercent: allCost.newTotalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent:
-      allCost.newTotalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent:
-      allCost.newTotalCostCalculateTenMidMonthPercent,
-    totalCost: allCost.newTotalCost,
-    hstTax: allCost.hstTax,
-    pstTax: allCost.pstTax,
-    balanceDue: allCost.newBalanceDue,
-    timeBreak,
-    timeDiff: timeDiffFormatted
-  });
+  dispatch(
+    setCostHourlyBreakAction({
+      moveId: data.move.id,
+      moveCostId: data.money.move_cost.id,
+      moveCost: allCost.newMoveCost,
+      discount1Cost: allCost.newDiscount1Cost,
+      discount2Cost: allCost.newDiscount2Cost,
+      discount3Cost: allCost.newDiscount3Cost,
+      fuelCost: allCost.newFuelCost,
+      insuranceCost: allCost.newInsuranceCost,
+      stairChargeCost: allCost.newStairChargeCost,
+      totalCostCalculateThreePercent: allCost.newTotalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent:
+        allCost.newTotalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent:
+        allCost.newTotalCostCalculateTenMidMonthPercent,
+      totalCost: allCost.newTotalCost,
+      hstTax: allCost.hstTax,
+      pstTax: allCost.pstTax,
+      balanceDue: allCost.newBalanceDue,
+      timeBreak,
+      timeDiff: timeDiffFormatted
+    })
+  );
 }
 
 export default Break;

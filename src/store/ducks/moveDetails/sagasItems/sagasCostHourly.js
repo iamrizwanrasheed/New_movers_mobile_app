@@ -6,24 +6,26 @@ import { updateMoveDetails } from "../../../../api";
 import { Creators as moveDetailsAction } from "../index";
 
 function* setMinimumTotalTimeAction({
-  moveId,
-  moveCostId,
-  moveCost,
-  discount1Cost,
-  discount2Cost,
-  discount3Cost,
-  fuelCost,
-  insuranceCost,
-  stairChargeCost,
-  totalCostCalculateThreePercent,
-  totalCostCalculateFiveSeniorsPercent,
-  totalCostCalculateTenMidMonthPercent,
-  totalCost,
-  hstTax,
-  pstTax,
-  balanceDue,
-  minimumTotalTime,
-  timeDiff
+  data: {
+    moveId,
+    moveCostId,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    stairChargeCost,
+    totalCostCalculateThreePercent,
+    totalCostCalculateFiveSeniorsPercent,
+    totalCostCalculateTenMidMonthPercent,
+    totalCost,
+    hstTax,
+    pstTax,
+    balanceDue,
+    minimumTotalTime,
+    timeDiff
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -135,25 +137,27 @@ function* setMinimumTotalTimeAction({
 }
 
 function* setCostHourlyStartAction({
-  moveId,
-  moveCostId,
-  moveCost,
-  discount1Cost,
-  discount2Cost,
-  discount3Cost,
-  fuelCost,
-  insuranceCost,
-  stairChargeCost,
-  totalCostCalculateThreePercent,
-  totalCostCalculateFiveSeniorsPercent,
-  totalCostCalculateTenMidMonthPercent,
-  totalCost,
-  hstTax,
-  pstTax,
-  balanceDue,
-  timeStart,
-  timeStop,
-  timeDiff
+  data: {
+    moveId,
+    moveCostId,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    stairChargeCost,
+    totalCostCalculateThreePercent,
+    totalCostCalculateFiveSeniorsPercent,
+    totalCostCalculateTenMidMonthPercent,
+    totalCost,
+    hstTax,
+    pstTax,
+    balanceDue,
+    timeStart,
+    timeStop,
+    timeDiff
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -266,24 +270,26 @@ function* setCostHourlyStartAction({
 }
 
 function* setCostHourlyStopAction({
-  moveId,
-  moveCostId,
-  moveCost,
-  discount1Cost,
-  discount2Cost,
-  discount3Cost,
-  fuelCost,
-  insuranceCost,
-  stairChargeCost,
-  totalCostCalculateThreePercent,
-  totalCostCalculateFiveSeniorsPercent,
-  totalCostCalculateTenMidMonthPercent,
-  totalCost,
-  hstTax,
-  pstTax,
-  balanceDue,
-  timeStop,
-  timeDiff
+  data: {
+    moveId,
+    moveCostId,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    stairChargeCost,
+    totalCostCalculateThreePercent,
+    totalCostCalculateFiveSeniorsPercent,
+    totalCostCalculateTenMidMonthPercent,
+    totalCost,
+    hstTax,
+    pstTax,
+    balanceDue,
+    timeStop,
+    timeDiff
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -402,24 +408,26 @@ function* setCostHourlyStopAction({
 }
 
 function* setCostHourlyBreakAction({
-  moveId,
-  moveCostId,
-  moveCost,
-  discount1Cost,
-  discount2Cost,
-  discount3Cost,
-  fuelCost,
-  insuranceCost,
-  stairChargeCost,
-  totalCostCalculateThreePercent,
-  totalCostCalculateFiveSeniorsPercent,
-  totalCostCalculateTenMidMonthPercent,
-  totalCost,
-  hstTax,
-  pstTax,
-  balanceDue,
-  timeBreak,
-  timeDiff
+  data: {
+    moveId,
+    moveCostId,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    stairChargeCost,
+    totalCostCalculateThreePercent,
+    totalCostCalculateFiveSeniorsPercent,
+    totalCostCalculateTenMidMonthPercent,
+    totalCost,
+    hstTax,
+    pstTax,
+    balanceDue,
+    timeBreak,
+    timeDiff
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -532,24 +540,26 @@ function* setCostHourlyBreakAction({
 }
 
 function* setCostHourlyTravelAction({
-  moveId,
-  moveCostId,
-  moveCost,
-  discount1Cost,
-  discount2Cost,
-  discount3Cost,
-  fuelCost,
-  insuranceCost,
-  stairChargeCost,
-  totalCostCalculateThreePercent,
-  totalCostCalculateFiveSeniorsPercent,
-  totalCostCalculateTenMidMonthPercent,
-  totalCost,
-  hstTax,
-  pstTax,
-  balanceDue,
-  timeTravel,
-  timeDiff
+  data: {
+    moveId,
+    moveCostId,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    stairChargeCost,
+    totalCostCalculateThreePercent,
+    totalCostCalculateFiveSeniorsPercent,
+    totalCostCalculateTenMidMonthPercent,
+    totalCost,
+    hstTax,
+    pstTax,
+    balanceDue,
+    timeTravel,
+    timeDiff
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -729,24 +739,26 @@ function* updateMoveHourlyRate({
 }
 
 function* setEstimatedWorkTimeAction({
-  moveId,
-  moveCostId,
-  moveCost,
-  discount1Cost,
-  discount2Cost,
-  discount3Cost,
-  fuelCost,
-  insuranceCost,
-  stairChargeCost,
-  totalCostCalculateThreePercent,
-  totalCostCalculateFiveSeniorsPercent,
-  totalCostCalculateTenMidMonthPercent,
-  totalCost,
-  hstTax,
-  pstTax,
-  balanceDue,
-  estimatedWorkTime,
-  timeDiff
+  data: {
+    moveId,
+    moveCostId,
+    moveCost,
+    discount1Cost,
+    discount2Cost,
+    discount3Cost,
+    fuelCost,
+    insuranceCost,
+    stairChargeCost,
+    totalCostCalculateThreePercent,
+    totalCostCalculateFiveSeniorsPercent,
+    totalCostCalculateTenMidMonthPercent,
+    totalCost,
+    hstTax,
+    pstTax,
+    balanceDue,
+    estimatedWorkTime,
+    timeDiff
+  }
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 

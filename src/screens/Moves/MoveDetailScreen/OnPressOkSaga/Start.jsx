@@ -1,7 +1,7 @@
 import { getTimeDiff, tConv24 } from "../../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../../utils/screens/Moves/MoveDetailHelper";
 
-function Start(data, date, setCostHourlyStartAction) {
+function Start(data, date, setCostHourlyStartAction, dispatch) {
   const time = `${(date.getHours() < 10 ? "0" : "") +
     date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
     date.getMinutes()} hs`;
@@ -82,30 +82,32 @@ function Start(data, date, setCostHourlyStartAction) {
     data.move.ten_p_mid_month_discount_selected
   );
 
-  setCostHourlyStartAction({
-    moveId: data.move.id,
-    moveCostId: data.money.move_cost.id,
-    moveCost: allCost.newMoveCost,
-    discount1Cost: allCost.newDiscount1Cost,
-    discount2Cost: allCost.newDiscount2Cost,
-    discount3Cost: allCost.newDiscount3Cost,
-    fuelCost: allCost.newFuelCost,
-    insuranceCost: allCost.newInsuranceCost,
-    stairChargeCost: allCost.newStairChargeCost,
-    totalCostCalculateThreePercent: allCost.newTotalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent:
-      allCost.newTotalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent:
-      allCost.newTotalCostCalculateTenMidMonthPercent,
-    totalCost: allCost.newTotalCost,
-    hstTax: allCost.hstTax,
-    pstTax: allCost.pstTax,
-    balanceDue: allCost.newBalanceDue,
-    timeStart,
-    // If time stop already set, then the substage will be the same
-    timeStop: timeStop ? "Stop" : "Start",
-    timeDiff: timeDiffFormatted
-  });
+  dispatch(
+    setCostHourlyStartAction({
+      moveId: data.move.id,
+      moveCostId: data.money.move_cost.id,
+      moveCost: allCost.newMoveCost,
+      discount1Cost: allCost.newDiscount1Cost,
+      discount2Cost: allCost.newDiscount2Cost,
+      discount3Cost: allCost.newDiscount3Cost,
+      fuelCost: allCost.newFuelCost,
+      insuranceCost: allCost.newInsuranceCost,
+      stairChargeCost: allCost.newStairChargeCost,
+      totalCostCalculateThreePercent: allCost.newTotalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent:
+        allCost.newTotalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent:
+        allCost.newTotalCostCalculateTenMidMonthPercent,
+      totalCost: allCost.newTotalCost,
+      hstTax: allCost.hstTax,
+      pstTax: allCost.pstTax,
+      balanceDue: allCost.newBalanceDue,
+      timeStart,
+      // If time stop already set, then the substage will be the same
+      timeStop: timeStop ? "Stop" : "Start",
+      timeDiff: timeDiffFormatted
+    })
+  );
 }
 
 export default Start;

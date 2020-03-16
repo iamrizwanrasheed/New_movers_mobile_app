@@ -1,7 +1,8 @@
+/* eslint-disable react/jsx-wrap-multilines */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-import { FontAwesome, Ionicons } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 
@@ -21,14 +22,14 @@ import {
   Container,
   Content,
   // Badge,
-  Button,
+  // Button,
   // Input,
   // Item,
   // ListItem,
   // Left,
   // Right,
-  Toast,
-  Icon
+  Toast
+  // Icon
 } from "native-base";
 
 import {

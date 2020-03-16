@@ -433,7 +433,6 @@ export const updateMoveDetails = async (
           headers: getHeadersForm(token, other_company_key)
         }
       );
-      //.then(response => response.json());
 
       return response.json();
     } catch (err) {

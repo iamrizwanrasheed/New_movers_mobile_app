@@ -1,7 +1,7 @@
 import { getTimeDiff } from "../../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../../utils/screens/Moves/MoveDetailHelper";
 
-function Travel(data, date, setCostHourlyTravelAction) {
+function Travel(data, date, setCostHourlyTravelAction, dispatch) {
   const time = `${(date.getHours() < 10 ? "0" : "") +
     date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
     date.getMinutes()}`;
@@ -81,28 +81,30 @@ function Travel(data, date, setCostHourlyTravelAction) {
     data.move.ten_p_mid_month_discount_selected
   );
 
-  setCostHourlyTravelAction({
-    moveId: data.move.id,
-    moveCostId: data.money.move_cost.id,
-    moveCost: allCost.newMoveCost,
-    discount1Cost: allCost.newDiscount1Cost,
-    discount2Cost: allCost.newDiscount2Cost,
-    discount3Cost: allCost.newDiscount3Cost,
-    fuelCost: allCost.newFuelCost,
-    insuranceCost: allCost.newInsuranceCost,
-    stairChargeCost: allCost.newStairChargeCost,
-    totalCostCalculateThreePercent: allCost.newTotalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent:
-      allCost.newTotalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent:
-      allCost.newTotalCostCalculateTenMidMonthPercent,
-    totalCost: allCost.newTotalCost,
-    hstTax: allCost.hstTax,
-    pstTax: allCost.pstTax,
-    balanceDue: allCost.newBalanceDue,
-    timeTravel,
-    timeDiff: timeDiffFormatted
-  });
+  dispatch(
+    setCostHourlyTravelAction({
+      moveId: data.move.id,
+      moveCostId: data.money.move_cost.id,
+      moveCost: allCost.newMoveCost,
+      discount1Cost: allCost.newDiscount1Cost,
+      discount2Cost: allCost.newDiscount2Cost,
+      discount3Cost: allCost.newDiscount3Cost,
+      fuelCost: allCost.newFuelCost,
+      insuranceCost: allCost.newInsuranceCost,
+      stairChargeCost: allCost.newStairChargeCost,
+      totalCostCalculateThreePercent: allCost.newTotalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent:
+        allCost.newTotalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent:
+        allCost.newTotalCostCalculateTenMidMonthPercent,
+      totalCost: allCost.newTotalCost,
+      hstTax: allCost.hstTax,
+      pstTax: allCost.pstTax,
+      balanceDue: allCost.newBalanceDue,
+      timeTravel,
+      timeDiff: timeDiffFormatted
+    })
+  );
 }
 
 export default Travel;

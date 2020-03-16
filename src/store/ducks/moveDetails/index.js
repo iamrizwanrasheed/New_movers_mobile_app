@@ -66,7 +66,7 @@ export const { Types, Creators } = createActions({
   move_details_update_error: ["error"],
   move_details_update_failure: ["reason"],
   //
-  set_confirm_data_success: ["response"],
+  set_confirm_data_success: ["data"],
   //
   set_cost_hourly_minimum_total_time_data_success: ["data"],
   set_cost_hourly_start_data_success: ["data"],
@@ -224,9 +224,9 @@ const set_confirm_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draft.data = {
       ...draft.data,
-      color: action.data.response.color,
-      move: action.data.response.move,
-      permissions: action.data.response.permissions
+      color: action.data.color,
+      move: action.data.move,
+      permissions: action.data.permissions
     };
 
     draft.updating = false;

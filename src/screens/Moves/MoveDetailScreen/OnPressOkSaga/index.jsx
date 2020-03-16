@@ -32,30 +32,31 @@ function onPressOk(
   // setCostHourlyStopAction,
   // setSendInvoiceStage
 ) {
-  console.log(Object.keys(props));
+  const { dispatch } = props;
+  console.log(action);
   switch (action) {
     // When confirm, start action and update the response, with received_pending=true
     case "confirm":
-      props.setConfirmAction(data.move.id);
+      dispatch(props.setConfirmAction(data.move.id));
       break;
     // When confirm,   update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
     case "start":
-      Start(data, date, props.setCostHourlyStartAction);
+      Start(data, date, props.setCostHourlyStartAction, dispatch);
       break;
     case "min_total_time":
-      MinTotalTime(data, date, props.setMinimumTotalTimeAction);
+      MinTotalTime(data, date, props.setMinimumTotalTimeAction, dispatch);
       break;
     case "estimated_work_time":
-      EstimatedWorkTime(data, date, props.setEstimatedWorkTimeAction);
+      EstimatedWorkTime(data, date, props.setEstimatedWorkTimeAction, dispatch);
       break;
     case "break":
-      Break(data, date, props.setCostHourlyBreakAction);
+      Break(data, date, props.setCostHourlyBreakAction, dispatch);
       break;
     case "travel":
-      Travel(data, date, props.setCostHourlyTravelAction);
+      Travel(data, date, props.setCostHourlyTravelAction, dispatch);
       break;
     case "stop":
-      Stop(data, date, props.setCostHourlyStopAction);
+      Stop(data, date, props.setCostHourlyStopAction, dispatch);
       break;
     case "sendInvoice":
       // Set paynow to true
@@ -70,14 +71,17 @@ function onPressOk(
         2
       );
 
-      props.updatePaymentAmount(
-        data.move.id,
-        data.money.move_cost.id,
-        paymentAmount,
-        balanceDue,
-        othersState.receiverSelected,
-        othersState.paymentTypeSelected
+      dispatch(
+        props.updatePaymentAmount(
+          data.move.id,
+          data.money.move_cost.id,
+          paymentAmount,
+          balanceDue,
+          othersState.receiverSelected,
+          othersState.paymentTypeSelected
+        )
       );
+
       if (balanceDue <= 0) {
         props.setCompleteStage(data.move.id);
       }
