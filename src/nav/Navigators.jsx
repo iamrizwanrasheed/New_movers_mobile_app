@@ -98,11 +98,9 @@ const MovesStack = createMaterialTopTabNavigator(
       inactiveTintColor: "#aaa",
       labelStyle: {
         fontSize: 12,
-        //color: '#888',
         fontWeight: "bold"
       },
       style: {
-        //backgroundColor: "#4285f4"
         backgroundColor: "#eee",
         borderBottomColor: "#ccc",
         borderBottomWidth: 1
