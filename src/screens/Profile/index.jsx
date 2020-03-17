@@ -33,7 +33,7 @@ import {
 import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
 
-function Profile({ navigation }) {
+function Profile({ navigation, user }) {
   // const [switchStatus, setSwitchStatus] = useState(false);
 
   function logout() {
@@ -44,6 +44,7 @@ function Profile({ navigation }) {
       // console.log(err);
     }
   }
+
   return (
     <Root>
       <KeyboardAvoidingView
@@ -76,12 +77,14 @@ function Profile({ navigation }) {
               </View>
 
               <View style={{ flex: 5, marginRight: 8 }}>
-                <Text style={styles.label}>NAME</Text>
+                <Text style={styles.label}>
+                  {user && user.name ? "Name" : ""}
+                </Text>
                 <Item regular style={styles.input}>
                   <Input
-                    placeholderTextColor="gray"
+                    placeholderTextColor="#aaaaaa"
                     placeholder="Name"
-                    defaultValue=""
+                    defaultValue={user.name || ""}
                     editable={false}
                   />
                 </Item>
@@ -90,12 +93,14 @@ function Profile({ navigation }) {
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>EMAIL</Text>
+                {user && user.email ? (
+                  <Text style={styles.label}>EMAIL</Text>
+                ) : null}
                 <Item regular style={styles.input}>
                   <Input
-                    placeholderTextColor="gray"
+                    placeholderTextColor="#aaaaaa"
                     placeholder="Email"
-                    defaultValue=""
+                    defaultValue={user.email || ""}
                     editable={false}
                   />
                 </Item>
@@ -107,7 +112,7 @@ function Profile({ navigation }) {
                 <Text style={styles.label}> </Text>
                 <Item regular style={styles.input}>
                   <Input
-                    placeholderTextColor="gray"
+                    placeholderTextColor="#aaaaaa"
                     placeholder="Phone"
                     defaultValue=""
                     editable={false}
@@ -117,14 +122,20 @@ function Profile({ navigation }) {
               </View>
 
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>ROLE</Text>
+                <Text style={styles.label}>
+                  {user && user.role && user.role.name ? "ROLE" : ""}
+                </Text>
                 <View style={styles.pickerWrapper}>
                   <Picker
                     mode="dropdown"
-                    selectedValue="Helper"
+                    selectedValue={user && user.role ? user.role.name : ""}
                     enabled={false} // change when is posible edith
-                    style={[styles.input, { fontSize: 16, fontWeight: "bold" }]}
+                    style={[
+                      styles.input,
+                      { fontSize: 16, fontWeight: "bold", color: "#aaaaaa" }
+                    ]}
                   >
+                    <Item label="Role" value="" />
                     <Item label="Helper" value="Helper" />
                     <Item label="Driver" value="Driver" />
                     {/* <Item label="Flat" value="Flat" /> */}
@@ -135,12 +146,15 @@ function Profile({ navigation }) {
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>ADDRESS</Text>
+                {user && user.address ? (
+                  <Text style={styles.label}>ADDRESS</Text>
+                ) : null}
+
                 <Item regular style={styles.input}>
                   <Input
-                    placeholderTextColor="gray"
+                    placeholderTextColor="#aaaaaa"
                     placeholder="Address"
-                    defaultValue=""
+                    defaultValue={user ? user.address : ""}
                     editable={false}
                   />
                 </Item>
@@ -149,22 +163,26 @@ function Profile({ navigation }) {
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>SIN</Text>
+                {user && user.sin ? (
+                  <Text style={styles.label}>SIN</Text>
+                ) : null}
                 <Item regular style={styles.input}>
                   <Input
-                    placeholderTextColor="gray"
+                    placeholderTextColor="#aaaaaa"
                     placeholder="SIN"
-                    defaultValue=""
+                    defaultValue={user ? user.sin : ""}
                     editable={false}
                   />
                 </Item>
               </View>
 
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>DATE OF BIRTH</Text>
+                {user && user.sin ? (
+                  <Text style={styles.label}>DATE OF BIRTH</Text>
+                ) : null}
                 <Item regular style={styles.input}>
                   <Input
-                    placeholderTextColor="gray"
+                    placeholderTextColor="#aaaaaa"
                     placeholder="Date of Birth"
                     defaultValue=""
                     editable={false}
@@ -175,13 +193,17 @@ function Profile({ navigation }) {
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>NOTE</Text>
+                <Text style={styles.label}>
+                  {user && user.role && user.role.description ? "NOTE" : ""}
+                </Text>
                 <Item regular style={[styles.input, { height: 110 }]}>
                   <ScrollView style={{ maxHeight: 100 }}>
                     <Input
-                      placeholderTextColor="gray"
+                      placeholderTextColor="#aaaaaa"
                       placeholder="Note"
-                      defaultValue=""
+                      defaultValue={
+                        user && user.role ? user.role.description : ""
+                      }
                       editable={false}
                       multiline
                       numberOfLines={3}
