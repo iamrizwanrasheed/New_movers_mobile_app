@@ -69,8 +69,8 @@ export const statementAction = navigate => async dispatch => {
   AsyncStorage.getItem("access_token", (err, token) => {
     AsyncStorage.getItem("company", (err, company) => {
       AsyncStorage.getItem("user_id", (err, userId) => {
-        console.warn(`pre ${getPreDate()}`);
-        console.warn(`today ${getCurrentDate()}`);
+        // console.warn(`pre ${getPreDate()}`);
+        // console.warn(`today ${getCurrentDate()}`);
         getStatement(token, company, userId, getPreDate(), getCurrentDate())
           .then(response => {
             if (response.status === "ok") {
