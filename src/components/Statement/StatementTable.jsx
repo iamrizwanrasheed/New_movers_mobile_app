@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from "react";
+/* eslint-disable no-unused-expressions */
+/* eslint-disable camelcase */
+import React, { useState } from "react";
 import { Text, View } from "native-base";
-import * as Font from "expo-font";
+// import * as Font from "expo-font";
 import {
   FlatList,
   AsyncStorage,
   ActivityIndicator,
   RefreshControl
+  // Platform
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons"; // AntDesign is comment
 // import DatePicker from "react-native-datepicker";
@@ -38,8 +41,8 @@ pre.setDate(pre.getDate() - 30);
 // console.warn(`pre ${pre}`);
 // console.warn(`today ${today}`);
 // ///////////////
-let dd2 = pre.getDate();
-let mm2 = pre.getMonth() + 1; // January is 0!
+const dd2 = pre.getDate();
+const mm2 = pre.getMonth() + 1; // January is 0!
 
 const yyyy2 = pre.getFullYear();
 // if (dd2 < 10) {
@@ -52,8 +55,8 @@ const yyyy2 = pre.getFullYear();
 // pre = `${dd2} ${monthNames[Number(mm2 - 1)]} ${yyyy2}`;
 pre = new Date(yyyy2, mm2, dd2);
 // ///////////////
-let dd = today.getDate();
-let mm = today.getMonth() + 1; // January is 0!
+const dd = today.getDate();
+const mm = today.getMonth() + 1; // January is 0!
 
 const yyyy = today.getFullYear();
 // if (dd < 10) {
@@ -70,102 +73,74 @@ const StatementTable = props => {
   const [showDateTo, setShowDateTo] = useState(false);
   const [showDateFrom, setShowDateFrom] = useState(false);
 
-  const [fontLoaded, setFontLoaded] = useState(false);
+  // const [fontLoaded, setFontLoaded] = useState(false);
   const [dateFrom, setDateFrom] = useState(pre);
   const [dateTo, setDateTo] = useState(today);
   const [stateData, setStateData] = useState([]);
   const [stateLoading, setStateLoading] = useState(false);
-  // constructor(props) {
-  //   super(props);
-  //   this.state = {
-  // fontLoaded: false,
-  // dateFrom: pre,
-  // dateTo: today,
-  // data: [],
-  // loading: false
-  //   };
-  // }
-
-  async function loadFont() {
-    await Font.loadAsync({
-      "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
-      "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
-    });
-    setFontLoaded(true);
-  }
-  useEffect(() => {
-    loadFont();
-  }, []);
-
-  // async UNSAFE_componentWillMount() {
-  //   await Font.loadAsync({
-  //     "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
-  //     "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
-  //   });
-  //   this.setState({ fontLoaded: true });
-  // }
-
-  // renderItem(item) {
-  //   // eslint-disable-next-line prettier/prettier
-  //   return (
-  //     <DataContainerComponent item={item} />
-  //   );
-  // }
 
   function renderItem(item) {
     return <DataContainerComponent item={item} />;
   }
 
-  function sendDataFun(startDate, endDate) {
+  async function sendDataFun(startDate, endDate) {
     setStateLoading(true);
-    AsyncStorage.getItem("access_token", (err, token) => {
-      AsyncStorage.getItem("company", (err, company) => {
-        AsyncStorage.getItem("user_id", (err, user_id) => {
-          getStatement(token, company, user_id, startDate, endDate)
-            .then(response => {
-              if (response.status === "ok") {
-                setStateData(response.data);
-                setStateLoading(false);
-              } else {
-                setStateLoading(false);
-              }
-            })
-            .catch(err => {
-              setStateLoading(false);
-            });
-        });
-      });
-    });
+    try {
+      const token = await AsyncStorage.getItem("access_token");
+      const company = await AsyncStorage.getItem("company");
+      const user_id = await AsyncStorage.getItem("user_id");
+
+      const response = await getStatement(
+        token,
+        company,
+        user_id,
+        startDate,
+        endDate
+      );
+
+      if (response.status === "ok") {
+        setStateData(response.data);
+        setStateLoading(false);
+      } else {
+        setStateLoading(false);
+      }
+    } catch (err) {
+      setStateLoading(false);
+    }
   }
 
   function getDateFormat(date) {
-    let dd = date.getDate();
-    let mm = date.getMonth();
-    const yyyy = date.getFullYear();
-    if (dd < 10) {
-      dd = `0${dd}`;
+    let ddDateFormat = date.getDate();
+    const mmDateFormat = date.getMonth();
+    const yyyyDateFormat = date.getFullYear();
+    if (ddDateFormat < 10) {
+      ddDateFormat = `0${ddDateFormat}`;
     }
     // const date_temp = date.split(" ");
-    let [index] = monthNames.filter((x, index) => index === mm);
+    const [index] = monthNames.filter(
+      (x, indexMonth) => indexMonth === mmDateFormat
+    );
 
     // index += 1;
-    const comb_date = `${dd}/${index}/${yyyy}`;
+    const comb_date = `${ddDateFormat}/${index}/${yyyyDateFormat}`;
     return comb_date;
   }
 
   function convertDateToShow(date) {
-    let dd = date.getDate();
-    let mm = date.getMonth();
+    let ddConvertDate = date.getDate();
+    const mmConvertDate = date.getMonth();
 
-    const yyyy = date.getFullYear();
-    if (dd < 10) {
-      dd = `0${dd}`;
+    const yyyyConvertDate = date.getFullYear();
+    if (ddConvertDate < 10) {
+      ddConvertDate = `0${ddConvertDate}`;
     }
     // if (mm < 10) {
     //   mm = `0${mm}`;
     // }
 
-    return `${dd} ${monthNames[Number(mm)]} ${yyyy}`;
+    return `${ddConvertDate} ${
+      monthNames[Number(mmConvertDate)]
+    } ${yyyyConvertDate}`;
   }
 
   function datePikerFun(text) {
@@ -218,7 +193,7 @@ const StatementTable = props => {
   }
 
   function onRefreshLocal() {
-    setFontLoaded(false);
+    // setFontLoaded(false);
     setDateFrom(pre);
     setDateTo(today);
     setStateData([]);
@@ -227,9 +202,9 @@ const StatementTable = props => {
     props.onRefresh();
   }
 
-  function renderSeparator() {
-    <View style={{ height: 1, width: "100%", backgroundColor: "red" }} />;
-  }
+  // function renderSeparator() {
+  //   <View style={{ height: 1, width: "100%", backgroundColor: "red" }} />;
+  // }
 
   // render() {
   const { data, loading } = props;

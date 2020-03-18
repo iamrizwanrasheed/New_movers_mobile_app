@@ -209,6 +209,7 @@ const TabNavigator = createBottomTabNavigator(
     // MoveDetail: { screen: MoveDetailContainer }
   },
   {
+    initialRouteName: "Profile",
     headerVisible: false,
     tabBarOptions: {
       activeTintColor: "#4285f4",
