@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     height: 55,
     backgroundColor: "#fff",
     borderColor: "#ccc",
-    color: "gray",
+    color: "#aaa",
     borderRadius: 5,
     overflow: "hidden",
     paddingLeft: 5

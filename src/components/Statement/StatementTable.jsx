@@ -1,13 +1,14 @@
 /* eslint-disable no-unused-expressions */
 /* eslint-disable camelcase */
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Text, View } from "native-base";
-import * as Font from "expo-font";
+// import * as Font from "expo-font";
 import {
   FlatList,
   AsyncStorage,
   ActivityIndicator,
   RefreshControl
+  // Platform
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons"; // AntDesign is comment
 // import DatePicker from "react-native-datepicker";
@@ -77,42 +78,17 @@ const StatementTable = props => {
   const [dateTo, setDateTo] = useState(today);
   const [stateData, setStateData] = useState([]);
   const [stateLoading, setStateLoading] = useState(false);
-  // constructor(props) {
-  //   super(props);
-  //   this.state = {
-  // fontLoaded: false,
-  // dateFrom: pre,
-  // dateTo: today,
-  // data: [],
-  // loading: false
-  //   };
-  // }
 
-  async function loadFont() {
-    await Font.loadAsync({
-      "roboto-regular": RobotoRegular,
-      "roboto-bold": RobotoBold
-    });
-    // setFontLoaded(true);
-  }
-  useEffect(() => {
-    loadFont();
-  }, []);
-
-  // async UNSAFE_componentWillMount() {
+  // async function loadFont() {
   //   await Font.loadAsync({
-  //     "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
-  //     "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
+  //     "roboto-regular": RobotoRegular,
+  //     "roboto-bold": RobotoBold
   //   });
-  //   this.setState({ fontLoaded: true });
+  //   // setFontLoaded(true);
   // }
-
-  // renderItem(item) {
-  //   // eslint-disable-next-line prettier/prettier
-  //   return (
-  //     <DataContainerComponent item={item} />
-  //   );
-  // }
+  // useEffect(() => {
+  //   loadFont();
+  // }, []);
 
   function renderItem(item) {
     return <DataContainerComponent item={item} />;
@@ -124,6 +100,7 @@ const StatementTable = props => {
       const token = await AsyncStorage.getItem("access_token");
       const company = await AsyncStorage.getItem("company");
       const user_id = await AsyncStorage.getItem("user_id");
+
       const response = await getStatement(
         token,
         company,
@@ -157,6 +134,7 @@ const StatementTable = props => {
 
     // index += 1;
     const comb_date = `${ddInDateFormat}/${index}/${yyyyInDateFormat}`;
+
     return comb_date;
   }
 

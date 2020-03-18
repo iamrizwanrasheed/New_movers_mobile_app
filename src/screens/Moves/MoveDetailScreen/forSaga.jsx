@@ -37,7 +37,7 @@ import {
   // tConv24,
   showAlert,
   // singleAlert,
-  getFormattedDate,
+  // getFormattedDate,
   round
 } from "../../../utils/helperFunction";
 // import { calculateTaxes } from "../../../utils/screens/Moves/MoveDetailHelper";

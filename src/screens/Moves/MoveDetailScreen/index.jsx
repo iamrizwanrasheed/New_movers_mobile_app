@@ -2,6 +2,7 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
+import * as Font from "expo-font";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 
@@ -64,6 +65,9 @@ import styles from "./stylesNative";
 import RenderBadge from "./Badge";
 import RenderCompleteMoveModal from "./CompleteMoveModal";
 
+const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
+const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
+
 // class MoveDetailScreen extends React.Component {
 function MoveDetailScreen(props) {
   // console.log(props.move.data);
@@ -91,6 +95,15 @@ function MoveDetailScreen(props) {
   const [stateActionIcon, setStateActionIcon] = useState("");
   const [stateActionName, setStateActionName] = useState("");
 
+  async function loadFont() {
+    await Font.loadAsync({
+      "roboto-regular": robotoRegular,
+      "roboto-bold": robotoBold
+    });
+    // Set fontLoaded to true when Fonts is loaded
+    // setFontLoaded(true);
+  }
+
   // constructor(props) {
   //   super(props);
   //   this.state = {
@@ -114,6 +127,8 @@ function MoveDetailScreen(props) {
     props.navigation.setParams({
       getMoveDetails: props.getMoveDetails
     });
+
+    loadFont();
 
     props.getMoveDetails(moveRecordId);
   }, []);

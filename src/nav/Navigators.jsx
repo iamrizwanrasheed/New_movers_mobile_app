@@ -99,11 +99,17 @@ const MovesStack = createMaterialTopTabNavigator(
       inactiveTintColor: "#aaa",
       labelStyle: {
         fontSize: 12,
+<<<<<<< HEAD
         // color: '#888',
         fontWeight: "bold"
       },
       style: {
         // backgroundColor: "#4285f4"
+=======
+        fontWeight: "bold"
+      },
+      style: {
+>>>>>>> development
         backgroundColor: "#eee",
         borderBottomColor: "#ccc",
         borderBottomWidth: 1
@@ -212,6 +218,7 @@ const TabNavigator = createBottomTabNavigator(
     // MoveDetail: { screen: MoveDetailContainer }
   },
   {
+    initialRouteName: "Profile",
     headerVisible: false,
     tabBarOptions: {
       activeTintColor: "#4285f4",
