@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import * as Font from "expo-font";
 import { Text, View } from "native-base";
 

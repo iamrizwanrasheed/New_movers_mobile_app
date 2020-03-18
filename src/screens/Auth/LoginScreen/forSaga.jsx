@@ -46,7 +46,10 @@ function LoginScreen({
   }
 
   useEffect(() => {
+    let unmounted = true;
     getCredentials();
+
+    return () => (unmounted = true);
   }, []);
 
   async function signInApp() {
