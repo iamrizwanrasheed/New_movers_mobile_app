@@ -3,6 +3,7 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { View, Button } from "native-base";
+import { Ionicons } from "@expo/vector-icons";
 
 import DateTimePicker from "react-native-modal-datetime-picker";
 

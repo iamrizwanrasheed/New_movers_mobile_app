@@ -15,7 +15,7 @@ const DarkLogo = require("../../images/logo_dark.png");
 
 const routes = [
   {
-    route: "Home",
+    route: "Moves",
     title: "Home",
     icon: "md-home",
     iconType: "Ionicons"

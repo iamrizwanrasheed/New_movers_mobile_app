@@ -10,6 +10,7 @@ import {
 } from "../../../utils/helperFunction";
 import { getTotalHours } from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";
+import ButtonTimePickerTest from "../../ButtonTimePicker/test";
 
 import styles from "./stylesNatives";
 
@@ -29,6 +30,7 @@ function MoveCost({
 }) {
   return (
     <View>
+      {/* <ButtonTimePickerTest /> */}
       {/** Header - Move cost and amount */}
       <View style={styles.sectionHeader}>
         <View style={styles.titleAndIcon}>
