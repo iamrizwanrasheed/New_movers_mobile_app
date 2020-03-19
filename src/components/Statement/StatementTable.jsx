@@ -7,8 +7,9 @@ import {
   FlatList,
   AsyncStorage,
   ActivityIndicator,
-  RefreshControl
-  // Platform
+  RefreshControl,
+  DatePickerIOS,
+  Platform
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons"; // AntDesign is comment
 // import DatePicker from "react-native-datepicker";
@@ -144,6 +145,22 @@ const StatementTable = props => {
   }
 
   function datePikerFun(text) {
+    if (Platform === "ios") {
+      return (
+        <DatePickerIOS
+          style={{ width: 136 }}
+          date={text === "from" ? dateFrom : dateTo}
+          onDateChange={date => {
+            setShowDateFrom(false);
+            setShowDateTo(false);
+            text === "from"
+              ? sendDataFun(getDateFormat(date), getDateFormat(dateTo))
+              : sendDataFun(getDateFormat(dateFrom), getDateFormat(date));
+            text === "from" ? setDateFrom(date) : setDateTo(date);
+          }}
+        />
+      );
+    }
     return (
       <DatePicker
         style={{ width: 136 }}
