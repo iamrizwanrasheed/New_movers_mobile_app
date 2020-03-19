@@ -64,36 +64,38 @@ const getCurrentDate = () => {
   return `${yyyy}/${mm}/${dd}`;
 };
 
-export const statementAction = navigate => async dispatch => {
+export const statementAction = () => async dispatch => {
   dispatch(getData("STATEMENT"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      AsyncStorage.getItem("user_id", (err, userId) => {
-        // console.warn(`pre ${getPreDate()}`);
-        // console.warn(`today ${getCurrentDate()}`);
-        getStatement(token, company, userId, getPreDate(), getCurrentDate())
-          .then(response => {
-            if (response.status === "ok") {
-              // todo uncomment after debug
-              // todo parse and add to state
-              // const firstTodayIndex = response.data.findIndex(
-              //     getFirstTodayIndex,
-              // );
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const userId = await AsyncStorage.getItem("user_id");
 
-              // console.warn("-----------------------", response)
-              dispatch(getDataSuccess("STATEMENT", response.data, []));
-            } else {
-              dispatch(getDataError("STATEMENT", response.error));
-              // todo uncomment after debug
-              // AsyncStorage.removeItem('access_token', (err, token) => {
-              //     navigate('Login');
-              // });
-            }
-          })
-          .catch(err => {
-            dispatch(getDataFailure("STATEMENT"));
-          });
-      });
-    });
-  });
+    const response = getStatement(
+      token,
+      company,
+      userId,
+      getPreDate(),
+      getCurrentDate()
+    );
+
+    if (response.status === "ok") {
+      // todo uncomment after debug
+      // todo parse and add to state
+      // const firstTodayIndex = response.data.findIndex(
+      //     getFirstTodayIndex,
+      // );
+
+      // console.warn("-----------------------", response)
+      dispatch(getDataSuccess("STATEMENT", response.data, []));
+    } else {
+      dispatch(getDataError("STATEMENT", response.error));
+      // todo uncomment after debug
+      // AsyncStorage.removeItem('access_token', (err, token) => {
+      //     navigate('Login');
+      // });
+    }
+  } catch (err) {
+    dispatch(getDataFailure("STATEMENT"));
+  }
 };

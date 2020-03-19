@@ -118,12 +118,16 @@ const StatementTable = props => {
       ddDateFormat = `0${ddDateFormat}`;
     }
     // const date_temp = date.split(" ");
-    const [index] = monthNames.filter(
-      (x, indexMonth) => indexMonth === mmDateFormat
-    );
+    let index = 0;
+    monthNames.forEach((x, indexMonth) => {
+      if (indexMonth === mmDateFormat) {
+        index = indexMonth + 1;
+      }
+    });
 
-    // index += 1;
-    const comb_date = `${ddDateFormat}/${index}/${yyyyDateFormat}`;
+    const comb_date = `${yyyyDateFormat}/${
+      index < 10 ? `0${index}` : index
+    }/${ddDateFormat}`;
     return comb_date;
   }
 
@@ -158,6 +162,7 @@ const StatementTable = props => {
               : sendDataFun(getDateFormat(dateFrom), getDateFormat(date));
             text === "from" ? setDateFrom(date) : setDateTo(date);
           }}
+          minimumDate={new Date(2016, 4, 0)}
         />
       );
     }
