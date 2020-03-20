@@ -239,7 +239,6 @@ export const getStatement = async (
   startDate,
   endDate
 ) => {
-  console.log(startDate, endDate);
   if (company === "oomovers") {
     return fetch(
       `${API_GLOBAL_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,

@@ -1,9 +1,13 @@
+/* eslint-disable no-plusplus */
+/* eslint-disable radix */
 /* eslint-disable camelcase */
-import React, { useState } from "react";
-import { Modal, TouchableHighlight, View, Text, Platform } from "react-native";
+import React, { useEffect, useState } from "react";
+import { Modal, View, Text, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import {
+  ContentPMAM,
   ContentModal,
+  ChildModalNumber,
   ChildModal,
   ContentButton,
   ContentHour,
@@ -13,13 +17,51 @@ import {
   TextCancel,
   ButtonOk,
   TextOk,
-  ContentButtonsOptions
+  ContentButtonsOptions,
+  TextPicker,
+  ContentButtonPicker,
+  ContentNumbers
 } from "./styles";
 
-export default function ButtonTimePickerTest() {
+export default function ButtonTimePickerTest({
+  isEditable,
+  value,
+  is24Hour,
+  title,
+  type,
+  handleActionButton
+}) {
   const [state_modal, set_state_modal] = useState(false);
   const [hour, set_hour] = useState(0);
   const [minutes, set_minutes] = useState(0);
+  const [hour_type, set_hour_type] = useState("AM");
+  const [hours_options, set_hours_options] = useState(false);
+  const [type_hour_selection, set_type_hour_selection] = useState("hour");
+  const [number_options, set_number_options] = useState([]);
+
+  // const [state_isEditable, set_state_isEditable] = useState(isEditable);
+  // const [state_timePickerVisible, set_state_timePickerVisible] = useState(
+  //   false
+  // );
+  // const [state_timePickerValue, set_state_timePickerValue] = useState(value);
+  // const [state_is24Hour, set_state_is24Hour] = useState(is24Hour);
+  // const [state_title, set_state_title] = useState(title);
+  // const [state_type, set_state_type] = useState(type);
+
+  useEffect(() => {
+    if (value.indexOf(":") !== -1) {
+      const [hour_sub, minutes_sub] = value.split(":");
+      set_hour(parseInt(hour_sub));
+
+      if (minutes_sub.length > 2) {
+        const [new_minutes_fix, new_type_hour] = minutes_sub.split(" ");
+        set_minutes(parseInt(new_minutes_fix));
+        set_hour_type(new_type_hour);
+      } else {
+        set_minutes(parseInt(minutes_sub));
+      }
+    }
+  }, [value]);
 
   function changeHour(option) {
     if (option === "sum") {
@@ -51,118 +93,210 @@ export default function ButtonTimePickerTest() {
 
   function Accept() {
     set_state_modal(false);
+
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, "0");
+    const mm = String(today.getMonth() + 1).padStart(2, "0"); // January is 0!
+    const yyyy = today.getFullYear();
+
+    const hourFix = hour < 10 ? `0${hour}` : hour;
+    const minuteFix = minutes < 10 ? `0${minutes}` : minutes;
+
+    const date = `${yyyy}-${mm}-${dd}T${hourFix}:${minuteFix}:00.000Z`;
+
+    handleActionButton(type, date);
   }
 
   function Cancel() {
     set_state_modal(false);
   }
 
+  function openModal() {
+    if (isEditable) {
+      set_state_modal(true);
+    }
+  }
+
+  function changeHourType() {
+    if (hour_type === "AM") {
+      set_hour_type("PM");
+    } else {
+      set_hour_type("AM");
+    }
+  }
+
+  function openOptionsHour(options) {
+    set_hours_options(!hours_options);
+
+    const array_numbers = [];
+    if (options === "hour") {
+      for (let i = 0; i < 24; i++) {
+        if (i < 10) {
+          array_numbers.push(`0${i}`);
+        } else {
+          array_numbers.push(`${i}`);
+        }
+      }
+    } else {
+      let i = 0;
+      array_numbers.push(`00`);
+      while (i < 55) {
+        i += 5;
+        if (i < 10) {
+          array_numbers.push(`0${i}`);
+        } else {
+          array_numbers.push(`${i}`);
+        }
+      }
+    }
+    set_number_options(array_numbers);
+    set_type_hour_selection(options);
+  }
+
+  function selectNumberOptions(selected_number) {
+    if (type_hour_selection === "hour") {
+      set_hour(parseInt(selected_number));
+    } else {
+      set_minutes(parseInt(selected_number));
+    }
+    set_hours_options(!hours_options);
+  }
+
   return (
     <View>
-      <TouchableHighlight onPress={() => set_state_modal(true)}>
-        <Text>Open modal</Text>
-      </TouchableHighlight>
+      <ContentButtonPicker onPress={openModal}>
+        <TextPicker style={{ fontSize: 16, marginLeft: 5 }}>
+          {value || title}
+        </TextPicker>
+      </ContentButtonPicker>
 
       <Modal animationType="fade" transparent visible={state_modal}>
         <ContentModal>
-          <ChildModal>
-            <ContentHour>
-              <View>
-                <ContentButton
-                  activeOpacity={0.5}
-                  underlayColor="#c2c2c2"
-                  onPress={() => changeHour("sum")}
+          {hours_options ? (
+            <ChildModalNumber>
+              {number_options.map(item => (
+                <ContentNumbers
+                  key={item}
+                  onPress={() => selectNumberOptions(item)}
                 >
-                  <Ionicons name="ios-arrow-up" size={30} color="gray" />
-                </ContentButton>
+                  <TextPicker>{item}</TextPicker>
+                </ContentNumbers>
+              ))}
+            </ChildModalNumber>
+          ) : (
+            <ChildModal>
+              <ContentHour>
+                <View>
+                  <ContentButton
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => changeHour("sum")}
+                  >
+                    <Ionicons name="ios-arrow-up" size={30} color="gray" />
+                  </ContentButton>
 
-                <ContentTextNumber
-                  activeOpacity={0.5}
-                  underlayColor="#c2c2c2"
-                  onPress={() => console.log("op")}
+                  <ContentTextNumber
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => openOptionsHour("hour")}
+                  >
+                    <TextNumber>{hour < 10 ? `0${hour}` : hour}</TextNumber>
+                  </ContentTextNumber>
+
+                  <ContentButton
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => changeHour("subtraction")}
+                  >
+                    <Ionicons name="ios-arrow-down" size={30} color="gray" />
+                  </ContentButton>
+                </View>
+
+                <View
+                  style={{ width: !is24Hour ? 50 : 100, alignItems: "center" }}
                 >
-                  <TextNumber>{hour < 10 ? `0${hour}` : hour}</TextNumber>
-                </ContentTextNumber>
+                  <Text style={{ fontSize: 20 }}>:</Text>
+                </View>
 
-                <ContentButton
-                  activeOpacity={0.5}
-                  underlayColor="#c2c2c2"
-                  onPress={() => changeHour("subtraction")}
-                >
-                  <Ionicons name="ios-arrow-down" size={30} color="gray" />
-                </ContentButton>
-              </View>
+                <View>
+                  <ContentButton
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => changeMinutes("sum")}
+                  >
+                    <Ionicons name="ios-arrow-up" size={30} color="gray" />
+                  </ContentButton>
 
-              <View style={{ width: 100, alignItems: "center" }}>
-                <Text style={{ fontSize: 20 }}>:</Text>
-              </View>
+                  <ContentTextNumber
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => openOptionsHour("minutes")}
+                  >
+                    <TextNumber>
+                      {minutes < 10 ? `0${minutes}` : minutes}
+                    </TextNumber>
+                  </ContentTextNumber>
 
-              <View>
-                <ContentButton
-                  activeOpacity={0.5}
-                  underlayColor="#c2c2c2"
-                  onPress={() => changeMinutes("sum")}
-                >
-                  <Ionicons name="ios-arrow-up" size={30} color="gray" />
-                </ContentButton>
+                  <ContentButton
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => changeMinutes("subtraction")}
+                  >
+                    <Ionicons name="ios-arrow-down" size={30} color="gray" />
+                  </ContentButton>
+                </View>
 
-                <ContentTextNumber
-                  activeOpacity={0.5}
-                  underlayColor="#c2c2c2"
-                  onPress={() => console.log("op")}
-                >
-                  <TextNumber>
-                    {minutes < 10 ? `0${minutes}` : minutes}
-                  </TextNumber>
-                </ContentTextNumber>
-
-                <ContentButton
-                  activeOpacity={0.5}
-                  underlayColor="#c2c2c2"
-                  onPress={() => changeMinutes("subtraction")}
-                >
-                  <Ionicons name="ios-arrow-down" size={30} color="gray" />
-                </ContentButton>
-              </View>
-            </ContentHour>
-            <ContentButtonsOptions>
-              <ButtonCancel
-                style={
-                  Platform.OS === "ios"
-                    ? {
-                        shadowOpacity: 0.3,
-                        shadowRadius: 3,
-                        shadowOffset: {
-                          height: 0,
-                          width: 0
+                {!is24Hour ? (
+                  <View>
+                    <ContentPMAM
+                      activeOpacity={0.5}
+                      underlayColor="#c2c2c2"
+                      onPress={changeHourType}
+                    >
+                      <TextOk>{hour_type}</TextOk>
+                    </ContentPMAM>
+                  </View>
+                ) : null}
+              </ContentHour>
+              <ContentButtonsOptions>
+                <ButtonCancel
+                  style={
+                    Platform.OS === "ios"
+                      ? {
+                          shadowOpacity: 0.3,
+                          shadowRadius: 3,
+                          shadowOffset: {
+                            height: 0,
+                            width: 0
+                          }
                         }
-                      }
-                    : { elevation: 5 }
-                }
-                onPress={() => Cancel()}
-              >
-                <TextCancel>Cancel</TextCancel>
-              </ButtonCancel>
+                      : { elevation: 5 }
+                  }
+                  onPress={() => Cancel()}
+                >
+                  <TextCancel>Cancel</TextCancel>
+                </ButtonCancel>
 
-              <ButtonOk
-                style={
-                  Platform.OS === "ios"
-                    ? {
-                        shadowOpacity: 0.3,
-                        shadowRadius: 3,
-                        shadowOffset: {
-                          height: 0,
-                          width: 0
+                <ButtonOk
+                  style={
+                    Platform.OS === "ios"
+                      ? {
+                          shadowOpacity: 0.3,
+                          shadowRadius: 3,
+                          shadowOffset: {
+                            height: 0,
+                            width: 0
+                          }
                         }
-                      }
-                    : { elevation: 5 }
-                }
-                onPress={() => Accept()}
-              >
-                <TextOk>Accept</TextOk>
-              </ButtonOk>
-            </ContentButtonsOptions>
-          </ChildModal>
+                      : { elevation: 5 }
+                  }
+                  onPress={() => Accept()}
+                >
+                  <TextOk>Accept</TextOk>
+                </ButtonOk>
+              </ContentButtonsOptions>
+            </ChildModal>
+          )}
         </ContentModal>
       </Modal>
     </View>

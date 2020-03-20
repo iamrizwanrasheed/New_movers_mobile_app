@@ -8,7 +8,7 @@ import { Ionicons } from "@expo/vector-icons";
 import DateTimePicker from "react-native-modal-datetime-picker";
 
 import styles from "./stylesNative";
-import { ButtonPickerPlaceHolder } from "./styles";
+import { TextPicker } from "./styles";
 
 function ButtonTimePicker({
   isEditable,
@@ -61,9 +61,9 @@ function ButtonTimePicker({
         bordered
         onPress={state_isEditable ? _showDateTimePicker : null}
       >
-        <ButtonPickerPlaceHolder style={{ fontSize: 16, marginLeft: 5 }}>
+        <TextPicker style={{ fontSize: 16, marginLeft: 5 }}>
           {state_timePickerValue || state_title}
-        </ButtonPickerPlaceHolder>
+        </TextPicker>
       </Button>
       <DateTimePicker
         mode="time"
