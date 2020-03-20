@@ -10,9 +10,8 @@ import {
 } from "react-native";
 import { Content, Form, Item, Input, Button, Text } from "native-base";
 
-import { Creators as loginActions } from "../../../store/ducks/login";
-
 import styles from "./stylesNative";
+import { Creators as loginActions } from "../../../store/ducks/login";
 
 const LogoImage = require("../../../images/logo.png");
 

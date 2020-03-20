@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Text, Icon, View, Button } from "native-base";
 
-import { Image, Dimensions } from "react-native";
+import { Image, Dimensions, Platform } from "react-native";
 
 const app = require("../../../../app.json");
 const IconImage = require("../../../images/logo.png");
@@ -12,7 +12,9 @@ function MovesHeaderTitle() {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_logo, set_margin_for_logo] = useState(
-    parseInt(screenWidth) * 0.17
+    Platform.OS === "ios"
+      ? parseInt(screenWidth) * 0.01
+      : parseInt(screenWidth) * 0.17
   );
 
   Dimensions.addEventListener("change", dimensions => {
@@ -24,7 +26,8 @@ function MovesHeaderTitle() {
       if (screenWidthDimensions > screenHeightDimensions) {
         set_margin_for_logo(screenWidthDimensions * 0.25);
       } else {
-        set_margin_for_logo(screenWidthDimensions * 0.17);
+        const marginMul = Platform.OS === "ios" ? 0.01 : 0.17;
+        set_margin_for_logo(screenWidthDimensions * marginMul);
       }
     }
   });

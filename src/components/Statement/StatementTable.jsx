@@ -7,8 +7,9 @@ import {
   FlatList,
   AsyncStorage,
   ActivityIndicator,
-  RefreshControl
-  // Platform
+  RefreshControl,
+  DatePickerIOS,
+  Platform
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons"; // AntDesign is comment
 // import DatePicker from "react-native-datepicker";
@@ -121,19 +122,25 @@ const StatementTable = props => {
   }
 
   function getDateFormat(date) {
-    let ddInDateFormat = date.getDate();
-    const mmInDateFormat = date.getMonth();
-    const yyyyInDateFormat = date.getFullYear();
-    if (ddInDateFormat < 10) {
-      ddInDateFormat = `0${ddInDateFormat}`;
+    let ddDateFormat = date.getDate();
+    const mmDateFormat = date.getMonth();
+    const yyyyDateFormat = date.getFullYear();
+
+    if (ddDateFormat < 10) {
+      ddDateFormat = `0${ddDateFormat}`;
     }
     // const date_temp = date.split(" ");
-    const [index] = monthNames.filter(
-      (x, indexMonth) => indexMonth === mmInDateFormat
-    );
 
-    // index += 1;
-    const comb_date = `${ddInDateFormat}/${index}/${yyyyInDateFormat}`;
+    let index = 0;
+    monthNames.forEach((x, indexMonth) => {
+      if (indexMonth === mmDateFormat) {
+        index = indexMonth + 1;
+      }
+    });
+
+    const comb_date = `${yyyyDateFormat}/${
+      index < 10 ? `0${index}` : index
+    }/${ddDateFormat}`;
 
     return comb_date;
   }
@@ -156,6 +163,23 @@ const StatementTable = props => {
   }
 
   function datePikerFun(text) {
+    if (Platform === "ios") {
+      return (
+        <DatePickerIOS
+          style={{ width: 136 }}
+          date={text === "from" ? dateFrom : dateTo}
+          onDateChange={date => {
+            setShowDateFrom(false);
+            setShowDateTo(false);
+            text === "from"
+              ? sendDataFun(getDateFormat(date), getDateFormat(dateTo))
+              : sendDataFun(getDateFormat(dateFrom), getDateFormat(date));
+            text === "from" ? setDateFrom(date) : setDateTo(date);
+          }}
+          minimumDate={new Date(2016, 4, 0)}
+        />
+      );
+    }
     return (
       <DatePicker
         style={{ width: 136 }}

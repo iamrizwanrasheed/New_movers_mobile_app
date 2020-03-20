@@ -275,7 +275,7 @@ export const getStatement = async (
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(
-        `${customUrl}fill_table_statements_report.json/?report_calendar_start=2001/08/19&report_calendar_end=2019/09/18&user_id=${userId}`,
+        `${customUrl}fill_table_statements_report.json/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,
         {
           method: "GET",
           headers: getHeaders(token, other_company_key)
