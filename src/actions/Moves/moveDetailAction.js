@@ -3057,6 +3057,7 @@ export const setCostHourlyTravelAction = (
           value: timeDiff
         }
       ];
+
       updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
         .then(response => {
           if (response.status === "ok") {

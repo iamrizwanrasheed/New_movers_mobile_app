@@ -110,15 +110,14 @@ export default function ButtonTimePickerTest({
     const mm = String(today.getMonth() + 1).padStart(2, "0"); // January is 0!
     const yyyy = today.getFullYear();
 
-    let hourFix = hour + 3;
-    if (type === "start" || (type === "stop" && hour_type === "PM")) {
-      hourFix = hourFix + 12;
-    }
-    hourFix = hourFix < 10 ? `0${hourFix}` : hourFix;
+    const hourFix = hour < 10 ? `0${hour}` : hour;
+
     const minuteFix = minutes < 10 ? `0${minutes}` : minutes;
 
     const date = new Date(
-      `${yyyy}-${mm}-${dd}T${hourFix}:${minuteFix}:00.000Z`
+      type === "start" || type === "stop"
+        ? `${yyyy}/${mm}/${dd} ${hourFix}:${minuteFix} ${hour_type}`
+        : `${yyyy}/${mm}/${dd} ${hourFix}:${minuteFix}`
     );
 
     handleActionButton(type, date);
@@ -184,7 +183,11 @@ export default function ButtonTimePickerTest({
 
   return (
     <View>
-      <ContentButtonPicker onPress={openModal}>
+      <ContentButtonPicker
+        activeOpacity={0.5}
+        underlayColor="#c2c2c2"
+        onPress={openModal}
+      >
         <TextPicker style={{ fontSize: 16, marginLeft: 5 }}>
           {value || title}
         </TextPicker>
