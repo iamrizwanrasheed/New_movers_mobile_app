@@ -10,7 +10,7 @@ import {
 } from "../../../utils/helperFunction";
 import { getTotalHours } from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";
-import ButtonTimePickerTest from "../../ButtonTimePicker/test";
+// import ButtonTimePickerOld from "../../ButtonTimePicker/Oldindex";
 
 import styles from "./stylesNatives";
 
@@ -140,7 +140,7 @@ function MoveCost({
             value={money.move_cost.travel}
             handleActionButton={handleActionButton}
           /> */}
-          <ButtonTimePickerTest
+          <ButtonTimePicker
             title="Travel"
             type="travel"
             isEditable={
@@ -179,10 +179,7 @@ function MoveCost({
         </View>
 
         <View style={{ flex: 1 }}>
-          <Text style={styles.label}>
-            TOTAL TIME
-            {"         "}
-          </Text>
+          <Text style={styles.label}>TOTAL TIME</Text>
           <Text style={styles.total}>
             {getFormattedHours(
               getTotalHours(

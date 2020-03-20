@@ -1,16 +1,31 @@
-/* eslint-disable no-unused-vars */
-/* eslint-disable no-underscore-dangle */
+/* eslint-disable no-unneeded-ternary */
+/* eslint-disable operator-assignment */
+/* eslint-disable no-plusplus */
+/* eslint-disable radix */
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-import { View, Button } from "native-base";
+import { Modal, View, Text, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import {
+  ContentPMAM,
+  ContentModal,
+  ChildModalNumber,
+  ChildModal,
+  ContentButton,
+  ContentHour,
+  ContentTextNumber,
+  TextNumber,
+  ButtonCancel,
+  TextCancel,
+  ButtonOk,
+  TextOk,
+  ContentButtonsOptions,
+  TextPicker,
+  ContentButtonPicker,
+  ContentNumbers
+} from "./styles";
 
-import DateTimePicker from "react-native-modal-datetime-picker";
-
-import styles from "./stylesNative";
-import { TextPicker } from "./styles";
-
-function ButtonTimePicker({
+export default function ButtonTimePickerTest({
   isEditable,
   value,
   is24Hour,
@@ -18,191 +33,292 @@ function ButtonTimePicker({
   type,
   handleActionButton
 }) {
-  const [state_isEditable, set_state_isEditable] = useState(isEditable);
-  const [state_timePickerVisible, set_state_timePickerVisible] = useState(
-    false
-  );
-  const [state_timePickerValue, set_state_timePickerValue] = useState(value);
-  const [state_is24Hour, set_state_is24Hour] = useState(is24Hour);
-  const [state_title, set_state_title] = useState(title);
-  const [state_type, set_state_type] = useState(type);
-
-  function _showDateTimePicker() {
-    set_state_timePickerVisible(true);
-  }
-
-  function _hideDateTimePicker() {
-    set_state_timePickerVisible(false);
-  }
-
-  function _handleDatePicked(typeParam, date) {
-    handleActionButton(typeParam, date);
-    _hideDateTimePicker();
-  }
+  const [state_modal, set_state_modal] = useState(false);
+  const [hour, set_hour] = useState(0);
+  const [minutes, set_minutes] = useState(0);
+  const [hour_type, set_hour_type] = useState("AM");
+  const [hours_options, set_hours_options] = useState(false);
+  const [type_hour_selection, set_type_hour_selection] = useState("hour");
+  const [number_options, set_number_options] = useState([]);
 
   useEffect(() => {
-    set_state_isEditable(isEditable);
-    set_state_timePickerValue(value);
-  }, [value, isEditable]);
+    if ((type === "start" || type === "stop") && value === "") {
+      const d = new Date();
 
-  const today = new Date();
-  let date;
-  if (state_timePickerValue) {
-    date = `${today.getFullYear()}/${today.getMonth() +
-      1}/${today.getDate()} ${state_timePickerValue}`;
-  } else {
-    date = new Date();
+      let hour_for_state = d.getHours();
+      const AMPM = hour_for_state >= 12 ? "PM" : "AM";
+      hour_for_state = hour_for_state % 12;
+      hour_for_state = hour_for_state ? hour_for_state : 12; // the hour '0' should be '12'
+      set_hour(hour_for_state);
+      set_minutes(d.getMinutes());
+      set_hour_type(AMPM);
+    }
+
+    if (value.indexOf(":") !== -1) {
+      const [hour_sub, minutes_sub] = value.split(":");
+      set_hour(parseInt(hour_sub));
+
+      if (minutes_sub.length > 2) {
+        const [new_minutes_fix, new_type_hour] = minutes_sub.split(" ");
+        set_minutes(parseInt(new_minutes_fix));
+        set_hour_type(new_type_hour);
+      } else {
+        set_minutes(parseInt(minutes_sub));
+      }
+    }
+  }, [value]);
+
+  function changeHour(option) {
+    const result = type === "start" || type === "stop";
+    const limit_up = result ? 11 : 22;
+    const limit_down = result ? 2 : 1;
+
+    if (option === "sum") {
+      if (hour > limit_up) {
+        set_hour(result ? 1 : 0);
+        set_hour_type(hour_type === "AM" ? "PM" : "AM");
+      } else {
+        set_hour(hour + 1);
+      }
+    } else if (hour < limit_down) {
+      set_hour(limit_up + 1);
+      set_hour_type(hour_type === "AM" ? "PM" : "AM");
+    } else {
+      set_hour(hour - 1);
+    }
+  }
+
+  function changeMinutes(option) {
+    if (option === "sum") {
+      if (minutes > 58) {
+        set_minutes(0);
+      } else {
+        set_minutes(minutes + 1);
+      }
+    } else if (minutes < 1) {
+      set_minutes(59);
+    } else {
+      set_minutes(minutes - 1);
+    }
+  }
+
+  function Accept() {
+    set_state_modal(false);
+
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, "0");
+    const mm = String(today.getMonth() + 1).padStart(2, "0"); // January is 0!
+    const yyyy = today.getFullYear();
+
+    let hourFix = hour + 3;
+    if (type === "start" || (type === "stop" && hour_type === "PM")) {
+      hourFix = hourFix + 12;
+    }
+    hourFix = hourFix < 10 ? `0${hourFix}` : hourFix;
+    const minuteFix = minutes < 10 ? `0${minutes}` : minutes;
+
+    const date = new Date(
+      `${yyyy}-${mm}-${dd}T${hourFix}:${minuteFix}:00.000Z`
+    );
+
+    handleActionButton(type, date);
+  }
+
+  function Cancel() {
+    set_state_modal(false);
+  }
+
+  function openModal() {
+    if (isEditable) {
+      set_state_modal(true);
+    }
+  }
+
+  function changeHourType() {
+    if (hour_type === "AM") {
+      set_hour_type("PM");
+    } else {
+      set_hour_type("AM");
+    }
+  }
+
+  function openOptionsHour(options) {
+    set_hours_options(!hours_options);
+
+    const array_numbers = [];
+    if (options === "hour") {
+      const limit = type === "start" || type === "stop" ? 12 : 24;
+      for (let i = 0; i < limit; i++) {
+        if (limit === 12 && i === 0) {
+          array_numbers.push(`${limit}`);
+        } else if (i < 10) {
+          array_numbers.push(`0${i}`);
+        } else {
+          array_numbers.push(`${i}`);
+        }
+      }
+    } else {
+      let i = 0;
+      array_numbers.push(`00`);
+      while (i < 55) {
+        i += 5;
+        if (i < 10) {
+          array_numbers.push(`0${i}`);
+        } else {
+          array_numbers.push(`${i}`);
+        }
+      }
+    }
+    set_number_options(array_numbers);
+    set_type_hour_selection(options);
+  }
+
+  function selectNumberOptions(selected_number) {
+    if (type_hour_selection === "hour") {
+      set_hour(parseInt(selected_number));
+    } else {
+      set_minutes(parseInt(selected_number));
+    }
+    set_hours_options(!hours_options);
   }
 
   return (
     <View>
-      <Button
-        style={styles.buttonPicker}
-        bordered
-        onPress={state_isEditable ? _showDateTimePicker : null}
-      >
+      <ContentButtonPicker onPress={openModal}>
         <TextPicker style={{ fontSize: 16, marginLeft: 5 }}>
-          {state_timePickerValue || state_title}
+          {value || title}
         </TextPicker>
-      </Button>
-      <DateTimePicker
-        mode="time"
-        is24Hour={state_is24Hour}
-        date={
-          state_type !== "break" || state_type !== "travel"
-            ? new Date(date)
-            : new Date("0")
-        }
-        isVisible={state_timePickerVisible}
-        onConfirm={datePick => _handleDatePicked(state_type, datePick)}
-        onCancel={_hideDateTimePicker}
-        datePickerModeAndroid={
-          state_type === "break" ||
-          state_type === "travel" ||
-          state_type === "min_total_time" ||
-          state_type === "estimated_work_time"
-            ? "spinner"
-            : "default"
-        }
-        hideTitleContainerIOS
-      />
+      </ContentButtonPicker>
+
+      <Modal animationType="fade" transparent visible={state_modal}>
+        <ContentModal>
+          {hours_options ? (
+            <ChildModalNumber>
+              {number_options.map(item => (
+                <ContentNumbers
+                  key={item}
+                  onPress={() => selectNumberOptions(item)}
+                >
+                  <TextPicker>{item}</TextPicker>
+                </ContentNumbers>
+              ))}
+            </ChildModalNumber>
+          ) : (
+            <ChildModal>
+              <ContentHour>
+                <View>
+                  <ContentButton
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => changeHour("sum")}
+                  >
+                    <Ionicons name="ios-arrow-up" size={30} color="gray" />
+                  </ContentButton>
+
+                  <ContentTextNumber
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => openOptionsHour("hour")}
+                  >
+                    <TextNumber>{hour < 10 ? `0${hour}` : hour}</TextNumber>
+                  </ContentTextNumber>
+
+                  <ContentButton
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => changeHour("subtraction")}
+                  >
+                    <Ionicons name="ios-arrow-down" size={30} color="gray" />
+                  </ContentButton>
+                </View>
+
+                <View
+                  style={{ width: !is24Hour ? 50 : 100, alignItems: "center" }}
+                >
+                  <Text style={{ fontSize: 20 }}>:</Text>
+                </View>
+
+                <View>
+                  <ContentButton
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => changeMinutes("sum")}
+                  >
+                    <Ionicons name="ios-arrow-up" size={30} color="gray" />
+                  </ContentButton>
+
+                  <ContentTextNumber
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => openOptionsHour("minutes")}
+                  >
+                    <TextNumber>
+                      {minutes < 10 ? `0${minutes}` : minutes}
+                    </TextNumber>
+                  </ContentTextNumber>
+
+                  <ContentButton
+                    activeOpacity={0.5}
+                    underlayColor="#c2c2c2"
+                    onPress={() => changeMinutes("subtraction")}
+                  >
+                    <Ionicons name="ios-arrow-down" size={30} color="gray" />
+                  </ContentButton>
+                </View>
+
+                {!is24Hour ? (
+                  <View>
+                    <ContentPMAM
+                      activeOpacity={0.5}
+                      underlayColor="#c2c2c2"
+                      onPress={changeHourType}
+                    >
+                      <TextOk>{hour_type}</TextOk>
+                    </ContentPMAM>
+                  </View>
+                ) : null}
+              </ContentHour>
+              <ContentButtonsOptions>
+                <ButtonCancel
+                  style={
+                    Platform.OS === "ios"
+                      ? {
+                          shadowOpacity: 0.3,
+                          shadowRadius: 3,
+                          shadowOffset: {
+                            height: 0,
+                            width: 0
+                          }
+                        }
+                      : { elevation: 5 }
+                  }
+                  onPress={() => Cancel()}
+                >
+                  <TextCancel>Cancel</TextCancel>
+                </ButtonCancel>
+
+                <ButtonOk
+                  style={
+                    Platform.OS === "ios"
+                      ? {
+                          shadowOpacity: 0.3,
+                          shadowRadius: 3,
+                          shadowOffset: {
+                            height: 0,
+                            width: 0
+                          }
+                        }
+                      : { elevation: 5 }
+                  }
+                  onPress={() => Accept()}
+                >
+                  <TextOk>Accept</TextOk>
+                </ButtonOk>
+              </ContentButtonsOptions>
+            </ChildModal>
+          )}
+        </ContentModal>
+      </Modal>
     </View>
   );
 }
-// }
-
-export default ButtonTimePicker;
-
-// import React from "react";
-// import { View, Button } from "native-base";
-
-// import DateTimePicker from "react-native-modal-datetime-picker";
-
-// import styles from "./stylesNative";
-// import { ButtonPickerPlaceHolder } from "./styles";
-
-// export default class ButtonTimePicker extends React.Component {
-//   constructor(props) {
-//     super(props);
-//     this.state = {
-//       isEditable: props.isEditable,
-//       timePickerVisible: false,
-//       timePickerValue: props.value,
-//       is24Hour: props.is24Hour,
-//       title: props.title,
-//       type: props.type
-//     };
-//   }
-
-//   _showDateTimePicker = () => {
-//     this.setState({ timePickerVisible: true });
-//   };
-
-//   _hideDateTimePicker = () => this.setState({ timePickerVisible: false });
-
-//   _handleDatePicked = (type, date) => {
-//     const { handleActionButton } = this.props;
-//     handleActionButton(type, date);
-//     this._hideDateTimePicker();
-//   };
-
-//   // this is deprecated, test function
-//   // UNSAFE_componentWillReceiveProps(nextProps) {
-//   //   if (
-//   //     nextProps.value !== this.props.value ||
-//   //     nextProps.isEditable !== this.props.isEditable
-//   //   ) {
-//   //     this.setState({
-//   //       timePickerValue: nextProps.value,
-//   //       isEditable: nextProps.isEditable
-//   //     });
-//   //   }
-//   // }
-
-//   static getDerivedStateFromProps(nextProps, prevState) {
-//     if (
-//       nextProps.value !== prevState.value ||
-//       nextProps.isEditable !== prevState.isEditable
-//     ) {
-//       return {
-//         timePickerValue: nextProps.value,
-//         isEditable: nextProps.isEditable
-//       };
-//     }
-//     return null;
-//   }
-
-//   render() {
-//     const {
-//       type,
-//       isEditable,
-//       timePickerValue,
-//       title,
-//       is24Hour,
-//       timePickerVisible
-//     } = this.state;
-//     const today = new Date();
-//     let date;
-//     if (timePickerValue) {
-//       date = `${today.getFullYear()}/${today.getMonth() +
-//         1}/${today.getDate()} ${timePickerValue}`;
-//     } else {
-//       date = new Date();
-//     }
-
-//     return (
-//       <View>
-//         <Button
-//           style={styles.buttonPicker}
-//           bordered
-//           onPress={isEditable ? this._showDateTimePicker : null}
-//         >
-//           <ButtonPickerPlaceHolder style={{ fontSize: 18, marginLeft: 5 }}>
-//             {timePickerValue || title}
-//           </ButtonPickerPlaceHolder>
-//         </Button>
-//         <DateTimePicker
-//           mode="time"
-//           is24Hour={is24Hour}
-//           date={
-//             type !== "break" || type !== "travel"
-//               ? new Date(date)
-//               : new Date("0")
-//           }
-//           isVisible={timePickerVisible}
-//           onConfirm={this._handleDatePicked.bind(this, type)}
-//           onCancel={this._hideDateTimePicker}
-//           datePickerModeAndroid={
-//             type === "break" ||
-//             type === "travel" ||
-//             type === "min_total_time" ||
-//             type === "estimated_work_time"
-//               ? "spinner"
-//               : "default"
-//           }
-//           hideTitleContainerIOS
-//         />
-//       </View>
-//     );
-//   }
-// }
