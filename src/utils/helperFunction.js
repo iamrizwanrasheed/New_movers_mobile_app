@@ -94,8 +94,8 @@ export const addTimes = (t0, t1) => {
 
 // Return decimal hours to hh:mm format
 export const getFormattedHours = decimalHours => {
-  console.log(decimalHours);
-  // const n = new Date(0, 0);
+  // console.log(decimalHours);
+  const n = new Date(0, 0);
   n.setMinutes(+decimalHours * 60);
   // console.log(n.toTimeString());
   return n.toTimeString().slice(0, 5);
