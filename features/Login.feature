@@ -20,5 +20,5 @@ Feature: Login credentials
     Examples:
       |       email       |     password      |           result            |
       | test@gr.com       |         1245      |    Invalid credentials      |
-      |  app@grr.com      |      password     |    go to new screen         |
+      |  apptest@grr.la   |      password     |    go to new screen         |
       |  empty            |      test         |  Do not leave empty fields  |
