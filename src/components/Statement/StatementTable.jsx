@@ -152,6 +152,7 @@ const StatementTable = props => {
     if (Platform === "ios") {
       return (
         <DatePickerIOS
+          mode="date"
           style={{ width: 136 }}
           date={text === "from" ? dateFrom : dateTo}
           onDateChange={date => {
