@@ -4,13 +4,15 @@
 import React, { useState } from "react";
 // import { Ionicons } from "@expo/vector-icons"; // Ionicons,
 import { Text, View, Button, Icon } from "native-base";
-import { Dimensions } from "react-native";
+import { Dimensions, Platform } from "react-native";
 
 function ProfileHeaderTitle() {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_title, set_margin_for_title] = useState(
-    parseInt(screenWidth) * 0.2
+    Platform.OS === "ios"
+      ? parseInt(screenWidth) * 0.01
+      : parseInt(screenWidth) * 0.2
   );
 
   Dimensions.addEventListener("change", dimensions => {
@@ -21,7 +23,11 @@ function ProfileHeaderTitle() {
       if (screenWidthDimensions > screenHeightDimensions) {
         set_margin_for_title(screenWidthDimensions * 0.25);
       } else {
-        set_margin_for_title(screenWidthDimensions * 0.2);
+        set_margin_for_title(
+          Platform.OS === "ios"
+            ? screenWidthDimensions * 0.01
+            : screenWidthDimensions * 0.2
+        );
       }
     }
   });

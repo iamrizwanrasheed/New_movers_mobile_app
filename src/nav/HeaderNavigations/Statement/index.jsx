@@ -4,7 +4,7 @@
 import React, { useState } from "react";
 import { Body, Button, Text, View, Icon } from "native-base";
 
-import { Dimensions } from "react-native"; // Image,
+import { Dimensions, Platform } from "react-native"; // Image,
 import styles from "./stylesNative";
 
 const app = require("../../../../app.json");
@@ -14,7 +14,9 @@ function StatementHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_title, set_margin_for_title] = useState(
-    parseInt(screenWidth) * 0.17
+    Platform.OS === "ios"
+      ? parseInt(screenWidth) * 0.01
+      : parseInt(screenWidth) * 0.17
   );
 
   Dimensions.addEventListener("change", dimensions => {
@@ -25,7 +27,11 @@ function StatementHeaderTitle({ navigation }) {
       if (screenWidthDimensions > screenHeightDimensions) {
         set_margin_for_title(screenWidthDimensions * 0.25);
       } else {
-        set_margin_for_title(screenWidthDimensions * 0.13);
+        set_margin_for_title(
+          Platform.OS === "ios"
+            ? screenWidthDimensions * 0.01
+            : screenWidthDimensions * 0.13
+        );
       }
     }
   });

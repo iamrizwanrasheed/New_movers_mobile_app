@@ -196,7 +196,7 @@ export default function ButtonTimePickerTest({
       <Modal animationType="fade" transparent visible={state_modal}>
         <ContentModal>
           {hours_options ? (
-            <ChildModalNumber>
+            <ChildModalNumber isIOs={Platform.ios}>
               {number_options.map(item => (
                 <ContentNumbers
                   key={item}

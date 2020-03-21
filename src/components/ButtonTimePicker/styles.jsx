@@ -27,16 +27,11 @@ const ChildModal = styled.View`
 `;
 
 const ChildModalNumber = styled.View`
-  width: 70%;
-  height: 40%;
+  width: ${props => (props.isIOs === "ios" ? "80%" : "70%")};
+  height: ${props => (props.isIOs === "ios" ? "35%" : "40%")};
   /* margin-top: 70%; */
   background-color: #fff;
   flex-direction: row;
-  /* justify-content: center;
-  align-items: center; */
-
-  /* align-self: center; */
-  /* align-content: flex-end; */
   flex-wrap: wrap;
   border-radius: 8px;
 `;

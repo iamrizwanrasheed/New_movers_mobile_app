@@ -124,22 +124,7 @@ function MoveCost({
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 8 }}>
           <Text style={styles.label}>TRAVEL</Text>
-          {/* <ButtonTimePicker
-            title="Travel"
-            type="travel"
-            isEditable={
-              !!(
-                (actionName === "start" ||
-                  actionName === "stop" ||
-                  actionName === "sendInvoice" ||
-                  actionName === "submit") &&
-                permissions.can_edit_my_moves
-              )
-            }
-            is24Hour
-            value={money.move_cost.travel}
-            handleActionButton={handleActionButton}
-          /> */}
+
           <ButtonTimePicker
             title="Travel"
             type="travel"

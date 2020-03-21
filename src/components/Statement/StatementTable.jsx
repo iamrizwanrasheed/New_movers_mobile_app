@@ -238,11 +238,6 @@ const StatementTable = props => {
     props.onRefresh();
   }
 
-  // function renderSeparator() {
-  //   <View style={{ height: 1, width: "100%", backgroundColor: "red" }} />;
-  // }
-
-  // render() {
   const { data, loading } = props;
 
   return data.length > 0 ? (
@@ -378,7 +373,6 @@ const StatementTable = props => {
     </View>
   ) : null;
 };
-// }
 
 export default StatementTable;
 

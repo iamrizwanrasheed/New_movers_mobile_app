@@ -232,7 +232,7 @@ function MoveDetailScreen(props) {
         paymentTypeSelected: statePaymentAmount
       });
       toggleCompleteModal();
-    }, 1000);
+    }, 1500);
   }
 
   // alert Cancel click event
