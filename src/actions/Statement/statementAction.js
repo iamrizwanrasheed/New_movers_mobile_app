@@ -31,22 +31,11 @@ export const getDataFailure = item => ({
 });
 
 const getPreDate = () => {
-  const pre = new Date();
-  pre.setDate(pre.getDate() - 30);
-  // console.warn(`pre ${pre}`);
+  const d = new Date();
 
-  // ///////////////
-  let dd2 = pre.getDate();
-  let mm2 = pre.getMonth() + 1; // January is 0!
+  const yyyy = d.getFullYear();
 
-  const yyyy2 = pre.getFullYear();
-  if (dd2 < 10) {
-    dd2 = `0${dd2}`;
-  }
-  if (mm2 < 10) {
-    mm2 = `0${mm2}`;
-  }
-  return `${yyyy2}/${mm2}/${dd2}`;
+  return `${yyyy}/01/01`;
 };
 
 const getCurrentDate = () => {
@@ -71,6 +60,8 @@ export const statementAction = () => async dispatch => {
     const company = await AsyncStorage.getItem("company");
     const userId = await AsyncStorage.getItem("user_id");
 
+    // console.log(getPreDate(), getCurrentDate());
+
     const response = await getStatement(
       token,
       company,
@@ -78,6 +69,8 @@ export const statementAction = () => async dispatch => {
       getPreDate(),
       getCurrentDate()
     );
+
+    // console.log(response);
 
     if (response.status === "ok") {
       // todo uncomment after debug

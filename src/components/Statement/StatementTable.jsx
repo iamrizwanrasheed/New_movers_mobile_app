@@ -35,17 +35,40 @@ const monthNames = [
   "Dec"
 ];
 
-let today = new Date();
-let pre = new Date();
-pre.setDate(pre.getDate() - 30);
+const getPreDate = () => {
+  const d = new Date();
+
+  const yyyy = d.getFullYear();
+
+  return new Date(yyyy, 0, 1);
+};
+
+const getCurrentDate = () => {
+  const d = new Date();
+
+  let dd = d.getDate();
+  let mm = d.getMonth(); // January is 0!
+  const yyyy = d.getFullYear();
+  if (dd < 10) {
+    dd = `0${dd}`;
+  }
+  if (mm < 10) {
+    mm = `0${mm}`;
+  }
+  return new Date(yyyy, mm, dd);
+};
+
+// let today = new Date();
+// let pre = new Date();
+// pre.setDate(pre.getDate() - 30);
 
 // console.warn(`pre ${pre}`);
 // console.warn(`today ${today}`);
 // ///////////////
-const dd2 = pre.getDate();
-const mm2 = pre.getMonth() + 1; // January is 0!
+// const dd2 = pre.getDate();
+// const mm2 = pre.getMonth() + 1; // January is 0!
 
-const yyyy2 = pre.getFullYear();
+// const yyyy2 = pre.getFullYear();
 // if (dd2 < 10) {
 //   dd2 = `0${dd2}`;
 // }
@@ -54,12 +77,12 @@ const yyyy2 = pre.getFullYear();
 // }
 
 // pre = `${dd2} ${monthNames[Number(mm2 - 1)]} ${yyyy2}`;
-pre = new Date(yyyy2, mm2, dd2);
-// ///////////////
-const dd = today.getDate();
-const mm = today.getMonth() + 1; // January is 0!
+// pre = new Date(yyyy2, mm2, dd2);
+// // ///////////////
+// const dd = today.getDate();
+// const mm = today.getMonth() + 1; // January is 0!
 
-const yyyy = today.getFullYear();
+// const yyyy = today.getFullYear();
 // if (dd < 10) {
 //   dd = `0${dd}`;
 // }
@@ -68,15 +91,15 @@ const yyyy = today.getFullYear();
 // }
 
 // today = `${dd} ${monthNames[Number(mm - 1)]} ${yyyy}`;
-today = new Date(yyyy, mm, dd);
+// today = new Date(yyyy, mm, dd);
 // export default class StatementTable extends React.Component {
 const StatementTable = props => {
   const [showDateTo, setShowDateTo] = useState(false);
   const [showDateFrom, setShowDateFrom] = useState(false);
 
   // const [fontLoaded, setFontLoaded] = useState(false);
-  const [dateFrom, setDateFrom] = useState(pre);
-  const [dateTo, setDateTo] = useState(today);
+  const [dateFrom, setDateFrom] = useState(getPreDate());
+  const [dateTo, setDateTo] = useState(getCurrentDate());
   const [stateData, setStateData] = useState([]);
   const [stateLoading, setStateLoading] = useState(false);
 
@@ -149,7 +172,7 @@ const StatementTable = props => {
   }
 
   function datePikerFun(text) {
-    if (Platform === "ios") {
+    if (Platform.OS === "ios") {
       return (
         <DatePickerIOS
           mode="date"
@@ -177,32 +200,6 @@ const StatementTable = props => {
         minimumDate={new Date(2016, 4, 0)}
         confirmBtnText="Confirm"
         cancelBtnText="Cancel"
-        // iconComponent={
-        //   <FontAwesome
-        //     name="calendar"
-        //     size={20}
-        //     color="#ccc"
-        //     style={{ position: "absolute", left: 10, top: 10 }}
-        //   />
-        // }
-        // customStyles={{
-        //   dateInput: {
-        //     paddingLeft: 25,
-        //     height: 40,
-        //     fontSize: 16,
-        //     borderRadius: 4,
-        //     borderWidth: 1,
-        //     backgroundColor: "#fff",
-        //     borderColor: "#ccc"
-        //   },
-        //   placeholderText: {
-        //     fontSize: 15
-        //   },
-        //   dateText: {
-        //     fontSize: 15
-        //   }
-        //   // ... You can check the source to find the other keys.
-        // }}
         onChange={(event, date) => {
           setShowDateFrom(false);
           setShowDateTo(false);
@@ -217,8 +214,8 @@ const StatementTable = props => {
 
   function onRefreshLocal() {
     // setFontLoaded(false);
-    setDateFrom(pre);
-    setDateTo(today);
+    setDateFrom(getPreDate());
+    setDateTo(getCurrentDate());
     setStateData([]);
     setStateLoading(false);
 
