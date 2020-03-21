@@ -71,7 +71,7 @@ export const statementAction = () => async dispatch => {
     const company = await AsyncStorage.getItem("company");
     const userId = await AsyncStorage.getItem("user_id");
 
-    const response = getStatement(
+    const response = await getStatement(
       token,
       company,
       userId,
