@@ -4,7 +4,7 @@ import { View, ScrollView, Dimensions, Text } from "react-native";
 import moment from "moment";
 import { setLocale } from "../../../utils/schedule/utils";
 // import Events from "../Events/Events";
-import Events from "../Events/EventsTest";
+import Events from "../Events/Events";
 
 import Header from "../Header/Header";
 import styles from "./stylesNative";
@@ -24,7 +24,7 @@ const WeekView = ({
   locale
 }) => {
   const [currentMoment, setCurrentMoment] = useState(
-    selectedDate ? selectedDate : new Date()
+    selectedDate || new Date()
   );
   let calendar = null;
 
@@ -33,20 +33,7 @@ const WeekView = ({
       setCurrentMoment(selectedDate);
     }
     setLocale(locale);
-  }, []);
-
-  function generateTimes() {
-    let times = [];
-    for (let i = 14; i < TIME_LABELS_COUNT; i += 1) {
-      const minutes = i % 2 === 0 ? "00" : "30";
-      const hour = Math.floor(i / 2);
-      const time = minutes === "30" ? "" : `${hour}:${minutes}`;
-      times.push(time);
-    }
-    return times;
-  }
-
-  let times = generateTimes();
+  }, [selectedDate]);
 
   useEffect(() => {
     requestAnimationFrame(() => {
@@ -58,7 +45,20 @@ const WeekView = ({
         });
       }
     });
-  }, [calendar]);
+  });
+
+  function generateTimes() {
+    const times = [];
+    for (let i = 14; i < TIME_LABELS_COUNT; i += 1) {
+      const minutes = i % 2 === 0 ? "00" : "30";
+      const hour = Math.floor(i / 2);
+      const time = minutes === "30" ? "" : `${hour}:${minutes}`;
+      times.push(time);
+    }
+    return times;
+  }
+
+  const times = generateTimes();
 
   function scrollEnded(event) {
     const {
@@ -76,9 +76,13 @@ const WeekView = ({
       setCurrentMoment(newMoment);
 
       if (newPage < 2) {
-        onSwipePrev && onSwipePrev(newMoment);
+        if (onSwipePrev) {
+          onSwipePrev(newMoment);
+        }
       } else if (newPage > 2) {
-        onSwipeNext && onSwipeNext(newMoment);
+        if (onSwipeNext) {
+          onSwipeNext(newMoment);
+        }
       }
     });
   }
@@ -149,11 +153,11 @@ const WeekView = ({
 WeekView.propTypes = {
   events: Events.propTypes.events,
   numberOfDays: PropTypes.oneOf([1, 3, 7]).isRequired,
-  onSwipeNext: PropTypes.func,
-  onSwipePrev: PropTypes.func,
-  formatDateHeader: PropTypes.string,
-  onEventPress: PropTypes.func,
-  headerStyle: PropTypes.object,
+  // onSwipeNext: PropTypes.func,
+  // onSwipePrev: PropTypes.func,
+  // formatDateHeader: PropTypes.string,
+  // onEventPress: PropTypes.func,
+  // headerStyle: PropTypes.object,
   selectedDate: PropTypes.instanceOf(Date).isRequired,
   locale: PropTypes.string
 };
