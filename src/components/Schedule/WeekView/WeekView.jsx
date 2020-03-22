@@ -65,6 +65,7 @@ export default class WeekView extends Component {
     const {
       nativeEvent: { contentOffset, contentSize }
     } = event;
+
     const { x: position } = contentOffset;
     const { width: innerWidth } = contentSize;
     const newPage = (position / innerWidth) * 5;
@@ -88,6 +89,8 @@ export default class WeekView extends Component {
   };
 
   scrollViewRef = ref => {
+    console.log("ejecutado");
+
     this.calendar = ref;
   };
 
@@ -109,6 +112,7 @@ export default class WeekView extends Component {
       events
     } = this.props;
     const { currentMoment } = this.state;
+    console.log(typeof this.calendar);
 
     const dates = this.prepareDates(currentMoment, numberOfDays);
 

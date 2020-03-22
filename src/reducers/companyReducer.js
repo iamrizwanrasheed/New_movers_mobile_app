@@ -23,7 +23,8 @@ export default function companyReducer(state = initialState, action) {
         return {
           ...state,
           isFetching: false,
-          urlCompany: action.data
+          urlCompany: action.data,
+          errorCompany: false
         };
 
       case COMPANY_FETCHING_DATA_ERROR:
