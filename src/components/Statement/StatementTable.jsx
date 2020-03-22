@@ -61,41 +61,6 @@ const getCurrentDate = () => {
   return new Date(yyyy, mm, dd);
 };
 
-// let today = new Date();
-// let pre = new Date();
-// pre.setDate(pre.getDate() - 30);
-
-// console.warn(`pre ${pre}`);
-// console.warn(`today ${today}`);
-// ///////////////
-// const dd2 = pre.getDate();
-// const mm2 = pre.getMonth() + 1; // January is 0!
-
-// const yyyy2 = pre.getFullYear();
-// if (dd2 < 10) {
-//   dd2 = `0${dd2}`;
-// }
-// if (mm2 < 10) {
-//   mm2 = `0${mm2}`;
-// }
-
-// pre = `${dd2} ${monthNames[Number(mm2 - 1)]} ${yyyy2}`;
-// pre = new Date(yyyy2, mm2, dd2);
-// // ///////////////
-// const dd = today.getDate();
-// const mm = today.getMonth() + 1; // January is 0!
-
-// const yyyy = today.getFullYear();
-// if (dd < 10) {
-//   dd = `0${dd}`;
-// }
-// if (mm < 10) {
-//   mm = `0${mm}`;
-// }
-
-// today = `${dd} ${monthNames[Number(mm - 1)]} ${yyyy}`;
-// today = new Date(yyyy, mm, dd);
-// export default class StatementTable extends React.Component {
 const StatementTable = props => {
   const [showDateTo, setShowDateTo] = useState(false);
   const [showDateFrom, setShowDateFrom] = useState(false);
@@ -179,9 +144,6 @@ const StatementTable = props => {
     if (ddInConverDate < 10) {
       ddInConverDate = `0${ddInConverDate}`;
     }
-    // if (mm < 10) {
-    //   mm = `0${mm}`;
-    // }
 
     return `${ddInConverDate} ${
       monthNames[Number(mmInConverDate)]

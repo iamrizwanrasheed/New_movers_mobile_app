@@ -81,16 +81,18 @@ export default class WeekView extends Component {
       this.setState({ currentMoment: newMoment });
 
       if (newPage < 2) {
-        onSwipePrev && onSwipePrev(newMoment);
+        if (onSwipePrev) {
+          onSwipePrev(newMoment);
+        }
       } else if (newPage > 2) {
-        onSwipeNext && onSwipeNext(newMoment);
+        if (onSwipeNext) {
+          onSwipeNext(newMoment);
+        }
       }
     });
   };
 
   scrollViewRef = ref => {
-    console.log("ejecutado");
-
     this.calendar = ref;
   };
 
@@ -168,11 +170,11 @@ export default class WeekView extends Component {
 WeekView.propTypes = {
   events: Events.propTypes.events,
   numberOfDays: PropTypes.oneOf([1, 3, 7]).isRequired,
-  onSwipeNext: PropTypes.func,
-  onSwipePrev: PropTypes.func,
-  formatDateHeader: PropTypes.string,
-  onEventPress: PropTypes.func,
-  headerStyle: PropTypes.object,
+  // onSwipeNext: PropTypes.func,
+  // onSwipePrev: PropTypes.func,
+  // formatDateHeader: PropTypes.string,
+  // onEventPress: PropTypes.func,
+  // headerStyle: PropTypes.object,
   selectedDate: PropTypes.instanceOf(Date).isRequired,
   locale: PropTypes.string
 };
