@@ -52,7 +52,7 @@ import WhenSection from "../../../components/When/WhenSection";
 import HowSection from "../../../components/How/HowSection";
 // import ExpandableCard from "../../../components/OldExpandableCard";
 import ExpandableCard from "../../../components/ExpandableCard";
-import FabTimePicker from "../../../components/FabTimePicker";
+import FabTimePicker from "../../../components/NewFabTimePicker";
 import { movedetails } from "../../../api";
 
 import onChangeTextHandler from "./ChangeTextHandler";
