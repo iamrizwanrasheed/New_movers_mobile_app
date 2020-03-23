@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { View, Fab } from "native-base";
 import { FontAwesome } from "@expo/vector-icons";
-import DateTimePicker from "react-native-modal-datetime-picker";
+// import DateTimePicker from "react-native-modal-datetime-picker";
+import DatePicker from "../CustomDataPicker";
 
 function FabTimePicker({ type, handleActionButton, backgroundColor, icon }) {
   const [time_picker_visible, set_time_picker_visible] = useState(false);
@@ -42,14 +43,24 @@ function FabTimePicker({ type, handleActionButton, backgroundColor, icon }) {
       >
         <FontAwesome name={icon} />
       </Fab>
-      <DateTimePicker
+
+      <DatePicker
+        returnDate={handleDatePicked}
+        type={type}
+        value=""
+        is24Hour={false}
+        // isVisible={time_picker_visible}
+        openModal={time_picker_visible}
+        closeModal={hideDateTimePicker}
+      />
+      {/* <DateTimePicker
         mode="time"
         date={new Date()}
         is24Hour={false}
         isVisible={time_picker_visible}
         onConfirm={handleDatePicked}
         onCancel={hideDateTimePicker}
-      />
+      /> */}
     </View>
   );
 }
