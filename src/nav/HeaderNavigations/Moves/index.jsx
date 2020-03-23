@@ -3,26 +3,31 @@
 import React, { useState } from "react";
 import { Text, Icon, View, Button } from "native-base";
 
-import { Image, Dimensions } from "react-native";
+import { Image, Dimensions, Platform } from "react-native";
 
 const app = require("../../../../app.json");
 const IconImage = require("../../../images/logo.png");
 
-function MovesHeaderTitle({ navigation }) {
+function MovesHeaderTitle() {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_logo, set_margin_for_logo] = useState(
-    parseInt(screenWidth) * 0.15
+    Platform.OS === "ios"
+      ? parseInt(screenWidth) * 0.01
+      : parseInt(screenWidth) * 0.17
   );
 
   Dimensions.addEventListener("change", dimensions => {
     if (dimensions.window) {
       const { width, height } = dimensions.window;
       const screenWidthDimensions = Math.round(width);
-      if (width > height) {
+      const screenHeightDimensions = Math.round(height);
+
+      if (screenWidthDimensions > screenHeightDimensions) {
         set_margin_for_logo(screenWidthDimensions * 0.25);
       } else {
-        set_margin_for_logo(screenWidthDimensions * 0.13);
+        const marginMul = Platform.OS === "ios" ? 0.01 : 0.17;
+        set_margin_for_logo(screenWidthDimensions * marginMul);
       }
     }
   });
@@ -77,7 +82,7 @@ function MovesHeaderLeft({ navigation }) {
   );
 }
 
-function MovesHeaderRight({ navigation }) {
+function MovesHeaderRight() {
   return (
     <Text
       style={{

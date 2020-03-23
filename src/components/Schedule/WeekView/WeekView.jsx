@@ -65,6 +65,7 @@ export default class WeekView extends Component {
     const {
       nativeEvent: { contentOffset, contentSize }
     } = event;
+
     const { x: position } = contentOffset;
     const { width: innerWidth } = contentSize;
     const newPage = (position / innerWidth) * 5;
@@ -80,9 +81,13 @@ export default class WeekView extends Component {
       this.setState({ currentMoment: newMoment });
 
       if (newPage < 2) {
-        onSwipePrev && onSwipePrev(newMoment);
+        if (onSwipePrev) {
+          onSwipePrev(newMoment);
+        }
       } else if (newPage > 2) {
-        onSwipeNext && onSwipeNext(newMoment);
+        if (onSwipeNext) {
+          onSwipeNext(newMoment);
+        }
       }
     });
   };
@@ -109,6 +114,7 @@ export default class WeekView extends Component {
       events
     } = this.props;
     const { currentMoment } = this.state;
+    console.log(typeof this.calendar);
 
     const dates = this.prepareDates(currentMoment, numberOfDays);
 
@@ -164,11 +170,11 @@ export default class WeekView extends Component {
 WeekView.propTypes = {
   events: Events.propTypes.events,
   numberOfDays: PropTypes.oneOf([1, 3, 7]).isRequired,
-  onSwipeNext: PropTypes.func,
-  onSwipePrev: PropTypes.func,
-  formatDateHeader: PropTypes.string,
-  onEventPress: PropTypes.func,
-  headerStyle: PropTypes.object,
+  // onSwipeNext: PropTypes.func,
+  // onSwipePrev: PropTypes.func,
+  // formatDateHeader: PropTypes.string,
+  // onEventPress: PropTypes.func,
+  // headerStyle: PropTypes.object,
   selectedDate: PropTypes.instanceOf(Date).isRequired,
   locale: PropTypes.string
 };

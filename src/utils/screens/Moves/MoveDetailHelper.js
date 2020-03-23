@@ -197,10 +197,10 @@ export const getTotalHours = (
   // console.log("minimum total time", minimumTotalTime);
   // console.log("time diff", timeDiff);
 
-  breakTime = timeToDecimal(breakTime);
-  travelTime = timeToDecimal(travelTime);
-  estimatedWorkTime = timeToDecimal(estimatedWorkTime);
-  minimumTotalTime = timeToDecimal(minimumTotalTime);
+  const breakTimeLocal = timeToDecimal(breakTime);
+  const travelTimeLocal = timeToDecimal(travelTime);
+  const estimatedWorkTimeLocal = timeToDecimal(estimatedWorkTime);
+  const minimumTotalTimeLocal = timeToDecimal(minimumTotalTime);
 
   // console.log("breka time", breakTime);
   // console.log("travek time", travelTime);
@@ -210,16 +210,17 @@ export const getTotalHours = (
   let totalHours = 0;
   // Start or stop is not set, or stop is less than start
   if (timeDiff <= 0) {
-    totalHours = estimatedWorkTime - breakTime + travelTime;
+    totalHours = estimatedWorkTimeLocal - breakTimeLocal + travelTimeLocal;
   }
 
   if (timeDiff > 0) {
-    totalHours = timeDiff - breakTime + travelTime;
+    totalHours = timeDiff - breakTimeLocal + travelTimeLocal;
   }
 
   // console.log("total hours", totalHours);
 
-  totalHours = totalHours >= minimumTotalTime ? totalHours : minimumTotalTime;
+  totalHours =
+    totalHours >= minimumTotalTimeLocal ? totalHours : minimumTotalTimeLocal;
 
   // console.log("total hours", totalHours);
   if (totalHours < 0.0) {
@@ -358,7 +359,7 @@ export const recalculateAllCosts = (
     minimumTotalTime,
     timeDiff
   );
-  // console.log(`Total hours: ${timeDiff}`);
+  console.log(`Total hours: ${totalHours}`);
 
   // Move cost calculation
   const moveCost = calculateMoveCost(

@@ -1,12 +1,42 @@
-import React from "react";
+/* eslint-disable no-unused-vars */
+/* eslint-disable radix */
+/* eslint-disable camelcase */
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { OpenMonthView } from "../../../actions/Schedule/openMonthViewAction";
 
+import { Dimensions, Platform } from "react-native";
 import { View, Body, Text, Button, Icon } from "native-base";
 
+import { OpenMonthView } from "../../../actions/Schedule/openMonthViewAction";
+
 function ScheduleHeaderTitle({ navigation }) {
+  const screenWidth = Math.round(Dimensions.get("window").width);
+
+  const [margin_for_title, set_margin_for_title] = useState(
+    Platform.OS === "ios"
+      ? parseInt(screenWidth) * 0.01
+      : parseInt(screenWidth) * 0.17
+  );
+
+  Dimensions.addEventListener("change", dimensions => {
+    if (dimensions.window) {
+      const { width, height } = dimensions.window;
+      const screenWidthDimensions = Math.round(width);
+      const screenHeightDimensions = Math.round(height);
+      if (screenWidthDimensions > screenHeightDimensions) {
+        set_margin_for_title(screenWidthDimensions * 0.25);
+      } else {
+        set_margin_for_title(
+          Platform.OS === "ios"
+            ? screenWidthDimensions * 0.01
+            : screenWidthDimensions * 0.17
+        );
+      }
+    }
+  });
+
   return (
-    <Body>
+    <Body style={{ marginLeft: margin_for_title }}>
       <Text
         style={{
           fontSize: 20,

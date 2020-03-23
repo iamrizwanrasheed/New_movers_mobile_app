@@ -10,6 +10,7 @@ import {
 } from "../../../utils/helperFunction";
 import { getTotalHours } from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";
+// import ButtonTimePickerOld from "../../ButtonTimePicker/Oldindex";
 
 import styles from "./stylesNatives";
 
@@ -123,6 +124,7 @@ function MoveCost({
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 8 }}>
           <Text style={styles.label}>TRAVEL</Text>
+
           <ButtonTimePicker
             title="Travel"
             type="travel"
@@ -162,10 +164,7 @@ function MoveCost({
         </View>
 
         <View style={{ flex: 1 }}>
-          <Text style={styles.label}>
-            TOTAL TIME
-            {"         "}
-          </Text>
+          <Text style={styles.label}>TOTAL TIME</Text>
           <Text style={styles.total}>
             {getFormattedHours(
               getTotalHours(

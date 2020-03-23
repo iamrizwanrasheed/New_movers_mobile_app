@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import * as Font from "expo-font";
 import { Text, View } from "native-base";
 
@@ -6,66 +6,76 @@ import { StatusBar, ActivityIndicator, Dimensions } from "react-native";
 
 import StatementTable from "../../components/Statement/StatementTable";
 
-const StatementScreen = props => {
-  const [fontLoaded, setFontLoaded] = useState(false);
-  const [loading, setLoading] = useState(true);
+const robotoRegular = require("../../assets/fonts/Roboto-Regular.ttf");
+const robotoBold = require("../../assets/fonts/Roboto-Bold.ttf");
+
+const StatementScreen = ({ fetchStatement, navigation, statement }) => {
+  // const [fontLoaded, setFontLoaded] = useState(false);
+  // const [loading, setLoading] = useState(true);
+  const { navigate } = navigation;
 
   async function loadFont() {
     await Font.loadAsync({
-      "roboto-regular": require("../../assets/fonts/Roboto-Regular.ttf"),
-      "roboto-bold": require("../../assets/fonts/Roboto-Bold.ttf")
+      "roboto-regular": robotoRegular,
+      "roboto-bold": robotoBold
     });
-    setFontLoaded(true);
+    // setFontLoaded(true);
 
-    const { navigate } = props.navigation;
-    props.fetchStatement(navigate);
+    fetchStatement(navigate);
   }
 
   useEffect(() => {
     loadFont();
   }, []);
 
-  function onRefresh(navigate) {
-    props.fetchStatement(navigate);
+  function onRefresh() {
+    fetchStatement(navigate);
   }
 
-  const { navigate } = props.navigation;
-  return props.statement.isFetching ? (
-    <ActivityIndicator
-      animating
-      color="#000"
-      size="large"
-      style={{
-        padding: 10,
-        justifyContent: "center",
-        flex: 1,
-        backgroundColor: "#fff",
-        width: Dimensions.get("window").width
-      }}
-    />
-  ) : props.statement.data.length === 0 && props.statement.isFetching ? (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ fontSize: 18 }}>No data found </Text>
-    </View>
-  ) : (
+  if (statement.isFetching) {
+    return (
+      <ActivityIndicator
+        animating
+        color="#000"
+        size="large"
+        style={{
+          padding: 10,
+          justifyContent: "center",
+          flex: 1,
+          backgroundColor: "#fff",
+          width: Dimensions.get("window").width
+        }}
+      />
+    );
+  }
+
+  if (statement.data.length === 0 && statement.isFetching) {
+    return (
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+        <Text style={{ fontSize: 18 }}>No data found </Text>
+      </View>
+    );
+  }
+
+  return (
     <View style={{ backgroundColor: "#fff", flex: 1 }}>
       <StatusBar barStyle="default" />
       <StatementTable
-        data={props.statement.data}
-        loading={props.statement.isFetching}
-        onRefresh={() => onRefresh(navigate)}
+        data={statement.data}
+        loading={statement.isFetching}
+        onRefresh={() => onRefresh()}
       />
       <StatementTable
-        onRefresh={() => onRefresh(navigate)}
-        data={props.fetchStatement}
-        loading={props.statement.isFetching}
+        onRefresh={() => onRefresh()}
+        data={fetchStatement}
+        loading={statement.isFetching}
       />
     </View>
   );
 };
 
 // /////////////////////////////////////////////////
-StatementScreen.navigationOptions = ({ navigation }) => ({
+StatementScreen.navigationOptions = () => ({
   headerShown: false
 });
 

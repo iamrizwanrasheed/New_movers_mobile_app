@@ -1,75 +1,77 @@
-import React, { Component } from "react";
-import { StyleSheet } from "react-native";
+/* eslint-disable radix */
+/* eslint-disable camelcase */
+import React, { useEffect, useState } from "react";
+
 import { View } from "native-base"; // Body, Text, Button, Icon
 import { withNavigationFocus } from "react-navigation";
 import { Calendar } from "react-native-calendars";
-import WeekView from "../../../components/Schedule/WeekView/WeekView";
-// import WeekView from "../../../components/Schedule/WeekView/WeekViewTest";
+import WeekView from "../../../components/Schedule/WeekView";
 
 // const app = require("../../../app.json");
+import styles from "./stylesNatives";
 
-class ScheduleScreen extends Component {
-  static navigationOptions = ({ navigation }) => ({
-    headerShown: false
-  });
+function ScheduleScreen({
+  isFocused,
+  fetchMyMoves,
+  navigation,
+  moves,
+  OpenMonthView,
+  openMonthView: { openMonthView }
+}) {
+  const [events, set_events] = useState([]);
+  const [initial_date, set_initial_date] = useState(new Date());
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      events: [],
-      monthViewIsExpanded: false,
-      initialDate: new Date()
-    };
-  }
+  useEffect(() => {
+    fetchMyMoves(navigation.navigate);
+  }, [isFocused]);
 
-  componentDidUpdate(prevProps) {
-    if (prevProps.isFocused !== this.props.isFocused) {
-      if (this.props.isFocused) {
-        this.props.fetchMyMoves(this.props.navigation.navigate);
-      }
-    }
-  }
+  useEffect(() => {
+    fetchMyMoves(navigation.navigate);
+  }, [isFocused]);
 
-  async componentDidMount() {
-    // this.props.navigation.setParams({ openMonthView: this.openMonthView });
-    this.props.fetchMyMoves(this.props.navigation.navigate);
-  }
+  // async componentDidMount() {
+  //   // this.props.navigation.setParams({ openMonthView: this.openMonthView });
+  //   this.props.fetchMyMoves(this.props.navigation.navigate);
+  // }
 
-  static getDerivedStateFromProps(props, state) {
-    const events = [];
-    props.moves.data.forEach(move => {
+  useEffect(() => {
+    const eventsEffect = [];
+    moves.data.forEach(move => {
       const estimationTimeSplitted = move.estimation_time.split(":");
       const estimationTimeHours = estimationTimeSplitted[0];
       const estimationTimeMinutes = estimationTimeSplitted[1];
       const moveTime = new Date(move.move_time);
+
       moveTime.setHours(
         moveTime.getHours() + parseInt(estimationTimeHours || 0)
       );
+
       moveTime.setMinutes(
         moveTime.getMinutes() + parseInt(estimationTimeMinutes || 0)
       );
 
       // Remove timezone from date string
       let startTime = new Date(move.move_time);
-      var dTimezone = new Date();
-      var offset = dTimezone.getTimezoneOffset() / 60;
-      var date = new Date(Date.parse(startTime));
-      date.setHours(date.getHours() + offset);
-      startTime = date;
+      const dTimezone = new Date();
+      const offset = dTimezone.getTimezoneOffset() / 60;
+      const dateStart = new Date(Date.parse(startTime));
+
+      dateStart.setHours(dateStart.getHours() + offset);
+      startTime = dateStart;
 
       let stopTime = moveTime;
-      var dTimezone = new Date();
-      var offset = dTimezone.getTimezoneOffset() / 60;
-      var date = new Date(Date.parse(stopTime));
-      date.setHours(date.getHours() + offset);
-      stopTime = date;
+      const dateStop = new Date(Date.parse(stopTime));
+
+      dateStop.setHours(dateStop.getHours() + offset);
+      stopTime = dateStop;
 
       let fullNameSplitted = move.client_name.split(" ");
       fullNameSplitted =
         fullNameSplitted.length > 1
           ? `${fullNameSplitted[0]} ${fullNameSplitted[1][0]}.`
           : fullNameSplitted[0];
-      events.push({
+
+      eventsEffect.push({
         id: move.id,
         description: `${fullNameSplitted} - \n ${move.cargo_descriptor}`,
         startDate: startTime,
@@ -78,88 +80,62 @@ class ScheduleScreen extends Component {
         move
       });
     });
-    return { events };
+
+    set_events(eventsEffect);
+  }, []);
+
+  function onDayPress(day) {
+    set_initial_date(new Date(day.timestamp));
+    OpenMonthView(!openMonthView);
   }
 
-  // openMonthView = () => {
-  //   this.setState({ monthViewIsExpanded: !this.state.monthViewIsExpanded });
-  // };
-
-  onDayPress = day => {
-    const { OpenMonthView } = this.props;
-    const {
-      openMonthView: { openMonthView }
-    } = this.props;
-    this.setState({ initialDate: new Date(day.timestamp) });
+  function onDayLongPress(day) {
+    set_initial_date(new Date(day.timestamp));
     OpenMonthView(!openMonthView);
-  };
-  onDayLongPress = day => {
-    const { OpenMonthView } = this.props;
-    const {
-      openMonthView: { openMonthView }
-    } = this.props;
-    this.setState({ initialDate: new Date(day.timestamp) });
-    OpenMonthView(!openMonthView);
-  };
+  }
 
-  render() {
-    const { events, initialDate } = this.state;
-    const {
-      openMonthView: { openMonthView }
-    } = this.props;
-
-    return (
-      <View style={styles.container}>
-        {openMonthView && (
-          <Calendar
-            current={initialDate}
-            onDayPress={day => this.onDayPress(day)}
-            onDayLongPress={day => this.onDayLongPress(day)}
-          />
-        )}
-        <WeekView
-          events={events}
-          selectedDate={initialDate}
-          numberOfDays={7}
-          onEventPress={event =>
-            this.props.navigation.navigate("MoveDetail", {
-              id: event.move.id,
-              contractName: event.move.contract_name,
-              color: event.move.color,
-              clientName: event.move.client_name,
-              unconfirmed: event.move.unconfirmed,
-              moveTime: event.move.move_time,
-              received: event.move.received,
-              stage: event.move.stage,
-              subStage: event.move.sub_stage,
-              isStart: event.move.is_start_app,
-              isStop: event.move.is_stop_app,
-              invoiceSent: event.move.invoice_sent,
-              invoiceAccepted: event.move.invoice_accepted,
-              payment: event.move.payment,
-              refresh: () =>
-                this.props.fetchMyMoves(this.props.navigation.navigate)
-            })
-          }
-          headerStyle={styles.headerStyle}
-          formatDateHeader="MMM D"
-          locale="en"
+  return (
+    <View style={styles.container}>
+      {openMonthView && (
+        <Calendar
+          current={initial_date}
+          onDayPress={day => onDayPress(day)}
+          onDayLongPress={day => onDayLongPress(day)}
         />
-      </View>
-    );
-  }
+      )}
+      <WeekView
+        events={events}
+        selectedDate={initial_date}
+        numberOfDays={7}
+        onEventPress={event =>
+          navigation.navigate("MoveDetail", {
+            id: event.move.id,
+            contractName: event.move.contract_name,
+            color: event.move.color,
+            clientName: event.move.client_name,
+            unconfirmed: event.move.unconfirmed,
+            moveTime: event.move.move_time,
+            received: event.move.received,
+            stage: event.move.stage,
+            subStage: event.move.sub_stage,
+            isStart: event.move.is_start_app,
+            isStop: event.move.is_stop_app,
+            invoiceSent: event.move.invoice_sent,
+            invoiceAccepted: event.move.invoice_accepted,
+            payment: event.move.payment,
+            refresh: () => fetchMyMoves(navigation.navigate)
+          })
+        }
+        headerStyle={styles.headerStyle}
+        formatDateHeader="MMM D"
+        locale="en"
+      />
+    </View>
+  );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#FFF"
-  },
-  headerStyle: {
-    backgroundColor: "#EEE",
-    color: "#444"
-    // backgroundColor: '#4286f4',
-  }
+ScheduleScreen.navigationOptions = () => ({
+  headerShown: false
 });
 
 export default withNavigationFocus(ScheduleScreen);

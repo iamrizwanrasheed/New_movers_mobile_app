@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import React, { Component } from "react";
 import { Provider } from "react-redux";
 import * as Expo from "expo";
@@ -9,6 +10,10 @@ import store from "./src/store/store";
 // import store from "./src/store/store.saga";
 import AppNavigator from "./src/nav/AppNavigator";
 
+const Roboto = require("native-base/Fonts/Roboto.ttf");
+const Roboto_medium = require("native-base/Fonts/Roboto_medium.ttf");
+const Ionicons = require("native-base/Fonts/Ionicons.ttf");
+
 export default class App extends Component {
   constructor() {
     super();
@@ -19,9 +24,9 @@ export default class App extends Component {
 
   async UNSAFE_componentWillMount() {
     await Font.loadAsync({
-      Roboto: require("native-base/Fonts/Roboto.ttf"),
-      Roboto_medium: require("native-base/Fonts/Roboto_medium.ttf"),
-      Ionicons: require("native-base/Fonts/Ionicons.ttf")
+      Roboto,
+      Roboto_medium,
+      Ionicons
     });
     this.setState({ isReady: true });
   }

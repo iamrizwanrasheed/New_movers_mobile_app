@@ -1,3 +1,4 @@
+/* eslint-disable one-var */
 import { Alert } from "react-native";
 
 let result;
@@ -31,23 +32,33 @@ export const zeroPad = (num, places) => {
  * @param {*} timeEnd
  */
 export const getTimeDiff = (timeStart, timeEnd) => {
+  let timeStartLocal, timeEndLocal;
+
   if (timeStart && timeEnd) {
-    if (timeStart == 0) {
-      timeStart = "00:00";
+    if (timeStart === 0) {
+      timeStartLocal = "00:00";
     }
-    if (timeEnd == 0) {
-      timeEnd = "00:00";
+    if (timeEnd === 0) {
+      timeEndLocal = "00:00";
     }
     // Add get month + 1 , getMonth range (0 - 11)
-    const currentDate = `${new Date().getMonth() +
-      1}/${new Date().getDate()}/${new Date().getYear()}`;
-    timeStart = new Date(`${currentDate} ${timeStart}`);
-    timeEnd = new Date(`${currentDate} ${timeEnd}`);
-    const diff = (timeEnd - timeStart) / 60000;
+    const d = new Date();
+    const dd = d.getDate();
+    const mm = d.getMonth() + 1;
+    const yyyy = d.getYear();
+    const currentDate = `${mm}/${dd}/${yyyy}`;
+
+    timeStartLocal = new Date(`${currentDate} ${timeStart}`);
+    timeEndLocal = new Date(`${currentDate} ${timeEnd}`);
+
+    const diff = (timeEndLocal - timeStartLocal) / 60000;
     const minutes = diff % 60;
+
     let diffMinutes = ((minutes * 100) / 60 / 10).toString();
     diffMinutes = diffMinutes.replace(/[.]/g, "");
+
     const hours = (diff - minutes) / 60;
+
     return {
       diffInDecimal: parseFloat(`${hours}.${diffMinutes}`),
       diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`
@@ -83,8 +94,10 @@ export const addTimes = (t0, t1) => {
 
 // Return decimal hours to hh:mm format
 export const getFormattedHours = decimalHours => {
+  // console.log(decimalHours);
   const n = new Date(0, 0);
   n.setMinutes(+decimalHours * 60);
+  // console.log(n.toTimeString());
   return n.toTimeString().slice(0, 5);
 };
 

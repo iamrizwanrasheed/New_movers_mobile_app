@@ -2,6 +2,7 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
+import * as Font from "expo-font";
 import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 
@@ -64,6 +65,9 @@ import styles from "./stylesNative";
 import RenderBadge from "./Badge";
 import RenderCompleteMoveModal from "./CompleteMoveModal";
 
+const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
+const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
+
 // class MoveDetailScreen extends React.Component {
 function MoveDetailScreen(props) {
   // console.log(props.move.data);
@@ -74,8 +78,8 @@ function MoveDetailScreen(props) {
   // Message to show on app
   const [stateAlert, setStateAlert] = useState("");
   // Total cost and total taxes amount
-  const [totalCost, setTotalCost] = useState(0);
-  const [totalTaxes, setTotalTaxes] = useState(0);
+  // const [totalCost, setTotalCost] = useState(0);
+  // const [totalTaxes, setTotalTaxes] = useState(0);
   // Complete modal values
   const [stateReceiverSelected, setStateReceiverSelected] = useState(null);
   const [statePaymentTypeSelected, setStatePaymentTypeSelected] = useState(
@@ -90,6 +94,15 @@ function MoveDetailScreen(props) {
   const [stateActionColor, setStateActionColor] = useState("");
   const [stateActionIcon, setStateActionIcon] = useState("");
   const [stateActionName, setStateActionName] = useState("");
+
+  async function loadFont() {
+    await Font.loadAsync({
+      "roboto-regular": robotoRegular,
+      "roboto-bold": robotoBold
+    });
+    // Set fontLoaded to true when Fonts is loaded
+    // setFontLoaded(true);
+  }
 
   // constructor(props) {
   //   super(props);
@@ -114,6 +127,8 @@ function MoveDetailScreen(props) {
     props.navigation.setParams({
       getMoveDetails: props.getMoveDetails
     });
+
+    loadFont();
 
     props.getMoveDetails(moveRecordId);
   }, []);
@@ -217,7 +232,7 @@ function MoveDetailScreen(props) {
         paymentTypeSelected: statePaymentAmount
       });
       toggleCompleteModal();
-    }, 1000);
+    }, 1500);
   }
 
   // alert Cancel click event

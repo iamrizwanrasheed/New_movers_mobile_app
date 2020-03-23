@@ -15,11 +15,17 @@ const DarkLogo = require("../../images/logo_dark.png");
 
 const routes = [
   {
-    route: "Home",
+    route: "Moves",
     title: "Home",
     icon: "md-home",
     iconType: "Ionicons"
   },
+  // {
+  //   route: "Profile",
+  //   title: "Profile",
+  //   icon: "md-person",
+  //   iconType: "Ionicons"
+  // },
   {
     route: "Logout",
     title: "Logout",

@@ -16,18 +16,22 @@ describe("login_action", () => {
     // Runs before each test in the suite
     store.clearActions();
   });
+
   test("getData", () => {
     store.dispatch(loginAction.getData("LOGIN"));
     expect(store.getActions()).toMatchSnapshot();
   });
+
   test("getDataSuccess", () => {
     store.dispatch(loginAction.getDataSuccess("LOGIN", "ok"));
     expect(store.getActions()).toMatchSnapshot();
   });
+
   test("getDataError", () => {
     store.dispatch(loginAction.getDataError("LOGIN", "Invalid credentials"));
     expect(store.getActions()).toMatchSnapshot();
   });
+
   test("getDataFailure", () => {
     store.dispatch(loginAction.getDataFailure("LOGIN"));
     expect(store.getActions()).toMatchSnapshot();
