@@ -85,7 +85,7 @@ export const login = async (data, company) => {
   //   return loginResponseJson;
   // }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
@@ -168,7 +168,7 @@ export const moves = async (token, company) => {
   //   }).then(response => response.json());
   // }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
@@ -197,7 +197,7 @@ export const pastMoves = async (token, company) => {
     }).then(response => response.json());
   }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
@@ -235,7 +235,7 @@ export const getStatement = async (
     ).then(response => response.json());
   }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
@@ -267,7 +267,7 @@ export const movedetails = async (token, company, id) => {
     }).then(response => response.json());
   }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
@@ -296,7 +296,7 @@ export const setConfirmAPI = async (token, company, id) => {
     }).then(response => response.json());
   }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
@@ -341,7 +341,7 @@ export const updateMoveDetails = async (
     }).then(response => response.json());
   }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
@@ -356,9 +356,7 @@ export const updateMoveDetails = async (
           headers: getHeadersForm(token, other_company_key)
         }
       );
-      //.then(response => response.json());
 
-      // console.log(response);
       return response.json();
     } catch (err) {
       // return invalid company if fails
@@ -381,7 +379,7 @@ export const setCompleteStageAPI = async (token, company, id) => {
     }).then(response => response.json());
   }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
@@ -419,7 +417,7 @@ export const setSendInvoiceStageAPI = async (
     }).then(response => response.json());
   }
 
-  if (company !== "oomovers" && company !== "test1" && company !== "test2") {
+  if (company !== "oomovers") {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
