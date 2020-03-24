@@ -5,7 +5,7 @@ const initialState = {
 };
 
 export default function statementReducer(state = initialState, action) {
-  if (action.item == "STATEMENT") {
+  if (action.item === "STATEMENT") {
     switch (action.type) {
       case "FETCHING_DATA":
         return {

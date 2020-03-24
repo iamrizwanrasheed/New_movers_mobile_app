@@ -1,10 +1,11 @@
+/* eslint-disable react/no-array-index-key */
 /* eslint-disable no-unused-expressions */
 /* eslint-disable camelcase */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, View } from "native-base";
 // import * as Font from "expo-font";
 import {
-  FlatList,
+  ScrollView,
   AsyncStorage,
   ActivityIndicator,
   RefreshControl,
@@ -58,7 +59,7 @@ const getCurrentDate = () => {
   return new Date(yyyy, mm, dd);
 };
 
-const StatementTable = props => {
+const StatementTable = ({ data, loading, onRefresh }) => {
   const [showDateTo, setShowDateTo] = useState(false);
   const [showDateFrom, setShowDateFrom] = useState(false);
 
@@ -68,9 +69,17 @@ const StatementTable = props => {
   const [stateData, setStateData] = useState([]);
   const [stateLoading, setStateLoading] = useState(false);
 
-  function renderItem(item) {
-    return <DataContainerComponent item={item} />;
-  }
+  useEffect(() => {
+    setStateData(data);
+  }, [data]);
+
+  useEffect(() => {
+    setStateLoading(loading);
+  }, [loading]);
+
+  // function renderItem(item) {
+  //   return <DataContainerComponent item={item} />;
+  // }
 
   async function sendDataFun(startDate, endDate) {
     setStateLoading(true);
@@ -181,12 +190,10 @@ const StatementTable = props => {
     setStateData([]);
     setStateLoading(false);
 
-    props.onRefresh();
+    onRefresh();
   }
 
-  const { data, loading } = props;
-
-  return data.length > 0 ? (
+  return stateData.length > 0 ? (
     <View style={{ flex: 1 }}>
       <View
         style={{
@@ -282,25 +289,31 @@ const StatementTable = props => {
 
       {!stateLoading ? (
         <View>
-          {!loading && data && data.length > 0 && (
-            <FlatList
+          {!stateLoading && stateData && stateData.length > 0 ? (
+            <ScrollView
               contentContainerStyle={{
                 marginBottom: 130,
                 paddingBottom: 130
               }}
-              data={stateData.length === 0 ? data : stateData}
+              // data={stateData}
               refreshControl={
                 <RefreshControl onRefresh={() => onRefreshLocal()} />
               }
-              renderItem={({ item }) => renderItem(item)}
-              keyExtractor={(item, index) => index.toString()}
-            />
-          )}
-          {!loading && (!data || (data && data.length < 1)) && (
-            <View style={styles.dataView}>
-              <Text style={styles.dataText}>There are no statements</Text>
-            </View>
-          )}
+              //   renderItem={({ item }) => renderItem(item)}
+              //   keyExtractor={(item, index) => index.toString()}
+            >
+              {stateData.map((item, index) => (
+                <DataContainerComponent key={index} item={item} />
+              ))}
+            </ScrollView>
+          ) : null}
+
+          {!stateLoading &&
+            (!stateData || (stateData && stateData.length < 1)) && (
+              <View style={styles.dataView}>
+                <Text style={styles.dataText}>There are no statements</Text>
+              </View>
+            )}
         </View>
       ) : (
         <ActivityIndicator
