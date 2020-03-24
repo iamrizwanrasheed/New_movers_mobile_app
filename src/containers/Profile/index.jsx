@@ -2,13 +2,10 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { AsyncStorage } from "react-native";
-import { useSelector } from "react-redux";
-
 import Profile from "../../screens/Profile";
 // import { Container } from './styles';
 
 function ProfileContainer({ navigation }) {
-  const { user } = useSelector(state => state.user);
   const [user_state, set_user_state] = useState({});
 
   async function loadUser() {
@@ -17,10 +14,9 @@ function ProfileContainer({ navigation }) {
   }
 
   useEffect(() => {
-    if (!user || user === null) {
-      loadUser();
-    }
-  });
+    loadUser();
+  }, []);
+
   return <Profile navigation={navigation} user={user_state} />;
 }
 

@@ -44,11 +44,34 @@ const TextBtnDate = styled.Text`
   top: 10px;
 `;
 
+const ContentModal = styled.View`
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  flex-direction: column;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  flex-wrap: wrap;
+`;
+
+const ChildModal = styled.View`
+  width: 50%;
+  height: 50%;
+  background-color: #fff;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+`;
+
 export {
   DataContainer,
   DataSubContainer,
   DataTopView,
   HeaderText,
   ButtonData,
-  TextBtnDate
+  TextBtnDate,
+  ContentModal,
+  ChildModal
 };

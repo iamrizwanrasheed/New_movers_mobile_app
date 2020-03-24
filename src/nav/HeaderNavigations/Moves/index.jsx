@@ -12,9 +12,7 @@ function MovesHeaderTitle() {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_logo, set_margin_for_logo] = useState(
-    Platform.OS === "ios"
-      ? parseInt(screenWidth) * 0.01
-      : parseInt(screenWidth) * 0.17
+    parseInt(screenWidth) * 0.13
   );
 
   Dimensions.addEventListener("change", dimensions => {
@@ -26,8 +24,7 @@ function MovesHeaderTitle() {
       if (screenWidthDimensions > screenHeightDimensions) {
         set_margin_for_logo(screenWidthDimensions * 0.25);
       } else {
-        const marginMul = Platform.OS === "ios" ? 0.01 : 0.17;
-        set_margin_for_logo(screenWidthDimensions * marginMul);
+        set_margin_for_logo(screenWidthDimensions * 0.14);
       }
     }
   });
@@ -37,7 +34,7 @@ function MovesHeaderTitle() {
       style={{
         height: 30,
         // backgroundColor: "#faa",
-        marginLeft: margin_for_logo
+        marginLeft: Platform.OS === "ios" ? 0 : margin_for_logo
       }}
     >
       {/* {navigation.state.routes[0].index === 0 ? ( */}
