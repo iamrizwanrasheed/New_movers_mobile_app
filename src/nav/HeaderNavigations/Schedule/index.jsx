@@ -14,9 +14,7 @@ function ScheduleHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_title, set_margin_for_title] = useState(
-    Platform.OS === "ios"
-      ? parseInt(screenWidth) * 0.01
-      : parseInt(screenWidth) * 0.17
+    parseInt(screenWidth) * 0.17
   );
 
   Dimensions.addEventListener("change", dimensions => {
@@ -27,17 +25,13 @@ function ScheduleHeaderTitle({ navigation }) {
       if (screenWidthDimensions > screenHeightDimensions) {
         set_margin_for_title(screenWidthDimensions * 0.25);
       } else {
-        set_margin_for_title(
-          Platform.OS === "ios"
-            ? screenWidthDimensions * 0.01
-            : screenWidthDimensions * 0.17
-        );
+        set_margin_for_title(screenWidthDimensions * 0.17);
       }
     }
   });
 
   return (
-    <Body style={{ marginLeft: margin_for_title }}>
+    <Body style={{ marginLeft: Platform.OS === "ios" ? 0 : margin_for_title }}>
       <Text
         style={{
           fontSize: 20,
@@ -63,16 +57,15 @@ function ScheduleHeaderLeft({ navigation }) {
   );
 }
 
-function ScheduleHeaderRight({ navigation }) {
-  const { schedule } = useSelector(state => state);
+function ScheduleHeaderRight() {
+  const { openMonthView } = useSelector(state => state.openMonthView);
+
   const dispatch = useDispatch();
   return (
     <View>
       <Button
         transparent
-        onPress={() =>
-          dispatch(scheduleAction.open_month_view(!schedule.openMonthView))
-        }
+        onPress={() => dispatch(scheduleAction.open_month_view(!openMonthView))}
         // onPress={() => navigation.state.params.openMonthView()}
       >
         <Icon name="md-calendar" style={{ color: "gray", fontSize: 25 }} />

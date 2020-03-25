@@ -13,7 +13,7 @@ import {
 
 describe("TOTAL HOURS", () => {
   test("Get total hours when TOTAL TIME is greater than MINIMUM TOTAL TIME", () => {
-    var data = {
+    const data = {
       breakTime: "01:00",
       travelTime: "02:00",
       estimatedWorkTime: "01:00",
@@ -21,7 +21,7 @@ describe("TOTAL HOURS", () => {
       timeDiff: 10
     };
 
-    var expected = 11;
+    const expected = 11;
     expect(
       getTotalHours(
         data.breakTime,
@@ -34,7 +34,7 @@ describe("TOTAL HOURS", () => {
   });
 
   test("Get total hours when TOTAL TIME is less than MINIMUM TOTAL TIME", () => {
-    var data = {
+    const data = {
       breakTime: "00:00",
       travelTime: "00:00",
       estimatedWorkTime: "01:00",
@@ -42,7 +42,7 @@ describe("TOTAL HOURS", () => {
       timeDiff: 10
     };
 
-    var expected = 20;
+    const expected = 20;
     expect(
       getTotalHours(
         data.breakTime,

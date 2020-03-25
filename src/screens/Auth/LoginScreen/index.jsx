@@ -74,7 +74,6 @@ function LoginScreen({
         <Form style={styles.form}>
           <Item style={styles.formItem}>
             <Input
-              caretHidden
               autoCapitalize="none"
               autoCorrect={false}
               autoCompleteType="email"

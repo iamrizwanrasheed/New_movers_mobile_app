@@ -82,7 +82,7 @@ export const loginAction = (
           await AsyncStorage.setItem("company", company);
           await AsyncStorage.setItem("current_email", credentials.email);
           await AsyncStorage.setItem("current_password", credentials.password);
-          await AsyncStorage.setItem("current_username", response.user.name);
+          await AsyncStorage.setItem("current_username", user.name);
           await AsyncStorage.setItem("user", JSON.stringify(user));
           navigate("Moves");
         } catch (e) {}

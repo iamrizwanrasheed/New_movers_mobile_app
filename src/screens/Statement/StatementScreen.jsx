@@ -61,15 +61,15 @@ const StatementScreen = ({ fetchStatement, navigation, statement }) => {
     <View style={{ backgroundColor: "#fff", flex: 1 }}>
       <StatusBar barStyle="default" />
       <StatementTable
+        onRefresh={onRefresh}
         data={statement.data}
         loading={statement.isFetching}
-        onRefresh={() => onRefresh()}
       />
-      <StatementTable
-        onRefresh={() => onRefresh()}
-        data={fetchStatement}
+      {/* <StatementTable
+        onRefresh={onRefresh}
+        data={statement.data}
         loading={statement.isFetching}
-      />
+      /> */}
     </View>
   );
 };

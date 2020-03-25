@@ -28,7 +28,7 @@ const ChildModal = styled.View`
 
 const ChildModalNumber = styled.View`
   width: ${props => (props.isIOs === "ios" ? "80%" : "70%")};
-  height: ${props => (props.isIOs === "ios" ? "35%" : "40%")};
+  height: ${props => (props.isIOs === "ios" ? "46%" : "40%")};
   /* margin-top: 70%; */
   background-color: #fff;
   flex-direction: row;
