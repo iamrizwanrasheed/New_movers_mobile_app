@@ -182,24 +182,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
                 minimumDate={new Date(2016, 4, 0)}
               />
               <ContentButtonsOptions>
-                <ButtonCancel
-                  style={
-                    Platform.OS === "ios"
-                      ? {
-                          shadowOpacity: 0.3,
-                          shadowRadius: 3,
-                          shadowOffset: {
-                            height: 0,
-                            width: 0
-                          }
-                        }
-                      : { elevation: 5 }
-                  }
-                  onPress={() => closeModal()}
-                >
-                  <TextCancel>Cancel</TextCancel>
-                </ButtonCancel>
-
                 <ButtonOk
                   style={
                     Platform.OS === "ios"
@@ -215,7 +197,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
                   }
                   onPress={() => closeModal()}
                 >
-                  <TextOk>Accept</TextOk>
+                  <TextOk>Close</TextOk>
                 </ButtonOk>
               </ContentButtonsOptions>
             </ChildModal>
