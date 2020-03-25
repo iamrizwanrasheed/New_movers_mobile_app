@@ -171,7 +171,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
             <ChildModal>
               <DatePickerIOS
                 mode="date"
-                style={{ width: 136 }}
+                style={{ width: 160 }}
                 date={text === "from" ? dateFrom : dateTo}
                 onDateChange={date => {
                   text === "from"
