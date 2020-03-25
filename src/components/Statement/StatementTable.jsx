@@ -27,8 +27,8 @@ import {
   ForCloseModal,
   /** */
   ContentButtonsOptions,
-  ButtonCancel,
-  TextCancel,
+  // ButtonCancel,
+  // TextCancel,
   ButtonOk,
   TextOk
 } from "./styles";
@@ -173,6 +173,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
                 mode="date"
                 style={{ width: 160 }}
                 date={text === "from" ? dateFrom : dateTo}
+                format="DD MMM YYYY"
                 onDateChange={date => {
                   text === "from"
                     ? sendDataFun(getDateFormat(date), getDateFormat(dateTo))
