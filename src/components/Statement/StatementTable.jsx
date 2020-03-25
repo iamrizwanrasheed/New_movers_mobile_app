@@ -19,7 +19,19 @@ import DatePicker from "@react-native-community/datetimepicker";
 import { getStatement } from "../../api";
 
 import styles from "./stylesNatives";
-import { ButtonData, TextBtnDate, ContentModal, ChildModal } from "./styles";
+import {
+  ButtonData,
+  TextBtnDate,
+  ContentModal,
+  ChildModal,
+  ForCloseModal,
+  /** */
+  ContentButtonsOptions,
+  ButtonCancel,
+  TextCancel,
+  ButtonOk,
+  TextOk
+} from "./styles";
 import DataContainerComponent from "./DataContainer";
 
 const monthNames = [
@@ -139,19 +151,29 @@ const StatementTable = ({ data, loading, onRefresh }) => {
     } ${yyyyConvertDate}`;
   }
 
+  function closeModal() {
+    setShowDateFrom(false);
+    setShowDateTo(false);
+  }
+
   function datePikerFun(text) {
     if (Platform.OS === "ios") {
       return (
-        <Modal visible={text === "from" ? showDateFrom : showDateTo}>
+        <Modal
+          visible={text === "from" ? showDateFrom : showDateTo}
+          animationType="fade"
+          transparent
+        >
           <ContentModal>
+            <ForCloseModal onPress={() => closeModal()}>
+              <View />
+            </ForCloseModal>
             <ChildModal>
               <DatePickerIOS
                 mode="date"
                 style={{ width: 136 }}
                 date={text === "from" ? dateFrom : dateTo}
                 onDateChange={date => {
-                  setShowDateFrom(false);
-                  setShowDateTo(false);
                   text === "from"
                     ? sendDataFun(getDateFormat(date), getDateFormat(dateTo))
                     : sendDataFun(getDateFormat(dateFrom), getDateFormat(date));
@@ -159,11 +181,49 @@ const StatementTable = ({ data, loading, onRefresh }) => {
                 }}
                 minimumDate={new Date(2016, 4, 0)}
               />
+              <ContentButtonsOptions>
+                <ButtonCancel
+                  style={
+                    Platform.OS === "ios"
+                      ? {
+                          shadowOpacity: 0.3,
+                          shadowRadius: 3,
+                          shadowOffset: {
+                            height: 0,
+                            width: 0
+                          }
+                        }
+                      : { elevation: 5 }
+                  }
+                  onPress={() => closeModal()}
+                >
+                  <TextCancel>Cancel</TextCancel>
+                </ButtonCancel>
+
+                <ButtonOk
+                  style={
+                    Platform.OS === "ios"
+                      ? {
+                          shadowOpacity: 0.3,
+                          shadowRadius: 3,
+                          shadowOffset: {
+                            height: 0,
+                            width: 0
+                          }
+                        }
+                      : { elevation: 5 }
+                  }
+                  onPress={() => closeModal()}
+                >
+                  <TextOk>Accept</TextOk>
+                </ButtonOk>
+              </ContentButtonsOptions>
             </ChildModal>
           </ContentModal>
         </Modal>
       );
     }
+
     return (
       <DatePicker
         style={{ width: 136 }}
@@ -175,8 +235,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
         confirmBtnText="Confirm"
         cancelBtnText="Cancel"
         onChange={(event, date) => {
-          setShowDateFrom(false);
-          setShowDateTo(false);
+          closeModal();
           text === "from"
             ? sendDataFun(getDateFormat(date), getDateFormat(dateTo))
             : sendDataFun(getDateFormat(dateFrom), getDateFormat(date));
