@@ -5,7 +5,9 @@ import { Ionicons } from "@expo/vector-icons";
 import {
   KeyboardAvoidingView,
   ScrollView,
-  AsyncStorage
+  AsyncStorage,
+  StatusBar,
+  Platform
   // Switch,
   // Platform
   // Image,
@@ -47,6 +49,9 @@ function Profile({ navigation, user }) {
 
   return (
     <Root>
+      <StatusBar
+        barStyle={Platform.OS === "ios" ? "default" : "dark-content"}
+      />
       <KeyboardAvoidingView
         behavior="padding"
         style={styles.container}

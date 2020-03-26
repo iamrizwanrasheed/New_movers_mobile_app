@@ -87,7 +87,7 @@ export const loginAction = (
           await AsyncStorage.setItem("user", JSON.stringify(user));
           navigate("Moves");
         } catch (e) {
-          console.error(e);
+          // console.error(e);
         }
       } else {
         dispatch(getDataError("LOGIN", response.error));

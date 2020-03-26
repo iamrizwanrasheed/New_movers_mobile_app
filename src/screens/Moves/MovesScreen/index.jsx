@@ -102,7 +102,9 @@ function MovesScreen(props) {
   const { navigate } = props.navigation;
   return (
     <Container style={{ backgroundColor: "#fff" }}>
-      <StatusBar barStyle="default" />
+      <StatusBar
+        barStyle={Platform.OS === "ios" ? "default" : "dark-content"}
+      />
 
       <Content
         padder
