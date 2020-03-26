@@ -241,6 +241,7 @@ const set_discount_amount2_success = (state = INITIAL_STATE, action) =>
         pst: pstTax
       }
     };
+
     draft.updating = false;
   });
 
