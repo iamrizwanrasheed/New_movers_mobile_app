@@ -62,6 +62,8 @@ function* updateOtherCostAmount({
       (token, company, moveId, fieldsToUpdate, [])
     );
 
+    console.log(moveDetailsAction);
+
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_others_cost_amount_data_success({
@@ -76,7 +78,7 @@ function* updateOtherCostAmount({
       yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
-    // console.log(err);
+    console.log(err);
     yield put(moveDetailsAction.move_details_update_failure());
   }
 }
