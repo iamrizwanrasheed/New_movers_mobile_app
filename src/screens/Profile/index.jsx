@@ -109,12 +109,14 @@ function Profile({ navigation, user }) {
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}> </Text>
+                <Text style={styles.label}>
+                  {user.cell_phone ? "Phone" : ""}
+                </Text>
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
                     placeholder="Phone"
-                    defaultValue=""
+                    defaultValue={user.cell_phone ? user.cell_phone : ""}
                     editable={false}
                     keyboardType="number-pad"
                   />
@@ -177,14 +179,28 @@ function Profile({ navigation, user }) {
               </View>
 
               <View style={{ flex: 1, marginRight: 8 }}>
-                {user && user.sin ? (
-                  <Text style={styles.label}>DATE OF BIRTH</Text>
-                ) : null}
+                {user && user.sin ? <Text style={styles.label}> </Text> : null}
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
                     placeholder="Date of Birth"
                     defaultValue=""
+                    editable={false}
+                  />
+                </Item>
+              </View>
+            </View>
+
+            <View style={styles.sectionContainer}>
+              <View style={{ flex: 1, marginRight: 8 }}>
+                {user && user.dob ? (
+                  <Text style={styles.label}>DOB</Text>
+                ) : null}
+                <Item regular style={styles.input}>
+                  <Input
+                    placeholderTextColor="#aaaaaa"
+                    placeholder="DOB"
+                    defaultValue={user ? user.dob : ""}
                     editable={false}
                   />
                 </Item>

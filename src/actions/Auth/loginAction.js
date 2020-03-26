@@ -67,6 +67,7 @@ export const loginAction = (
           account_id: response.user.account_id,
           active: response.user.active,
           phone_pass: response.user.phone_pass,
+          dob: response.user.dob,
           vm_pass: response.user.vm_pass,
           ext_no: response.user.ext_no,
           pay_rate: response.user.active,
