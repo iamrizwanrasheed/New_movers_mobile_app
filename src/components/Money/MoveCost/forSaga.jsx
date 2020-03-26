@@ -180,10 +180,7 @@ function MoveCost({
         </View>
 
         <View style={{ flex: 1 }}>
-          <Text style={styles.label}>
-            TOTAL TIME
-            {"         "}
-          </Text>
+          <Text style={styles.label}>TOTAL TIME</Text>
           <Text style={styles.total}>
             {getFormattedHours(
               getTotalHours(
