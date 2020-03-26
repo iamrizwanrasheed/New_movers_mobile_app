@@ -16,7 +16,9 @@ import rootSaga from "./ducks/rootSaga";
 const sagaMonitor = __DEV__ ? console.tron.createSagaMonitor() : null;
 
 // Middleware: Redux Saga
-const sagaMiddleware = createSagaMiddleware({ sagaMonitor });
+const sagaMiddleware = __DEV__
+  ? createSagaMiddleware({ sagaMonitor })
+  : createSagaMiddleware();
 
 // Redux: Store
 const enhacer = __DEV__
@@ -24,7 +26,7 @@ const enhacer = __DEV__
       console.tron.createEnhancer(),
       applyMiddleware(sagaMiddleware) // createLogger()
     )
-  : applyMiddleware();
+  : applyMiddleware(sagaMiddleware);
 
 const store = createStore(rootReducer, enhacer);
 
