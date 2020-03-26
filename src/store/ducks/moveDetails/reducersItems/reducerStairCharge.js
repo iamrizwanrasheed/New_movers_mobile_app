@@ -75,6 +75,8 @@ const set_stair_charge_amount_success = (state = INITIAL_STATE, action) =>
       pstTax
     } = action.data;
 
+    console.log("amount", stairChargeAmount, stairChargeCost);
+
     draft.data = {
       ...draft.data,
       money: {
@@ -131,6 +133,7 @@ const set_stair_charge_stairs_success = (state = INITIAL_STATE, action) =>
       hstTax,
       pstTax
     } = action.data;
+    console.log("stairChargeStairs", stairChargeStairs, stairChargeCost);
 
     draft.data = {
       ...draft.data,

@@ -92,40 +92,14 @@ function MoveDetailScreen(props) {
   const [stateActionIcon, setStateActionIcon] = useState("");
   const [stateActionName, setStateActionName] = useState("");
 
-  // constructor(props) {
-  //   super(props);
-  //   this.state = {
-  //     data: (props.move && props.move.data) || {},
-  //     // Message to show on app
-  //     alert: "",
-  //     // Total cost and total taxes amount
-  //     totalCost: 0,
-  //     totalTaxes: 0,
-  //     // Complete modal values
-  //     receiverSelected: null,
-  //     paymentTypeSelected: null,
-  //     paymentAmount: 0
-  //   };
-  //   // Timeout to wait N seconds after each onChangeText to submit to API
-  //   this.timeout = 0;
-  // }
-
-  // useEffect(() => {
-  //   const moveRecordId = props.navigation.getParam("id");
-  //   props.navigation.setParams({
-  //     getMoveDetails: props.getMoveDetails,
-  //     dispatch: props.dispatch
-  //   });
-
-  //   props.dispatch(props.getMoveDetails(moveRecordId));
-  // }, []);
-
   useEffect(() => {
     if (!props.move.isFetching && stateData !== props.move.data) {
-      console.log(props.move.data); // err here
+      // console.log(props.move.data.move); // err here
 
       const { stage, sub_stage, color } = props.move.data;
-      const { received } = props.move.data.move;
+      const received = props.move.data.move
+        ? props.move.data.move.received
+        : false;
 
       let message;
       let actionColor;
@@ -197,7 +171,7 @@ function MoveDetailScreen(props) {
       // };
     }
     // return null;
-  }, [props.move]);
+  }, [props.move.isFetching, props.move.data]);
 
   function toggleCompleteModal() {
     setStateIsCompleteMoveModal(!stateIsCompleteMoveModal);

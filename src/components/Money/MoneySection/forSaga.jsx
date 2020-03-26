@@ -455,6 +455,8 @@ function MoneySection(props) {
         />
       ) : null}
 
+      {console.log(money.stair_charge)}
+
       {move && move.stair_charge_selected ? (
         <StairCharge
           money={money}

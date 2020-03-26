@@ -192,8 +192,9 @@ function MovesScreen({
                     ]}
                   >
                     <Text style={styles.cardHeaderText}>
-                      {getFormattedDate(move.move_time)}
-                      {move.client_name}
+                      {`${getFormattedDate(move.move_time)} · ${
+                        move.client_name
+                      }`}
                     </Text>
                   </CardItem>
 

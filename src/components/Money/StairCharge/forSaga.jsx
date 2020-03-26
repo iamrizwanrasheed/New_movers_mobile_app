@@ -97,6 +97,7 @@ const StairCharge = ({
           <MaterialCommunityIcons name="tag" size={18} style={styles.icon} />
           <Text style={styles.title}>Stair Charge</Text>
         </View>
+
         <Text style={styles.amount}>
           ${round(parseFloat(money.stair_charge.stair_charge_cost || 0), 2)}
         </Text>
@@ -146,7 +147,7 @@ const StairCharge = ({
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={state_stair_charge_stairs}
+              defaultValue={`${state_stair_charge_stairs || ""}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={event =>
                 onChangeStairChangeStairs(event.nativeEvent.text)
