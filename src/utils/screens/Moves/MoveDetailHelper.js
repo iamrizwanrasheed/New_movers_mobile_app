@@ -359,7 +359,7 @@ export const recalculateAllCosts = (
     minimumTotalTime,
     timeDiff
   );
-  console.log(`Total hours: ${totalHours}`);
+  // console.log(`Total hours: ${totalHours}`);
 
   // Move cost calculation
   const moveCost = calculateMoveCost(
