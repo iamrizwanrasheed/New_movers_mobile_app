@@ -12,7 +12,6 @@ import {
   createBottomTabNavigator,
   createMaterialTopTabNavigator
 } from "react-navigation-tabs";
-// import BottomTabBar from "react-navigation-selective-tab-bar";
 
 import { getFormattedDate } from "../utils/helperFunction";
 
@@ -272,6 +271,7 @@ const AppNavigator = createStackNavigator(
       //     navigation.state.routes[0].routes[1].index === 1
       //   ? false
       //   : true,
+      headerLayoutPreset: "center",
       headerTitle: () => {
         if (
           navigation.getParam("clientName") &&
@@ -303,40 +303,42 @@ const AppNavigator = createStackNavigator(
         }
 
         return <Text />;
-      },
-      headerLeft: () => {
-        if (navigation.state.index === 0) {
-          return <StatementHeaderLeft navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 1) {
-          return <MovesHeaderLeft navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 2) {
-          return <ScheduleHeaderLeft navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 3) {
-          return <ProfileHeaderLeft navigation={navigation} />;
-        }
-
-        return <Text />;
-      },
-      headerRight: () => {
-        if (navigation.state.index === 0) {
-          return <HeaderStatementHeaderRight navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 1) {
-          return <MovesHeaderRight navigation={navigation} />;
-        }
-        if (navigation.state.index === 2) {
-          return <ScheduleHeaderRight navigation={navigation} />;
-        }
-
-        return <Text />;
       }
+      /** probably these lines are removed, need to test in ios to confirm  */
+
+      // headerLeft: () => {
+      //   if (navigation.state.index === 0) {
+      //     return <StatementHeaderLeft navigation={navigation} />;
+      //   }
+
+      //   if (navigation.state.index === 1) {
+      //     return <MovesHeaderLeft navigation={navigation} />;
+      //   }
+
+      //   if (navigation.state.index === 2) {
+      //     return <ScheduleHeaderLeft navigation={navigation} />;
+      //   }
+
+      //   if (navigation.state.index === 3) {
+      //     return <ProfileHeaderLeft navigation={navigation} />;
+      //   }
+
+      //   return <Text />;
+      // },
+      // headerRight: () => {
+      //   if (navigation.state.index === 0) {
+      //     return <HeaderStatementHeaderRight navigation={navigation} />;
+      //   }
+
+      //   if (navigation.state.index === 1) {
+      //     return <MovesHeaderRight navigation={navigation} />;
+      //   }
+      //   if (navigation.state.index === 2) {
+      //     return <ScheduleHeaderRight navigation={navigation} />;
+      //   }
+
+      //   return <Text />;
+      // }
     })
   }
 );

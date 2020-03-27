@@ -10,7 +10,6 @@ import {
   createBottomTabNavigator,
   createMaterialTopTabNavigator
 } from "react-navigation-tabs";
-// import BottomTabBar from "react-navigation-selective-tab-bar";
 
 import { getFormattedDate } from "../utils/helperFunction";
 

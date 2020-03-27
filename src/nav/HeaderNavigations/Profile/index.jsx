@@ -6,7 +6,9 @@ import React, { useState } from "react";
 import { Text, View, Button, Icon } from "native-base";
 import { Dimensions, Platform } from "react-native";
 
-function ProfileHeaderTitle() {
+const app = require("../../../../app.json");
+
+function ProfileHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const [margin_for_title, set_margin_for_title] = useState(
@@ -31,19 +33,64 @@ function ProfileHeaderTitle() {
       }
     }
   });
+
   return (
-    <View>
-      <Text
+    <View
+      style={{
+        // alignSelf: "center",
+        marginLeft: -16,
+        // marginRight: "auto",
+        // borderColor: "red",
+        // borderWidth: 2,
+        // borderStyle: "solid",
+        width: screenWidth,
+        flexWrap: "nowrap",
+        flexDirection: "row"
+      }}
+    >
+      <View
         style={{
-          fontSize: 20,
-          color: "gray",
-          fontWeight: "bold",
-          alignSelf: "flex-start",
-          marginLeft: margin_for_title
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center"
         }}
       >
-        Profile
-      </Text>
+        <Button transparent onPress={() => navigation.openDrawer()}>
+          <Icon name="md-menu" size={26} style={{ color: "gray" }} />
+        </Button>
+      </View>
+
+      <View style={{ flex: 5, justifyContent: "center", alignItems: "center" }}>
+        <Text
+          style={{
+            fontSize: 20,
+            color: "gray",
+            fontWeight: "bold"
+            // alignSelf: "flex-start",
+            // marginLeft: margin_for_title
+          }}
+        >
+          Profile
+        </Text>
+      </View>
+
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center"
+        }}
+      >
+        <Text
+          style={{
+            color: "#ccc",
+            fontSize: 12,
+            marginRight: 8
+          }}
+        >
+          {app.expo.version}
+        </Text>
+      </View>
     </View>
   );
 }
