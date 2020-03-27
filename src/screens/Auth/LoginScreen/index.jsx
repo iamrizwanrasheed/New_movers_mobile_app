@@ -23,19 +23,11 @@ function LoginScreen({
   let passwordRef = useRef();
 
   function onChangeEmail(text) {
-    try {
-      setEmail(text);
-    } catch (err) {
-      //
-    }
+    setEmail(text);
   }
 
   function onChangePassword(text) {
-    try {
-      setPassword(text);
-    } catch (err) {
-      //
-    }
+    setPassword(text);
   }
 
   async function getCredentials() {
@@ -86,6 +78,7 @@ function LoginScreen({
               onSubmitEditing={() => passwordRef._root.focus()}
             />
           </Item>
+
           <Item style={styles.formItem}>
             <Input
               autoCapitalize="none"
@@ -100,9 +93,11 @@ function LoginScreen({
               }}
             />
           </Item>
+
           {errorLogin && errorLogin.message && (
             <Text style={styles.textError}>{errorLogin.message}</Text>
           )}
+
           <Button
             onPress={signInApp}
             disabled={isFetching}

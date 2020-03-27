@@ -16,7 +16,6 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
   const [state_company, set_state_company] = useState("");
 
   async function loadCompany() {
-    // this.props.error = null;
     const companyStorage = await AsyncStorage.getItem("company");
     set_state_company(companyStorage);
   }
