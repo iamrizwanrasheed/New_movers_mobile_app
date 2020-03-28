@@ -40,7 +40,6 @@ const getPreDate = () => {
 
 const getCurrentDate = () => {
   const today = new Date();
-  // console.warn(`today ${today}`);
   let dd = today.getDate();
   let mm = today.getMonth() + 1; // January is 0!
   const yyyy = today.getFullYear();
@@ -60,8 +59,6 @@ export const statementAction = () => async dispatch => {
     const company = await AsyncStorage.getItem("company");
     const userId = await AsyncStorage.getItem("user_id");
 
-    // console.log(getPreDate(), getCurrentDate());
-
     const response = await getStatement(
       token,
       company,
@@ -70,23 +67,10 @@ export const statementAction = () => async dispatch => {
       getCurrentDate()
     );
 
-    // console.log(response);
-
     if (response.status === "ok") {
-      // todo uncomment after debug
-      // todo parse and add to state
-      // const firstTodayIndex = response.data.findIndex(
-      //     getFirstTodayIndex,
-      // );
-
-      // console.warn("-----------------------", response)
       dispatch(getDataSuccess("STATEMENT", response.data, []));
     } else {
       dispatch(getDataError("STATEMENT", response.error));
-      // todo uncomment after debug
-      // AsyncStorage.removeItem('access_token', (err, token) => {
-      //     navigate('Login');
-      // });
     }
   } catch (err) {
     dispatch(getDataFailure("STATEMENT"));

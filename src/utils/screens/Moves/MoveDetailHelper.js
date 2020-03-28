@@ -499,6 +499,7 @@ export const recalculateAllCosts = (
     stopLocationListLength > 0
       ? stopLocationList[stopLocationListLength - 1]["province"]
       : "";
+
   const taxesCost = calculateTaxes(
     pstChecked,
     gstHstChecked,
@@ -560,6 +561,7 @@ export const calculateTaxes = (
   let taxCost = 0.0;
   let gstTaxAmount = 0.0;
   let pstTaxAmount = 0.0;
+  let totalPackingLocale = 0.0;
 
   taxes.forEach(province => {
     if (whereProvince === province.description) {
@@ -572,8 +574,8 @@ export const calculateTaxes = (
       }
 
       if (pstChecked) {
-        totalPacking = totalPacking || 0;
-        pstTaxAmount = (totalPacking * pstPercent) / 100;
+        totalPackingLocale = totalPacking || 0;
+        pstTaxAmount = (totalPackingLocale * pstPercent) / 100;
       }
 
       taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0);

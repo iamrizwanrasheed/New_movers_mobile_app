@@ -51,9 +51,8 @@ function MoveCost({
           <View style={styles.pickerWrapper}>
             <Picker
               mode="dropdown"
-              selectedValue={
-                money.move_cost.cost_type ? money.move_cost.cost_type : "Hourly"
-              }
+              style={styles.input}
+              selectedValue={money.move_cost.cost_type || "Hourly"}
               enabled={!isComplete && permissions.can_edit_my_moves}
               onValueChange={value =>
                 onChangeTextHandler(

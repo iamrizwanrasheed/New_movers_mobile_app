@@ -5,6 +5,11 @@ const styles = StyleSheet.create({
     color: "white",
     fontFamily: "roboto-bold"
   },
+  cartListContent: {
+    paddingTop: 5,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8
+  },
   cardFooterText: {
     fontSize: 14,
     color: "#7a7a7a",

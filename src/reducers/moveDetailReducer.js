@@ -1270,15 +1270,15 @@ export default function moveDetailsReducer(state = initialState, action) {
             ...state.data.money,
             packing_supplies: {
               ...state.data.money.packing_supplies,
-              total_packing: action.packingCost
+              total_packing: action.packingAmount
             },
             other_cost: {
               ...state.data.money.other_cost,
-              other_cost: action.otherCost
+              other_cost: action.otherCostAmount
             },
             surcharge: {
               ...state.data.money.surcharge,
-              surcharge: action.surchargeCost
+              surcharge: action.surchargeAmount
             },
             tip: {
               ...state.data.money.tip,
