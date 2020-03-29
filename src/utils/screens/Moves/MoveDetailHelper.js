@@ -28,25 +28,6 @@ export const calculateMoveCost = (moveCostType, hourlyRate, totalHours) => {
     moveCost = parseFloat(hourlyRate || 0.0);
   }
 
-  // if (timeStop && (moveCostType == "Hourly" || moveCostType == "")) {
-  //   moveCost =
-  //     (parseFloat(startStopDiffTime || 0) -
-  //       parseFloat(breakTime || 0) +
-  //       parseFloat(travelTime || 0)) *
-  //     parseFloat(hourlyRate || 0.0);
-  // } else if (timeStop && moveCostType == "Flat") {
-  //   moveCost = parseFloat(hourlyRate || 0.0);
-  // } else {
-  //   if (moveCostType == "Flat") {
-  //     moveCost = parseFloat(hourlyRate || 0.0);
-  //   } else {
-  //     moveCost =
-  //       (parseFloat(estimationTime || 0.0) +
-  //         parseFloat(travelTime || 0) -
-  //         parseFloat(breakTime || 0)) *
-  //       parseFloat(hourlyRate || 0.0);
-  //   }
-  // }
   moveCost = Math.round(moveCost * 100) / 100;
   return moveCost;
 };
@@ -67,12 +48,12 @@ export const calculateDiscount = (
 ) => {
   let discount = 0.0;
   if (discountSelected) {
-    if (discountType == "Flat") {
+    if (discountType === "Flat") {
       discount = parseFloat(discountAmount || 0.0);
-    } else if (discountType == "Hourly") {
+    } else if (discountType === "Hourly") {
       discount =
         parseFloat(discountAmount || 0.0) * parseFloat(totalHours || 0);
-    } else if (discountType == "Percent") {
+    } else if (discountType === "Percent") {
       discount =
         (parseFloat(discountAmount || 0.0) / 100) * parseFloat(moveCost || 0.0);
     }
@@ -174,7 +155,7 @@ export const calculateInsuranceCost = (
  * @param {number} payment
  */
 export const calculateBalanceDue = (totalCost, deposit, payment) => {
-  let balanceDue =
+  const balanceDue =
     parseFloat(totalCost || 0.0) -
     parseFloat(deposit || 0.0) -
     parseFloat(payment || 0.0);
@@ -191,21 +172,10 @@ export const getTotalHours = (
   minimumTotalTime,
   timeDiff
 ) => {
-  // console.log("breka time", breakTime);
-  // console.log("travek time", travelTime);
-  // console.log("estimated work time", estimatedWorkTime);
-  // console.log("minimum total time", minimumTotalTime);
-  // console.log("time diff", timeDiff);
-
   const breakTimeLocal = timeToDecimal(breakTime);
   const travelTimeLocal = timeToDecimal(travelTime);
   const estimatedWorkTimeLocal = timeToDecimal(estimatedWorkTime);
   const minimumTotalTimeLocal = timeToDecimal(minimumTotalTime);
-
-  // console.log("breka time", breakTime);
-  // console.log("travek time", travelTime);
-  // console.log("estimated work time", estimatedWorkTime);
-  // console.log("minimum total time", minimumTotalTime);
 
   let totalHours = 0;
   // Start or stop is not set, or stop is less than start
@@ -499,6 +469,7 @@ export const recalculateAllCosts = (
     stopLocationListLength > 0
       ? stopLocationList[stopLocationListLength - 1]["province"]
       : "";
+
   const taxesCost = calculateTaxes(
     pstChecked,
     gstHstChecked,
@@ -509,11 +480,7 @@ export const recalculateAllCosts = (
   );
 
   totalCost =
-    parseFloat(totalCost || 0.0) + parseFloat(taxesCost["taxCost"] || 0.0);
-  // console.log(`Total cost with taxes: ${totalCost}`);
-  // console.log(`Taxes cost: ${taxesCost["taxCost"]}`);
-  // console.log(`Taxes PST cost: ${taxesCost["pstTax"]}`);
-  // console.log(`Taxes HST cost: ${taxesCost["hstTax"]}`);
+    parseFloat(totalCost || 0.0) + parseFloat(taxesCost.taxCost || 0.0);
 
   const balanceDue = calculateBalanceDue(totalCost, deposit, payment);
   // console.log(`Balance due: ${balanceDue}`);
@@ -537,8 +504,8 @@ export const recalculateAllCosts = (
     newTotalCostCalculateTenMidMonthPercent: tenPMidMonthDiscountSelected
       ? totalCostCalculateTenMidMonthPercent
       : 0,
-    hstTax: taxesCost["hstTax"],
-    pstTax: taxesCost["pstTax"]
+    hstTax: taxesCost.hstTax,
+    pstTax: taxesCost.pstTax
   };
 };
 
@@ -560,6 +527,7 @@ export const calculateTaxes = (
   let taxCost = 0.0;
   let gstTaxAmount = 0.0;
   let pstTaxAmount = 0.0;
+  let totalPackingLocale = 0.0;
 
   taxes.forEach(province => {
     if (whereProvince === province.description) {
@@ -572,8 +540,8 @@ export const calculateTaxes = (
       }
 
       if (pstChecked) {
-        totalPacking = totalPacking || 0;
-        pstTaxAmount = (totalPacking * pstPercent) / 100;
+        totalPackingLocale = totalPacking || 0;
+        pstTaxAmount = (totalPackingLocale * pstPercent) / 100;
       }
 
       taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0);

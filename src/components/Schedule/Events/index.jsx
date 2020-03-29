@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { View, Dimensions } from "react-native";
 import moment from "moment";
 
-import Event from "../Event/Event";
+import Event from "../Event";
 
 import styles, { CONTENT_OFFSET } from "./stylesNative";
 
@@ -169,9 +169,9 @@ const Events = ({
 Events.propTypes = {
   numberOfDays: PropTypes.oneOf([1, 3, 7]).isRequired,
   events: PropTypes.arrayOf(Event.propTypes.event),
-  onEventPress: PropTypes.func,
+  onEventPress: PropTypes.func.isRequired,
   selectedDate: PropTypes.instanceOf(Date),
-  times: PropTypes.arrayOf(PropTypes.string)
+  times: PropTypes.arrayOf(PropTypes.string).isRequired
 };
 
 Events.defaultProps = {

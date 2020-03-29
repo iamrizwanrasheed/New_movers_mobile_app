@@ -25,10 +25,7 @@ import {
   ContentModal,
   ChildModal,
   ForCloseModal,
-  /** */
   ContentButtonsOptions,
-  // ButtonCancel,
-  // TextCancel,
   ButtonOk,
   TextOk
 } from "./styles";
@@ -79,7 +76,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
   const [showDateTo, setShowDateTo] = useState(false);
   const [showDateFrom, setShowDateFrom] = useState(false);
 
-  // const [fontLoaded, setFontLoaded] = useState(false);
   const [dateFrom, setDateFrom] = useState(getPreDate());
   const [dateTo, setDateTo] = useState(getCurrentDate());
   const [stateData, setStateData] = useState([]);
@@ -127,7 +123,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
     if (ddDateFormat < 10) {
       ddDateFormat = `0${ddDateFormat}`;
     }
-    // const date_temp = date.split(" ");
 
     let index = 0;
     monthNames.forEach((x, indexMonth) => {
@@ -235,7 +230,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
   }
 
   function onRefreshLocal() {
-    // setFontLoaded(false);
     setDateFrom(getPreDate());
     setDateTo(getCurrentDate());
     setStateData([]);
@@ -288,7 +282,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
           {showDateFrom && datePikerFun("from")}
         </View>
 
-        {/* /////////////////// */}
         <View
           style={{
             flexDirection: "column",

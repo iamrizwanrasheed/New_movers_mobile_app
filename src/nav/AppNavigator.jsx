@@ -1,29 +1,25 @@
-import React from "react";
+/* eslint-disable camelcase */
+import React, { useEffect, useState } from "react";
 import { AsyncStorage } from "react-native";
 
 // import { RootLoggedOutRouter, RootLoggedInRouter } from "./Navigators";
 import { RootLoggedOutRouter, RootLoggedInRouter } from "./NavForSagaTest";
 
-export default class AppNavigator extends React.Component {
-  constructor() {
-    super();
-    this.state = {
-      token: ""
-    };
+export default function AppNavigator() {
+  const [token, set_token] = useState("");
+
+  async function getToken() {
+    const access_token = await AsyncStorage.getItem("access_token");
+    set_token(access_token);
   }
 
-  async componentDidMount() {
-    const token = await AsyncStorage.getItem("access_token");
-    this.setState({ token });
+  useEffect(() => {
+    getToken();
+  }, []);
+
+  if (token) {
+    return <RootLoggedInRouter />;
   }
 
-  render() {
-    const { token } = this.state;
-    // AsyncStorage.clear();
-    if (token) {
-      return <RootLoggedInRouter />;
-    }
-
-    return <RootLoggedOutRouter />;
-  }
+  return <RootLoggedOutRouter />;
 }

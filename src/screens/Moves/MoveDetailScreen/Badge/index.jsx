@@ -5,7 +5,6 @@ import { Text, Badge } from "native-base";
 import styles from "../stylesNative";
 
 function RenderBadge(item, importance) {
-  // console.log(item);
   if (importance === "text_danger") {
     return (
       <Badge
@@ -34,16 +33,16 @@ function RenderBadge(item, importance) {
         <Text style={styles.badgeText}>{item}</Text>
       </Badge>
     );
-  } else {
-    return (
-      <Badge
-        key={item}
-        style={[styles.badgeContainer, { backgroundColor: "#cecece" }]}
-      >
-        <Text style={[styles.badgeText, { color: "black" }]}>{item}</Text>
-      </Badge>
-    );
   }
+
+  return (
+    <Badge
+      key={item}
+      style={[styles.badgeContainer, { backgroundColor: "#cecece" }]}
+    >
+      <Text style={[styles.badgeText, { color: "black" }]}>{item}</Text>
+    </Badge>
+  );
 }
 
 export default RenderBadge;

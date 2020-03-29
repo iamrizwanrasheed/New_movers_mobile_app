@@ -34,21 +34,20 @@ export const getDataFailure = (item, reason) => ({
 export const companyAction = (company, navigate) => async dispatch => {
   dispatch(getData("COMPANY"));
 
-  companyValidation(company)
-    .then(async response => {
-      if (response) {
-        const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-        dispatch(getDataSuccess("COMPANY", customUrl));
-        try {
-          navigate("Login", {
-            company
-          });
-        } catch (e) {}
-      } else {
-        dispatch(getDataError("COMPANY", response.error));
-      }
-    })
-    .catch(err => {
-      dispatch(getDataFailure("COMPANY", err));
-    });
+  try {
+    const response = await companyValidation(company);
+
+    if (response) {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      dispatch(getDataSuccess("COMPANY", customUrl));
+
+      navigate("Login", {
+        company
+      });
+    } else {
+      dispatch(getDataError("COMPANY", response.error));
+    }
+  } catch (err) {
+    dispatch(getDataFailure("COMPANY", err));
+  }
 };

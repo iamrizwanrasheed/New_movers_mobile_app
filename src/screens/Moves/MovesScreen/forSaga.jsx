@@ -110,7 +110,9 @@ function MovesScreen({
 
   return (
     <Container style={{ backgroundColor: "#fff" }}>
-      <StatusBar barStyle="default" />
+      <StatusBar
+        barStyle={Platform.OS === "ios" ? "default" : "dark-content"}
+      />
 
       <Content
         padder
@@ -220,11 +222,14 @@ function MovesScreen({
                       ) : null}
 
                       <Text style={styles.cardBasicInfo}>
-                        {move.truck_name}
-                        {move.minimum_time !== ""
-                          ? `${move.minimum_time} hours`
-                          : " "}
+                        {`${move.truck_name} 
+                        ${
+                          move.minimum_time !== ""
+                            ? `${move.minimum_time} hours`
+                            : " "
+                        }`}
                       </Text>
+
                       {move.driver || move.mover_2_name || move.mover_3_name ? (
                         <Text style={styles.cardCollaborators}>
                           {getCommaSeparatedValues(

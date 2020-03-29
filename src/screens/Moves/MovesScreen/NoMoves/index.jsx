@@ -1,10 +1,9 @@
 import React from "react";
 import { Text, View } from "native-base";
 
-// import { EmptyListContainer, EmptyListMessage } from "./styles";
 import styles from "./stylesNative";
 
-const NoMoves = () => {
+function NoMoves() {
   return (
     <View style={styles.emptyListContainer}>
       <Text style={styles.emptyListMessage}>
@@ -12,6 +11,6 @@ const NoMoves = () => {
       </Text>
     </View>
   );
-};
+}
 
 export default NoMoves;

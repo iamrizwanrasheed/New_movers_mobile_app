@@ -21,36 +21,22 @@ import {
   Fab,
   Container,
   Content,
-  // Badge,
   Button,
-  // Input,
-  // Item,
-  // ListItem,
-  // Left,
-  // Right,
   Toast,
   Icon
 } from "native-base";
 
 import {
-  // getTimeDiff,
-  // tConv24,
   showAlert,
-  // singleAlert,
   getFormattedDate,
   round
 } from "../../../utils/helperFunction";
-// import { calculateTaxes } from "../../../utils/screens/Moves/MoveDetailHelper";
-// import { getFormattedDate } from "../../../utils/helperFunction";
-// import { showAlert, singleAlert } from "../../../utils/helperFunction";
-// import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
 import MoneySection from "../../../components/Money/MoneySection/index";
 import WhoSection from "../../../components/Who/WhoSection";
-import WhatSection from "../../../components/What/WhatSection";
-import WhereSection from "../../../components/Where/WhereSection";
-import WhenSection from "../../../components/When/WhenSection";
-import HowSection from "../../../components/How/HowSection";
-// import ExpandableCard from "../../../components/OldExpandableCard";
+import WhatSection from "../../../components/What";
+import WhereSection from "../../../components/Where";
+import WhenSection from "../../../components/When";
+import HowSection from "../../../components/How";
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
 import { movedetails } from "../../../api";
@@ -59,8 +45,6 @@ import onChangeTextHandler from "./ChangeTextHandler";
 import onPressOk from "./OnPressOk";
 
 import styles from "./stylesNative";
-// import { round } from "../../../utils/helperFunction";
-// let app = require('../../../app.json');
 
 import RenderBadge from "./Badge";
 import RenderCompleteMoveModal from "./CompleteMoveModal";
@@ -68,18 +52,20 @@ import RenderCompleteMoveModal from "./CompleteMoveModal";
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
-// class MoveDetailScreen extends React.Component {
 function MoveDetailScreen(props) {
-  // console.log(props.move.data);
-  const [stateData, setStateData] = useState(
-    (props.move && props.move.data) || {}
-  );
+  const {
+    move,
+    navigation,
+    getMoveDetails,
+    updateCostsSelected,
+    isFetching
+  } = props;
+
+  const [stateData, setStateData] = useState((move && move.data) || {});
   const [timeout, set_timeout] = useState(0);
   // Message to show on app
   const [stateAlert, setStateAlert] = useState("");
-  // Total cost and total taxes amount
-  // const [totalCost, setTotalCost] = useState(0);
-  // const [totalTaxes, setTotalTaxes] = useState(0);
+
   // Complete modal values
   const [stateReceiverSelected, setStateReceiverSelected] = useState(null);
   const [statePaymentTypeSelected, setStatePaymentTypeSelected] = useState(
@@ -89,8 +75,7 @@ function MoveDetailScreen(props) {
   const [stateIsCompleteMoveModal, setStateIsCompleteMoveModal] = useState(
     false
   );
-  const [stateIsConfirm, setStateIsConfirm] = useState(false);
-  const [stateIsStartmove, setStateIsStartmove] = useState(false);
+
   const [stateActionColor, setStateActionColor] = useState("");
   const [stateActionIcon, setStateActionIcon] = useState("");
   const [stateActionName, setStateActionName] = useState("");
@@ -100,60 +85,32 @@ function MoveDetailScreen(props) {
       "roboto-regular": robotoRegular,
       "roboto-bold": robotoBold
     });
-    // Set fontLoaded to true when Fonts is loaded
-    // setFontLoaded(true);
   }
 
-  // constructor(props) {
-  //   super(props);
-  //   this.state = {
-  //     data: (props.move && props.move.data) || {},
-  //     // Message to show on app
-  //     alert: "",
-  //     // Total cost and total taxes amount
-  //     totalCost: 0,
-  //     totalTaxes: 0,
-  //     // Complete modal values
-  //     receiverSelected: null,
-  //     paymentTypeSelected: null,
-  //     paymentAmount: 0
-  //   };
-  //   // Timeout to wait N seconds after each onChangeText to submit to API
-  //   this.timeout = 0;
-  // }
-
   useEffect(() => {
-    const moveRecordId = props.navigation.getParam("id");
-    props.navigation.setParams({
-      getMoveDetails: props.getMoveDetails
+    const moveRecordId = navigation.getParam("id");
+    navigation.setParams({
+      getMoveDetails
     });
 
     loadFont();
 
-    props.getMoveDetails(moveRecordId);
+    getMoveDetails(moveRecordId);
   }, []);
 
-  // async componentDidMount() {
-  //   const moveRecordId = this.props.navigation.getParam("id");
-  //   this.props.navigation.setParams({
-  //     getMoveDetails: this.props.getMoveDetails
-  //   });
-  //   this.props.getMoveDetails(moveRecordId);
-  // }
-
   useEffect(() => {
-    if (!props.move.isFetching && stateData !== props.move.data) {
+    if (!move.isFetching && stateData !== move.data) {
       // console.log(props.move.data); err here
 
-      const { stage, sub_stage, color } = props.move.data;
-      const { received } = props.move.data.move;
+      const { stage, sub_stage, color } = move.data;
+      const { received } = move.data.move;
 
       let message;
       let actionColor;
       let actionName;
       let actionIcon;
       // Set the header bar color param to the current color returned from API
-      props.navigation.setParams({ color });
+      navigation.setParams({ color });
       // Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage === null) && sub_stage === "Start") {
         // Move is Booked and is Started, extra check stage === null because some exceptions
@@ -186,15 +143,10 @@ function MoveDetailScreen(props) {
         actionColor = "#1e88e5";
         actionName = "submit";
         actionIcon = "share";
-      } else {
-        // console.log(stage, sub_stage);
-        // console.log(
-        //   "conditions not match! stilll remain to check substage payment and post"
-        // );
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
-      if (props.move.data.unconfirmed) {
-        message = ` Unconfirmed by ${props.move.data.unconfirmed}`;
+      if (move.data.unconfirmed) {
+        message = ` Unconfirmed by ${move.data.unconfirmed}`;
       }
       // Check for substage Payment and Post and overwrite all message built with the following
       if (sub_stage === "Payment") {
@@ -204,21 +156,13 @@ function MoveDetailScreen(props) {
         message = "";
       }
       /* END Total cost and taxes calulation */
-      setStateData(props.move.data || {});
+      setStateData(move.data || {});
       setStateAlert(message);
       setStateActionColor(actionColor);
       setStateActionIcon(actionIcon);
       setStateActionName(actionName);
-      // return {
-      //   data: props.move.data || {},
-      //   actionName,
-      //   actionColor,
-      //   actionIcon,
-      //   alert: message
-      // };
     }
-    // return null;
-  }, [props.move]);
+  }, [move]);
 
   function toggleCompleteModal() {
     setStateIsCompleteMoveModal(!stateIsCompleteMoveModal);
@@ -235,19 +179,6 @@ function MoveDetailScreen(props) {
     }, 1500);
   }
 
-  // alert Cancel click event
-  function onPressCancel(action) {
-    switch (action) {
-      case "confirm":
-        setStateIsConfirm(false);
-        break;
-      case "start":
-        setStateIsStartmove(false);
-        break;
-      default:
-    }
-  }
-
   /**
    * Generic move handleclick,
    */
@@ -256,7 +187,6 @@ function MoveDetailScreen(props) {
       showAlert(
         () => onPressOk(type, date, stateData, props),
         undefined,
-        () => onPressCancel(type),
         title,
         content
       );
@@ -272,7 +202,6 @@ function MoveDetailScreen(props) {
     showAlert(
       () => onPressOk("confirm", undefined, stateData, props),
       undefined,
-      onPressCancel("confirm"),
       alertTitle,
       alertContent
     );
@@ -361,36 +290,6 @@ function MoveDetailScreen(props) {
     }
   }
 
-  /**
-   * Show complete handle click
-   */
-  // completeHandleClick = () => {
-  //   const { data } = this.state;
-  //   const { balanceDue } = data.move.balance_due;
-  //   if (balanceDue > 0.0) {
-  //     // when payment is incomplete
-  //     const alertTitle = "Payment incomplete.";
-  //     const alertContent = "Balance due must be $0.00 to complete this move";
-  //     singleAlert(
-  //       () => this.onPressCancel("payment"),
-  //       alertTitle,
-  //       alertContent
-  //     );
-  //   } else {
-  //     // when payment is complete
-  //     const alertTitle = "Complete this move?";
-  //     const alertContent =
-  //       "You will no longer be able to edit the move contract.";
-  //     showAlert(
-  //       () => onPressOk("complete"),
-  //       undefined,
-  //       this.onPressCancel("complete"),
-  //       alertTitle,
-  //       alertContent
-  //     );
-  //   }
-  // };
-
   function renderAlerts(item, importance) {
     if (item !== "") {
       return RenderBadge(item, importance);
@@ -398,9 +297,14 @@ function MoveDetailScreen(props) {
     return null;
   }
 
-  // render() {
-  const { getMoveDetails, updateCostsSelected, move } = props;
-  // const { data, alert, actionColor, actionIcon, actionName } = this.state;
+  function refreshControl() {
+    return (
+      <RefreshControl
+        refreshing={move.isFetching}
+        onRefresh={() => getMoveDetails(stateData.move.id)}
+      />
+    );
+  }
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
   return (
@@ -411,16 +315,7 @@ function MoveDetailScreen(props) {
         keyboardVerticalOffset={80}
       >
         <Container>
-          <Content
-            padder
-            refreshControl={
-              // eslint-disable-next-line react/jsx-wrap-multilines
-              <RefreshControl
-                refreshing={move.isFetching}
-                onRefresh={() => getMoveDetails(stateData.move.id)}
-              />
-            }
-          >
+          <Content padder refreshControl={refreshControl()}>
             {stateAlert ? (
               <Text style={styles.cardConfirmationText}>
                 <FontAwesome
@@ -607,7 +502,7 @@ function MoveDetailScreen(props) {
                 propagateSwipe
               >
                 <RenderCompleteMoveModal
-                  isFetching={props.isFetching}
+                  isFetching={isFetching}
                   data={stateData}
                   receiverSelected={stateReceiverSelected}
                   paymentTypeSelected={statePaymentTypeSelected}
@@ -662,7 +557,6 @@ function MoveDetailScreen(props) {
     </Root>
   );
 }
-// }
 
 MoveDetailScreen.navigationOptions = ({ navigation }) => ({
   title: `${navigation.getParam("clientName")} · ${getFormattedDate(

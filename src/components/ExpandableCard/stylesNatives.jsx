@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-var styles = StyleSheet.create({
+const styles = StyleSheet.create({
   container: {
     position: "relative",
     marginBottom: 8,
@@ -13,7 +13,6 @@ var styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: "#fff",
     borderColor: "#ccc",
-    // borderWidth: StyleSheet.hairlineWidth,
     borderWidth: 1,
     height: "100%",
     marginLeft: 0,
@@ -46,7 +45,6 @@ var styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center"
-    // paddingBottom: 8,
   },
   alertContainer: {
     flexDirection: "row-reverse",

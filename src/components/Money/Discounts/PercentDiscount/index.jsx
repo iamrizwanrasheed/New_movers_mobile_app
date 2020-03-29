@@ -71,7 +71,6 @@ const CashDiscount = ({
             placeholderTextColor="gray"
             defaultValue={description}
             editable={false}
-            // keyboardType="decimal-pad"
           />
           {/* </Item> */}
         </View>
@@ -81,11 +80,3 @@ const CashDiscount = ({
 );
 
 export default CashDiscount;
-
-// packing Supplies
-// Other Cost
-// Surcharge
-// Fuel
-// Ferries & Tolls
-// Tip
-// Stair Charge

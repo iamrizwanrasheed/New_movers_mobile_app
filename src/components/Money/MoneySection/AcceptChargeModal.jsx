@@ -61,7 +61,7 @@ export default function AcceptChargeModal(
       : money.settlement.amount || 0;
 
   const fuelAmount =
-    move.fuel_cost_selected !== fuelSelected ? 0 : money.fuel.fuel_cost || 0;
+    move.fuel_cost_selected !== fuelSelected ? 0 : money.fuel.amount || 0;
 
   const fuelKilometers =
     move.fuel_cost_selected !== fuelSelected ? 0 : money.fuel.kilometers || 0;

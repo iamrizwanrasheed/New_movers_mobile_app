@@ -1199,22 +1199,20 @@ export const getPaymentStateDataSuccess = (item, data = null) => ({
   data
 });
 
-export const setConfirmAction = moveRecordId => dispatch => {
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      setConfirmAPI(token, company, moveRecordId)
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(setConfirmDataSuccess("MOVEDETAIL", response.data));
-          } else {
-            dispatch(getDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(getDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+export const setConfirmAction = moveRecordId => async dispatch => {
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await setConfirmAPI(token, company, moveRecordId);
+
+    if (response.status === "ok") {
+      dispatch(setConfirmDataSuccess("MOVEDETAIL", response.data));
+    } else {
+      dispatch(getDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(getDataFailure("MOVEDETAIL"));
+  }
 };
 
 /* see whats */
@@ -1287,93 +1285,97 @@ export const updateCostsSelected = (
   amountPMidMonthDiscount,
   notesPMidMonthDiscount
   // end 10% discount
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setCostsSelectedSuccess(
-                "MOVEDETAIL",
-                gstHst,
-                pst,
-                packingSelected,
-                packingAmount,
-                otherCostSelected,
-                otherCostAmount,
-                surchargeSelected,
-                surchargeAmount,
-                tipSelected,
-                tipAmount,
-                ferriesSelected,
-                ferriesAmount,
-                settlementSelected,
-                settlementAmount,
-                fuelSelected,
-                fuelKilometers,
-                fuelType,
-                fuelAmount,
-                fuelCost,
-                insuranceSelected,
-                insuranceType,
-                insuranceAmount,
-                insuranceValuation,
-                insuranceCost,
-                discount1Selected,
-                discount1Type,
-                discount1Amount,
-                discount1Cost,
-                discount2Selected,
-                discount2Type,
-                discount2Amount,
-                discount2Cost,
-                discount3Selected,
-                discount3Type,
-                discount3Amount,
-                discount3Cost,
-                newTotalCost,
-                newBalanceDue,
-                stairChargeAmount,
-                stairChargeType,
-                stairChargeStairs,
-                stairChargeSelected,
-                stairChargeCost,
-                // init 3% discount
-                threePCashDiscountSelected,
-                newTotalCostCalculateThreePercent,
-                discountTypethreePCashDiscount,
-                amountThreePCashDiscount,
-                notesthreePCashDiscount,
-                // end 3% discount
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
 
-                // init 5% discount
-                fivePSeniorsDiscountSelected,
-                newTotalCostCalculateFiveSeniorsPercent,
-                discountTypeFivePSeniorsDiscount,
-                amountFivePSeniorsDiscount,
-                notesFivePSeniorsDiscount,
-                // end 5% discount
+    if (response.status === "ok") {
+      dispatch(
+        setCostsSelectedSuccess(
+          "MOVEDETAIL",
+          gstHst,
+          pst,
+          packingSelected,
+          packingAmount,
+          otherCostSelected,
+          otherCostAmount,
+          surchargeSelected,
+          surchargeAmount,
+          tipSelected,
+          tipAmount,
+          ferriesSelected,
+          ferriesAmount,
+          settlementSelected,
+          settlementAmount,
+          fuelSelected,
+          fuelKilometers,
+          fuelType,
+          fuelAmount,
+          fuelCost,
+          insuranceSelected,
+          insuranceType,
+          insuranceAmount,
+          insuranceValuation,
+          insuranceCost,
+          discount1Selected,
+          discount1Type,
+          discount1Amount,
+          discount1Cost,
+          discount2Selected,
+          discount2Type,
+          discount2Amount,
+          discount2Cost,
+          discount3Selected,
+          discount3Type,
+          discount3Amount,
+          discount3Cost,
+          newTotalCost,
+          newBalanceDue,
+          stairChargeAmount,
+          stairChargeType,
+          stairChargeStairs,
+          stairChargeSelected,
+          stairChargeCost,
+          // init 3% discount
+          threePCashDiscountSelected,
+          newTotalCostCalculateThreePercent,
+          discountTypethreePCashDiscount,
+          amountThreePCashDiscount,
+          notesthreePCashDiscount,
+          // end 3% discount
 
-                // init 10% discount
-                tenPMidMonthDiscountSelected,
-                newTotalCostCalculateTenMidMonthPercent,
-                discountTypeTenPMidMonthDiscount,
-                amountPMidMonthDiscount,
-                notesPMidMonthDiscount
-                // end 10% discount
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+          // init 5% discount
+          fivePSeniorsDiscountSelected,
+          newTotalCostCalculateFiveSeniorsPercent,
+          discountTypeFivePSeniorsDiscount,
+          amountFivePSeniorsDiscount,
+          notesFivePSeniorsDiscount,
+          // end 5% discount
+
+          // init 10% discount
+          tenPMidMonthDiscountSelected,
+          newTotalCostCalculateTenMidMonthPercent,
+          discountTypeTenPMidMonthDiscount,
+          amountPMidMonthDiscount,
+          notesPMidMonthDiscount
+          // end 10% discount
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount1Type = (
@@ -1391,39 +1393,45 @@ export const updateDiscount1Type = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setDiscountType1Success(
-                "MOVEDETAIL",
-                discountType,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setDiscountType1Success(
+          "MOVEDETAIL",
+          discountType,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount1Amount = (
@@ -1441,62 +1449,69 @@ export const updateDiscount1Amount = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setDiscountAmount1Success(
-                "MOVEDETAIL",
-                discountAmount,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setDiscountAmount1Success(
+          "MOVEDETAIL",
+          discountAmount,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount1Notes = (
   moveId,
   fieldsToUpdate,
   discountNote
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(setDiscountNotes1Success("MOVEDETAIL", discountNote));
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(setDiscountNotes1Success("MOVEDETAIL", discountNote));
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount2Type = (
@@ -1514,39 +1529,43 @@ export const updateDiscount2Type = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setDiscountType2Success(
-                "MOVEDETAIL",
-                discountType,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setDiscountType2Success(
+          "MOVEDETAIL",
+          discountType,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount2Amount = (
@@ -1564,62 +1583,69 @@ export const updateDiscount2Amount = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setDiscountAmount2Success(
-                "MOVEDETAIL",
-                discountAmount,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setDiscountAmount2Success(
+          "MOVEDETAIL",
+          discountAmount,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount2Notes = (
   moveId,
   fieldsToUpdate,
   discountNote
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(setDiscountNotes2Success("MOVEDETAIL", discountNote));
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(setDiscountNotes2Success("MOVEDETAIL", discountNote));
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount3Type = (
@@ -1637,39 +1663,43 @@ export const updateDiscount3Type = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setDiscountType3Success(
-                "MOVEDETAIL",
-                discountType,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setDiscountType3Success(
+          "MOVEDETAIL",
+          discountType,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount3Amount = (
@@ -1687,62 +1717,68 @@ export const updateDiscount3Amount = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setDiscountAmount3Success(
-                "MOVEDETAIL",
-                discountAmount,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setDiscountAmount3Success(
+          "MOVEDETAIL",
+          discountAmount,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDiscount3Notes = (
   moveId,
   fieldsToUpdate,
   discountNote
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(setDiscountNotes3Success("MOVEDETAIL", discountNote));
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(setDiscountNotes3Success("MOVEDETAIL", discountNote));
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateFuelType = (
@@ -1760,39 +1796,43 @@ export const updateFuelType = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setFuelTypeSuccess(
-                "MOVEDETAIL",
-                fuelType,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setFuelTypeSuccess(
+          "MOVEDETAIL",
+          fuelType,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateFuelAmount = (
@@ -1810,39 +1850,42 @@ export const updateFuelAmount = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setFuelAmountSuccess(
-                "MOVEDETAIL",
-                fuelAmount,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setFuelAmountSuccess(
+          "MOVEDETAIL",
+          fuelAmount,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateFuelKilometers = (
@@ -1860,39 +1903,42 @@ export const updateFuelKilometers = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setFuelKilometersSuccess(
-                "MOVEDETAIL",
-                fuelKilometers,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setFuelKilometersSuccess(
+          "MOVEDETAIL",
+          fuelKilometers,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateInsuranceType = (
@@ -1910,39 +1956,43 @@ export const updateInsuranceType = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setInsuranceTypeSuccess(
-                "MOVEDETAIL",
-                insuranceType,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setInsuranceTypeSuccess(
+          "MOVEDETAIL",
+          insuranceType,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateInsuranceAmount = (
@@ -1960,39 +2010,42 @@ export const updateInsuranceAmount = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setInsuranceAmountSuccess(
-                "MOVEDETAIL",
-                insuranceAmount,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setInsuranceAmountSuccess(
+          "MOVEDETAIL",
+          insuranceAmount,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateInsuranceValuation = (
@@ -2010,39 +2063,42 @@ export const updateInsuranceValuation = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setInsuranceValuationSuccess(
-                "MOVEDETAIL",
-                insuranceValuation,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setInsuranceValuationSuccess(
+          "MOVEDETAIL",
+          insuranceValuation,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateMoveCostType = (
@@ -2065,43 +2121,47 @@ export const updateMoveCostType = (
   balanceDue,
   timeBreak,
   timeDiffFormatted
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              updateMoveCostTypeSuccess(
-                "MOVEDETAIL",
-                value,
-                moveCost,
-                discount1Cost,
-                discount2Cost,
-                discount3Cost,
-                fuelCost,
-                insuranceCost,
-                newStairChargeCost,
-                newTotalCostCalculateThreePercent,
-                newTotalCostCalculateFiveSeniorsPercent,
-                newTotalCostCalculateTenMidMonthPercent,
-                totalCostWithTaxes,
-                hstTax,
-                pstTax,
-                balanceDue,
-                timeDiffFormatted
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        updateMoveCostTypeSuccess(
+          "MOVEDETAIL",
+          value,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          totalCostWithTaxes,
+          hstTax,
+          pstTax,
+          balanceDue,
+          timeDiffFormatted
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateMoveHourlyRate = (
@@ -2123,43 +2183,46 @@ export const updateMoveHourlyRate = (
   pstTax,
   balanceDue,
   timeDiffFormatted
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              updateMoveHourlyRateSuccess(
-                "MOVEDETAIL",
-                value,
-                moveCost,
-                discount1Cost,
-                discount2Cost,
-                discount3Cost,
-                fuelCost,
-                insuranceCost,
-                newStairChargeCost,
-                newTotalCostCalculateThreePercent,
-                newTotalCostCalculateFiveSeniorsPercent,
-                newTotalCostCalculateTenMidMonthPercent,
-                totalCostWithTaxes,
-                hstTax,
-                pstTax,
-                balanceDue,
-                timeDiffFormatted
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        updateMoveHourlyRateSuccess(
+          "MOVEDETAIL",
+          value,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          totalCostWithTaxes,
+          hstTax,
+          pstTax,
+          balanceDue,
+          timeDiffFormatted
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateDeposit = (
@@ -2177,39 +2240,42 @@ export const updateDeposit = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setDepositSuccess(
-                "MOVEDETAIL",
-                depositAmount,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setDepositSuccess(
+          "MOVEDETAIL",
+          depositAmount,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateGstTaxChecked = (
@@ -2227,39 +2293,42 @@ export const updateGstTaxChecked = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setGstTaxCheckedSuccess(
-                "MOVEDETAIL",
-                gstTaxChecked,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setGstTaxCheckedSuccess(
+          "MOVEDETAIL",
+          gstTaxChecked,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updatePstTaxChecked = (
@@ -2277,58 +2346,64 @@ export const updatePstTaxChecked = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setPstTaxCheckedSuccess(
-                "MOVEDETAIL",
-                pstTaxChecked,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setPstTaxCheckedSuccess(
+          "MOVEDETAIL",
+          pstTaxChecked,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
-export const updateCharges = (moveId, fieldsToUpdate) => dispatch => {
+export const updateCharges = (moveId, fieldsToUpdate) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(updateChargesSuccess("MOVEDETAIL"));
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(updateChargesSuccess("MOVEDETAIL"));
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updatePackingAmount = (
@@ -2339,32 +2414,36 @@ export const updatePackingAmount = (
   newBalanceDue,
   pstTax,
   hstTax
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setPackingAmountDataSuccess(
-                "MOVEDETAIL",
-                newPackingCost,
-                totalCostWithTaxes,
-                newBalanceDue,
-                pstTax,
-                hstTax
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setPackingAmountDataSuccess(
+          "MOVEDETAIL",
+          newPackingCost,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateOtherCostAmount = (
@@ -2375,32 +2454,35 @@ export const updateOtherCostAmount = (
   newBalanceDue,
   pstTax,
   hstTax
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setOtherCostAmountDataSuccess(
-                "MOVEDETAIL",
-                newOtherCost,
-                totalCostWithTaxes,
-                newBalanceDue,
-                pstTax,
-                hstTax
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setOtherCostAmountDataSuccess(
+          "MOVEDETAIL",
+          newOtherCost,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateSurchargeCostAmount = (
@@ -2411,32 +2493,36 @@ export const updateSurchargeCostAmount = (
   newBalanceDue,
   pstTax,
   hstTax
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setSurchargeCostAmountDataSuccess(
-                "MOVEDETAIL",
-                newSurchargeCost,
-                totalCostWithTaxes,
-                newBalanceDue,
-                pstTax,
-                hstTax
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setSurchargeCostAmountDataSuccess(
+          "MOVEDETAIL",
+          newSurchargeCost,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateTipCostAmount = (
@@ -2447,32 +2533,35 @@ export const updateTipCostAmount = (
   newBalanceDue,
   pstTax,
   hstTax
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setTipAmountDataSuccess(
-                "MOVEDETAIL",
-                newTipAmount,
-                totalCostWithTaxes,
-                newBalanceDue,
-                pstTax,
-                hstTax
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setTipAmountDataSuccess(
+          "MOVEDETAIL",
+          newTipAmount,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateSettlementCostAmount = (
@@ -2485,35 +2574,40 @@ export const updateSettlementCostAmount = (
   pstTax,
   hstTax,
   sendConfirm
-) => dispatch => {
+) => async dispatch => {
   const params = [];
   params.push(`send_settlement_mail=${sendConfirm}`);
   params.push(`move_record_settlement_id=${settlementId}`);
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, params)
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setSettlementAmountDataSuccess(
-                "MOVEDETAIL",
-                settlementAmount,
-                totalCostWithTaxes,
-                newBalanceDue,
-                pstTax,
-                hstTax
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      params
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setSettlementAmountDataSuccess(
+          "MOVEDETAIL",
+          settlementAmount,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateFerryCostAmount = (
@@ -2524,32 +2618,36 @@ export const updateFerryCostAmount = (
   newBalanceDue,
   pstTax,
   hstTax
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setFerryAmountSuccess(
-                "MOVEDETAIL",
-                ferryAmount,
-                totalCostWithTaxes,
-                newBalanceDue,
-                pstTax,
-                hstTax
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setFerryAmountSuccess(
+          "MOVEDETAIL",
+          ferryAmount,
+          totalCostWithTaxes,
+          newBalanceDue,
+          pstTax,
+          hstTax
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updatePaymentAmount = (
@@ -2623,110 +2721,113 @@ export const setCostHourlyStartAction = (
   timeStart,
   subStage,
   timeDiff
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      const fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${moveCostId}][start]`,
-          value: timeStart
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-          value: newMoveCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount]`,
-          value: newDiscount1Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount2]`,
-          value: newDiscount2Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount3]`,
-          value: newDiscount3Cost
-        },
-        {
-          fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-          value: newFuelCost
-        },
-        {
-          fieldId: `insurance[${moveCostId}][insurance_cost]`,
-          value: newInsuranceCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-          value: newTotalCostCalculateThreePercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-          value: newTotalCostCalculateFiveSeniorsPercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-          value: newTotalCostCalculateTenMidMonthPercent
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: newBalanceDue
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: newTotalCost
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][hours]`,
-          value: timeDiff
-        }
-      ];
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setCostHourlyStartDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCostCalculateThreePercent,
-                newTotalCostCalculateFiveSeniorsPercent,
-                newTotalCostCalculateTenMidMonthPercent,
-                newTotalCost,
-                newBalanceDue,
-                timeStart,
-                response.data,
-                subStage,
-                hstTax,
-                pstTax,
-                timeDiff
-              )
-            );
-          } else {
-            // alert(response.error);
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          // alert(err);
 
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const fieldsToUpdate = [
+      {
+        fieldId: `cost_hourly[${moveCostId}][start]`,
+        value: timeStart
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+        value: newMoveCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount]`,
+        value: newDiscount1Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount2]`,
+        value: newDiscount2Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount3]`,
+        value: newDiscount3Cost
+      },
+      {
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        value: newFuelCost
+      },
+      {
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        value: newInsuranceCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: newTotalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: newTotalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: newTotalCostCalculateTenMidMonthPercent
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: newBalanceDue
+      },
+      {
+        fieldId: `move_record[total_cost]`,
+        value: newTotalCost
+      },
+      {
+        fieldId: `move_record[gst_hst]`,
+        value: hstTax
+      },
+      {
+        fieldId: `move_record[pst]`,
+        value: pstTax
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][hours]`,
+        value: timeDiff
+      }
+    ];
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setCostHourlyStartDataSuccess(
+          "MOVEDETAIL",
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          newTotalCost,
+          newBalanceDue,
+          timeStart,
+          response.data,
+          subStage,
+          hstTax,
+          pstTax,
+          timeDiff
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const setCostHourlyStopAction = (
@@ -2748,107 +2849,113 @@ export const setCostHourlyStopAction = (
   balanceDue,
   timeStop,
   timeDiff
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      const fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${moveCostId}][stop]`,
-          value: timeStop
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-          value: newMoveCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount]`,
-          value: newDiscount1Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount2]`,
-          value: newDiscount2Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount3]`,
-          value: newDiscount3Cost
-        },
-        {
-          fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-          value: newFuelCost
-        },
-        {
-          fieldId: `insurance[${moveCostId}][insurance_cost]`,
-          value: newInsuranceCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-          value: newTotalCostCalculateThreePercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-          value: newTotalCostCalculateFiveSeniorsPercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-          value: newTotalCostCalculateTenMidMonthPercent
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: balanceDue
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][hours]`,
-          value: timeDiff
-        }
-      ];
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setCostHourlyStopDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCostCalculateThreePercent,
-                newTotalCostCalculateFiveSeniorsPercent,
-                newTotalCostCalculateTenMidMonthPercent,
-                totalCostWithTaxes,
-                balanceDue,
-                timeStop,
-                response.data,
-                "Stop", // Keep substage on stop
-                hstTax,
-                pstTax,
-                timeDiff
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const fieldsToUpdate = [
+      {
+        fieldId: `cost_hourly[${moveCostId}][stop]`,
+        value: timeStop
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+        value: newMoveCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount]`,
+        value: newDiscount1Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount2]`,
+        value: newDiscount2Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount3]`,
+        value: newDiscount3Cost
+      },
+      {
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        value: newFuelCost
+      },
+      {
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        value: newInsuranceCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: newTotalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: newTotalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: newTotalCostCalculateTenMidMonthPercent
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: balanceDue
+      },
+      {
+        fieldId: `move_record[total_cost]`,
+        value: totalCostWithTaxes
+      },
+      {
+        fieldId: `move_record[gst_hst]`,
+        value: hstTax
+      },
+      {
+        fieldId: `move_record[pst]`,
+        value: pstTax
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][hours]`,
+        value: timeDiff
+      }
+    ];
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setCostHourlyStopDataSuccess(
+          "MOVEDETAIL",
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          totalCostWithTaxes,
+          balanceDue,
+          timeStop,
+          response.data,
+          "Stop", // Keep substage on stop
+          hstTax,
+          pstTax,
+          timeDiff
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const setCostHourlyBreakAction = (
@@ -2870,106 +2977,112 @@ export const setCostHourlyBreakAction = (
   balanceDue,
   timeBreak,
   timeDiff
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      const fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${moveCostId}][breaks]`,
-          value: timeBreak
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-          value: newMoveCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount]`,
-          value: newDiscount1Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount2]`,
-          value: newDiscount2Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount3]`,
-          value: newDiscount3Cost
-        },
-        {
-          fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-          value: newFuelCost
-        },
-        {
-          fieldId: `insurance[${moveCostId}][insurance_cost]`,
-          value: newInsuranceCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-          value: newTotalCostCalculateThreePercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-          value: newTotalCostCalculateFiveSeniorsPercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-          value: newTotalCostCalculateTenMidMonthPercent
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: balanceDue
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][hours]`,
-          value: timeDiff
-        }
-      ];
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setCostHourlyBreakDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCostCalculateThreePercent,
-                newTotalCostCalculateFiveSeniorsPercent,
-                newTotalCostCalculateTenMidMonthPercent,
-                totalCostWithTaxes,
-                balanceDue,
-                timeBreak,
-                response.data,
-                hstTax,
-                pstTax,
-                timeDiff
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const fieldsToUpdate = [
+      {
+        fieldId: `cost_hourly[${moveCostId}][breaks]`,
+        value: timeBreak
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+        value: newMoveCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount]`,
+        value: newDiscount1Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount2]`,
+        value: newDiscount2Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount3]`,
+        value: newDiscount3Cost
+      },
+      {
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        value: newFuelCost
+      },
+      {
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        value: newInsuranceCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: newTotalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: newTotalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: newTotalCostCalculateTenMidMonthPercent
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: balanceDue
+      },
+      {
+        fieldId: `move_record[total_cost]`,
+        value: totalCostWithTaxes
+      },
+      {
+        fieldId: `move_record[gst_hst]`,
+        value: hstTax
+      },
+      {
+        fieldId: `move_record[pst]`,
+        value: pstTax
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][hours]`,
+        value: timeDiff
+      }
+    ];
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setCostHourlyBreakDataSuccess(
+          "MOVEDETAIL",
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          totalCostWithTaxes,
+          balanceDue,
+          timeBreak,
+          response.data,
+          hstTax,
+          pstTax,
+          timeDiff
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const setCostHourlyTravelAction = (
@@ -2991,107 +3104,112 @@ export const setCostHourlyTravelAction = (
   balanceDue,
   timeTravel,
   timeDiff
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      const fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${moveCostId}][travel]`,
-          value: timeTravel
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-          value: newMoveCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount]`,
-          value: newDiscount1Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount2]`,
-          value: newDiscount2Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount3]`,
-          value: newDiscount3Cost
-        },
-        {
-          fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-          value: newFuelCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-          value: newTotalCostCalculateThreePercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-          value: newTotalCostCalculateFiveSeniorsPercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-          value: newTotalCostCalculateTenMidMonthPercent
-        },
-        {
-          fieldId: `insurance[${moveCostId}][insurance_cost]`,
-          value: newInsuranceCost
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: balanceDue
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][hours]`,
-          value: timeDiff
-        }
-      ];
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
 
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setCostHourlyTravelDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCostCalculateThreePercent,
-                newTotalCostCalculateFiveSeniorsPercent,
-                newTotalCostCalculateTenMidMonthPercent,
-                totalCostWithTaxes,
-                balanceDue,
-                timeTravel,
-                response.data,
-                hstTax,
-                pstTax,
-                timeDiff
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+    const fieldsToUpdate = [
+      {
+        fieldId: `cost_hourly[${moveCostId}][travel]`,
+        value: timeTravel
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+        value: newMoveCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount]`,
+        value: newDiscount1Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount2]`,
+        value: newDiscount2Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount3]`,
+        value: newDiscount3Cost
+      },
+      {
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        value: newFuelCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: newTotalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: newTotalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: newTotalCostCalculateTenMidMonthPercent
+      },
+      {
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        value: newInsuranceCost
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: balanceDue
+      },
+      {
+        fieldId: `move_record[total_cost]`,
+        value: totalCostWithTaxes
+      },
+      {
+        fieldId: `move_record[gst_hst]`,
+        value: hstTax
+      },
+      {
+        fieldId: `move_record[pst]`,
+        value: pstTax
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][hours]`,
+        value: timeDiff
+      }
+    ];
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setCostHourlyTravelDataSuccess(
+          "MOVEDETAIL",
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          totalCostWithTaxes,
+          balanceDue,
+          timeTravel,
+          response.data,
+          hstTax,
+          pstTax,
+          timeDiff
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const setMinimumTotalTimeAction = (
@@ -3113,106 +3231,111 @@ export const setMinimumTotalTimeAction = (
   balanceDue,
   minimumTotalTime,
   timeDiff
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      const fieldsToUpdate = [
-        {
-          fieldId: `cost_hourly[${moveCostId}][minimum_time]`,
-          value: minimumTotalTime
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-          value: newMoveCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount]`,
-          value: newDiscount1Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount2]`,
-          value: newDiscount2Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount3]`,
-          value: newDiscount3Cost
-        },
-        {
-          fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-          value: newFuelCost
-        },
-        {
-          fieldId: `insurance[${moveCostId}][insurance_cost]`,
-          value: newInsuranceCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-          value: newTotalCostCalculateThreePercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-          value: newTotalCostCalculateFiveSeniorsPercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-          value: newTotalCostCalculateTenMidMonthPercent
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: balanceDue
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][hours]`,
-          value: timeDiff
-        }
-      ];
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setCostHourlyMinimumTotalTimeDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCostCalculateThreePercent,
-                newTotalCostCalculateFiveSeniorsPercent,
-                newTotalCostCalculateTenMidMonthPercent,
-                totalCostWithTaxes,
-                balanceDue,
-                minimumTotalTime,
-                response.data,
-                hstTax,
-                pstTax,
-                timeDiff
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const fieldsToUpdate = [
+      {
+        fieldId: `cost_hourly[${moveCostId}][minimum_time]`,
+        value: minimumTotalTime
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+        value: newMoveCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount]`,
+        value: newDiscount1Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount2]`,
+        value: newDiscount2Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount3]`,
+        value: newDiscount3Cost
+      },
+      {
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        value: newFuelCost
+      },
+      {
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        value: newInsuranceCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: newTotalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: newTotalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: newTotalCostCalculateTenMidMonthPercent
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: balanceDue
+      },
+      {
+        fieldId: `move_record[total_cost]`,
+        value: totalCostWithTaxes
+      },
+      {
+        fieldId: `move_record[gst_hst]`,
+        value: hstTax
+      },
+      {
+        fieldId: `move_record[pst]`,
+        value: pstTax
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][hours]`,
+        value: timeDiff
+      }
+    ];
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        setCostHourlyMinimumTotalTimeDataSuccess(
+          "MOVEDETAIL",
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          totalCostWithTaxes,
+          balanceDue,
+          minimumTotalTime,
+          response.data,
+          hstTax,
+          pstTax,
+          timeDiff
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const setEstimatedWorkTimeAction = (
@@ -3234,140 +3357,144 @@ export const setEstimatedWorkTimeAction = (
   balanceDue,
   estimatedWorkTime,
   timeDiff
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      const fieldsToUpdate = [
-        {
-          fieldId: `move_record_date[${moveCostId}][estimation_time]`,
-          value: estimatedWorkTime
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-          value: newMoveCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount]`,
-          value: newDiscount1Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount2]`,
-          value: newDiscount2Cost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discount3]`,
-          value: newDiscount3Cost
-        },
-        {
-          fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-          value: newFuelCost
-        },
-        {
-          fieldId: `insurance[${moveCostId}][insurance_cost]`,
-          value: newInsuranceCost
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-          value: newTotalCostCalculateThreePercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-          value: newTotalCostCalculateFiveSeniorsPercent
-        },
-        {
-          fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-          value: newTotalCostCalculateTenMidMonthPercent
-        },
-        {
-          fieldId: `move_record[balance_due]`,
-          value: balanceDue
-        },
-        {
-          fieldId: `move_record[total_cost]`,
-          value: totalCostWithTaxes
-        },
-        {
-          fieldId: `move_record[gst_hst]`,
-          value: hstTax
-        },
-        {
-          fieldId: `move_record[pst]`,
-          value: pstTax
-        },
-        {
-          fieldId: `cost_hourly[${moveCostId}][hours]`,
-          value: timeDiff
-        }
-      ];
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setEstimationTimeDataSuccess(
-                "MOVEDETAIL",
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCostCalculateThreePercent,
-                newTotalCostCalculateFiveSeniorsPercent,
-                newTotalCostCalculateTenMidMonthPercent,
-                totalCostWithTaxes,
-                balanceDue,
-                estimatedWorkTime,
-                response.data,
-                hstTax,
-                pstTax,
-                timeDiff
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const fieldsToUpdate = [
+      {
+        fieldId: `move_record_date[${moveCostId}][estimation_time]`,
+        value: estimatedWorkTime
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][move_cost]`,
+        value: newMoveCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount]`,
+        value: newDiscount1Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount2]`,
+        value: newDiscount2Cost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discount3]`,
+        value: newDiscount3Cost
+      },
+      {
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        value: newFuelCost
+      },
+      {
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        value: newInsuranceCost
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        value: newTotalCostCalculateThreePercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        value: newTotalCostCalculateFiveSeniorsPercent
+      },
+      {
+        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        value: newTotalCostCalculateTenMidMonthPercent
+      },
+      {
+        fieldId: `move_record[balance_due]`,
+        value: balanceDue
+      },
+      {
+        fieldId: `move_record[total_cost]`,
+        value: totalCostWithTaxes
+      },
+      {
+        fieldId: `move_record[gst_hst]`,
+        value: hstTax
+      },
+      {
+        fieldId: `move_record[pst]`,
+        value: pstTax
+      },
+      {
+        fieldId: `cost_hourly[${moveCostId}][hours]`,
+        value: timeDiff
+      }
+    ];
+
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setEstimationTimeDataSuccess(
+          "MOVEDETAIL",
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          totalCostWithTaxes,
+          balanceDue,
+          estimatedWorkTime,
+          response.data,
+          hstTax,
+          pstTax,
+          timeDiff
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
-export const setCompleteStage = moveRecordId => dispatch => {
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      setCompleteStageAPI(token, company, moveRecordId)
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(setCompleteStageDataSuccess("MOVEDETAIL", response.data));
-          }
-        })
-        .catch(err => {
-          dispatch(getDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+export const setCompleteStage = moveRecordId => async dispatch => {
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await setCompleteStageAPI(token, company, moveRecordId);
+
+    if (response.status === "ok") {
+      dispatch(setCompleteStageDataSuccess("MOVEDETAIL", response.data));
+    }
+  } catch (err) {
+    dispatch(getDataFailure("MOVEDETAIL"));
+  }
 };
 
-export const setSendInvoiceStage = (moveRecordId, payNow) => dispatch => {
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      setSendInvoiceStageAPI(token, company, moveRecordId, payNow)
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setSendInvoiceStageDataSuccess("MOVEDETAIL", response.data)
-            );
-          }
-        })
-        .catch(err => {
-          dispatch(getDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+export const setSendInvoiceStage = (moveRecordId, payNow) => async dispatch => {
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await setSendInvoiceStageAPI(
+      token,
+      company,
+      moveRecordId,
+      payNow
+    );
+    if (response.status === "ok") {
+      dispatch(setSendInvoiceStageDataSuccess("MOVEDETAIL", response.data));
+    }
+  } catch (err) {
+    dispatch(getDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const moveDetailsAction = id => async dispatch => {
@@ -3497,39 +3624,44 @@ export const updateStairChargeType = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setStairChargeTypeSuccess(
-                "MOVEDETAIL",
-                stairChargeType,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setStairChargeTypeSuccess(
+          "MOVEDETAIL",
+          stairChargeType,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateStairChargeAmount = (
@@ -3547,39 +3679,44 @@ export const updateStairChargeAmount = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setStairChargeAmountSuccess(
-                "MOVEDETAIL",
-                stairChargeAmount,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(err => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setStairChargeAmountSuccess(
+          "MOVEDETAIL",
+          stairChargeAmount,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };
 
 export const updateStairChargeStairs = (
@@ -3597,37 +3734,41 @@ export const updateStairChargeStairs = (
   hstTax,
   pstTax,
   newBalanceDue
-) => dispatch => {
+) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-  AsyncStorage.getItem("access_token", (err, token) => {
-    AsyncStorage.getItem("company", (err, company) => {
-      updateMoveDetails(token, company, moveId, fieldsToUpdate, [])
-        .then(response => {
-          if (response.status === "ok") {
-            dispatch(
-              setStairChargeStairsSuccess(
-                "MOVEDETAIL",
-                stairChargeStairs,
-                newMoveCost,
-                newDiscount1Cost,
-                newDiscount2Cost,
-                newDiscount3Cost,
-                newFuelCost,
-                newInsuranceCost,
-                newStairChargeCost,
-                newTotalCost,
-                hstTax,
-                pstTax,
-                newBalanceDue
-              )
-            );
-          } else {
-            dispatch(updateDataError("MOVEDETAIL", response.error));
-          }
-        })
-        .catch(error => {
-          dispatch(updateDataFailure("MOVEDETAIL"));
-        });
-    });
-  });
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setStairChargeStairsSuccess(
+          "MOVEDETAIL",
+          stairChargeStairs,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          hstTax,
+          pstTax,
+          newBalanceDue
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (error) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
 };

@@ -124,7 +124,6 @@ function DatePicker({
         : `${yyyy}/${mm}/${dd} ${hourFix}:${minuteFix}`
     );
 
-    // handleActionButton(type, date);
     returnDate(date);
   }
 

@@ -5,24 +5,15 @@ import { Ionicons } from "@expo/vector-icons";
 import {
   KeyboardAvoidingView,
   ScrollView,
-  AsyncStorage
-  // Switch,
-  // Platform
-  // Image,
-  // TouchableOpacity,
-  // RefreshControl,
-  // Platform,
-  // StatusBar
+  AsyncStorage,
+  StatusBar,
+  Platform
 } from "react-native";
 
 import {
   Root,
   Container,
   Content,
-  // Icon,
-  // Button,
-  // Body,
-  // Card,
   View,
   Text,
   Picker,
@@ -34,8 +25,6 @@ import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
 
 function Profile({ navigation, user }) {
-  // const [switchStatus, setSwitchStatus] = useState(false);
-
   function logout() {
     try {
       AsyncStorage.clear();
@@ -47,6 +36,9 @@ function Profile({ navigation, user }) {
 
   return (
     <Root>
+      <StatusBar
+        barStyle={Platform.OS === "ios" ? "default" : "dark-content"}
+      />
       <KeyboardAvoidingView
         behavior="padding"
         style={styles.container}
@@ -109,12 +101,14 @@ function Profile({ navigation, user }) {
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}> </Text>
+                <Text style={styles.label}>
+                  {user.cell_phone ? "Phone" : ""}
+                </Text>
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
                     placeholder="Phone"
-                    defaultValue=""
+                    defaultValue={user.cell_phone ? user.cell_phone : ""}
                     editable={false}
                     keyboardType="number-pad"
                   />
@@ -177,14 +171,28 @@ function Profile({ navigation, user }) {
               </View>
 
               <View style={{ flex: 1, marginRight: 8 }}>
-                {user && user.sin ? (
-                  <Text style={styles.label}>DATE OF BIRTH</Text>
-                ) : null}
+                {user && user.sin ? <Text style={styles.label}> </Text> : null}
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
                     placeholder="Date of Birth"
                     defaultValue=""
+                    editable={false}
+                  />
+                </Item>
+              </View>
+            </View>
+
+            <View style={styles.sectionContainer}>
+              <View style={{ flex: 1, marginRight: 8 }}>
+                {user && user.dob ? (
+                  <Text style={styles.label}>DOB</Text>
+                ) : null}
+                <Item regular style={styles.input}>
+                  <Input
+                    placeholderTextColor="#aaaaaa"
+                    placeholder="DOB"
+                    defaultValue={user ? user.dob : ""}
                     editable={false}
                   />
                 </Item>
