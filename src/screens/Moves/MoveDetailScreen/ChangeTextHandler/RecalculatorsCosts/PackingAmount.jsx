@@ -5,8 +5,6 @@ function PackingAmount(value, data, updatePackingAmount) {
     (data && data.money && data.money.tip && data.money.tip.amount) || 0;
 
   let newTotalCost;
-  // let totalCostWithTaxes;
-  // let newBalanceDue;
 
   let valueIn = value.replace("$", "");
   valueIn = valueIn.replace("%", "");

@@ -5,12 +5,7 @@ function OtherCostAmount(value, data, updateOtherCostAmount, dispatch) {
     (data && data.money && data.money.tip && data.money.tip.amount) || 0;
 
   let newTotalCost;
-  // let totalCostWithTaxes;
-  // let newBalanceDue;
 
-  // let valueIn = value.replace("$", "");
-  // valueIn = valueIn.replace("%", "");
-  // valueIn = valueIn || 0;
   newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -

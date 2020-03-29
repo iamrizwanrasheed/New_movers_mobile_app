@@ -2,17 +2,6 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function MoveHourlyRate(value, data, updateMoveHourlyRate) {
-  // let newTotalCost;
-  // let totalCostWithTaxes;
-  // let newBalanceDue;
-  // let timeStart;
-  // let timeStop;
-  // let timeBreak;
-  // let timeDiff;
-  // let timeDiffDecimal;
-  // let timeDiffFormatted;
-  // let allCost;
-
   let valueIn = value.replace("$", "");
   valueIn = valueIn || 0;
 

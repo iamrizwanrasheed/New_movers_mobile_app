@@ -69,7 +69,11 @@ function StairChargeStair(value, data, updateStairChargeStairs, dispatch) {
 
     data.money.stair_charge.amount,
     data.money.stair_charge.type_stair,
-    value
+    value,
+
+    data.move.three_p_cash_discount_selected,
+    data.move.five_p_seniors_discount_selected,
+    data.move.ten_p_mid_month_discount_selected
   );
 
   const fieldsToUpdate = [
