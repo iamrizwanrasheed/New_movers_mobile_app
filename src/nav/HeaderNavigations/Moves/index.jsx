@@ -33,7 +33,6 @@ function MovesHeaderTitle({ navigation }) {
     <View
       style={{
         height: 30,
-        // backgroundColor: "#faa",
         // marginLeft: Platform.OS === "ios" ? 0 : margin_for_logo
         marginLeft: -16,
         width: screenWidth,
@@ -43,9 +42,6 @@ function MovesHeaderTitle({ navigation }) {
     >
       <View
         style={{
-          // flexDirection: "row",
-          // justifyContent: "center",
-          // alignItems: "center",
           flex: 1,
           justifyContent: "center",
           alignItems: "center"

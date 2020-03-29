@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable radix */
 /* eslint-disable camelcase */
-import React, { useState } from "react";
+import React from "react";
 
 import { Text, View, Button, Icon } from "native-base";
 import { Dimensions, Platform } from "react-native";
@@ -11,28 +11,28 @@ const app = require("../../../../app.json");
 function ProfileHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
-  const [margin_for_title, set_margin_for_title] = useState(
-    Platform.OS === "ios"
-      ? parseInt(screenWidth) * 0.01
-      : parseInt(screenWidth) * 0.2
-  );
+  // const [margin_for_title, set_margin_for_title] = useState(
+  //   Platform.OS === "ios"
+  //     ? parseInt(screenWidth) * 0.01
+  //     : parseInt(screenWidth) * 0.2
+  // );
 
-  Dimensions.addEventListener("change", dimensions => {
-    if (dimensions.window) {
-      const { width, height } = dimensions.window;
-      const screenWidthDimensions = Math.round(width);
-      const screenHeightDimensions = Math.round(height);
-      if (screenWidthDimensions > screenHeightDimensions) {
-        set_margin_for_title(screenWidthDimensions * 0.25);
-      } else {
-        set_margin_for_title(
-          Platform.OS === "ios"
-            ? screenWidthDimensions * 0.01
-            : screenWidthDimensions * 0.2
-        );
-      }
-    }
-  });
+  // Dimensions.addEventListener("change", dimensions => {
+  //   if (dimensions.window) {
+  //     const { width, height } = dimensions.window;
+  //     const screenWidthDimensions = Math.round(width);
+  //     const screenHeightDimensions = Math.round(height);
+  //     if (screenWidthDimensions > screenHeightDimensions) {
+  //       set_margin_for_title(screenWidthDimensions * 0.25);
+  //     } else {
+  //       set_margin_for_title(
+  //         Platform.OS === "ios"
+  //           ? screenWidthDimensions * 0.01
+  //           : screenWidthDimensions * 0.2
+  //       );
+  //     }
+  //   }
+  // });
 
   return (
     <View
@@ -61,8 +61,6 @@ function ProfileHeaderTitle({ navigation }) {
             fontSize: 20,
             color: "gray",
             fontWeight: "bold"
-            // alignSelf: "flex-start",
-            // marginLeft: margin_for_title
           }}
         >
           Profile
@@ -97,18 +95,6 @@ function ProfileHeaderLeft({ navigation }) {
         <Icon name="md-menu" size={26} style={{ color: "gray" }} />
       </Button>
     </View>
-    //   <View>
-    //   <Button transparent onPress={() => navigation.navigate("Moves")}>
-    //     <Text
-    //       style={{
-    //         fontSize: 20,
-    //         color: "gray"
-    //       }}
-    //     >
-    //       <Ionicons name="ios-arrow-round-back" size={30} color="gray" />
-    //     </Text>
-    //   </Button>
-    // </View>
   );
 }
 
