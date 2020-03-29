@@ -7,30 +7,12 @@ import Spinner from "react-native-loading-spinner-overlay";
 import Modal from "react-native-modal";
 
 import {
-  // ScrollView,
   KeyboardAvoidingView,
   AsyncStorage,
   RefreshControl
-  // TouchableOpacity
 } from "react-native";
 
-import {
-  Root,
-  Text,
-  View,
-  Fab,
-  Container,
-  Content,
-  // Badge,
-  // Button,
-  // Input,
-  // Item,
-  // ListItem,
-  // Left,
-  // Right,
-  Toast
-  // Icon
-} from "native-base";
+import { Root, Text, View, Fab, Container, Content, Toast } from "native-base";
 
 import {
   // getTimeDiff,
@@ -46,10 +28,10 @@ import {
 // import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
 import MoneySection from "../../../components/Money/MoneySection/forSaga";
 import WhoSection from "../../../components/Who/WhoSection";
-import WhatSection from "../../../components/What/WhatSection";
-import WhereSection from "../../../components/Where/WhereSection";
-import WhenSection from "../../../components/When/WhenSection";
-import HowSection from "../../../components/How/HowSection";
+import WhatSection from "../../../components/What";
+import WhereSection from "../../../components/Where";
+import WhenSection from "../../../components/When";
+import HowSection from "../../../components/How";
 // import ExpandableCard from "../../../components/OldExpandableCard";
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
