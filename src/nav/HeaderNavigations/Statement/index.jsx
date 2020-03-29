@@ -1,14 +1,13 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable radix */
 /* eslint-disable camelcase */
-import React, { useState } from "react";
+import React from "react";
 import { Body, Button, Text, View, Icon } from "native-base";
 
 import { Dimensions, Platform } from "react-native"; // Image,
 import styles from "./stylesNative";
 
 const app = require("../../../../app.json");
-// const IconImage = require("../../../images/icon.png");
 
 function StatementHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
@@ -37,8 +36,6 @@ function StatementHeaderTitle({ navigation }) {
   // });
 
   return (
-    // <Body style={{ ...styles.headerTitleBody, marginLeft: margin_for_title }}>
-
     <View
       style={{
         // alignSelf: "center",

@@ -1,12 +1,9 @@
 /* eslint-disable react/destructuring-assignment */
 import React, { useEffect, useState } from "react";
-// import Expo from "expo";
 import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import * as Font from "expo-font";
 import {
   Container,
-  // Icon,
-  // Button,
   Body,
   Content,
   Text,
@@ -14,13 +11,14 @@ import {
   View,
   CardItem
 } from "native-base";
+
 import {
-  // Image,
   TouchableOpacity,
   RefreshControl,
   Platform,
   StatusBar
 } from "react-native";
+
 import { withNavigationFocus } from "react-navigation";
 import {
   getFormattedDate,
@@ -57,35 +55,6 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
       fetchMyMoves(navigate);
     }
   }, [isFocused]);
-
-  /**
-   * This function returns the Today: Date() divider if
-   * it index is 0
-   * @param {*} idx
-   */
-  // function renderTodayDivider(idx) {
-  //   const { firstTodayIndex } = moves;
-  //   if (idx === firstTodayIndex) {
-  //     return (
-  //       <View>
-  //         <Text style={styles.todayDividerText}>
-  //           {/* TODO: Find a best way to solve this */}
-  //           Today:
-  //           {`${new Date().getDate()} ${new Date().toLocaleString("en-us", {
-  //             month: "long"
-  //           })}`}
-  //         </Text>
-  //         {/* Set styles into styles.borderLineSeparator */}
-  //         <View
-  //           style={{
-  //             borderBottomColor: "gray",
-  //             borderBottomWidth: 1
-  //           }}
-  //         />
-  //       </View>
-  //     );
-  //   }
-  // }
 
   /**
    * This function return 'for over 24 hours' if the diff between Today and moveTime
@@ -137,8 +106,6 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                 overflow: "hidden"
               }}
             >
-              {/* {renderTodayDivider(idx)} */}
-
               <TouchableOpacity
                 onPress={() =>
                   navigate("MoveDetail", {
@@ -159,25 +126,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                   })
                 }
               >
-                {/* TODO: Set styles inside styles.cardList */}
-                <Card
-                  pointerEvents="none"
-                  button
-                  style={{
-                    backgroundColor: "transparent",
-                    borderWidth: 0,
-                    marginTop: 0,
-                    marginBottom: 0,
-                    marginLeft: 0,
-                    marginRight: 0,
-                    borderColor: "transparent",
-                    shadowColor: null,
-                    shadowOffset: null,
-                    shadowOpacity: null,
-                    shadowRadius: null,
-                    elevation: null
-                  }}
-                >
+                <Card pointerEvents="none" button style={styles.cardList}>
                   <CardItem
                     header
                     style={[
@@ -194,7 +143,6 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                     </Text>
                   </CardItem>
 
-                  {/* TODO: Set styles inside styles.cardList */}
                   <CardItem style={styles.cartListContent}>
                     <Body>
                       {move.unconfirmed ? (

@@ -1,9 +1,9 @@
 /* eslint-disable camelcase */
 /* eslint-disable radix */
-import React, { useState } from "react";
+import React from "react";
 import { Text, Icon, View, Button } from "native-base";
 
-import { Image, Dimensions, Platform } from "react-native";
+import { Image, Dimensions } from "react-native";
 
 const app = require("../../../../app.json");
 const IconImage = require("../../../images/logo.png");

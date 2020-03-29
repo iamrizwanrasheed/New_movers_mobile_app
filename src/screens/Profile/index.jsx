@@ -8,23 +8,12 @@ import {
   AsyncStorage,
   StatusBar,
   Platform
-  // Switch,
-  // Platform
-  // Image,
-  // TouchableOpacity,
-  // RefreshControl,
-  // Platform,
-  // StatusBar
 } from "react-native";
 
 import {
   Root,
   Container,
   Content,
-  // Icon,
-  // Button,
-  // Body,
-  // Card,
   View,
   Text,
   Picker,
@@ -36,8 +25,6 @@ import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
 
 function Profile({ navigation, user }) {
-  // const [switchStatus, setSwitchStatus] = useState(false);
-
   function logout() {
     try {
       AsyncStorage.clear();

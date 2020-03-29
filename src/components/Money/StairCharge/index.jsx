@@ -21,7 +21,6 @@ const StairCharge = ({
   timeout,
   set_timeout
 }) => {
-  // console.log(money.stair_charge);
   const [state_stair_charge_amount, set_state_stair_charge_amount] = useState(
     round(parseFloat(money.stair_charge.amount || 0), 2)
   );
@@ -43,8 +42,6 @@ const StairCharge = ({
   function onChangeStairChargeAmount(value) {
     const newValue = value.indexOf("$") === -1 ? value : value.substring(1);
     set_state_stair_charge_amount(newValue.trim());
-
-    // console.log(value.indexOf("$") === -1 ? value : value.substring(1));
   }
 
   function onBlurStairChargeAmount() {

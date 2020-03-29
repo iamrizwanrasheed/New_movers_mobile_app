@@ -10,7 +10,6 @@ import {
 } from "../../../utils/helperFunction";
 import { getTotalHours } from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";
-// import ButtonTimePickerOld from "../../ButtonTimePicker/Oldindex";
 
 import styles from "./stylesNatives";
 

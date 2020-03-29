@@ -2,7 +2,7 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
 import React, { useState } from "react";
-// import { Ionicons } from "@expo/vector-icons"; // Ionicons,
+
 import { Text, View, Button, Icon } from "native-base";
 import { Dimensions, Platform } from "react-native";
 
@@ -37,12 +37,7 @@ function ProfileHeaderTitle({ navigation }) {
   return (
     <View
       style={{
-        // alignSelf: "center",
         marginLeft: -16,
-        // marginRight: "auto",
-        // borderColor: "red",
-        // borderWidth: 2,
-        // borderStyle: "solid",
         width: screenWidth,
         flexWrap: "nowrap",
         flexDirection: "row"
