@@ -43,56 +43,53 @@ export const loginAction = (
   navigate
 ) => async dispatch => {
   dispatch(getData("LOGIN"));
-  login(credentials, company)
-    .then(async response => {
-      if (response.status === "ok") {
-        const user = {
-          id: response.user.id,
-          name: response.user.name,
-          title: response.user.title,
-          email_pers: response.user.email_pers,
-          sin: response.user.sin,
-          spouse: response.user.spouse,
-          children: response.user.children,
-          email: response.user.email,
-          home_phone: response.user.home_phone,
-          cell_phone: response.user.cell_phone,
-          work_phone: response.user.work_phone,
-          address: response.user.address,
-          building: response.user.building,
-          city: response.user.city,
-          locale: response.user.locale,
-          province: response.user.province,
-          postal_code: response.user.postal_code,
-          account_id: response.user.account_id,
-          active: response.user.active,
-          phone_pass: response.user.phone_pass,
-          vm_pass: response.user.vm_pass,
-          ext_no: response.user.ext_no,
-          pay_rate: response.user.active,
-          avatar: response.user.avatar,
-          role: response.role
-        };
+  try {
+    const response = await login(credentials, company);
 
-        dispatch(getDataSuccess("LOGIN"));
-        dispatch(userSuccess("USER", user));
+    if (response.status === "ok") {
+      const user = {
+        id: response.user.id,
+        name: response.user.name,
+        title: response.user.title,
+        email_pers: response.user.email_pers,
+        sin: response.user.sin,
+        spouse: response.user.spouse,
+        children: response.user.children,
+        email: response.user.email,
+        home_phone: response.user.home_phone,
+        cell_phone: response.user.cell_phone,
+        work_phone: response.user.work_phone,
+        address: response.user.address,
+        building: response.user.building,
+        city: response.user.city,
+        locale: response.user.locale,
+        province: response.user.province,
+        postal_code: response.user.postal_code,
+        account_id: response.user.account_id,
+        active: response.user.active,
+        phone_pass: response.user.phone_pass,
+        dob: response.user.dob,
+        vm_pass: response.user.vm_pass,
+        ext_no: response.user.ext_no,
+        pay_rate: response.user.active,
+        avatar: response.user.avatar,
+        role: response.role
+      };
 
-        try {
-          await AsyncStorage.setItem("access_token", response.token);
-          await AsyncStorage.setItem("company", company);
-          await AsyncStorage.setItem("current_email", credentials.email);
-          await AsyncStorage.setItem("current_password", credentials.password);
-          await AsyncStorage.setItem("current_username", response.user.name);
-          await AsyncStorage.setItem("user", JSON.stringify(user));
-          navigate("Moves");
-        } catch (e) {
-          console.error(e);
-        }
-      } else {
-        dispatch(getDataError("LOGIN", response.error));
-      }
-    })
-    .catch(err => {
-      dispatch(getDataFailure("LOGIN", err));
-    });
+      dispatch(getDataSuccess("LOGIN"));
+      dispatch(userSuccess("USER", user));
+
+      await AsyncStorage.setItem("access_token", response.token);
+      await AsyncStorage.setItem("company", company);
+      await AsyncStorage.setItem("current_email", credentials.email);
+      await AsyncStorage.setItem("current_password", credentials.password);
+      await AsyncStorage.setItem("current_username", user.name);
+      await AsyncStorage.setItem("user", JSON.stringify(user));
+      navigate("Moves");
+    } else {
+      dispatch(getDataError("LOGIN", response.error));
+    }
+  } catch (err) {
+    dispatch(getDataFailure("LOGIN", err));
+  }
 };

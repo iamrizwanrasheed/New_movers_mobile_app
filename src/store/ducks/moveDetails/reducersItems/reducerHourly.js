@@ -209,7 +209,7 @@ const set_cost_hourly_minimum_total_time_data_success = (
       hours
     } = action.data;
 
-    data = {
+    draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,

@@ -44,41 +44,7 @@ export default function WhereSection({ where, permissions }) {
   }
 
   function openMaps(type) {
-    // console.log(type);
-    // const { where } = this.state;
-    // let srcNo;
-    // let srcProvince;
-    // let srcStreetNumber;
-    // let srcCity;
-    // let destNo;
-    // let destStreetNumber;
-    // let destCity;
-    // let destProvince;
-
     switch (type) {
-      // case "from_to":
-      //
-      //   srcNo = this.state.where.location_from.length > 0 && this.state.where.location_from[0].no;
-      //   srcStreetNumber = this.state.where.location_from.length > 0 && this.state.where.location_from[0].street;
-      //   srcCity = this.state.where.location_from.length > 0 && this.state.where.location_from[0].city;
-
-      //   destNo = this.state.where.location_to.length > 0 && this.state.where.location_to[0].no;
-      //   destStreetNumber = this.state.where.location_to.length > 0 && this.state.where.location_to[0].street;
-      //   destCity = this.state.where.location_to.length > 0 && this.state.where.location_to[0].city;
-      //   if (
-      //     srcStreetNumber &&
-      //     srcCity &&
-      //     srcNo &&
-      //     destStreetNumber &&
-      //     destCity &&
-      //     destNo
-      //   ) {
-      //
-      //     Linking.openURL(
-      //       `https://www.google.com/maps/dir/?api=1&origin=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
-      //     );
-      //   }
-      //   break;
       case "start":
         if (
           state_where.location_from.length > 0 &&
@@ -94,18 +60,8 @@ export default function WhereSection({ where, permissions }) {
         //   `https://www.google.com/maps/dir/?api=1&origin=${state_where.location_from[0].start_address}&destination=${state_where.location_to[0].stop_address}`
         // );
 
-        // srcNo = state_where.location_from.length > 0 && state_where.location_from[0].no;
-        // srcStreetNumber =
-        //   state_where.location_from.length > 0 && state_where.location_from[0].street;
-        // srcCity = state_where.location_from.length > 0 && state_where.location_from[0].city;
-        // if (srcStreetNumber && srcCity && srcNo) {
-        //   Linking.openURL(
-        //     `https://www.google.com/maps/dir/?api=1&destination=${srcNo}%2c+${srcStreetNumber}%2c+${srcCity}`
-        //   );
-        // }
         break;
       case "stop":
-        // console.log(state_where.location_to);
         if (
           state_where.location_to.length > 0 &&
           state_where.location_to[0].stop_address
@@ -114,17 +70,6 @@ export default function WhereSection({ where, permissions }) {
             `https://www.google.com/maps/dir/?api=1&destination=${state_where.location_to[0].stop_address}&travelmode=driving`
           );
         }
-        // destNo = state_where.location_to.length > 0 && state_where.location_to[0].no;
-
-        // destStreetNumber =
-        //   state_where.location_to.length > 0 && state_where.location_to[0].street;
-        // destCity = state_where.location_to.length > 0 && state_where.location_to[0].city;
-
-        // if (destStreetNumber && destCity && destNo) {
-        // Linking.openURL(
-        //   `https://www.google.com/maps/dir/?api=1&destination=${destNo}%2c+${destStreetNumber}%2c+${destCity}`
-        // );
-        // }
         break;
       default:
         break;

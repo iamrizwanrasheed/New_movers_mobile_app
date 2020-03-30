@@ -8,7 +8,8 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     overflow: "hidden",
     fontSize: 16
-  }
+  },
+  textPicker: { fontSize: 16, marginLeft: 5 }
 });
 
 export default styles;

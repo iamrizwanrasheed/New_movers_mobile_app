@@ -124,7 +124,6 @@ function DatePicker({
         : `${yyyy}/${mm}/${dd} ${hourFix}:${minuteFix}`
     );
 
-    // handleActionButton(type, date);
     returnDate(date);
   }
 
@@ -185,7 +184,7 @@ function DatePicker({
     <Modal animationType="fade" transparent visible={state_modal}>
       <ContentModal>
         {hours_options ? (
-          <ChildModalNumber isIOs={Platform.ios}>
+          <ChildModalNumber isIOs={Platform.OS}>
             {number_options.map(item => (
               <ContentNumbers
                 key={item}

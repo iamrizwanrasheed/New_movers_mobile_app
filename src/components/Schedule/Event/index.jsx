@@ -28,7 +28,7 @@ const eventPropTypes = PropTypes.shape({
 
 Event.propTypes = {
   event: eventPropTypes.isRequired,
-  onPress: PropTypes.func,
+  onPress: PropTypes.func.isRequired,
   style: PropTypes.object
 };
 

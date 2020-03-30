@@ -36,7 +36,6 @@ export default function Taxes({
       <View style={styles.grayLine} />
 
       {/** Amount */}
-      {/* {console.log(move)} */}
       <View>
         <ListItem>
           <CheckBox

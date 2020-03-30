@@ -14,22 +14,16 @@ const ContentModal = styled.View`
 const ChildModal = styled.View`
   width: 70%;
   height: 40%;
-  /* margin-top: 70%; */
   background-color: #fff;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
-  /* align-self: center; */
-  /* align-content: flex-end; */
-  /* flex-wrap: wrap; */
   border-radius: 8px;
 `;
 
 const ChildModalNumber = styled.View`
   width: ${props => (props.isIOs === "ios" ? "80%" : "70%")};
-  height: ${props => (props.isIOs === "ios" ? "35%" : "40%")};
-  /* margin-top: 70%; */
+  height: ${props => (props.isIOs === "ios" ? "46%" : "40%")};
   background-color: #fff;
   flex-direction: row;
   flex-wrap: wrap;
@@ -37,15 +31,9 @@ const ChildModalNumber = styled.View`
 `;
 
 const ContentHour = styled.View`
-  /* margin-top: 70%; */
-  /* background-color: #fff; */
   flex-direction: row;
   justify-content: center;
   align-items: center;
-
-  /* align-content: space-between; */
-  /* align-content: flex-end; */
-  /* flex-wrap: wrap; */
 `;
 
 const ContentButton = styled.TouchableHighlight`
@@ -59,7 +47,6 @@ const ContentButton = styled.TouchableHighlight`
 
 const ContentPMAM = styled.TouchableHighlight`
   background-color: #264b7f;
-  /* border: 1px solid #ccc; */
   align-items: center;
   width: 60px;
   height: 60px;
@@ -68,8 +55,6 @@ const ContentPMAM = styled.TouchableHighlight`
 `;
 
 const ContentTextNumber = styled.TouchableHighlight`
-  /* background-color: #eee; */
-  /* border: 1px solid #ccc; */
   width: 60px;
   height: 60px;
   justify-content: center;
@@ -91,14 +76,10 @@ const ButtonCancel = styled.TouchableHighlight`
   background-color: #fff;
   width: 120px;
   height: 50px;
-  /* border: 1px solid #4285f4; */
   border-radius: 50px;
-  /* align-content: center; */
   align-items: center;
   justify-content: center;
   margin-right: 5px;
-
-  /* padding: 20px; */
 `;
 
 const TextCancel = styled.Text`
@@ -111,12 +92,9 @@ const ButtonOk = styled.TouchableHighlight`
   height: 50px;
   background-color: #4285f4;
   border-radius: 50px;
-  /* align-content: center; */
   align-items: center;
   justify-content: center;
   margin-left: 5px;
-
-  /* padding: 20px; */
 `;
 
 const TextOk = styled.Text`

@@ -107,7 +107,7 @@ export const { Types, Creators } = createActions({
   set_payment_type_data_success: [""],
   get_payment_state_data_success: ["data"],
 
-  //calls
+  // calls
   call_set_confirm_data: ["moveRecordId"],
   //
   call_set_cost_hourly_minimum_total_time_data_success: ["data"],

@@ -12,7 +12,6 @@ import {
   createBottomTabNavigator,
   createMaterialTopTabNavigator
 } from "react-navigation-tabs";
-// import BottomTabBar from "react-navigation-selective-tab-bar";
 
 import { getFormattedDate } from "../utils/helperFunction";
 
@@ -34,36 +33,34 @@ import LoginContainer from "../containers/Auth/LoginContainer";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
 import {
-  ProfileHeaderTitle,
-  ProfileHeaderLeft
+  ProfileHeaderTitle
+  // ProfileHeaderLeft
 } from "./HeaderNavigations/Profile";
 
 import {
-  MovesHeaderTitle,
-  MovesHeaderLeft,
-  MovesHeaderRight
+  MovesHeaderTitle
+  // MovesHeaderLeft,
+  // MovesHeaderRight
 } from "./HeaderNavigations/Moves";
 
 import {
-  ScheduleHeaderTitle,
-  ScheduleHeaderLeft,
-  ScheduleHeaderRight
+  ScheduleHeaderTitle
+  // ScheduleHeaderLeft,
+  // ScheduleHeaderRight
 } from "./HeaderNavigations/Schedule";
 
 import {
-  StatementHeaderTitle,
-  StatementHeaderLeft,
-  HeaderStatementHeaderRight
+  StatementHeaderTitle
+  // StatementHeaderLeft,
+  // HeaderStatementHeaderRight
 } from "./HeaderNavigations/Statement";
 
 const UpcomingMovesStack = createStackNavigator(
   {
     UpcomingMoves: { screen: MovesContainer }
-    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "UpcomingMoves"
-    // headerMode: "screen"
   }
 );
 
@@ -72,13 +69,9 @@ const PastMovesStack = createStackNavigator(
     PastMoves: {
       screen: PastMovesContainer
     }
-    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "PastMoves"
-    // defaultNavigationOptions: ({ navigation }) => ({
-    //   headerShown: navigation.state.params ? false : true
-    // })
   }
 );
 
@@ -112,7 +105,6 @@ const MovesStack = createMaterialTopTabNavigator(
 const ScheduleStack = createStackNavigator(
   {
     Schedule: { screen: ScheduleContainer }
-    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "Schedule"
@@ -122,7 +114,6 @@ const ScheduleStack = createStackNavigator(
 const StatementStack = createStackNavigator(
   {
     Statement: { screen: StatementContainer },
-    // MoveDetail: { screen: MoveDetailContainer },
     Chat: { screen: ChatContainer }
   },
   {
@@ -205,8 +196,6 @@ const TabNavigator = createBottomTabNavigator(
         }
       }
     }
-
-    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "Moves",
@@ -217,8 +206,6 @@ const TabNavigator = createBottomTabNavigator(
       labelStyle: {
         fontSize: 12,
         bottom: 7
-        // fontFamily: 'open-sans',
-        // fontWeight:
       },
       style: {
         backgroundColor: "#ffffff",
@@ -226,16 +213,6 @@ const TabNavigator = createBottomTabNavigator(
         borderTopColor: "#ccc"
       }
     }
-
-    // tabBarComponent: props => {
-    //   return (
-    //     <BottomTabBar
-    //       {...props} // Required
-    //       display={["Moves", "Schedule", "Statement"]} // Required
-    //       background="black" // Optional
-    //     />
-    //   );
-    // }
   }
 );
 
@@ -272,6 +249,7 @@ const AppNavigator = createStackNavigator(
       //     navigation.state.routes[0].routes[1].index === 1
       //   ? false
       //   : true,
+      headerLayoutPreset: "center",
       headerTitle: () => {
         if (
           navigation.getParam("clientName") &&
@@ -303,40 +281,42 @@ const AppNavigator = createStackNavigator(
         }
 
         return <Text />;
-      },
-      headerLeft: () => {
-        if (navigation.state.index === 0) {
-          return <StatementHeaderLeft navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 1) {
-          return <MovesHeaderLeft navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 2) {
-          return <ScheduleHeaderLeft navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 3) {
-          return <ProfileHeaderLeft navigation={navigation} />;
-        }
-
-        return <Text />;
-      },
-      headerRight: () => {
-        if (navigation.state.index === 0) {
-          return <HeaderStatementHeaderRight navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 1) {
-          return <MovesHeaderRight navigation={navigation} />;
-        }
-        if (navigation.state.index === 2) {
-          return <ScheduleHeaderRight navigation={navigation} />;
-        }
-
-        return <Text />;
       }
+      /** probably these lines are removed, need to test in ios to confirm  */
+
+      // headerLeft: () => {
+      //   if (navigation.state.index === 0) {
+      //     return <StatementHeaderLeft navigation={navigation} />;
+      //   }
+
+      //   if (navigation.state.index === 1) {
+      //     return <MovesHeaderLeft navigation={navigation} />;
+      //   }
+
+      //   if (navigation.state.index === 2) {
+      //     return <ScheduleHeaderLeft navigation={navigation} />;
+      //   }
+
+      //   if (navigation.state.index === 3) {
+      //     return <ProfileHeaderLeft navigation={navigation} />;
+      //   }
+
+      //   return <Text />;
+      // },
+      // headerRight: () => {
+      //   if (navigation.state.index === 0) {
+      //     return <HeaderStatementHeaderRight navigation={navigation} />;
+      //   }
+
+      //   if (navigation.state.index === 1) {
+      //     return <MovesHeaderRight navigation={navigation} />;
+      //   }
+      //   if (navigation.state.index === 2) {
+      //     return <ScheduleHeaderRight navigation={navigation} />;
+      //   }
+
+      //   return <Text />;
+      // }
     })
   }
 );

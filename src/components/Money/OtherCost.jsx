@@ -78,17 +78,7 @@ const OtherCost = ({
               placeholderTextColor="gray"
               defaultValue={state_description}
               editable={!isComplete && permissions.can_edit_my_moves}
-              onChange={
-                event => set_state_description(event.nativeEvent.text)
-                // onChangeTextHandler(
-                //   timeout,
-                //   set_timeout,
-                //   event.nativeEvent.text,
-                //   "other_cost_description",
-                //   stateData,
-                //   updateCharges
-                // )
-              }
+              onChange={event => set_state_description(event.nativeEvent.text)}
               onBlur={() =>
                 onChangeTextHandler(
                   timeout,

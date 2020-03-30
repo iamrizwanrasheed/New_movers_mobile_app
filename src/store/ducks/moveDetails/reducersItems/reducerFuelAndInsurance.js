@@ -54,6 +54,7 @@ const set_fuel_type_success = (state = INITIAL_STATE, action) =>
         pst: pstTax
       }
     };
+
     draft.updating = false;
   });
 
@@ -167,6 +168,7 @@ const set_fuel_kilometers_success = (state = INITIAL_STATE, action) =>
         pst: pstTax
       }
     };
+
     draft.updating = false;
   });
 
@@ -223,6 +225,7 @@ const set_insurance_type_success = (state = INITIAL_STATE, action) =>
         pst: pstTax
       }
     };
+
     draft.updating = false;
   });
 

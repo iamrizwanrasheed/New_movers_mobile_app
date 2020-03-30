@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 /* eslint-disable one-var */
 import { Alert } from "react-native";
 
@@ -22,7 +23,7 @@ export const getSymbol = type => {
 };
 
 export const zeroPad = (num, places) => {
-  let zero = places - num.toString().length + 1;
+  const zero = places - num.toString().length + 1;
   return Array(+(zero > 0 && zero)).join("0") + num;
 };
 
@@ -70,7 +71,7 @@ export const getTimeDiff = (timeStart, timeEnd) => {
 // Convert a time in hh:mm format to minutes
 const timeToMins = time => {
   if (time) {
-    var b = time.split(":");
+    const b = time.split(":");
     return b[0] * 60 + +b[1];
   }
   return 0;
@@ -82,15 +83,15 @@ const timeFromMins = mins => {
   function z(n) {
     return (n < 10 ? "0" : "") + n;
   }
-  var h = ((mins / 60) | 0) % 24;
-  var m = mins % 60;
-  return z(h) + ":" + z(m);
+  const h = (mins / 60 || 0) % 24;
+  const m = mins % 60;
+  return `${z(h)}:${z(m)}`;
 };
 
 // Add two times in hh:mm format
-export const addTimes = (t0, t1) => {
+export function addTimes(t0, t1) {
   return timeFromMins(timeToMins(t0) + timeToMins(t1));
-};
+}
 
 // Return decimal hours to hh:mm format
 export const getFormattedHours = decimalHours => {
@@ -108,7 +109,10 @@ export const timeToDecimal = t => {
   const arr = t.split(":");
   const dec = parseInt((arr[1] / 6) * 10, 10);
 
-  return parseFloat(parseInt(arr[0], 10) + "." + (dec < 10 ? "0" : "") + dec);
+  const hourDec = parseInt(arr[0], 10);
+  const minDec = (dec < 10 ? "0" : "") + dec;
+
+  return parseFloat(`${hourDec}.${minDec}`);
 };
 
 /**
@@ -133,17 +137,17 @@ export const getFirstTodayIndex = ({ move_time }) => {
   const moveDate = new Date(move_time);
   const today = new Date();
   return (
-    moveDate.getDate() == today.getDate() &&
-    moveDate.getMonth() == today.getMonth() &&
-    moveDate.getFullYear() == today.getFullYear()
+    moveDate.getDate() === today.getDate() &&
+    moveDate.getMonth() === today.getMonth() &&
+    moveDate.getFullYear() === today.getFullYear()
   );
 };
 
-export const round = (value, decimals) => {
-  return Number(Math.round(value + "e" + decimals) + "e-" + decimals).toFixed(
+export function round(value, decimals) {
+  return Number(`${Math.round(`${value}e${decimals}`)}e-${decimals}`).toFixed(
     2
   );
-};
+}
 
 /**
  * Helper function to formatt comma separated value based on three parameters
@@ -163,16 +167,44 @@ export const getCommaSeparatedValues = (
   str8,
   str9
 ) => {
-  let results = [];
-  str1 ? results.push(str1) : null;
-  str2 ? results.push(str2) : null;
-  str3 ? results.push(str3) : null;
-  str4 ? results.push(str4) : null;
-  str5 ? results.push(str5) : null;
-  str6 ? results.push(str6) : null;
-  str7 ? results.push(str7) : null;
-  str8 ? results.push(str8) : null;
-  str9 ? results.push(str9) : null;
+  const results = [];
+
+  if (str1) {
+    results.push(str1);
+  }
+
+  if (str2) {
+    results.push(str2);
+  }
+
+  if (str3) {
+    results.push(str3);
+  }
+
+  if (str4) {
+    results.push(str4);
+  }
+
+  if (str5) {
+    results.push(str5);
+  }
+
+  if (str6) {
+    results.push(str6);
+  }
+
+  if (str7) {
+    results.push(str7);
+  }
+
+  if (str8) {
+    results.push(str8);
+  }
+
+  if (str9) {
+    results.push(str9);
+  }
+
   return results.join(", ");
 };
 
@@ -187,7 +219,7 @@ export const getFormattedDate = date =>
  * Helper function to convert number of month to string
  * @param {number} monthNumber
  */
-const getTextMonth = monthNumber => {
+function getTextMonth(monthNumber) {
   switch (monthNumber) {
     case "01":
       return "Jan";
@@ -214,8 +246,9 @@ const getTextMonth = monthNumber => {
     case "12":
       return "Dec";
     default:
+      return "Dec";
   }
-};
+}
 
 /**
  * Show alert with custom title, content and confirmation
@@ -226,19 +259,13 @@ const getTextMonth = monthNumber => {
  * @param {string} alertTitle
  * @param {string} alertContent
  */
-export const showAlert = (
-  onPressOk,
-  onPressNo,
-  onPressCancel,
-  alertTitle,
-  alertContent
-) => {
+export const showAlert = (onPressOk, onPressNo, alertTitle, alertContent) => {
   if (onPressNo) {
     Alert.alert(
       alertTitle,
       alertContent,
       [
-        { text: "Cancel", onPress: onPressCancel, style: "destructive" },
+        { text: "Cancel", style: "destructive" },
         { text: "Yes", onPress: onPressOk },
         { text: "No", onPress: onPressNo, style: "destructive" }
       ],
@@ -249,7 +276,7 @@ export const showAlert = (
       alertTitle,
       alertContent,
       [
-        { text: "Cancel", onPress: onPressCancel, style: "destructive" },
+        { text: "Cancel", style: "destructive" },
         { text: "Accept", onPress: onPressOk }
       ],
       { cancelable: true }

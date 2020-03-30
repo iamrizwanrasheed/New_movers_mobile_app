@@ -4,7 +4,7 @@ import { View, ScrollView, Dimensions, Text } from "react-native";
 import moment from "moment";
 import { setLocale } from "../../../utils/schedule/utils";
 // import Events from "../Events/Events";
-import Events from "../Events/Events";
+import Events from "../Events";
 
 import Header from "../Header/Header";
 import styles from "./stylesNative";
@@ -130,7 +130,7 @@ const WeekView = ({
           >
             {dates.map(date => (
               <View
-                key={`week-${Math.random()}`}
+                key={`week-${date}`}
                 style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
               >
                 <Events

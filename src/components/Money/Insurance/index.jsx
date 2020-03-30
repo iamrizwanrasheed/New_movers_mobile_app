@@ -27,8 +27,6 @@ const Insurance = ({
       : round(parseFloat(money.insurance.amount || 0), 2)
   );
 
-  /** TODO: falta ver insurance */
-
   function onChangeInsuranceAmount(value) {
     set_state_insurance_amount(value.substring(1));
   }
