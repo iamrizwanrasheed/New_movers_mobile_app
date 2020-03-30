@@ -14,18 +14,8 @@ import {
 
 import { Root, Text, View, Fab, Container, Content, Toast } from "native-base";
 
-import {
-  // getTimeDiff,
-  // tConv24,
-  showAlert,
-  // singleAlert,
-  // getFormattedDate,
-  round
-} from "../../../utils/helperFunction";
-// import { calculateTaxes } from "../../../utils/screens/Moves/MoveDetailHelper";
-// import { getFormattedDate } from "../../../utils/helperFunction";
-// import { showAlert, singleAlert } from "../../../utils/helperFunction";
-// import { recalculateAllCosts } from "../../../utils/screens/Moves/MoveDetailHelper";
+import { showAlert, round } from "../../../utils/helperFunction";
+
 import MoneySection from "../../../components/Money/MoneySection/forSaga";
 import WhoSection from "../../../components/Who/WhoSection";
 import WhatSection from "../../../components/What";
@@ -49,16 +39,19 @@ import RenderCompleteMoveModal from "./CompleteMoveModal";
 
 // class MoveDetailScreen extends React.Component {
 function MoveDetailScreen(props) {
-  // console.log(props.move.data);
-  const [stateData, setStateData] = useState(
-    (props.move && props.move.data) || {}
-  );
+  const {
+    move,
+    navigation,
+    getMoveDetails,
+    updateCostsSelected,
+    isFetching
+  } = props;
+
+  const [stateData, setStateData] = useState((move && move.data) || {});
   const [timeout, set_timeout] = useState(0);
   // Message to show on app
   const [stateAlert, setStateAlert] = useState("");
-  // Total cost and total taxes amount
-  // const [totalCost, setTotalCost] = useState(0);
-  // const [totalTaxes, setTotalTaxes] = useState(0);
+
   // Complete modal values
   const [stateReceiverSelected, setStateReceiverSelected] = useState(null);
   const [statePaymentTypeSelected, setStatePaymentTypeSelected] = useState(
@@ -68,27 +61,24 @@ function MoveDetailScreen(props) {
   const [stateIsCompleteMoveModal, setStateIsCompleteMoveModal] = useState(
     false
   );
-  const [stateIsConfirm, setStateIsConfirm] = useState(false);
-  const [stateIsStartmove, setStateIsStartmove] = useState(false);
+
   const [stateActionColor, setStateActionColor] = useState("");
   const [stateActionIcon, setStateActionIcon] = useState("");
   const [stateActionName, setStateActionName] = useState("");
 
   useEffect(() => {
-    if (!props.move.isFetching && stateData !== props.move.data) {
-      // console.log(props.move.data.move); // err here
+    if (!move.isFetching && stateData !== move.data) {
+      // console.log(move.data.move); // err here
 
-      const { stage, sub_stage, color } = props.move.data;
-      const received = props.move.data.move
-        ? props.move.data.move.received
-        : false;
+      const { stage, sub_stage, color } = move.data;
+      const received = move.data.move ? move.data.move.received : false;
 
       let message;
       let actionColor;
       let actionName;
       let actionIcon;
       // Set the header bar color param to the current color returned from API
-      props.navigation.setParams({ color });
+      navigation.setParams({ color });
       // Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage === null) && sub_stage === "Start") {
         // Move is Booked and is Started, extra check stage === null because some exceptions
@@ -121,15 +111,10 @@ function MoveDetailScreen(props) {
         actionColor = "#1e88e5";
         actionName = "submit";
         actionIcon = "share";
-      } else {
-        // console.log(stage, sub_stage);
-        // console.log(
-        //   "conditions not match! stilll remain to check substage payment and post"
-        // );
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
-      if (props.move.data.unconfirmed) {
-        message = ` Unconfirmed by ${props.move.data.unconfirmed}`;
+      if (move.data.unconfirmed) {
+        message = ` Unconfirmed by ${move.data.unconfirmed}`;
       }
       // Check for substage Payment and Post and overwrite all message built with the following
       if (sub_stage === "Payment") {
@@ -139,21 +124,13 @@ function MoveDetailScreen(props) {
         message = "";
       }
       /* END Total cost and taxes calulation */
-      setStateData(props.move.data || {});
+      setStateData(move.data || {});
       setStateAlert(message);
       setStateActionColor(actionColor);
       setStateActionIcon(actionIcon);
       setStateActionName(actionName);
-      // return {
-      //   data: props.move.data || {},
-      //   actionName,
-      //   actionColor,
-      //   actionIcon,
-      //   alert: message
-      // };
     }
-    // return null;
-  }, [props.move.isFetching, props.move.data]);
+  }, [move.isFetching, move.data]);
 
   function toggleCompleteModal() {
     setStateIsCompleteMoveModal(!stateIsCompleteMoveModal);
@@ -170,19 +147,6 @@ function MoveDetailScreen(props) {
     }, 1000);
   }
 
-  // alert Cancel click event
-  function onPressCancel(action) {
-    switch (action) {
-      case "confirm":
-        setStateIsConfirm(false);
-        break;
-      case "start":
-        setStateIsStartmove(false);
-        break;
-      default:
-    }
-  }
-
   /**
    * Generic move handleclick,
    */
@@ -191,7 +155,7 @@ function MoveDetailScreen(props) {
       showAlert(
         () => onPressOk(type, date, stateData, props),
         undefined,
-        () => onPressCancel(type),
+        // () => onPressCancel(type),
         title,
         content
       );
@@ -207,7 +171,7 @@ function MoveDetailScreen(props) {
     showAlert(
       () => onPressOk("confirm", undefined, stateData, props),
       undefined,
-      onPressCancel("confirm"),
+      // onPressCancel("confirm"),
       alertTitle,
       alertContent
     );
@@ -296,36 +260,6 @@ function MoveDetailScreen(props) {
     }
   }
 
-  /**
-   * Show complete handle click
-   */
-  // completeHandleClick = () => {
-  //   const { data } = this.state;
-  //   const { balanceDue } = data.move.balance_due;
-  //   if (balanceDue > 0.0) {
-  //     // when payment is incomplete
-  //     const alertTitle = "Payment incomplete.";
-  //     const alertContent = "Balance due must be $0.00 to complete this move";
-  //     singleAlert(
-  //       () => this.onPressCancel("payment"),
-  //       alertTitle,
-  //       alertContent
-  //     );
-  //   } else {
-  //     // when payment is complete
-  //     const alertTitle = "Complete this move?";
-  //     const alertContent =
-  //       "You will no longer be able to edit the move contract.";
-  //     showAlert(
-  //       () => onPressOk("complete"),
-  //       undefined,
-  //       this.onPressCancel("complete"),
-  //       alertTitle,
-  //       alertContent
-  //     );
-  //   }
-  // };
-
   function renderAlerts(item, importance) {
     if (item !== "") {
       return RenderBadge(item, importance);
@@ -333,9 +267,6 @@ function MoveDetailScreen(props) {
     return null;
   }
 
-  // render() {
-  const { getMoveDetails, updateCostsSelected, move } = props;
-  // const { data, alert, actionColor, actionIcon, actionName } = this.state;
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
   return (
@@ -543,7 +474,7 @@ function MoveDetailScreen(props) {
                 propagateSwipe
               >
                 <RenderCompleteMoveModal
-                  isFetching={props.isFetching}
+                  isFetching={isFetching}
                   data={stateData}
                   receiverSelected={stateReceiverSelected}
                   paymentTypeSelected={statePaymentTypeSelected}
@@ -551,7 +482,6 @@ function MoveDetailScreen(props) {
                   setStateReceiverSelected={setStateReceiverSelected}
                   setStatePaymentTypeSelected={setStatePaymentTypeSelected}
                   setStatePaymentAmount={setStatePaymentAmount}
-                  // setState={this.setState}
                   toggleCompleteModal={toggleCompleteModal}
                   acceptCompleteModal={acceptCompleteModal}
                 />
