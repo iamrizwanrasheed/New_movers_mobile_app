@@ -75,7 +75,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
 
   const [dateFrom, setDateFrom] = useState(getPreDate());
   const [dateTo, setDateTo] = useState(getCurrentDate());
-  const [stateData, setStateData] = useState([]);
+  const [stateData, setStateData] = useState(data);
   const [stateLoading, setStateLoading] = useState(false);
 
   useEffect(() => {
@@ -237,7 +237,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
 
     onRefresh();
   }
-
   return stateData.length > 0 ? (
     <View style={{ flex: 1 }}>
       <View
