@@ -460,7 +460,7 @@ function MoveDetailScreen(props) {
               <ExpandableCard
                 title="Money"
                 icon="dollar"
-                info={`Balance Due: $${round(
+                info={`Balance Due: $ ${round(
                   parseFloat(stateData.move.balance_due || 0),
                   2
                 )}`}

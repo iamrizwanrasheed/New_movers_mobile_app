@@ -2,8 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { AsyncStorage } from "react-native";
 
-import { RootLoggedOutRouter, RootLoggedInRouter } from "./Navigators";
-// import { RootLoggedOutRouter, RootLoggedInRouter } from "./NavForSagaTest";
+// import { RootLoggedOutRouter, RootLoggedInRouter } from "./Navigators";
+import { RootLoggedOutRouter, RootLoggedInRouter } from "./NavForSagaTest";
 
 export default function AppNavigator() {
   const [token, set_token] = useState("");

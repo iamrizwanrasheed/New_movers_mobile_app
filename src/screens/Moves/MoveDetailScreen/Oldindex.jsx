@@ -124,14 +124,9 @@ class MoveDetailScreen extends React.Component {
         actionColor = "#1e88e5";
         actionName = "submit";
         actionIcon = "share";
-      } else {
-        console.log(stage, sub_stage);
-        console.log(
-          "conditions not match! stilll remain to check substage payment and post"
-        );
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
-      if (props.move.data.unconfirmed) {
+      else if (props.move.data.unconfirmed) {
         message = ` Unconfirmed by ${props.move.data.unconfirmed}`;
       }
       // Check for substage Payment and Post and overwrite all message built with the following

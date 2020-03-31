@@ -30,7 +30,7 @@ import {
 import {
   set_payment_amount_data_success,
   set_packing_amount_data_success,
-  set_other_cost_amount_data_success,
+  set_others_cost_amount_data_success,
   set_surcharge_cost_amount_data_success,
   set_ferry_amount_success,
   set_tip_amount_data_success,
@@ -47,11 +47,17 @@ import {
   set_insurance_valuation_success
 } from "./reducersItems/reducerFuelAndInsurance";
 
+import {
+  set_stair_charge_type_success,
+  set_stair_charge_amount_success,
+  set_stair_charge_stairs_success
+} from "./reducersItems/reducerStairCharge";
+
 export const { Types, Creators } = createActions({
   //
 
   // ********************
-  move_details_feching_data: [""],
+  move_details_feching_data: ["id"],
   move_details_feching_success: ["data"],
   move_details_feching_error: ["error"],
   move_details_feching_failure: ["reason"],
@@ -60,7 +66,7 @@ export const { Types, Creators } = createActions({
   move_details_update_error: ["error"],
   move_details_update_failure: ["reason"],
   //
-  set_confirm_data_success: ["response"],
+  set_confirm_data_success: ["data"],
   //
   set_cost_hourly_minimum_total_time_data_success: ["data"],
   set_cost_hourly_start_data_success: ["data"],
@@ -71,7 +77,7 @@ export const { Types, Creators } = createActions({
   set_estimation_time_data_success: ["data"],
   //
   set_packing_amount_data_success: ["data"],
-  set_other_cost_amount_data_success: ["data"],
+  set_others_cost_amount_data_success: ["data"],
   set_surcharge_cost_amount_data_success: ["data"],
   set_tip_amount_data_success: ["data"],
   set_settlement_amount_data_success: ["data"],
@@ -96,6 +102,10 @@ export const { Types, Creators } = createActions({
   set_insurance_amount_success: ["data"],
   set_insurance_valuation_success: ["data"],
   //
+  set_stair_charge_type_success: ["data"],
+  set_stair_charge_amount_success: ["data"],
+  set_stair_charge_stairs_success: ["data"],
+  //
   set_complete_stage_data_success: ["data"],
   set_send_invoice_stage_data_success: ["data"],
   set_gst_tax_checked_success: ["data"],
@@ -119,7 +129,7 @@ export const { Types, Creators } = createActions({
   call_set_estimation_time_data_success: ["data"],
   //
   call_set_packing_amount_data_success: ["data"],
-  call_set_other_cost_amount_data_success: ["data"],
+  call_set_others_cost_amount_data_success: ["data"],
   call_set_surcharge_cost_amount_data_success: ["data"],
   call_set_tip_amount_data_success: ["data"],
   call_set_settlement_amount_data_success: ["data"],
@@ -144,6 +154,10 @@ export const { Types, Creators } = createActions({
   call_set_insurance_amount_success: ["data"],
   call_set_insurance_valuation_success: ["data"],
   //
+  call_set_stair_charge_type_success: ["data"],
+  call_set_stair_charge_amount_success: ["data"],
+  call_set_stair_charge_stairs_success: ["data"],
+  //
   call_set_complete_stage_data_success: ["data"],
   call_set_send_invoice_stage_data_success: ["data"],
   call_set_gst_tax_checked_success: ["data"],
@@ -158,19 +172,19 @@ export const { Types, Creators } = createActions({
 
 const move_details_update_data = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    draf.updating = true;
+    draft.updating = true;
   });
 
 const move_details_update_failure = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    draf.error = "Server Error";
-    draf.updating = false;
+    draft.error = "Server Error";
+    draft.updating = false;
   });
 
 const move_details_update_error = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    draf.error = action.error;
-    draf.updating = false;
+    draft.error = action.error;
+    draft.updating = false;
   });
 
 const update_charges_success = (state = INITIAL_STATE, action) =>
@@ -178,38 +192,41 @@ const update_charges_success = (state = INITIAL_STATE, action) =>
     draft.updating = false;
   });
 
-const move_details_feching_data = (state = INITIAL_STATE, action) =>
-  produce(state, draft => {
-    draf.data = [];
-    draf.isFetching = true;
-  });
+// move details
+
+// const move_details_feching_data = (state = INITIAL_STATE, action) =>
+//   produce(state, draft => {
+//     draft.data = [];
+//     draft.isFetching = true;
+//   });
 
 const move_details_feching_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    draf.data = action.data;
-    draf.isFetching = false;
-    draf.error = null;
+    draft.data = action.data;
+    draft.isFetching = false;
+    draft.error = null;
   });
 
 const move_details_feching_error = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    draf.error = action.error;
-    draf.isFetching = false;
+    draft.error = action.error;
+    draft.isFetching = false;
   });
 
 const move_details_feching_failure = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    draf.error = "Server Error";
-    draf.isFetching = false;
+    draft.error = "Server Error";
+    draft.isFetching = false;
   });
+// move details
 
 const set_confirm_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draft.data = {
       ...draft.data,
-      color: action.data.response.color,
-      move: action.data.response.move,
-      permissions: action.data.response.permissions
+      color: action.data.color,
+      move: action.data.move,
+      permissions: action.data.permissions
     };
 
     draft.updating = false;
@@ -218,7 +235,7 @@ const set_confirm_data_success = (state = INITIAL_STATE, action) =>
 const move_cost_type_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      value,
+      costType,
       moveCost,
       discount1Cost,
       discount2Cost,
@@ -226,6 +243,9 @@ const move_cost_type_success = (state = INITIAL_STATE, action) =>
       fuelCost,
       insuranceCost,
       stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
       totalCostWithTaxes,
       hstTax,
       pstTax,
@@ -239,7 +259,7 @@ const move_cost_type_success = (state = INITIAL_STATE, action) =>
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          cost_type: value,
+          cost_type: costType,
           hours: timeDiffFormatted,
           move_cost: moveCost
         },
@@ -247,7 +267,10 @@ const move_cost_type_success = (state = INITIAL_STATE, action) =>
           ...draft.data.money.discount,
           discount: discount1Cost,
           discount2: discount2Cost,
-          discount3: discount3Cost
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
           ...draft.data.money.fuel,
@@ -313,16 +336,39 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
       discount3Type,
       discount3Amount,
       discount3Cost,
-      newTotalCost,
-      newBalanceDue,
+      totalCost,
+      balanceDue,
       stairChargeAmount,
       stairChargeType,
       stairChargeStairs,
       stairChargeSelected,
-      stairChargeCost
+      stairChargeCost,
+      // init 3% discount
+      threePCashDiscountSelected,
+      totalCostCalculateThreePercent,
+      discountTypethreePCashDiscount,
+      amountThreePCashDiscount,
+      notesthreePCashDiscount,
+      // end 3% discount
+
+      // init 5% discount
+      fivePSeniorsDiscountSelected,
+      totalCostCalculateFiveSeniorsPercent,
+      discountTypeFivePSeniorsDiscount,
+      amountFivePSeniorsDiscount,
+      notesFivePSeniorsDiscount,
+      // end 5% discount
+
+      // init 10% discount
+      tenPMidMonthDiscountSelected,
+      totalCostCalculateTenMidMonthPercent,
+      discountTypeTenPMidMonthDiscount,
+      amountPMidMonthDiscount,
+      notesPMidMonthDiscount
+      // end 10% discount
     } = action.data;
 
-    data = {
+    draft.data = {
       ...draft.data,
       move: {
         ...draft.data.move,
@@ -334,11 +380,15 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
         ferries_selected: ferriesSelected,
         settlement_selected: settlementSelected,
         insurance_selected: insuranceSelected,
+        stair_charge_selected: stairChargeSelected,
         discount_selected: discount1Selected,
         discount2_selected: discount2Selected,
         discount3_selected: discount3Selected,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        three_p_cash_discount_selected: threePCashDiscountSelected,
+        five_p_seniors_discount_selected: fivePSeniorsDiscountSelected,
+        ten_p_mid_month_discount_selected: tenPMidMonthDiscountSelected,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: gstHst,
         pst
       },
@@ -401,7 +451,28 @@ const set_costs_selected_success = (state = INITIAL_STATE, action) =>
           discount2: discount2Cost,
           discount_type3: discount3Type,
           amount3: discount3Amount,
-          discount3: discount3Cost
+          discount3: discount3Cost,
+          // init 3% discount
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discount_typethree_p_cash_discount: discountTypethreePCashDiscount,
+          amountthree_p_cash_discount: amountThreePCashDiscount,
+          notesthree_p_cash_discount: notesthreePCashDiscount,
+          // end 3% discount
+
+          // init 5% discount
+
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discount_typefive_p_seniors_discount: discountTypeFivePSeniorsDiscount,
+          amountfive_p_seniors_discount: amountFivePSeniorsDiscount,
+          notesfive_p_seniors_discount: notesFivePSeniorsDiscount,
+          // end 5% discount
+
+          // init 10% discount
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent,
+          discount_typeten_p_mid_month_discount: discountTypeTenPMidMonthDiscount,
+          amountten_p_mid_month_discount: amountPMidMonthDiscount,
+          notesten_p_mid_month_discount: notesPMidMonthDiscount
+          // end 10% discount
         }
       }
     };
@@ -415,15 +486,22 @@ const set_payment_type_data_success = (state = INITIAL_STATE, action) =>
 
 const set_gst_tax_checked_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    data = {
+    const {
+      gstTaxChecked,
+      totalCost,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+    draft.data = {
       ...draft.data,
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax,
-        gst_hst_checked: action.data.gstTaxChecked
+        total_cost: totalCost,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax,
+        gst_hst_checked: gstTaxChecked
       }
     };
 
@@ -432,28 +510,37 @@ const set_gst_tax_checked_success = (state = INITIAL_STATE, action) =>
 
 const set_pst_tax_checked_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    data = {
+    const {
+      pstTaxChecked,
+      totalCost,
+      hstTax,
+      pstTax,
+      balanceDue
+    } = action.data;
+
+    draft.data = {
       ...draft.data,
       move: {
         ...draft.data.move,
-        total_cost: action.data.totalCostWithTaxes,
-        balance_due: action.data.balanceDue,
-        gst_hst: action.data.hstTax,
-        pst: action.data.pstTax,
-        pst_checked: action.data.pstTaxChecked
+        total_cost: totalCost,
+        balance_due: balanceDue,
+        gst_hst: hstTax,
+        pst: pstTax,
+        pst_checked: pstTaxChecked
       }
     };
 
     draft.updating = false;
   });
 
+// here changes
 const set_complete_stage_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draft.data = {
       ...draft.data,
-      stage: action.data.response.stage,
-      sub_stage: action.data.response.sub_stage,
-      color: action.data.response.color
+      stage: action.data.stage,
+      sub_stage: action.data.sub_stage,
+      color: action.data.color
     };
   });
 
@@ -461,9 +548,9 @@ const set_send_invoice_stage_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draft.data = {
       ...state.data,
-      stage: action.data.response.stage,
-      sub_stage: action.data.response.sub_stage,
-      color: action.data.response.color
+      stage: action.data.stage,
+      sub_stage: action.data.sub_stage,
+      color: action.data.color
     };
   });
 
@@ -477,6 +564,7 @@ const get_payment_state_data_success = (state = INITIAL_STATE, action) =>
 
 export default createReducer(INITIAL_STATE, {
   // move_details_feching_data
+  // [Types.MOVE_DETAILS_FECHING_DATA]: move_details_feching_data,
   [Types.MOVE_DETAILS_FECHING_SUCCESS]: move_details_feching_success,
   [Types.MOVE_DETAILS_FECHING_ERROR]: move_details_feching_error,
   [Types.MOVE_DETAILS_FECHING_FAILURE]: move_details_feching_failure,
@@ -495,7 +583,7 @@ export default createReducer(INITIAL_STATE, {
   [Types.SET_ESTIMATION_TIME_DATA_SUCCESS]: set_estimation_time_data_success,
   //
   [Types.SET_PACKING_AMOUNT_DATA_SUCCESS]: set_packing_amount_data_success,
-  [Types.SET_OTHER_COST_AMOUNT_DATA_SUCCESS]: set_other_cost_amount_data_success,
+  [Types.SET_OTHERS_COST_AMOUNT_DATA_SUCCESS]: set_others_cost_amount_data_success,
   [Types.SET_SURCHARGE_COST_AMOUNT_DATA_SUCCESS]: set_surcharge_cost_amount_data_success,
   [Types.SET_TIP_AMOUNT_DATA_SUCCESS]: set_tip_amount_data_success,
   [Types.SET_SETTLEMENT_AMOUNT_DATA_SUCCESS]: set_settlement_amount_data_success,
@@ -519,6 +607,10 @@ export default createReducer(INITIAL_STATE, {
   [Types.SET_INSURANCE_TYPE_SUCCESS]: set_insurance_type_success,
   [Types.SET_INSURANCE_AMOUNT_SUCCESS]: set_insurance_amount_success,
   [Types.SET_INSURANCE_VALUATION_SUCCESS]: set_insurance_valuation_success,
+  //
+  [Types.SET_STAIR_CHARGE_TYPE_SUCCESS]: set_stair_charge_type_success,
+  [Types.SET_STAIR_CHARGE_AMOUNT_SUCCESS]: set_stair_charge_amount_success,
+  [Types.SET_STAIR_CHARGE_STAIRS_SUCCESS]: set_stair_charge_stairs_success,
   //
   [Types.SET_COMPLETE_STAGE_DATA_SUCCESS]: set_complete_stage_data_success,
   [Types.SET_SEND_INVOICE_STAGE_DATA_SUCCESS]: set_send_invoice_stage_data_success,

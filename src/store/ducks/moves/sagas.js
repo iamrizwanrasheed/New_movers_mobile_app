@@ -14,6 +14,7 @@ function* movesAction() {
       const firstTodayIndex = response.move_records.findIndex(
         getFirstTodayIndex
       );
+
       yield put(
         movesActions.moves_success({
           data: response.move_records,

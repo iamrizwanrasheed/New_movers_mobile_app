@@ -2,17 +2,6 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function MoveCostType(value, data, updateMoveCostType) {
-  // let newTotalCost;
-  // let totalCostWithTaxes;
-  // let newBalanceDue;
-  // let timeStart;
-  // let timeStop;
-  // let timeBreak;
-  // let timeDiff;
-  // let timeDiffDecimal;
-  // let timeDiffFormatted;
-  // let allCost;
-
   /** Move Cost */
 
   const timeStart = data.money.start_time;

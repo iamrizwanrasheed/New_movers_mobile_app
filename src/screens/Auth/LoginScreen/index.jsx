@@ -45,8 +45,10 @@ function LoginScreen({
   async function signInApp() {
     await AsyncStorage.setItem("current_email", email);
     await AsyncStorage.setItem("current_password", password);
+
     try {
-      const company = await AsyncStorage.getItem("company");
+      let company = await AsyncStorage.getItem("company");
+      company = company.trim();
 
       const credentials = {
         email,

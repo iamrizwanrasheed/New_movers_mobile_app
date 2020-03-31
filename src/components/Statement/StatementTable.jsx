@@ -9,7 +9,6 @@ import {
   AsyncStorage,
   ActivityIndicator,
   RefreshControl,
-  DatePickerIOS,
   Platform,
   Modal
 } from "react-native";
@@ -30,6 +29,9 @@ import {
   TextOk
 } from "./styles";
 import DataContainerComponent from "./DataContainer";
+
+// const RobotoRegular = require("../../assets/fonts/Roboto-Regular.ttf");
+// const RobotoBold = require("../../assets/fonts/Roboto-Bold.ttf");
 
 const monthNames = [
   "Jan",
@@ -116,6 +118,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
     let ddDateFormat = date.getDate();
     const mmDateFormat = date.getMonth();
     const yyyyDateFormat = date.getFullYear();
+
     if (ddDateFormat < 10) {
       ddDateFormat = `0${ddDateFormat}`;
     }
@@ -130,21 +133,22 @@ const StatementTable = ({ data, loading, onRefresh }) => {
     const comb_date = `${yyyyDateFormat}/${
       index < 10 ? `0${index}` : index
     }/${ddDateFormat}`;
+
     return comb_date;
   }
 
   function convertDateToShow(date) {
-    let ddConvertDate = date.getDate();
-    const mmConvertDate = date.getMonth();
+    let ddInConverDate = date.getDate();
+    const mmInConverDate = date.getMonth();
 
-    const yyyyConvertDate = date.getFullYear();
-    if (ddConvertDate < 10) {
-      ddConvertDate = `0${ddConvertDate}`;
+    const yyyyInConverDate = date.getFullYear();
+    if (ddInConverDate < 10) {
+      ddInConverDate = `0${ddInConverDate}`;
     }
 
-    return `${ddConvertDate} ${
-      monthNames[Number(mmConvertDate)]
-    } ${yyyyConvertDate}`;
+    return `${ddInConverDate} ${
+      monthNames[Number(mmInConverDate)]
+    } ${yyyyInConverDate}`;
   }
 
   function closeModal() {
@@ -165,19 +169,24 @@ const StatementTable = ({ data, loading, onRefresh }) => {
               <View />
             </ForCloseModal>
             <ChildModal>
-              <DatePickerIOS
+              <DatePicker
+                style={{ width: 250 }}
+                value={text === "from" ? dateFrom : dateTo}
                 mode="date"
-                style={{ width: 160 }}
-                date={text === "from" ? dateFrom : dateTo}
+                placeholder="select date"
                 format="DD MMM YYYY"
-                onDateChange={date => {
+                minimumDate={new Date(2016, 4, 0)}
+                confirmBtnText="Confirm"
+                cancelBtnText="Cancel"
+                onChange={(event, date) => {
+                  closeModal();
                   text === "from"
                     ? sendDataFun(getDateFormat(date), getDateFormat(dateTo))
                     : sendDataFun(getDateFormat(dateFrom), getDateFormat(date));
                   text === "from" ? setDateFrom(date) : setDateTo(date);
                 }}
-                minimumDate={new Date(2016, 4, 0)}
               />
+
               <ContentButtonsOptions>
                 <ButtonOk
                   style={

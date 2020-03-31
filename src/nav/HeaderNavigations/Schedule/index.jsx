@@ -8,6 +8,7 @@ import { Dimensions, Platform } from "react-native";
 import { View, Body, Text, Button, Icon } from "native-base";
 
 import { OpenMonthView } from "../../../actions/Schedule/openMonthViewAction";
+import { Creators as scheduleAction } from "../../../store/ducks/schedule";
 
 function ScheduleHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
@@ -95,12 +96,13 @@ function ScheduleHeaderLeft({ navigation }) {
 
 function ScheduleHeaderRight() {
   const { openMonthView } = useSelector(state => state.openMonthView);
+
   const dispatch = useDispatch();
   return (
     <View>
       <Button
         transparent
-        onPress={() => dispatch(OpenMonthView(!openMonthView))}
+        onPress={() => dispatch(scheduleAction.open_month_view(!openMonthView))}
         // onPress={() => navigation.state.params.openMonthView()}
       >
         <Icon name="md-calendar" style={{ color: "gray", fontSize: 25 }} />

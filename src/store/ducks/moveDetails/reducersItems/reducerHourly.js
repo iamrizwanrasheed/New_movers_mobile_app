@@ -4,59 +4,64 @@ import INITIAL_STATE from "../initial_state";
 const set_cost_hourly_start_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      subStage,
-      response,
-      timeStart,
-      hours,
-      newMoveCost,
-      newDiscount1Cost,
-      newDiscount2Cost,
-      newDiscount3Cost,
-      newFuelCost,
-      newInsuranceCost,
-      newStairChargeCost,
-      newTotalCost,
-      newBalanceDue,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
+      totalCost,
       hstTax,
-      pstTax
+      pstTax,
+      balanceDue,
+      timeStart,
+      timeStop,
+      timeDiff,
+      response
     } = action.data;
 
     draft.data = {
-      ...draft.data,
-      sub_stage: subStage,
+      ...state.data,
+      sub_stage: timeStop,
       color: response.color,
       money: {
-        ...draft.data.money,
-        start_time: timeStart,
+        ...state.data.money,
         move_cost: {
-          ...draft.data.money.move_cost,
-          start: timeStart,
-          hours,
-          move_cost: newMoveCost
+          ...state.data.money.move_cost,
+          move_cost: moveCost,
+          hours: timeDiff,
+          start: timeStart
         },
         discount: {
-          ...draft.data.money.discount,
-          discount: newDiscount1Cost,
-          discount2: newDiscount2Cost,
-          discount3: newDiscount3Cost
+          ...state.data.money.discount,
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
-          ...draft.data.money.fuel,
-          fuel_cost: newFuelCost
+          ...state.data.money.fuel,
+          fuel_cost: fuelCost
         },
         insurance: {
-          ...draft.data.money.insurance,
-          insurance_cost: newInsuranceCost
+          ...state.data.money.insurance,
+          insurance_cost: insuranceCost
         },
         stair_charge: {
-          ...draft.data.money.stair_charge,
-          stair_charge_cost: newStairChargeCost
+          ...state.data.money.stair_charge,
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
-        ...draft.data.move,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        ...state.data.move,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -67,21 +72,24 @@ const set_cost_hourly_start_data_success = (state = INITIAL_STATE, action) =>
 const set_cost_hourly_stop_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      newMoveCost,
-      newDiscount1Cost,
-      newDiscount2Cost,
-      newDiscount3Cost,
-      newFuelCost,
-      newInsuranceCost,
-      newStairChargeCost,
-      newTotalCost,
-      newBalanceDue,
-      timeStop,
-      subStage,
-      response,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
+      totalCost,
       hstTax,
       pstTax,
-      hours
+      balanceDue,
+      timeStop,
+      timeDiff,
+      response,
+      subStage
     } = action.data;
 
     draft.data = {
@@ -94,56 +102,63 @@ const set_cost_hourly_stop_data_success = (state = INITIAL_STATE, action) =>
         move_cost: {
           ...draft.data.money.move_cost,
           stop: timeStop,
-          hours,
-          move_cost: newMoveCost
+          hours: timeDiff,
+          move_cost: moveCost
         },
         discount: {
           ...draft.data.money.discount,
-          discount: newDiscount1Cost,
-          discount2: newDiscount2Cost,
-          discount3: newDiscount3Cost
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: newFuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: newInsuranceCost
+          insurance_cost: insuranceCost
         },
         stair_charge: {
           ...state.data.money.stair_charge,
-          stair_charge_cost: newStairChargeCost
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
     };
+
     draft.updating = false;
   });
 
 const set_cost_hourly_break_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      newMoveCost,
-      newDiscount1Cost,
-      newDiscount2Cost,
-      newDiscount3Cost,
-      newFuelCost,
-      newInsuranceCost,
-      newStairChargeCost,
-      newTotalCost,
-      newBalanceDue,
-      timeBreak,
-      // response,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
+      totalCost,
       hstTax,
       pstTax,
-      hours
+      balanceDue,
+      timeBreak,
+      timeDiff
+      // response
     } = action.data;
 
     draft.data = {
@@ -152,33 +167,36 @@ const set_cost_hourly_break_data_success = (state = INITIAL_STATE, action) =>
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: newMoveCost,
-          hours,
+          move_cost: moveCost,
+          hours: timeDiff,
           breaks: timeBreak
         },
         discount: {
           ...draft.data.money.discount,
-          discount: newDiscount1Cost,
-          discount2: newDiscount2Cost,
-          discount3: newDiscount3Cost
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: newFuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: newInsuranceCost
+          insurance_cost: insuranceCost
         },
         stair_charge: {
           ...state.data.money.stair_charge,
-          stair_charge_cost: newStairChargeCost
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -193,20 +211,23 @@ const set_cost_hourly_minimum_total_time_data_success = (
 ) =>
   produce(state, draft => {
     const {
-      newMoveCost,
-      newDiscount1Cost,
-      newDiscount2Cost,
-      newDiscount3Cost,
-      newFuelCost,
-      newInsuranceCost,
-      newStairChargeCost,
-      newTotalCost,
-      newBalanceDue,
-      minimumTotalTime,
-      // response,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
+      totalCost,
       hstTax,
       pstTax,
-      hours
+      balanceDue,
+      minimumTotalTime,
+      timeDiff
+      // response
     } = action.data;
 
     draft.data = {
@@ -215,33 +236,36 @@ const set_cost_hourly_minimum_total_time_data_success = (
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: newMoveCost,
-          hours,
+          move_cost: moveCost,
+          hours: timeDiff,
           minimum_time: minimumTotalTime
         },
         discount: {
           ...draft.data.money.discount,
-          discount: newDiscount1Cost,
-          discount2: newDiscount2Cost,
-          discount3: newDiscount3Cost
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: newFuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: newInsuranceCost
+          insurance_cost: insuranceCost
         },
         stair_charge: {
           ...state.data.money.stair_charge,
-          stair_charge_cost: newStairChargeCost
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -253,20 +277,23 @@ const set_cost_hourly_minimum_total_time_data_success = (
 const set_estimation_time_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      newMoveCost,
-      newDiscount1Cost,
-      newDiscount2Cost,
-      newDiscount3Cost,
-      newFuelCost,
-      newInsuranceCost,
-      newStairChargeCost,
-      newTotalCost,
-      newBalanceDue,
-      estimatedWorkTime,
-      // response,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
+      totalCost,
       hstTax,
       pstTax,
-      hours
+      balanceDue,
+      estimatedWorkTime,
+      timeDiff
+      // response
     } = action.data;
 
     draft.data = {
@@ -282,32 +309,35 @@ const set_estimation_time_data_success = (state = INITIAL_STATE, action) =>
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: newMoveCost,
-          hours
+          move_cost: moveCost,
+          hours: timeDiff
         },
         discount: {
           ...draft.data.money.discount,
-          discount: newDiscount1Cost,
-          discount2: newDiscount2Cost,
-          discount3: newDiscount3Cost
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: newFuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: newInsuranceCost
+          insurance_cost: insuranceCost
         },
         stair_charge: {
           ...state.data.money.stair_charge,
-          stair_charge_cost: newStairChargeCost
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...state.data.move,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -319,21 +349,23 @@ const set_estimation_time_data_success = (state = INITIAL_STATE, action) =>
 const set_cost_hourly_travel_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      // item,
-      newMoveCost,
-      newDiscount1Cost,
-      newDiscount2Cost,
-      newDiscount3Cost,
-      newFuelCost,
-      newInsuranceCost,
-      newStairChargeCost,
-      newTotalCost,
-      newBalanceDue,
-      timeTravel,
-      // response,
+      moveCost,
+      discount1Cost,
+      discount2Cost,
+      discount3Cost,
+      fuelCost,
+      insuranceCost,
+      stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
+      totalCost,
       hstTax,
       pstTax,
-      hours
+      balanceDue,
+      timeTravel,
+      timeDiff
+      // response
     } = action.data;
 
     draft.data = {
@@ -342,33 +374,36 @@ const set_cost_hourly_travel_data_success = (state = INITIAL_STATE, action) =>
         ...draft.data.money,
         move_cost: {
           ...draft.data.money.move_cost,
-          move_cost: newMoveCost,
-          hours,
+          move_cost: moveCost,
+          hours: timeDiff,
           travel: timeTravel
         },
         discount: {
           ...draft.data.money.discount,
-          discount: newDiscount1Cost,
-          discount2: newDiscount2Cost,
-          discount3: newDiscount3Cost
+          discount: discount1Cost,
+          discount2: discount2Cost,
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
           ...draft.data.money.fuel,
-          fuel_cost: newFuelCost
+          fuel_cost: fuelCost
         },
         insurance: {
           ...draft.data.money.insurance,
-          insurance_cost: newInsuranceCost
+          insurance_cost: insuranceCost
         },
         stair_charge: {
           ...state.data.money.stair_charge,
-          stair_charge_cost: newStairChargeCost
+          stair_charge_cost: stairChargeCost
         }
       },
       move: {
         ...draft.data.move,
-        total_cost: newTotalCost,
-        balance_due: newBalanceDue,
+        total_cost: totalCost,
+        balance_due: balanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -380,7 +415,7 @@ const set_cost_hourly_travel_data_success = (state = INITIAL_STATE, action) =>
 const set_move_hourly_rate_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      value,
+      hourlyRate,
       moveCost,
       discount1Cost,
       discount2Cost,
@@ -388,6 +423,9 @@ const set_move_hourly_rate_success = (state = INITIAL_STATE, action) =>
       fuelCost,
       insuranceCost,
       stairChargeCost,
+      totalCostCalculateThreePercent,
+      totalCostCalculateFiveSeniorsPercent,
+      totalCostCalculateTenMidMonthPercent,
       totalCostWithTaxes,
       hstTax,
       pstTax,
@@ -402,13 +440,16 @@ const set_move_hourly_rate_success = (state = INITIAL_STATE, action) =>
         move_cost: {
           ...draft.data.money.move_cost,
           move_cost: moveCost,
-          hourly_rate: value
+          hourly_rate: hourlyRate
         },
         discount: {
           ...draft.data.money.discount,
           discount: discount1Cost,
           discount2: discount2Cost,
-          discount3: discount3Cost
+          discount3: discount3Cost,
+          discountthree_p_cash_discount: totalCostCalculateThreePercent,
+          discountfive_p_seniors_discount: totalCostCalculateFiveSeniorsPercent,
+          discountten_p_mid_month_discount: totalCostCalculateTenMidMonthPercent
         },
         fuel: {
           ...draft.data.money.fuel,

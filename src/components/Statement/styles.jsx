@@ -70,7 +70,7 @@ const ForCloseModal = styled.TouchableHighlight`
 `;
 
 const ChildModal = styled.View`
-  width: 70%;
+  width: 80%;
   height: 50%;
   background-color: #fff;
   flex-direction: column;

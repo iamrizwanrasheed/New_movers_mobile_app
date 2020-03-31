@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 /* eslint-disable no-unneeded-ternary */
 import React from "react";
 import { Text } from "native-base";
@@ -32,28 +33,13 @@ import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
-import {
-  ProfileHeaderTitle
-  // ProfileHeaderLeft
-} from "./HeaderNavigations/Profile";
+import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
 
-import {
-  MovesHeaderTitle
-  // MovesHeaderLeft,
-  // MovesHeaderRight
-} from "./HeaderNavigations/Moves";
+import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
-import {
-  ScheduleHeaderTitle
-  // ScheduleHeaderLeft,
-  // ScheduleHeaderRight
-} from "./HeaderNavigations/Schedule";
+import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
 
-import {
-  StatementHeaderTitle
-  // StatementHeaderLeft,
-  // HeaderStatementHeaderRight
-} from "./HeaderNavigations/Statement";
+import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
 const UpcomingMovesStack = createStackNavigator(
   {
@@ -243,12 +229,6 @@ const AppNavigator = createStackNavigator(
 
     defaultNavigationOptions: ({ navigation }) => ({
       headerShown: true,
-      // navigation.getParam("clientName") && navigation.getParam("moveTime")
-      //   ? true
-      //   : navigation.state.routes[0].routes[0].index === 1 ||
-      //     navigation.state.routes[0].routes[1].index === 1
-      //   ? false
-      //   : true,
       headerLayoutPreset: "center",
       headerTitle: () => {
         if (
@@ -282,41 +262,6 @@ const AppNavigator = createStackNavigator(
 
         return <Text />;
       }
-      /** probably these lines are removed, need to test in ios to confirm  */
-
-      // headerLeft: () => {
-      //   if (navigation.state.index === 0) {
-      //     return <StatementHeaderLeft navigation={navigation} />;
-      //   }
-
-      //   if (navigation.state.index === 1) {
-      //     return <MovesHeaderLeft navigation={navigation} />;
-      //   }
-
-      //   if (navigation.state.index === 2) {
-      //     return <ScheduleHeaderLeft navigation={navigation} />;
-      //   }
-
-      //   if (navigation.state.index === 3) {
-      //     return <ProfileHeaderLeft navigation={navigation} />;
-      //   }
-
-      //   return <Text />;
-      // },
-      // headerRight: () => {
-      //   if (navigation.state.index === 0) {
-      //     return <HeaderStatementHeaderRight navigation={navigation} />;
-      //   }
-
-      //   if (navigation.state.index === 1) {
-      //     return <MovesHeaderRight navigation={navigation} />;
-      //   }
-      //   if (navigation.state.index === 2) {
-      //     return <ScheduleHeaderRight navigation={navigation} />;
-      //   }
-
-      //   return <Text />;
-      // }
     })
   }
 );

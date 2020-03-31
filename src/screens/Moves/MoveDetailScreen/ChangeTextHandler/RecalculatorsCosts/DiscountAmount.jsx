@@ -2,21 +2,6 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function DiscountAmount(value, data, updateDiscount1Amount) {
-  // let newTotalCost;
-  // let totalCostWithTaxes;
-  // let newBalanceDue;
-  // let timeStart;
-  // let timeStop;
-  // let timeBreak;
-  // let timeDiff;
-  // let timeDiffDecimal;
-  // let timeDiffFormatted;
-  // let allCost;
-
-  // let valueIn = value.replace("$", "");
-  // valueIn = valueIn.replace("%", "");
-  // valueIn = valueIn || 0;
-
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
   const timeStop = data.money.stop_time;
