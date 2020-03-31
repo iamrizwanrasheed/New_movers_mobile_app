@@ -23,7 +23,9 @@ function ProfileContainer({ navigation }) {
   }
 
   useEffect(() => {
-    loadUser();
+    if (user !== null) {
+      loadUser();
+    }
   }, [user]);
 
   return <Profile navigation={navigation} user={user_state} />;

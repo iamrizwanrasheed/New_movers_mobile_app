@@ -9,7 +9,6 @@ import {
   AsyncStorage,
   ActivityIndicator,
   RefreshControl,
-  DatePickerIOS,
   Platform,
   Modal
 } from "react-native";

@@ -10,16 +10,7 @@ import {
   Platform
 } from "react-native";
 
-import {
-  Root,
-  Container,
-  Content,
-  View,
-  Text,
-  Picker,
-  Input,
-  Item
-} from "native-base";
+import { Root, Container, Content, View, Text, Input, Item } from "native-base";
 
 import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";

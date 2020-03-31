@@ -65,10 +65,9 @@ export const login = async (data, company) => {
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
@@ -113,13 +112,13 @@ export const companyValidation = async company => {
     if (companyResponse.status === 200 && companyResponse.ok) {
       const credentials = await companyResponse.json();
 
-      // await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
+      await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
       return Promise.resolve(true);
     }
 
     return Promise.reject(new Error("Invalid company"));
   } catch (err) {
-    console.log(err);
+    // console.log(err);
   }
 
   return Promise.reject(new Error("Invalid company"));
@@ -135,10 +134,9 @@ export const moves = async (token, company) => {
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
@@ -165,10 +163,9 @@ export const pastMoves = async (token, company) => {
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
@@ -204,10 +201,9 @@ export const getStatement = async (
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
@@ -237,10 +233,9 @@ export const movedetails = async (token, company, id) => {
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
@@ -267,10 +262,9 @@ export const setConfirmAPI = async (token, company, id) => {
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
@@ -313,10 +307,9 @@ export const updateMoveDetails = async (
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
@@ -352,10 +345,9 @@ export const setCompleteStageAPI = async (token, company, id) => {
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
@@ -391,10 +383,9 @@ export const setSendInvoiceStageAPI = async (
   }
 
   if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage
-      .getItem
-      // "API_OTHER_COMPANY_KEY"
-      ();
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
