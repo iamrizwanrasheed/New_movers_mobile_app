@@ -10,16 +10,7 @@ import {
   Platform
 } from "react-native";
 
-import {
-  Root,
-  Container,
-  Content,
-  View,
-  Text,
-  Picker,
-  Input,
-  Item
-} from "native-base";
+import { Root, Container, Content, View, Text, Input, Item } from "native-base";
 
 import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
@@ -27,8 +18,9 @@ import styles from "./stylesNatives";
 function Profile({ navigation, user }) {
   function logout() {
     try {
-      AsyncStorage.clear();
-      navigation.navigate("LoginCompany");
+      AsyncStorage.clear().then(() => {
+        navigation.navigate("LoginCompany");
+      });
     } catch (err) {
       // console.log(err);
     }
@@ -70,12 +62,12 @@ function Profile({ navigation, user }) {
 
               <View style={{ flex: 5, marginRight: 8 }}>
                 <Text style={styles.label}>
-                  {user && user.name ? "Name" : ""}
+                  {user && user.name ? "NAME" : ""}
                 </Text>
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
-                    placeholder="Name"
+                    placeholder="NAME"
                     defaultValue={user.name || ""}
                     editable={false}
                   />
@@ -102,12 +94,12 @@ function Profile({ navigation, user }) {
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
                 <Text style={styles.label}>
-                  {user.cell_phone ? "Phone" : ""}
+                  {user.cell_phone ? "PHONE" : ""}
                 </Text>
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
-                    placeholder="Phone"
+                    placeholder="PHONE"
                     defaultValue={user.cell_phone ? user.cell_phone : ""}
                     editable={false}
                     keyboardType="number-pad"
@@ -119,22 +111,14 @@ function Profile({ navigation, user }) {
                 <Text style={styles.label}>
                   {user && user.role && user.role.name ? "ROLE" : ""}
                 </Text>
-                <View style={styles.pickerWrapper}>
-                  <Picker
-                    mode="dropdown"
-                    selectedValue={user && user.role ? user.role.name : ""}
-                    enabled={false} // change when is posible edith
-                    style={[
-                      styles.input,
-                      { fontSize: 16, fontWeight: "bold", color: "#aaaaaa" }
-                    ]}
-                  >
-                    <Item label="Role" value="" />
-                    <Item label="Helper" value="Helper" />
-                    <Item label="Driver" value="Driver" />
-                    {/* <Item label="Flat" value="Flat" /> */}
-                  </Picker>
-                </View>
+                <Item regular style={styles.input}>
+                  <Input
+                    placeholderTextColor="#aaaaaa"
+                    placeholder="ROLE"
+                    defaultValue={user && user.role ? user.role.name : ""}
+                    editable={false}
+                  />
+                </Item>
               </View>
             </View>
 
@@ -147,7 +131,7 @@ function Profile({ navigation, user }) {
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
-                    placeholder="Address"
+                    placeholder="ADDRESS"
                     defaultValue={user ? user.address : ""}
                     editable={false}
                   />
@@ -175,7 +159,7 @@ function Profile({ navigation, user }) {
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
-                    placeholder="Date of Birth"
+                    placeholder="DATE OF BIRTH"
                     defaultValue=""
                     editable={false}
                   />
@@ -208,7 +192,7 @@ function Profile({ navigation, user }) {
                   <ScrollView style={{ maxHeight: 100 }}>
                     <Input
                       placeholderTextColor="#aaaaaa"
-                      placeholder="Note"
+                      placeholder="NOTE"
                       defaultValue={
                         user && user.role ? user.role.description : ""
                       }

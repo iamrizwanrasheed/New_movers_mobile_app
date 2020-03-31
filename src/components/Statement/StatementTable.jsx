@@ -9,7 +9,6 @@ import {
   AsyncStorage,
   ActivityIndicator,
   RefreshControl,
-  DatePickerIOS,
   Platform,
   Modal
 } from "react-native";
@@ -78,7 +77,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
 
   const [dateFrom, setDateFrom] = useState(getPreDate());
   const [dateTo, setDateTo] = useState(getCurrentDate());
-  const [stateData, setStateData] = useState([]);
+  const [stateData, setStateData] = useState(data);
   const [stateLoading, setStateLoading] = useState(false);
 
   useEffect(() => {
@@ -170,19 +169,24 @@ const StatementTable = ({ data, loading, onRefresh }) => {
               <View />
             </ForCloseModal>
             <ChildModal>
-              <DatePickerIOS
+              <DatePicker
+                style={{ width: 250 }}
+                value={text === "from" ? dateFrom : dateTo}
                 mode="date"
-                style={{ width: 160 }}
-                date={text === "from" ? dateFrom : dateTo}
+                placeholder="select date"
                 format="DD MMM YYYY"
-                onDateChange={date => {
+                minimumDate={new Date(2016, 4, 0)}
+                confirmBtnText="Confirm"
+                cancelBtnText="Cancel"
+                onChange={(event, date) => {
+                  closeModal();
                   text === "from"
                     ? sendDataFun(getDateFormat(date), getDateFormat(dateTo))
                     : sendDataFun(getDateFormat(dateFrom), getDateFormat(date));
                   text === "from" ? setDateFrom(date) : setDateTo(date);
                 }}
-                minimumDate={new Date(2016, 4, 0)}
               />
+
               <ContentButtonsOptions>
                 <ButtonOk
                   style={
@@ -237,7 +241,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
 
     onRefresh();
   }
-
   return stateData.length > 0 ? (
     <View style={{ flex: 1 }}>
       <View

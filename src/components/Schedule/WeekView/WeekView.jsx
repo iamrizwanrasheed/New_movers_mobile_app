@@ -114,7 +114,6 @@ export default class WeekView extends Component {
       events
     } = this.props;
     const { currentMoment } = this.state;
-    console.log(typeof this.calendar);
 
     const dates = this.prepareDates(currentMoment, numberOfDays);
 

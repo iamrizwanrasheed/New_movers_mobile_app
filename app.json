@@ -24,7 +24,7 @@
       "buildNumber": "1",
       "icon": "./src/images/icon_ios.png"
     },
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "",
     "platforms": [
       "android",
