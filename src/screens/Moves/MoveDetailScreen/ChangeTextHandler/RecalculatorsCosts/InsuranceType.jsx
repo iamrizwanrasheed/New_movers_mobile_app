@@ -119,11 +119,11 @@ function InsuranceType(value, data, updateInsuranceType) {
     {
       fieldId: `move_record[gst_hst]`,
       value: allCost.hstTax
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: allCost.pstTax
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: allCost.pstTax
+    // }
   ];
 
   updateInsuranceType(
@@ -139,7 +139,7 @@ function InsuranceType(value, data, updateInsuranceType) {
     allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue
   );
 }

@@ -134,11 +134,11 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
     {
       fieldId: `move_record[gst_hst]`,
       value: allCost.hstTax
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: allCost.pstTax
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: allCost.pstTax
+    // }
   ];
 
   updateDiscount1Amount(
@@ -154,7 +154,7 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
     allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue
   );
 }

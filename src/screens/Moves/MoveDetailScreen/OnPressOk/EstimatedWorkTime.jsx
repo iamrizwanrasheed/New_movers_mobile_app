@@ -96,7 +96,7 @@ function EstimatedWorkTime(data, date, setEstimatedWorkTimeAction) {
     allCost.newTotalCostCalculateTenMidMonthPercent,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue,
     estimatedWorkTime,
     timeDiffFormatted

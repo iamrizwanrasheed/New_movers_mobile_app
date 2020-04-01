@@ -12,7 +12,7 @@ export default function Taxes({
   move,
   onChangeTextHandler,
   updateGstTaxChecked,
-  updatePstTaxChecked,
+  // updatePstTaxChecked,
   stateData,
   timeout,
   set_timeout,
@@ -66,7 +66,7 @@ export default function Taxes({
             </Text>
           </Body>
         </ListItem>
-        <ListItem>
+        {/* <ListItem>
           <CheckBox
             onPress={
               !isComplete && permissions.can_edit_my_moves
@@ -92,7 +92,7 @@ export default function Taxes({
               {move.pst_checked ? ` ($${round(parseFloat(move.pst), 2)})` : ""}
             </Text>
           </Body>
-        </ListItem>
+        </ListItem> */}
       </View>
     </View>
   );

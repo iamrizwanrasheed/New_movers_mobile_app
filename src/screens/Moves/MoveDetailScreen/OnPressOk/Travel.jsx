@@ -96,7 +96,7 @@ function Travel(data, date, setCostHourlyTravelAction) {
     allCost.newTotalCostCalculateTenMidMonthPercent,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue,
     timeTravel,
     timeDiffFormatted

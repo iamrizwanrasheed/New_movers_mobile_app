@@ -39,11 +39,11 @@ function OtherCostDescription(value, data, updateCharges) {
     {
       fieldId: `move_record[gst_hst]`,
       value: data.move.gst_hst
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: data.move.pst
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: data.move.pst
+    // }
   ];
 
   // Update charges with mounted fieldsToUpdate Form

@@ -97,7 +97,7 @@ function Start(data, date, setCostHourlyStartAction) {
     allCost.newTotalCostCalculateTenMidMonthPercent,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue,
     timeStart,
     // If time stop already set, then the substage will be the same

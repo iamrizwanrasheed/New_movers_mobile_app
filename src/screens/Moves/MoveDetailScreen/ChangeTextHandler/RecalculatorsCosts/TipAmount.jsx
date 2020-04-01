@@ -6,9 +6,9 @@ function TipAmount(value, data, updateTipCostAmount) {
   valueIn = valueIn || 0;
 
   let newTotalCost =
-    parseFloat(data.move.total_cost) -
-    parseFloat(data.move.gst_hst) -
-    parseFloat(data.move.pst);
+    parseFloat(data.move.total_cost) - parseFloat(data.move.gst_hst);
+  //  - parseFloat(data.move.pst);
+
   newTotalCost =
     parseFloat(newTotalCost) -
     parseFloat(data.money.tip.amount || 0) +
@@ -19,12 +19,14 @@ function TipAmount(value, data, updateTipCostAmount) {
     stopLocationListLength > 0
       ? data.where.location_to[stopLocationListLength - 1].province
       : "";
-  const { taxCost, pstTax, hstTax } = calculateTaxes(
-    data.move.pst_checked,
+
+  // pstTax,
+  const { taxCost, hstTax } = calculateTaxes(
+    // data.move.pst_checked,
     data.move.gst_hst_checked,
     data.province_taxes,
     lastStopLocationProvince,
-    data.money.packing_supplies.total_packing || 0,
+    // data.money.packing_supplies.total_packing || 0,
     newTotalCost - valueIn
   );
 
@@ -63,10 +65,10 @@ function TipAmount(value, data, updateTipCostAmount) {
       fieldId: `move_record[balance_due]`,
       value: newBalanceDue
     },
-    {
-      fieldId: `move_record[pst]`,
-      value: pstTax
-    },
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: pstTax
+    // },
     {
       fieldId: `move_record[gst_hst]`,
       value: hstTax
@@ -79,7 +81,7 @@ function TipAmount(value, data, updateTipCostAmount) {
     valueIn,
     totalCostWithTaxes,
     newBalanceDue,
-    pstTax,
+    // pstTax,
     hstTax
   );
 }

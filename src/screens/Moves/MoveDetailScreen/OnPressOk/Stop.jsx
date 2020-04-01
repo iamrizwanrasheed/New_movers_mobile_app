@@ -95,7 +95,7 @@ function Stop(data, date, setCostHourlyStopAction) {
     allCost.newTotalCostCalculateTenMidMonthPercent,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue,
     timeStop,
     timeDiffFormatted

@@ -286,7 +286,7 @@ export const setCostHourlyStartDataSuccess = (
   response,
   subStage,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 ) => ({
   type: SET_COST_HOURLY_START_DATA_SUCCESS,
@@ -306,7 +306,7 @@ export const setCostHourlyStartDataSuccess = (
   timeStart,
   subStage,
   hstTax,
-  pstTax,
+  // pstTax,
   hours,
   response
 });
@@ -329,7 +329,7 @@ export const setCostHourlyStopDataSuccess = (
   response,
   subStage,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 ) => ({
   type: SET_COST_HOURLY_STOP_DATA_SUCCESS,
@@ -350,7 +350,7 @@ export const setCostHourlyStopDataSuccess = (
   subStage,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 });
 
@@ -371,7 +371,7 @@ export const setCostHourlyBreakDataSuccess = (
   timeBreak,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 ) => ({
   type: SET_COST_HOURLY_BREAK_DATA_SUCCESS,
@@ -391,7 +391,7 @@ export const setCostHourlyBreakDataSuccess = (
   timeBreak,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 });
 
@@ -412,7 +412,7 @@ export const setCostHourlyMinimumTotalTimeDataSuccess = (
   minimumTotalTime,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 ) => ({
   type: SET_COST_HOURLY_MINIMUM_TIME_DATA_SUCCESS,
@@ -432,7 +432,7 @@ export const setCostHourlyMinimumTotalTimeDataSuccess = (
   minimumTotalTime,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 });
 
@@ -453,7 +453,7 @@ export const setEstimationTimeDataSuccess = (
   estimatedWorkTime,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 ) => ({
   type: SET_ESTIMATED_WORK_TIME_DATA_SUCCESS,
@@ -473,7 +473,7 @@ export const setEstimationTimeDataSuccess = (
   estimatedWorkTime,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 });
 
@@ -494,7 +494,7 @@ export const setCostHourlyTravelDataSuccess = (
   timeTravel,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 ) => ({
   type: SET_COST_HOURLY_TRAVEL_DATA_SUCCESS,
@@ -514,7 +514,7 @@ export const setCostHourlyTravelDataSuccess = (
   timeTravel,
   response,
   hstTax,
-  pstTax,
+  // pstTax,
   hours
 });
 
@@ -533,7 +533,7 @@ export const updateMoveCostTypeSuccess = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeDiffFormatted
 ) => ({
@@ -552,7 +552,7 @@ export const updateMoveCostTypeSuccess = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeDiffFormatted
 });
@@ -572,7 +572,7 @@ export const updateMoveHourlyRateSuccess = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeDiffFormatted
 ) => ({
@@ -591,7 +591,7 @@ export const updateMoveHourlyRateSuccess = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeDiffFormatted
 });
@@ -608,7 +608,7 @@ export const setDiscountType1Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_DISCOUNT_TYPE1_SUCCESS,
@@ -623,7 +623,7 @@ export const setDiscountType1Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -639,7 +639,7 @@ export const setDiscountAmount1Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_DISCOUNT_AMOUNT1_SUCCESS,
@@ -654,7 +654,7 @@ export const setDiscountAmount1Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -676,7 +676,7 @@ export const setDiscountType2Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_DISCOUNT_TYPE2_SUCCESS,
@@ -691,7 +691,7 @@ export const setDiscountType2Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -707,7 +707,7 @@ export const setDiscountAmount2Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_DISCOUNT_AMOUNT2_SUCCESS,
@@ -722,7 +722,7 @@ export const setDiscountAmount2Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -744,7 +744,7 @@ export const setDiscountType3Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_DISCOUNT_TYPE3_SUCCESS,
@@ -759,7 +759,7 @@ export const setDiscountType3Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -775,7 +775,7 @@ export const setDiscountAmount3Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_DISCOUNT_AMOUNT3_SUCCESS,
@@ -790,7 +790,7 @@ export const setDiscountAmount3Success = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -806,7 +806,7 @@ export const setFuelTypeSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_FUEL_TYPE_SUCCESS,
@@ -821,7 +821,7 @@ export const setFuelTypeSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -837,7 +837,7 @@ export const setFuelAmountSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_FUEL_AMOUNT_SUCCESS,
@@ -852,7 +852,7 @@ export const setFuelAmountSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -868,7 +868,7 @@ export const setFuelKilometersSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_FUEL_KILOMETERS_SUCCESS,
@@ -883,7 +883,7 @@ export const setFuelKilometersSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -899,7 +899,7 @@ export const setInsuranceTypeSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_INSURANCE_TYPE_SUCCESS,
@@ -914,7 +914,7 @@ export const setInsuranceTypeSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -930,7 +930,7 @@ export const setInsuranceAmountSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_INSURANCE_AMOUNT_SUCCESS,
@@ -945,7 +945,7 @@ export const setInsuranceAmountSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -961,7 +961,7 @@ export const setInsuranceValuationSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_INSURANCE_VALUATION_SUCCESS,
@@ -976,7 +976,7 @@ export const setInsuranceValuationSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -991,7 +991,7 @@ export const setPackingAmountDataSuccess = (
   newPackingCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => ({
   type: SET_PACKING_AMOUNT_DATA_SUCCESS,
@@ -999,7 +999,7 @@ export const setPackingAmountDataSuccess = (
   newPackingCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 });
 
@@ -1015,7 +1015,7 @@ export const setDepositSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_DEPOSIT_AMOUNT_SUCCESS,
@@ -1030,7 +1030,7 @@ export const setDepositSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -1046,7 +1046,7 @@ export const setGstTaxCheckedSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_GST_TAX_CHECKED_SUCCESS,
@@ -1061,13 +1061,13 @@ export const setGstTaxCheckedSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
 export const setPstTaxCheckedSuccess = (
   item,
-  pstTaxChecked,
+  // pstTaxChecked,
   moveCost,
   discount1Cost,
   discount2Cost,
@@ -1077,12 +1077,12 @@ export const setPstTaxCheckedSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_PST_TAX_CHECKED_SUCCESS,
   item,
-  pstTaxChecked,
+  // pstTaxChecked,
   moveCost,
   discount1Cost,
   discount2Cost,
@@ -1092,7 +1092,7 @@ export const setPstTaxCheckedSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -1101,7 +1101,7 @@ export const setOtherCostAmountDataSuccess = (
   newOtherCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => ({
   type: SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
@@ -1109,7 +1109,7 @@ export const setOtherCostAmountDataSuccess = (
   newOtherCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 });
 
@@ -1118,7 +1118,7 @@ export const setSurchargeCostAmountDataSuccess = (
   newSurchargeCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => ({
   type: SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
@@ -1126,7 +1126,7 @@ export const setSurchargeCostAmountDataSuccess = (
   newSurchargeCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 });
 
@@ -1135,7 +1135,7 @@ export const setTipAmountDataSuccess = (
   tipAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => ({
   type: SET_TIP_AMOUNT_DATA_SUCCESS,
@@ -1143,7 +1143,7 @@ export const setTipAmountDataSuccess = (
   tipAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 });
 
@@ -1152,7 +1152,7 @@ export const setSettlementAmountDataSuccess = (
   settlementAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => ({
   type: SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
@@ -1160,7 +1160,7 @@ export const setSettlementAmountDataSuccess = (
   settlementAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 });
 
@@ -1169,7 +1169,7 @@ export const setFerryAmountSuccess = (
   ferryAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => ({
   type: SET_FERRY_AMOUNT_SUCCESS,
@@ -1177,7 +1177,7 @@ export const setFerryAmountSuccess = (
   ferryAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 });
 
@@ -1391,7 +1391,7 @@ export const updateDiscount1Type = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1422,7 +1422,7 @@ export const updateDiscount1Type = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1447,7 +1447,7 @@ export const updateDiscount1Amount = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1476,7 +1476,7 @@ export const updateDiscount1Amount = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1527,7 +1527,7 @@ export const updateDiscount2Type = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1556,7 +1556,7 @@ export const updateDiscount2Type = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1581,7 +1581,7 @@ export const updateDiscount2Amount = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1610,7 +1610,7 @@ export const updateDiscount2Amount = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1661,7 +1661,7 @@ export const updateDiscount3Type = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1690,7 +1690,7 @@ export const updateDiscount3Type = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1715,7 +1715,7 @@ export const updateDiscount3Amount = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1743,7 +1743,7 @@ export const updateDiscount3Amount = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1794,7 +1794,7 @@ export const updateFuelType = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1823,7 +1823,7 @@ export const updateFuelType = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1848,7 +1848,7 @@ export const updateFuelAmount = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1876,7 +1876,7 @@ export const updateFuelAmount = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1901,7 +1901,7 @@ export const updateFuelKilometers = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1929,7 +1929,7 @@ export const updateFuelKilometers = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -1954,7 +1954,7 @@ export const updateInsuranceType = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -1983,7 +1983,7 @@ export const updateInsuranceType = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -2008,7 +2008,7 @@ export const updateInsuranceAmount = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2036,7 +2036,7 @@ export const updateInsuranceAmount = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -2061,7 +2061,7 @@ export const updateInsuranceValuation = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2089,7 +2089,7 @@ export const updateInsuranceValuation = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -2117,7 +2117,7 @@ export const updateMoveCostType = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeBreak,
   timeDiffFormatted
@@ -2151,7 +2151,7 @@ export const updateMoveCostType = (
           newTotalCostCalculateTenMidMonthPercent,
           totalCostWithTaxes,
           hstTax,
-          pstTax,
+          // pstTax,
           balanceDue,
           timeDiffFormatted
         )
@@ -2180,7 +2180,7 @@ export const updateMoveHourlyRate = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeDiffFormatted
 ) => async dispatch => {
@@ -2212,7 +2212,7 @@ export const updateMoveHourlyRate = (
           newTotalCostCalculateTenMidMonthPercent,
           totalCostWithTaxes,
           hstTax,
-          pstTax,
+          // pstTax,
           balanceDue,
           timeDiffFormatted
         )
@@ -2238,7 +2238,7 @@ export const updateDeposit = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2266,7 +2266,7 @@ export const updateDeposit = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -2291,7 +2291,7 @@ export const updateGstTaxChecked = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2319,7 +2319,7 @@ export const updateGstTaxChecked = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -2344,7 +2344,7 @@ export const updatePstTaxChecked = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2372,7 +2372,7 @@ export const updatePstTaxChecked = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -2412,7 +2412,7 @@ export const updatePackingAmount = (
   newPackingCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2434,7 +2434,7 @@ export const updatePackingAmount = (
           newPackingCost,
           totalCostWithTaxes,
           newBalanceDue,
-          pstTax,
+          // pstTax,
           hstTax
         )
       );
@@ -2452,7 +2452,7 @@ export const updateOtherCostAmount = (
   newOtherCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2473,7 +2473,7 @@ export const updateOtherCostAmount = (
           newOtherCost,
           totalCostWithTaxes,
           newBalanceDue,
-          pstTax,
+          // pstTax,
           hstTax
         )
       );
@@ -2491,7 +2491,7 @@ export const updateSurchargeCostAmount = (
   newSurchargeCost,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2513,7 +2513,7 @@ export const updateSurchargeCostAmount = (
           newSurchargeCost,
           totalCostWithTaxes,
           newBalanceDue,
-          pstTax,
+          // pstTax,
           hstTax
         )
       );
@@ -2531,7 +2531,7 @@ export const updateTipCostAmount = (
   newTipAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2552,7 +2552,7 @@ export const updateTipCostAmount = (
           newTipAmount,
           totalCostWithTaxes,
           newBalanceDue,
-          pstTax,
+          // pstTax,
           hstTax
         )
       );
@@ -2571,7 +2571,7 @@ export const updateSettlementCostAmount = (
   settlementAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax,
   sendConfirm
 ) => async dispatch => {
@@ -2598,7 +2598,7 @@ export const updateSettlementCostAmount = (
           settlementAmount,
           totalCostWithTaxes,
           newBalanceDue,
-          pstTax,
+          // pstTax,
           hstTax
         )
       );
@@ -2616,7 +2616,7 @@ export const updateFerryCostAmount = (
   ferryAmount,
   totalCostWithTaxes,
   newBalanceDue,
-  pstTax,
+  // pstTax,
   hstTax
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -2638,7 +2638,7 @@ export const updateFerryCostAmount = (
           ferryAmount,
           totalCostWithTaxes,
           newBalanceDue,
-          pstTax,
+          // pstTax,
           hstTax
         )
       );
@@ -2716,7 +2716,7 @@ export const setCostHourlyStartAction = (
   newTotalCostCalculateTenMidMonthPercent,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue,
   timeStart,
   subStage,
@@ -2780,10 +2780,10 @@ export const setCostHourlyStartAction = (
         fieldId: `move_record[gst_hst]`,
         value: hstTax
       },
-      {
-        fieldId: `move_record[pst]`,
-        value: pstTax
-      },
+      // {
+      //   fieldId: `move_record[pst]`,
+      //   value: pstTax
+      // },
       {
         fieldId: `cost_hourly[${moveCostId}][hours]`,
         value: timeDiff
@@ -2818,7 +2818,7 @@ export const setCostHourlyStartAction = (
           response.data,
           subStage,
           hstTax,
-          pstTax,
+          // pstTax,
           timeDiff
         )
       );
@@ -2845,7 +2845,7 @@ export const setCostHourlyStopAction = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeStop,
   timeDiff
@@ -2908,10 +2908,10 @@ export const setCostHourlyStopAction = (
         fieldId: `move_record[gst_hst]`,
         value: hstTax
       },
-      {
-        fieldId: `move_record[pst]`,
-        value: pstTax
-      },
+      // {
+      //   fieldId: `move_record[pst]`,
+      //   value: pstTax
+      // },
       {
         fieldId: `cost_hourly[${moveCostId}][hours]`,
         value: timeDiff
@@ -2946,7 +2946,7 @@ export const setCostHourlyStopAction = (
           response.data,
           "Stop", // Keep substage on stop
           hstTax,
-          pstTax,
+          // pstTax,
           timeDiff
         )
       );
@@ -2973,7 +2973,7 @@ export const setCostHourlyBreakAction = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeBreak,
   timeDiff
@@ -3037,10 +3037,10 @@ export const setCostHourlyBreakAction = (
         fieldId: `move_record[gst_hst]`,
         value: hstTax
       },
-      {
-        fieldId: `move_record[pst]`,
-        value: pstTax
-      },
+      // {
+      //   fieldId: `move_record[pst]`,
+      //   value: pstTax
+      // },
       {
         fieldId: `cost_hourly[${moveCostId}][hours]`,
         value: timeDiff
@@ -3073,7 +3073,7 @@ export const setCostHourlyBreakAction = (
           timeBreak,
           response.data,
           hstTax,
-          pstTax,
+          // pstTax,
           timeDiff
         )
       );
@@ -3100,7 +3100,7 @@ export const setCostHourlyTravelAction = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   timeTravel,
   timeDiff
@@ -3163,10 +3163,10 @@ export const setCostHourlyTravelAction = (
         fieldId: `move_record[gst_hst]`,
         value: hstTax
       },
-      {
-        fieldId: `move_record[pst]`,
-        value: pstTax
-      },
+      // {
+      //   fieldId: `move_record[pst]`,
+      //   value: pstTax
+      // },
       {
         fieldId: `cost_hourly[${moveCostId}][hours]`,
         value: timeDiff
@@ -3200,7 +3200,7 @@ export const setCostHourlyTravelAction = (
           timeTravel,
           response.data,
           hstTax,
-          pstTax,
+          // pstTax,
           timeDiff
         )
       );
@@ -3227,7 +3227,7 @@ export const setMinimumTotalTimeAction = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   minimumTotalTime,
   timeDiff
@@ -3290,10 +3290,10 @@ export const setMinimumTotalTimeAction = (
         fieldId: `move_record[gst_hst]`,
         value: hstTax
       },
-      {
-        fieldId: `move_record[pst]`,
-        value: pstTax
-      },
+      // {
+      //   fieldId: `move_record[pst]`,
+      //   value: pstTax
+      // },
       {
         fieldId: `cost_hourly[${moveCostId}][hours]`,
         value: timeDiff
@@ -3326,7 +3326,7 @@ export const setMinimumTotalTimeAction = (
           minimumTotalTime,
           response.data,
           hstTax,
-          pstTax,
+          // pstTax,
           timeDiff
         )
       );
@@ -3353,7 +3353,7 @@ export const setEstimatedWorkTimeAction = (
   newTotalCostCalculateTenMidMonthPercent,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue,
   estimatedWorkTime,
   timeDiff
@@ -3416,10 +3416,10 @@ export const setEstimatedWorkTimeAction = (
         fieldId: `move_record[gst_hst]`,
         value: hstTax
       },
-      {
-        fieldId: `move_record[pst]`,
-        value: pstTax
-      },
+      // {
+      //   fieldId: `move_record[pst]`,
+      //   value: pstTax
+      // },
       {
         fieldId: `cost_hourly[${moveCostId}][hours]`,
         value: timeDiff
@@ -3453,7 +3453,7 @@ export const setEstimatedWorkTimeAction = (
           estimatedWorkTime,
           response.data,
           hstTax,
-          pstTax,
+          // pstTax,
           timeDiff
         )
       );
@@ -3528,7 +3528,7 @@ export const setStairChargeTypeSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_STAIR_CHARGE_TYPE_SUCCESS,
@@ -3543,7 +3543,7 @@ export const setStairChargeTypeSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -3559,7 +3559,7 @@ export const setStairChargeAmountSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_STAIR_CHARGE_AMOUNT_SUCCESS,
@@ -3574,7 +3574,7 @@ export const setStairChargeAmountSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -3590,7 +3590,7 @@ const setStairChargeStairsSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 ) => ({
   type: SET_STAIR_CHARGE_STAIRS_SUCCESS,
@@ -3605,7 +3605,7 @@ const setStairChargeStairsSuccess = (
   stairChargeCost,
   totalCostWithTaxes,
   hstTax,
-  pstTax,
+  // pstTax,
   balanceDue
 });
 
@@ -3622,7 +3622,7 @@ export const updateStairChargeType = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -3652,7 +3652,7 @@ export const updateStairChargeType = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -3677,7 +3677,7 @@ export const updateStairChargeAmount = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -3707,7 +3707,7 @@ export const updateStairChargeAmount = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );
@@ -3732,7 +3732,7 @@ export const updateStairChargeStairs = (
   newStairChargeCost,
   newTotalCost,
   hstTax,
-  pstTax,
+  // pstTax,
   newBalanceDue
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
@@ -3761,7 +3761,7 @@ export const updateStairChargeStairs = (
           newStairChargeCost,
           newTotalCost,
           hstTax,
-          pstTax,
+          // pstTax,
           newBalanceDue
         )
       );

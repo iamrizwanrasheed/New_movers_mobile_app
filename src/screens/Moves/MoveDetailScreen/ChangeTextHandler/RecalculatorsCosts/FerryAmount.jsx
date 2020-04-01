@@ -68,11 +68,11 @@ function FerryAmount(value, data, updateFerryCostAmount) {
     {
       fieldId: `move_record[pst]`,
       value: pstTax
-    },
-    {
-      fieldId: `move_record[gst_hst]`,
-      value: hstTax
     }
+    // {
+    //   fieldId: `move_record[gst_hst]`,
+    //   value: hstTax
+    // }
   ];
 
   updateFerryCostAmount(
@@ -81,7 +81,7 @@ function FerryAmount(value, data, updateFerryCostAmount) {
     valueIn,
     totalCostWithTaxes,
     newBalanceDue,
-    pstTax,
+    // pstTax,
     hstTax
   );
 }

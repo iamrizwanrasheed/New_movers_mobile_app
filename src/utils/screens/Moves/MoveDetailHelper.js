@@ -588,11 +588,11 @@ export const recalculateAllCosts = (
       : "";
 
   const taxesCost = calculateTaxes(
-    pstChecked,
+    // pstChecked,
     gstHstChecked,
     taxes,
     lastStopLocationProvince,
-    packingSuppliesAmount,
+    // packingSuppliesAmount,
     parseFloat(totalCost) - parseFloat(tipCost)
   );
 
@@ -621,8 +621,8 @@ export const recalculateAllCosts = (
     newTotalCostCalculateTenMidMonthPercent: tenPMidMonthDiscountSelected
       ? totalCostCalculateTenMidMonthPercent
       : 0,
-    hstTax: taxesCost.hstTax,
-    pstTax: taxesCost.pstTax
+    hstTax: taxesCost.hstTax
+    // pstTax: taxesCost.pstTax
   };
 };
 
@@ -634,39 +634,65 @@ export const recalculateAllCosts = (
  * @param {*} totalCost
  */
 export const calculateTaxes = (
-  pstChecked,
   gstHstChecked,
   taxes,
   whereProvince,
-  totalPacking,
   totalCost
 ) => {
   let taxCost = 0.0;
   let gstTaxAmount = 0.0;
-  let pstTaxAmount = 0.0;
-  let totalPackingLocale = 0.0;
 
   taxes.forEach(province => {
     if (whereProvince === province.description) {
       const gstHstPercent = province.gst_hst_percent
         ? province.gst_hst_percent
         : 0;
-      const pstPercent = province.pst_percent ? province.pst_percent : 0;
+
       if (gstHstChecked) {
         gstTaxAmount = (totalCost * gstHstPercent) / 100;
       }
 
-      if (pstChecked) {
-        totalPackingLocale = totalPacking || 0;
-        pstTaxAmount = (totalPackingLocale * pstPercent) / 100;
-      }
-
-      taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0);
+      taxCost = parseFloat(gstTaxAmount || 0);
     }
   });
   return {
     taxCost,
-    pstTax: pstTaxAmount,
     hstTax: gstTaxAmount
   };
+
+  //   pstChecked,
+  //   gstHstChecked,
+  //   taxes,
+  //   whereProvince,
+  //   totalPacking,
+  //   totalCost
+  // ) => {
+  //   let taxCost = 0.0;
+  //   let gstTaxAmount = 0.0;
+  //   let pstTaxAmount = 0.0;
+  //   let totalPackingLocale = 0.0;
+
+  //   taxes.forEach(province => {
+  //     if (whereProvince === province.description) {
+  //       const gstHstPercent = province.gst_hst_percent
+  //         ? province.gst_hst_percent
+  //         : 0;
+  //       const pstPercent = province.pst_percent ? province.pst_percent : 0;
+  //       if (gstHstChecked) {
+  //         gstTaxAmount = (totalCost * gstHstPercent) / 100;
+  //       }
+
+  //       if (pstChecked) {
+  //         totalPackingLocale = totalPacking || 0;
+  //         pstTaxAmount = (totalPackingLocale * pstPercent) / 100;
+  //       }
+
+  //       taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0);
+  //     }
+  //   });
+  //   return {
+  //     taxCost,
+  //     pstTax: pstTaxAmount,
+  //     hstTax: gstTaxAmount
+  //   };
 };
