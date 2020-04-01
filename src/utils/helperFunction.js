@@ -45,6 +45,7 @@ export const getTimeDiff = (timeStart, timeEnd) => {
       timeEndLocal = "00:00";
     }
     // Add get month + 1 , getMonth range (0 - 11)
+
     const d = new Date();
     const dd = d.getDate();
     const mm = d.getMonth() + 1;
@@ -66,66 +67,62 @@ export const getTimeDiff = (timeStart, timeEnd) => {
       diffInDecimal: parseFloat(`${hours}.${diffMinutes}`),
       diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`
     };
-    // return {
-    //   diffInDecimal: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`, // parseFloat(`${hours}.${diffMinutes}`),
-    //   diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`
-    // };
   }
   return { diffInDecimal: 0, diffFormatted: "00:00" }; // 0
-  // return { diffInDecimal: "00:00", diffFormatted: "00:00" }; // 0
 };
 
 // Convert a time in hh:mm format to minutes
-const timeToMins = time => {
-  if (time) {
-    const b = time.split(":");
-    return b[0] * 60 + +b[1];
-  }
-  return 0;
-};
+// const timeToMins = time => {
+//   if (time) {
+//     const b = time.split(":");
+//     return b[0] * 60 + +b[1];
+//   }
+//   return 0;
+// };
 
 // Convert minutes to a time in format hh:mm
 // Returned value is in range 00  to 24 hrs
-const timeFromMins = mins => {
+// const timeFromMins = mins => {
+//   function z(n) {
+//     return (n < 10 ? "0" : "") + n;
+//   }
+
+//   const h = (mins / 60 || 0) % 24;
+//   const m = mins % 60;
+//   return `${z(h)}:${z(m)}`;
+// };
+
+// Add two times in hh:mm format
+export function addTimes(t0, t1) {
+  if (t0 && !t1) {
+    return t0;
+  }
+
+  if (!t0 && t1) {
+    return t1;
+  }
+
   function z(n) {
     return (n < 10 ? "0" : "") + n;
   }
 
-  const h = (mins / 60 || 0) % 24;
-  const m = mins % 60;
-  return `${z(h)}:${z(m)}`;
-};
+  const [hour, minutes] = t0.split(":");
+  const [sumHour, sumMinute] = t1.split(":");
 
-// Add two times in hh:mm format
-export function addTimes(t0, t1) {
-  // if (t0 && !t1) {
-  //   return t0;
-  // }
+  // this date is only used to add the hours
+  let date = new Date(2014, 6, 10, hour, minutes);
 
-  // if (!t0 && t1) {
-  //   return t1;
-  // }
+  date = addHours(date, sumHour);
+  date = addMinutes(date, sumMinute);
 
-  // function z(n) {
-  //   return (n < 10 ? "0" : "") + n;
-  // }
+  const newHour = date.getHours();
+  const newMinutes = date.getMinutes();
 
-  // const [hour, minutes] = t0.split(":");
-  // const [sumHour, sumMinute] = t1.split(":");
-
-  // // this date is only used to add the hours
-  // let date = new Date(2014, 6, 10, hour, minutes);
-
-  // date = addHours(date, sumHour);
-  // date = addMinutes(date, sumMinute);
-
-  // const newHour = date.getHours();
-  // const newMinutes = date.getMinutes();
-
-  // return `${z(newHour)}:${z(newMinutes)}`;
+  return `${z(newHour)}:${z(newMinutes)}`;
 
   // old
-  return timeFromMins(timeToMins(t0) + timeToMins(t1));
+  // console.log("object", timeFromMins(timeToMins(t0) + timeToMins(t1)));
+  // return timeFromMins(timeToMins(t0) + timeToMins(t1));
 }
 
 // Return decimal hours to hh:mm format
