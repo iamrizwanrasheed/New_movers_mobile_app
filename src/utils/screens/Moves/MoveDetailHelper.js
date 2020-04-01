@@ -1,6 +1,10 @@
 /* eslint-disable operator-assignment */
 /* eslint-disable radix */
 import { Toast } from "native-base";
+import addHours from "date-fns/addHours";
+import addMinutes from "date-fns/addMinutes";
+import subHours from "date-fns/subHours";
+import subMinutes from "date-fns/subMinutes";
 import { timeToDecimal } from "../../helperFunction";
 
 /**
@@ -95,7 +99,6 @@ export const calculateFuelCost = (
  * @param {number} stairChargeAmount
  * @param {string} stairChargeType
  * @param {number} stairChargeStairs
- * @param {number} moveCost
  *
  */
 export const calculateStairChargeCost = (
@@ -172,6 +175,116 @@ export const getTotalHours = (
   minimumTotalTime,
   timeDiff
 ) => {
+  // this edition
+  // const [hourBreakTime, minutesBreakTime] = breakTime.split(":");
+  // const [hourTravelTime, minutesTravelTime] = travelTime.split(":");
+  // const [
+  //   hourEstimatedWorkTime,
+  //   minutesEstimatedWorkTime
+  // ] = estimatedWorkTime.split(":");
+
+  // /** minimum total time */
+  // const [
+  //   hourMinimumTotalTime,
+  //   minutesMinimumTotalTime
+  // ] = minimumTotalTime.split(":");
+
+  // const numHourMinTotalTime = parseInt(hourMinimumTotalTime);
+  // const minutesHourMinTotalTime = parseInt(minutesMinimumTotalTime);
+
+  // /** hour diff */
+  // const [hourTimeDiff, minutesTimeDiff] = timeDiff.toString().split(":");
+  // const numHourTimeDiff = parseInt(hourTimeDiff);
+  // const numMinutesTimeDiff = parseInt(minutesTimeDiff);
+
+  // // this date is only used to add the hours
+
+  // // const dateBreakTime = new Date(2014, 6, 10, hourBreakTime, minutesBreakTime);
+  // // const dateTravelTime = new Date(
+  // //   2014,
+  // //   6,
+  // //   10,
+  // //   hourTravelTime,
+  // //   minutesTravelTime
+  // // );
+
+  // const dateEstimatedWorkTime = new Date(
+  //   2014,
+  //   6,
+  //   10,
+  //   hourEstimatedWorkTime,
+  //   minutesEstimatedWorkTime
+  // );
+
+  // // const dateMinimumTotalTime = new Date(
+  // //   2014,
+  // //   6,
+  // //   10,
+  // //   hourMinimumTotalTime,
+  // //   minutesMinimumTotalTime
+  // // );
+
+  // const dateTimeDiff = new Date(2014, 6, 10, hourTimeDiff, minutesTimeDiff);
+
+  // function z(n) {
+  //   return (n < 10 ? "0" : "") + n;
+  // }
+
+  // let totalHours = new Date();
+  // // Start or stop is not set, or stop is less than start
+  // if (numHourTimeDiff <= 0 || numMinutesTimeDiff <= 0) {
+  //   totalHours = subHours(dateEstimatedWorkTime, hourBreakTime);
+  //   totalHours = subMinutes(totalHours, minutesBreakTime);
+
+  //   totalHours = addHours(totalHours, hourTravelTime);
+  //   totalHours = addMinutes(totalHours, minutesTravelTime);
+
+  //   // totalHours = estimatedWorkTimeLocal - breakTimeLocal + travelTimeLocal;
+  // }
+
+  // if (numHourTimeDiff > 0 || numMinutesTimeDiff > 0) {
+  //   totalHours = subHours(dateTimeDiff, hourBreakTime);
+  //   totalHours = subMinutes(totalHours, minutesBreakTime);
+
+  //   totalHours = addHours(totalHours, hourTravelTime);
+  //   totalHours = addMinutes(totalHours, minutesTravelTime);
+
+  //   // totalHours = timeDiff - breakTimeLocal + travelTimeLocal;
+  // }
+
+  // const finallyHour = totalHours.getHours();
+  // const finallyMinutes = totalHours.getMinutes();
+
+  // // console.log("total hours", totalHours);
+  // totalHours = `${z(finallyHour)}:${z(finallyMinutes)}`;
+
+  // console.log(finallyHour >= numHourMinTotalTime);
+  // console.log(
+  //   finallyMinutes >= minutesHourMinTotalTime ||
+  //     finallyMinutes < minutesHourMinTotalTime
+  // );
+
+  // totalHours =
+  //   finallyHour >= numHourMinTotalTime &&
+  //   (finallyMinutes >= minutesHourMinTotalTime ||
+  //     finallyMinutes < minutesHourMinTotalTime)
+  //     ? totalHours
+  //     : minimumTotalTime;
+
+  // // console.log("total hours", totalHours);
+  // if (totalHours < 0.0) {
+  //   Toast.show({
+  //     text: "The total hours is negative.",
+  //     duration: 5000,
+  //     type: "error"
+  //   });
+  //   totalHours = 0.0;
+  // }
+
+  // return totalHours;
+
+  // old function
+
   const breakTimeLocal = timeToDecimal(breakTime);
   const travelTimeLocal = timeToDecimal(travelTime);
   const estimatedWorkTimeLocal = timeToDecimal(estimatedWorkTime);
@@ -201,6 +314,8 @@ export const getTotalHours = (
     });
     totalHours = 0.0;
   }
+
+  // console.log("totalHours", totalHours);
   return totalHours;
 };
 
@@ -329,6 +444,8 @@ export const recalculateAllCosts = (
     minimumTotalTime,
     timeDiff
   );
+
+  // totalHours = totalHours ? parseFloat(totalHours.split(":").join(".")) : 0;
   // console.log(`Total hours: ${totalHours}`);
 
   // Move cost calculation

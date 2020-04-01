@@ -161,6 +161,8 @@ function MoveCost({
           />
         </View>
 
+        {/* this edition */}
+
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>TOTAL TIME</Text>
           <Text style={styles.total}>
@@ -173,6 +175,15 @@ function MoveCost({
                 getTimeDiff(money.start_time, money.stop_time).diffInDecimal
               )
             )}
+            {/* {getTotalHours(
+              money.move_cost.breaks,
+              money.move_cost.travel,
+              when.details.estimation_time,
+              "0:00",
+              getTimeDiff(money.start_time, money.stop_time).diffInDecimal
+            )
+            // getFormattedHours()
+            } */}
           </Text>
         </View>
       </View>

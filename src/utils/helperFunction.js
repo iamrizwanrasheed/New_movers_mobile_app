@@ -1,6 +1,8 @@
 /* eslint-disable camelcase */
 /* eslint-disable one-var */
 import { Alert } from "react-native";
+import addHours from "date-fns/addHours";
+import addMinutes from "date-fns/addMinutes";
 
 let result;
 
@@ -64,8 +66,13 @@ export const getTimeDiff = (timeStart, timeEnd) => {
       diffInDecimal: parseFloat(`${hours}.${diffMinutes}`),
       diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`
     };
+    // return {
+    //   diffInDecimal: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`, // parseFloat(`${hours}.${diffMinutes}`),
+    //   diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`
+    // };
   }
-  return { diffInDecimal: 0, diffFormatted: "00:00" };
+  return { diffInDecimal: 0, diffFormatted: "00:00" }; // 0
+  // return { diffInDecimal: "00:00", diffFormatted: "00:00" }; // 0
 };
 
 // Convert a time in hh:mm format to minutes
@@ -83,6 +90,7 @@ const timeFromMins = mins => {
   function z(n) {
     return (n < 10 ? "0" : "") + n;
   }
+
   const h = (mins / 60 || 0) % 24;
   const m = mins % 60;
   return `${z(h)}:${z(m)}`;
@@ -90,11 +98,39 @@ const timeFromMins = mins => {
 
 // Add two times in hh:mm format
 export function addTimes(t0, t1) {
+  // if (t0 && !t1) {
+  //   return t0;
+  // }
+
+  // if (!t0 && t1) {
+  //   return t1;
+  // }
+
+  // function z(n) {
+  //   return (n < 10 ? "0" : "") + n;
+  // }
+
+  // const [hour, minutes] = t0.split(":");
+  // const [sumHour, sumMinute] = t1.split(":");
+
+  // // this date is only used to add the hours
+  // let date = new Date(2014, 6, 10, hour, minutes);
+
+  // date = addHours(date, sumHour);
+  // date = addMinutes(date, sumMinute);
+
+  // const newHour = date.getHours();
+  // const newMinutes = date.getMinutes();
+
+  // return `${z(newHour)}:${z(newMinutes)}`;
+
+  // old
   return timeFromMins(timeToMins(t0) + timeToMins(t1));
 }
 
 // Return decimal hours to hh:mm format
 export const getFormattedHours = decimalHours => {
+  // this edition
   // console.log(decimalHours);
   const n = new Date(0, 0);
   n.setMinutes(+decimalHours * 60);

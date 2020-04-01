@@ -19,6 +19,12 @@ import {
   StatusBar
 } from "react-native";
 
+// import differenceInHours from "date-fns/differenceInHours";
+import addHours from "date-fns/addHours";
+import addMinutes from "date-fns/addMinutes";
+import subHours from "date-fns/subHours";
+import subMinutes from "date-fns/subMinutes";
+
 import { withNavigationFocus } from "react-navigation";
 import {
   getFormattedDate,
@@ -34,6 +40,131 @@ const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
+
+  // const timeToDecimal = t => {
+  //   const arr = t.split(":");
+  //   const dec = parseInt((arr[1] / 6) * 10, 10);
+
+  //   const hourDec = parseInt(arr[0], 10);
+  //   const minDec = (dec < 10 ? "0" : "") + dec;
+
+  //   return parseFloat(`${hourDec}.${minDec}`);
+  // };
+
+  // function addTimes(
+  //   breakTime,
+  //   travelTime,
+  //   estimatedWorkTime,
+  //   minimumTotalTime,
+  //   timeDiff
+  // ) {
+  //   const [hourBreakTime, minutesBreakTime] = breakTime.split(":");
+  //   const [hourTravelTime, minutesTravelTime] = travelTime.split(":");
+  //   const [
+  //     hourEstimatedWorkTime,
+  //     minutesEstimatedWorkTime
+  //   ] = estimatedWorkTime.split(":");
+  //   const [
+  //     hourMinimumTotalTime,
+  //     minutesMinimumTotalTime
+  //   ] = minimumTotalTime.split(":");
+
+  //   const [hourTimeDiff, minutesTimeDiff] = "18:03".split(":");
+
+  //   // this date is only used to add the hours
+
+  //   let dateBreakTime = new Date(2014, 6, 10, hourBreakTime, minutesBreakTime);
+  //   let dateTravelTime = new Date(
+  //     2014,
+  //     6,
+  //     10,
+  //     hourTravelTime,
+  //     minutesTravelTime
+  //   );
+
+  //   let dateEstimatedWorkTime = new Date(
+  //     2014,
+  //     6,
+  //     10,
+  //     hourEstimatedWorkTime,
+  //     minutesEstimatedWorkTime
+  //   );
+
+  //   let dateMinimumTotalTime = new Date(
+  //     2014,
+  //     6,
+  //     10,
+  //     hourMinimumTotalTime,
+  //     minutesMinimumTotalTime
+  //   );
+
+  //   console.log(hourTimeDiff, minutesTimeDiff);
+
+  //   let dateTimeDiff = new Date(2014, 6, 10, hourTimeDiff, minutesTimeDiff);
+  //   console.log(dateTimeDiff);
+
+  //   function z(n) {
+  //     return (n < 10 ? "0" : "") + n;
+  //   }
+
+  //   const breakTimeLocal = timeToDecimal(breakTime);
+  //   const travelTimeLocal = timeToDecimal(travelTime);
+  //   const estimatedWorkTimeLocal = timeToDecimal(estimatedWorkTime);
+  //   const minimumTotalTimeLocal = timeToDecimal(minimumTotalTime);
+
+  //   let totalHours = 0;
+  //   let totalHoursTest = new Date();
+  //   // Start or stop is not set, or stop is less than start
+  //   if (timeDiff <= 0) {
+  //     totalHoursTest = subHours(dateEstimatedWorkTime, hourBreakTime);
+  //     totalHoursTest = subMinutes(totalHoursTest, minutesBreakTime);
+
+  //     totalHoursTest = addHours(totalHoursTest, hourTravelTime);
+  //     totalHoursTest = addMinutes(totalHoursTest, minutesTravelTime);
+
+  //     totalHours = estimatedWorkTimeLocal - breakTimeLocal + travelTimeLocal;
+  //   }
+
+  //   if (timeDiff > 0) {
+  //     totalHoursTest = subHours(dateTimeDiff, hourBreakTime);
+  //     totalHoursTest = subMinutes(totalHoursTest, minutesBreakTime);
+
+  //     totalHoursTest = addHours(totalHoursTest, hourTravelTime);
+  //     totalHoursTest = addMinutes(totalHoursTest, minutesTravelTime);
+
+  //     totalHours = timeDiff - breakTimeLocal + travelTimeLocal;
+  //   }
+
+  //   // console.log("total hours", totalHours);
+  //   totalHoursTest = `${totalHoursTest.getHours()}:${totalHoursTest.getMinutes()}`;
+
+  //   totalHours =
+  //     totalHours >= minimumTotalTimeLocal ? totalHours : minimumTotalTimeLocal;
+
+  //   // console.log("total hours", totalHours);
+  //   if (totalHours < 0.0) {
+  //     Toast.show({
+  //       text: "The total hours is negative.",
+  //       duration: 5000,
+  //       type: "error"
+  //     });
+  //     totalHours = 0.0;
+  //   }
+
+  //   return totalHours;
+  // }
+
+  // function excecutePlease() {
+  //   const result = addTimes(
+  //     "0:00", // breakTime
+  //     "2:02", // travelTime
+  //     "1:00", // estimatedWorkTime
+  //     "0:00", // minimumTotalTime
+  //     "18.03" // timeDiff
+  //   );
+
+  //   console.log(result);
+  // }
 
   async function loadFont() {
     await Font.loadAsync({
@@ -85,6 +216,9 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
       <StatusBar
         barStyle={Platform.OS === "ios" ? "default" : "dark-content"}
       />
+      {/* <TouchableOpacity onPress={excecutePlease}>
+        <Text>Press me</Text>
+      </TouchableOpacity> */}
 
       <Content padder refreshControl={refreshControl()}>
         {moves.data && !moves.isFetching && moves.data.length === 0 && (
