@@ -141,9 +141,12 @@ function Profile({ navigation, user }) {
 
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                {user && user.sin ? (
-                  <Text style={styles.label}>SIN</Text>
+                {user && (user.sin || user.dob) ? (
+                  user.sin ? (
+                    <Text style={styles.label}>SIN </Text>
+                  ) : null
                 ) : null}
+
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
@@ -155,27 +158,16 @@ function Profile({ navigation, user }) {
               </View>
 
               <View style={{ flex: 1, marginRight: 8 }}>
-                {user && user.sin ? <Text style={styles.label}> </Text> : null}
+                {user && (user.sin || user.dob) ? (
+                  user.dob ? (
+                    <Text style={styles.label}>DATE OF BIRTH</Text>
+                  ) : null
+                ) : null}
+
                 <Item regular style={styles.input}>
                   <Input
                     placeholderTextColor="#aaaaaa"
                     placeholder="DATE OF BIRTH"
-                    defaultValue=""
-                    editable={false}
-                  />
-                </Item>
-              </View>
-            </View>
-
-            <View style={styles.sectionContainer}>
-              <View style={{ flex: 1, marginRight: 8 }}>
-                {user && user.dob ? (
-                  <Text style={styles.label}>DOB</Text>
-                ) : null}
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="#aaaaaa"
-                    placeholder="DOB"
                     defaultValue={user ? user.dob : ""}
                     editable={false}
                   />
@@ -186,16 +178,14 @@ function Profile({ navigation, user }) {
             <View style={styles.sectionContainer}>
               <View style={{ flex: 1, marginRight: 8 }}>
                 <Text style={styles.label}>
-                  {user && user.role && user.role.description ? "NOTE" : ""}
+                  {user && user.title ? "NOTE" : ""}
                 </Text>
                 <Item regular style={[styles.input, { height: 110 }]}>
                   <ScrollView style={{ maxHeight: 100 }}>
                     <Input
                       placeholderTextColor="#aaaaaa"
                       placeholder="NOTE"
-                      defaultValue={
-                        user && user.role ? user.role.description : ""
-                      }
+                      defaultValue={user && user.role ? user.title : ""}
                       editable={false}
                       multiline
                       numberOfLines={3}
