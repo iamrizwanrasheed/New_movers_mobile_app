@@ -5,11 +5,11 @@ import { View, Text, Item, Input, Picker } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import {
   getTimeDiff,
-  getFormattedHours,
+  // getFormattedHours,
   round
 } from "../../../utils/helperFunction";
 import {
-  getTotalHours,
+  // getTotalHours,
   getTotalHoursForShow
 } from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";

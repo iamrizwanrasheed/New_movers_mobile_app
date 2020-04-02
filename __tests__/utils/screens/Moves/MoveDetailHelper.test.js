@@ -9,7 +9,8 @@ import {
   getTotalHours,
   calculateTaxes,
   calculateStairChargeCost,
-  recalculateAllCosts
+  getTotalHoursForShow
+  // recalculateAllCosts
 } from "../../../../src/utils/screens/Moves/MoveDetailHelper";
 
 describe("TOTAL HOURS", () => {
@@ -88,6 +89,69 @@ describe("TOTAL HOURS", () => {
     const expected = 10;
     expect(
       getTotalHours(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("show TOTAL TIME one option", () => {
+    const data = {
+      breakTime: "00:00",
+      travelTime: "04:03",
+      estimatedWorkTime: "01:00",
+      minimumTotalTime: "00:00",
+      timeDiff: "01:03"
+    };
+
+    const expected = "05:06";
+    expect(
+      getTotalHoursForShow(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("show TOTAL TIME two option", () => {
+    const data = {
+      breakTime: "00:00",
+      travelTime: "04:03",
+      estimatedWorkTime: "01:00",
+      minimumTotalTime: "00:00",
+      timeDiff: "01:01"
+    };
+
+    const expected = "05:04";
+    expect(
+      getTotalHoursForShow(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("show TOTAL TIME three option", () => {
+    const data = {
+      breakTime: "00:00",
+      travelTime: "04:03",
+      estimatedWorkTime: "01:00",
+      minimumTotalTime: "00:00",
+      timeDiff: "01:04"
+    };
+
+    const expected = "05:07";
+    expect(
+      getTotalHoursForShow(
         data.breakTime,
         data.travelTime,
         data.estimatedWorkTime,
