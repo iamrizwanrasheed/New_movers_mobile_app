@@ -217,7 +217,7 @@ describe("MOVE COST CALCULATION", () => {
       totalHours: 10
     };
 
-    const expected = 119;
+    const expected = 1190;
     expect(
       calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
     ).toBe(expected);
@@ -518,16 +518,16 @@ describe("TAXES CALCULATION", () => {
       totalCost: 500
     };
     const result = calculateTaxes(
-      data.pstChecked,
+      // data.pstChecked,
       data.gstHstChecked,
       data.taxes,
       data.whereProvince,
-      data.totalPacking,
+      // data.totalPacking,
       data.totalCost
     );
-    expect(result.taxCost).toBe(40);
+    expect(result.taxCost).toBe(25);
     expect(result.hstTax).toBe(25);
-    expect(result.pstTax).toBe(15);
+    // expect(result.pstTax).toBe(15);
   });
 
   test("pstNotChecked", () => {
@@ -551,16 +551,16 @@ describe("TAXES CALCULATION", () => {
       totalCost: 500
     };
     const result = calculateTaxes(
-      data.pstChecked,
+      // data.pstChecked,
       data.gstHstChecked,
       data.taxes,
       data.whereProvince,
-      data.totalPacking,
+      // data.totalPacking,
       data.totalCost
     );
     expect(result.taxCost).toBe(25);
     expect(result.hstTax).toBe(25);
-    expect(result.pstTax).toBe(0);
+    // expect(result.pstTax).toBe(0);
   });
 
   test("gstHstpstNotChecked", () => {
@@ -584,16 +584,16 @@ describe("TAXES CALCULATION", () => {
       totalCost: 500
     };
     const result = calculateTaxes(
-      data.pstChecked,
+      // data.pstChecked,
       data.gstHstChecked,
       data.taxes,
       data.whereProvince,
-      data.totalPacking,
+      // data.totalPacking,
       data.totalCost
     );
     expect(result.taxCost).toBe(0);
     expect(result.hstTax).toBe(0);
-    expect(result.pstTax).toBe(0);
+    // expect(result.pstTax).toBe(0);
   });
 
   test("no country match", () => {
@@ -617,16 +617,16 @@ describe("TAXES CALCULATION", () => {
       totalCost: 500
     };
     const result = calculateTaxes(
-      data.pstChecked,
+      // data.pstChecked,
       data.gstHstChecked,
       data.taxes,
       data.whereProvince,
-      data.totalPacking,
+      // data.totalPacking,
       data.totalCost
     );
     expect(result.taxCost).toBe(0);
     expect(result.hstTax).toBe(0);
-    expect(result.pstTax).toBe(0);
+    // expect(result.pstTax).toBe(0);
   });
 });
 
