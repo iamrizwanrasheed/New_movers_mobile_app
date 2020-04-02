@@ -98,7 +98,7 @@ describe("TOTAL HOURS", () => {
     ).toBe(expected);
   });
 
-  test("show TOTAL TIME one option", () => {
+  test("show TOTAL TIME first option", () => {
     const data = {
       breakTime: "00:00",
       travelTime: "04:03",
@@ -119,7 +119,7 @@ describe("TOTAL HOURS", () => {
     ).toBe(expected);
   });
 
-  test("show TOTAL TIME two option", () => {
+  test("show TOTAL TIME second option", () => {
     const data = {
       breakTime: "00:00",
       travelTime: "04:03",
@@ -140,7 +140,7 @@ describe("TOTAL HOURS", () => {
     ).toBe(expected);
   });
 
-  test("show TOTAL TIME three option", () => {
+  test("show TOTAL TIME third option", () => {
     const data = {
       breakTime: "00:00",
       travelTime: "04:03",
@@ -150,6 +150,27 @@ describe("TOTAL HOURS", () => {
     };
 
     const expected = "05:07";
+    expect(
+      getTotalHoursForShow(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("show TOTAL TIME fourth option", () => {
+    const data = {
+      breakTime: "01:10",
+      travelTime: "01:03",
+      estimatedWorkTime: "07:15",
+      minimumTotalTime: "00:07",
+      timeDiff: "01:20"
+    };
+
+    const expected = "01:13";
     expect(
       getTotalHoursForShow(
         data.breakTime,
@@ -570,9 +591,9 @@ describe("TAXES CALCULATION", () => {
       data.totalPacking,
       data.totalCost
     );
-    expect(result["taxCost"]).toBe(0);
-    expect(result["hstTax"]).toBe(0);
-    expect(result["pstTax"]).toBe(0);
+    expect(result.taxCost).toBe(0);
+    expect(result.hstTax).toBe(0);
+    expect(result.pstTax).toBe(0);
   });
 
   test("no country match", () => {
@@ -603,9 +624,9 @@ describe("TAXES CALCULATION", () => {
       data.totalPacking,
       data.totalCost
     );
-    expect(result["taxCost"]).toBe(0);
-    expect(result["hstTax"]).toBe(0);
-    expect(result["pstTax"]).toBe(0);
+    expect(result.taxCost).toBe(0);
+    expect(result.hstTax).toBe(0);
+    expect(result.pstTax).toBe(0);
   });
 });
 
