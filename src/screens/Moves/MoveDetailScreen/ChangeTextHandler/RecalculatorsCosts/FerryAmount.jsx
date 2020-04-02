@@ -22,12 +22,13 @@ function FerryAmount(value, data, updateFerryCostAmount) {
     stopLocationListLength > 0
       ? data.where.location_to[stopLocationListLength - 1].province
       : "";
-  const { taxCost, pstTax, hstTax } = calculateTaxes(
-    data.move.pst_checked,
+  const { taxCost, hstTax } = calculateTaxes(
+    // pstTax,
+    // data.move.pst_checked,
     data.move.gst_hst_checked,
     data.province_taxes,
     lastStopLocationProvince,
-    data.money.packing_supplies.total_packing || 0,
+    // data.money.packing_supplies.total_packing || 0,
     newTotalCost - totalTip
   );
 
