@@ -7,7 +7,8 @@ import {
   ScrollView,
   AsyncStorage,
   StatusBar,
-  Platform
+  Platform,
+  Image
 } from "react-native";
 
 import { Root, Container, Content, View, Text, Input, Item } from "native-base";
@@ -45,19 +46,33 @@ function Profile({ navigation, user }) {
                   marginRight: 8
                 }}
               >
-                <View
-                  style={{
-                    marginTop: 20,
-                    width: 54,
-                    height: 54,
-                    borderRadius: 27,
-                    backgroundColor: "#ccc",
-                    alignItems: "center",
-                    justifyContent: "center"
-                  }}
-                >
-                  <Ionicons name="md-image" size={25} color="gray" />
-                </View>
+                {user && user.avatar && user.avatar.url ? (
+                  <Image
+                    style={{
+                      marginTop: 20,
+                      width: 54,
+                      height: 54,
+                      borderRadius: 27
+                    }}
+                    source={{
+                      uri: `https://oomovers.bookamove.com/${user.avatar.url}`
+                    }}
+                  />
+                ) : (
+                  <View
+                    style={{
+                      marginTop: 20,
+                      width: 54,
+                      height: 54,
+                      borderRadius: 27,
+                      backgroundColor: "#ccc",
+                      alignItems: "center",
+                      justifyContent: "center"
+                    }}
+                  >
+                    <Ionicons name="md-image" size={25} color="gray" />
+                  </View>
+                )}
               </View>
 
               <View style={{ flex: 5, marginRight: 8 }}>
@@ -68,7 +83,7 @@ function Profile({ navigation, user }) {
                   <Input
                     placeholderTextColor="#aaaaaa"
                     placeholder="NAME"
-                    defaultValue={user.name || ""}
+                    defaultValue={user && user.name ? user.name : ""}
                     editable={false}
                   />
                 </Item>
