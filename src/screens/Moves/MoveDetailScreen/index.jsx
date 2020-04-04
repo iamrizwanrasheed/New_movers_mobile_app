@@ -10,7 +10,8 @@ import {
   // ScrollView,
   KeyboardAvoidingView,
   AsyncStorage,
-  RefreshControl
+  RefreshControl,
+  StatusBar
   // TouchableOpacity
 } from "react-native";
 
@@ -309,6 +310,8 @@ function MoveDetailScreen(props) {
 
   return (
     <Root>
+      <StatusBar barStyle="default" />
+
       <KeyboardAvoidingView
         behavior="padding"
         style={styles.container}

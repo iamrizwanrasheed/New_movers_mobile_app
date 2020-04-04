@@ -1,7 +1,7 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-
+import { StatusBar } from "react-native";
 import { View } from "native-base"; // Body, Text, Button, Icon
 import { withNavigationFocus } from "react-navigation";
 import { Calendar } from "react-native-calendars";
@@ -96,6 +96,8 @@ function ScheduleScreen({
 
   return (
     <View style={styles.container}>
+      <StatusBar barStyle="default" />
+
       {openMonthView && (
         <Calendar
           current={initial_date}

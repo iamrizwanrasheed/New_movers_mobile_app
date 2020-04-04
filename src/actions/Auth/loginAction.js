@@ -40,7 +40,8 @@ export const getDataFailure = (item, reason) => ({
 export const loginAction = (
   credentials,
   company,
-  navigate
+  navigate,
+  isProfile = false
 ) => async dispatch => {
   dispatch(getData("LOGIN"));
   try {
@@ -85,7 +86,7 @@ export const loginAction = (
       await AsyncStorage.setItem("current_password", credentials.password);
       await AsyncStorage.setItem("current_username", user.name);
       await AsyncStorage.setItem("user", JSON.stringify(user));
-      navigate("Moves");
+      navigate(isProfile ? "Profile" : "Moves");
     } else {
       dispatch(getDataError("LOGIN", response.error));
     }

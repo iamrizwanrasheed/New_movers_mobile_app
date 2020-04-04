@@ -52,9 +52,7 @@ const StatementScreen = ({ fetchStatement, navigation, statement }) => {
 
   return (
     <View style={styles.contentStatement}>
-      <StatusBar
-        barStyle={Platform.OS === "ios" ? "default" : "dark-content"}
-      />
+      <StatusBar barStyle="default" />
       <StatementTable
         onRefresh={onRefresh}
         data={statement.data}

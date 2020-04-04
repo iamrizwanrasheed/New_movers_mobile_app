@@ -2,14 +2,7 @@
 import React from "react";
 // import Expo from "expo";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  KeyboardAvoidingView,
-  ScrollView,
-  AsyncStorage,
-  StatusBar,
-  Platform,
-  Image
-} from "react-native";
+import { ScrollView, AsyncStorage, Image } from "react-native";
 
 import { Root, Container, Content, View, Text, Input, Item } from "native-base";
 
@@ -29,197 +22,193 @@ function Profile({ navigation, user }) {
 
   return (
     <Root>
-      <StatusBar
-        barStyle={Platform.OS === "ios" ? "default" : "dark-content"}
-      />
-      <KeyboardAvoidingView
+      {/* <KeyboardAvoidingView
         behavior="padding"
         style={styles.container}
         keyboardVerticalOffset={80}
-      >
-        <Container padder>
-          <Content style={{ padding: 15 }}>
-            <View style={styles.sectionContainer}>
-              <View
-                style={{
-                  flex: 1,
-                  marginRight: 8
-                }}
-              >
-                {user && user.avatar && user.avatar.url ? (
-                  <Image
-                    style={{
-                      marginTop: 20,
-                      width: 54,
-                      height: 54,
-                      borderRadius: 27
-                    }}
-                    source={{
-                      uri: `https://oomovers.bookamove.com/${user.avatar.url}`
-                    }}
-                  />
-                ) : (
-                  <View
-                    style={{
-                      marginTop: 20,
-                      width: 54,
-                      height: 54,
-                      borderRadius: 27,
-                      backgroundColor: "#ccc",
-                      alignItems: "center",
-                      justifyContent: "center"
-                    }}
-                  >
-                    <Ionicons name="md-image" size={25} color="gray" />
-                  </View>
-                )}
-              </View>
+      > */}
 
-              <View style={{ flex: 5, marginRight: 8 }}>
-                <Text style={styles.label}>
-                  {user && user.name ? "NAME" : ""}
-                </Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="#aaaaaa"
-                    placeholder="NAME"
-                    defaultValue={user && user.name ? user.name : ""}
-                    editable={false}
-                  />
-                </Item>
-              </View>
+      <Container padder>
+        <Content style={{ padding: 15 }}>
+          <View style={styles.sectionContainer}>
+            <View
+              style={{
+                flex: 1,
+                marginRight: 8
+              }}
+            >
+              {user && user.avatar && user.avatar.url ? (
+                <Image
+                  style={{
+                    marginTop: 20,
+                    width: 54,
+                    height: 54,
+                    borderRadius: 27
+                  }}
+                  source={{
+                    uri: `https://oomovers.bookamove.com/${user.avatar.url}`
+                  }}
+                />
+              ) : (
+                <View
+                  style={{
+                    marginTop: 20,
+                    width: 54,
+                    height: 54,
+                    borderRadius: 27,
+                    backgroundColor: "#ccc",
+                    alignItems: "center",
+                    justifyContent: "center"
+                  }}
+                >
+                  <Ionicons name="md-image" size={25} color="gray" />
+                </View>
+              )}
             </View>
 
-            <View style={styles.sectionContainer}>
-              <View style={{ flex: 1, marginRight: 8 }}>
-                {user && user.email ? (
-                  <Text style={styles.label}>EMAIL</Text>
-                ) : null}
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="#aaaaaa"
-                    placeholder="Email"
-                    defaultValue={user.email || ""}
-                    editable={false}
-                  />
-                </Item>
-              </View>
+            <View style={{ flex: 5, marginRight: 8 }}>
+              <Text style={styles.label}>
+                {user && user.name ? "NAME" : ""}
+              </Text>
+              <Item regular style={styles.input}>
+                <Input
+                  placeholderTextColor="#aaaaaa"
+                  placeholder="NAME"
+                  defaultValue={user && user.name ? user.name : ""}
+                  editable={false}
+                />
+              </Item>
+            </View>
+          </View>
+
+          <View style={styles.sectionContainer}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              {user && user.email ? (
+                <Text style={styles.label}>EMAIL</Text>
+              ) : null}
+              <Item regular style={styles.input}>
+                <Input
+                  placeholderTextColor="#aaaaaa"
+                  placeholder="Email"
+                  defaultValue={user.email || ""}
+                  editable={false}
+                />
+              </Item>
+            </View>
+          </View>
+
+          <View style={styles.sectionContainer}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              <Text style={styles.label}>{user.cell_phone ? "PHONE" : ""}</Text>
+              <Item regular style={styles.input}>
+                <Input
+                  placeholderTextColor="#aaaaaa"
+                  placeholder="PHONE"
+                  defaultValue={user.cell_phone ? user.cell_phone : ""}
+                  editable={false}
+                  keyboardType="number-pad"
+                />
+              </Item>
             </View>
 
-            <View style={styles.sectionContainer}>
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>
-                  {user.cell_phone ? "PHONE" : ""}
-                </Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="#aaaaaa"
-                    placeholder="PHONE"
-                    defaultValue={user.cell_phone ? user.cell_phone : ""}
-                    editable={false}
-                    keyboardType="number-pad"
-                  />
-                </Item>
-              </View>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              <Text style={styles.label}>
+                {user && user.role && user.role.name ? "ROLE" : ""}
+              </Text>
+              <Item regular style={styles.input}>
+                <Input
+                  placeholderTextColor="#aaaaaa"
+                  placeholder="ROLE"
+                  defaultValue={user && user.role ? user.role.name : ""}
+                  editable={false}
+                />
+              </Item>
+            </View>
+          </View>
 
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>
-                  {user && user.role && user.role.name ? "ROLE" : ""}
-                </Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="#aaaaaa"
-                    placeholder="ROLE"
-                    defaultValue={user && user.role ? user.role.name : ""}
-                    editable={false}
-                  />
-                </Item>
-              </View>
+          <View style={styles.sectionContainer}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              {user && user.address ? (
+                <Text style={styles.label}>ADDRESS</Text>
+              ) : null}
+
+              <Item regular style={styles.input}>
+                <Input
+                  placeholderTextColor="#aaaaaa"
+                  placeholder="ADDRESS"
+                  defaultValue={user ? user.address : ""}
+                  editable={false}
+                />
+              </Item>
+            </View>
+          </View>
+
+          <View style={styles.sectionContainer}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              {user && (user.sin || user.dob) ? (
+                user.sin ? (
+                  <Text style={styles.label}>SIN </Text>
+                ) : null
+              ) : null}
+
+              <Item regular style={styles.input}>
+                <Input
+                  placeholderTextColor="#aaaaaa"
+                  placeholder="SIN"
+                  defaultValue={user ? user.sin : ""}
+                  editable={false}
+                />
+              </Item>
             </View>
 
-            <View style={styles.sectionContainer}>
-              <View style={{ flex: 1, marginRight: 8 }}>
-                {user && user.address ? (
-                  <Text style={styles.label}>ADDRESS</Text>
-                ) : null}
+            <View style={{ flex: 1, marginRight: 8 }}>
+              {user && (user.sin || user.dob) ? (
+                user.dob ? (
+                  <Text style={styles.label}>DATE OF BIRTH</Text>
+                ) : null
+              ) : null}
 
-                <Item regular style={styles.input}>
+              <Item regular style={styles.input}>
+                <Input
+                  placeholderTextColor="#aaaaaa"
+                  placeholder="DATE OF BIRTH"
+                  defaultValue={user ? user.dob : ""}
+                  editable={false}
+                />
+              </Item>
+            </View>
+          </View>
+
+          <View style={styles.sectionContainer}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              <Text style={styles.label}>
+                {user && user.title ? "NOTE" : ""}
+              </Text>
+              <Item regular style={[styles.input, { height: 110 }]}>
+                <ScrollView style={{ maxHeight: 100 }}>
                   <Input
                     placeholderTextColor="#aaaaaa"
-                    placeholder="ADDRESS"
-                    defaultValue={user ? user.address : ""}
+                    placeholder="NOTE"
+                    defaultValue={user && user.role ? user.title : ""}
                     editable={false}
+                    multiline
+                    numberOfLines={3}
+                    style={{ textAlignVertical: "top" }}
                   />
-                </Item>
-              </View>
+                </ScrollView>
+              </Item>
             </View>
+          </View>
 
-            <View style={styles.sectionContainer}>
-              <View style={{ flex: 1, marginRight: 8 }}>
-                {user && (user.sin || user.dob) ? (
-                  user.sin ? (
-                    <Text style={styles.label}>SIN </Text>
-                  ) : null
-                ) : null}
-
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="#aaaaaa"
-                    placeholder="SIN"
-                    defaultValue={user ? user.sin : ""}
-                    editable={false}
-                  />
-                </Item>
-              </View>
-
-              <View style={{ flex: 1, marginRight: 8 }}>
-                {user && (user.sin || user.dob) ? (
-                  user.dob ? (
-                    <Text style={styles.label}>DATE OF BIRTH</Text>
-                  ) : null
-                ) : null}
-
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="#aaaaaa"
-                    placeholder="DATE OF BIRTH"
-                    defaultValue={user ? user.dob : ""}
-                    editable={false}
-                  />
-                </Item>
-              </View>
+          <View style={styles.sectionContainer}>
+            <View style={{ flex: 1, marginRight: 8, alignItems: "flex-end" }}>
+              <SignOutTouchableOpacity onPress={() => logout()}>
+                <TextForButtonBlue>Sign Out</TextForButtonBlue>
+              </SignOutTouchableOpacity>
             </View>
+          </View>
 
-            <View style={styles.sectionContainer}>
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>
-                  {user && user.title ? "NOTE" : ""}
-                </Text>
-                <Item regular style={[styles.input, { height: 110 }]}>
-                  <ScrollView style={{ maxHeight: 100 }}>
-                    <Input
-                      placeholderTextColor="#aaaaaa"
-                      placeholder="NOTE"
-                      defaultValue={user && user.role ? user.title : ""}
-                      editable={false}
-                      multiline
-                      numberOfLines={3}
-                      style={{ textAlignVertical: "top" }}
-                    />
-                  </ScrollView>
-                </Item>
-              </View>
-            </View>
-
-            <View style={styles.sectionContainer}>
-              <View style={{ flex: 1, marginRight: 8, alignItems: "flex-end" }}>
-                <SignOutTouchableOpacity onPress={() => logout()}>
-                  <TextForButtonBlue>Sign Out</TextForButtonBlue>
-                </SignOutTouchableOpacity>
-              </View>
-            </View>
-
-            {/* <View style={styles.sectionContainer}>
+          {/* <View style={styles.sectionContainer}>
               <View
                 style={{
                   flex: 1,
@@ -319,9 +308,10 @@ function Profile({ navigation, user }) {
                 </Item>
               </View>
             </View> */}
-          </Content>
-        </Container>
-      </KeyboardAvoidingView>
+        </Content>
+      </Container>
+
+      {/* </KeyboardAvoidingView> */}
     </Root>
   );
 }
