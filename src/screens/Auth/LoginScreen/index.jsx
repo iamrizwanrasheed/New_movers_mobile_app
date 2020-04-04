@@ -62,7 +62,7 @@ function LoginScreen({
   }
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={styles.container}>
+    <KeyboardAvoidingView style={styles.container}>
       <Content contentContainerStyle={styles.container}>
         <Image style={styles.image} source={LogoImage} />
         <Form style={styles.form}>
