@@ -11,29 +11,10 @@ const IconImage = require("../../../images/logo.png");
 function MovesHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
-  // const [margin_for_logo, set_margin_for_logo] = useState(
-  //   parseInt(screenWidth) * 0.13
-  // );
-
-  // Dimensions.addEventListener("change", dimensions => {
-  //   if (dimensions.window) {
-  //     const { width, height } = dimensions.window;
-  //     const screenWidthDimensions = Math.round(width);
-  //     const screenHeightDimensions = Math.round(height);
-
-  //     if (screenWidthDimensions > screenHeightDimensions) {
-  //       set_margin_for_logo(screenWidthDimensions * 0.25);
-  //     } else {
-  //       set_margin_for_logo(screenWidthDimensions * 0.14);
-  //     }
-  //   }
-  // });
-
   return (
     <View
       style={{
         height: 30,
-        // marginLeft: Platform.OS === "ios" ? 0 : margin_for_logo
         marginLeft: -16,
         width: screenWidth,
         flexWrap: "nowrap",

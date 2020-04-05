@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { View, ScrollView, Dimensions, Text } from "react-native";
 import moment from "moment";
+
 import { setLocale } from "../../../utils/schedule/utils";
 // import Events from "../Events/Events";
 import Events from "../Events";
@@ -26,6 +27,7 @@ const WeekView = ({
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
   );
+
   let calendar = null;
 
   useEffect(() => {
@@ -100,7 +102,23 @@ const WeekView = ({
     return dates;
   }
 
+  const getColumns = (numberOfDaysLocale, selectedDateLocale) => {
+    const columns = [];
+    let initial = 0;
+    if (numberOfDaysLocale === 7) {
+      initial = 1;
+      initial -= moment().isoWeekday();
+    }
+    for (let i = initial; i < numberOfDaysLocale + initial; i += 1) {
+      let date = moment(selectedDateLocale);
+      date = date.add(i, "d");
+      columns.push(date.toDate());
+    }
+    return columns;
+  };
+
   const dates = prepareDates();
+  const columns = getColumns(numberOfDays, currentMoment);
 
   return (
     <View style={styles.container}>
@@ -110,6 +128,7 @@ const WeekView = ({
           formatDate={formatDateHeader}
           selectedDate={currentMoment}
           numberOfDays={numberOfDays}
+          columns={columns}
         />
       </View>
       <ScrollView>
@@ -140,6 +159,7 @@ const WeekView = ({
                   numberOfDays={numberOfDays}
                   onEventPress={onEventPress}
                   events={events}
+                  columns={columns}
                 />
               </View>
             ))}

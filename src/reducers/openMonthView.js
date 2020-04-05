@@ -1,7 +1,11 @@
-import { OPENMONTHVIEW } from "../constants/OpenMonthView";
+import {
+  OPENMONTHVIEW,
+  SHOW_AVAILABILITY_MOVER_TIME
+} from "../constants/OpenMonthView";
 
 const initialState = {
-  openMonthView: false
+  openMonthView: false,
+  showMoverTimeAvailable: false
 };
 
 export default function openMonthViewReducer(state = initialState, action) {
@@ -10,6 +14,11 @@ export default function openMonthViewReducer(state = initialState, action) {
       return {
         ...state,
         openMonthView: action.openMonthView
+      };
+    case SHOW_AVAILABILITY_MOVER_TIME:
+      return {
+        ...state,
+        showMoverTimeAvailable: action.showMoverTimeAvailable
       };
     default:
       return state;

@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import * as Font from "expo-font";
 import { Text, View } from "native-base";
 
-import { StatusBar, ActivityIndicator, Platform } from "react-native";
+import { StatusBar, ActivityIndicator } from "react-native";
 
 import StatementTable from "../../components/Statement/StatementTable";
 
@@ -62,7 +62,6 @@ const StatementScreen = ({ fetchStatement, navigation, statement }) => {
   );
 };
 
-// /////////////////////////////////////////////////
 StatementScreen.navigationOptions = () => ({
   headerShown: false
 });

@@ -33,6 +33,33 @@ const styles = StyleSheet.create({
     bottom: 0,
     top: 0,
     backgroundColor: "transparent"
+  },
+  containerModal: {
+    marginBottom: 24,
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: "bold",
+    color: "gray"
+  },
+  input: {
+    width: "100%",
+    height: 55,
+    backgroundColor: "#ffffff",
+    borderColor: "#ccc",
+    borderRadius: 5,
+    overflow: "hidden",
+    fontSize: 16
+  },
+  contentInput: {
+    borderRadius: 5,
+    borderWidth: 0.5,
+    borderColor: "#ccc",
+    overflow: "hidden",
+    height: 55,
+    backgroundColor: "white"
   }
 });
 
