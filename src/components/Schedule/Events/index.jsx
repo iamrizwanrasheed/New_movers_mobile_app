@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import {
@@ -5,25 +6,28 @@ import {
   Dimensions,
   TouchableOpacity,
   Text,
-  Platform,
-  Modal,
-  Picker
+  // Platform,
+  Modal
 } from "react-native";
-import { Item } from "native-base"; // Picker
 import moment from "moment";
 import { useSelector } from "react-redux";
-import DatePicker from "@react-native-community/datetimepicker";
+import { FontAwesome5 } from "@expo/vector-icons";
 
 import Event from "../Event";
-
+import ButtonTimePicker from "./ButtonTimePicker";
 import styles, { CONTENT_OFFSET } from "./stylesNative";
 import {
   ContentModal,
   ChildModal,
   ForCloseModal,
+  ButtonCancel,
+  TextCancel,
   ContentButtonsOptions,
   ButtonOk,
-  TextOk
+  TextOk,
+  TextAvailable,
+  ContentAvailables,
+  TextPicker
 } from "./styles";
 
 const { width: screenWidth } = Dimensions.get("window");
@@ -35,8 +39,6 @@ const CONTENT_HEIGHT = ROW_HEIGHT * TIME_LABELS_COUNT;
 const TIME_LABEL_WIDTH = 20;
 const EVENTS_CONTAINER_WIDTH = screenWidth - TIME_LABEL_WIDTH - 35;
 
-const hours = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
-
 const Events = ({
   times,
   selectedDate,
@@ -46,11 +48,14 @@ const Events = ({
   columns
 }) => {
   const { showMoverTimeAvailable } = useSelector(state => state.openMonthView);
-  const [showModal, setShowModal] = useState(false);
-  const [fakeOccupation, setFakeOccupation] = useState([]);
-  const [startOccupation, setStartOccupation] = useState("00:00");
-  const [stopOccupation, setStopOccupation] = useState("00:00");
-  const [availableType, setAvailableType] = useState("Available");
+  const [show_modal, set_show_modal] = useState(false);
+  const [fake_occupation, set_fake_occupation] = useState([]);
+  const [show_picker, set_show_picker] = useState(false);
+  const [select_date, set_select_date] = useState(new Date());
+  const [type_selected, set_type_selected] = useState("");
+  const [start_occupation, set_start_occupation] = useState("07:00");
+  const [stop_occupation, set_stop_occupation] = useState("07:00");
+  const [available_type, set_available_type] = useState("AVAILABLE");
 
   function onEventPressLocal(event) {
     if (onEventPress) {
@@ -162,85 +167,67 @@ const Events = ({
   }
 
   function closeModal() {
-    setShowModal(false);
+    set_show_modal(false);
+    set_show_picker(false);
   }
 
-  // function changeData(date) {
-  //   const hourGet = date.getHours();
-  //   if (hourGet >= stopOccupation) {
-  //     setStartOccupation(stopOccupation);
-  //     setStopOccupation(hourGet);
-  //   } else {
-  //     setStartOccupation(hourGet);
-  //   }
-  // }
+  function show_modalDate(dateSelected, hourSelected) {
+    // console.log(hourSelected);
+    const hourForShow =
+      hourSelected <= 9
+        ? `0${parseInt(hourSelected)}:00`
+        : `${parseInt(hourSelected)}:00`;
+    set_start_occupation(hourForShow);
+    set_stop_occupation(hourForShow);
+    set_select_date(dateSelected);
+    set_show_modal(true);
+  }
 
-  // function datePikerFun() {
-  //   if (Platform.OS === "ios") {
-  //     return (
-  //       <Modal visible={showModal} animationType="fade" transparent>
-  //         <ContentModal>
-  //           <ForCloseModal onPress={closeModal}>
-  //             <View />
-  //           </ForCloseModal>
-  //           <ChildModal>
-  //             <DatePicker
-  //               style={{ width: 250 }}
-  //               value={new Date()}
-  //               mode="time"
-  //               is24Hour
-  //               minimumDate={new Date(2016, 4, 0)}
-  //               confirmBtnText="Confirm"
-  //               cancelBtnText="Cancel"
-  //               onChange={(event, date) => {
-  //                 changeData(date);
-  //                 closeModal();
-  //               }}
-  //               datePickerModeAndroid="default"
-  //             />
+  function saveAvailableTime() {
+    const occupation = [...fake_occupation];
+    occupation.push({
+      date: select_date,
+      start_time: start_occupation,
+      end_time: stop_occupation,
+      type: available_type === "AVAILABLE" || false
+    });
+    set_fake_occupation(occupation);
+    closeModal();
+    // console.log(select_date, start_occupation, stop_occupation, available_type);
+  }
 
-  //             <ContentButtonsOptions>
-  //               <ButtonOk
-  //                 style={
-  //                   Platform.OS === "ios"
-  //                     ? {
-  //                         shadowOpacity: 0.3,
-  //                         shadowRadius: 3,
-  //                         shadowOffset: {
-  //                           height: 0,
-  //                           width: 0
-  //                         }
-  //                       }
-  //                     : { elevation: 5 }
-  //                 }
-  //                 onPress={() => closeModal()}
-  //               >
-  //                 <TextOk>Close</TextOk>
-  //               </ButtonOk>
-  //             </ContentButtonsOptions>
-  //           </ChildModal>
-  //         </ContentModal>
-  //       </Modal>
-  //     );
-  //   }
+  function getDatePicker(type, date) {
+    let hour = date.getHours();
+    let minutes = date.getMinutes();
+    hour = hour <= 9 ? `0${hour}` : `${hour}`;
+    minutes = minutes <= 9 ? `0${minutes}` : `${minutes}`;
 
-  //   return (
-  //     <DatePicker
-  //       style={{ width: 136 }}
-  //       value={new Date()}
-  //       mode="time"
-  //       is24Hour
-  //       minimumDate={new Date(2016, 4, 0)}
-  //       confirmBtnText="Confirm"
-  //       cancelBtnText="Cancel"
-  //       onChange={(event, date) => {
-  //         changeData(date);
-  //         closeModal();
-  //       }}
-  //       datePickerModeAndroid="default"
-  //     />
-  //   );
-  // }
+    set_type_selected("");
+    set_show_picker(false);
+    set_show_modal(true);
+
+    if (type === "FROM") {
+      set_start_occupation(`${hour}:${minutes}`);
+    } else {
+      set_stop_occupation(`${hour}:${minutes}`);
+    }
+  }
+
+  function cancelPicker() {
+    set_show_picker(false);
+    set_show_modal(true);
+  }
+
+  function showPickerHiddenModal(type) {
+    set_type_selected(type);
+    set_show_modal(false);
+    set_show_picker(true);
+  }
+
+  function allDayToday() {
+    set_start_occupation("07:00");
+    set_stop_occupation("19:00");
+  }
 
   const sortedEvents = sortEventByDates();
 
@@ -248,11 +235,10 @@ const Events = ({
 
   totalEvents = getEventsWithPosition(totalEvents);
 
+  console.log(fake_occupation);
+
   return (
     <View style={styles.container}>
-      {/* {console.log(totalEvents)} */}
-      {/* {console.log(times)} */}
-
       <View style={styles.events}>
         {totalEvents.map((eventsInSection, sectionIndex) => (
           <View
@@ -267,19 +253,12 @@ const Events = ({
         let [hour] = hourString.split(":");
         hour = time === "" ? parseInt(hour) + 0.5 : parseInt(hour);
 
-        let [startOccupationCompare] = startOccupation.split(":");
-        let [stopOccupationCompare] = stopOccupation.split(":");
-        startOccupationCompare = parseInt(startOccupationCompare);
-
-        stopOccupationCompare = parseInt(stopOccupationCompare);
-
         return (
           <View
             key={`time-event${time}${Math.random()}`}
             style={styles.timeRow}
           >
             <View style={styles.timeLabelLine} />
-
             <View style={styles.events}>
               {totalEvents.map((eventsInSection, sectionIndex) => (
                 <View
@@ -303,10 +282,10 @@ const Events = ({
                           ]
                         : styles.event
                     }
-                    onPress={() => setShowModal(true)}
+                    onPress={() => show_modalDate(columns[sectionIndex], hour)}
                   >
                     <View>
-                      {eventsInSection.map((item, indexSection) => {
+                      {eventsInSection.map(item => {
                         // console.log(columns[indexSection]);
                         const start = new Date(item.data.startDate).getHours();
                         const stop = new Date(item.data.endDate).getHours();
@@ -321,26 +300,10 @@ const Events = ({
                                 height: "100%",
                                 backgroundColor: item.data.color,
                                 flexWrap: "nowrap",
-                                borderTopLeftRadius:
-                                  start === hour ||
-                                  startOccupationCompare === hour
-                                    ? 10
-                                    : 0,
-                                borderTopRightRadius:
-                                  start === hour ||
-                                  startOccupationCompare === hour
-                                    ? 10
-                                    : 0,
-                                borderBottomLeftRadius:
-                                  stop === hour ||
-                                  stopOccupationCompare === hour
-                                    ? 10
-                                    : 0,
-                                borderBottomRightRadius:
-                                  stop === hour ||
-                                  stopOccupationCompare === hour
-                                    ? 10
-                                    : 0
+                                borderTopLeftRadius: start === hour ? 10 : 0,
+                                borderTopRightRadius: start === hour ? 10 : 0,
+                                borderBottomLeftRadius: stop === hour ? 10 : 0,
+                                borderBottomRightRadius: stop === hour ? 10 : 0
                               }}
                             >
                               {hour === start ? (
@@ -357,63 +320,103 @@ const Events = ({
                             </TouchableOpacity>
                           );
                         }
-
-                        if (
-                          hour >= startOccupationCompare &&
-                          stopOccupationCompare >= hour
-                        ) {
-                          return (
-                            <TouchableOpacity
-                              key={`${Math.random()}`}
-                              // onPress={() => onEventPressLocal(item.data)}
-                              style={{
-                                width: "100%",
-                                height: "100%",
-                                backgroundColor:
-                                  availableType === "Available"
-                                    ? "#2E8B57"
-                                    : "#DC143C",
-
-                                flexWrap: "nowrap",
-                                borderTopLeftRadius:
-                                  start === hour ||
-                                  startOccupationCompare === hour
-                                    ? 10
-                                    : 0,
-                                borderTopRightRadius:
-                                  start === hour ||
-                                  startOccupationCompare === hour
-                                    ? 10
-                                    : 0,
-                                borderBottomLeftRadius:
-                                  stop === hour ||
-                                  stopOccupationCompare === hour
-                                    ? 10
-                                    : 0,
-                                borderBottomRightRadius:
-                                  stop === hour ||
-                                  stopOccupationCompare === hour
-                                    ? 10
-                                    : 0
-                              }}
-                            >
-                              {hour === start ? (
-                                <Text
-                                  style={{
-                                    color: "#fff",
-                                    marginLeft: 5,
-                                    fontSize: 13
-                                  }}
-                                >
-                                  {item.data.description}
-                                </Text>
-                              ) : null}
-                            </TouchableOpacity>
-                          );
-                        }
-
-                        return null;
                       })}
+
+                      {fake_occupation &&
+                        fake_occupation.map(occupation => {
+                          // console.log(occupation);
+                          const currentDate = columns[sectionIndex];
+
+                          let [
+                            start_occupationCompare
+                          ] = occupation.start_time.split(":");
+                          let [
+                            stop_occupationCompare
+                          ] = occupation.end_time.split(":");
+                          start_occupationCompare = parseInt(
+                            start_occupationCompare
+                          );
+
+                          stop_occupationCompare = parseInt(
+                            stop_occupationCompare
+                          );
+
+                          if (
+                            hour >= start_occupationCompare &&
+                            stop_occupationCompare >= hour &&
+                            currentDate.getDay() === occupation.date.getDay() &&
+                            currentDate.getMonth() ===
+                              occupation.date.getMonth()
+                          ) {
+                            return (
+                              <TouchableOpacity
+                                key={`${Math.random()}`}
+                                // onPress={() => onEventPressLocal(item.data)}
+                                style={{
+                                  width: "100%",
+                                  height: "100%",
+                                  backgroundColor: occupation.type
+                                    ? showMoverTimeAvailable
+                                      ? "rgba(66, 133, 244, 0.12)"
+                                      : "rgba(66, 133, 244, 0.5)" // #4285f4 #DC143C
+                                    : showMoverTimeAvailable
+                                    ? "rgba(231, 76, 60, 0.5)" //
+                                    : "rgba(231, 76, 60, 0.2)",
+
+                                  flexWrap: "nowrap",
+                                  borderTopLeftRadius:
+                                    start_occupationCompare === hour ? 10 : 0,
+                                  borderTopRightRadius:
+                                    start_occupationCompare === hour ? 10 : 0,
+                                  borderBottomLeftRadius:
+                                    stop_occupationCompare === hour ? 10 : 0,
+                                  borderBottomRightRadius:
+                                    stop_occupationCompare === hour ? 10 : 0
+                                }}
+                              >
+                                {start_occupationCompare === hour &&
+                                showMoverTimeAvailable ? (
+                                  <View
+                                    style={{
+                                      width: "100%",
+                                      height: "100%",
+                                      borderTopLeftRadius: 10,
+                                      borderTopRightRadius: 10,
+                                      backgroundColor: occupation.type
+                                        ? "#4285f4"
+                                        : "#DC143C",
+                                      justifyContent: "center",
+                                      alignItems: "center"
+                                    }}
+                                  >
+                                    <Text
+                                      style={{ color: "#fff", fontSize: 16 }}
+                                    >
+                                      <FontAwesome5
+                                        name={
+                                          occupation.type ? "check" : "times"
+                                        }
+                                      />
+                                    </Text>
+                                  </View>
+                                ) : null}
+                                {/* {hour === start ? (
+                                  <Text
+                                    style={{
+                                      color: "#fff",
+                                      marginLeft: 5,
+                                      fontSize: 13
+                                    }}
+                                  >
+                                    {item.data.description}
+                                  </Text>
+                                ) : null} */}
+                              </TouchableOpacity>
+                            );
+                          }
+
+                          return null;
+                        })}
                     </View>
                   </TouchableOpacity>
                 </View>
@@ -422,72 +425,154 @@ const Events = ({
           </View>
         );
       })}
-      {/* {showModal && datePikerFun()} */}
 
-      <Modal visible={showModal} animationType="fade" transparent>
+      {!show_modal && show_picker && type_selected === "FROM" ? (
+        <ButtonTimePicker
+          title="FROM"
+          getDatePicker={getDatePicker}
+          cancel={cancelPicker}
+          show_picker={!show_modal && show_picker && type_selected === "FROM"}
+          value={start_occupation}
+        />
+      ) : null}
+
+      {/* {console.log(
+        "show_modal",
+        show_modal,
+        "show_picker",
+        show_picker,
+        "type_selected",
+        type_selected
+      )} */}
+      {/* {console.log(!show_modal && show_picker && type_selected === "TO")} */}
+
+      {/* {!show_modal && show_picker && type_selected === "TO" ? ( */}
+      <ButtonTimePicker
+        title="TO"
+        getDatePicker={getDatePicker}
+        cancel={cancelPicker}
+        show_picker={!show_modal && show_picker && type_selected === "TO"}
+        value={stop_occupation}
+      />
+      {/* ) : null} */}
+
+      <Modal visible={show_modal} animationType="fade" transparent>
         <ContentModal>
           <ForCloseModal onPress={closeModal}>
             <View />
           </ForCloseModal>
           <ChildModal>
             <View style={styles.containerModal}>
-              <View style={{ flex: 1, marginRight: 6 }}>
-                <Text style={styles.label}>TYPE</Text>
-                <View style={styles.contentInput}>
-                  <Picker
-                    mode="dropdown"
-                    style={styles.input}
-                    selectedValue={availableType}
-                    onValueChange={value => setAvailableType(value)}
-                  >
-                    <Item label="Available" value="Available" />
-                    <Item label="Unavailable" value="Unavailable" />
-                  </Picker>
-                </View>
+              <View
+                style={{
+                  flex: 1,
+                  marginRight: 6,
+                  justifyContent: "center"
+                  // alignItems: "center"
+                }}
+              >
+                <Text style={{ fontSize: 25 }}>Set Availability</Text>
               </View>
             </View>
 
             <View style={styles.containerModal}>
               <View style={{ flex: 1, marginRight: 6 }}>
-                <Text style={styles.label}>Start</Text>
+                <ContentAvailables
+                  isAvailable
+                  type={available_type}
+                  onPress={() => set_available_type("AVAILABLE")}
+                >
+                  <TextAvailable>AVAILABLE</TextAvailable>
+                </ContentAvailables>
+              </View>
+
+              <View style={{ flex: 1, marginRight: 6 }}>
+                <ContentAvailables
+                  isAvailable={false}
+                  type={available_type}
+                  onPress={() => set_available_type("UNAVAILABLE")}
+                >
+                  <TextAvailable>UNAVAILABLE</TextAvailable>
+                </ContentAvailables>
+              </View>
+            </View>
+
+            <View style={styles.containerModal}>
+              <View style={{ flex: 1, marginRight: 6 }}>
+                <ButtonCancel
+                  onPress={allDayToday}
+                  activeOpacity={0.5}
+                  underlayColor="#f5f5f5"
+                  style={{ width: "100%" }}
+                >
+                  <TextCancel>ALL DAY TODAY</TextCancel>
+                </ButtonCancel>
+                {/* <ContentAvailables
+                  // isAvailable
+                  // type={available_type}
+                  onPress={allDayToDay}
+                >
+                  <TextAvailable>ALL DAY TODAY</TextAvailable>
+                </ContentAvailables> */}
+              </View>
+            </View>
+
+            <View style={styles.containerModal}>
+              <View style={{ flex: 1, marginRight: 6 }}>
+                <Text style={styles.label}>FROM</Text>
                 <View style={styles.contentInput}>
-                  <Picker
-                    mode="dialog"
-                    style={styles.input}
-                    itemStyle={{ height: 50 }}
-                    selectedValue={startOccupation}
-                    onValueChange={value => setStartOccupation(value)}
+                  <TouchableOpacity
+                    style={styles.buttonPicker}
+                    bordered
+                    onPress={() => showPickerHiddenModal("FROM")}
                   >
-                    {hours.map(item => (
-                      <Picker.Item
-                        key={`${item}-start`}
-                        label={`${item <= 9 ? `0${item}` : item}:00`}
-                        value={`${item <= 9 ? `0${item}` : item}:00`}
-                      />
-                    ))}
-                  </Picker>
+                    <TextPicker style={styles.textPicker}>
+                      {start_occupation}
+                    </TextPicker>
+                  </TouchableOpacity>
                 </View>
               </View>
 
               <View style={{ flex: 1, marginRight: 6 }}>
-                <Text style={styles.label}>Stop</Text>
+                <Text style={styles.label}>TO</Text>
                 <View style={styles.contentInput}>
-                  <Picker
-                    mode="dialog"
-                    style={styles.input}
-                    itemStyle={{ height: 50 }}
-                    selectedValue={stopOccupation}
-                    onValueChange={value => setStopOccupation(value)}
+                  <TouchableOpacity
+                    style={styles.buttonPicker}
+                    bordered
+                    onPress={() => showPickerHiddenModal("TO")}
                   >
-                    {hours.map(item => (
-                      <Picker.Item
-                        key={`${item}-stop`}
-                        label={`${item <= 9 ? `0${item}` : item}:00`}
-                        value={`${item <= 9 ? `0${item}` : item}:00`}
-                      />
-                    ))}
-                  </Picker>
+                    <TextPicker style={styles.textPicker}>
+                      {stop_occupation}
+                    </TextPicker>
+                  </TouchableOpacity>
                 </View>
+              </View>
+            </View>
+
+            <View style={styles.containerModal}>
+              <View
+                style={{
+                  flex: 1,
+                  marginRight: 6
+                }}
+              >
+                <ContentButtonsOptions>
+                  <ButtonCancel
+                    onPress={closeModal}
+                    activeOpacity={0.5}
+                    underlayColor="#f5f5f5"
+                  >
+                    <TextCancel>Delete</TextCancel>
+                  </ButtonCancel>
+
+                  <ButtonOk
+                    onPress={saveAvailableTime}
+                    activeOpacity={0.5}
+                    underlayColor="rgba(66,133,244,0.5)"
+                  >
+                    <TextOk>Save</TextOk>
+                  </ButtonOk>
+                </ContentButtonsOptions>
               </View>
             </View>
           </ChildModal>

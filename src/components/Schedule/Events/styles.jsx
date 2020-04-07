@@ -53,7 +53,7 @@ const ForCloseModal = styled.TouchableHighlight`
 `;
 
 const ChildModal = styled.View`
-  width: 80%;
+  width: 90%;
   height: 50%;
   background-color: #fff;
   flex-direction: column;
@@ -65,44 +65,72 @@ const ChildModal = styled.View`
 
 const ContentButtonsOptions = styled.View`
   flex-direction: row;
-  margin-top: 20px;
+  margin-top: 10px;
 `;
 
 const ButtonCancel = styled.TouchableHighlight`
-  background-color: #fff;
-  width: 120px;
+  background-color: #eee;
+  width: 50%;
   height: 50px;
-  /* border: 1px solid #4285f4; */
   border-radius: 50px;
-  /* align-content: center; */
   align-items: center;
   justify-content: center;
   margin-right: 5px;
-
-  /* padding: 20px; */
 `;
 
 const TextCancel = styled.Text`
-  color: #4285f4;
+  color: #444;
   font-size: 16px;
+  font-weight: bold;
 `;
 
 const ButtonOk = styled.TouchableHighlight`
-  width: 120px;
+  width: 50%;
   height: 50px;
   background-color: #4285f4;
   border-radius: 50px;
-  /* align-content: center; */
   align-items: center;
   justify-content: center;
   margin-left: 5px;
-
-  /* padding: 20px; */
 `;
 
 const TextOk = styled.Text`
   color: #fff;
   font-size: 16px;
+  font-weight: bold;
+`;
+
+const ContentAvailables = styled.TouchableOpacity`
+  flex-direction: row;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  width: 98%;
+  max-width: 170px;
+  justify-content: center;
+  border-radius: 200px;
+  margin-left: 5px;
+  background-color: #fbfbfb;
+  border: 2px solid
+    ${props =>
+      props.type === "AVAILABLE" && props.isAvailable
+        ? "#4285f4"
+        : props.type === "UNAVAILABLE" && !props.isAvailable
+        ? "#e74c3c"
+        : "#eee"};
+`;
+
+const TextAvailable = styled.Text`
+  color: #666;
+  font-weight: bold;
+  font-size: 16px;
+  elevation: 0;
+`;
+
+const TextPicker = styled.Text`
+  color: black;
+  font-size: 25px;
 `;
 
 export {
@@ -118,5 +146,8 @@ export {
   ButtonCancel,
   TextCancel,
   ButtonOk,
-  TextOk
+  TextOk,
+  TextAvailable,
+  ContentAvailables,
+  TextPicker
 };

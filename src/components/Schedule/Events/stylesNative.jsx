@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent"
   },
   containerModal: {
-    marginBottom: 24,
+    marginBottom: 20,
     flexDirection: "row",
     justifyContent: "space-between"
   },
@@ -60,7 +60,19 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     height: 55,
     backgroundColor: "white"
-  }
+  },
+  buttonPicker: {
+    height: 55,
+    // backgroundColor: "#ffffff",
+    borderColor: "transparent",
+    borderRadius: 5,
+    overflow: "hidden",
+    fontSize: 16,
+    // textAlign: "center",
+    // alignItems: "center"
+    justifyContent: "center"
+  },
+  textPicker: { fontSize: 16, marginLeft: 5 }
 });
 
 export default styles;

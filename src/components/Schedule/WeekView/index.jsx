@@ -4,7 +4,6 @@ import { View, ScrollView, Dimensions, Text } from "react-native";
 import moment from "moment";
 
 import { setLocale } from "../../../utils/schedule/utils";
-// import Events from "../Events/Events";
 import Events from "../Events";
 
 import Header from "../Header/Header";
