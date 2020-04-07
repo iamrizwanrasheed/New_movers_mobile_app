@@ -1,3 +1,5 @@
+/* eslint-disable radix */
+/* eslint-disable no-nested-ternary */
 /* eslint-disable camelcase */
 import React, { useState } from "react";
 import PropTypes from "prop-types";
@@ -13,6 +15,8 @@ import moment from "moment";
 import { useSelector } from "react-redux";
 import { FontAwesome5 } from "@expo/vector-icons";
 
+import { formatAMPM } from "../../../utils/helperFunction";
+import { saveAvailableTime } from "../../../api";
 import Event from "../Event";
 import ButtonTimePicker from "./ButtonTimePicker";
 import styles, { CONTENT_OFFSET } from "./stylesNative";
@@ -51,10 +55,10 @@ const Events = ({
   const [show_modal, set_show_modal] = useState(false);
   const [fake_occupation, set_fake_occupation] = useState([]);
   const [show_picker, set_show_picker] = useState(false);
-  const [select_date, set_select_date] = useState(new Date());
+  // const [select_date, set_select_date] = useState(new Date());
   const [type_selected, set_type_selected] = useState("");
-  const [start_occupation, set_start_occupation] = useState("07:00");
-  const [stop_occupation, set_stop_occupation] = useState("07:00");
+  const [start_occupation, set_start_occupation] = useState("07:00 AM");
+  const [stop_occupation, set_stop_occupation] = useState("Time");
   const [available_type, set_available_type] = useState("AVAILABLE");
 
   function onEventPressLocal(event) {
@@ -171,45 +175,60 @@ const Events = ({
     set_show_picker(false);
   }
 
-  function show_modalDate(dateSelected, hourSelected) {
-    // console.log(hourSelected);
+  function getYearDayMonth(date) {
+    let day = date.getDay();
+    day = day <= 9 ? `0${day}` : `${day}`;
+    let month = date.getMonth() + 1;
+    month = month <= 9 ? `0${month}` : `${month}`;
+    const year = date.getFullYear();
+    return [day, month, year];
+  }
+
+  function showModalDate(dateSelected, hourSelected) {
     const hourForShow =
       hourSelected <= 9
         ? `0${parseInt(hourSelected)}:00`
         : `${parseInt(hourSelected)}:00`;
-    set_start_occupation(hourForShow);
-    set_stop_occupation(hourForShow);
-    set_select_date(dateSelected);
+
+    const [day, month, year] = getYearDayMonth(dateSelected);
+    const hours = formatAMPM(
+      new Date(`${year}-${month}-${day} ${hourForShow}`)
+    );
+
+    set_start_occupation(hours);
     set_show_modal(true);
   }
 
-  function saveAvailableTime() {
+  async function saveAvailableTimeLocal() {
     const occupation = [...fake_occupation];
-    occupation.push({
-      date: select_date,
-      start_time: start_occupation,
-      end_time: stop_occupation,
+    const [day, month, year] = getYearDayMonth(new Date());
+    const format_date = `${year}-${month}-${day}`;
+
+    const date_for_save = {
+      start_time: `${format_date} ${start_occupation}`,
+      end_time: `${format_date} ${stop_occupation}`,
       type: available_type === "AVAILABLE" || false
-    });
+    };
+
+    occupation.push(date_for_save);
+    const response = await saveAvailableTime(date_for_save);
+    // for test working
+    console.log(response);
     set_fake_occupation(occupation);
     closeModal();
-    // console.log(select_date, start_occupation, stop_occupation, available_type);
   }
 
   function getDatePicker(type, date) {
-    let hour = date.getHours();
-    let minutes = date.getMinutes();
-    hour = hour <= 9 ? `0${hour}` : `${hour}`;
-    minutes = minutes <= 9 ? `0${minutes}` : `${minutes}`;
+    const hours = formatAMPM(date);
 
     set_type_selected("");
     set_show_picker(false);
     set_show_modal(true);
 
     if (type === "FROM") {
-      set_start_occupation(`${hour}:${minutes}`);
+      set_start_occupation(hours);
     } else {
-      set_stop_occupation(`${hour}:${minutes}`);
+      set_stop_occupation(hours);
     }
   }
 
@@ -225,8 +244,8 @@ const Events = ({
   }
 
   function allDayToday() {
-    set_start_occupation("07:00");
-    set_stop_occupation("19:00");
+    set_start_occupation("07:00 AM");
+    set_stop_occupation("07:00 PM");
   }
 
   const sortedEvents = sortEventByDates();
@@ -234,8 +253,6 @@ const Events = ({
   let totalEvents = getEventsByNumberOfDays(sortedEvents);
 
   totalEvents = getEventsWithPosition(totalEvents);
-
-  console.log(fake_occupation);
 
   return (
     <View style={styles.container}>
@@ -282,9 +299,27 @@ const Events = ({
                           ]
                         : styles.event
                     }
-                    onPress={() => show_modalDate(columns[sectionIndex], hour)}
+                    onPress={() => showModalDate(columns[sectionIndex], hour)}
                   >
                     <View>
+                      {indexTime === 0 && showMoverTimeAvailable ? (
+                        <View
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            borderTopLeftRadius: 10,
+                            borderTopRightRadius: 10,
+                            backgroundColor: "#4285f4",
+                            justifyContent: "center",
+                            alignItems: "center"
+                          }}
+                        >
+                          <Text style={{ color: "#fff", fontSize: 16 }}>
+                            <FontAwesome5 name="check" />
+                          </Text>
+                        </View>
+                      ) : null}
+
                       {eventsInSection.map(item => {
                         // console.log(columns[indexSection]);
                         const start = new Date(item.data.startDate).getHours();
@@ -327,26 +362,22 @@ const Events = ({
                           // console.log(occupation);
                           const currentDate = columns[sectionIndex];
 
-                          let [
-                            start_occupationCompare
-                          ] = occupation.start_time.split(":");
-                          let [
-                            stop_occupationCompare
-                          ] = occupation.end_time.split(":");
-                          start_occupationCompare = parseInt(
-                            start_occupationCompare
-                          );
+                          const start_occupationCompare = new Date(
+                            occupation.start_time
+                          ).getHours();
+                          const stop_occupationCompare = new Date(
+                            occupation.end_time
+                          ).getHours();
 
-                          stop_occupationCompare = parseInt(
-                            stop_occupationCompare
+                          const occupationDate = new Date(
+                            occupation.start_time
                           );
 
                           if (
                             hour >= start_occupationCompare &&
                             stop_occupationCompare >= hour &&
-                            currentDate.getDay() === occupation.date.getDay() &&
-                            currentDate.getMonth() ===
-                              occupation.date.getMonth()
+                            currentDate.getDay() === occupationDate.getDay() &&
+                            currentDate.getMonth() === occupationDate.getMonth()
                           ) {
                             return (
                               <TouchableOpacity
@@ -358,9 +389,9 @@ const Events = ({
                                   backgroundColor: occupation.type
                                     ? showMoverTimeAvailable
                                       ? "rgba(66, 133, 244, 0.12)"
-                                      : "rgba(66, 133, 244, 0.5)" // #4285f4 #DC143C
+                                      : "rgba(66, 133, 244, 0.5)"
                                     : showMoverTimeAvailable
-                                    ? "rgba(231, 76, 60, 0.5)" //
+                                    ? "rgba(231, 76, 60, 0.5)"
                                     : "rgba(231, 76, 60, 0.2)",
 
                                   flexWrap: "nowrap",
@@ -375,16 +406,15 @@ const Events = ({
                                 }}
                               >
                                 {start_occupationCompare === hour &&
-                                showMoverTimeAvailable ? (
+                                showMoverTimeAvailable &&
+                                !occupation.type ? (
                                   <View
                                     style={{
                                       width: "100%",
                                       height: "100%",
                                       borderTopLeftRadius: 10,
                                       borderTopRightRadius: 10,
-                                      backgroundColor: occupation.type
-                                        ? "#4285f4"
-                                        : "#DC143C",
+                                      backgroundColor: "#DC143C",
                                       justifyContent: "center",
                                       alignItems: "center"
                                     }}
@@ -392,25 +422,10 @@ const Events = ({
                                     <Text
                                       style={{ color: "#fff", fontSize: 16 }}
                                     >
-                                      <FontAwesome5
-                                        name={
-                                          occupation.type ? "check" : "times"
-                                        }
-                                      />
+                                      <FontAwesome5 name="times" />
                                     </Text>
                                   </View>
                                 ) : null}
-                                {/* {hour === start ? (
-                                  <Text
-                                    style={{
-                                      color: "#fff",
-                                      marginLeft: 5,
-                                      fontSize: 13
-                                    }}
-                                  >
-                                    {item.data.description}
-                                  </Text>
-                                ) : null} */}
                               </TouchableOpacity>
                             );
                           }
@@ -436,25 +451,15 @@ const Events = ({
         />
       ) : null}
 
-      {/* {console.log(
-        "show_modal",
-        show_modal,
-        "show_picker",
-        show_picker,
-        "type_selected",
-        type_selected
-      )} */}
-      {/* {console.log(!show_modal && show_picker && type_selected === "TO")} */}
-
-      {/* {!show_modal && show_picker && type_selected === "TO" ? ( */}
-      <ButtonTimePicker
-        title="TO"
-        getDatePicker={getDatePicker}
-        cancel={cancelPicker}
-        show_picker={!show_modal && show_picker && type_selected === "TO"}
-        value={stop_occupation}
-      />
-      {/* ) : null} */}
+      {!show_modal && show_picker && type_selected === "TO" ? (
+        <ButtonTimePicker
+          title="TO"
+          getDatePicker={getDatePicker}
+          cancel={cancelPicker}
+          show_picker={!show_modal && show_picker && type_selected === "TO"}
+          value={stop_occupation}
+        />
+      ) : null}
 
       <Modal visible={show_modal} animationType="fade" transparent>
         <ContentModal>
@@ -468,7 +473,6 @@ const Events = ({
                   flex: 1,
                   marginRight: 6,
                   justifyContent: "center"
-                  // alignItems: "center"
                 }}
               >
                 <Text style={{ fontSize: 25 }}>Set Availability</Text>
@@ -507,13 +511,6 @@ const Events = ({
                 >
                   <TextCancel>ALL DAY TODAY</TextCancel>
                 </ButtonCancel>
-                {/* <ContentAvailables
-                  // isAvailable
-                  // type={available_type}
-                  onPress={allDayToDay}
-                >
-                  <TextAvailable>ALL DAY TODAY</TextAvailable>
-                </ContentAvailables> */}
               </View>
             </View>
 
@@ -566,7 +563,7 @@ const Events = ({
                   </ButtonCancel>
 
                   <ButtonOk
-                    onPress={saveAvailableTime}
+                    onPress={saveAvailableTimeLocal}
                     activeOpacity={0.5}
                     underlayColor="rgba(66,133,244,0.5)"
                   >
@@ -578,52 +575,6 @@ const Events = ({
           </ChildModal>
         </ContentModal>
       </Modal>
-
-      {/** old */}
-
-      {/* {times.map(time => (
-        <View key={`time-event${time}${Math.random()}`} style={styles.timeRow}>
-          <View style={styles.timeLabelLine} />
-        </View>
-      ))}
-
-      <View style={styles.events}>
-        {totalEvents.map((eventsInSection, sectionIndex) => (
-          <View
-            key={`total-events${sectionIndex * Math.random()}`}
-            style={styles.event}
-          >
-            <TouchableOpacity
-              style={
-                showMoverTimeAvailable
-                  ? [
-                      styles.event,
-                      {
-                        backgroundColor: "rgba(66,133,244,0.5)",
-                        borderRadius: 10,
-                        marginTop: 17
-                      }
-                    ]
-                  : styles.event
-              }
-              onPress={() => {
-                console.log("does not work");
-              }}
-            >
-              <View>
-                {eventsInSection.map(item => (
-                  <Event
-                    key={item.data.id}
-                    event={item.data}
-                    style={item.style}
-                    onPress={onEventPressLocal}
-                  />
-                ))}
-              </View>
-            </TouchableOpacity>
-          </View>
-        ))}
-      </View> */}
     </View>
   );
 };

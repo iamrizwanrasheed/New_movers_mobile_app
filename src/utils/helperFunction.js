@@ -1,3 +1,4 @@
+/* eslint-disable operator-assignment */
 /* eslint-disable camelcase */
 /* eslint-disable one-var */
 import { Alert } from "react-native";
@@ -5,6 +6,18 @@ import addHours from "date-fns/addHours";
 import addMinutes from "date-fns/addMinutes";
 
 let result;
+
+export function formatAMPM(date) {
+  let hours = date.getHours();
+  let minutes = date.getMinutes();
+  const ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12;
+  hours = hours || 12; // the hour '0' should be '12'
+  hours = hours <= 9 ? `0${hours}` : hours;
+  minutes = minutes < 10 ? `0${minutes}` : minutes;
+  const strTime = `${hours}:${minutes} ${ampm}`;
+  return strTime;
+}
 
 /**
  * Helper funtion to get symbol by "hourly" and "percent", the remaining type return itself

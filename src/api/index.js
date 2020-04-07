@@ -33,6 +33,49 @@ const getHeadersForm = (token, API_KEY) => ({
   Expires: 0
 });
 
+export const saveAvailableTime = async date_available => {
+  const company = await AsyncStorage.getItem("company");
+
+  if (company === "oomovers") {
+    try {
+      const response = await fetch(`${API_OOMOVERS_URL}update_availablility`, {
+        method: "POST",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY),
+        body: JSON.stringify(date_available)
+      });
+      const responseJson = await response.json();
+
+      return responseJson;
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      const response = await fetch(`${customUrl}update_availablility`, {
+        method: "POST",
+        headers: getHeaders(undefined, other_company_key),
+        body: JSON.stringify(date_available)
+      });
+      const responseJson = await response.json();
+
+      return responseJson;
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Error in save"));
+};
+
 // API for signin
 export const login = async (data, company) => {
   function testResult(result) {

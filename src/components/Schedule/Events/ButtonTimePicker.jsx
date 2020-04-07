@@ -16,7 +16,7 @@ function ButtonTimePicker({
 }) {
   const today = new Date();
   let date;
-  if (value) {
+  if (value && value !== "Time") {
     date = new Date(
       `${today.getFullYear()}/${today.getMonth() +
         1}/${today.getDate()} ${value}`
@@ -27,18 +27,16 @@ function ButtonTimePicker({
 
   return (
     <View>
-      {show_picker ? (
-        <DateTimePicker
-          mode="time"
-          is24Hour
-          date={date}
-          isVisible={show_picker}
-          onConfirm={datePick => getDatePicker(title, datePick)}
-          onCancel={cancel}
-          datePickerModeAndroid="spinner"
-          hideTitleContainerIOS
-        />
-      ) : null}
+      <DateTimePicker
+        mode="time"
+        is24Hour
+        date={date}
+        isVisible={show_picker}
+        onConfirm={datePick => getDatePicker(title, datePick)}
+        onCancel={cancel}
+        datePickerModeAndroid="spinner"
+        hideTitleContainerIOS
+      />
     </View>
   );
 }
