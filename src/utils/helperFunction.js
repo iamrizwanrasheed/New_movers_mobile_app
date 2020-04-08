@@ -4,6 +4,7 @@
 import { Alert } from "react-native";
 import addHours from "date-fns/addHours";
 import addMinutes from "date-fns/addMinutes";
+// import getMinutes from "date-fns/getMinutes";
 
 let result;
 
@@ -14,7 +15,7 @@ export function formatAMPM(date) {
   hours = hours % 12;
   hours = hours || 12; // the hour '0' should be '12'
   hours = hours <= 9 ? `0${hours}` : hours;
-  minutes = minutes < 10 ? `0${minutes}` : minutes;
+  minutes = minutes <= 9 ? `0${minutes}` : minutes;
   const strTime = `${hours}:${minutes} ${ampm}`;
   return strTime;
 }

@@ -1,3 +1,4 @@
+/* eslint-disable operator-assignment */
 /* eslint-disable radix */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable camelcase */
@@ -14,6 +15,7 @@ import {
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { FontAwesome5 } from "@expo/vector-icons";
+import format from "date-fns/format";
 
 import { formatAMPM } from "../../../utils/helperFunction";
 import { saveAvailableTime } from "../../../api";
@@ -34,7 +36,9 @@ import {
   TextPicker
 } from "./styles";
 
-const { width: screenWidth } = Dimensions.get("window");
+import HeaderBlue from "./HeaderBlue";
+
+const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
 const TIME_LABELS_COUNT = 48;
 const MINUTES_IN_HOUR = 60;
 const MINUTES_IN_DAY = MINUTES_IN_HOUR * 24;
@@ -53,9 +57,9 @@ const Events = ({
 }) => {
   const { showMoverTimeAvailable } = useSelector(state => state.openMonthView);
   const [show_modal, set_show_modal] = useState(false);
-  const [fake_occupation, set_fake_occupation] = useState([]);
+  const [array_occupation, set_array_occupation] = useState([]);
   const [show_picker, set_show_picker] = useState(false);
-  // const [select_date, set_select_date] = useState(new Date());
+  const [select_date, set_select_date] = useState(new Date());
   const [type_selected, set_type_selected] = useState("");
   const [start_occupation, set_start_occupation] = useState("07:00 AM");
   const [stop_occupation, set_stop_occupation] = useState("Time");
@@ -175,34 +179,26 @@ const Events = ({
     set_show_picker(false);
   }
 
-  function getYearDayMonth(date) {
-    let day = date.getDay();
-    day = day <= 9 ? `0${day}` : `${day}`;
-    let month = date.getMonth() + 1;
-    month = month <= 9 ? `0${month}` : `${month}`;
-    const year = date.getFullYear();
-    return [day, month, year];
-  }
-
   function showModalDate(dateSelected, hourSelected) {
-    const hourForShow =
-      hourSelected <= 9
-        ? `0${parseInt(hourSelected)}:00`
-        : `${parseInt(hourSelected)}:00`;
+    const ampm = hourSelected >= 12 ? "PM" : "AM";
+    let hours = parseInt(hourSelected);
+    hours = hours % 12;
+    hours = hours || 12; // the hour '0' should be '12'
+    hours = hours <= 9 ? `0${hours}` : hours;
 
-    const [day, month, year] = getYearDayMonth(dateSelected);
-    const hours = formatAMPM(
-      new Date(`${year}-${month}-${day} ${hourForShow}`)
-    );
-
-    set_start_occupation(hours);
+    set_select_date(dateSelected);
+    set_start_occupation(`${hours}:00 ${ampm}`);
     set_show_modal(true);
   }
 
   async function saveAvailableTimeLocal() {
-    const occupation = [...fake_occupation];
-    const [day, month, year] = getYearDayMonth(new Date());
-    const format_date = `${year}-${month}-${day}`;
+    const occupation = [...array_occupation];
+
+    const [day, month, year] = format(select_date, "dd MM yyyy").split(" ");
+    let day_converted = parseInt(day) + 1;
+    day_converted =
+      day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
+    const format_date = `${year}-${month}-${day_converted}`;
 
     const date_for_save = {
       start_time: `${format_date} ${start_occupation}`,
@@ -214,7 +210,7 @@ const Events = ({
     const response = await saveAvailableTime(date_for_save);
     // for test working
     console.log(response);
-    set_fake_occupation(occupation);
+    set_array_occupation(occupation);
     closeModal();
   }
 
@@ -246,6 +242,31 @@ const Events = ({
   function allDayToday() {
     set_start_occupation("07:00 AM");
     set_stop_occupation("07:00 PM");
+  }
+
+  function convertAmPmTo24Hours(data) {
+    const [date_of_object, hour_start, start_am_pm] = data.start_time.split(
+      " "
+    );
+    const [, hour_end, end_am_pm] = data.end_time.split(" ");
+    const occupation_date = new Date(date_of_object);
+
+    let hour_start_converted = parseInt(hour_start);
+    let hour_end_converted = parseInt(hour_end);
+
+    hour_start_converted =
+      start_am_pm === "AM" ? hour_start_converted : hour_start_converted + 12;
+    hour_end_converted =
+      end_am_pm === "AM" ? hour_end_converted : hour_end_converted + 12;
+
+    return [occupation_date, hour_start_converted, hour_end_converted];
+  }
+
+  function deleteItem(ocupationIndex) {
+    set_array_occupation([
+      ...array_occupation.slice(0, ocupationIndex),
+      ...array_occupation.slice(ocupationIndex + 1)
+    ]);
   }
 
   const sortedEvents = sortEventByDates();
@@ -280,7 +301,7 @@ const Events = ({
               {totalEvents.map((eventsInSection, sectionIndex) => (
                 <View
                   key={`total-events${sectionIndex * Math.random()}`}
-                  style={styles.event}
+                  style={{ ...styles.event, borderLeftWidth: 0 }}
                 >
                   <TouchableOpacity
                     style={
@@ -299,27 +320,13 @@ const Events = ({
                           ]
                         : styles.event
                     }
-                    onPress={() => showModalDate(columns[sectionIndex], hour)}
+                    onPress={() =>
+                      showMoverTimeAvailable
+                        ? showModalDate(columns[sectionIndex], hour)
+                        : {}
+                    }
                   >
                     <View>
-                      {indexTime === 0 && showMoverTimeAvailable ? (
-                        <View
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            borderTopLeftRadius: 10,
-                            borderTopRightRadius: 10,
-                            backgroundColor: "#4285f4",
-                            justifyContent: "center",
-                            alignItems: "center"
-                          }}
-                        >
-                          <Text style={{ color: "#fff", fontSize: 16 }}>
-                            <FontAwesome5 name="check" />
-                          </Text>
-                        </View>
-                      ) : null}
-
                       {eventsInSection.map(item => {
                         // console.log(columns[indexSection]);
                         const start = new Date(item.data.startDate).getHours();
@@ -356,84 +363,109 @@ const Events = ({
                           );
                         }
                       })}
-
-                      {fake_occupation &&
-                        fake_occupation.map(occupation => {
-                          // console.log(occupation);
-                          const currentDate = columns[sectionIndex];
-
-                          const start_occupationCompare = new Date(
-                            occupation.start_time
-                          ).getHours();
-                          const stop_occupationCompare = new Date(
-                            occupation.end_time
-                          ).getHours();
-
-                          const occupationDate = new Date(
-                            occupation.start_time
-                          );
-
-                          if (
-                            hour >= start_occupationCompare &&
-                            stop_occupationCompare >= hour &&
-                            currentDate.getDay() === occupationDate.getDay() &&
-                            currentDate.getMonth() === occupationDate.getMonth()
-                          ) {
-                            return (
-                              <TouchableOpacity
-                                key={`${Math.random()}`}
-                                // onPress={() => onEventPressLocal(item.data)}
-                                style={{
-                                  width: "100%",
-                                  height: "100%",
-                                  backgroundColor: occupation.type
-                                    ? showMoverTimeAvailable
-                                      ? "rgba(66, 133, 244, 0.12)"
-                                      : "rgba(66, 133, 244, 0.5)"
-                                    : showMoverTimeAvailable
-                                    ? "rgba(231, 76, 60, 0.5)"
-                                    : "rgba(231, 76, 60, 0.2)",
-
-                                  flexWrap: "nowrap",
-                                  borderTopLeftRadius:
-                                    start_occupationCompare === hour ? 10 : 0,
-                                  borderTopRightRadius:
-                                    start_occupationCompare === hour ? 10 : 0,
-                                  borderBottomLeftRadius:
-                                    stop_occupationCompare === hour ? 10 : 0,
-                                  borderBottomRightRadius:
-                                    stop_occupationCompare === hour ? 10 : 0
-                                }}
-                              >
-                                {start_occupationCompare === hour &&
-                                showMoverTimeAvailable &&
-                                !occupation.type ? (
-                                  <View
-                                    style={{
-                                      width: "100%",
-                                      height: "100%",
-                                      borderTopLeftRadius: 10,
-                                      borderTopRightRadius: 10,
-                                      backgroundColor: "#DC143C",
-                                      justifyContent: "center",
-                                      alignItems: "center"
-                                    }}
-                                  >
-                                    <Text
-                                      style={{ color: "#fff", fontSize: 16 }}
-                                    >
-                                      <FontAwesome5 name="times" />
-                                    </Text>
-                                  </View>
-                                ) : null}
-                              </TouchableOpacity>
-                            );
-                          }
-
-                          return null;
-                        })}
                     </View>
                   </TouchableOpacity>
+
+                  {showMoverTimeAvailable &&
+                  array_occupation &&
+                  array_occupation.length === 0 &&
+                  indexTime === 0 ? (
+                    <TouchableOpacity
+                      key={`${Math.random()}`}
+                      onPress={() => showModalDate(columns[sectionIndex], hour)}
+                    >
+                      <HeaderBlue />
+                    </TouchableOpacity>
+                  ) : null}
+
+                  {array_occupation &&
+                    array_occupation.map((occupation, ocupationIndex) => {
+                      const currentDate = columns[sectionIndex];
+
+                      const [
+                        occupation_date,
+                        start_occupation_compare,
+                        stop_occupation_compare
+                      ] = convertAmPmTo24Hours(occupation);
+
+                      if (
+                        // (indexTime !== 0 || !showMoverTimeAvailable) && // is required or the header check shows wrong
+                        hour >= start_occupation_compare &&
+                        stop_occupation_compare > hour &&
+                        currentDate.getDate() === occupation_date.getDate() &&
+                        currentDate.getMonth() === occupation_date.getMonth()
+                      ) {
+                        return (
+                          <View
+                            key={`${Math.random()}`}
+                            style={{
+                              width: "99%",
+                              height: "100%",
+                              marginLeft: 1,
+                              zIndex: 10,
+                              backgroundColor: occupation.type
+                                ? showMoverTimeAvailable
+                                  ? "rgba(66, 133, 244, 0.12)"
+                                  : "rgba(66, 133, 244, 0.5)"
+                                : showMoverTimeAvailable
+                                ? "rgba(231, 76, 60, 0.5)"
+                                : "rgba(231, 76, 60, 0.2)",
+
+                              flexWrap: "nowrap",
+                              borderTopLeftRadius:
+                                start_occupation_compare === hour ? 10 : 0,
+                              borderTopRightRadius:
+                                start_occupation_compare === hour ? 10 : 0,
+                              borderBottomLeftRadius:
+                                stop_occupation_compare - 0.5 === hour ? 10 : 0,
+                              borderBottomRightRadius:
+                                stop_occupation_compare - 0.5 === hour ? 10 : 0
+                            }}
+                          >
+                            {showMoverTimeAvailable &&
+                            start_occupation_compare === hour &&
+                            !occupation.type ? (
+                              <TouchableOpacity
+                                onPress={() => deleteItem(ocupationIndex)}
+                                style={{
+                                  width: "99%",
+                                  height: "100%",
+                                  borderTopLeftRadius: 10,
+                                  borderTopRightRadius: 10,
+                                  backgroundColor: "#DC143C", // #DC143C
+                                  justifyContent: "center",
+                                  alignItems: "center"
+                                }}
+                              >
+                                <Text style={{ color: "#fff", fontSize: 16 }}>
+                                  <FontAwesome5 name="times" />
+                                </Text>
+                              </TouchableOpacity>
+                            ) : null}
+                          </View>
+                        );
+                      }
+
+                      if (
+                        showMoverTimeAvailable &&
+                        indexTime === 0 &&
+                        start_occupation_compare === hour &&
+                        !occupation.type
+                      ) {
+                        return (
+                          <TouchableOpacity
+                            key={`${Math.random()}`}
+                            onPress={() =>
+                              showModalDate(columns[sectionIndex], hour)
+                            }
+                          >
+                            <HeaderBlue />
+                          </TouchableOpacity>
+                        );
+                      }
+
+                      return null;
+                    })}
                 </View>
               ))}
             </View>
@@ -466,7 +498,7 @@ const Events = ({
           <ForCloseModal onPress={closeModal}>
             <View />
           </ForCloseModal>
-          <ChildModal>
+          <ChildModal screenHeight={parseInt(screenHeight)}>
             <View style={styles.containerModal}>
               <View
                 style={{
