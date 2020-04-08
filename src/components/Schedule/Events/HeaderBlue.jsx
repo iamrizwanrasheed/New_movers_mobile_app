@@ -9,7 +9,7 @@ const HeaderBlue = () => (
       height: "100%",
       borderTopLeftRadius: 10,
       borderTopRightRadius: 10,
-      backgroundColor: "#4285f4", // #4285f4
+      backgroundColor: "#4285f4",
       justifyContent: "center",
       alignItems: "center",
       marginLeft: 1,

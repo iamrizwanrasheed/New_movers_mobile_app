@@ -60,7 +60,11 @@ function ScheduleHeaderTitle({ navigation }) {
             dispatch(showAvailabilityMoverTime(!showMoverTimeAvailable))
           }
         >
-          <FontAwesome5 name="user-clock" size={18} color="gray" />
+          <FontAwesome5
+            name="user-clock"
+            size={18}
+            color={showMoverTimeAvailable ? "#4285f4" : "gray"}
+          />
         </Button>
       </View>
 

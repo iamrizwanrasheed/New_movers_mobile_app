@@ -1,9 +1,18 @@
 import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
-import { View, ScrollView, Dimensions, Text } from "react-native";
+import {
+  View,
+  ScrollView,
+  Dimensions,
+  Text,
+  TouchableOpacity
+} from "react-native";
+import { useSelector, useDispatch } from "react-redux";
+import { FontAwesome5 } from "@expo/vector-icons";
 import moment from "moment";
 
 import { setLocale } from "../../../utils/schedule/utils";
+import { showAvailabilityMoverTime } from "../../../actions/Schedule/openMonthViewAction";
 import Events from "../Events";
 
 import Header from "../Header/Header";
@@ -26,6 +35,9 @@ const WeekView = ({
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
   );
+
+  const { showMoverTimeAvailable } = useSelector(state => state.openMonthView);
+  const dispatch = useDispatch();
 
   let calendar = null;
 
@@ -165,6 +177,48 @@ const WeekView = ({
           </ScrollView>
         </View>
       </ScrollView>
+      {showMoverTimeAvailable ? (
+        <TouchableOpacity
+          onPress={() =>
+            dispatch(showAvailabilityMoverTime(!showMoverTimeAvailable))
+          }
+          style={{
+            position: "absolute",
+            bottom: 10,
+            left: "20%",
+            // width: "20%",
+            height: 50,
+            borderRadius: 50,
+            backgroundColor: "#fff",
+            borderColor: "#4285f4",
+            borderWidth: 2,
+            paddingLeft: 10,
+            paddingRight: 10,
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <View style={{ flexDirection: "row", justifyContent: "center" }}>
+            <Text style={{ color: "#666666", fontSize: 14, fontWeight: "600" }}>
+              TAB SCHEDULE TO SET AVAILABILITY
+            </Text>
+            <View
+              style={{
+                justifyContent: "center",
+                alignItems: "center",
+                backgroundColor: "#666",
+                borderRadius: 20 / 2,
+                width: 20,
+                marginLeft: 2,
+                color: "#fff",
+                fontSize: 10
+              }}
+            >
+              <FontAwesome5 name="times" color="#fff" />
+            </View>
+          </View>
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 };
