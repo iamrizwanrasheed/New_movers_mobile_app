@@ -207,9 +207,9 @@ const Events = ({
     };
 
     occupation.push(date_for_save);
-    const response = await saveAvailableTime(date_for_save);
+    // const response = await saveAvailableTime(date_for_save);
     // for test working
-    console.log(response);
+    // console.log(response);
     set_array_occupation(occupation);
     closeModal();
   }
@@ -301,7 +301,11 @@ const Events = ({
               {totalEvents.map((eventsInSection, sectionIndex) => (
                 <View
                   key={`total-events${sectionIndex * Math.random()}`}
-                  style={{ ...styles.event, borderLeftWidth: 0 }}
+                  style={{
+                    ...styles.event,
+                    borderLeftWidth: 0,
+                    position: "relative"
+                  }}
                 >
                   <TouchableOpacity
                     style={
@@ -380,7 +384,7 @@ const Events = ({
 
                   {array_occupation &&
                     array_occupation.map((occupation, ocupationIndex) => {
-                      const currentDate = columns[sectionIndex];
+                      const currentDate = new Date(columns[sectionIndex]);
 
                       const [
                         occupation_date,
@@ -441,28 +445,50 @@ const Events = ({
                                   <FontAwesome5 name="times" />
                                 </Text>
                               </TouchableOpacity>
+                            ) : showMoverTimeAvailable && indexTime === 0 ? ( // true
+                              <TouchableOpacity
+                                key={`${Math.random()}`}
+                                onPress={() =>
+                                  showModalDate(columns[sectionIndex], hour)
+                                }
+                              >
+                                <HeaderBlue />
+                              </TouchableOpacity>
                             ) : null}
                           </View>
                         );
                       }
 
-                      if (
-                        showMoverTimeAvailable &&
-                        indexTime === 0 &&
-                        start_occupation_compare === hour &&
-                        !occupation.type
-                      ) {
-                        return (
-                          <TouchableOpacity
-                            key={`${Math.random()}`}
-                            onPress={() =>
-                              showModalDate(columns[sectionIndex], hour)
-                            }
-                          >
-                            <HeaderBlue />
-                          </TouchableOpacity>
-                        );
-                      }
+                      // console.log(
+                      //   occupation_date.getDate(),
+                      //   currentDate.getDate()
+                      // );
+
+                      // const controle =
+                      //   occupation_date.getDate() !== currentDate.getDate();
+
+                      // console.log(
+                      //   showMoverTimeAvailable && // true
+                      //   indexTime === 0 && // true
+                      //     controle
+                      // );
+
+                      // if (
+                      //   showMoverTimeAvailable && // true
+                      //   indexTime === 0 && // true
+                      //   controle
+                      // ) {
+                      //   return (
+                      //     <TouchableOpacity
+                      //       key={`${Math.random()}`}
+                      //       onPress={() =>
+                      //         showModalDate(columns[sectionIndex], hour)
+                      //       }
+                      //     >
+                      //       <HeaderBlue />
+                      //     </TouchableOpacity>
+                      //   );
+                      // }
 
                       return null;
                     })}
