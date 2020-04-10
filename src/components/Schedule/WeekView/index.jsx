@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react"; // useRef
 import PropTypes from "prop-types";
 import {
   View,
@@ -150,14 +150,16 @@ const WeekView = ({
   // }
   // useEffect(() => {
   //   // console.log(scrollRef);
-  //   if (scrollRef !== null) {
-  //     console.log(Object.keys(scrollRef.current));
-  //     scrollRef.current.getNode().scrollTo({ x: 0, y: 50 });
+  //   if (scrollRef !== null && scrollRef.current) {
+  //     console.log(scrollRef);
+  //     // console.log(Object.keys(scrollRef.current));
+  //     // scrollRef.scrollTo({ x: 0, y: 50 });
   //     // console.log(scrollRef.current.props);
-
   //     // scrollRef.scrollTo({ x: 0, y: 10, animated: true });
   //   }
-  // }, [scrollRef]);
+
+  //   console.log(scrollRef);
+  // }, [scrollRef.current]);
 
   const dates = prepareDates();
   const columns = getColumns(numberOfDays, currentMoment);
@@ -185,6 +187,7 @@ const WeekView = ({
               </View>
             ))}
           </View>
+
           <ScrollView
             horizontal
             pagingEnabled
