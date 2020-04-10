@@ -2,7 +2,7 @@
 /* eslint-disable radix */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable camelcase */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import {
   View,
@@ -19,7 +19,7 @@ import format from "date-fns/format";
 import ModalOptions from "./ModalOptions";
 
 import { formatAMPM } from "../../../utils/helperFunction";
-import { saveAvailableTime } from "../../../api";
+import { saveAvailableTime, getAvailableTime } from "../../../api";
 import Event from "../Event";
 import ButtonTimePicker from "./ButtonTimePicker";
 import styles, { CONTENT_OFFSET } from "./stylesNative";
@@ -52,6 +52,21 @@ const Events = ({
   const [start_occupation, set_start_occupation] = useState("07:00 AM");
   const [stop_occupation, set_stop_occupation] = useState("Time");
   const [available_type, set_available_type] = useState("AVAILABLE");
+
+  async function callGetAvailability() {
+    try {
+      const { data } = await getAvailableTime();
+      if (data) {
+        set_array_occupation(data);
+      }
+    } catch (err) {
+      // console.log(err);
+    }
+  }
+
+  useEffect(() => {
+    callGetAvailability();
+  }, []);
 
   function onEventPressLocal(event) {
     if (onEventPress) {
@@ -95,6 +110,7 @@ const Events = ({
           startDate
         };
       });
+
       total.push(filteredEvents);
     }
     return total;
@@ -186,18 +202,25 @@ const Events = ({
     let day_converted = parseInt(day) + 1;
     day_converted =
       day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
+
     const format_date = `${year}-${month}-${day_converted}`;
+
+    console.log("available", available_type === "AVAILABLE" || false);
 
     const date_for_save = {
       start_time: `${format_date} ${start_occupation}`,
       end_time: `${format_date} ${stop_occupation}`,
-      type: available_type === "AVAILABLE" || false
+      available: available_type === "AVAILABLE" || false
     };
 
-    occupation.push(date_for_save);
-    // const response = await saveAvailableTime(date_for_save);
+    try {
+      const response = await saveAvailableTime(date_for_save);
+      occupation.push(response.data);
+    } catch (err) {
+      // console.log(err);
+    }
+
     // for test working
-    // console.log(response);
     set_array_occupation(occupation);
     closeModal();
   }
@@ -233,28 +256,54 @@ const Events = ({
   }
 
   function convertAmPmTo24Hours(data) {
-    const [date_of_object, hour_start, start_am_pm] = data.start_time.split(
-      " "
-    );
-    const [, hour_end, end_am_pm] = data.end_time.split(" ");
-    const occupation_date = new Date(date_of_object);
+    const { start_time, end_time } = data;
+    const start_time_local = new Date(start_time);
+    const end_time_local = new Date(end_time);
 
-    let hour_start_converted = parseInt(hour_start);
-    let hour_end_converted = parseInt(hour_end);
+    const hour_start_time = start_time_local.getHours() + 4;
+    const hour_end_time = end_time_local.getHours() + 4;
 
-    hour_start_converted =
-      start_am_pm === "AM" ? hour_start_converted : hour_start_converted + 12;
-    hour_end_converted =
-      end_am_pm === "AM" ? hour_end_converted : hour_end_converted + 12;
+    const occupation_date = new Date(start_time);
 
-    return [occupation_date, hour_start_converted, hour_end_converted];
+    return [occupation_date, hour_start_time, hour_end_time];
   }
 
-  function deleteItem(ocupationIndex) {
-    set_array_occupation([
-      ...array_occupation.slice(0, ocupationIndex),
-      ...array_occupation.slice(ocupationIndex + 1)
-    ]);
+  async function updateItem(occupation, ocupationIndex) {
+    const occupation_state_array = [...array_occupation];
+    // console.log(occupation);
+
+    // const [day, month, year] = format(date, "dd MM yyyy").split(" ");
+    // let day_converted = parseInt(day);
+    // day_converted =
+    //   day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
+
+    // const format_date = `${year}-${month}-${day_converted}`;
+
+    const date_for_save = {
+      ...occupation_state_array[ocupationIndex],
+      // start_time: `${format_date} 07:00`,
+      // end_time: `${format_date} 23:59`,
+      available: true
+    };
+    // vie 12-5
+    // 11-5
+    console.log(date_for_save);
+
+    occupation_state_array[ocupationIndex] = date_for_save;
+
+    try {
+      const { data } = await saveAvailableTime(date_for_save);
+      console.log(data);
+      if (data) {
+        set_array_occupation(occupation_state_array);
+      }
+    } catch (err) {
+      // console.log(err);
+    }
+
+    // for test working
+
+    // closeModal();
   }
 
   const sortedEvents = sortEventByDates();
@@ -262,6 +311,8 @@ const Events = ({
   let totalEvents = getEventsByNumberOfDays(sortedEvents);
 
   totalEvents = getEventsWithPosition(totalEvents);
+
+  console.log(array_occupation.length);
 
   return (
     <View style={styles.container}>
@@ -380,6 +431,12 @@ const Events = ({
                         stop_occupation_compare
                       ] = convertAmPmTo24Hours(occupation);
 
+                      // console.log(
+                      //   "fuera",
+                      //   currentDate.getDate(),
+                      //   occupation_date.getDate()
+                      // );
+
                       if (
                         // (indexTime !== 0 || !showMoverTimeAvailable) && // is required or the header check shows wrong
                         hour >= start_occupation_compare &&
@@ -416,9 +473,11 @@ const Events = ({
                           >
                             {showMoverTimeAvailable &&
                             start_occupation_compare === hour &&
-                            !occupation.type ? (
+                            !occupation.available ? (
                               <TouchableOpacity
-                                onPress={() => deleteItem(ocupationIndex)}
+                                // onPress={() =>
+                                //   updateItem(occupation, ocupationIndex)
+                                // }
                                 style={{
                                   width: "99%",
                                   height: "100%",
@@ -447,36 +506,23 @@ const Events = ({
                         );
                       }
 
-                      // console.log(
-                      //   occupation_date.getDate(),
-                      //   currentDate.getDate()
-                      // );
-
-                      // const controle =
-                      //   occupation_date.getDate() !== currentDate.getDate();
-
-                      // console.log(
-                      //   showMoverTimeAvailable && // true
-                      //   indexTime === 0 && // true
-                      //     controle
-                      // );
-
-                      // if (
-                      //   showMoverTimeAvailable && // true
-                      //   indexTime === 0 && // true
-                      //   controle
-                      // ) {
-                      //   return (
-                      //     <TouchableOpacity
-                      //       key={`${Math.random()}`}
-                      //       onPress={() =>
-                      //         showModalDate(columns[sectionIndex], hour)
-                      //       }
-                      //     >
-                      //       <HeaderBlue />
-                      //     </TouchableOpacity>
-                      //   );
-                      // }
+                      if (showMoverTimeAvailable && indexTime === 0) {
+                        // console.log(
+                        //   "dentro",
+                        //   currentDate.getDate(),
+                        //   occupation_date.getDate()
+                        // );
+                        return (
+                          <TouchableOpacity
+                            key={`${Math.random()}`}
+                            onPress={() =>
+                              showModalDate(columns[sectionIndex], hour)
+                            }
+                          >
+                            <HeaderBlue />
+                          </TouchableOpacity>
+                        );
+                      }
 
                       return null;
                     })}
@@ -537,3 +583,28 @@ Events.defaultProps = {
 };
 
 export default Events;
+
+// 6 8
+// 6 9
+// 7 8
+// 7 9
+// 8 9
+// 9 8
+// 10 8
+// 10 9
+// 11 8
+// 11 9
+// 12 8
+// 12 9
+// 6 8                6 8
+// 6 9                6 9
+// 7 8                7 8
+// 7 9                7 9
+// 8 9                8 9
+// 9 8                9 8
+// 10 8               10 8
+// 10 9               10 9
+// 11 8               11 8
+// 11 9               11 9
+// 12 8               12 8
+// 12 9               12 9

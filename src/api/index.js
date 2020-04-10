@@ -35,14 +35,16 @@ const getHeadersForm = (token, API_KEY) => ({
 
 export const saveAvailableTime = async date_available => {
   const company = await AsyncStorage.getItem("company");
+  const token = await AsyncStorage.getItem("access_token");
 
   if (company === "oomovers") {
     try {
       const response = await fetch(`${API_OOMOVERS_URL}update_availablility`, {
         method: "POST",
-        headers: getHeaders(undefined, API_OOMOVERS_KEY),
+        headers: getHeaders(token, API_OOMOVERS_KEY),
         body: JSON.stringify(date_available)
       });
+
       const responseJson = await response.json();
 
       return responseJson;
@@ -61,7 +63,7 @@ export const saveAvailableTime = async date_available => {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       const response = await fetch(`${customUrl}update_availablility`, {
         method: "POST",
-        headers: getHeaders(undefined, other_company_key),
+        headers: getHeaders(token, other_company_key),
         body: JSON.stringify(date_available)
       });
       const responseJson = await response.json();
@@ -74,6 +76,48 @@ export const saveAvailableTime = async date_available => {
   }
 
   return Promise.reject(new Error("Error in save"));
+};
+
+export const getAvailableTime = async () => {
+  const company = await AsyncStorage.getItem("company");
+  const token = await AsyncStorage.getItem("access_token");
+
+  if (company === "oomovers") {
+    try {
+      const response = await fetch(`${API_OOMOVERS_URL}get_availablilities`, {
+        method: "GET",
+        headers: getHeaders(token, API_OOMOVERS_KEY)
+      });
+      const responseJson = await response.json();
+
+      return responseJson;
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      const response = await fetch(`${customUrl}get_availablilities`, {
+        method: "GET",
+        headers: getHeaders(token, other_company_key)
+      });
+      const responseJson = await response.json();
+
+      return responseJson;
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Error in get availability"));
 };
 
 // API for signin
@@ -193,7 +237,7 @@ export const moves = async (token, company) => {
     }
   }
 
-  return Promise.reject("Invalid company");
+  return Promise.reject(new Error("Invalid company"));
 };
 
 // API for gets pasts moves records for specific token or user
@@ -222,7 +266,7 @@ export const pastMoves = async (token, company) => {
     }
   }
 
-  return Promise.reject("Invalid company");
+  return Promise.reject(new Error("Invalid company"));
 };
 
 // API for gets statement records for specific token or user
@@ -263,7 +307,7 @@ export const getStatement = async (
     }
   }
 
-  return Promise.reject("Invalid company");
+  return Promise.reject(new Error("Invalid company"));
 };
 
 // API for gets moves records for specific token and move
@@ -292,7 +336,7 @@ export const movedetails = async (token, company, id) => {
     }
   }
 
-  return Promise.reject("Invalid company");
+  return Promise.reject(new Error("Invalid company"));
 };
 
 // API for driver to save CONFIRM STATUS in database
@@ -321,7 +365,7 @@ export const setConfirmAPI = async (token, company, id) => {
     }
   }
 
-  return Promise.reject("Invalid company");
+  return Promise.reject(new Error("Invalid company"));
 };
 
 // API for driver to save START time in mobile phone
@@ -334,7 +378,7 @@ export const updateMoveDetails = async (
   params
 ) => {
   // concatenate params in the array and add & between them
-  params = params.join("&");
+  const params_func = params.join("&");
   // If start time received
   const formData = new FormData();
   fieldsToUpdate.forEach(obj => {
@@ -342,11 +386,14 @@ export const updateMoveDetails = async (
   });
 
   if (company === "oomovers") {
-    return fetch(`${API_OOMOVERS_URL}update_move_details/${moveId}?${params}`, {
-      method: "PUT",
-      body: formData,
-      headers: getHeadersForm(token, API_OOMOVERS_KEY)
-    }).then(response => response.json());
+    return fetch(
+      `${API_OOMOVERS_URL}update_move_details/${moveId}?${params_func}`,
+      {
+        method: "PUT",
+        body: formData,
+        headers: getHeadersForm(token, API_OOMOVERS_KEY)
+      }
+    ).then(response => response.json());
   }
 
   if (company !== "oomovers") {
@@ -357,7 +404,7 @@ export const updateMoveDetails = async (
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       const response = await fetch(
-        `${customUrl}update_move_details/${moveId}?${params}`,
+        `${customUrl}update_move_details/${moveId}?${params_func}`,
         {
           method: "PUT",
           body: formData,
@@ -372,7 +419,7 @@ export const updateMoveDetails = async (
     }
   }
 
-  return Promise.reject("Invalid company");
+  return Promise.reject(new Date("Invalid company"));
 };
 
 // API to save complete stage
@@ -405,7 +452,7 @@ export const setCompleteStageAPI = async (token, company, id) => {
     }
   }
 
-  return Promise.reject("Invalid company");
+  return Promise.reject(new Error("Invalid company"));
 };
 
 export const setSendInvoiceStageAPI = async (
@@ -443,5 +490,5 @@ export const setSendInvoiceStageAPI = async (
     }
   }
 
-  return Promise.reject("Invalid company");
+  return Promise.reject(new Error("Invalid company"));
 };

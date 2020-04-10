@@ -19,7 +19,7 @@ import Header from "../Header/Header";
 import styles from "./stylesNative";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
-const TIME_LABELS_COUNT = 39;
+const TIME_LABELS_COUNT = 36;
 
 const WeekView = ({
   onSwipePrev,
@@ -142,12 +142,15 @@ const WeekView = ({
           columns={columns}
         />
       </View>
+
       <ScrollView>
         <View style={styles.scrollViewContent}>
           <View style={styles.timeColumn}>
             {times.map(time => (
               <View key={`time-${Math.random()}`} style={styles.timeLabel}>
-                <Text style={styles.timeText}>{time}</Text>
+                <Text style={styles.timeText}>
+                  {time === "" || time === "7:00" ? "" : time}
+                </Text>
               </View>
             ))}
           </View>
@@ -177,6 +180,7 @@ const WeekView = ({
           </ScrollView>
         </View>
       </ScrollView>
+
       {showMoverTimeAvailable ? (
         <TouchableOpacity
           onPress={() =>
