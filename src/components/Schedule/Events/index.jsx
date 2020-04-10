@@ -205,7 +205,7 @@ const Events = ({
 
     const format_date = `${year}-${month}-${day_converted}`;
 
-    console.log("available", available_type === "AVAILABLE" || false);
+    // console.log("available", available_type === "AVAILABLE" || false);
 
     const date_for_save = {
       start_time: `${format_date} ${start_occupation}`,
@@ -268,43 +268,43 @@ const Events = ({
     return [occupation_date, hour_start_time, hour_end_time];
   }
 
-  async function updateItem(occupation, ocupationIndex) {
-    const occupation_state_array = [...array_occupation];
-    // console.log(occupation);
+  // async function updateItem(occupation, ocupationIndex) {
+  //   const occupation_state_array = [...array_occupation];
+  //   // console.log(occupation);
 
-    // const [day, month, year] = format(date, "dd MM yyyy").split(" ");
-    // let day_converted = parseInt(day);
-    // day_converted =
-    //   day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
+  //   // const [day, month, year] = format(date, "dd MM yyyy").split(" ");
+  //   // let day_converted = parseInt(day);
+  //   // day_converted =
+  //   //   day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
 
-    // const format_date = `${year}-${month}-${day_converted}`;
+  //   // const format_date = `${year}-${month}-${day_converted}`;
 
-    const date_for_save = {
-      ...occupation_state_array[ocupationIndex],
-      // start_time: `${format_date} 07:00`,
-      // end_time: `${format_date} 23:59`,
-      available: true
-    };
-    // vie 12-5
-    // 11-5
-    console.log(date_for_save);
+  //   const date_for_save = {
+  //     ...occupation_state_array[ocupationIndex],
+  //     // start_time: `${format_date} 07:00`,
+  //     // end_time: `${format_date} 23:59`,
+  //     available: true
+  //   };
+  //   // vie 12-5
+  //   // 11-5
+  //   console.log(date_for_save);
 
-    occupation_state_array[ocupationIndex] = date_for_save;
+  //   occupation_state_array[ocupationIndex] = date_for_save;
 
-    try {
-      const { data } = await saveAvailableTime(date_for_save);
-      console.log(data);
-      if (data) {
-        set_array_occupation(occupation_state_array);
-      }
-    } catch (err) {
-      // console.log(err);
-    }
+  //   try {
+  //     const { data } = await saveAvailableTime(date_for_save);
+  //     console.log(data);
+  //     if (data) {
+  //       set_array_occupation(occupation_state_array);
+  //     }
+  //   } catch (err) {
+  //     // console.log(err);
+  //   }
 
-    // for test working
+  //   // for test working
 
-    // closeModal();
-  }
+  //   // closeModal();
+  // }
 
   const sortedEvents = sortEventByDates();
 
@@ -312,7 +312,7 @@ const Events = ({
 
   totalEvents = getEventsWithPosition(totalEvents);
 
-  console.log(array_occupation.length);
+  // console.log(array_occupation.length);
 
   return (
     <View style={styles.container}>
@@ -422,7 +422,8 @@ const Events = ({
                   ) : null}
 
                   {array_occupation &&
-                    array_occupation.map((occupation, ocupationIndex) => {
+                    array_occupation.map(occupation => {
+                      // ocupationIndex
                       const currentDate = new Date(columns[sectionIndex]);
 
                       const [
