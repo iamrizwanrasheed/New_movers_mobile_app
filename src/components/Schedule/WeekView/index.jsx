@@ -6,6 +6,7 @@ import {
   Dimensions,
   Text,
   TouchableOpacity
+  // Animated
 } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -19,7 +20,7 @@ import Header from "../Header/Header";
 import styles from "./stylesNative";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
-const TIME_LABELS_COUNT = 36;
+const TIME_LABELS_COUNT = 30;
 
 const WeekView = ({
   onSwipePrev,
@@ -35,6 +36,8 @@ const WeekView = ({
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
   );
+
+  // const scrollRef = useRef(null);
 
   const { showMoverTimeAvailable } = useSelector(state => state.openMonthView);
   const dispatch = useDispatch();
@@ -62,11 +65,25 @@ const WeekView = ({
 
   function generateTimes() {
     const times = [];
-    for (let i = 14; i < TIME_LABELS_COUNT; i += 1) {
-      const minutes = i % 2 === 0 ? "00" : "30";
-      const hour = Math.floor(i / 2);
-      const time = minutes === "30" ? "" : `${hour}:${minutes}`;
-      times.push(time);
+    for (let i = 7; i <= TIME_LABELS_COUNT; i += 1) {
+      const hour = i <= 9 ? `0${i}` : `${i}`;
+      const completeHour = `${hour}:00`;
+      const completeHourHalf = `${hour}:30`;
+
+      if (i >= 24) {
+        const hourly = i - 24;
+        const hourEarlyMorning = `0${hourly}:00`;
+        const hourEM = `0${hourly}:30`;
+        times.push(hourEarlyMorning);
+        times.push(hourEM);
+      } else {
+        times.push(completeHour);
+        times.push(completeHourHalf);
+      }
+
+      // const minutes = i % 2 === 0 ? "00" : "30";
+      // const hour = Math.floor(i / 2);
+      // const time = minutes === "30" ? "" : `${hour}:${minutes}`;
     }
     return times;
   }
@@ -127,6 +144,20 @@ const WeekView = ({
     }
     return columns;
   };
+
+  // function setScrollViewRef(element) {
+  //   scrollRef = element;
+  // }
+  // useEffect(() => {
+  //   // console.log(scrollRef);
+  //   if (scrollRef !== null) {
+  //     console.log(Object.keys(scrollRef.current));
+  //     scrollRef.current.getNode().scrollTo({ x: 0, y: 50 });
+  //     // console.log(scrollRef.current.props);
+
+  //     // scrollRef.scrollTo({ x: 0, y: 10, animated: true });
+  //   }
+  // }, [scrollRef]);
 
   const dates = prepareDates();
   const columns = getColumns(numberOfDays, currentMoment);
