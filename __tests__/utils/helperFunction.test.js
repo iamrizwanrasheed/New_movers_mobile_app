@@ -10,10 +10,33 @@ import {
   addTimes,
   tConv24,
   getFirstTodayIndex,
-  getCommaSeparatedValues
+  getCommaSeparatedValues,
+  formatAMPM,
+  convertHourAndDateForEvents
 } from "../../src/utils/helperFunction";
 
 describe("helper functions", () => {
+  test("formatAMPM", () => {
+    const date = new Date("2020-04-11T20:00:45.680Z");
+
+    const dateFormat = formatAMPM(date);
+
+    expect("04:00 PM").toStrictEqual(dateFormat);
+  });
+
+  test("convertHourAndDateForEvents", () => {
+    const expected = [new Date("2020-04-09T11:00:00.000Z"), 7, 16];
+
+    const data = {
+      start_time: "2020-04-09T11:00:00.000Z",
+      end_time: "2020-04-11T20:00:45.680Z"
+    };
+
+    const dataReturn = convertHourAndDateForEvents(data);
+
+    expect(expected.sort()).toEqual(dataReturn.sort());
+  });
+
   test("getSymbol", () => {
     expect(getSymbol("hourly")).toBe("h");
     expect(getSymbol("percent")).toBe("%");
