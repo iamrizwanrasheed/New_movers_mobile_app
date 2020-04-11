@@ -8,6 +8,10 @@ import addMinutes from "date-fns/addMinutes";
 
 let result;
 
+/**
+ * This function receives a date and returns an hour, in 00:00 AM format.
+ * @param {date} date
+ */
 export function formatAMPM(date) {
   let hours = date.getHours();
   let minutes = date.getMinutes();
@@ -19,6 +23,23 @@ export function formatAMPM(date) {
   const strTime = `${hours}:${minutes} ${ampm}`;
   return strTime;
 }
+
+/**
+ * receives a date and passes the start and stop time, and the occupation date
+ * @param {date} data
+ */
+export const convertHourAndDateForEvents = data => {
+  const { start_time, end_time } = data;
+  const start_time_local = new Date(start_time);
+  const end_time_local = new Date(end_time);
+
+  const hour_start_time = start_time_local.getHours();
+  const hour_end_time = end_time_local.getHours();
+
+  const occupation_date = new Date(start_time);
+
+  return [occupation_date, hour_start_time, hour_end_time];
+};
 
 /**
  * Helper funtion to get symbol by "hourly" and "percent", the remaining type return itself
