@@ -10,13 +10,12 @@ const HeaderBlue = () => (
       borderTopLeftRadius: 10,
       borderTopRightRadius: 10,
       backgroundColor: "#4285f4",
-      justifyContent: "center",
+      // justifyContent: "center",
       alignItems: "center",
-      marginLeft: 1,
-      zIndex: 1
+      marginLeft: 1
     }}
   >
-    <Text style={{ color: "#fff", fontSize: 16 }}>
+    <Text style={{ color: "#fff", fontSize: 16, marginTop: "25%" }}>
       <FontAwesome5 name="check" />
     </Text>
   </View>

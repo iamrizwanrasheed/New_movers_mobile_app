@@ -68,22 +68,18 @@ const WeekView = ({
     for (let i = 7; i <= TIME_LABELS_COUNT; i += 1) {
       const hour = i <= 9 ? `0${i}` : `${i}`;
       const completeHour = `${hour}:00`;
-      const completeHourHalf = `${hour}:30`;
+      const completeHourHalf = ``; // ${hour}:30
 
       if (i >= 24) {
         const hourly = i - 24;
         const hourEarlyMorning = `0${hourly}:00`;
-        const hourEM = `0${hourly}:30`;
+        const hourEM = ``; // 0${hourly}:30
         times.push(hourEarlyMorning);
         times.push(hourEM);
       } else {
         times.push(completeHour);
         times.push(completeHourHalf);
       }
-
-      // const minutes = i % 2 === 0 ? "00" : "30";
-      // const hour = Math.floor(i / 2);
-      // const time = minutes === "30" ? "" : `${hour}:${minutes}`;
     }
     return times;
   }

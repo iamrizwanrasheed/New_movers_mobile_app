@@ -29,7 +29,7 @@ function ButtonTimePicker({
     <View>
       <DateTimePicker
         mode="time"
-        is24Hour
+        is24Hour={false}
         date={date}
         isVisible={show_picker}
         onConfirm={datePick => getDatePicker(title, datePick)}
