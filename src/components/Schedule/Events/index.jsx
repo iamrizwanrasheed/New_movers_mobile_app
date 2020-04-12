@@ -225,9 +225,6 @@ const Events = ({
     //   // console.log(err);
     // }
 
-    console.log(start_occupation);
-    console.log(new Date(`${format_date} ${start_occupation}`));
-
     // for test only
     const date_for_save = {
       start_time: new Date(`${format_date} ${start_occupation}`),
@@ -235,11 +232,7 @@ const Events = ({
       available: available_type === "AVAILABLE" || false
     };
 
-    console.log(date_for_save);
-
     try {
-      // const response = await saveAvailableTime(date_for_save);
-      // occupation.push(response.data);
       occupation.push(date_for_save);
     } catch (err) {
       // console.log(err);
@@ -280,19 +273,6 @@ const Events = ({
     set_stop_occupation("07:00 PM");
   }
 
-  // function convertAmPmTo24Hours(data) {
-  //   const { start_time, end_time } = data;
-  //   const start_time_local = new Date(start_time);
-  //   const end_time_local = new Date(end_time);
-
-  //   const hour_start_time = start_time_local.getHours();
-  //   const hour_end_time = end_time_local.getHours();
-
-  //   const occupation_date = new Date(start_time);
-
-  //   return [occupation_date, hour_start_time, hour_end_time];
-  // }
-
   async function updateItem(ocupationIndex) {
     const occupation_state_array = [...array_occupation];
 
@@ -300,8 +280,6 @@ const Events = ({
       ...occupation_state_array.slice(0, ocupationIndex),
       ...occupation_state_array.slice(ocupationIndex + 1)
     ]);
-
-    // console.log(occupation);
 
     // const [day, month, year] = format(date, "dd MM yyyy").split(" ");
     // let day_converted = parseInt(day);
@@ -316,9 +294,6 @@ const Events = ({
     //   // end_time: `${format_date} 23:59`,
     //   available: true
     // };
-    // // vie 12-5
-    // // 11-5
-    // console.log(date_for_save);
 
     // occupation_state_array[ocupationIndex] = date_for_save;
 
@@ -425,13 +400,7 @@ const Events = ({
                                 }}
                               >
                                 {hour === start ? (
-                                  <Text
-                                    style={{
-                                      color: "#fff",
-                                      marginLeft: 5,
-                                      fontSize: 13
-                                    }}
-                                  >
+                                  <Text style={styles.textDescription}>
                                     {item.data.description}
                                   </Text>
                                 ) : null}
@@ -497,19 +466,6 @@ const Events = ({
                                   />
                                 );
                               }
-
-                              // if (showMoverTimeAvailable && indexTime === 0) {
-                              //   return (
-                              //     <TouchableOpacity
-                              //       key={`${Math.random()}`}
-                              //       onPress={() =>
-                              //         showModalDate(columns[sectionIndex], hour)
-                              //       }
-                              //     >
-                              //       <HeaderBlue />
-                              //     </TouchableOpacity>
-                              //   );
-                              // }
 
                               return null;
                             });

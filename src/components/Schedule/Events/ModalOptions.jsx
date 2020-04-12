@@ -1,13 +1,8 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
 import React from "react";
-import {
-  View,
-  TouchableOpacity,
-  Text,
-  // Platform,
-  Modal
-} from "react-native";
+import { View, TouchableOpacity, Text, Modal } from "react-native";
+
 import {
   ContentModal,
   ChildModal,

@@ -6,6 +6,8 @@ import { View, TouchableOpacity, Text } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 import HeaderBlue from "./HeaderBlue";
 
+import styles from "./styleNatives";
+
 const Occupation = ({
   occupation,
   showMoverTimeAvailable,
@@ -46,21 +48,13 @@ const Occupation = ({
     !occupation.available ? (
       <TouchableOpacity
         onPress={() => updateItem(ocupationIndex)}
-        style={{
-          width: "99%",
-          height: "100%",
-          borderTopLeftRadius: 10,
-          borderTopRightRadius: 10,
-          backgroundColor: "#DC143C", // #DC143C
-          // justifyContent: "center",
-          alignItems: "center"
-        }}
+        style={styles.headerRed}
       >
         <Text style={{ color: "#fff", fontSize: 16, marginTop: "25%" }}>
           <FontAwesome5 name="times" />
         </Text>
       </TouchableOpacity>
-    ) : showMoverTimeAvailable && indexTime === 0 ? ( // true
+    ) : showMoverTimeAvailable && indexTime === 0 ? (
       <TouchableOpacity
         key={`${Math.random()}`}
         onPress={() => showModalDate(columns[sectionIndex], hour)}

@@ -72,7 +72,12 @@ const styles = StyleSheet.create({
     // alignItems: "center"
     justifyContent: "center"
   },
-  textPicker: { fontSize: 16, marginLeft: 5 }
+  textPicker: { fontSize: 16, marginLeft: 5 },
+  textDescription: {
+    color: "#fff",
+    marginLeft: 5,
+    fontSize: 13
+  }
 });
 
 export default styles;
