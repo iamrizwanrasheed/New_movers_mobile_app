@@ -18,10 +18,13 @@ import {
 describe("helper functions", () => {
   test("formatAMPM", () => {
     const date = new Date("2020-04-11T20:00:45.680Z");
+    const dateTwoDate = new Date("2020-04-11T16:00:45.680Z");
 
     const dateFormat = formatAMPM(date);
+    const dateTwoFormat = formatAMPM(dateTwoDate);
 
     expect("04:00 PM").toStrictEqual(dateFormat);
+    expect("12:00 PM").toStrictEqual(dateTwoFormat);
   });
 
   test("convertHourAndDateForEvents", () => {
