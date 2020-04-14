@@ -207,36 +207,36 @@ const Events = ({
     day_converted =
       day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
 
-    // const format_date = `${year}-${month}-${day_converted}`;
-    const format_date = `${year}/${month}/${day_converted}`;
+    const format_date = `${year}-${month}-${day_converted}`;
+    // const format_date = `${year}/${month}/${day_converted}`;
 
     // console.log("available", available_type === "AVAILABLE" || false);
 
-    // const date_for_save = {
-    //   start_time: `${format_date} ${start_occupation}`,
-    //   end_time: `${format_date} ${stop_occupation}`,
-    //   available: available_type === "AVAILABLE" || false
-    // };
-
-    // try {
-    //   const response = await saveAvailableTime(date_for_save);
-    //   occupation.push(response.data);
-    // } catch (err) {
-    //   // console.log(err);
-    // }
-
-    // for test only
     const date_for_save = {
-      start_time: new Date(`${format_date} ${start_occupation}`),
-      end_time: new Date(`${format_date} ${stop_occupation}`),
+      start_time: `${format_date} ${start_occupation}`,
+      end_time: `${format_date} ${stop_occupation}`,
       available: available_type === "AVAILABLE" || false
     };
 
     try {
-      occupation.push(date_for_save);
+      const response = await saveAvailableTime(date_for_save);
+      occupation.push(response.data);
     } catch (err) {
       // console.log(err);
     }
+
+    // for test only
+    // const date_for_save = {
+    //   start_time: new Date(`${format_date} ${start_occupation}`),
+    //   end_time: new Date(`${format_date} ${stop_occupation}`),
+    //   available: available_type === "AVAILABLE" || false
+    // };
+
+    // try {
+    //   occupation.push(date_for_save);
+    // } catch (err) {
+    //   // console.log(err);
+    // }
 
     // for test working
     set_array_occupation(occupation);
@@ -273,7 +273,8 @@ const Events = ({
     set_stop_occupation("07:00 PM");
   }
 
-  async function updateItem(ocupationIndex) {
+  async function updateItem(occupation, ocupationIndex) {
+    console.log(occupation);
     const occupation_state_array = [...array_occupation];
 
     set_array_occupation([

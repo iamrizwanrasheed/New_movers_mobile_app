@@ -47,7 +47,7 @@ const Occupation = ({
     start_occupation_compare === hour &&
     !occupation.available ? (
       <TouchableOpacity
-        onPress={() => updateItem(ocupationIndex)}
+        onPress={() => updateItem(occupation, ocupationIndex)}
         style={styles.headerRed}
       >
         <Text style={{ color: "#fff", fontSize: 16, marginTop: "25%" }}>
