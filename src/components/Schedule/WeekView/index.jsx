@@ -13,7 +13,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import moment from "moment";
 
 import { setLocale } from "../../../utils/schedule/utils";
-import { showAvailabilityMoverTime } from "../../../actions/Schedule/openMonthViewAction";
+import { showAvailabilityMoverTime } from "../../../actions/Schedule/scheduleActions";
 import Events from "../Events";
 
 import Header from "../Header/Header";
@@ -39,7 +39,7 @@ const WeekView = ({
 
   // const scrollRef = useRef(null);
 
-  const { showMoverTimeAvailable } = useSelector(state => state.openMonthView);
+  const { showMoverTimeAvailable } = useSelector(state => state.schedule);
   const dispatch = useDispatch();
 
   let calendar = null;
@@ -234,7 +234,7 @@ const WeekView = ({
         >
           <View style={{ flexDirection: "row", justifyContent: "center" }}>
             <Text style={{ color: "#666666", fontSize: 14, fontWeight: "600" }}>
-              TAB SCHEDULE TO SET AVAILABILITY
+              TAP SCHEDULE TO SET AVAILABILITY
             </Text>
             <View
               style={{

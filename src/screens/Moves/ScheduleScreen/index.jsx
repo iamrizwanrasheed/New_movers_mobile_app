@@ -2,9 +2,14 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { StatusBar } from "react-native";
+import { useSelector, useDispatch } from "react-redux";
 import { View } from "native-base"; // Body, Text, Button, Icon
 import { withNavigationFocus } from "react-navigation";
 import { Calendar } from "react-native-calendars";
+
+import { movesAction } from "../../../actions/Moves/movesAction";
+import { OpenMonthView } from "../../../actions/Schedule/scheduleActions";
+
 import WeekView from "../../../components/Schedule/WeekView";
 
 // const app = require("../../../app.json");
@@ -12,27 +17,23 @@ import styles from "./stylesNatives";
 
 function ScheduleScreen({
   isFocused,
-  fetchMyMoves,
-  navigation,
-  moves,
-  OpenMonthView,
-  openMonthView: { openMonthView }
+  // fetchMyMoves,
+  navigation
+  // moves
 }) {
   const [events, set_events] = useState([]);
   const [initial_date, set_initial_date] = useState(new Date());
+  const { moves, openMonthView } = useSelector(state => state);
+
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    fetchMyMoves(navigation.navigate);
+    dispatch(movesAction(navigation.navigate));
   }, [isFocused]);
 
   useEffect(() => {
-    fetchMyMoves(navigation.navigate);
+    dispatch(movesAction(navigation.navigate));
   }, [isFocused]);
-
-  // async componentDidMount() {
-  //   // this.props.navigation.setParams({ openMonthView: this.openMonthView });
-  //   this.props.fetchMyMoves(this.props.navigation.navigate);
-  // }
 
   useEffect(() => {
     const eventsEffect = [];
@@ -86,12 +87,12 @@ function ScheduleScreen({
 
   function onDayPress(day) {
     set_initial_date(new Date(day.timestamp));
-    OpenMonthView(!openMonthView);
+    dispatch(OpenMonthView(!openMonthView));
   }
 
   function onDayLongPress(day) {
     set_initial_date(new Date(day.timestamp));
-    OpenMonthView(!openMonthView);
+    dispatch(OpenMonthView(!openMonthView));
   }
 
   return (
@@ -125,7 +126,7 @@ function ScheduleScreen({
             invoiceSent: event.move.invoice_sent,
             invoiceAccepted: event.move.invoice_accepted,
             payment: event.move.payment,
-            refresh: () => fetchMyMoves(navigation.navigate)
+            refresh: () => dispatch(movesAction(navigation.navigate))
           })
         }
         headerStyle={styles.headerStyle}

@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   },
   textPicker: { fontSize: 16, marginLeft: 5 },
   textDescription: {
-    color: "#fff",
+    color: "#000",
     marginLeft: 5,
     fontSize: 13
   }

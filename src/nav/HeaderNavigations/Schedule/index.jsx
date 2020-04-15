@@ -11,13 +11,13 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import {
   OpenMonthView,
   showAvailabilityMoverTime
-} from "../../../actions/Schedule/openMonthViewAction";
+} from "../../../actions/Schedule/scheduleActions";
 
 function ScheduleHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const { openMonthView, showMoverTimeAvailable } = useSelector(
-    state => state.openMonthView
+    state => state.schedule
   );
   const dispatch = useDispatch();
 
