@@ -482,6 +482,8 @@ const Events = ({
                               return null;
                             });
                           }
+
+                          return null;
                         })
                       ) : showMoverTimeAvailable &&
                         array_occupation &&
