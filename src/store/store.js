@@ -9,7 +9,7 @@ import movesReducer from "../reducers/movesReducer";
 import pastMovesReducer from "../reducers/pastMoveReducer";
 import statementReducer from "../reducers/statementReducer";
 import moveDetailReducer from "../reducers/moveDetailReducer";
-import openMonthViewReducer from "../reducers/openMonthView";
+import scheduleReducer from "../reducers/scheduleReducer";
 import userReducer from "../reducers/userReducer";
 
 // Middleware
@@ -23,7 +23,7 @@ export default createStore(
     pastMove: pastMovesReducer,
     statement: statementReducer,
     moveDetail: moveDetailReducer,
-    openMonthView: openMonthViewReducer,
+    schedule: scheduleReducer,
     user: userReducer
   }),
   middleware()

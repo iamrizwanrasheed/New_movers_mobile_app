@@ -28,13 +28,10 @@ const Occupation = ({
       height: "100%",
       marginLeft: 1,
       zIndex: 10,
-      backgroundColor: occupation.available
-        ? showMoverTimeAvailable
-          ? "rgba(66, 133, 244, 0.12)"
-          : "rgba(66, 133, 244, 0.5)"
-        : showMoverTimeAvailable
-        ? "rgba(231, 76, 60, 0.5)"
-        : "rgba(231, 76, 60, 0.2)",
+      backgroundColor:
+        !occupation.available && showMoverTimeAvailable
+          ? "rgba(231, 76, 60, 0.5)"
+          : "rgba(231, 76, 60, 0.35)",
 
       flexWrap: "nowrap",
       borderTopLeftRadius: start_occupation_compare === hour ? 10 : 0,

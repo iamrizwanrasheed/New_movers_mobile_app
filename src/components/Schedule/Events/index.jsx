@@ -13,7 +13,7 @@ import {
   // Platform,
 } from "react-native";
 import moment from "moment";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 // import { FontAwesome5 } from "@expo/vector-icons";
 import format from "date-fns/format";
 
@@ -23,7 +23,13 @@ import {
   formatAMPM,
   convertHourAndDateForEvents
 } from "../../../utils/helperFunction";
-import { saveAvailableTime, getAvailableTime } from "../../../api";
+
+import { saveAvailableTime } from "../../../api";
+import {
+  scheduleAvailableAction,
+  deleteAvailabilityMoverTime
+} from "../../../actions/Schedule/scheduleActions";
+
 import Event from "../Event";
 import ButtonTimePicker from "./ButtonTimePicker";
 import styles, { CONTENT_OFFSET } from "./stylesNative";
@@ -47,7 +53,9 @@ const Events = ({
   events,
   columns
 }) => {
-  const { showMoverTimeAvailable } = useSelector(state => state.openMonthView);
+  const { showMoverTimeAvailable, arrayOccupation } = useSelector(
+    state => state.schedule
+  );
   const [show_modal, set_show_modal] = useState(false);
   const [array_occupation, set_array_occupation] = useState([]);
   const [show_picker, set_show_picker] = useState(false);
@@ -57,20 +65,11 @@ const Events = ({
   const [stop_occupation, set_stop_occupation] = useState("Time");
   const [available_type, set_available_type] = useState("AVAILABLE");
 
-  async function callGetAvailability() {
-    try {
-      const { data } = await getAvailableTime();
-      if (data) {
-        set_array_occupation(data);
-      }
-    } catch (err) {
-      // console.log(err);
-    }
-  }
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    callGetAvailability();
-  }, []);
+    set_array_occupation(arrayOccupation);
+  }, [arrayOccupation]);
 
   function onEventPressLocal(event) {
     if (onEventPress) {
@@ -220,6 +219,9 @@ const Events = ({
 
     try {
       const response = await saveAvailableTime(date_for_save);
+
+      dispatch(scheduleAvailableAction());
+
       occupation.push(response.data);
     } catch (err) {
       // console.log(err);
@@ -274,8 +276,9 @@ const Events = ({
   }
 
   async function updateItem(occupation, ocupationIndex) {
-    console.log(occupation);
     const occupation_state_array = [...array_occupation];
+
+    dispatch(deleteAvailabilityMoverTime(ocupationIndex));
 
     set_array_occupation([
       ...occupation_state_array.slice(0, ocupationIndex),
@@ -382,7 +385,11 @@ const Events = ({
                           ).getHours();
                           const stop = new Date(item.data.endDate).getHours();
 
-                          if (stop >= hour && hour >= start) {
+                          if (
+                            !showMoverTimeAvailable &&
+                            stop >= hour &&
+                            hour >= start
+                          ) {
                             return (
                               <TouchableOpacity
                                 key={`${Math.random()}`}
@@ -390,8 +397,12 @@ const Events = ({
                                 style={{
                                   width: "100%",
                                   height: "100%",
-                                  backgroundColor: item.data.color,
+                                  backgroundColor: "#fff", // item.data.color,
                                   flexWrap: "nowrap",
+                                  borderColor: "#4285f4",
+                                  borderWidth: 2,
+                                  borderTopWidth: start === hour ? 2 : 0,
+                                  borderBottomWidth: stop === hour ? 2 : 0,
                                   borderTopLeftRadius: start === hour ? 10 : 0,
                                   borderTopRightRadius: start === hour ? 10 : 0,
                                   borderBottomLeftRadius:

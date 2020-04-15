@@ -1,5 +1,6 @@
 /* eslint-disable react/destructuring-assignment */
 import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import * as Font from "expo-font";
 import {
@@ -30,6 +31,7 @@ import {
   getFormattedDate,
   getCommaSeparatedValues
 } from "../../../utils/helperFunction";
+import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActions";
 
 import NoMoves from "./NoMoves";
 import styles from "./stylesNative";
@@ -40,6 +42,8 @@ const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
+
+  const dispatch = useDispatch();
 
   async function loadFont() {
     await Font.loadAsync({
@@ -54,6 +58,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
     loadFont();
     // Fetch moves from action, dispatching Actions
     fetchMyMoves(navigate);
+    dispatch(scheduleAvailableAction());
   }, []);
 
   useEffect(() => {
