@@ -42,8 +42,6 @@ const StatementScreen = ({ fetchStatement, navigation, statement }) => {
     );
   }
 
-  console.log(statement.data);
-
   // if (statement.data.length === 0 && statement.isFetching) {
   //   return (
   //     <View style={styles.contentNotFound}>
