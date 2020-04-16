@@ -236,7 +236,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
 
     onRefresh();
   }
-  return stateData.length > 0 ? (
+  return (
     <View style={{ flex: 1 }}>
       <View
         style={{
@@ -372,7 +372,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
         />
       )}
     </View>
-  ) : null;
+  );
 };
 
 export default StatementTable;
