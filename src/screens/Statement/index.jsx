@@ -42,13 +42,13 @@ const StatementScreen = ({ fetchStatement, navigation, statement }) => {
     );
   }
 
-  if (statement.data.length === 0 && statement.isFetching) {
-    return (
-      <View style={styles.contentNotFound}>
-        <Text style={styles.textNotFound}>No data found </Text>
-      </View>
-    );
-  }
+  // if (statement.data.length === 0 && statement.isFetching) {
+  //   return (
+  //     <View style={styles.contentNotFound}>
+  //       <Text style={styles.textNotFound}>No data found </Text>
+  //     </View>
+  //   );
+  // }
 
   return (
     <View style={styles.contentStatement}>
