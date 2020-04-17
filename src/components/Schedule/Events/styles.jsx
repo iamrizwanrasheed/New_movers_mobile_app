@@ -108,7 +108,7 @@ const ContentAvailables = styled.TouchableOpacity`
   justify-content: center;
   height: 48px;
   width: 98%;
-  max-width: 170px;
+  /* max-width: 170px; */
   justify-content: center;
   border-radius: 200px;
   margin-left: 5px;

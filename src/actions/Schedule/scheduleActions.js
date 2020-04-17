@@ -36,7 +36,7 @@ export const scheduleAvailableAction = () => async dispatch => {
       const newDates = data.filter(
         date =>
           compareDesc(new Date(date.start_time), new Date()) !== 1 &&
-          !date.available_type
+          !date.available
       );
       dispatch(changeAvailabilityMoverTime(newDates));
     }

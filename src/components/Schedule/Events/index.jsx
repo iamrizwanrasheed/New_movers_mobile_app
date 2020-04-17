@@ -456,7 +456,8 @@ const Events = ({
                                 currentDate.getDate() ===
                                   occupation_date.getDate() &&
                                 currentDate.getMonth() ===
-                                  occupation_date.getMonth()
+                                  occupation_date.getMonth() &&
+                                !occupation.available
                               ) {
                                 return (
                                   <Occupation

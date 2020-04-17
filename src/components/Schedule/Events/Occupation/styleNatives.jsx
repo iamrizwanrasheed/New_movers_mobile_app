@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
     height: "100%",
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
-    backgroundColor: "#DC143C",
+    backgroundColor: "#ea4335",
     alignItems: "center"
   },
   headerBlue: {
