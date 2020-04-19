@@ -16,6 +16,7 @@ import moment from "moment";
 import { useSelector, useDispatch } from "react-redux";
 // import { FontAwesome5 } from "@expo/vector-icons";
 import format from "date-fns/format";
+import isSameDay from "date-fns/isSameDay";
 
 import ModalOptions from "./ModalOptions";
 
@@ -53,11 +54,11 @@ const Events = ({
   events,
   columns
 }) => {
-  const { showMoverTimeAvailable, arrayOccupation } = useSelector(
+  const { showMoverTimeAvailable, allDates } = useSelector(
     state => state.schedule
   );
   const [show_modal, set_show_modal] = useState(false);
-  const [array_occupation, set_array_occupation] = useState([]);
+  // const [array_occupation, set_array_occupation] = useState([]);
   const [show_picker, set_show_picker] = useState(false);
   const [select_date, set_select_date] = useState(new Date());
   const [type_selected, set_type_selected] = useState("");
@@ -67,9 +68,26 @@ const Events = ({
 
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    set_array_occupation(arrayOccupation);
-  }, [arrayOccupation]);
+  function updateAvailableDates(dates) {
+    let all_filtered_date = [];
+
+    dates.forEach(date => {
+      const filtered_date = allDates.filter(
+        one_date =>
+          isSameDay(date, new Date(one_date.start_time)) && !one_date.available
+      );
+      all_filtered_date = [...all_filtered_date, ...filtered_date];
+    });
+
+    return all_filtered_date;
+
+    // dispatch(updateAvailableMoverTime(all_filtered_date));
+    // set_array_occupation(all_filtered_date);
+  }
+
+  // useEffect(() => {
+  //   set_array_occupation(updateAvailableDates(columns));
+  // }, [allDates]);
 
   function onEventPressLocal(event) {
     if (onEventPress) {
@@ -199,8 +217,6 @@ const Events = ({
   }
 
   async function saveAvailableTimeLocal() {
-    const occupation = [...array_occupation];
-
     const [day, month, year] = format(select_date, "dd MM yyyy").split(" ");
     let day_converted = parseInt(day);
     day_converted =
@@ -220,9 +236,9 @@ const Events = ({
     try {
       const response = await saveAvailableTime(date_for_save);
 
-      dispatch(scheduleAvailableAction());
-
-      occupation.push(response.data);
+      if (response.data) {
+        dispatch(scheduleAvailableAction());
+      }
     } catch (err) {
       // console.log(err);
     }
@@ -241,7 +257,6 @@ const Events = ({
     // }
 
     // for test working
-    set_array_occupation(occupation);
     closeModal();
   }
 
@@ -276,31 +291,25 @@ const Events = ({
   }
 
   async function updateItem(occupation, ocupationIndex) {
-    const occupation_state_array = [...array_occupation];
-
-    dispatch(deleteAvailabilityMoverTime(ocupationIndex));
-
-    set_array_occupation([
-      ...occupation_state_array.slice(0, ocupationIndex),
-      ...occupation_state_array.slice(ocupationIndex + 1)
-    ]);
-
+    // const occupation_state_array = [...array_occupation];
+    // console.log(ocupationIndex);
+    // dispatch(deleteAvailabilityMoverTime(ocupationIndex));
+    // set_array_occupation([
+    //   ...occupation_state_array.slice(0, ocupationIndex),
+    //   ...occupation_state_array.slice(ocupationIndex + 1)
+    // ]);
     // const [day, month, year] = format(date, "dd MM yyyy").split(" ");
     // let day_converted = parseInt(day);
     // day_converted =
     //   day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
-
     // const format_date = `${year}-${month}-${day_converted}`;
-
     // const date_for_save = {
     //   ...occupation_state_array[ocupationIndex],
     //   // start_time: `${format_date} 07:00`,
     //   // end_time: `${format_date} 23:59`,
     //   available: true
     // };
-
     // occupation_state_array[ocupationIndex] = date_for_save;
-
     // try {
     //   const { data } = await saveAvailableTime(date_for_save);
     //   console.log(data);
@@ -310,13 +319,12 @@ const Events = ({
     // } catch (err) {
     //   // console.log(err);
     // }
-
     // for test working
-
     // closeModal();
   }
 
   const sortedEvents = sortEventByDates();
+  const occupations = updateAvailableDates(columns);
 
   let totalEvents = getEventsByNumberOfDays(sortedEvents);
 
@@ -422,8 +430,8 @@ const Events = ({
 
                           if (
                             showMoverTimeAvailable &&
-                            array_occupation &&
-                            array_occupation.length === 0 &&
+                            occupations &&
+                            occupations.length === 0 &&
                             indexTime === 0
                           ) {
                             return (
@@ -438,8 +446,8 @@ const Events = ({
                             );
                           }
 
-                          if (array_occupation && array_occupation.length > 0) {
-                            array_occupation.map(occupation => {
+                          if (occupations && occupations.length > 0) {
+                            occupations.map(occupation => {
                               const currentDate = new Date(
                                 columns[sectionIndex]
                               );
@@ -487,8 +495,8 @@ const Events = ({
                           return null;
                         })
                       ) : showMoverTimeAvailable &&
-                        array_occupation &&
-                        array_occupation.length === 0 &&
+                        occupations &&
+                        occupations.length === 0 &&
                         indexTime === 0 ? (
                         <TouchableOpacity
                           key={`${Math.random()}`}
@@ -498,8 +506,8 @@ const Events = ({
                         >
                           <HeaderBlue />
                         </TouchableOpacity>
-                      ) : array_occupation && array_occupation.length > 0 ? (
-                        array_occupation.map((occupation, ocupationIndex) => {
+                      ) : occupations && occupations.length > 0 ? (
+                        occupations.map((occupation, ocupationIndex) => {
                           const currentDate = new Date(columns[sectionIndex]);
 
                           const [
