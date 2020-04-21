@@ -1,5 +1,3 @@
-import compareDesc from "date-fns/compareDesc";
-
 import { getAvailableTime } from "../../api";
 
 import {
@@ -19,9 +17,9 @@ export const showAvailabilityMoverTime = showMoverTimeAvailable => ({
   showMoverTimeAvailable
 });
 
-export const changeAvailabilityMoverTime = arrayOccupation => ({
+export const setAvailabilityMoverTime = payload => ({
   type: AVAILABILITY_MOVER_TIME,
-  arrayOccupation
+  payload
 });
 
 export const deleteAvailabilityMoverTime = indexOccupation => ({
@@ -33,12 +31,11 @@ export const scheduleAvailableAction = () => async dispatch => {
   try {
     const { data } = await getAvailableTime();
     if (data) {
-      const newDates = data.filter(
-        date =>
-          compareDesc(new Date(date.start_time), new Date()) !== 1 &&
-          !date.available_type
+      dispatch(
+        setAvailabilityMoverTime({
+          allDates: data
+        })
       );
-      dispatch(changeAvailabilityMoverTime(newDates));
     }
   } catch (err) {
     // console.log(err);

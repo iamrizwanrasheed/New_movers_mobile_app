@@ -8,7 +8,7 @@ import {
 const initialState = {
   openMonthView: false,
   showMoverTimeAvailable: false,
-  arrayOccupation: []
+  allDates: []
 };
 
 export default function openMonthViewReducer(state = initialState, action) {
@@ -26,14 +26,14 @@ export default function openMonthViewReducer(state = initialState, action) {
     case AVAILABILITY_MOVER_TIME:
       return {
         ...state,
-        arrayOccupation: action.arrayOccupation
+        allDates: action.payload.allDates
       };
     case DELETE_AVAILABILITY_MOVER_TIME:
       return {
         ...state,
-        arrayOccupation: [
-          ...state.arrayOccupation.slice(0, action.ocupationIndex),
-          ...state.arrayOccupation.slice(action.ocupationIndex + 1)
+        allDates: [
+          ...state.allDates.slice(0, action.ocupationIndex),
+          ...state.allDates.slice(action.ocupationIndex + 1)
         ]
       };
     default:

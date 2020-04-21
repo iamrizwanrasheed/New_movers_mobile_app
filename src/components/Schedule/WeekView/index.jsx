@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import React, { useState, useEffect } from "react"; // useRef
 import PropTypes from "prop-types";
 import {
@@ -20,7 +21,7 @@ import Header from "../Header/Header";
 import styles from "./stylesNative";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
-const TIME_LABELS_COUNT = 30;
+const TIME_LABELS_COUNT = 17;
 
 const WeekView = ({
   onSwipePrev,
@@ -36,8 +37,6 @@ const WeekView = ({
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
   );
-
-  // const scrollRef = useRef(null);
 
   const { showMoverTimeAvailable } = useSelector(state => state.schedule);
   const dispatch = useDispatch();
@@ -141,22 +140,6 @@ const WeekView = ({
     return columns;
   };
 
-  // function setScrollViewRef(element) {
-  //   scrollRef = element;
-  // }
-  // useEffect(() => {
-  //   // console.log(scrollRef);
-  //   if (scrollRef !== null && scrollRef.current) {
-  //     console.log(scrollRef);
-  //     // console.log(Object.keys(scrollRef.current));
-  //     // scrollRef.scrollTo({ x: 0, y: 50 });
-  //     // console.log(scrollRef.current.props);
-  //     // scrollRef.scrollTo({ x: 0, y: 10, animated: true });
-  //   }
-
-  //   console.log(scrollRef);
-  // }, [scrollRef.current]);
-
   const dates = prepareDates();
   const columns = getColumns(numberOfDays, currentMoment);
 
@@ -189,6 +172,7 @@ const WeekView = ({
             pagingEnabled
             automaticallyAdjustContentInsets={false}
             onMomentumScrollEnd={scrollEnded}
+            // onMomentumScrollBegin={scrollEnded}
             ref={scrollViewRef}
           >
             {dates.map(date => (

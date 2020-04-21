@@ -50,7 +50,7 @@ const ModalOptions = ({
         </View>
 
         <View style={styles.containerModal}>
-          <View style={{ flex: 1, marginRight: 6 }}>
+          {/* <View style={{ flex: 1, marginRight: 6 }}>
             <ContentAvailables
               isAvailable
               type={available_type}
@@ -58,9 +58,14 @@ const ModalOptions = ({
             >
               <TextAvailable>AVAILABLE</TextAvailable>
             </ContentAvailables>
-          </View>
+          </View> */}
 
-          <View style={{ flex: 1, marginRight: 6 }}>
+          <View
+            style={{
+              flex: 1,
+              marginRight: 6
+            }}
+          >
             <ContentAvailables
               isAvailable={false}
               type={available_type}
