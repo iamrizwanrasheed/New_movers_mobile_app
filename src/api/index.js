@@ -5,7 +5,7 @@ import { AsyncStorage } from "react-native";
 import {
   API_OOMOVERS_URL,
   API_OOMOVERS_KEY,
-  API_GLOBAL_OOMOVERS_URL,
+  API_OOMOVERS_URL,
   API_OOMOVERS_CUSTOM_URL
   // API_OTHER_COMPANY_KEY
   // API_GLOBAL_OOMOVERS_CUSTOM_URL
@@ -279,7 +279,7 @@ export const getStatement = async (
 ) => {
   if (company === "oomovers") {
     return fetch(
-      `${API_GLOBAL_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,
+      `${API_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,
       {
         method: "GET",
         headers: getHeaders(token, API_OOMOVERS_KEY)
