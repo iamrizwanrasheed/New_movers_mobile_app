@@ -90,7 +90,7 @@ function Profile({ navigation, user }) {
                 <Input
                   placeholderTextColor="#aaaaaa"
                   placeholder="Email"
-                  defaultValue={user.email || ""}
+                  defaultValue={user && user.email ? user.email : ""}
                   editable={false}
                 />
               </Item>

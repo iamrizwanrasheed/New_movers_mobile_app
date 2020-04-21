@@ -297,6 +297,6 @@ const LoggedOutRouter = createStackNavigator(
 );
 
 const RootLoggedOutRouter = createAppContainer(LoggedOutRouter);
-const RootLoggedInRouter = createAppContainer(LoggedInRouter);
+const DriverRoute = createAppContainer(LoggedInRouter);
 
-export { RootLoggedOutRouter, RootLoggedInRouter };
+export { RootLoggedOutRouter, DriverRoute };

@@ -12,8 +12,8 @@ import {
   ContentButtonsOptions,
   ButtonOk,
   TextOk,
-  TextAvailable,
-  ContentAvailables,
+  // TextAvailable,
+  // ContentAvailables,
   TextPicker
 } from "./styles";
 
@@ -23,8 +23,8 @@ const ModalOptions = ({
   show_modal,
   closeModal,
   screenHeight,
-  available_type,
-  set_available_type,
+  // available_type,
+  // set_available_type,
   allDayToday,
   start_occupation,
   showPickerHiddenModal,
@@ -49,8 +49,8 @@ const ModalOptions = ({
           </View>
         </View>
 
-        <View style={styles.containerModal}>
-          {/* <View style={{ flex: 1, marginRight: 6 }}>
+        {/* <View style={styles.containerModal}>
+           <View style={{ flex: 1, marginRight: 6 }}>
             <ContentAvailables
               isAvailable
               type={available_type}
@@ -58,9 +58,9 @@ const ModalOptions = ({
             >
               <TextAvailable>AVAILABLE</TextAvailable>
             </ContentAvailables>
-          </View> */}
+          </View> 
 
-          <View
+           <View
             style={{
               flex: 1,
               marginRight: 6
@@ -74,7 +74,7 @@ const ModalOptions = ({
               <TextAvailable>UNAVAILABLE</TextAvailable>
             </ContentAvailables>
           </View>
-        </View>
+        </View> */}
 
         <View style={styles.containerModal}>
           <View style={{ flex: 1, marginRight: 6 }}>
@@ -138,7 +138,9 @@ const ModalOptions = ({
               </ButtonCancel>
 
               <ButtonOk
-                onPress={saveAvailableTimeLocal}
+                onPress={() =>
+                  saveAvailableTimeLocal(start_occupation, stop_occupation)
+                }
                 activeOpacity={0.5}
                 underlayColor="rgba(66,133,244,0.5)"
               >

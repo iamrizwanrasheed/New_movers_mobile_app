@@ -5,7 +5,6 @@ import { AsyncStorage } from "react-native";
 import {
   API_OOMOVERS_URL,
   API_OOMOVERS_KEY,
-  API_OOMOVERS_URL,
   API_OOMOVERS_CUSTOM_URL
   // API_OTHER_COMPANY_KEY
   // API_GLOBAL_OOMOVERS_CUSTOM_URL
