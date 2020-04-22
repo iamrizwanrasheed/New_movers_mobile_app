@@ -37,6 +37,7 @@ const WeekView = ({
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
   );
+  const [loading, set_loading] = useState(false);
 
   const { showMoverTimeAvailable } = useSelector(state => state.schedule);
   const dispatch = useDispatch();
@@ -110,6 +111,8 @@ const WeekView = ({
         }
       }
     });
+
+    set_loading(false);
   }
 
   function scrollViewRef(ref) {
@@ -172,10 +175,47 @@ const WeekView = ({
             pagingEnabled
             automaticallyAdjustContentInsets={false}
             onMomentumScrollEnd={scrollEnded}
-            // onMomentumScrollBegin={scrollEnded}
+            onMomentumScrollBegin={() => set_loading(true)}
             ref={scrollViewRef}
           >
-            {dates.map(date => (
+            {loading ? (
+              <View
+                style={{
+                  marginTop: 300,
+                  alignItems: "center",
+                  flex: 1
+                }}
+              >
+                <Text
+                  style={{
+                    textAlign: "center",
+                    marginLeft: 120,
+                    flex: 1,
+                    color: "#666"
+                  }}
+                >
+                  Loading...
+                </Text>
+              </View>
+            ) : (
+              dates.map(date => (
+                <View
+                  key={`week-${date}`}
+                  style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
+                >
+                  <Events
+                    key={date}
+                    times={times}
+                    selectedDate={date.toDate()}
+                    numberOfDays={numberOfDays}
+                    onEventPress={onEventPress}
+                    events={events}
+                    columns={columns}
+                  />
+                </View>
+              ))
+            )}
+            {/* {dates.map(date => (
               <View
                 key={`week-${date}`}
                 style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
@@ -190,7 +230,7 @@ const WeekView = ({
                   columns={columns}
                 />
               </View>
-            ))}
+            ))} */}
           </ScrollView>
         </View>
       </ScrollView>
