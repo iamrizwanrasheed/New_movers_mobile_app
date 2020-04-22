@@ -362,22 +362,7 @@ const Events = ({
                   }}
                 >
                   <TouchableOpacity
-                    style={
-                      showMoverTimeAvailable
-                        ? [
-                            styles.event,
-                            {
-                              backgroundColor: "rgba(66,133,244,0.5)",
-                              borderTopLeftRadius: indexTime === 0 ? 10 : 0,
-                              borderTopRightRadius: indexTime === 0 ? 10 : 0,
-                              borderBottomLeftRadius:
-                                indexTime === times.length - 1 ? 10 : 0,
-                              borderBottomRightRadius:
-                                indexTime === times.length - 1 ? 10 : 0
-                            }
-                          ]
-                        : styles.event
-                    }
+                    style={styles.event}
                     onPress={() =>
                       showMoverTimeAvailable
                         ? showModalDate(columns[sectionIndex], hour)

@@ -218,7 +218,7 @@ const WeekView = ({
         >
           <View style={{ flexDirection: "row", justifyContent: "center" }}>
             <Text style={{ color: "#666666", fontSize: 14, fontWeight: "600" }}>
-              TAP SCHEDULE TO SET AVAILABILITY
+              Tap to mark unavailable
             </Text>
             <View
               style={{
@@ -227,7 +227,7 @@ const WeekView = ({
                 backgroundColor: "#666",
                 borderRadius: 20 / 2,
                 width: 20,
-                marginLeft: 2,
+                marginLeft: 10,
                 color: "#fff",
                 fontSize: 10
               }}
