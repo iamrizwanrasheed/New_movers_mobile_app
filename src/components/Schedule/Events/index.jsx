@@ -12,6 +12,7 @@ import {
   Text
   // Platform,
 } from "react-native";
+import Toast from "react-native-simple-toast";
 import moment from "moment";
 import { useSelector, useDispatch } from "react-redux";
 // import { FontAwesome5 } from "@expo/vector-icons";
@@ -238,7 +239,7 @@ const Events = ({
         dispatch(scheduleAvailableAction());
       }
     } catch (err) {
-      // console.log(err);
+      Toast.show("Unsaved data!");
     }
 
     // for test only

@@ -6,12 +6,13 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { Dimensions } from "react-native";
 import { View, Text, Button, Icon } from "native-base";
-import { FontAwesome5 } from "@expo/vector-icons";
 
 import {
   OpenMonthView,
   showAvailabilityMoverTime
 } from "../../../actions/Schedule/scheduleActions";
+
+import IconToggle from "./ButtonAvailable";
 
 function ScheduleHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
@@ -19,6 +20,7 @@ function ScheduleHeaderTitle({ navigation }) {
   const { openMonthView, showMoverTimeAvailable } = useSelector(
     state => state.schedule
   );
+
   const dispatch = useDispatch();
 
   return (
@@ -54,18 +56,14 @@ function ScheduleHeaderTitle({ navigation }) {
           alignItems: "center"
         }}
       >
-        <Button
-          transparent
+        <IconToggle
+          name="user-clock"
+          size={18}
+          color={showMoverTimeAvailable ? "#4285f4" : "gray"}
           onPress={() =>
             dispatch(showAvailabilityMoverTime(!showMoverTimeAvailable))
           }
-        >
-          <FontAwesome5
-            name="user-clock"
-            size={18}
-            color={showMoverTimeAvailable ? "#4285f4" : "gray"}
-          />
-        </Button>
+        />
       </View>
 
       <View
@@ -75,12 +73,12 @@ function ScheduleHeaderTitle({ navigation }) {
           alignItems: "center"
         }}
       >
-        <Button
-          transparent
+        <IconToggle
+          name="md-calendar"
+          size={18}
+          color="gray"
           onPress={() => dispatch(OpenMonthView(!openMonthView))}
-        >
-          <Icon name="md-calendar" style={{ color: "gray", fontSize: 25 }} />
-        </Button>
+        />
       </View>
     </View>
   );

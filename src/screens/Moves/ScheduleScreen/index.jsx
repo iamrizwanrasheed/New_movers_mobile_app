@@ -23,7 +23,10 @@ function ScheduleScreen({
 }) {
   const [events, set_events] = useState([]);
   const [initial_date, set_initial_date] = useState(new Date());
-  const { moves, openMonthView } = useSelector(state => state);
+  const {
+    moves,
+    schedule: { openMonthView }
+  } = useSelector(state => state);
 
   const dispatch = useDispatch();
 
@@ -98,7 +101,6 @@ function ScheduleScreen({
   return (
     <View style={styles.container}>
       <StatusBar barStyle="default" />
-
       {openMonthView && (
         <Calendar
           current={initial_date}

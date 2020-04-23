@@ -99,12 +99,14 @@ function Profile({ navigation, user }) {
 
           <View style={styles.sectionContainer}>
             <View style={{ flex: 1, marginRight: 8 }}>
-              <Text style={styles.label}>{user.cell_phone ? "PHONE" : ""}</Text>
+              <Text style={styles.label}>
+                {user && user.cell_phone ? "PHONE" : ""}
+              </Text>
               <Item regular style={styles.input}>
                 <Input
                   placeholderTextColor="#aaaaaa"
                   placeholder="PHONE"
-                  defaultValue={user.cell_phone ? user.cell_phone : ""}
+                  defaultValue={user && user.cell_phone ? user.cell_phone : ""}
                   editable={false}
                   keyboardType="number-pad"
                 />
@@ -136,7 +138,7 @@ function Profile({ navigation, user }) {
                 <Input
                   placeholderTextColor="#aaaaaa"
                   placeholder="ADDRESS"
-                  defaultValue={user ? user.address : ""}
+                  defaultValue={user && user.address ? user.address : ""}
                   editable={false}
                 />
               </Item>
