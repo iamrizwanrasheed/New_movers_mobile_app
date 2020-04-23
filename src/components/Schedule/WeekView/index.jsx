@@ -227,7 +227,7 @@ const WeekView = ({
           style={{
             position: "absolute",
             bottom: 10,
-            left: "30%",
+            left: "25%",
             // width: "20%",
             height: 50,
             borderRadius: 50,
@@ -246,8 +246,15 @@ const WeekView = ({
               justifyContent: "center"
             }}
           >
-            <Text style={{ color: "#666666", fontSize: 14, fontWeight: "600" }}>
-              Tap to mark unavailable
+            <Text
+              style={{
+                color: "#666666",
+                fontSize: 14,
+                fontWeight: "600",
+                paddingLeft: 16
+              }}
+            >
+              TAP TO MARK UNAVAILABLE
             </Text>
             <View
               style={{
