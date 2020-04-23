@@ -55,13 +55,13 @@ const ForCloseModal = styled.TouchableHighlight`
 
 const ChildModal = styled.View`
   width: 90%;
-  height: ${props => (props.screenHeight <= 685 ? "60%" : "50%")};
+  height: ${props => (props.screenHeight <= 685 ? "55%" : "42%")};
   background-color: #fff;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   border-radius: 8px;
-  padding: 10px;
+  padding: 20px;
 `;
 
 const ContentButtonsOptions = styled.View`

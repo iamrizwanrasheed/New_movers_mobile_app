@@ -49,33 +49,6 @@ const ModalOptions = ({
           </View>
         </View>
 
-        {/* <View style={styles.containerModal}>
-           <View style={{ flex: 1, marginRight: 6 }}>
-            <ContentAvailables
-              isAvailable
-              type={available_type}
-              onPress={() => set_available_type("AVAILABLE")}
-            >
-              <TextAvailable>AVAILABLE</TextAvailable>
-            </ContentAvailables>
-          </View> 
-
-           <View
-            style={{
-              flex: 1,
-              marginRight: 6
-            }}
-          >
-            <ContentAvailables
-              isAvailable={false}
-              type={available_type}
-              onPress={() => set_available_type("UNAVAILABLE")}
-            >
-              <TextAvailable>UNAVAILABLE</TextAvailable>
-            </ContentAvailables>
-          </View>
-        </View> */}
-
         <View style={styles.containerModal}>
           <View style={{ flex: 1, marginRight: 6 }}>
             <ButtonCancel

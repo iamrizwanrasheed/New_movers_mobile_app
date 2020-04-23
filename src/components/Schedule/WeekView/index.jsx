@@ -215,22 +215,6 @@ const WeekView = ({
                 </View>
               ))
             )}
-            {/* {dates.map(date => (
-              <View
-                key={`week-${date}`}
-                style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
-              >
-                <Events
-                  key={date}
-                  times={times}
-                  selectedDate={date.toDate()}
-                  numberOfDays={numberOfDays}
-                  onEventPress={onEventPress}
-                  events={events}
-                  columns={columns}
-                />
-              </View>
-            ))} */}
           </ScrollView>
         </View>
       </ScrollView>
@@ -243,7 +227,7 @@ const WeekView = ({
           style={{
             position: "absolute",
             bottom: 10,
-            left: "20%",
+            left: "30%",
             // width: "20%",
             height: 50,
             borderRadius: 50,
@@ -256,7 +240,12 @@ const WeekView = ({
             alignItems: "center"
           }}
         >
-          <View style={{ flexDirection: "row", justifyContent: "center" }}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "center"
+            }}
+          >
             <Text style={{ color: "#666666", fontSize: 14, fontWeight: "600" }}>
               Tap to mark unavailable
             </Text>
