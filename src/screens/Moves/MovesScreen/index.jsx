@@ -58,7 +58,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
     loadFont();
     // Fetch moves from action, dispatching Actions
     fetchMyMoves(navigate);
-    dispatch(scheduleAvailableAction());
+    // dispatch(scheduleAvailableAction());
   }, []);
 
   useEffect(() => {
