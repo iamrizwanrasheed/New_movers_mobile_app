@@ -239,7 +239,7 @@ const Events = ({
         dispatch(scheduleAvailableAction());
       }
     } catch (err) {
-      Toast.show("Unsaved data!");
+      Toast.show("An error ocurred trying to save the data!");
     }
 
     // for test only

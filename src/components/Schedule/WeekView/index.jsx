@@ -6,7 +6,8 @@ import {
   ScrollView,
   Dimensions,
   Text,
-  TouchableOpacity
+  TouchableOpacity,
+  Modal
   // Animated
 } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
@@ -178,7 +179,7 @@ const WeekView = ({
             onMomentumScrollBegin={() => set_loading(true)}
             ref={scrollViewRef}
           >
-            {loading ? (
+            <Modal animationType="fade" transparent visible={loading}>
               <View
                 style={{
                   marginTop: 300,
@@ -189,7 +190,6 @@ const WeekView = ({
                 <Text
                   style={{
                     textAlign: "center",
-                    marginLeft: 120,
                     flex: 1,
                     color: "#666"
                   }}
@@ -197,24 +197,27 @@ const WeekView = ({
                   Loading...
                 </Text>
               </View>
-            ) : (
-              dates.map(date => (
-                <View
-                  key={`week-${date}`}
-                  style={{ flex: 1, width: SCREEN_WIDTH - 60 }}
-                >
-                  <Events
-                    key={date}
-                    times={times}
-                    selectedDate={date.toDate()}
-                    numberOfDays={numberOfDays}
-                    onEventPress={onEventPress}
-                    events={events}
-                    columns={columns}
-                  />
-                </View>
-              ))
-            )}
+            </Modal>
+            {dates.map(date => (
+              <View
+                key={`week-${date}`}
+                style={{
+                  flex: 1,
+                  width: SCREEN_WIDTH - 60,
+                  opacity: loading ? 0 : 1
+                }}
+              >
+                <Events
+                  key={date}
+                  times={times}
+                  selectedDate={date.toDate()}
+                  numberOfDays={numberOfDays}
+                  onEventPress={onEventPress}
+                  events={events}
+                  columns={columns}
+                />
+              </View>
+            ))}
           </ScrollView>
         </View>
       </ScrollView>
