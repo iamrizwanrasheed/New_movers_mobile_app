@@ -119,11 +119,11 @@ function InsuranceValuation(value, data, updateInsuranceValuation) {
     {
       fieldId: `move_record[gst_hst]`,
       value: allCost.hstTax
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: allCost.pstTax
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: allCost.pstTax
+    // }
   ];
 
   updateInsuranceValuation(
@@ -139,7 +139,7 @@ function InsuranceValuation(value, data, updateInsuranceValuation) {
     allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue
   );
 }

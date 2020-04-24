@@ -4,6 +4,8 @@ import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import * as Font from "expo-font";
 import {
   Container,
+  // Icon,
+  // Button,
   Body,
   Content,
   Text,
@@ -12,6 +14,7 @@ import {
   CardItem
 } from "native-base";
 import {
+  // Image,
   TouchableOpacity,
   RefreshControl,
   Platform,
@@ -26,37 +29,61 @@ import {
 import NoMoves from "./NoMoves";
 import styles from "./stylesNative";
 
-const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
-const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
-
-function MovesScreen({
-  dispatch,
-  fetchMyMoves,
-  isFocused,
-  moves,
-  navigation: { navigate }
-}) {
+function MovesScreen(props) {
   const [fontLoaded, setFontLoaded] = useState(false);
 
   async function loadFont() {
     await Font.loadAsync({
-      "roboto-regular": robotoRegular,
-      "roboto-bold": robotoBold
+      "roboto-regular": require("../../../assets/fonts/Roboto-Regular.ttf"),
+      "roboto-bold": require("../../../assets/fonts/Roboto-Bold.ttf")
     });
     // Set fontLoaded to true when Fonts is loaded
     setFontLoaded(true);
   }
 
   useEffect(() => {
+    const { dispath, fetchMyMoves } = props;
     loadFont();
-    dispatch(fetchMyMoves(navigate));
+    const { navigate } = props.navigation;
+    // Fetch moves from action, dispatching Actions
+    dispath(fetchMyMoves(navigate));
   }, []);
 
   useEffect(() => {
+    const { dispath, fetchMyMoves, isFocused } = props;
     if (isFocused) {
-      dispatch(fetchMyMoves(navigate));
+      dispath(fetchMyMoves(props.navigation.navigate));
     }
-  }, [isFocused]);
+  }, [props.isFocused]);
+
+  /**
+   * This function returns the Today: Date() divider if
+   * it index is 0
+   * @param {*} idx
+   */
+  function renderTodayDivider(idx) {
+    const { firstTodayIndex } = props.moves;
+    if (idx === firstTodayIndex) {
+      return (
+        <View>
+          <Text style={styles.todayDividerText}>
+            {/* TODO: Find a best way to solve this */}
+            Today:
+            {`${new Date().getDate()} ${new Date().toLocaleString("en-us", {
+              month: "long"
+            })}`}
+          </Text>
+          {/* Set styles into styles.borderLineSeparator */}
+          <View
+            style={{
+              borderBottomColor: "gray",
+              borderBottomWidth: 1
+            }}
+          />
+        </View>
+      );
+    }
+  }
 
   /**
    * This function return 'for over 24 hours' if the diff between Today and moveTime
@@ -73,32 +100,32 @@ function MovesScreen({
     return null;
   }
 
-  function refreshControl() {
-    return (
-      <RefreshControl
-        refreshing={moves.isFetching}
-        onRefresh={() => dispatch(fetchMyMoves(navigate))}
-      />
-    );
-  }
-
+  const { navigate } = props.navigation;
   return (
     <Container style={{ backgroundColor: "#fff" }}>
       <StatusBar
         barStyle={Platform.OS === "ios" ? "default" : "dark-content"}
       />
 
-      <Content padder refreshControl={refreshControl()}>
+      <Content
+        padder
+        refreshControl={
+          <RefreshControl
+            refreshing={props.moves.isFetching}
+            onRefresh={() => props.fetchMyMoves(navigate)}
+          />
+        }
+      >
         {/* TODO: Create a new component: Empty row to receive a string props */}
-        {moves.data && !moves.isFetching && moves.data.length === 0 && (
-          <NoMoves />
-        )}
+        {props.moves.data &&
+          !props.moves.isFetching &&
+          props.moves.data.length === 0 && <NoMoves />}
 
-        {moves.data &&
-          !moves.isFetching &&
-          moves.data.length > 0 &&
+        {props.moves.data &&
+          !props.moves.isFetching &&
+          props.moves.data.length > 0 &&
           fontLoaded &&
-          moves.data.map(move => (
+          props.moves.data.map((move, idx) => (
             <View
               key={move.id}
               style={{
@@ -113,7 +140,7 @@ function MovesScreen({
 
               <TouchableOpacity
                 onPress={() =>
-                  navigate("MoveDetail", {
+                  props.navigation.navigate("MoveDetail", {
                     id: move.id,
                     contractName: move.contract_name,
                     color: move.color,
@@ -160,9 +187,8 @@ function MovesScreen({
                     ]}
                   >
                     <Text style={styles.cardHeaderText}>
-                      {`${getFormattedDate(move.move_time)} · ${
-                        move.client_name
-                      }`}
+                      {getFormattedDate(move.move_time)}
+                      {move.client_name}
                     </Text>
                   </CardItem>
 
@@ -188,7 +214,8 @@ function MovesScreen({
                       ) : null}
 
                       <Text style={styles.cardBasicInfo}>
-                        {`${move.truck_name} ${
+                        {`${move.truck_name} 
+                        ${
                           move.minimum_time !== ""
                             ? `${move.minimum_time} hours`
                             : " "

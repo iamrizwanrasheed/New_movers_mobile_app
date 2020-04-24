@@ -33,6 +33,50 @@ const styles = StyleSheet.create({
     bottom: 0,
     top: 0,
     backgroundColor: "transparent"
+  },
+  containerModal: {
+    marginBottom: 20,
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  label: {
+    fontSize: 12,
+    fontWeight: "bold",
+    color: "gray"
+  },
+  input: {
+    width: "100%",
+    height: 55,
+    backgroundColor: "#ffffff",
+    borderColor: "#ccc",
+    borderRadius: 5,
+    overflow: "hidden",
+    fontSize: 16
+  },
+  contentInput: {
+    borderRadius: 5,
+    borderWidth: 0.5,
+    borderColor: "#ccc",
+    overflow: "hidden",
+    height: 55,
+    backgroundColor: "white"
+  },
+  buttonPicker: {
+    height: 55,
+    // backgroundColor: "#ffffff",
+    borderColor: "transparent",
+    borderRadius: 5,
+    overflow: "hidden",
+    fontSize: 16,
+    // textAlign: "center",
+    // alignItems: "center"
+    justifyContent: "center"
+  },
+  textPicker: { fontSize: 16, marginLeft: 5 },
+  textDescription: {
+    color: "#000",
+    marginLeft: 5,
+    fontSize: 13
   }
 });
 

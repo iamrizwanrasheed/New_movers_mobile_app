@@ -25,10 +25,10 @@ const past_moves_request = (state = INITIAL_STATE, action) =>
 const past_moves_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     draft.isFetching = false;
-    draft.data = action.payload.data;
-    draft.firstTodayIndex = action.payload.firstTodayIndex;
-    draft.isFetching = false;
-    draft.error = null;
+    (draft.data = action.payload.data),
+      (draft.firstTodayIndex = action.payload.firstTodayIndex),
+      (draft.isFetching = false),
+      (draft.error = null);
   });
 
 const past_moves_error = (state = INITIAL_STATE, action) =>

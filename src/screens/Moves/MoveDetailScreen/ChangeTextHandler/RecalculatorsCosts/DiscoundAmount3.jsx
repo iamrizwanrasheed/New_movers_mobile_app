@@ -136,11 +136,11 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
     {
       fieldId: `move_record[gst_hst]`,
       value: allCost.hstTax
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: allCost.pstTax
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: allCost.pstTax
+    // }
   ];
 
   updateDiscount3Amount(
@@ -156,7 +156,7 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
     allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue
   );
 }

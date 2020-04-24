@@ -30,9 +30,6 @@ import {
 } from "./styles";
 import DataContainerComponent from "./DataContainer";
 
-// const RobotoRegular = require("../../assets/fonts/Roboto-Regular.ttf");
-// const RobotoBold = require("../../assets/fonts/Roboto-Bold.ttf");
-
 const monthNames = [
   "Jan",
   "Feb",
@@ -118,7 +115,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
     let ddDateFormat = date.getDate();
     const mmDateFormat = date.getMonth();
     const yyyyDateFormat = date.getFullYear();
-
     if (ddDateFormat < 10) {
       ddDateFormat = `0${ddDateFormat}`;
     }
@@ -133,22 +129,21 @@ const StatementTable = ({ data, loading, onRefresh }) => {
     const comb_date = `${yyyyDateFormat}/${
       index < 10 ? `0${index}` : index
     }/${ddDateFormat}`;
-
     return comb_date;
   }
 
   function convertDateToShow(date) {
-    let ddInConverDate = date.getDate();
-    const mmInConverDate = date.getMonth();
+    let ddConvertDate = date.getDate();
+    const mmConvertDate = date.getMonth();
 
-    const yyyyInConverDate = date.getFullYear();
-    if (ddInConverDate < 10) {
-      ddInConverDate = `0${ddInConverDate}`;
+    const yyyyConvertDate = date.getFullYear();
+    if (ddConvertDate < 10) {
+      ddConvertDate = `0${ddConvertDate}`;
     }
 
-    return `${ddInConverDate} ${
-      monthNames[Number(mmInConverDate)]
-    } ${yyyyInConverDate}`;
+    return `${ddConvertDate} ${
+      monthNames[Number(mmConvertDate)]
+    } ${yyyyConvertDate}`;
   }
 
   function closeModal() {
@@ -241,7 +236,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
 
     onRefresh();
   }
-  return stateData.length > 0 ? (
+  return (
     <View style={{ flex: 1 }}>
       <View
         style={{
@@ -377,7 +372,7 @@ const StatementTable = ({ data, loading, onRefresh }) => {
         />
       )}
     </View>
-  ) : null;
+  );
 };
 
 export default StatementTable;

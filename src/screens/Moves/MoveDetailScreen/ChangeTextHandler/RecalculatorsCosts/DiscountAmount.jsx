@@ -2,6 +2,21 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function DiscountAmount(value, data, updateDiscount1Amount) {
+  // let newTotalCost;
+  // let totalCostWithTaxes;
+  // let newBalanceDue;
+  // let timeStart;
+  // let timeStop;
+  // let timeBreak;
+  // let timeDiff;
+  // let timeDiffDecimal;
+  // let timeDiffFormatted;
+  // let allCost;
+
+  // let valueIn = value.replace("$", "");
+  // valueIn = valueIn.replace("%", "");
+  // valueIn = valueIn || 0;
+
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
   const timeStop = data.money.stop_time;
@@ -119,11 +134,11 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
     {
       fieldId: `move_record[gst_hst]`,
       value: allCost.hstTax
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: allCost.pstTax
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: allCost.pstTax
+    // }
   ];
 
   updateDiscount1Amount(
@@ -139,7 +154,7 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
     allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue
   );
 }

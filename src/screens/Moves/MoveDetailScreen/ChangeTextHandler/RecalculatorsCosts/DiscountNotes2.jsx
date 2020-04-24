@@ -39,11 +39,11 @@ function DiscountNotes2(value, data, updateDiscount2Notes) {
     {
       fieldId: `move_record[gst_hst]`,
       value: data.move.gst_hst
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: data.move.pst
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: data.move.pst
+    // }
   ];
 
   updateDiscount2Notes(data.move.id, fieldsToUpdate, value);

@@ -6,52 +6,46 @@ import { updateMoveDetails } from "../../../../api";
 import { Creators as moveDetailsAction } from "../index";
 
 function* updateFuelType({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    fuelType,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostWithTaxes,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  fuelType,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_fuel_type_success({
           fuelType,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostWithTaxes,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          balanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -64,52 +58,46 @@ function* updateFuelType({
 }
 
 function* updateFuelAmount({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    fuelAmount,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostWithTaxes,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  fuelAmount,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_fuel_amount_success({
           fuelAmount,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostWithTaxes,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          balanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -122,52 +110,46 @@ function* updateFuelAmount({
 }
 
 function* updateFuelKilometers({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    fuelKilometers,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostWithTaxes,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  fuelKilometers,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_fuel_kilometers_success({
           fuelKilometers,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostWithTaxes,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          balanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -180,52 +162,46 @@ function* updateFuelKilometers({
 }
 
 function* updateInsuranceType({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    insuranceType,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  insuranceType,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_insurance_type_success({
           insuranceType,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCost,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          balanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -238,52 +214,46 @@ function* updateInsuranceType({
 }
 
 function* updateInsuranceAmount({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    insuranceAmount,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostWithTaxes,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  insuranceAmount,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_insurance_amount_success({
           insuranceAmount,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostWithTaxes,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          balanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {
@@ -296,52 +266,46 @@ function* updateInsuranceAmount({
 }
 
 function* updateInsuranceValuation({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    insuranceValuation,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  insuranceValuation,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_insurance_valuation_success({
           insuranceValuation,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCost,
+          moveCost: newMoveCost,
+          discount1Cost: newDiscount1Cost,
+          discount2Cost: newDiscount2Cost,
+          discount3Cost: newDiscount3Cost,
+          fuelCost: newFuelCost,
+          insuranceCost: newInsuranceCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes: newTotalCost,
           hstTax,
           pstTax,
-          balanceDue
+          balanceDue: newBalanceDue
         })
       );
     } else {

@@ -56,6 +56,7 @@ function MoneySection(props) {
   const [stairChargeSelected, set_stairChargeSelected] = useState(false);
 
   useEffect(() => {
+    // console.log(props.move);
     set_addChargeModalVisible(false);
     set_packingSelected(props.move.packing_selected || false);
     set_otherCostSelected(props.move.other_cost_selected || false);

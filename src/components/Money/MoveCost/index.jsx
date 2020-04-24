@@ -5,10 +5,13 @@ import { View, Text, Item, Input, Picker } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import {
   getTimeDiff,
-  getFormattedHours,
+  // getFormattedHours,
   round
 } from "../../../utils/helperFunction";
-import { getTotalHours } from "../../../utils/screens/Moves/MoveDetailHelper";
+import {
+  // getTotalHours,
+  getTotalHoursForShow
+} from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";
 
 import styles from "./stylesNatives";
@@ -161,10 +164,12 @@ function MoveCost({
           />
         </View>
 
+        {/* this edition */}
+
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>TOTAL TIME</Text>
           <Text style={styles.total}>
-            {getFormattedHours(
+            {/* {getFormattedHours(
               getTotalHours(
                 money.move_cost.breaks,
                 money.move_cost.travel,
@@ -172,6 +177,13 @@ function MoveCost({
                 "0:00",
                 getTimeDiff(money.start_time, money.stop_time).diffInDecimal
               )
+            )} */}
+            {getTotalHoursForShow(
+              money.move_cost.breaks,
+              money.move_cost.travel,
+              when.details.estimation_time,
+              "0:00",
+              getTimeDiff(money.start_time, money.stop_time).diffFormatted
             )}
           </Text>
         </View>

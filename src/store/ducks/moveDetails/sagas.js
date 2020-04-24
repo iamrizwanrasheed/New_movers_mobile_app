@@ -53,12 +53,6 @@ import {
   updateDeposit
 } from "./sagasItems/sagasCostAmount";
 
-import {
-  updateStairChargeType,
-  updateStairChargeAmount,
-  updateStairChargeStairs
-} from "./sagasItems/sagasStairCharge";
-
 function* setConfirmDataRequest({ moveRecordId }) {
   const token = yield call(AsyncStorage.getItem, "access_token");
   const company = yield call(AsyncStorage.getItem, "company");
@@ -76,33 +70,14 @@ function* setConfirmDataRequest({ moveRecordId }) {
   }
 }
 
-function* moveDetails({ id }) {
+function* setCompleteStage({ params: { moveRecordId } }) {
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
-    const response = yield call(movedetails, token, company, id);
-
-    if (response.status === "ok") {
-      yield put(moveDetailsAction.move_details_feching_success(response.data));
-    } else {
-      yield put(moveDetailsAction.move_details_feching_failure());
-    }
-  } catch (err) {
-    // console.log(err);
-    yield put(moveDetailsAction.move_details_feching_error());
-  }
-}
-
-function* setCompleteStage({ data: { moveRecordId } }) {
-  try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
 
     const response = yield call(
       setCompleteStageAPI,
-      token,
-      company,
-      moveRecordId
+      (token, company, moveRecordId)
     );
 
     if (response.status === "ok") {
@@ -117,16 +92,13 @@ function* setCompleteStage({ data: { moveRecordId } }) {
   }
 }
 
-function* setSendInvoiceStage({ data: { moveRecordId, payNow } }) {
-  const token = yield call(AsyncStorage.getItem, "access_token");
-  const company = yield call(AsyncStorage.getItem, "company");
+function* setSendInvoiceStage({ params: { moveRecordId, payNow } }) {
+  const token = yield put(AsyncStorage.getItem, "access_token");
+  const company = yield put(AsyncStorage.getItem, "company");
 
   const response = yield call(
     setSendInvoiceStageAPI,
-    token,
-    company,
-    moveRecordId,
-    payNow
+    (token, company, moveRecordId, payNow)
   );
 
   if (response.status === "ok") {
@@ -139,52 +111,44 @@ function* setSendInvoiceStage({ data: { moveRecordId, payNow } }) {
 }
 
 function* updateGstTaxChecked({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    gstTaxChecked,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  gstTaxChecked,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_gst_tax_checked_success({
           gstTaxChecked,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCost,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newTotalCost,
           hstTax,
           pstTax,
-          balanceDue
+          newBalanceDue
         })
       );
     } else {
@@ -197,52 +161,44 @@ function* updateGstTaxChecked({
 }
 
 function* updatePstTaxChecked({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    pstTaxChecked,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue
-  }
+  moveId,
+  fieldsToUpdate,
+  pstTaxChecked,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_pst_tax_checked_success({
           pstTaxChecked,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCost,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newTotalCost,
           hstTax,
           pstTax,
-          balanceDue
+          newBalanceDue
         })
       );
     } else {
@@ -255,76 +211,46 @@ function* updatePstTaxChecked({
 }
 
 function* updateCostsSelected({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    gstHst,
-    pst,
-    packingSelected,
-    packingAmount,
-    otherCostSelected,
-    otherCostAmount,
-    surchargeSelected,
-    surchargeAmount,
-    tipSelected,
-    tipAmount,
-    ferriesSelected,
-    ferriesAmount,
-    settlementSelected,
-    settlementAmount,
-    fuelSelected,
-    fuelKilometers,
-    fuelType,
-    fuelAmount,
-    fuelCost,
-    insuranceSelected,
-    insuranceType,
-    insuranceAmount,
-    insuranceValuation,
-    insuranceCost,
-    discount1Selected,
-    discount1Type,
-    discount1Amount,
-    discount1Cost,
-    discount2Selected,
-    discount2Type,
-    discount2Amount,
-    discount2Cost,
-    discount3Selected,
-    discount3Type,
-    discount3Amount,
-    discount3Cost,
-    totalCost,
-    balanceDue,
-    stairChargeAmount,
-    stairChargeType,
-    stairChargeStairs,
-    stairChargeSelected,
-    stairChargeCost,
-    // init 3% discount
-    threePCashDiscountSelected,
-    totalCostCalculateThreePercent,
-    discountTypethreePCashDiscount,
-    amountThreePCashDiscount,
-    notesthreePCashDiscount,
-    // end 3% discount
-
-    // init 5% discount
-    fivePSeniorsDiscountSelected,
-    totalCostCalculateFiveSeniorsPercent,
-    discountTypeFivePSeniorsDiscount,
-    amountFivePSeniorsDiscount,
-    notesFivePSeniorsDiscount,
-    // end 5% discount
-
-    // init 10% discount
-    tenPMidMonthDiscountSelected,
-    totalCostCalculateTenMidMonthPercent,
-    discountTypeTenPMidMonthDiscount,
-    amountPMidMonthDiscount,
-    notesPMidMonthDiscount
-    // end 10% discount
-  }
+  moveId,
+  fieldsToUpdate,
+  gstHst,
+  pst,
+  packingSelected,
+  packingAmount,
+  otherCostSelected,
+  otherCostAmount,
+  surchargeSelected,
+  surchargeAmount,
+  tipSelected,
+  tipAmount,
+  ferriesSelected,
+  ferriesAmount,
+  settlementSelected,
+  settlementAmount,
+  fuelSelected,
+  fuelKilometers,
+  fuelType,
+  fuelAmount,
+  fuelCost,
+  insuranceSelected,
+  insuranceType,
+  insuranceAmount,
+  insuranceValuation,
+  insuranceCost,
+  discount1Selected,
+  discount1Type,
+  discount1Amount,
+  discount1Cost,
+  discount2Selected,
+  discount2Type,
+  discount2Amount,
+  discount2Cost,
+  discount3Selected,
+  discount3Type,
+  discount3Amount,
+  discount3Cost,
+  newTotalCost,
+  newBalanceDue
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
@@ -334,11 +260,7 @@ function* updateCostsSelected({
   try {
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
@@ -380,96 +302,62 @@ function* updateCostsSelected({
           discount3Type,
           discount3Amount,
           discount3Cost,
-          totalCost,
-          balanceDue,
+          newTotalCost,
+          newBalanceDue,
           stairChargeAmount,
           stairChargeType,
           stairChargeStairs,
           stairChargeSelected,
-          stairChargeCost,
-          // init 3% discount
-          threePCashDiscountSelected,
-          totalCostCalculateThreePercent,
-          discountTypethreePCashDiscount,
-          amountThreePCashDiscount,
-          notesthreePCashDiscount,
-          // end 3% discount
-
-          // init 5% discount
-          fivePSeniorsDiscountSelected,
-          totalCostCalculateFiveSeniorsPercent,
-          discountTypeFivePSeniorsDiscount,
-          amountFivePSeniorsDiscount,
-          notesFivePSeniorsDiscount,
-          // end 5% discount
-
-          // init 10% discount
-          tenPMidMonthDiscountSelected,
-          totalCostCalculateTenMidMonthPercent,
-          discountTypeTenPMidMonthDiscount,
-          amountPMidMonthDiscount,
-          notesPMidMonthDiscount
-          // end 10% discount
+          stairChargeCost
         })
       );
     } else {
       yield put(moveDetailsAction.move_details_update_error(response.error));
     }
   } catch (err) {
+    // console.log(err);
     yield put(moveDetailsAction.move_details_update_failure());
   }
 }
 
 function* updateMoveCostType({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    costType,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent,
-    totalCostWithTaxes,
-    hstTax,
-    pstTax,
-    balanceDue,
-    timeDiffFormatted
-  }
+  moveId,
+  fieldsToUpdate,
+  value,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  newStairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  timeDiffFormatted
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.move_cost_type_success({
-          costType,
+          value,
           moveCost,
           discount1Cost,
           discount2Cost,
           discount3Cost,
           fuelCost,
           insuranceCost,
-          stairChargeCost,
-          totalCostCalculateThreePercent,
-          totalCostCalculateFiveSeniorsPercent,
-          totalCostCalculateTenMidMonthPercent,
+          stairChargeCost: newStairChargeCost,
           totalCostWithTaxes,
           hstTax,
           pstTax,
@@ -486,19 +374,15 @@ function* updateMoveCostType({
   }
 }
 
-function* updateCharges({ data: { moveId, fieldsToUpdate } }) {
+function* updateCharges({ moveId, fieldsToUpdate }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
@@ -513,8 +397,8 @@ function* updateCharges({ data: { moveId, fieldsToUpdate } }) {
 }
 
 // function* moveDetailsAction({ id }) {
-//   const token = yield call(AsyncStorage.getItem, "access_token");
-//   const company = yield call(AsyncStorage.getItem, "company");
+//   const token = yield put(AsyncStorage.getItem, "access_token");
+//   const company = yield put(AsyncStorage.getItem, "company");
 
 //   const response = yield call(movedetails, (token, company, id));
 
@@ -526,7 +410,6 @@ function* updateCharges({ data: { moveId, fieldsToUpdate } }) {
 // }
 
 export default all([
-  takeLatest(Types.MOVE_DETAILS_FECHING_DATA, moveDetails),
   takeLatest(Types.CALL_SET_CONFIRM_DATA, setConfirmDataRequest),
   // takeLatest(Types.MOVE_DETAILS_UPDATE_REQUEST, updateCostsSelected),
   takeLatest(
@@ -558,7 +441,7 @@ export default all([
   //
   takeLatest(Types.CALL_SET_PACKING_AMOUNT_DATA_SUCCESS, updatePackingAmount),
   takeLatest(
-    Types.CALL_SET_OTHERS_COST_AMOUNT_DATA_SUCCESS,
+    Types.CALL_SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
     updateOtherCostAmount
   ),
   takeLatest(
@@ -604,15 +487,5 @@ export default all([
   //
   takeLatest(Types.CALL_SET_COSTS_SELECTED_SUCCESS, updateCostsSelected),
   takeLatest(Types.CALL_UPDATE_CHARGES_SUCCESS, updateCharges),
-  takeLatest(Types.CALL_MOVE_COST_TYPE_SUCCESS, updateMoveCostType),
-  //
-  takeLatest(Types.CALL_SET_STAIR_CHARGE_TYPE_SUCCESS, updateStairChargeType),
-  takeLatest(
-    Types.CALL_SET_STAIR_CHARGE_AMOUNT_SUCCESS,
-    updateStairChargeAmount
-  ),
-  takeLatest(
-    Types.CALL_SET_STAIR_CHARGE_STAIRS_SUCCESS,
-    updateStairChargeStairs
-  )
+  takeLatest(Types.CALL_MOVE_COST_TYPE_SUCCESS, updateMoveCostType)
 ]);

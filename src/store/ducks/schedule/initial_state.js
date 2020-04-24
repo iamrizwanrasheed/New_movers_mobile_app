@@ -1,3 +1,0 @@
-export default {
-  openMonthView: false
-};

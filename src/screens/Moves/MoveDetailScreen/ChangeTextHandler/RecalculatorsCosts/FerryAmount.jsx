@@ -22,12 +22,13 @@ function FerryAmount(value, data, updateFerryCostAmount) {
     stopLocationListLength > 0
       ? data.where.location_to[stopLocationListLength - 1].province
       : "";
-  const { taxCost, pstTax, hstTax } = calculateTaxes(
-    data.move.pst_checked,
+  const { taxCost, hstTax } = calculateTaxes(
+    // pstTax,
+    // data.move.pst_checked,
     data.move.gst_hst_checked,
     data.province_taxes,
     lastStopLocationProvince,
-    data.money.packing_supplies.total_packing || 0,
+    // data.money.packing_supplies.total_packing || 0,
     newTotalCost - totalTip
   );
 
@@ -65,10 +66,10 @@ function FerryAmount(value, data, updateFerryCostAmount) {
       fieldId: `move_record[balance_due]`,
       value: newBalanceDue
     },
-    {
-      fieldId: `move_record[pst]`,
-      value: pstTax
-    },
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: pstTax
+    // }
     {
       fieldId: `move_record[gst_hst]`,
       value: hstTax
@@ -81,7 +82,7 @@ function FerryAmount(value, data, updateFerryCostAmount) {
     valueIn,
     totalCostWithTaxes,
     newBalanceDue,
-    pstTax,
+    // pstTax,
     hstTax
   );
 }

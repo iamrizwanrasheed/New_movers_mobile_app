@@ -1,6 +1,10 @@
 /* eslint-disable operator-assignment */
 /* eslint-disable radix */
 import { Toast } from "native-base";
+import addHours from "date-fns/addHours";
+import addMinutes from "date-fns/addMinutes";
+import subHours from "date-fns/subHours";
+import subMinutes from "date-fns/subMinutes";
 import { timeToDecimal } from "../../helperFunction";
 
 /**
@@ -21,6 +25,7 @@ export const calculateMoveCost = (moveCostType, hourlyRate, totalHours) => {
   // console.log("total hours", totalHours);
   let moveCost = 0.0;
   if (moveCostType === "Hourly" || moveCostType === "") {
+    // console.log("hourlyRate", hourlyRate);
     moveCost = totalHours * parseFloat(hourlyRate || 0.0);
   }
 
@@ -95,7 +100,6 @@ export const calculateFuelCost = (
  * @param {number} stairChargeAmount
  * @param {string} stairChargeType
  * @param {number} stairChargeStairs
- * @param {number} moveCost
  *
  */
 export const calculateStairChargeCost = (
@@ -201,6 +205,94 @@ export const getTotalHours = (
     });
     totalHours = 0.0;
   }
+
+  return totalHours;
+};
+
+export const getTotalHoursForShow = (
+  breakTime,
+  travelTime,
+  estimatedWorkTime,
+  minimumTotalTime,
+  timeDiff
+) => {
+  // this edition
+  const [hourBreakTime, minutesBreakTime] = breakTime.split(":");
+  const [hourTravelTime, minutesTravelTime] = travelTime.split(":");
+  const [
+    hourEstimatedWorkTime,
+    minutesEstimatedWorkTime
+  ] = estimatedWorkTime.split(":");
+
+  /** minimum total time */
+  const [
+    hourMinimumTotalTime,
+    minutesMinimumTotalTime
+  ] = minimumTotalTime.split(":");
+
+  const numHourMinTotalTime = parseInt(hourMinimumTotalTime);
+  const minutesHourMinTotalTime = parseInt(minutesMinimumTotalTime);
+
+  /** hour diff */
+  const [hourTimeDiff, minutesTimeDiff] = timeDiff.toString().split(":");
+  const numHourTimeDiff = parseInt(hourTimeDiff);
+  const numMinutesTimeDiff = parseInt(minutesTimeDiff);
+
+  // this date is only used to add the hours
+
+  const dateEstimatedWorkTime = new Date(
+    2014,
+    6,
+    10,
+    hourEstimatedWorkTime,
+    minutesEstimatedWorkTime
+  );
+
+  const dateTimeDiff = new Date(2014, 6, 10, hourTimeDiff, minutesTimeDiff);
+
+  function z(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  let totalHours = new Date();
+  // Start or stop is not set, or stop is less than start
+  if (numHourTimeDiff <= 0 || numMinutesTimeDiff <= 0) {
+    totalHours = subHours(dateEstimatedWorkTime, hourBreakTime);
+    totalHours = subMinutes(totalHours, minutesBreakTime);
+
+    totalHours = addHours(totalHours, hourTravelTime);
+    totalHours = addMinutes(totalHours, minutesTravelTime);
+  }
+
+  if (numHourTimeDiff > 0 || numMinutesTimeDiff > 0) {
+    totalHours = subHours(dateTimeDiff, hourBreakTime);
+    totalHours = subMinutes(totalHours, minutesBreakTime);
+
+    totalHours = addHours(totalHours, hourTravelTime);
+    totalHours = addMinutes(totalHours, minutesTravelTime);
+  }
+
+  const finallyHour = totalHours.getHours();
+  const finallyMinutes = totalHours.getMinutes();
+
+  totalHours = `${z(finallyHour)}:${z(finallyMinutes)}`;
+
+  totalHours =
+    finallyHour >= numHourMinTotalTime &&
+    (finallyMinutes >= minutesHourMinTotalTime ||
+      finallyMinutes < minutesHourMinTotalTime)
+      ? totalHours
+      : minimumTotalTime;
+
+  if (totalHours < 0.0) {
+    Toast.show({
+      text: "The total hours is negative.",
+      duration: 5000,
+      type: "error"
+    });
+    totalHours = 0.0;
+  }
+
   return totalHours;
 };
 
@@ -329,6 +421,7 @@ export const recalculateAllCosts = (
     minimumTotalTime,
     timeDiff
   );
+
   // console.log(`Total hours: ${totalHours}`);
 
   // Move cost calculation
@@ -471,11 +564,11 @@ export const recalculateAllCosts = (
       : "";
 
   const taxesCost = calculateTaxes(
-    pstChecked,
+    // pstChecked,
     gstHstChecked,
     taxes,
     lastStopLocationProvince,
-    packingSuppliesAmount,
+    // packingSuppliesAmount,
     parseFloat(totalCost) - parseFloat(tipCost)
   );
 
@@ -504,8 +597,8 @@ export const recalculateAllCosts = (
     newTotalCostCalculateTenMidMonthPercent: tenPMidMonthDiscountSelected
       ? totalCostCalculateTenMidMonthPercent
       : 0,
-    hstTax: taxesCost.hstTax,
-    pstTax: taxesCost.pstTax
+    hstTax: taxesCost.hstTax
+    // pstTax: taxesCost.pstTax
   };
 };
 
@@ -517,39 +610,65 @@ export const recalculateAllCosts = (
  * @param {*} totalCost
  */
 export const calculateTaxes = (
-  pstChecked,
   gstHstChecked,
   taxes,
   whereProvince,
-  totalPacking,
   totalCost
 ) => {
   let taxCost = 0.0;
   let gstTaxAmount = 0.0;
-  let pstTaxAmount = 0.0;
-  let totalPackingLocale = 0.0;
 
   taxes.forEach(province => {
     if (whereProvince === province.description) {
       const gstHstPercent = province.gst_hst_percent
         ? province.gst_hst_percent
         : 0;
-      const pstPercent = province.pst_percent ? province.pst_percent : 0;
+
       if (gstHstChecked) {
         gstTaxAmount = (totalCost * gstHstPercent) / 100;
       }
 
-      if (pstChecked) {
-        totalPackingLocale = totalPacking || 0;
-        pstTaxAmount = (totalPackingLocale * pstPercent) / 100;
-      }
-
-      taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0);
+      taxCost = parseFloat(gstTaxAmount || 0);
     }
   });
   return {
     taxCost,
-    pstTax: pstTaxAmount,
     hstTax: gstTaxAmount
   };
+
+  //   pstChecked,
+  //   gstHstChecked,
+  //   taxes,
+  //   whereProvince,
+  //   totalPacking,
+  //   totalCost
+  // ) => {
+  //   let taxCost = 0.0;
+  //   let gstTaxAmount = 0.0;
+  //   let pstTaxAmount = 0.0;
+  //   let totalPackingLocale = 0.0;
+
+  //   taxes.forEach(province => {
+  //     if (whereProvince === province.description) {
+  //       const gstHstPercent = province.gst_hst_percent
+  //         ? province.gst_hst_percent
+  //         : 0;
+  //       const pstPercent = province.pst_percent ? province.pst_percent : 0;
+  //       if (gstHstChecked) {
+  //         gstTaxAmount = (totalCost * gstHstPercent) / 100;
+  //       }
+
+  //       if (pstChecked) {
+  //         totalPackingLocale = totalPacking || 0;
+  //         pstTaxAmount = (totalPackingLocale * pstPercent) / 100;
+  //       }
+
+  //       taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0);
+  //     }
+  //   });
+  //   return {
+  //     taxCost,
+  //     pstTax: pstTaxAmount,
+  //     hstTax: gstTaxAmount
+  //   };
 };

@@ -1,8 +1,45 @@
+/* eslint-disable operator-assignment */
 /* eslint-disable camelcase */
 /* eslint-disable one-var */
 import { Alert } from "react-native";
+import addHours from "date-fns/addHours";
+import addMinutes from "date-fns/addMinutes";
+// import getMinutes from "date-fns/getMinutes";
 
 let result;
+
+/**
+ * This function receives a date and returns an hour, in 00:00 AM format.
+ * @param {date} date
+ */
+export function formatAMPM(date) {
+  let hours = date.getHours();
+  let minutes = date.getMinutes();
+  const ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12;
+  hours = hours || 12; // the hour '0' should be '12'
+  hours = hours <= 9 ? `0${hours}` : hours;
+  minutes = minutes <= 9 ? `0${minutes}` : minutes;
+  const strTime = `${hours}:${minutes} ${ampm}`;
+  return strTime;
+}
+
+/**
+ * receives a date and passes the start and stop time, and the occupation date
+ * @param {date} data
+ */
+export const convertHourAndDateForEvents = data => {
+  const { start_time, end_time } = data;
+  const start_time_local = new Date(start_time);
+  const end_time_local = new Date(end_time);
+
+  const hour_start_time = start_time_local.getHours() + 4;
+  const hour_end_time = end_time_local.getHours() + 4;
+
+  const occupation_date = new Date(start_time);
+
+  return [occupation_date, hour_start_time, hour_end_time];
+};
 
 /**
  * Helper funtion to get symbol by "hourly" and "percent", the remaining type return itself
@@ -43,6 +80,7 @@ export const getTimeDiff = (timeStart, timeEnd) => {
       timeEndLocal = "00:00";
     }
     // Add get month + 1 , getMonth range (0 - 11)
+
     const d = new Date();
     const dd = d.getDate();
     const mm = d.getMonth() + 1;
@@ -65,36 +103,66 @@ export const getTimeDiff = (timeStart, timeEnd) => {
       diffFormatted: `${zeroPad(hours, 2)}:${zeroPad(minutes, 2)}`
     };
   }
-  return { diffInDecimal: 0, diffFormatted: "00:00" };
+  return { diffInDecimal: 0, diffFormatted: "00:00" }; // 0
 };
 
 // Convert a time in hh:mm format to minutes
-const timeToMins = time => {
-  if (time) {
-    const b = time.split(":");
-    return b[0] * 60 + +b[1];
-  }
-  return 0;
-};
+// const timeToMins = time => {
+//   if (time) {
+//     const b = time.split(":");
+//     return b[0] * 60 + +b[1];
+//   }
+//   return 0;
+// };
 
 // Convert minutes to a time in format hh:mm
 // Returned value is in range 00  to 24 hrs
-const timeFromMins = mins => {
-  function z(n) {
-    return (n < 10 ? "0" : "") + n;
-  }
-  const h = (mins / 60 || 0) % 24;
-  const m = mins % 60;
-  return `${z(h)}:${z(m)}`;
-};
+// const timeFromMins = mins => {
+//   function z(n) {
+//     return (n < 10 ? "0" : "") + n;
+//   }
+
+//   const h = (mins / 60 || 0) % 24;
+//   const m = mins % 60;
+//   return `${z(h)}:${z(m)}`;
+// };
 
 // Add two times in hh:mm format
 export function addTimes(t0, t1) {
-  return timeFromMins(timeToMins(t0) + timeToMins(t1));
+  if (t0 && !t1) {
+    return t0;
+  }
+
+  if (!t0 && t1) {
+    return t1;
+  }
+
+  function z(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  const [hour, minutes] = t0.split(":");
+  const [sumHour, sumMinute] = t1.split(":");
+
+  // this date is only used to add the hours
+  let date = new Date(2014, 6, 10, hour, minutes);
+
+  date = addHours(date, sumHour);
+  date = addMinutes(date, sumMinute);
+
+  const newHour = date.getHours();
+  const newMinutes = date.getMinutes();
+
+  return `${z(newHour)}:${z(newMinutes)}`;
+
+  // old
+  // console.log("object", timeFromMins(timeToMins(t0) + timeToMins(t1)));
+  // return timeFromMins(timeToMins(t0) + timeToMins(t1));
 }
 
 // Return decimal hours to hh:mm format
 export const getFormattedHours = decimalHours => {
+  // this edition
   // console.log(decimalHours);
   const n = new Date(0, 0);
   n.setMinutes(+decimalHours * 60);

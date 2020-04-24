@@ -2,6 +2,17 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function DiscoundType(value, data, updateDiscount1Type) {
+  // let newTotalCost;
+  // let totalCostWithTaxes;
+  // let newBalanceDue;
+  // let timeStart;
+  // let timeStop;
+  // let timeBreak;
+  // let timeDiff;
+  // let timeDiffDecimal;
+  // let timeDiffFormatted;
+  // let allCost;
+
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
   const timeStop = data.money.stop_time;
@@ -119,11 +130,11 @@ function DiscoundType(value, data, updateDiscount1Type) {
     {
       fieldId: `move_record[gst_hst]`,
       value: allCost.hstTax
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: allCost.pstTax
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: allCost.pstTax
+    // }
   ];
 
   updateDiscount1Type(
@@ -139,7 +150,7 @@ function DiscoundType(value, data, updateDiscount1Type) {
     allCost.newStairChargeCost,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue
   );
 }

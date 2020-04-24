@@ -17,13 +17,13 @@ function LoginCompanyScreen({ navigation: { navigate } }) {
 
   const [company, setCompany] = useState("");
 
-  async function loadCompany() {
+  async function loadFont() {
     const companyStore = await AsyncStorage.getItem("company");
     setCompany(companyStore);
   }
 
   useEffect(() => {
-    loadCompany();
+    loadFont();
   }, []);
 
   function onChangeTextCompany(text) {

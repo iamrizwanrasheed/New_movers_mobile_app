@@ -6,32 +6,26 @@ import { updateMoveDetails } from "../../../../api";
 import { Creators as moveDetailsAction } from "../index";
 
 function* setMinimumTotalTimeAction({
-  data: {
-    moveId,
-    moveCostId,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue,
-    minimumTotalTime,
-    timeDiff
-  }
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  minimumTotalTime,
+  timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -40,39 +34,27 @@ function* setMinimumTotalTimeAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: moveCost
+        value: newMoveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: discount1Cost
+        value: newDiscount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: discount2Cost
+        value: newDiscount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: discount3Cost
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-        value: totalCostCalculateThreePercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-        value: totalCostCalculateFiveSeniorsPercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-        value: totalCostCalculateTenMidMonthPercent
+        value: newDiscount3Cost
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: fuelCost
+        value: newFuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: insuranceCost
+        value: newInsuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -80,7 +62,7 @@ function* setMinimumTotalTimeAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCost
+        value: totalCostWithTaxes
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -98,33 +80,27 @@ function* setMinimumTotalTimeAction({
 
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_minimum_total_data_success({
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostCalculateThreePercent,
-          totalCostCalculateFiveSeniorsPercent,
-          totalCostCalculateTenMidMonthPercent,
-          totalCost,
-          hstTax,
-          pstTax,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          totalCostWithTaxes,
           balanceDue,
           minimumTotalTime,
+
+          hstTax,
+          pstTax,
           timeDiff,
-          response: response.data
+          // TODO: see
+          data: response.data
         })
       );
     } else {
@@ -137,33 +113,28 @@ function* setMinimumTotalTimeAction({
 }
 
 function* setCostHourlyStartAction({
-  data: {
-    moveId,
-    moveCostId,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue,
-    timeStart,
-    timeStop,
-    timeDiff
-  }
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  newTotalCost,
+  hstTax,
+  pstTax,
+  newBalanceDue,
+  timeStart,
+  subStage,
+  timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -172,47 +143,35 @@ function* setCostHourlyStartAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: moveCost
+        value: newMoveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: discount1Cost
+        value: newDiscount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: discount2Cost
+        value: newDiscount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: discount3Cost
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-        value: totalCostCalculateThreePercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-        value: totalCostCalculateFiveSeniorsPercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-        value: totalCostCalculateTenMidMonthPercent
+        value: newDiscount3Cost
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: fuelCost
+        value: newFuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: insuranceCost
+        value: newInsuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
-        value: balanceDue
+        value: newBalanceDue
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCost
+        value: newTotalCost
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -230,34 +189,27 @@ function* setCostHourlyStartAction({
 
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_start_data_success({
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostCalculateThreePercent,
-          totalCostCalculateFiveSeniorsPercent,
-          totalCostCalculateTenMidMonthPercent,
-          totalCost,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          newTotalCost,
+          newBalanceDue,
+          timeStart,
+          response: response.data,
+          subStage,
           hstTax,
           pstTax,
-          balanceDue,
-          timeStart,
-          timeStop,
-          timeDiff,
-          response: response.data
+          timeDiff
         })
       );
     } else {
@@ -270,32 +222,27 @@ function* setCostHourlyStartAction({
 }
 
 function* setCostHourlyStopAction({
-  data: {
-    moveId,
-    moveCostId,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue,
-    timeStop,
-    timeDiff
-  }
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  timeStop,
+  timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -304,43 +251,27 @@ function* setCostHourlyStopAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: moveCost
+        value: newMoveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: discount1Cost
+        value: newDiscount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: discount2Cost
+        value: newDiscount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: discount3Cost
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-        value: totalCostCalculateThreePercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-        value: totalCostCalculateFiveSeniorsPercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-        value: totalCostCalculateTenMidMonthPercent
-      },
-      {
-        fieldId: `move_record[balance_due]`,
-        value: balanceDue
+        value: newDiscount3Cost
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: fuelCost
+        value: newFuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: insuranceCost
+        value: newInsuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -348,7 +279,7 @@ function* setCostHourlyStopAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCost
+        value: totalCostWithTaxes
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -366,36 +297,27 @@ function* setCostHourlyStopAction({
 
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_stop_data_success({
-          moveId,
-          moveCostId,
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostCalculateThreePercent,
-          totalCostCalculateFiveSeniorsPercent,
-          totalCostCalculateTenMidMonthPercent,
-          totalCost,
-          hstTax,
-          pstTax,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          totalCostWithTaxes,
           balanceDue,
           timeStop,
-          timeDiff,
           response: response.data,
-          subStage: "Stop" // Keep substage on stop
+          subStage: "Stop", // Keep substage on stop
+          hstTax,
+          pstTax,
+          timeDiff
         })
       );
     } else {
@@ -408,32 +330,26 @@ function* setCostHourlyStopAction({
 }
 
 function* setCostHourlyBreakAction({
-  data: {
-    moveId,
-    moveCostId,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue,
-    timeBreak,
-    timeDiff
-  }
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  timeBreak,
+  timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -442,39 +358,27 @@ function* setCostHourlyBreakAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: moveCost
+        value: newMoveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: discount1Cost
+        value: newDiscount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: discount2Cost
+        value: newDiscount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: discount3Cost
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-        value: totalCostCalculateThreePercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-        value: totalCostCalculateFiveSeniorsPercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-        value: totalCostCalculateTenMidMonthPercent
+        value: newDiscount3Cost
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: fuelCost
+        value: newFuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: insuranceCost
+        value: newInsuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -482,7 +386,7 @@ function* setCostHourlyBreakAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCost
+        value: totalCostWithTaxes
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -500,34 +404,27 @@ function* setCostHourlyBreakAction({
 
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_break_data_success({
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostCalculateThreePercent,
-          totalCostCalculateFiveSeniorsPercent,
-          totalCostCalculateTenMidMonthPercent,
-          totalCost,
-          hstTax,
-          pstTax,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          totalCostWithTaxes,
           balanceDue,
           timeBreak,
+
+          hstTax,
+          pstTax,
           timeDiff,
           // TODO: see
-          response: response.data
+          data: response.data
         })
       );
     } else {
@@ -540,32 +437,27 @@ function* setCostHourlyBreakAction({
 }
 
 function* setCostHourlyTravelAction({
-  data: {
-    moveId,
-    moveCostId,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue,
-    timeTravel,
-    timeDiff
-  }
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  timeTravel,
+  timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -574,39 +466,27 @@ function* setCostHourlyTravelAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: moveCost
+        value: newMoveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: discount1Cost
+        value: newDiscount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: discount2Cost
+        value: newDiscount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: discount3Cost
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-        value: totalCostCalculateThreePercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-        value: totalCostCalculateFiveSeniorsPercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-        value: totalCostCalculateTenMidMonthPercent
+        value: newDiscount3Cost
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: fuelCost
+        value: newFuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: insuranceCost
+        value: newInsuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -614,7 +494,7 @@ function* setCostHourlyTravelAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCost
+        value: totalCostWithTaxes
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -632,33 +512,26 @@ function* setCostHourlyTravelAction({
 
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_cost_hourly_travel_data_success({
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostCalculateThreePercent,
-          totalCostCalculateFiveSeniorsPercent,
-          totalCostCalculateTenMidMonthPercent,
-          totalCost,
-          hstTax,
-          pstTax,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          totalCostWithTaxes,
           balanceDue,
           timeTravel,
-          timeDiff,
-          response: response.data
+          response: response.data,
+          hstTax,
+          pstTax,
+          timeDiff
         })
       );
     } else {
@@ -671,61 +544,47 @@ function* setCostHourlyTravelAction({
 }
 
 function* updateMoveHourlyRate({
-  data: {
-    moveId,
-    fieldsToUpdate,
-    hourlyRate,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue,
-    timeBreak,
-    timeDiffFormatted
-  }
+  moveId,
+  fieldsToUpdate,
+  value,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  newStairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  timeDiffFormatted
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_move_hourly_rate_success({
-          hourlyRate,
+          value,
           moveCost,
           discount1Cost,
           discount2Cost,
           discount3Cost,
           fuelCost,
           insuranceCost,
-          stairChargeCost,
-          totalCostCalculateThreePercent,
-          totalCostCalculateFiveSeniorsPercent,
-          totalCostCalculateTenMidMonthPercent,
-          totalCost,
+          stairChargeCost: newStairChargeCost,
+          totalCostWithTaxes,
           hstTax,
           pstTax,
           balanceDue,
-          timeBreak,
           timeDiffFormatted
         })
       );
@@ -739,32 +598,27 @@ function* updateMoveHourlyRate({
 }
 
 function* setEstimatedWorkTimeAction({
-  data: {
-    moveId,
-    moveCostId,
-    moveCost,
-    discount1Cost,
-    discount2Cost,
-    discount3Cost,
-    fuelCost,
-    insuranceCost,
-    stairChargeCost,
-    totalCostCalculateThreePercent,
-    totalCostCalculateFiveSeniorsPercent,
-    totalCostCalculateTenMidMonthPercent,
-    totalCost,
-    hstTax,
-    pstTax,
-    balanceDue,
-    estimatedWorkTime,
-    timeDiff
-  }
+  moveId,
+  moveCostId,
+  newMoveCost,
+  newDiscount1Cost,
+  newDiscount2Cost,
+  newDiscount3Cost,
+  newFuelCost,
+  newInsuranceCost,
+  newStairChargeCost,
+  totalCostWithTaxes,
+  hstTax,
+  pstTax,
+  balanceDue,
+  estimatedWorkTime,
+  timeDiff
 }) {
   yield put(moveDetailsAction.move_details_update_data());
 
   try {
-    const token = yield call(AsyncStorage.getItem, "access_token");
-    const company = yield call(AsyncStorage.getItem, "company");
+    const token = yield put(AsyncStorage.getItem, "access_token");
+    const company = yield put(AsyncStorage.getItem, "company");
 
     const fieldsToUpdate = [
       {
@@ -773,39 +627,27 @@ function* setEstimatedWorkTimeAction({
       },
       {
         fieldId: `cost_hourly[${moveCostId}][move_cost]`,
-        value: moveCost
+        value: newMoveCost
       },
       {
         fieldId: `discount[${moveCostId}][discount]`,
-        value: discount1Cost
+        value: newDiscount1Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount2]`,
-        value: discount2Cost
+        value: newDiscount2Cost
       },
       {
         fieldId: `discount[${moveCostId}][discount3]`,
-        value: discount3Cost
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
-        value: totalCostCalculateThreePercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
-        value: totalCostCalculateFiveSeniorsPercent
-      },
-      {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
-        value: totalCostCalculateTenMidMonthPercent
+        value: newDiscount3Cost
       },
       {
         fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
-        value: fuelCost
+        value: newFuelCost
       },
       {
         fieldId: `insurance[${moveCostId}][insurance_cost]`,
-        value: insuranceCost
+        value: newInsuranceCost
       },
       {
         fieldId: `move_record[balance_due]`,
@@ -813,7 +655,7 @@ function* setEstimatedWorkTimeAction({
       },
       {
         fieldId: `move_record[total_cost]`,
-        value: totalCost
+        value: totalCostWithTaxes
       },
       {
         fieldId: `move_record[gst_hst]`,
@@ -831,33 +673,26 @@ function* setEstimatedWorkTimeAction({
 
     const response = yield call(
       updateMoveDetails,
-      token,
-      company,
-      moveId,
-      fieldsToUpdate,
-      []
+      (token, company, moveId, fieldsToUpdate, [])
     );
 
     if (response.status === "ok") {
       yield put(
         moveDetailsAction.set_estimation_time_data_success({
-          moveCost,
-          discount1Cost,
-          discount2Cost,
-          discount3Cost,
-          fuelCost,
-          insuranceCost,
-          stairChargeCost,
-          totalCostCalculateThreePercent,
-          totalCostCalculateFiveSeniorsPercent,
-          totalCostCalculateTenMidMonthPercent,
-          totalCost,
-          hstTax,
-          pstTax,
+          newMoveCost,
+          newDiscount1Cost,
+          newDiscount2Cost,
+          newDiscount3Cost,
+          newFuelCost,
+          newInsuranceCost,
+          newStairChargeCost,
+          totalCostWithTaxes,
           balanceDue,
           estimatedWorkTime,
-          timeDiff,
-          response: response.data
+          response: response.data,
+          hstTax,
+          pstTax,
+          timeDiff
         })
       );
     } else {

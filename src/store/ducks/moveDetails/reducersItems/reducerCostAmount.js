@@ -5,7 +5,7 @@ const set_payment_amount_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
       payment,
-      balanceDue,
+      newBalanceDue,
       receiverSelected,
       paymentTypeSelected
     } = action.data;
@@ -14,7 +14,7 @@ const set_payment_amount_data_success = (state = INITIAL_STATE, action) =>
       ...draft.data,
       move: {
         ...draft.data.move,
-        balance_due: balanceDue
+        balance_due: newBalanceDue
       },
       money: {
         ...draft.data.money,
@@ -33,9 +33,9 @@ const set_payment_amount_data_success = (state = INITIAL_STATE, action) =>
 const set_packing_amount_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      packingCost,
+      newPackingCost,
       totalCostWithTaxes,
-      balanceDue,
+      newBalanceDue,
       pstTax,
       hstTax
     } = action.data;
@@ -46,13 +46,13 @@ const set_packing_amount_data_success = (state = INITIAL_STATE, action) =>
         ...draft.data.money,
         packing_supplies: {
           ...draft.data.money.packing_supplies,
-          total_packing: packingCost
+          total_packing: newPackingCost
         }
       },
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: balanceDue,
+        balance_due: newBalanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -64,9 +64,9 @@ const set_packing_amount_data_success = (state = INITIAL_STATE, action) =>
 const set_others_cost_amount_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      otherCost,
+      newOtherCost,
       totalCostWithTaxes,
-      balanceDue,
+      newBalanceDue,
       pstTax,
       hstTax
     } = action.data;
@@ -77,13 +77,13 @@ const set_others_cost_amount_data_success = (state = INITIAL_STATE, action) =>
         ...draft.data.money,
         other_cost: {
           ...draft.data.money.other_cost,
-          other_cost: otherCost
+          other_cost: newOtherCost
         }
       },
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: balanceDue,
+        balance_due: newBalanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -98,9 +98,9 @@ const set_surcharge_cost_amount_data_success = (
 ) =>
   produce(state, draft => {
     const {
-      surchargeCost,
+      newSurchargeCost,
       totalCostWithTaxes,
-      balanceDue,
+      newBalanceDue,
       pstTax,
       hstTax
     } = action.data;
@@ -111,13 +111,13 @@ const set_surcharge_cost_amount_data_success = (
         ...draft.data.money,
         surcharge: {
           ...draft.data.money.surcharge,
-          surcharge: surchargeCost
+          surcharge: newSurchargeCost
         }
       },
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: balanceDue,
+        balance_due: newBalanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -131,7 +131,7 @@ const set_ferry_amount_success = (state = INITIAL_STATE, action) =>
     const {
       ferryAmount,
       totalCostWithTaxes,
-      balanceDue,
+      newBalanceDue,
       pstTax,
       hstTax
     } = action.data;
@@ -149,7 +149,7 @@ const set_ferry_amount_success = (state = INITIAL_STATE, action) =>
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: balanceDue,
+        balance_due: newBalanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -161,27 +161,26 @@ const set_ferry_amount_success = (state = INITIAL_STATE, action) =>
 const set_tip_amount_data_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
     const {
-      tipAmount,
+      newTipAmount,
       totalCostWithTaxes,
-      balanceDue,
+      newBalanceDue,
       pstTax,
       hstTax
     } = action.data;
-
     draft.data = {
       ...draft.data,
       money: {
         ...draft.data.money,
         tip: {
           ...draft.data.money.tip,
-          tip_cost: tipAmount,
-          amount: tipAmount
+          tip_cost: newTipAmount,
+          amount: newTipAmount
         }
       },
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: balanceDue,
+        balance_due: newBalanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -195,7 +194,7 @@ const set_settlement_amount_data_success = (state = INITIAL_STATE, action) =>
     const {
       settlementAmount,
       totalCostWithTaxes,
-      balanceDue,
+      newBalanceDue,
       pstTax,
       hstTax
     } = action.data;
@@ -212,7 +211,7 @@ const set_settlement_amount_data_success = (state = INITIAL_STATE, action) =>
       move: {
         ...draft.data.move,
         total_cost: totalCostWithTaxes,
-        balance_due: balanceDue,
+        balance_due: newBalanceDue,
         gst_hst: hstTax,
         pst: pstTax
       }
@@ -223,7 +222,20 @@ const set_settlement_amount_data_success = (state = INITIAL_STATE, action) =>
 
 const set_deposit_amount_success = (state = INITIAL_STATE, action) =>
   produce(state, draft => {
-    const { depositAmount, balanceDue } = action.data;
+    const {
+      depositAmount,
+      // newMoveCost,
+      // newDiscount1Cost,
+      // newDiscount2Cost,
+      // newDiscount3Cost,
+      // newFuelCost,
+      // newInsuranceCost,
+      // newStairChargeCost,
+      // newTotalCost,
+      // hstTax,
+      // pstTax,
+      balanceDue
+    } = action.data;
 
     draft.data = {
       ...draft.data,
@@ -236,7 +248,6 @@ const set_deposit_amount_success = (state = INITIAL_STATE, action) =>
         desposit: depositAmount
       }
     };
-
     draft.updating = false;
   });
 

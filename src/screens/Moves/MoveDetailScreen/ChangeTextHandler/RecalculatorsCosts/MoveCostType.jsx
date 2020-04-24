@@ -2,6 +2,17 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function MoveCostType(value, data, updateMoveCostType) {
+  // let newTotalCost;
+  // let totalCostWithTaxes;
+  // let newBalanceDue;
+  // let timeStart;
+  // let timeStop;
+  // let timeBreak;
+  // let timeDiff;
+  // let timeDiffDecimal;
+  // let timeDiffFormatted;
+  // let allCost;
+
   /** Move Cost */
 
   const timeStart = data.money.start_time;
@@ -134,11 +145,11 @@ function MoveCostType(value, data, updateMoveCostType) {
     {
       fieldId: `move_record[gst_hst]`,
       value: allCost.hstTax
-    },
-    {
-      fieldId: `move_record[pst]`,
-      value: allCost.pstTax
     }
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: allCost.pstTax
+    // }
   ];
 
   updateMoveCostType(
@@ -157,7 +168,7 @@ function MoveCostType(value, data, updateMoveCostType) {
     allCost.newTotalCostCalculateTenMidMonthPercent,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue,
     timeBreak,
     timeDiffFormatted

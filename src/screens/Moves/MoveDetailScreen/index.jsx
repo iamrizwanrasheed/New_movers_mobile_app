@@ -10,7 +10,8 @@ import {
   // ScrollView,
   KeyboardAvoidingView,
   AsyncStorage,
-  RefreshControl
+  RefreshControl,
+  StatusBar
   // TouchableOpacity
 } from "react-native";
 
@@ -309,6 +310,8 @@ function MoveDetailScreen(props) {
 
   return (
     <Root>
+      <StatusBar barStyle="default" />
+
       <KeyboardAvoidingView
         behavior="padding"
         style={styles.container}
@@ -460,7 +463,7 @@ function MoveDetailScreen(props) {
               <ExpandableCard
                 title="Money"
                 icon="dollar"
-                info={`Balance Due: $ ${round(
+                info={`Balance Due: $${round(
                   parseFloat(stateData.move.balance_due || 0),
                   2
                 )}`}

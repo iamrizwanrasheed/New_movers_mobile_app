@@ -1,9 +1,5 @@
-/* eslint-disable no-unused-vars */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-unneeded-ternary */
 import React from "react";
 import { Text } from "native-base";
-
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import { createAppContainer } from "react-navigation";
@@ -17,88 +13,81 @@ import {
 
 import { getFormattedDate } from "../utils/helperFunction";
 
-import ProfileContainer from "../containers/Profile";
 import MovesContainer from "../containers/Moves/MovesContainerSaga";
 import PastMovesContainer from "../containers/Moves/PastMovesContainerSaga";
-import MoveDetailContainer from "../containers/Moves/MoveDetailsContainerSaga";
-import StatementContainer from "../containers/Statement/StatementForSaga";
+import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
+import StatementContainer from "../containers/Statement/StatementContainer";
 import ChatContainer from "../containers/Moves/ChatContainer";
 // import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
-import ScheduleContainer from "../containers/Moves/ScheduleForSaga";
+import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
 
 /**
  * auth import
  */
+// import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
+// import LoginContainer from "../containers/Auth/LoginContainer";
 import LoginCompanyContainer from "../screens/Auth/LoginCompanyScreen/forSaga";
+
 import LoginContainer from "../screens/Auth/LoginScreen/forSaga";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
 import {
-  ProfileHeaderTitle
-  // ProfileHeaderLeft
-} from "./HeaderNavigations/Profile";
-
-import {
-  MovesHeaderTitle
-  // MovesHeaderLeft,
-  // MovesHeaderRight
+  MovesHeaderTitle,
+  MovesHeaderLeft,
+  MovesHeaderRight
 } from "./HeaderNavigations/Moves";
 
 import {
-  ScheduleHeaderTitle
-  // ScheduleHeaderLeft,
-  // ScheduleHeaderRight
+  ScheduleHeaderTitle,
+  ScheduleHeaderLeft,
+  ScheduleHeaderRight
 } from "./HeaderNavigations/Schedule";
 
 import {
-  StatementHeaderTitle
-  // StatementHeaderLeft,
-  // HeaderStatementHeaderRight
+  StatementHeaderTitle,
+  StatementHeaderLeft,
+  HeaderStatementHeaderRight
 } from "./HeaderNavigations/Statement";
 
 const UpcomingMovesStack = createStackNavigator(
   {
     UpcomingMoves: { screen: MovesContainer }
+    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "UpcomingMoves"
+    // headerMode: "screen"
   }
 );
 
 const PastMovesStack = createStackNavigator(
   {
-    PastMoves: {
-      screen: PastMovesContainer
-    }
+    PastMoves: { screen: PastMovesContainer }
+    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "PastMoves"
+    // defaultNavigationOptions: ({ navigation }) => ({
+    //   headerShown: navigation.state.params ? false : true
+    // })
   }
 );
 
-const MovesStack = createMaterialTopTabNavigator(
+let MovesStack = createMaterialTopTabNavigator(
   {
     Moves: { screen: UpcomingMovesStack },
-    "Past Moves": {
+    PastMoves: {
       screen: PastMovesStack
     }
   },
   {
     tabBarOptions: {
-      indicatorStyle: {
-        backgroundColor: "#4285f4"
-      },
-      activeTintColor: "#4285f4",
-      inactiveTintColor: "#aaa",
       labelStyle: {
-        fontSize: 12,
-        fontWeight: "bold"
+        fontSize: 12
       },
       style: {
-        backgroundColor: "#eee",
-        borderBottomColor: "#ccc",
-        borderBottomWidth: 1
+        backgroundColor: "#4285f4"
       }
     }
   }
@@ -107,6 +96,7 @@ const MovesStack = createMaterialTopTabNavigator(
 const ScheduleStack = createStackNavigator(
   {
     Schedule: { screen: ScheduleContainer }
+    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
     initialRouteName: "Schedule"
@@ -116,6 +106,7 @@ const ScheduleStack = createStackNavigator(
 const StatementStack = createStackNavigator(
   {
     Statement: { screen: StatementContainer },
+    // MoveDetail: { screen: MoveDetailContainer },
     Chat: { screen: ChatContainer }
   },
   {
@@ -123,37 +114,12 @@ const StatementStack = createStackNavigator(
   }
 );
 
-const ProfileStack = createStackNavigator(
-  {
-    Profile: { screen: ProfileContainer }
-  },
-  {
-    initialRouteName: "Profile"
-  }
-);
-
 const TabNavigator = createBottomTabNavigator(
   {
-    Statement: {
-      screen: StatementStack,
-      navigationOptions: {
-        tabBarIcon: ({ tintColor }) => {
-          const iconName = `file-invoice-dollar`;
-          return (
-            <FontAwesome5
-              name={iconName}
-              size={20}
-              color={tintColor}
-              style={{ top: 1 }}
-            />
-          );
-        }
-      }
-    },
     Moves: {
       screen: MovesStack, // UpcomingMovesStack,
       navigationOptions: {
-        tabBarIcon: ({ tintColor }) => {
+        tabBarIcon: ({ focused, tintColor }) => {
           const iconName = `truck`;
           return (
             <FontAwesome
@@ -169,7 +135,7 @@ const TabNavigator = createBottomTabNavigator(
     Schedule: {
       screen: ScheduleStack,
       navigationOptions: {
-        tabBarIcon: ({ tintColor }) => {
+        tabBarIcon: ({ focused, tintColor }) => {
           const iconName = `calendar`;
           return (
             <FontAwesome
@@ -182,13 +148,13 @@ const TabNavigator = createBottomTabNavigator(
         }
       }
     },
-    Profile: {
-      screen: ProfileStack,
+    Statement: {
+      screen: StatementStack,
       navigationOptions: {
-        tabBarIcon: ({ tintColor }) => {
-          const iconName = `user`;
+        tabBarIcon: ({ focused, tintColor }) => {
+          const iconName = `file-invoice-dollar`;
           return (
-            <FontAwesome
+            <FontAwesome5
               name={iconName}
               size={20}
               color={tintColor}
@@ -198,9 +164,9 @@ const TabNavigator = createBottomTabNavigator(
         }
       }
     }
+    // MoveDetail: { screen: MoveDetailContainer }
   },
   {
-    initialRouteName: "Moves",
     headerVisible: false,
     tabBarOptions: {
       activeTintColor: "#4285f4",
@@ -208,6 +174,8 @@ const TabNavigator = createBottomTabNavigator(
       labelStyle: {
         fontSize: 12,
         bottom: 7
+        // fontFamily: 'open-sans',
+        // fontWeight:
       },
       style: {
         backgroundColor: "#ffffff",
@@ -215,6 +183,16 @@ const TabNavigator = createBottomTabNavigator(
         borderTopColor: "#ccc"
       }
     }
+
+    // tabBarComponent: props => {
+    //   return (
+    //     <BottomTabBar
+    //       {...props} // Required
+    //       display={["Moves", "Schedule", "Statement"]} // Required
+    //       background="black" // Optional
+    //     />
+    //   );
+    // }
   }
 );
 
@@ -244,13 +222,13 @@ const AppNavigator = createStackNavigator(
      */
 
     defaultNavigationOptions: ({ navigation }) => ({
-      headerShown: true,
-      // navigation.getParam("clientName") && navigation.getParam("moveTime")
-      //   ? true
-      //   : navigation.state.routes[0].routes[0].index === 1 ||
-      //     navigation.state.routes[0].routes[1].index === 1
-      //   ? false
-      //   : true,
+      headerShown:
+        navigation.getParam("clientName") && navigation.getParam("moveTime")
+          ? true
+          : navigation.state.routes[0].routes[0].index === 1 ||
+            navigation.state.routes[0].routes[1].index === 1
+          ? false
+          : true,
       headerTitle: () => {
         if (
           navigation.getParam("clientName") &&
@@ -266,57 +244,48 @@ const AppNavigator = createStackNavigator(
         }
 
         if (navigation.state.index === 0) {
-          return <StatementHeaderTitle navigation={navigation} />;
-        }
-
-        if (navigation.state.index === 1) {
           return <MovesHeaderTitle navigation={navigation} />;
         }
 
-        if (navigation.state.index === 2) {
+        if (navigation.state.index === 1) {
           return <ScheduleHeaderTitle navigation={navigation} />;
         }
 
-        if (navigation.state.index === 3) {
-          return <ProfileHeaderTitle navigation={navigation} />;
+        if (navigation.state.index === 2) {
+          return <StatementHeaderTitle navigation={navigation} />;
+        }
+
+        return <Text />;
+      },
+      headerLeft: () => {
+        if (navigation.state.index === 0) {
+          return <MovesHeaderLeft navigation={navigation} />;
+        }
+
+        if (navigation.state.index === 1) {
+          return <ScheduleHeaderLeft navigation={navigation} />;
+        }
+
+        if (navigation.state.index === 2) {
+          return <StatementHeaderLeft navigation={navigation} />;
+        }
+
+        return <Text />;
+      },
+      headerRight: () => {
+        if (navigation.state.index === 0) {
+          return <MovesHeaderRight navigation={navigation} />;
+        }
+        if (navigation.state.index === 1) {
+          return <ScheduleHeaderRight navigation={navigation} />;
+        }
+
+        if (navigation.state.index === 2) {
+          return <HeaderStatementHeaderRight navigation={navigation} />;
         }
 
         return <Text />;
       }
-      //     headerLeft: () => {
-      //       if (navigation.state.index === 0) {
-      //         return <StatementHeaderLeft navigation={navigation} />;
-      //       }
-
-      //       if (navigation.state.index === 1) {
-      //         return <MovesHeaderLeft navigation={navigation} />;
-      //       }
-
-      //       if (navigation.state.index === 2) {
-      //         return <ScheduleHeaderLeft navigation={navigation} />;
-      //       }
-
-      //       if (navigation.state.index === 3) {
-      //         return <ProfileHeaderLeft navigation={navigation} />;
-      //       }
-
-      //       return <Text />;
-      //     },
-      //     headerRight: () => {
-      //       if (navigation.state.index === 0) {
-      //         return <HeaderStatementHeaderRight navigation={navigation} />;
-      //       }
-
-      //       if (navigation.state.index === 1) {
-      //         return <MovesHeaderRight navigation={navigation} />;
-      //       }
-
-      //       if (navigation.state.index === 2) {
-      //         return <ScheduleHeaderRight navigation={navigation} />;
-      //       }
-
-      //       return <Text />;
-      //     }
     })
   }
 );

@@ -96,7 +96,7 @@ function Break(data, date, setCostHourlyBreakAction) {
     allCost.newTotalCostCalculateTenMidMonthPercent,
     allCost.newTotalCost,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     allCost.newBalanceDue,
     timeBreak,
     timeDiffFormatted

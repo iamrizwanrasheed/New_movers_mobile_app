@@ -5,6 +5,8 @@ function PackingAmount(value, data, updatePackingAmount) {
     (data && data.money && data.money.tip && data.money.tip.amount) || 0;
 
   let newTotalCost;
+  // let totalCostWithTaxes;
+  // let newBalanceDue;
 
   let valueIn = value.replace("$", "");
   valueIn = valueIn.replace("%", "");
@@ -26,12 +28,14 @@ function PackingAmount(value, data, updatePackingAmount) {
     stopLocationListLength > 0
       ? data.where.location_to[stopLocationListLength - 1].province
       : "";
-  const { taxCost, pstTax, hstTax } = calculateTaxes(
-    data.move.pst_checked,
+
+  // pstTax,
+  const { taxCost, hstTax } = calculateTaxes(
+    // data.move.pst_checked,
     data.move.gst_hst_checked,
     data.province_taxes,
     lastStopLocationProvince,
-    parseFloat(valueIn || 0),
+    // parseFloat(valueIn || 0),
     newTotalCost - totalTip
   );
 
@@ -72,10 +76,10 @@ function PackingAmount(value, data, updatePackingAmount) {
       fieldId: `move_record[balance_due]`,
       value: parseFloat(newBalanceDue || 0)
     },
-    {
-      fieldId: `move_record[pst]`,
-      value: parseFloat(pstTax || 0)
-    },
+    // {
+    //   fieldId: `move_record[pst]`,
+    //   value: parseFloat(pstTax || 0)
+    // },
     {
       fieldId: `move_record[gst_hst]`,
       value: parseFloat(hstTax || 0)
@@ -89,7 +93,7 @@ function PackingAmount(value, data, updatePackingAmount) {
     parseFloat(valueIn || 0),
     parseFloat(totalCostWithTaxes || 0),
     parseFloat(newBalanceDue || 0),
-    parseFloat(pstTax || 0),
+    // parseFloat(pstTax || 0),
     parseFloat(hstTax || 0)
   );
 }

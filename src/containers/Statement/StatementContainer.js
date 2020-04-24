@@ -1,7 +1,7 @@
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { statementAction } from "../../actions/Statement/statementAction";
-import StatementScreen from "../../screens/Statement/StatementScreen";
+import StatementScreen from "../../screens/Statement";
 
 const mapStateToProps = state => ({ statement: state.statement });
 const mapDispatchToProps = dispatch => ({

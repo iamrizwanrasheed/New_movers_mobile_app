@@ -1,6 +1,11 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-import { Image, AsyncStorage, KeyboardAvoidingView } from "react-native";
+import {
+  Image,
+  AsyncStorage,
+  KeyboardAvoidingView,
+  StatusBar
+} from "react-native";
 import { useSelector } from "react-redux";
 
 import { Content, Form, Item, Input, Button, Text } from "native-base";
@@ -41,7 +46,8 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
   }
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={styles.container}>
+    <KeyboardAvoidingView style={styles.container}>
+      <StatusBar barStyle="default" />
       <Content contentContainerStyle={styles.container}>
         <Image style={styles.image} source={LogoIcon} />
         <Form style={styles.form}>

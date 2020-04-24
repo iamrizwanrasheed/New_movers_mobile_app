@@ -6,10 +6,10 @@ import * as Font from "expo-font";
 // import { Font } from "expo";
 import { Ionicons } from "@expo/vector-icons";
 import "react-native-gesture-handler";
-import "./src/config/ReactotronConfig";
+// import "./src/config/ReactotronConfig";
 
-// import store from "./src/store/store";
-import store from "./src/store/store.saga";
+import store from "./src/store/store";
+// import store from "./src/store/store.saga";
 import AppNavigator from "./src/nav/AppNavigator";
 
 // const Ionicons = require("native-base/Fonts/Ionicons.ttf");

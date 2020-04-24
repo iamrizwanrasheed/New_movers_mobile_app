@@ -1,13 +1,23 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { AsyncStorage } from "react-native";
+import React, { useEffect, useState, useCallback } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  AsyncStorage,
+  ScrollView,
+  RefreshControl,
+  StatusBar
+} from "react-native";
+import { loginAction } from "../../actions/Auth/loginAction";
+
 import Profile from "../../screens/Profile";
 
 function ProfileContainer({ navigation }) {
   const { user } = useSelector(state => state);
   const [user_state, set_user_state] = useState({});
+  const [refreshing, setRefreshing] = useState(false);
+
+  const dispatch = useDispatch();
 
   /**
    * loads the localstorage user so that the data persists before a reload,
@@ -28,7 +38,47 @@ function ProfileContainer({ navigation }) {
     }
   }, [user]);
 
-  return <Profile navigation={navigation} user={user_state} />;
+  function wait(timeout) {
+    return new Promise(resolve => {
+      setTimeout(resolve, timeout);
+    });
+  }
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      const email = await AsyncStorage.getItem("current_email");
+      const password = await AsyncStorage.getItem("current_password");
+
+      let company = await AsyncStorage.getItem("company");
+      company = company.trim();
+
+      const credentials = {
+        email,
+        password
+      };
+
+      dispatch(loginAction(credentials, company, navigation.navigate, true));
+
+      await wait(2000);
+      setRefreshing(false);
+    } catch (err) {
+      // console.log(err);
+    }
+  }, [refreshing]);
+
+  function refreshControl() {
+    return <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />;
+  }
+
+  return (
+    <ScrollView refreshControl={refreshControl()}>
+      <StatusBar barStyle="default" />
+
+      <Profile navigation={navigation} user={user_state} />
+    </ScrollView>
+  );
 }
 
 ProfileContainer.navigationOptions = () => ({

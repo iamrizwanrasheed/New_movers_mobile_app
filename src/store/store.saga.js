@@ -4,7 +4,7 @@
 // this will not be used for now
 
 import { createStore, applyMiddleware, compose } from "redux";
-// import { createLogger } from "redux-logger";
+import { createLogger } from "redux-logger";
 import createSagaMiddleware from "redux-saga";
 
 // Imports: Redux Root Reducer
@@ -16,17 +16,15 @@ import rootSaga from "./ducks/rootSaga";
 const sagaMonitor = __DEV__ ? console.tron.createSagaMonitor() : null;
 
 // Middleware: Redux Saga
-const sagaMiddleware = __DEV__
-  ? createSagaMiddleware({ sagaMonitor })
-  : createSagaMiddleware();
+const sagaMiddleware = createSagaMiddleware({ sagaMonitor });
 
 // Redux: Store
 const enhacer = __DEV__
   ? compose(
       console.tron.createEnhancer(),
-      applyMiddleware(sagaMiddleware) // createLogger()
+      applyMiddleware(sagaMiddleware, createLogger())
     )
-  : applyMiddleware(sagaMiddleware);
+  : applyMiddleware(createLogger());
 
 const store = createStore(rootReducer, enhacer);
 

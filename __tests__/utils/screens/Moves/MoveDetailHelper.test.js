@@ -8,7 +8,9 @@ import {
   calculateFuelCost,
   getTotalHours,
   calculateTaxes,
-  recalculateAllCosts
+  calculateStairChargeCost,
+  getTotalHoursForShow
+  // recalculateAllCosts
 } from "../../../../src/utils/screens/Moves/MoveDetailHelper";
 
 describe("TOTAL HOURS", () => {
@@ -55,7 +57,7 @@ describe("TOTAL HOURS", () => {
   });
 
   test("Get total hours when TIMEDIFF (start, stop) is less than 0 and the TOTAL HOURS is greater than MINIMUM TOTAL TIME", () => {
-    var data = {
+    const data = {
       breakTime: "01:00",
       travelTime: "02:00",
       estimatedWorkTime: "05:00",
@@ -63,7 +65,7 @@ describe("TOTAL HOURS", () => {
       timeDiff: 0
     };
 
-    var expected = 6;
+    const expected = 6;
     expect(
       getTotalHours(
         data.breakTime,
@@ -76,7 +78,7 @@ describe("TOTAL HOURS", () => {
   });
 
   test("Get total hours when TIMEDIFF (start, stop) is less than 0 and the TOTAL HOURS is less than MINIMUM TOTAL TIME", () => {
-    var data = {
+    const data = {
       breakTime: "01:00",
       travelTime: "02:00",
       estimatedWorkTime: "05:00",
@@ -84,9 +86,93 @@ describe("TOTAL HOURS", () => {
       timeDiff: 0
     };
 
-    var expected = 10;
+    const expected = 10;
     expect(
       getTotalHours(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("show TOTAL TIME first option", () => {
+    const data = {
+      breakTime: "00:00",
+      travelTime: "04:03",
+      estimatedWorkTime: "01:00",
+      minimumTotalTime: "00:00",
+      timeDiff: "01:03"
+    };
+
+    const expected = "05:06";
+    expect(
+      getTotalHoursForShow(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("show TOTAL TIME second option", () => {
+    const data = {
+      breakTime: "00:00",
+      travelTime: "04:03",
+      estimatedWorkTime: "01:00",
+      minimumTotalTime: "00:00",
+      timeDiff: "01:01"
+    };
+
+    const expected = "05:04";
+    expect(
+      getTotalHoursForShow(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("show TOTAL TIME third option", () => {
+    const data = {
+      breakTime: "00:00",
+      travelTime: "04:03",
+      estimatedWorkTime: "01:00",
+      minimumTotalTime: "00:00",
+      timeDiff: "01:04"
+    };
+
+    const expected = "05:07";
+    expect(
+      getTotalHoursForShow(
+        data.breakTime,
+        data.travelTime,
+        data.estimatedWorkTime,
+        data.minimumTotalTime,
+        data.timeDiff
+      )
+    ).toBe(expected);
+  });
+
+  test("show TOTAL TIME fourth option", () => {
+    const data = {
+      breakTime: "01:10",
+      travelTime: "01:03",
+      estimatedWorkTime: "07:15",
+      minimumTotalTime: "00:07",
+      timeDiff: "01:20"
+    };
+
+    const expected = "01:13";
+    expect(
+      getTotalHoursForShow(
         data.breakTime,
         data.travelTime,
         data.estimatedWorkTime,
@@ -99,48 +185,65 @@ describe("TOTAL HOURS", () => {
 
 describe("MOVE COST CALCULATION", () => {
   test("Move Cost Type is Hourly", () => {
-    var data = {
+    const data = {
       moveCostType: "Hourly",
       hourlyRate: 119,
       totalHours: 10
     };
-    var expected = 1190;
+
+    const expected = 1190;
     expect(
       calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
     ).toBe(expected);
   });
 
   test("Move Cost Type is Flat", () => {
-    var data = {
+    const data = {
       moveCostType: "Flat",
       hourlyRate: 119,
       totalHours: 10
     };
-    var expected = 119;
+
+    const expected = 119;
+    expect(
+      calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
+    ).toBe(expected);
+  });
+
+  test("Move Cost Type is Hourly", () => {
+    const data = {
+      moveCostType: "Hourly",
+      hourlyRate: 119,
+      totalHours: 10
+    };
+
+    const expected = 1190;
     expect(
       calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
     ).toBe(expected);
   });
 
   test("Move Cost Type is Empty", () => {
-    var data = {
+    const data = {
       moveCostType: "",
       hourlyRate: 119,
       totalHours: 10
     };
-    var expected = 1190;
+
+    const expected = 1190;
     expect(
       calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
     ).toBe(expected);
   });
 
   test("Hourly Rate is 0", () => {
-    var data = {
+    const data = {
       moveCostType: "Hourly",
       hourlyRate: 0,
       totalHours: 10
     };
-    var expected = 0;
+
+    const expected = 0;
     expect(
       calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
     ).toBe(expected);
@@ -415,16 +518,16 @@ describe("TAXES CALCULATION", () => {
       totalCost: 500
     };
     const result = calculateTaxes(
-      data.pstChecked,
+      // data.pstChecked,
       data.gstHstChecked,
       data.taxes,
       data.whereProvince,
-      data.totalPacking,
+      // data.totalPacking,
       data.totalCost
     );
-    expect(result.taxCost).toBe(40);
+    expect(result.taxCost).toBe(25);
     expect(result.hstTax).toBe(25);
-    expect(result.pstTax).toBe(15);
+    // expect(result.pstTax).toBe(15);
   });
 
   test("pstNotChecked", () => {
@@ -448,16 +551,16 @@ describe("TAXES CALCULATION", () => {
       totalCost: 500
     };
     const result = calculateTaxes(
-      data.pstChecked,
+      // data.pstChecked,
       data.gstHstChecked,
       data.taxes,
       data.whereProvince,
-      data.totalPacking,
+      // data.totalPacking,
       data.totalCost
     );
     expect(result.taxCost).toBe(25);
     expect(result.hstTax).toBe(25);
-    expect(result.pstTax).toBe(0);
+    // expect(result.pstTax).toBe(0);
   });
 
   test("gstHstpstNotChecked", () => {
@@ -480,21 +583,21 @@ describe("TAXES CALCULATION", () => {
       totalPacking: 150,
       totalCost: 500
     };
-    var result = calculateTaxes(
-      data.pstChecked,
+    const result = calculateTaxes(
+      // data.pstChecked,
       data.gstHstChecked,
       data.taxes,
       data.whereProvince,
-      data.totalPacking,
+      // data.totalPacking,
       data.totalCost
     );
-    expect(result["taxCost"]).toBe(0);
-    expect(result["hstTax"]).toBe(0);
-    expect(result["pstTax"]).toBe(0);
+    expect(result.taxCost).toBe(0);
+    expect(result.hstTax).toBe(0);
+    // expect(result.pstTax).toBe(0);
   });
 
   test("no country match", () => {
-    var data = {
+    const data = {
       pstChecked: false,
       gstHstChecked: false,
       taxes: [
@@ -513,20 +616,56 @@ describe("TAXES CALCULATION", () => {
       totalPacking: 150,
       totalCost: 500
     };
-    var result = calculateTaxes(
-      data.pstChecked,
+    const result = calculateTaxes(
+      // data.pstChecked,
       data.gstHstChecked,
       data.taxes,
       data.whereProvince,
-      data.totalPacking,
+      // data.totalPacking,
       data.totalCost
     );
-    expect(result["taxCost"]).toBe(0);
-    expect(result["hstTax"]).toBe(0);
-    expect(result["pstTax"]).toBe(0);
+    expect(result.taxCost).toBe(0);
+    expect(result.hstTax).toBe(0);
+    // expect(result.pstTax).toBe(0);
   });
 });
 
 describe("TOTAL COST CALCULATION", () => {
   test("Empty test", () => {});
+});
+
+describe("STAIR CHANGE CALCULATION", () => {
+  test("Obtain the parameters of stair charge and calculate as estimated", () => {
+    const data = {
+      stairChargeAmount: 100,
+      stairChargeType: "Per Stair",
+      stairChargeStairs: 5
+    };
+
+    const result = calculateStairChargeCost(
+      data.stairChargeAmount,
+      data.stairChargeType,
+      data.stairChargeStairs
+    );
+
+    const expected = 500;
+    expect(result).toBe(expected);
+  });
+
+  test("simulate lack of type parameter", () => {
+    const data = {
+      stairChargeAmount: 100,
+      stairChargeType: null,
+      stairChargeStairs: 5
+    };
+
+    const result = calculateStairChargeCost(
+      data.stairChargeAmount,
+      data.stairChargeType,
+      data.stairChargeStairs
+    );
+
+    const expected = 0;
+    expect(result).toBe(expected);
+  });
 });
