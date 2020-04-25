@@ -66,22 +66,22 @@ const Events = ({
 
   const dispatch = useDispatch();
 
-  // function updateAvailableDates(dates, all_dates) {
-  //   let all_filtered_date = [];
+  function updateAvailableDates(dates, all_dates) {
+    let all_filtered_date = [];
 
-  //   dates.forEach(date => {
-  //     const filtered_date = all_dates.filter(
-  //       one_date =>
-  //         isSameDay(date, new Date(one_date.start_time)) && !one_date.available
-  //     );
-  //     all_filtered_date = [...all_filtered_date, ...filtered_date];
-  //   });
+    dates.forEach(date => {
+      const filtered_date = all_dates.filter(
+        one_date =>
+          isSameDay(date, new Date(one_date.start_time)) && !one_date.available
+      );
+      all_filtered_date = [...all_filtered_date, ...filtered_date];
+    });
 
-  //   return all_filtered_date;
+    return all_filtered_date;
 
-  //   // dispatch(updateAvailableMoverTime(all_filtered_date));
-  //   // set_array_occupation(all_filtered_date);
-  // }
+    // dispatch(updateAvailableMoverTime(all_filtered_date));
+    // set_array_occupation(all_filtered_date);
+  }
 
   function onEventPressLocal(event) {
     if (onEventPress) {
@@ -285,42 +285,42 @@ const Events = ({
     set_stop_occupation("05:00 PM");
   }
 
-  // async function updateItem(occupation, ocupationIndex) {
-  //   console.log(occupation, ocupationIndex);
-  // const occupation_state_array = [...array_occupation];
-  // console.log(ocupationIndex);
-  // dispatch(deleteAvailabilityMoverTime(ocupationIndex));
-  // set_array_occupation([
-  //   ...occupation_state_array.slice(0, ocupationIndex),
-  //   ...occupation_state_array.slice(ocupationIndex + 1)
-  // ]);
-  // const [day, month, year] = format(date, "dd MM yyyy").split(" ");
-  // let day_converted = parseInt(day);
-  // day_converted =
-  //   day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
-  // const format_date = `${year}-${month}-${day_converted}`;
-  // const date_for_save = {
-  //   ...occupation_state_array[ocupationIndex],
-  //   // start_time: `${format_date} 07:00`,
-  //   // end_time: `${format_date} 23:59`,
-  //   available: true
-  // };
-  // occupation_state_array[ocupationIndex] = date_for_save;
-  // try {
-  //   const { data } = await saveAvailableTime(date_for_save);
-  //   console.log(data);
-  //   if (data) {
-  //     set_array_occupation(occupation_state_array);
-  //   }
-  // } catch (err) {
-  //   // console.log(err);
-  // }
-  // for test working
-  // closeModal();
-  // }
+  async function updateItem(occupation, ocupationIndex) {
+    console.log(occupation, ocupationIndex);
+    // const occupation_state_array = [...array_occupation];
+    // console.log(ocupationIndex);
+    // dispatch(deleteAvailabilityMoverTime(ocupationIndex));
+    // set_array_occupation([
+    //   ...occupation_state_array.slice(0, ocupationIndex),
+    //   ...occupation_state_array.slice(ocupationIndex + 1)
+    // ]);
+    // const [day, month, year] = format(date, "dd MM yyyy").split(" ");
+    // let day_converted = parseInt(day);
+    // day_converted =
+    //   day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
+    // const format_date = `${year}-${month}-${day_converted}`;
+    // const date_for_save = {
+    //   ...occupation_state_array[ocupationIndex],
+    // start_time: `${format_date} 07:00`,
+    // end_time: `${format_date} 23:59`,
+    //   available: true
+    // };
+    // occupation_state_array[ocupationIndex] = date_for_save;
+    // try {
+    //   const { data } = await saveAvailableTime(date_for_save);
+    //   console.log(data);
+    //   if (data) {
+    //     set_array_occupation(occupation_state_array);
+    //   }
+    // } catch (err) {
+    //   // console.log(err);
+    // }
+    // for test working
+    // closeModal();
+  }
 
   const sortedEvents = sortEventByDates();
-  // const occupations = updateAvailableDates(columns, allDates);
+  const occupations = updateAvailableDates(columns, allDates);
 
   let totalEvents = getEventsByNumberOfDays(sortedEvents);
 
@@ -410,100 +410,100 @@ const Events = ({
                                 </TouchableOpacity>
                               );
                             }
-                          }) // delete this line when used availability
-                        : //   if (occupations && occupations.length > 0) {
-                          //     occupations.map(occupation => {
-                          //       const currentDate = new Date(
-                          //         columns[sectionIndex]
-                          //       );
 
-                          //       const [
-                          //         occupation_date,
-                          //         start_occupation_compare,
-                          //         stop_occupation_compare
-                          //       ] = convertHourAndDateForEvents(occupation);
+                            if (occupations && occupations.length > 0) {
+                              occupations.map(occupation => {
+                                const currentDate = new Date(
+                                  columns[sectionIndex]
+                                );
 
-                          //       if (
-                          //         hour >= start_occupation_compare &&
-                          //         stop_occupation_compare > hour &&
-                          //         currentDate.getDate() ===
-                          //           occupation_date.getDate() &&
-                          //         currentDate.getMonth() ===
-                          //           occupation_date.getMonth() &&
-                          //         !occupation.available
-                          //       ) {
-                          //         return (
-                          //           <Occupation
-                          //             occupation={occupation}
-                          //             showMoverTimeAvailable={
-                          //               showMoverTimeAvailable
-                          //             }
-                          //             start_occupation_compare={
-                          //               start_occupation_compare
-                          //             }
-                          //             stop_occupation_compare={
-                          //               stop_occupation_compare
-                          //             }
-                          //             showModalDate={showModalDate}
-                          //             columns={columns}
-                          //             sectionIndex={sectionIndex}
-                          //             hour={hour}
-                          //             indexTime={indexTime}
-                          //           />
-                          //         );
-                          //       }
+                                const [
+                                  occupation_date,
+                                  start_occupation_compare,
+                                  stop_occupation_compare
+                                ] = convertHourAndDateForEvents(occupation);
 
-                          //       return null;
-                          //     });
-                          //   }
+                                if (
+                                  hour >= start_occupation_compare &&
+                                  stop_occupation_compare > hour &&
+                                  currentDate.getDate() ===
+                                    occupation_date.getDate() &&
+                                  currentDate.getMonth() ===
+                                    occupation_date.getMonth() &&
+                                  !occupation.available
+                                ) {
+                                  return (
+                                    <Occupation
+                                      occupation={occupation}
+                                      showMoverTimeAvailable={
+                                        showMoverTimeAvailable
+                                      }
+                                      start_occupation_compare={
+                                        start_occupation_compare
+                                      }
+                                      stop_occupation_compare={
+                                        stop_occupation_compare
+                                      }
+                                      showModalDate={showModalDate}
+                                      columns={columns}
+                                      sectionIndex={sectionIndex}
+                                      hour={hour}
+                                      indexTime={indexTime}
+                                    />
+                                  );
+                                }
 
-                          //   return null;
-                          // })
-                          // : occupations && occupations.length > 0
-                          // ? occupations.map((occupation, ocupationIndex) => {
-                          //     const currentDate = new Date(columns[sectionIndex]);
+                                return null;
+                              });
+                            }
 
-                          //     const [
-                          //       occupation_date,
-                          //       start_occupation_compare,
-                          //       stop_occupation_compare
-                          //     ] = convertHourAndDateForEvents(occupation);
+                            return null;
+                          })
+                        : occupations && occupations.length > 0
+                        ? occupations.map((occupation, ocupationIndex) => {
+                            const currentDate = new Date(columns[sectionIndex]);
 
-                          //     if (
-                          //       hour >= start_occupation_compare &&
-                          //       stop_occupation_compare > hour &&
-                          //       currentDate.getDate() ===
-                          //         occupation_date.getDate() &&
-                          //       currentDate.getMonth() ===
-                          //         occupation_date.getMonth()
-                          //     ) {
-                          //       return (
-                          //         <Occupation
-                          //           key={`${Math.random()}`}
-                          //           occupation={occupation}
-                          //           showMoverTimeAvailable={
-                          //             showMoverTimeAvailable
-                          //           }
-                          //           start_occupation_compare={
-                          //             start_occupation_compare
-                          //           }
-                          //           stop_occupation_compare={
-                          //             stop_occupation_compare
-                          //           }
-                          //           showModalDate={showModalDate}
-                          //           columns={columns}
-                          //           sectionIndex={sectionIndex}
-                          //           hour={hour}
-                          //           indexTime={indexTime}
-                          //           updateItem={updateItem}
-                          //           ocupationIndex={ocupationIndex}
-                          //         />
-                          //       );
-                          //     }
+                            const [
+                              occupation_date,
+                              start_occupation_compare,
+                              stop_occupation_compare
+                            ] = convertHourAndDateForEvents(occupation);
 
-                          //     return null;
-                          //   })
-                          null}
+                            if (
+                              hour >= start_occupation_compare &&
+                              stop_occupation_compare > hour &&
+                              currentDate.getDate() ===
+                                occupation_date.getDate() &&
+                              currentDate.getMonth() ===
+                                occupation_date.getMonth()
+                            ) {
+                              return (
+                                <Occupation
+                                  key={`${Math.random()}`}
+                                  occupation={occupation}
+                                  showMoverTimeAvailable={
+                                    showMoverTimeAvailable
+                                  }
+                                  start_occupation_compare={
+                                    start_occupation_compare
+                                  }
+                                  stop_occupation_compare={
+                                    stop_occupation_compare
+                                  }
+                                  showModalDate={showModalDate}
+                                  columns={columns}
+                                  sectionIndex={sectionIndex}
+                                  hour={hour}
+                                  indexTime={indexTime}
+                                  updateItem={updateItem}
+                                  ocupationIndex={ocupationIndex}
+                                />
+                              );
+                            }
+
+                            return null;
+                          })
+                        : null}
                     </View>
                   </TouchableOpacity>
                 </View>
@@ -513,7 +513,7 @@ const Events = ({
         );
       })}
 
-      {/* {!show_modal && show_picker && type_selected === "FROM" ? (
+      {!show_modal && show_picker && type_selected === "FROM" ? (
         <ButtonTimePicker
           title="FROM"
           getDatePicker={getDatePicker}
@@ -544,7 +544,7 @@ const Events = ({
         stop_occupation={stop_occupation}
         closeModal={closeModal}
         saveAvailableTimeLocal={saveAvailableTimeLocal}
-      /> */}
+      />
     </View>
   );
 };

@@ -44,12 +44,14 @@ export const saveAvailableTime = async date_available => {
         body: JSON.stringify(date_available)
       });
 
+      console.log(response);
+
       const responseJson = await response.json();
 
       return responseJson;
     } catch (err) {
       // return invalid company if fails
-      // console.log(err);
+      console.log(err);
     }
   }
 
