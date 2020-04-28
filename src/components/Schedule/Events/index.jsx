@@ -12,7 +12,7 @@ import {
   Text
   // Platform,
 } from "react-native";
-import Toast from "react-native-simple-toast";
+// import Toast from "react-native-simple-toast";
 import moment from "moment";
 import { useSelector, useDispatch } from "react-redux";
 // import { FontAwesome5 } from "@expo/vector-icons";
@@ -210,50 +210,50 @@ const Events = ({
     set_show_modal(true);
   }
 
-  async function saveAvailableTimeLocal(hour_start, hour_stop) {
-    const [day, month, year] = format(select_date, "dd MM yyyy").split(" ");
-    let day_converted = parseInt(day);
-    day_converted =
-      day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
+  // async function saveAvailableTimeLocal(hour_start, hour_stop) {
+  //   const [day, month, year] = format(select_date, "dd MM yyyy").split(" ");
+  //   let day_converted = parseInt(day);
+  //   day_converted =
+  //     day_converted <= 9 ? `0${day_converted}` : `${day_converted}`;
 
-    const format_date = `${year}-${month}-${day_converted}`;
-    // const format_date = `${year}/${month}/${day_converted}`;
+  //   const format_date = `${year}-${month}-${day_converted}`;
+  //   // const format_date = `${year}/${month}/${day_converted}`;
 
-    // console.log("available", available_type === "AVAILABLE" || false);
+  //   // console.log("available", available_type === "AVAILABLE" || false);
 
-    const date_for_save = {
-      start_time: `${format_date} ${hour_start}`,
-      end_time: `${format_date} ${hour_stop}`,
-      available: false // default is false = unavailable
-    };
+  //   const date_for_save = {
+  //     start_time: `${format_date} ${hour_start}`,
+  //     end_time: `${format_date} ${hour_stop}`,
+  //     available: false // default is false = unavailable
+  //   };
 
-    try {
-      const response = await saveAvailableTime(date_for_save);
-      // console.log(response);
+  //   try {
+  //     const response = await saveAvailableTime(date_for_save);
+  //     // console.log(response);
 
-      if (response.data) {
-        dispatch(scheduleAvailableAction());
-      }
-    } catch (err) {
-      Toast.show("An error ocurred trying to save the data!");
-    }
+  //     if (response.data) {
+  //       dispatch(scheduleAvailableAction());
+  //     }
+  //   } catch (err) {
+  //     Toast.show("An error ocurred trying to save the data!");
+  //   }
 
-    // for test only
-    // const date_for_save = {
-    //   start_time: new Date(`${format_date} ${start_occupation}`),
-    //   end_time: new Date(`${format_date} ${stop_occupation}`),
-    //   available: available_type === "AVAILABLE" || false
-    // };
+  //   // for test only
+  //   // const date_for_save = {
+  //   //   start_time: new Date(`${format_date} ${start_occupation}`),
+  //   //   end_time: new Date(`${format_date} ${stop_occupation}`),
+  //   //   available: available_type === "AVAILABLE" || false
+  //   // };
 
-    // try {
-    //   occupation.push(date_for_save);
-    // } catch (err) {
-    //   // console.log(err);
-    // }
+  //   // try {
+  //   //   occupation.push(date_for_save);
+  //   // } catch (err) {
+  //   //   // console.log(err);
+  //   // }
 
-    // for test working
-    closeModal();
-  }
+  //   // for test working
+  //   closeModal();
+  // }
 
   function getDatePicker(type, date) {
     const hours = formatAMPM(date);
