@@ -25,7 +25,7 @@ const BackgroundModal = styled.TouchableOpacity`
 
 const ChildModal = styled.View`
   width: 70%;
-  height: 60%;
+  height: ${props => (props.screenHeight <= 650 ? "60%" : "51%")};
   padding: 25px;
   background-color: #fff;
   flex-direction: column;

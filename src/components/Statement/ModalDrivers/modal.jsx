@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, View, ScrollView } from "react-native";
+import { Modal, View, ScrollView, Dimensions } from "react-native";
 
 import ProfileItem from "./profileItem";
 import {
@@ -22,6 +22,8 @@ function ModalStatement({
   profiles,
   onClickProfile
 }) {
+  const screenHeight = Math.round(Dimensions.get("window").height);
+
   return (
     <Modal animationType="fade" transparent visible={modalState}>
       <ContentModal>
@@ -29,7 +31,7 @@ function ModalStatement({
           <View />
         </BackgroundModal>
 
-        <ChildModal>
+        <ChildModal screenHeight={screenHeight}>
           <ModalTitle>Staff Member</ModalTitle>
           <ScrollView style={{ maxHeight: "80%", width: "100%" }}>
             {profiles &&
