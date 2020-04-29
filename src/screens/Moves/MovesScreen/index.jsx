@@ -1,6 +1,6 @@
 /* eslint-disable react/destructuring-assignment */
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+// import { useDispatch } from "react-redux";
 import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import * as Font from "expo-font";
 import {
@@ -31,7 +31,7 @@ import {
   getFormattedDate,
   getCommaSeparatedValues
 } from "../../../utils/helperFunction";
-import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActions";
+// import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActions";
 
 import NoMoves from "./NoMoves";
 import styles from "./stylesNative";
@@ -43,7 +43,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   async function loadFont() {
     await Font.loadAsync({

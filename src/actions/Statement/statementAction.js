@@ -4,8 +4,16 @@ import {
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_ERROR,
-  FETCHING_DATA_FAILURE
+  FETCHING_DATA_FAILURE,
+  OPEN_DRIVERS
 } from "../../constants/ActionType";
+
+// actions
+export const openDriver = driverModalStatus => ({
+  type: OPEN_DRIVERS,
+  item: "STATEMENT",
+  driverModalStatus
+});
 
 export const getData = item => ({
   type: FETCHING_DATA,
@@ -29,6 +37,8 @@ export const getDataFailure = item => ({
   type: FETCHING_DATA_FAILURE,
   item
 });
+
+// thunks
 
 const getPreDate = () => {
   const d = new Date();
@@ -57,7 +67,7 @@ export const statementAction = () => async dispatch => {
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
-    const userId = await AsyncStorage.getItem("user_id");
+    const userId = await AsyncStorage.getItem("userId");
 
     const response = await getStatement(
       token,
