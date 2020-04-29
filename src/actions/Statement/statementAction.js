@@ -64,6 +64,7 @@ const getCurrentDate = () => {
 
 export const statementAction = () => async dispatch => {
   dispatch(getData("STATEMENT"));
+  dispatch(openDriver(true));
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");

@@ -76,14 +76,11 @@ const ModalDriver = ({
   }, [driverModalStatus]);
 
   function closeModalDriver() {
-    setModalState(false);
     dispatch(openDriver(!driverModalStatus));
+    setModalState(false);
   }
 
   function onClickProfile(profile) {
-    setModalState(false);
-    dispatch(openDriver(!driverModalStatus));
-
     console.log(profile);
     setDateFrom(getPreDate());
     setDateTo(getCurrentDate());
