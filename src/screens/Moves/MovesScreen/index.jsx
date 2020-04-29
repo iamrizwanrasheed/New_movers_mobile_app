@@ -1,6 +1,6 @@
 /* eslint-disable react/destructuring-assignment */
 import React, { useEffect, useState } from "react";
-// import { useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import * as Font from "expo-font";
 import {
@@ -17,7 +17,8 @@ import {
   TouchableOpacity,
   RefreshControl,
   Platform,
-  StatusBar
+  StatusBar,
+  AsyncStorage
 } from "react-native";
 
 // import differenceInHours from "date-fns/differenceInHours";
@@ -27,6 +28,7 @@ import {
 // import subMinutes from "date-fns/subMinutes";
 
 import { withNavigationFocus } from "react-navigation";
+import { changeProfileUserStatement } from "../../../actions/Statement/statementAction";
 import {
   getFormattedDate,
   getCommaSeparatedValues
@@ -43,7 +45,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
 
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
   async function loadFont() {
     await Font.loadAsync({
@@ -54,10 +56,23 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
     setFontLoaded(true);
   }
 
+  async function getUserStatementHeader() {
+    const profile = JSON.parse(await AsyncStorage.getItem("user"));
+    dispatch(
+      changeProfileUserStatement({
+        name: profile.name,
+        image: profile.avatar
+          ? `https://oomovers.bookamove.com/${profile.avatar.url}`
+          : ""
+      })
+    );
+  }
+
   useEffect(() => {
     loadFont();
     // Fetch moves from action, dispatching Actions
     fetchMyMoves(navigate);
+    getUserStatementHeader();
     // dispatch(scheduleAvailableAction());
   }, []);
 

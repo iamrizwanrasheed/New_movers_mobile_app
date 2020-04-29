@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
-import { openDriver } from "../../../actions/Statement/statementAction";
+import {
+  openUserStatement,
+  changeProfileUserStatement
+} from "../../../actions/Statement/statementAction";
 
 import ModalStatement from "./modal";
 
@@ -65,23 +68,24 @@ const ModalDriver = ({
   setStateLoading,
   onRefresh
 }) => {
-  const { driverModalStatus } = useSelector(state => state.statement);
+  const { userStatementModalStatus } = useSelector(state => state.statement);
 
-  const [modalState, setModalState] = useState(driverModalStatus);
+  const [modalState, setModalState] = useState(userStatementModalStatus);
 
   const dispatch = useDispatch();
 
   useEffect(() => {
-    setModalState(driverModalStatus);
-  }, [driverModalStatus]);
+    setModalState(userStatementModalStatus);
+  }, [userStatementModalStatus]);
 
   function closeModalDriver() {
-    dispatch(openDriver(!driverModalStatus));
+    dispatch(openUserStatement(!userStatementModalStatus));
     setModalState(false);
   }
 
   function onClickProfile(profile) {
-    console.log(profile);
+    // console.log(profile);
+    dispatch(changeProfileUserStatement(profile));
     setDateFrom(getPreDate());
     setDateTo(getCurrentDate());
     setStateData([]);

@@ -5,14 +5,21 @@ import {
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_ERROR,
   FETCHING_DATA_FAILURE,
-  OPEN_DRIVERS
+  OPEN_USERS_STATEMENT,
+  OPEN_STATEMENT_USER_SELECT
 } from "../../constants/ActionType";
 
 // actions
-export const openDriver = driverModalStatus => ({
-  type: OPEN_DRIVERS,
+export const openUserStatement = userStatementModalStatus => ({
+  type: OPEN_USERS_STATEMENT,
   item: "STATEMENT",
-  driverModalStatus
+  userStatementModalStatus
+});
+
+export const changeProfileUserStatement = profileInStatement => ({
+  type: OPEN_STATEMENT_USER_SELECT,
+  item: "STATEMENT",
+  profileInStatement
 });
 
 export const getData = item => ({
@@ -64,7 +71,7 @@ const getCurrentDate = () => {
 
 export const statementAction = () => async dispatch => {
   dispatch(getData("STATEMENT"));
-  dispatch(openDriver(true));
+  dispatch(openUserStatement(true));
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");

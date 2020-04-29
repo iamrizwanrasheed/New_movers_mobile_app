@@ -5,7 +5,7 @@ import { Icon, Button, Text, View } from "native-base";
 
 import styles from "./stylesNative";
 
-function HeaderStatement({ navigation, openModalDriver }) {
+function HeaderStatement({ navigation, openModalDriver, profileInStatement }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   return (
@@ -31,7 +31,9 @@ function HeaderStatement({ navigation, openModalDriver }) {
             style={[styles.iconColor, styles.iconDown]}
           />
         </View>
-        <Text style={styles.driverTitle}>Statement</Text>
+        <Text style={styles.driverTitle}>
+          {profileInStatement ? profileInStatement.name : ""}
+        </Text>
       </TouchableOpacity>
     </View>
   );
