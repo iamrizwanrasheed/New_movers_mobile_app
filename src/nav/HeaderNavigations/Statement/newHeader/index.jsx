@@ -14,6 +14,8 @@ const StatementNewHeader = ({ navigation }) => {
     state => state.statement
   );
 
+  const dispatch = useDispatch();
+
   async function getUserStatementHeader() {
     const profile = JSON.parse(await AsyncStorage.getItem("user"));
     dispatch(
@@ -29,8 +31,6 @@ const StatementNewHeader = ({ navigation }) => {
   useEffect(() => {
     getUserStatementHeader();
   }, []);
-
-  const dispatch = useDispatch();
 
   function openModalDriver() {
     dispatch(openUserStatement(userStatementModalStatus));
