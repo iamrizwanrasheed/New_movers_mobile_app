@@ -40,12 +40,18 @@ const WeekView = ({
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
   );
-  const [loading, set_loading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const { showMoverTimeAvailable } = useSelector(state => state.schedule);
+  const { showMoverTimeAvailable, loadingAvailable } = useSelector(
+    state => state.schedule
+  );
   const dispatch = useDispatch();
 
   let calendar = null;
+
+  useEffect(() => {
+    setLoading(loadingAvailable);
+  }, [loadingAvailable]);
 
   useEffect(() => {
     if (selectedDate) {
@@ -115,7 +121,7 @@ const WeekView = ({
       }
     });
 
-    set_loading(false);
+    setLoading(false);
   }
 
   function scrollViewRef(ref) {
@@ -179,7 +185,7 @@ const WeekView = ({
               pagingEnabled
               automaticallyAdjustContentInsets={false}
               onMomentumScrollEnd={scrollEnded}
-              onMomentumScrollBegin={() => set_loading(true)}
+              onMomentumScrollBegin={() => setLoading(true)}
               ref={scrollViewRef}
             >
               <Modal animationType="fade" transparent visible={loading}>
@@ -234,7 +240,6 @@ const WeekView = ({
               position: "absolute",
               bottom: 10,
               left: "25%",
-              // width: "20%",
               height: 50,
               borderRadius: 50,
               backgroundColor: "#fff",

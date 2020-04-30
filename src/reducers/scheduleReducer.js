@@ -2,13 +2,15 @@ import {
   OPENMONTHVIEW,
   SHOW_AVAILABILITY_MOVER_TIME,
   AVAILABILITY_MOVER_TIME,
-  DELETE_AVAILABILITY_MOVER_TIME
+  DELETE_AVAILABILITY_MOVER_TIME,
+  LOADING_AVAILABLE
 } from "../constants/schedule";
 
 const initialState = {
   openMonthView: false,
   showMoverTimeAvailable: false,
-  allDates: []
+  allDates: [],
+  loadingAvailable: false
 };
 
 export default function openMonthViewReducer(state = initialState, action) {
@@ -22,6 +24,11 @@ export default function openMonthViewReducer(state = initialState, action) {
       return {
         ...state,
         showMoverTimeAvailable: action.showMoverTimeAvailable
+      };
+    case LOADING_AVAILABLE:
+      return {
+        ...state,
+        loadingAvailable: action.loading
       };
     case AVAILABILITY_MOVER_TIME:
       return {
