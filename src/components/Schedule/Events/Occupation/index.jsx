@@ -1,25 +1,18 @@
 /* eslint-disable no-nested-ternary */
-/* eslint-disable camelcase */
 import React from "react";
 import { View, TouchableOpacity, Text } from "react-native";
 
 import { FontAwesome5 } from "@expo/vector-icons";
-import HeaderBlue from "./HeaderBlue";
 
 import styles from "./styleNatives";
 
 const Occupation = ({
   occupation,
   showMoverTimeAvailable,
-  start_occupation_compare,
-  stop_occupation_compare,
-  showModalDate,
-  columns,
-  sectionIndex,
+  startOccupationCompare,
+  stopOccupationCompare,
   hour,
-  indexTime,
-  updateItem,
-  ocupationIndex
+  deleteItem
 }) => (
   <View
     key={`${Math.random()}`}
@@ -36,29 +29,22 @@ const Occupation = ({
           : "",
 
       flexWrap: "nowrap",
-      borderTopLeftRadius: start_occupation_compare === hour ? 10 : 0,
-      borderTopRightRadius: start_occupation_compare === hour ? 10 : 0,
-      borderBottomLeftRadius: stop_occupation_compare - 0.5 === hour ? 10 : 0,
-      borderBottomRightRadius: stop_occupation_compare - 0.5 === hour ? 10 : 0
+      borderTopLeftRadius: startOccupationCompare === hour ? 10 : 0,
+      borderTopRightRadius: startOccupationCompare === hour ? 10 : 0,
+      borderBottomLeftRadius: stopOccupationCompare - 0.5 === hour ? 10 : 0,
+      borderBottomRightRadius: stopOccupationCompare - 0.5 === hour ? 10 : 0
     }}
   >
     {showMoverTimeAvailable &&
-    start_occupation_compare === hour &&
+    startOccupationCompare === hour &&
     !occupation.available ? (
       <TouchableOpacity
-        onPress={() => updateItem(occupation, ocupationIndex)}
+        onPress={() => deleteItem(occupation)}
         style={styles.headerRed}
       >
         <Text style={{ color: "#fff", fontSize: 16, marginTop: "25%" }}>
           <FontAwesome5 name="times" />
         </Text>
-      </TouchableOpacity>
-    ) : showMoverTimeAvailable && indexTime === 0 ? (
-      <TouchableOpacity
-        key={`${Math.random()}`}
-        onPress={() => showModalDate(columns[sectionIndex], hour)}
-      >
-        <HeaderBlue />
       </TouchableOpacity>
     ) : null}
   </View>

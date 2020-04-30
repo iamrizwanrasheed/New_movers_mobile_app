@@ -20,18 +20,18 @@ import {
 import styles from "./stylesNative";
 
 const ModalOptions = ({
-  show_modal,
+  showModal,
   closeModal,
   screenHeight,
   // available_type,
   // set_available_type,
   allDayToday,
-  start_occupation,
+  startOccupation,
   showPickerHiddenModal,
-  stop_occupation,
+  stopOccupation,
   saveAvailableTimeLocal
 }) => (
-  <Modal visible={show_modal} animationType="fade" transparent>
+  <Modal visible={showModal} animationType="fade" transparent>
     <ContentModal>
       <ForCloseModal onPress={closeModal}>
         <View />
@@ -72,7 +72,7 @@ const ModalOptions = ({
                 onPress={() => showPickerHiddenModal("FROM")}
               >
                 <TextPicker style={styles.textPicker}>
-                  {start_occupation}
+                  {startOccupation}
                 </TextPicker>
               </TouchableOpacity>
             </View>
@@ -87,7 +87,7 @@ const ModalOptions = ({
                 onPress={() => showPickerHiddenModal("TO")}
               >
                 <TextPicker style={styles.textPicker}>
-                  {stop_occupation}
+                  {stopOccupation}
                 </TextPicker>
               </TouchableOpacity>
             </View>
@@ -112,7 +112,7 @@ const ModalOptions = ({
 
               <ButtonOk
                 onPress={() =>
-                  saveAvailableTimeLocal(start_occupation, stop_occupation)
+                  saveAvailableTimeLocal(startOccupation, stopOccupation)
                 }
                 activeOpacity={0.5}
                 underlayColor="rgba(66,133,244,0.5)"

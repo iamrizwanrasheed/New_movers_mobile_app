@@ -44,14 +44,12 @@ export const saveAvailableTime = async date_available => {
         body: JSON.stringify(date_available)
       });
 
-      console.log(response);
-
       const responseJson = await response.json();
 
       return responseJson;
     } catch (err) {
       // return invalid company if fails
-      console.log(err);
+      // console.log(err);
     }
   }
 
@@ -119,6 +117,49 @@ export const getAvailableTime = async () => {
   }
 
   return Promise.reject(new Error("Error in get availability"));
+};
+
+export const deleteAvailableTime = async id => {
+  const company = await AsyncStorage.getItem("company");
+  const token = await AsyncStorage.getItem("access_token");
+
+  if (company === "oomovers") {
+    try {
+      const response = await fetch(
+        `${API_OOMOVERS_URL}delete_availablility/${id}`,
+        {
+          method: "DELETE",
+          headers: getHeaders(token, API_OOMOVERS_KEY)
+        }
+      );
+      const responseJson = await response.json();
+
+      return responseJson;
+      // eslint-disable-next-line no-empty
+    } catch (err) {}
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      const response = await fetch(`${customUrl}delete_availablility/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(token, other_company_key)
+      });
+      const responseJson = await response.json();
+
+      return responseJson;
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Error in delete availability"));
 };
 
 // API for signin
