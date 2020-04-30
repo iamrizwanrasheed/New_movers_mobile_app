@@ -5,7 +5,7 @@ import { ActivityIndicator, StatusBar } from "react-native";
 import { View } from "native-base";
 
 import StatementTable from "../../components/Statement/StatementTable";
-import ModalDriver from "../../components/Statement/ModalDrivers";
+import ModalUsers from "../../components/Statement/ModalUsers";
 
 import { getPreDate, getCurrentDate } from "../../utils/statement/utils";
 
@@ -74,7 +74,7 @@ const StatementScreen = ({ fetchStatement, navigation, statement }) => {
         getPreDate={getPreDate}
         getCurrentDate={getCurrentDate}
       />
-      <ModalDriver
+      <ModalUsers
         setDateFrom={setDateFrom}
         setStateData={setStateData}
         getPreDate={getPreDate}

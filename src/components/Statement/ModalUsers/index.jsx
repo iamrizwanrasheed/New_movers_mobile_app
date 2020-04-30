@@ -59,7 +59,7 @@ const dataFake = [
   }
 ];
 
-const ModalDriver = ({
+const ModalUsers = ({
   setDateFrom,
   getPreDate,
   setDateTo,
@@ -78,7 +78,7 @@ const ModalDriver = ({
     setModalState(userStatementModalStatus);
   }, [userStatementModalStatus]);
 
-  function closeModalDriver() {
+  function closeModalUser() {
     dispatch(openUserStatement(!userStatementModalStatus));
     setModalState(false);
   }
@@ -97,11 +97,11 @@ const ModalDriver = ({
   return (
     <ModalStatement
       modalState={modalState}
-      closeModalDriver={closeModalDriver}
+      closeModalUser={closeModalUser}
       profiles={dataFake}
       onClickProfile={onClickProfile}
     />
   );
 };
 
-export default ModalDriver;
+export default ModalUsers;

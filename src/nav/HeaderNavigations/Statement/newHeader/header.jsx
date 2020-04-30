@@ -5,7 +5,7 @@ import { Icon, Button, Text, View } from "native-base";
 
 import styles from "./stylesNative";
 
-function HeaderStatement({ navigation, openModalDriver, profileInStatement }) {
+function HeaderStatement({ navigation, openModalUser, profileInStatement }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   return (
@@ -22,7 +22,7 @@ function HeaderStatement({ navigation, openModalDriver, profileInStatement }) {
           <Icon name="md-menu" size={26} style={styles.iconColor} />
         </Button>
       </View>
-      <TouchableOpacity style={styles.contentTitle} onPress={openModalDriver}>
+      <TouchableOpacity style={styles.contentTitle} onPress={openModalUser}>
         <View style={styles.contentMainTitleAndIcon}>
           <Text style={styles.mainTitle}>Statement</Text>
           <FontAwesome5

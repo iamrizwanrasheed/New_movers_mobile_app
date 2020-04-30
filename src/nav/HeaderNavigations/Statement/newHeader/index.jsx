@@ -32,14 +32,14 @@ const StatementNewHeader = ({ navigation }) => {
     getUserStatementHeader();
   }, []);
 
-  function openModalDriver() {
+  function openModalUser() {
     dispatch(openUserStatement(userStatementModalStatus));
   }
 
   return (
     <HeaderStatement
       navigation={navigation}
-      openModalDriver={openModalDriver}
+      openModalUser={openModalUser}
       profileInStatement={profileInStatement}
     />
   );

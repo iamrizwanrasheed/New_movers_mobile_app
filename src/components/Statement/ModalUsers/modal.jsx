@@ -18,7 +18,7 @@ import {
 
 function ModalStatement({
   modalState,
-  closeModalDriver,
+  closeModalUser,
   profiles,
   onClickProfile
 }) {
@@ -27,7 +27,7 @@ function ModalStatement({
   return (
     <Modal animationType="fade" transparent visible={modalState}>
       <ContentModal>
-        <BackgroundModal onPress={closeModalDriver}>
+        <BackgroundModal onPress={closeModalUser}>
           <View />
         </BackgroundModal>
 
@@ -44,7 +44,7 @@ function ModalStatement({
               ))}
           </ScrollView>
 
-          <ButtonCancel onPress={closeModalDriver}>
+          <ButtonCancel onPress={closeModalUser}>
             <TextCancel>Cancel</TextCancel>
           </ButtonCancel>
         </ChildModal>
