@@ -3,7 +3,8 @@ import { useSelector, useDispatch } from "react-redux";
 
 import {
   openTrucks,
-  changeProfileTruckSchedule
+  changeProfileTruckSchedule,
+  scheduleAvailableAction
 } from "../../../actions/Schedule/scheduleActions";
 
 import ModalSchedule from "./modal";
@@ -59,7 +60,7 @@ const dataFake = [
   }
 ];
 
-const ModalTrucks = ({ onRefresh }) => {
+const ModalTrucks = () => {
   const { truckModalStatus } = useSelector(state => state.schedule);
 
   const [modalState, setModalState] = useState(truckModalStatus);
@@ -77,8 +78,8 @@ const ModalTrucks = ({ onRefresh }) => {
 
   function onClickProfile(profile) {
     dispatch(changeProfileTruckSchedule(profile));
-
-    onRefresh();
+    dispatch(scheduleAvailableAction());
+    setModalState(false);
   }
 
   return (

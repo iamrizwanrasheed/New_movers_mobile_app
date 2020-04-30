@@ -43,6 +43,7 @@ export const deleteAvailabilityMoverTime = indexOccupation => ({
 // thunks
 
 export const scheduleAvailableAction = () => async dispatch => {
+  dispatch(openTrucks(!true));
   try {
     const { data } = await getAvailableTime();
     if (data) {
