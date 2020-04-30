@@ -102,14 +102,6 @@ const ModalOptions = ({
             }}
           >
             <ContentButtonsOptions>
-              <ButtonCancel
-                onPress={closeModal}
-                activeOpacity={0.5}
-                underlayColor="#f5f5f5"
-              >
-                <TextCancel>Delete</TextCancel>
-              </ButtonCancel>
-
               <ButtonOk
                 onPress={() =>
                   saveAvailableTimeLocal(startOccupation, stopOccupation)

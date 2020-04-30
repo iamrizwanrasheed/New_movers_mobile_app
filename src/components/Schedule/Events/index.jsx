@@ -17,11 +17,7 @@ import {
   convertHourAndDateForEvents
 } from "../../../utils/helperFunction";
 
-import {
-  saveAvailableTime,
-  deleteAvailableTime,
-  getAvailableTime
-} from "../../../api";
+import { saveAvailableTime, deleteAvailableTime } from "../../../api";
 import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActions";
 import Event from "../Event";
 
@@ -261,9 +257,8 @@ const Events = ({
 
   async function deleteItem(occupation) {
     try {
-      deleteAvailableTime(occupation.id);
-      getAvailableTime();
-      closeModal();
+      await deleteAvailableTime(occupation.id);
+      dispatch(scheduleAvailableAction());
     } catch (err) {
       Toast.show({
         text: "An error ocurred trying to delete the data!",
@@ -480,8 +475,6 @@ const Events = ({
       <ModalOptions
         showModal={showModal}
         screenHeight={screenHeight}
-        // available_type={available_type}
-        // set_available_type={set_available_type}
         allDayToday={allDayToday}
         startOccupation={startOccupation}
         showPickerHiddenModal={showPickerHiddenModal}

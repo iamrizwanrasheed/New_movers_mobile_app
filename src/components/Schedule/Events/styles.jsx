@@ -86,7 +86,7 @@ const TextCancel = styled.Text`
 `;
 
 const ButtonOk = styled.TouchableHighlight`
-  width: 50%;
+  width: 100%;
   height: 50px;
   background-color: #4285f4;
   border-radius: 50px;
