@@ -1,6 +1,8 @@
 /* eslint-disable camelcase */
 import React, { useState, useEffect } from "react"; // useRef
+import moment from "moment";
 import PropTypes from "prop-types";
+
 import {
   View,
   ScrollView,
@@ -12,13 +14,14 @@ import {
 } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 import { FontAwesome5 } from "@expo/vector-icons";
-import moment from "moment";
 
 import { setLocale } from "../../../utils/schedule/utils";
 import { showAvailabilityMoverTime } from "../../../actions/Schedule/scheduleActions";
-import Events from "../Events";
 
+import Events from "../Events";
 import Header from "../Header/Header";
+import ModalTrucks from "../ModalTrucks";
+
 import styles from "./stylesNative";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
@@ -158,6 +161,8 @@ const WeekView = ({
           columns={columns}
         />
       </View>
+
+      <ModalTrucks />
 
       <ScrollView>
         <View style={styles.scrollViewContent}>

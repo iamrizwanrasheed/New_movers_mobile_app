@@ -2,13 +2,17 @@ import {
   OPENMONTHVIEW,
   SHOW_AVAILABILITY_MOVER_TIME,
   AVAILABILITY_MOVER_TIME,
-  DELETE_AVAILABILITY_MOVER_TIME
+  DELETE_AVAILABILITY_MOVER_TIME,
+  OPEN_TRUCKS,
+  SCHEDULE_TRUCK_SELECT
 } from "../constants/schedule";
 
 const initialState = {
   openMonthView: false,
   showMoverTimeAvailable: false,
-  allDates: []
+  allDates: [],
+  truckModalStatus: false,
+  profileInTruck: {}
 };
 
 export default function openMonthViewReducer(state = initialState, action) {
@@ -35,6 +39,16 @@ export default function openMonthViewReducer(state = initialState, action) {
           ...state.allDates.slice(0, action.ocupationIndex),
           ...state.allDates.slice(action.ocupationIndex + 1)
         ]
+      };
+    case OPEN_TRUCKS:
+      return {
+        ...state,
+        truckModalStatus: !action.truckModalStatus
+      };
+    case SCHEDULE_TRUCK_SELECT:
+      return {
+        ...state,
+        profileInTruck: action.profileInTruck
       };
     default:
       return state;

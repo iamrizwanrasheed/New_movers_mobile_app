@@ -4,8 +4,21 @@ import {
   OPENMONTHVIEW,
   SHOW_AVAILABILITY_MOVER_TIME,
   AVAILABILITY_MOVER_TIME,
-  DELETE_AVAILABILITY_MOVER_TIME
+  DELETE_AVAILABILITY_MOVER_TIME,
+  OPEN_TRUCKS,
+  SCHEDULE_TRUCK_SELECT
 } from "../../constants/schedule";
+
+// actions
+export const openTrucks = truckModalStatus => ({
+  type: OPEN_TRUCKS,
+  truckModalStatus
+});
+
+export const changeProfileTruckSchedule = profileInTruck => ({
+  type: SCHEDULE_TRUCK_SELECT,
+  profileInTruck
+});
 
 export const OpenMonthView = openMonthView => ({
   type: OPENMONTHVIEW,
@@ -26,6 +39,8 @@ export const deleteAvailabilityMoverTime = indexOccupation => ({
   type: DELETE_AVAILABILITY_MOVER_TIME,
   indexOccupation
 });
+
+// thunks
 
 export const scheduleAvailableAction = () => async dispatch => {
   try {

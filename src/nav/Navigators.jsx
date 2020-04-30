@@ -36,7 +36,8 @@ import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
 
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
-import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
+import ScheduleHeader from "./HeaderNavigations/Schedule/newHeader";
+// import ScheduleHeader from "./HeaderNavigations/Schedule";
 
 import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
@@ -252,7 +253,7 @@ const AppNavigator = createStackNavigator(
         }
 
         if (navigation.state.index === 2) {
-          return <ScheduleHeaderTitle navigation={navigation} />;
+          return <ScheduleHeader navigation={navigation} />;
         }
 
         if (navigation.state.index === 3) {
