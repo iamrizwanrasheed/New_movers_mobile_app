@@ -41,7 +41,7 @@ const WeekView = ({
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
   );
-  const [loading, set_loading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const { showMoverTimeAvailable } = useSelector(state => state.schedule);
   const dispatch = useDispatch();
@@ -116,7 +116,7 @@ const WeekView = ({
       }
     });
 
-    set_loading(false);
+    setLoading(false);
   }
 
   function scrollViewRef(ref) {
@@ -162,7 +162,7 @@ const WeekView = ({
         />
       </View>
 
-      <ModalTrucks />
+      <ModalTrucks setLoading={setLoading} />
 
       <ScrollView>
         <View style={styles.scrollViewContent}>
@@ -181,7 +181,7 @@ const WeekView = ({
             pagingEnabled
             automaticallyAdjustContentInsets={false}
             onMomentumScrollEnd={scrollEnded}
-            onMomentumScrollBegin={() => set_loading(true)}
+            onMomentumScrollBegin={() => setLoading(true)}
             ref={scrollViewRef}
           >
             <Modal animationType="fade" transparent visible={loading}>
