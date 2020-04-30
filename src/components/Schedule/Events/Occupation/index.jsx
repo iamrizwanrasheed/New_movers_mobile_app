@@ -12,15 +12,17 @@ const Occupation = ({
   startOccupationCompare,
   stopOccupationCompare,
   hour,
-  deleteItem
+  deleteItem,
+  key
 }) => (
   <View
-    key={`${Math.random()}`}
+    key={`${key}`}
     style={{
       width: "99%",
       height: "100%",
-      marginLeft: 1,
-      zIndex: 10,
+      // marginLeft: 1,
+      // position: "absolute",
+      // zIndex: 100,
       backgroundColor:
         !occupation.available && showMoverTimeAvailable
           ? "rgba(234, 67, 53, 0.5)"
@@ -28,7 +30,7 @@ const Occupation = ({
           ? "rgba(234, 67, 53, 0.35)"
           : "",
 
-      flexWrap: "nowrap",
+      // flexWrap: "nowrap",
       borderTopLeftRadius: startOccupationCompare === hour ? 10 : 0,
       borderTopRightRadius: startOccupationCompare === hour ? 10 : 0,
       borderBottomLeftRadius: stopOccupationCompare - 0.5 === hour ? 10 : 0,

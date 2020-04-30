@@ -58,6 +58,8 @@ const Events = ({
   function updateAvailableDates(dates, allDatesLocal) {
     let allFilteredDate = [];
 
+    // console.log(allDatesLocal);
+
     dates.forEach(date => {
       const filteredDate = allDatesLocal.filter(
         oneDate =>
@@ -65,6 +67,15 @@ const Events = ({
       );
       allFilteredDate = [...allFilteredDate, ...filteredDate];
     });
+
+    const hash = {};
+    allFilteredDate = allFilteredDate.filter(current => {
+      const exists = !hash[current.id] || false;
+      hash[current.id] = true;
+      return exists;
+    });
+
+    // console.log(allFilteredDate);
 
     return allFilteredDate;
   }
@@ -303,8 +314,7 @@ const Events = ({
                   key={`total-events${sectionIndex * Math.random()}`}
                   style={{
                     ...styles.event,
-                    borderLeftWidth: 0,
-                    position: "relative"
+                    borderLeftWidth: 0
                   }}
                 >
                   <TouchableOpacity
@@ -323,21 +333,20 @@ const Events = ({
                             ).getHours();
                             const stop = new Date(item.data.endDate).getHours();
 
-                            if (
-                              !showMoverTimeAvailable &&
-                              stop >= hour &&
-                              hour >= start
-                            ) {
+                            if (stop >= hour && hour >= start) {
                               return (
                                 <TouchableOpacity
                                   key={`${Math.random()}`}
                                   onPress={() => onEventPressLocal(item.data)}
                                   style={{
-                                    width: "100%",
-                                    height: "100%",
+                                    width: 48.5,
+                                    height: 40,
                                     backgroundColor: "#fff", // item.data.color,
-                                    flexWrap: "nowrap",
+                                    // flexWrap: "nowrap",
                                     borderColor: "#4285f4",
+                                    position: "absolute",
+                                    top: 0,
+                                    left: 0,
                                     borderWidth: 2,
                                     borderTopWidth: start === hour ? 2 : 0,
                                     borderBottomWidth: stop === hour ? 2 : 0,
@@ -359,53 +368,11 @@ const Events = ({
                                 </TouchableOpacity>
                               );
                             }
-
-                            if (occupations && occupations.length > 0) {
-                              occupations.map(occupation => {
-                                const currentDate = new Date(
-                                  columns[sectionIndex]
-                                );
-
-                                const [
-                                  occupationDate,
-                                  startOccupationCompare,
-                                  stopOccupationCompare
-                                ] = convertHourAndDateForEvents(occupation);
-
-                                if (
-                                  hour >= startOccupationCompare &&
-                                  stopOccupationCompare > hour &&
-                                  currentDate.getDate() ===
-                                    occupationDate.getDate() &&
-                                  currentDate.getMonth() ===
-                                    occupationDate.getMonth() &&
-                                  !occupation.available
-                                ) {
-                                  return (
-                                    <Occupation
-                                      occupation={occupation}
-                                      showMoverTimeAvailable={
-                                        showMoverTimeAvailable
-                                      }
-                                      startOccupationCompare={
-                                        startOccupationCompare
-                                      }
-                                      stopOccupationCompare={
-                                        stopOccupationCompare
-                                      }
-                                      hour={hour}
-                                      deleteItem={deleteItem}
-                                    />
-                                  );
-                                }
-
-                                return null;
-                              });
-                            }
-
                             return null;
                           })
-                        : occupations && occupations.length > 0
+                        : null}
+
+                      {occupations && occupations.length > 0
                         ? occupations.map(occupation => {
                             const currentDate = new Date(columns[sectionIndex]);
 
@@ -421,11 +388,11 @@ const Events = ({
                               currentDate.getDate() ===
                                 occupationDate.getDate() &&
                               currentDate.getMonth() ===
-                                occupationDate.getMonth()
+                                occupationDate.getMonth() &&
+                              !occupation.available
                             ) {
                               return (
                                 <Occupation
-                                  key={`${Math.random()}`}
                                   occupation={occupation}
                                   showMoverTimeAvailable={
                                     showMoverTimeAvailable
