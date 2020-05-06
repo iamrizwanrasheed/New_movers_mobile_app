@@ -3,14 +3,13 @@
 /* eslint-disable radix */
 /* eslint-disable no-nested-ternary */
 import React, { useState } from "react";
+import PropTypes from "prop-types";
+import moment from "moment";
 import format from "date-fns/format";
 import isSameDay from "date-fns/isSameDay";
-import moment from "moment";
-import PropTypes from "prop-types";
-
-import { Dimensions, TouchableOpacity, Text, Toast, View } from "react-native";
 
 import { useSelector, useDispatch } from "react-redux";
+import { Dimensions, TouchableOpacity, Text, Toast, View } from "react-native";
 
 import {
   formatAMPM,

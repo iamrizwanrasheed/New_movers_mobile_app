@@ -98,6 +98,15 @@ export default function WhereSection({ where, permissions }) {
             </ContentValuesWhereLocation>
 
             <ContentValuesWhereLocation>
+              <Text style={styles.label}>Start City</Text>
+              <Text style={styles.text}>
+                {!state_permissions.can_view_name_street_no
+                  ? `${whereLocation.start_address.substring(4)}`
+                  : `${whereLocation.city}`}
+              </Text>
+            </ContentValuesWhereLocation>
+
+            <ContentValuesWhereLocation>
               <Text style={styles.label}>Access Details</Text>
               <Text style={styles.text}>{whereLocation.access_details}</Text>
             </ContentValuesWhereLocation>
@@ -133,6 +142,11 @@ export default function WhereSection({ where, permissions }) {
             <ContentValuesWhereLocation>
               <Text style={styles.label}>Address</Text>
               <Text style={styles.text}>{whereLocationTo.stop_address}</Text>
+            </ContentValuesWhereLocation>
+
+            <ContentValuesWhereLocation>
+              <Text style={styles.label}>Stop City</Text>
+              <Text style={styles.text}>{whereLocationTo.city}</Text>
             </ContentValuesWhereLocation>
 
             <ContentValuesWhereLocation>
