@@ -7,13 +7,7 @@ import { View } from "native-base";
 
 import DateTimePicker from "react-native-modal-datetime-picker";
 
-function ButtonTimePicker({
-  title,
-  getDatePicker,
-  show_picker,
-  value,
-  cancel
-}) {
+function ButtonTimePicker({ title, getDatePicker, showPicker, value, cancel }) {
   const today = new Date();
   let date;
   if (value && value !== "Time") {
@@ -31,7 +25,7 @@ function ButtonTimePicker({
         mode="time"
         is24Hour={false}
         date={date}
-        isVisible={show_picker}
+        isVisible={showPicker}
         onConfirm={datePick => getDatePicker(title, datePick)}
         onCancel={cancel}
         datePickerModeAndroid="spinner"

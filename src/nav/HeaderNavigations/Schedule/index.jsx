@@ -49,7 +49,7 @@ function ScheduleHeaderTitle({ navigation }) {
         </Text>
       </View>
 
-      {/* <View
+      <View
         style={{
           flex: 1,
           justifyContent: "center",
@@ -64,7 +64,7 @@ function ScheduleHeaderTitle({ navigation }) {
             dispatch(showAvailabilityMoverTime(!showMoverTimeAvailable))
           }
         />
-      </View> */}
+      </View>
 
       <View
         style={{

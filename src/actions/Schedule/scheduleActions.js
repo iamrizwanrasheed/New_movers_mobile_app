@@ -4,7 +4,8 @@ import {
   OPENMONTHVIEW,
   SHOW_AVAILABILITY_MOVER_TIME,
   AVAILABILITY_MOVER_TIME,
-  DELETE_AVAILABILITY_MOVER_TIME
+  DELETE_AVAILABILITY_MOVER_TIME,
+  LOADING_AVAILABLE
 } from "../../constants/schedule";
 
 export const OpenMonthView = openMonthView => ({
@@ -22,6 +23,11 @@ export const setAvailabilityMoverTime = payload => ({
   payload
 });
 
+export const loadingAvailable = loading => ({
+  type: LOADING_AVAILABLE,
+  loading
+});
+
 export const deleteAvailabilityMoverTime = indexOccupation => ({
   type: DELETE_AVAILABILITY_MOVER_TIME,
   indexOccupation
@@ -29,6 +35,7 @@ export const deleteAvailabilityMoverTime = indexOccupation => ({
 
 export const scheduleAvailableAction = () => async dispatch => {
   try {
+    dispatch(loadingAvailable(true));
     const { data } = await getAvailableTime();
     if (data) {
       dispatch(
@@ -36,8 +43,11 @@ export const scheduleAvailableAction = () => async dispatch => {
           allDates: data
         })
       );
+      dispatch(loadingAvailable(false));
     }
   } catch (err) {
+    dispatch(loadingAvailable(false));
+
     // console.log(err);
   }
 };
