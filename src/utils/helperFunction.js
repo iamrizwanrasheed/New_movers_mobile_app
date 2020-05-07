@@ -33,8 +33,14 @@ export const convertHourAndDateForEvents = data => {
   const startTimeLocal = new Date(start_time);
   const endTimeLocal = new Date(end_time);
 
-  const hourStartTime = startTimeLocal.getUTCHours();
-  const hourEndTime = endTimeLocal.getUTCHours();
+  const d = new Date();
+  const gmtHours = d.getTimezoneOffset() / 60;
+
+  // const hourStartTime = startTimeLocal.getUTCHours();
+  // const hourEndTime = endTimeLocal.getUTCHours();
+
+  const hourStartTime = startTimeLocal.getHours() + gmtHours;
+  const hourEndTime = endTimeLocal.getHours() + gmtHours;
 
   const occupation_date = startTimeLocal;
 
