@@ -30,15 +30,15 @@ export function formatAMPM(date) {
  */
 export const convertHourAndDateForEvents = data => {
   const { start_time, end_time } = data;
-  const start_time_local = new Date(start_time);
-  const end_time_local = new Date(end_time);
+  const startTimeLocal = new Date(start_time);
+  const endTimeLocal = new Date(end_time);
 
-  const hour_start_time = start_time_local.getHours() + 4;
-  const hour_end_time = end_time_local.getHours() + 4;
+  const hourStartTime = startTimeLocal.getUTCHours();
+  const hourEndTime = endTimeLocal.getUTCHours();
 
-  const occupation_date = new Date(start_time);
+  const occupation_date = startTimeLocal;
 
-  return [occupation_date, hour_start_time, hour_end_time];
+  return [occupation_date, hourStartTime, hourEndTime];
 };
 
 /**
