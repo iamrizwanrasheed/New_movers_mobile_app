@@ -16,7 +16,10 @@ import { useSelector, useDispatch } from "react-redux";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { setLocale } from "../../../utils/schedule/utils";
-import { showAvailabilityMoverTime } from "../../../actions/Schedule/scheduleActions";
+import {
+  showAvailabilityMoverTime,
+  scheduleProfilesGet
+} from "../../../actions/Schedule/scheduleActions";
 
 import Events from "../Events";
 import Header from "../Header/Header";
@@ -47,6 +50,10 @@ const WeekView = ({
   const dispatch = useDispatch();
 
   let calendar = null;
+
+  useEffect(() => {
+    dispatch(scheduleProfilesGet());
+  }, []);
 
   useEffect(() => {
     if (selectedDate) {

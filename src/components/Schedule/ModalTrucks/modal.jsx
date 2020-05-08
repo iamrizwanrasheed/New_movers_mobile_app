@@ -1,7 +1,11 @@
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable no-nested-ternary */
+/* eslint-disable react/jsx-indent */
 import React from "react";
-import { Modal, View, ScrollView, Dimensions } from "react-native";
+import { Dimensions, Modal, ScrollView, View } from "react-native";
 
 import ProfileItem from "./profileItem";
+import TypeProfileComponent from "./typeProfile";
 import {
   ContentModal,
   ChildModal,
@@ -17,10 +21,16 @@ import {
 // import { Container } from './styles';
 
 function ModalSchedule({
-  modalState,
   closeModalTruck,
-  profiles,
-  onClickProfile
+  modalState,
+  onClickProfile,
+  onClickTypeProfile,
+  profilesMovers,
+  profilesStaff,
+  profilesTruck,
+  titleSelected,
+  typesProfiles,
+  typeProfileSelected
 }) {
   const screenHeight = Math.round(Dimensions.get("window").height);
 
@@ -31,14 +41,59 @@ function ModalSchedule({
           <View />
         </BackgroundModal>
 
-        <ChildModal screenHeight={screenHeight}>
-          <ModalTitle>Staff Member</ModalTitle>
-          <ScrollView style={{ maxHeight: "80%", width: "100%" }}>
-            {profiles &&
-              profiles.map(profile => (
+        <ChildModal
+          style={{
+            height:
+              typeProfileSelected === ""
+                ? "40%"
+                : screenHeight <= 650
+                ? "60%"
+                : "51%"
+          }}
+        >
+          <ModalTitle>{titleSelected}</ModalTitle>
+          <ScrollView
+            style={{
+              maxHeight: typeProfileSelected === "" ? "65%" : "80%",
+              width: "100%"
+            }}
+          >
+            {typeProfileSelected === ""
+              ? typesProfiles.map(typeProfile => (
+                  <TypeProfileComponent
+                    key={typeProfile.icon}
+                    typeProfile={typeProfile}
+                    onClickTypeProfile={onClickTypeProfile}
+                  />
+                ))
+              : null}
+
+            {typeProfileSelected === "Movers" &&
+              profilesMovers &&
+              profilesMovers.map((profileMover, index) => (
                 <ProfileItem
-                  key={profile.name}
-                  profile={profile}
+                  key={`${profileMover.name}-${index}`}
+                  profile={profileMover}
+                  onClickProfile={onClickProfile}
+                />
+              ))}
+
+            {typeProfileSelected === "Staff" &&
+              profilesStaff &&
+              profilesStaff.map((profileStaff, index) => (
+                <ProfileItem
+                  key={`${profileStaff.name}-${index}`}
+                  profile={profileStaff}
+                  onClickProfile={onClickProfile}
+                />
+              ))}
+
+            {typeProfileSelected === "Trucks" &&
+              profilesTruck &&
+              profilesTruck.map((profileTruck, index) => (
+                <ProfileItem
+                  key={`${profileTruck.name}-${index}`}
+                  profile={profileTruck}
                   onClickProfile={onClickProfile}
                 />
               ))}

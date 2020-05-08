@@ -8,7 +8,7 @@ import { Dimensions } from "react-native";
 import { View, Text, Button, Icon } from "native-base";
 
 import {
-  OpenMonthView,
+  openMonthViewAction,
   showAvailabilityMoverTime
 } from "../../../actions/Schedule/scheduleActions";
 
@@ -60,7 +60,7 @@ function ScheduleHeader({ navigation }) {
           name="md-calendar"
           size={18}
           color="gray"
-          onPress={() => dispatch(OpenMonthView(!openMonthView))}
+          onPress={() => dispatch(openMonthViewAction(!openMonthView))}
         />
       </View>
     </View>

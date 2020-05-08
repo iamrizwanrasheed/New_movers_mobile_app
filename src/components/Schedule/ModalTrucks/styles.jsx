@@ -25,7 +25,6 @@ const BackgroundModal = styled.TouchableOpacity`
 
 const ChildModal = styled.View`
   width: 70%;
-  height: ${props => (props.screenHeight <= 650 ? "60%" : "51%")};
   padding: 25px;
   background-color: #fff;
   flex-direction: column;
@@ -86,6 +85,7 @@ const Name = styled.Text`
   font-size: 16px;
   font-weight: bold;
 `;
+
 const Role = styled.Text`
   color: #666;
   font-size: 12px;

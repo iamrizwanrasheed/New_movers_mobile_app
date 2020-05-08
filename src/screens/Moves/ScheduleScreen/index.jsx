@@ -8,7 +8,7 @@ import { withNavigationFocus } from "react-navigation";
 import { Calendar } from "react-native-calendars";
 
 import { movesAction } from "../../../actions/Moves/movesAction";
-import { OpenMonthView } from "../../../actions/Schedule/scheduleActions";
+import { openMonthViewAction } from "../../../actions/Schedule/scheduleActions";
 
 import WeekView from "../../../components/Schedule/WeekView";
 
@@ -90,12 +90,12 @@ function ScheduleScreen({
 
   function onDayPress(day) {
     set_initial_date(new Date(day.timestamp));
-    dispatch(OpenMonthView(!openMonthView));
+    dispatch(openMonthViewAction(!openMonthView));
   }
 
   function onDayLongPress(day) {
     set_initial_date(new Date(day.timestamp));
-    dispatch(OpenMonthView(!openMonthView));
+    dispatch(openMonthViewAction(!openMonthView));
   }
 
   return (
