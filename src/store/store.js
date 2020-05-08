@@ -11,6 +11,7 @@ import statementReducer from "../reducers/statementReducer";
 import moveDetailReducer from "../reducers/moveDetailReducer";
 import scheduleReducer from "../reducers/scheduleReducer";
 import userReducer from "../reducers/userReducer";
+import profileReducer from "../reducers/profileReducer";
 
 // Middleware
 const middleware = () => applyMiddleware(thunk); // logger
@@ -24,7 +25,8 @@ export default createStore(
     statement: statementReducer,
     moveDetail: moveDetailReducer,
     schedule: scheduleReducer,
-    user: userReducer
+    user: userReducer,
+    profile: profileReducer
   }),
   middleware()
 );

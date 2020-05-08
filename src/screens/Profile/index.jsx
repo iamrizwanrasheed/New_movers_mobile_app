@@ -1,15 +1,25 @@
 /* eslint-disable no-nested-ternary */
-import React from "react";
+import React, { useEffect, useState } from "react";
 // import Expo from "expo";
+import { AsyncStorage, Image, ScrollView } from "react-native";
+import { Container, Content, Input, Item, Root, Text, View } from "native-base";
 import { Ionicons } from "@expo/vector-icons";
-import { ScrollView, AsyncStorage, Image } from "react-native";
+import { useDispatch } from "react-redux";
 
-import { Root, Container, Content, View, Text, Input, Item } from "native-base";
+import ModalUsers from "../../components/Profile/ModalUsers";
+import { getProfilesAction } from "../../actions/Profile/profileAction";
 
 import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
 
 function Profile({ navigation, user }) {
+  const [stateLoading, setStateLoading] = useState(false);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getProfilesAction());
+  }, []);
+
   function logout() {
     try {
       AsyncStorage.clear().then(() => {
@@ -30,6 +40,10 @@ function Profile({ navigation, user }) {
 
       <Container padder>
         <Content style={{ padding: 15 }}>
+          <ModalUsers setStateLoading={setStateLoading} />
+
+          {stateLoading ? <Text>Loading...</Text> : null}
+
           <View style={styles.sectionContainer}>
             <View
               style={{

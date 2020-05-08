@@ -32,7 +32,8 @@ import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
-import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
+// import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
+import ProfileNewHeader from "./HeaderNavigations/Profile/newHeader";
 
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
@@ -256,7 +257,7 @@ const AppNavigator = createStackNavigator(
         }
 
         if (navigation.state.index === 3) {
-          return <ProfileHeaderTitle navigation={navigation} />;
+          return <ProfileNewHeader navigation={navigation} />;
         }
 
         return <Text />;
