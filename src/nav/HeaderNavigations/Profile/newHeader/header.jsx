@@ -24,7 +24,7 @@ function HeaderProfile({ navigation, openModalUser, profileSelected }) {
       </View>
       <TouchableOpacity style={styles.contentTitle} onPress={openModalUser}>
         <View style={styles.contentMainTitleAndIcon}>
-          <Text style={styles.mainTitle}>Statement</Text>
+          <Text style={styles.mainTitle}>User</Text>
           <FontAwesome5
             name="sort-down"
             size={20}

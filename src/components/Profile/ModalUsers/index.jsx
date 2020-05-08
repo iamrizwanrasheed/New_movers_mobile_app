@@ -2,13 +2,15 @@ import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
 import {
-  openModalProfileAction,
-  changeProfile
+  changeProfile,
+  // loadingProfileAction,
+  openModalProfileAction
 } from "../../../actions/Profile/profileAction";
 
 import ModalProfile from "./modal";
 
 const ModalUsers = ({ setStateLoading }) => {
+  //
   const {
     currentProfileData,
     profiles,
@@ -30,8 +32,12 @@ const ModalUsers = ({ setStateLoading }) => {
   }
 
   function onClickProfile(profile) {
-    dispatch(changeProfile(profile));
-    setStateLoading(false);
+    setStateLoading(true);
+    // dispatch(loadingProfileAction(true));
+    setTimeout(() => {
+      dispatch(changeProfile(profile));
+      setStateLoading(false);
+    }, 500);
   }
 
   return (

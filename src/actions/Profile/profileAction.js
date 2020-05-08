@@ -7,6 +7,7 @@ import {
   FETCHING_DATA_PROFILES_SUCCESS,
   FETCHING_DATA_PROFILES_ERROR,
   FETCHING_DATA_PROFILES_FAILURE,
+  LOADING_PROFILE,
   OPEN_MODAL_PROFILE
 } from "../../constants/profile";
 
@@ -55,6 +56,11 @@ export const getProfilesAction = () => async dispatch => {
     dispatch(getProfilesFailure());
   }
 };
+
+export const loadingProfileAction = status => ({
+  type: LOADING_PROFILE,
+  status
+});
 
 export const openModalProfileAction = status => ({
   type: OPEN_MODAL_PROFILE,

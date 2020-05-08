@@ -43,6 +43,7 @@ function ModalProfile({
                 onClickProfile={onClickProfile}
               />
             ) : null}
+
             {profiles &&
               profiles.map(profile => (
                 <ProfileItem

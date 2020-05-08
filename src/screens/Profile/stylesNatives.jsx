@@ -35,6 +35,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "bold",
     color: "#aaaaaa"
+  },
+  dataView: {
+    marginTop: 15,
+    textAlign: "center"
+  },
+  dataText: {
+    textAlign: "center",
+    fontSize: 16,
+    color: "grey"
   }
 });
 
