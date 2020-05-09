@@ -99,7 +99,11 @@ function ModalSchedule({
               ))}
           </ScrollView>
 
-          <ButtonCancel onPress={closeModalTruck}>
+          <ButtonCancel
+            onPress={closeModalTruck}
+            activeOpacity={0.1}
+            underlayColor="#aaa"
+          >
             <TextCancel>Cancel</TextCancel>
           </ButtonCancel>
         </ChildModal>

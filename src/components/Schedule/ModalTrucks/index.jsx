@@ -36,6 +36,7 @@ const ModalTrucks = () => {
   function closeModalTruck() {
     dispatch(openTrucks(!truckModalStatus));
     setModalState(false);
+    setTypeProfileSelected("");
   }
 
   function onClickProfile(profile) {
