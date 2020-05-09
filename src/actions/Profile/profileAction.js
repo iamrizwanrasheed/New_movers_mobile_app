@@ -2,6 +2,9 @@
 import { getAllProfiles } from "../../api"; // HERE SHOULD BE THE CALL TO THE PROFILES
 import {
   CHANGE_PROFILE,
+  CHANGE_PROFILES_MOVES,
+  CHANGE_PROFILES_STAFF,
+  CHANGE_PROFILES_TRUCK,
   CURRENT_PROFILE,
   FETCHING_DATA_PROFILES,
   FETCHING_DATA_PROFILES_SUCCESS,
@@ -14,6 +17,21 @@ import {
 export const changeProfile = profile => ({
   type: CHANGE_PROFILE,
   profile
+});
+
+export const changeProfileMoves = profilesMoves => ({
+  type: CHANGE_PROFILES_MOVES,
+  profilesMoves
+});
+
+export const changeProfileStaff = profilesStaff => ({
+  type: CHANGE_PROFILES_STAFF,
+  profilesStaff
+});
+
+export const changeProfileTrucks = profilesTruck => ({
+  type: CHANGE_PROFILES_TRUCK,
+  profilesTruck
 });
 
 export const currentProfile = profile => ({
@@ -45,10 +63,13 @@ export const getProfilesAction = () => async dispatch => {
     // const company = await AsyncStorage.getItem("company");
     // const userId = await AsyncStorage.getItem("user_id");
 
-    const response = await getAllProfiles();
+    const { status, data } = await getAllProfiles();
 
-    if (response.status === "ok") {
-      dispatch(getProfilesSuccess(response.data, []));
+    if (status === "ok") {
+      dispatch(getProfilesSuccess(data));
+      dispatch(changeProfileMoves(data));
+      dispatch(changeProfileStaff(data));
+      dispatch(changeProfileTrucks(data));
     } else {
       dispatch(getProfilesError());
     }

@@ -1,10 +1,9 @@
 import {
   CHANGE_PROFILE,
+  CHANGE_PROFILES_MOVES,
+  CHANGE_PROFILES_STAFF,
+  CHANGE_PROFILES_TRUCK,
   CURRENT_PROFILE,
-  FETCHING_DATA_PROFILES,
-  FETCHING_DATA_PROFILES_SUCCESS,
-  FETCHING_DATA_PROFILES_ERROR,
-  FETCHING_DATA_PROFILES_FAILURE,
   LOADING_PROFILE,
   OPEN_MODAL_PROFILE
 } from "../constants/profile";
@@ -14,8 +13,24 @@ const initialState = {
   loading: false,
   loadingProfile: false,
   openModalProfile: false,
-  profiles: [],
-  profileSelected: {}
+  profilesMovers: [],
+  profileSelected: {},
+  profilesStaff: [],
+  profilesTruck: [],
+  typesProfiles: [
+    {
+      icon: "truck",
+      name: "Trucks"
+    },
+    {
+      icon: "people-carry",
+      name: "Movers"
+    },
+    {
+      icon: "user-alt",
+      name: "Staff"
+    }
+  ]
 };
 
 export default function profileReducer(state = initialState, action) {
@@ -34,29 +49,22 @@ export default function profileReducer(state = initialState, action) {
         currentProfileData: action.profile
       };
 
-    case FETCHING_DATA_PROFILES:
+    case CHANGE_PROFILES_MOVES:
       return {
         ...state,
-        loading: true
+        profilesMovers: action.profilesMoves
       };
 
-    case FETCHING_DATA_PROFILES_SUCCESS:
+    case CHANGE_PROFILES_STAFF:
       return {
         ...state,
-        profiles: action.data,
-        loading: false
+        profilesStaff: action.profilesStaff
       };
 
-    case FETCHING_DATA_PROFILES_ERROR:
+    case CHANGE_PROFILES_TRUCK:
       return {
         ...state,
-        loading: false
-      };
-
-    case FETCHING_DATA_PROFILES_FAILURE:
-      return {
-        ...state,
-        loading: false
+        profilesTruck: action.profilesTruck
       };
 
     case LOADING_PROFILE:
