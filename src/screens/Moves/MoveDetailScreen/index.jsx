@@ -666,8 +666,19 @@ function MoveDetailScreen(props) {
               {stateData && stateData.who ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={clearData}
-                  currentContesHow={showContentWho}
+                  clearData={card =>
+                    clearData(
+                      card,
+                      setShowContentHow,
+                      setShowContentReview,
+                      setShowContentMoney,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho
+                    )
+                  }
+                  currentConteShow={showContentWho}
                   icon="user"
                   info={
                     stateData.who.name !== "" &&
@@ -677,7 +688,34 @@ function MoveDetailScreen(props) {
                   }
                   move={stateData.move}
                   saveData={stateData.who}
-                  showCardExpand={showCardExpand}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
                   showContent="who"
                   showExpandWho={showExpandWho}
                   showSaveWho={showSave}
@@ -706,8 +744,19 @@ function MoveDetailScreen(props) {
               {stateData.what && whatRoomsList.length > 0 ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={clearData}
-                  currentContesHow={showContentWhat}
+                  clearData={card =>
+                    clearData(
+                      card,
+                      setShowContentHow,
+                      setShowContentReview,
+                      setShowContentMoney,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho
+                    )
+                  }
+                  currentConteShow={showContentWhat}
                   icon="suitcase"
                   info={
                     (stateData.what.cargo_type !== ""
@@ -719,7 +768,34 @@ function MoveDetailScreen(props) {
                   }
                   move={stateData.move}
                   saveData={stateData.what}
-                  showCardExpand={showCardExpand}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
                   showContent="what"
                   showExpandWhat={showExpandWhat}
                   showSaveWhat={showSave}
@@ -746,8 +822,19 @@ function MoveDetailScreen(props) {
               {stateData.where ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={clearData}
-                  currentContesHow={showContentWhere}
+                  clearData={card =>
+                    clearData(
+                      card,
+                      setShowContentHow,
+                      setShowContentReview,
+                      setShowContentMoney,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho
+                    )
+                  }
+                  currentConteShow={showContentWhere}
                   icon="location-arrow"
                   info={
                     (stateData.where.location_from.length > 0 &&
@@ -761,7 +848,34 @@ function MoveDetailScreen(props) {
                   }
                   move={stateData.move}
                   saveData={stateData.where}
-                  showCardExpand={showCardExpand}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
                   showContent="where"
                   showExpandWhere={showExpandWhere}
                   showSaveWhere={showSave}
@@ -792,7 +906,18 @@ function MoveDetailScreen(props) {
               {stateData.when && (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={clearData}
+                  clearData={card =>
+                    clearData(
+                      card,
+                      setShowContentHow,
+                      setShowContentReview,
+                      setShowContentMoney,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho
+                    )
+                  }
                   currentConteShow={showContentWhen}
                   icon="clock"
                   info={
@@ -802,7 +927,34 @@ function MoveDetailScreen(props) {
                   }
                   move={stateData.move}
                   saveData={stateData.when}
-                  showCardExpand={showCardExpand}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
                   showContent="when"
                   showExpandWhen={showExpandWhen}
                   showSaveWhen={showSave}
@@ -823,7 +975,18 @@ function MoveDetailScreen(props) {
               {stateData.how && (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={clearData}
+                  clearData={card =>
+                    clearData(
+                      card,
+                      setShowContentHow,
+                      setShowContentReview,
+                      setShowContentMoney,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho
+                    )
+                  }
                   currentConteShow={showContentHow}
                   icon="truck"
                   info={
@@ -840,7 +1003,34 @@ function MoveDetailScreen(props) {
                   }
                   move={stateData.move}
                   saveData={stateData.how}
-                  showCardExpand={showCardExpand}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
                   showContent="how"
                   showExpandHow={showExpandHow}
                   showSaveHow={showSave}
@@ -871,7 +1061,34 @@ function MoveDetailScreen(props) {
                     2
                   )}`}
                   move={stateData.move}
-                  showCardExpand={showCardExpand}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
                   showContent="money"
                   showExpandMoney={showExpandMoney}
                   title="Money"
@@ -905,7 +1122,34 @@ function MoveDetailScreen(props) {
                   info=""
                   move={stateData.move}
                   saveData={stateData.move}
-                  showCardExpand={showCardExpand}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
                   showContent="review"
                   showExpandReview={showExpandReview}
                   showSaveReview={showSave}
@@ -960,8 +1204,6 @@ function MoveDetailScreen(props) {
             {Platform.OS === "android" ? <KeyboardSpacer /> : null}
           </View>
         )}
-
-       
 
         {!move.isFetching &&
           stateData.permissions &&
@@ -1035,8 +1277,8 @@ MoveDetailScreen.navigationOptions = ({ navigation }) => ({
 
 export default MoveDetailScreen;
 
-
-{/* <Container>
+// {
+/* <Container>
 <Content padder refreshControl={refreshControl()}>
   {stateAlert ? (
     <Text style={styles.cardConfirmationText}>
@@ -1212,7 +1454,6 @@ export default MoveDetailScreen;
     </ExpandableCard>
   )}
 
-  {/* Empty space to prevent overlap FAB button with the last card */}
   <View style={{ height: 100 }} />
   <Spinner
     visible={move.updating}
@@ -1242,4 +1483,5 @@ export default MoveDetailScreen;
     </Modal>
   )}
 </Content>
-</Container> */}
+</Container> */
+// }
