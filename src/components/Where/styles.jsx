@@ -16,6 +16,13 @@ const TextAddress = styled.Text`
   color: #444;
 `;
 
+const TextAddressLink = styled.Text`
+  font-size: 14px;
+  color: #4285f4;
+  font-weight: 600;
+  font-family: "OpenSans-bold";
+`;
+
 const ContentLoadingData = styled.View`
   flex-direction: row;
   margin-top: 5px;
@@ -58,6 +65,7 @@ export {
   ContainerWhereSection,
   ContentValuesWhereLocation,
   TextAddress,
+  TextAddressLink,
   ContentLoadingData,
   LoadingDataTouchableOpacity,
   TextLoadingData,

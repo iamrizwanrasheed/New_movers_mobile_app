@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import * as Font from "expo-font";
 import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
+import moment from "moment";
 import SegmentedControlTab from "react-native-segmented-control-tab";
 import Spinner from "react-native-loading-spinner-overlay";
 
@@ -22,7 +23,6 @@ import {
   Container,
   Content,
   Fab,
-  Icon,
   Root,
   Text,
   Toast,
@@ -44,6 +44,7 @@ import WhoSection from "../../../components/Who/WhoSection";
 
 import {
   getFormattedDate,
+  getFormattedClientName,
   showAlert,
   round
 } from "../../../utils/helperFunction";
@@ -524,16 +525,6 @@ function MoveDetailScreen(props) {
         onRefresh={() => moveRecordDetails()}
       />
     );
-  }
-
-  function editShowSave(card, show, item) {
-    console.log(card);
-    setCardType(card);
-    setShowSave(show);
-    if (card == "who") {
-      stateData.who = item;
-      setStateData(stateData);
-    }
   }
 
   const isComplete = !!(stateData && stateData.stage === "Complete");
@@ -1245,32 +1236,47 @@ function MoveDetailScreen(props) {
 }
 
 MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-  title: `${navigation.getParam("clientName")} · ${getFormattedDate(
-    navigation.getParam("moveTime")
-  )} `,
-  headerTintColor: "#fff",
+  headerTintColor: "#666",
   headerStyle: {
-    backgroundColor: navigation.getParam("color")
+    backgroundColor: "white",
+    elevation: 0, // remove shadow on Android
+    shadowOpacity: 0, // remove shadow on iOS,
+    borderWidth: 0
   },
   headerLeft: () => (
     <View>
       <Button transparent onPress={() => navigation.navigate("Moves")}>
-        <Text style={{ color: "white", fontSize: 20 }}>
-          <Ionicons name="ios-arrow-round-back" size={30} color="#fff" />
+        <Text style={{ marginLeft: 10 }}>
+          <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
+        </Text>
+        <Text
+          style={{
+            marginLeft: -6,
+            color: "#666666",
+            fontWeight: "600",
+            fontSize: 20,
+            fontFamily: "OpenSans-bold",
+            textTransform: "capitalize"
+          }}
+        >
+          {`${getFormattedClientName(navigation.getParam("clientName"))}`}
         </Text>
       </Button>
     </View>
   ),
   headerRight: () => (
     <View>
-      <Button
-        transparent
-        onPress={() =>
-          navigation.state.params.getMoveDetails(navigation.getParam("id"))
-        }
+      <Text
+        style={{
+          color: "#888888",
+          fontWeight: "600",
+          marginRight: 10,
+          fontSize: 14,
+          fontFamily: "OpenSans-bold"
+        }}
       >
-        <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
-      </Button>
+        {moment.utc(navigation.getParam("moveTime")).format("MMM D h:mma")}
+      </Text>
     </View>
   )
 });
