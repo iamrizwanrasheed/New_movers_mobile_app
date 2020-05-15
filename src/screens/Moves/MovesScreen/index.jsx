@@ -173,6 +173,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                 }}
               >
                 <TouchableOpacity
+                  style={{ flexDirection: "row" }}
                   onPress={() =>
                     navigate("MoveDetail", {
                       id: move.id,
@@ -197,6 +198,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                       {`${getFormattedDateMoves(move.move_time)}`}
                     </Text>
                   </View>
+
                   <View style={{ flex: 1 }}>
                     <Text style={styles.cardTextName}>
                       {move.confirmed === 0 &&
@@ -210,6 +212,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                       {`${getFormattedClientName(move.client_name)}`}
                     </Text>
                   </View>
+
                   <View
                     style={{
                       flex: 1,
