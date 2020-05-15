@@ -1044,7 +1044,18 @@ function MoveDetailScreen(props) {
 
               {stateData.money && stateData.permissions.can_view_money && (
                 <ExpandableCard
-                  clearData={clearData}
+                  clearData={card =>
+                    clearData(
+                      card,
+                      setShowContentHow,
+                      setShowContentReview,
+                      setShowContentMoney,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho
+                    )
+                  }
                   currentConteShow={showContentMoney}
                   icon="dollar-sign"
                   info={`Balance Due: $${round(
@@ -1107,7 +1118,18 @@ function MoveDetailScreen(props) {
               {stateData.move ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={clearData}
+                  clearData={card =>
+                    clearData(
+                      card,
+                      setShowContentHow,
+                      setShowContentReview,
+                      setShowContentMoney,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho
+                    )
+                  }
                   currentConteShow={showContentReview}
                   icon="thumbs-up"
                   info=""

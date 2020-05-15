@@ -310,6 +310,14 @@ const styles = StyleSheet.create({
     height: 14,
     borderRadius: 7,
     backgroundColor: "#4285f4"
+  },
+  tabStyle: {
+    // // borderColor: '#D52C43',
+    // height:50,
+    // backgroundColor:navigation.getParam("color")
+  },
+  activeTabStyle: {
+    borderColor: "#D52C43"
   }
 });
 

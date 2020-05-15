@@ -4,7 +4,7 @@
 import React, { useEffect, useState } from "react";
 import { Card, CardItem, View, Icon } from "native-base";
 import { Text, TouchableOpacity, Animated } from "react-native";
-import { FontAwesome } from "@expo/vector-icons";
+import { FontAwesome5 } from "@expo/vector-icons";
 
 import styles from "./stylesNatives";
 
@@ -209,7 +209,7 @@ function ExpandableCard({
             >
               {/* Title container */}
               <View style={styles.titleContainer}>
-                <FontAwesome
+                <FontAwesome5
                   name={state_icon || "support"}
                   size={20}
                   color="#aaaaaa"
