@@ -8,7 +8,7 @@ import { OutlinedTextField } from "react-native-material-textfield";
 import { subsource } from "../../api";
 
 import styles from "./stylesNative";
-import { ContainerWhoSection } from "./styles";
+import ContainerWhoSection from "./styles";
 
 export default function WhoSection({ who, permissions, move, editShowSave }) {
   const [stateWho, setStateWho] = useState({});
@@ -517,58 +517,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
           </View>
         </Form>
       </KeyboardAvoidingView>
-
-      {/* {stateWho &&
-      stateWho.name &&
-      statePermissions.can_view_customer_contact ? (
-        <ContentWhoValues isFirst>
-          <Label>Customer</Label>
-          <Values>{stateWho.name}</Values>
-        </ContentWhoValues>
-      ) : null}
-
-      {stateWho &&
-      stateWho.home_phone &&
-      statePermissions.can_view_customer_contact ? (
-        <ContentWhoValues>
-          <Label>Home Phone</Label>
-          <Values>{stateWho.home_phone}</Values>
-        </ContentWhoValues>
-      ) : null}
-
-      {stateWho &&
-      stateWho.cell_phone &&
-      statePermissions.can_view_customer_contact ? (
-        <ContentWhoValues>
-          <Label>Cell Phone</Label>
-          <Values>{stateWho.cell_phone}</Values>
-        </ContentWhoValues>
-      ) : null}
-
-      {stateWho &&
-      stateWho.work_phone &&
-      statePermissions.can_view_customer_contact ? (
-        <ContentWhoValues>
-          <Label>Work Phone</Label>
-          <Values>{stateWho.work_phone}</Values>
-        </ContentWhoValues>
-      ) : null}
-
-      {stateWho &&
-      stateWho.email &&
-      statePermissions.can_view_customer_contact ? (
-        <ContentWhoValues>
-          <Label>Email</Label>
-          <Values>{stateWho.email}</Values>
-        </ContentWhoValues>
-      ) : null}
-
-      {stateWho && stateWho.move_type ? (
-        <ContentWhoValues>
-          <Label>Move Type</Label>
-          <Values>{stateWho.move_type}</Values>
-        </ContentWhoValues>
-      ) : null} */}
     </ContainerWhoSection>
   );
 }
