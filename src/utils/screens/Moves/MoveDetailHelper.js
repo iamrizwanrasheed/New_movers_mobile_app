@@ -560,7 +560,7 @@ export const recalculateAllCosts = (
   const stopLocationListLength = stopLocationList.length;
   const lastStopLocationProvince =
     stopLocationListLength > 0
-      ? stopLocationList[stopLocationListLength - 1]["province"]
+      ? stopLocationList[stopLocationListLength - 1].province
       : "";
 
   const taxesCost = calculateTaxes(
@@ -631,44 +631,9 @@ export const calculateTaxes = (
       taxCost = parseFloat(gstTaxAmount || 0);
     }
   });
+
   return {
     taxCost,
     hstTax: gstTaxAmount
   };
-
-  //   pstChecked,
-  //   gstHstChecked,
-  //   taxes,
-  //   whereProvince,
-  //   totalPacking,
-  //   totalCost
-  // ) => {
-  //   let taxCost = 0.0;
-  //   let gstTaxAmount = 0.0;
-  //   let pstTaxAmount = 0.0;
-  //   let totalPackingLocale = 0.0;
-
-  //   taxes.forEach(province => {
-  //     if (whereProvince === province.description) {
-  //       const gstHstPercent = province.gst_hst_percent
-  //         ? province.gst_hst_percent
-  //         : 0;
-  //       const pstPercent = province.pst_percent ? province.pst_percent : 0;
-  //       if (gstHstChecked) {
-  //         gstTaxAmount = (totalCost * gstHstPercent) / 100;
-  //       }
-
-  //       if (pstChecked) {
-  //         totalPackingLocale = totalPacking || 0;
-  //         pstTaxAmount = (totalPackingLocale * pstPercent) / 100;
-  //       }
-
-  //       taxCost = parseFloat(gstTaxAmount || 0) + parseFloat(pstTaxAmount || 0);
-  //     }
-  //   });
-  //   return {
-  //     taxCost,
-  //     pstTax: pstTaxAmount,
-  //     hstTax: gstTaxAmount
-  //   };
 };

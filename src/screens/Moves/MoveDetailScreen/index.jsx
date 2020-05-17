@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-indent */
 /* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
@@ -29,7 +30,7 @@ import {
   View
 } from "native-base";
 
-import { FontAwesome, FontAwesome5, Ionicons } from "@expo/vector-icons";
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import { GiftedChat } from "react-native-gifted-chat";
 
 import ExpandableCard from "../../../components/ExpandableCard";
@@ -43,13 +44,13 @@ import WhereSection from "../../../components/Where";
 import WhoSection from "../../../components/Who/WhoSection";
 
 import {
-  getFormattedDate,
+  // getFormattedDate,
   getFormattedClientName,
   showAlert,
   round
 } from "../../../utils/helperFunction";
 import {
-  updateMoveDetails,
+  // updateMoveDetails,
   WhatRooms,
   movedetails,
   RoomDetails
@@ -114,11 +115,11 @@ function MoveDetailScreen(props) {
   const [stateActionIcon, setStateActionIcon] = useState("");
   const [stateActionName, setStateActionName] = useState("");
   const [stateData, setStateData] = useState(move?.data || {});
-  const [stateIsConfirm, setStateIsConfirm] = useState(false);
+  // const [stateIsConfirm, setStateIsConfirm] = useState(false);
   const [stateIsCompleteMoveModal, setStateIsCompleteMoveModal] = useState(
     false
   );
-  const [stateIsStartmove, setStateIsStartmove] = useState(false);
+  // const [stateIsStartmove, setStateIsStartmove] = useState(false);
   const [statePaymentTypeSelected, setStatePaymentTypeSelected] = useState(
     null
   );
@@ -144,7 +145,7 @@ function MoveDetailScreen(props) {
 
   const [whatRooms, setWhatRooms] = useState([]);
   const [whatRoomsList, setWhatRoomsList] = useState([]);
-  const [whatSectionOnly, setWhatSectionOnly] = useState(false);
+  // const [whatSectionOnly, setWhatSectionOnly] = useState(false);
 
   async function company() {
     const companyNameLocal = await AsyncStorage.getItem("company");
@@ -168,41 +169,80 @@ function MoveDetailScreen(props) {
     const moveId = props.navigation.getParam("id");
     const selectedRooms = [];
 
-    WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
-      // console.log(responseJson.data, "HIroomstest");
+    const { data: whatRoomData } = await WhatRooms(
+      token,
+      companyNameLocal,
+      moveId
+    );
+    const { data: roomDetails } = await RoomDetails(token);
 
-      RoomDetails(token).then(response => {
-        // console.log(response.data, "HIroomstest");
+    if (whatRoomData && roomDetails) {
+      let lengthofRooms = 0;
+      roomDetails.forEach(element => {
+        lengthofRooms += 1;
+        const elementLocal = { ...element };
 
-        let lengthofRooms = 0;
-        response.data.forEach(element => {
-          lengthofRooms += 1;
-          const elementLocal = { ...element };
-
-          if (responseJson.data[elementLocal.id]) {
-            // console.log(responseJson.data[elementLocal.id][0].quantity, "testcount");
-            elementLocal.alreadySelected = true;
-            elementLocal.count = responseJson.data[elementLocal.id][0].quantity;
-            elementLocal.selectedId = responseJson.data[elementLocal.id][0].id;
-            selectedRooms.push(responseJson.data[elementLocal.id][0]);
-            // whatRooms.push(responseJson.data[element.id]);
-            setWhatRooms(selectedRooms);
-            setWhatRoomsList(response.data);
-          } else {
-            elementLocal.alreadySelected = false;
-            elementLocal.count = 0;
-            setWhatRoomsList(response.data);
-          }
-          // console.log(response.data.length,'test',lengthofRooms);
-          if (response.data.length === lengthofRooms) {
-            setLoading(false);
-            // SetWhatSectionOnly(false);
-            // showCardexpand('what');
-          }
-        });
+        if (whatRoomData[elementLocal.id]) {
+          // console.log(whatRoomData[elementLocal.id][0].quantity, "testcount");
+          elementLocal.alreadySelected = true;
+          elementLocal.count = whatRoomData[elementLocal.id][0].quantity;
+          elementLocal.selectedId = whatRoomData[elementLocal.id][0].id;
+          selectedRooms.push(whatRoomData[elementLocal.id][0]);
+          // whatRooms.push(whatRoomData[element.id]);
+          setWhatRooms(selectedRooms);
+          setWhatRoomsList(roomDetails);
+        } else {
+          elementLocal.alreadySelected = false;
+          elementLocal.count = 0;
+          setWhatRoomsList(roomDetails);
+        }
+        // console.log(roomDetails.length,'test',lengthofRooms);
+        if (roomDetails.length === lengthofRooms) {
+          setLoading(false);
+          // SetWhatSectionOnly(false);
+          // showCardexpand('what');
+        }
       });
-      // console.log(responseJson.data[4], "hhh");
-    });
+    }
+
+    // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
+    //   console.log(responseJson);
+    //   // console.log(responseJson.data, "HIroomstest");
+
+    //   RoomDetails(token).then(response => {
+    //     // console.log(response.data, "HIroomstest");
+
+    //     console.log(response);
+
+    //     let lengthofRooms = 0;
+    //     response.data.forEach(element => {
+    //       lengthofRooms += 1;
+    //       const elementLocal = { ...element };
+
+    //       if (responseJson.data[elementLocal.id]) {
+    //         // console.log(responseJson.data[elementLocal.id][0].quantity, "testcount");
+    //         elementLocal.alreadySelected = true;
+    //         elementLocal.count = responseJson.data[elementLocal.id][0].quantity;
+    //         elementLocal.selectedId = responseJson.data[elementLocal.id][0].id;
+    //         selectedRooms.push(responseJson.data[elementLocal.id][0]);
+    //         // whatRooms.push(responseJson.data[element.id]);
+    //         setWhatRooms(selectedRooms);
+    //         setWhatRoomsList(response.data);
+    //       } else {
+    //         elementLocal.alreadySelected = false;
+    //         elementLocal.count = 0;
+    //         setWhatRoomsList(response.data);
+    //       }
+    //       // console.log(response.data.length,'test',lengthofRooms);
+    //       if (response.data.length === lengthofRooms) {
+    //         setLoading(false);
+    //         // SetWhatSectionOnly(false);
+    //         // showCardexpand('what');
+    //       }
+    //     });
+    //   });
+    //   // console.log(responseJson.data[4], "hhh");
+    // });
   }
 
   async function moveRecordDetails() {
@@ -373,17 +413,17 @@ function MoveDetailScreen(props) {
   }
 
   // alert Cancel click event
-  function onPressCancel(action) {
-    switch (action) {
-      case "confirm":
-        setStateIsConfirm(false);
-        break;
-      case "start":
-        setStateIsStartmove(false);
-        break;
-      default:
-    }
-  }
+  // function onPressCancel(action) {
+  //   switch (action) {
+  //     case "confirm":
+  //       setStateIsConfirm(false);
+  //       break;
+  //     case "start":
+  //       setStateIsStartmove(false);
+  //       break;
+  //     default:
+  //   }
+  // }
 
   /**
    * Generic move handleclick,
@@ -1304,212 +1344,3 @@ MoveDetailScreen.navigationOptions = ({ navigation }) => ({
 });
 
 export default MoveDetailScreen;
-
-// {
-/* <Container>
-<Content padder refreshControl={refreshControl()}>
-  {stateAlert ? (
-    <Text style={styles.cardConfirmationText}>
-      <FontAwesome
-        name="exclamation-triangle"
-        size={12}
-        color="#e74c3c"
-      />
-      {stateAlert}
-    </Text>
-  ) : null}
-
-  {stateData && stateData.who ? (
-    <ExpandableCard
-      title="Who"
-      icon="user"
-      info={
-        stateData.who.name !== "" &&
-        stateData.permissions.can_view_customer_contact
-          ? stateData.who.name
-          : ""
-      }
-      move={stateData.move}
-    >
-      <WhoSection
-        move={stateData.move}
-        permissions={stateData.permissions}
-        who={stateData.who}
-        // functions
-        editShowSave={editShowSave}
-      />
-      {renderAlerts(
-        stateData.who.move_type_alert,
-        stateData.who.move_type_alert_importance
-      )}
-      {renderAlerts(
-        stateData.who.move_source_alert,
-        stateData.who.move_source_alert_importance
-      )}
-    </ExpandableCard>
-  ) : null}
-
-  {stateData.what ? (
-    <ExpandableCard
-      title="What"
-      icon="suitcase"
-      info={
-        (stateData.what.cargo_type !== ""
-          ? stateData.what.cargo_type
-          : "") +
-        (stateData.what.descriptor !== ""
-          ? ` | ${stateData.what.descriptor}`
-          : "")
-      }
-      move={stateData.move}
-    >
-      <WhatSection what={stateData.what} />
-      {renderAlerts(
-        stateData.what.cargo_alert_id,
-        stateData.what.cargo_alert_importance
-      )}
-    </ExpandableCard>
-  ) : null}
-
-  {stateData.where ? (
-    <ExpandableCard
-      title="Where"
-      icon="location-arrow"
-      info={
-        (stateData.where.location_from.length > 0 &&
-        stateData.where.location_from[0].locale !== ""
-          ? stateData.where.location_from[0].locale
-          : "") +
-        (stateData.where.location_to.length > 0 &&
-        stateData.where.location_to[0].locale !== ""
-          ? ` | ${stateData.where.location_to[0].locale}`
-          : "")
-      }
-      move={stateData.move}
-    >
-      <WhereSection
-        where={stateData.where}
-        permissions={stateData.permissions}
-      />
-      {stateData.where.location_from.map(where =>
-        renderAlerts(
-          where.access_alert_id,
-          where.access_alert_importance
-        )
-      )}
-      {stateData.where.location_to.map(where =>
-        renderAlerts(
-          where.access_alert_id,
-          where.access_alert_importance
-        )
-      )}
-    </ExpandableCard>
-  ) : null}
-
-  {stateData.when && (
-    <ExpandableCard
-      title="When"
-      icon="clock-o"
-      info={
-        stateData.money.move_cost.minimum_time !== ""
-          ? `Est: ${stateData.money.move_cost.minimum_time}`
-          : ""
-      }
-      move={stateData.move}
-    >
-      <WhenSection when={stateData.when} />
-      {renderAlerts(
-        stateData.when.details.time_alert_id,
-        stateData.when.details.time_alert_importance
-      )}
-    </ExpandableCard>
-  )}
-
-  {stateData.how && (
-    <ExpandableCard
-      title="How"
-      icon="truck"
-      info={
-        (stateData &&
-        stateData.how &&
-        stateData.how.truck &&
-        stateData.how.truck.truck &&
-        stateData.how.truck.truck.description !== ""
-          ? stateData.how.truck.truck.description
-          : "") +
-        (stateData.how.truck.user
-          ? ` | ${stateData.how.truck.user.name}`
-          : "")
-      }
-      move={stateData.move}
-    >
-      <HowSection how={stateData.how} />
-      {renderAlerts(
-        stateData.how.truck.equipment_alert_id,
-        stateData.how.equipment_alert_importance
-      )}
-    </ExpandableCard>
-  )}
-
-  {stateData.money && stateData.permissions.can_view_money && (
-    <ExpandableCard
-      title="Money"
-      icon="dollar"
-      info={`Balance Due: $${round(
-        parseFloat(stateData.move.balance_due || 0),
-        2
-      )}`}
-      move={stateData.move}
-    >
-      <MoneySection
-        money={stateData.money}
-        move={stateData.move}
-        when={stateData.when}
-        where={stateData.where}
-        permissions={stateData.permissions}
-        provinceTaxes={stateData.province_taxes}
-        payment={stateData.payment}
-        actionName={stateActionName}
-        isComplete={isComplete}
-        handleActionButton={handleActionButton}
-        onChangeTextHandler={onChangeTextHandler}
-        actionsProps={props}
-        stateData={stateData}
-        timeout={timeout}
-        set_timeout={set_timeout}
-        updateCostsSelected={updateCostsSelected}
-      />
-    </ExpandableCard>
-  )}
-
-  <View style={{ height: 100 }} />
-  <Spinner
-    visible={move.updating}
-    textContent="Updating costs..."
-    textStyle={styles.spinnerTextStyle}
-  />
-  {!move.isFetching && (
-    <Modal
-      isVisible={stateIsCompleteMoveModal}
-      style={styles.modal}
-      onBackButtonPress={() => toggleCompleteModal()}
-      propagateSwipe
-    >
-      <RenderCompleteMoveModal
-        isFetching={isFetching}
-        data={stateData}
-        receiverSelected={stateReceiverSelected}
-        paymentTypeSelected={statePaymentTypeSelected}
-        paymentAmount={statePaymentAmount}
-        setStateReceiverSelected={setStateReceiverSelected}
-        setStatePaymentTypeSelected={setStatePaymentTypeSelected}
-        setStatePaymentAmount={setStatePaymentAmount}
-        // setState={this.setState}
-        toggleCompleteModal={toggleCompleteModal}
-        acceptCompleteModal={acceptCompleteModal}
-      />
-    </Modal>
-  )}
-</Content>
-</Container> */
-// }
