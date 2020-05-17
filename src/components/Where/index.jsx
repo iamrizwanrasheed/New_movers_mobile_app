@@ -14,15 +14,7 @@ import { OutlinedTextField } from "react-native-material-textfield";
 import LoadingDeatils from "./LoadingDetails";
 
 import styles from "./stylesNatives";
-import {
-  ContainerWhereSection,
-  // ContentValuesWhereLocation,
-  TextAddress,
-  // ContentLoadingData,
-  // LoadingDataTouchableOpacity,
-  TextAddressLink
-  // TextForButtonBlue
-} from "./styles";
+import { ContainerWhereSection, TextAddress, TextAddressLink } from "./styles";
 
 const homeImage = require("../../images/home.png");
 
@@ -35,18 +27,18 @@ export default function WhereSection({
 }) {
   const [stateWhere, setStateWhere] = useState(where);
   const [statePermissions, setStatePermissions] = useState(permissions);
-  const [stateModalLocation, setStateModalLocation] = useState(false);
-  const [stateModalLocationTo, setStateModalLocationTo] = useState(false);
-  const [stateIndexOpen, setStateIndexOpen] = useState(-1);
-  const [stateIndexOpenTo, setStateIndexOpenTo] = useState(-1);
-  const [startingLocation, setStartingLocation] = useState("");
+  // const [stateModalLocation, setStateModalLocation] = useState(false);
+  // const [stateModalLocationTo, setStateModalLocationTo] = useState(false);
+  // const [stateIndexOpen, setStateIndexOpen] = useState(-1);
+  // const [stateIndexOpenTo, setStateIndexOpenTo] = useState(-1);
+  // const [startingLocation, setStartingLocation] = useState("");
   const [loadingDetails, setLoadingDetails] = useState(false);
   const [loadingDetailsData, setLoadingDetailsData] = useState({});
   const [loadingDetailsIndex, setLoadingDetailsIndex] = useState("");
   const [loadingDetailsType, setLoadingDetailsType] = useState("");
-  const [moveTypeAlert, setMoveTypeAlert] = useState("");
-  const [moveType, setMoveType] = useState("");
-  const [disableInput, setDisableInput] = useState(false);
+  // const [moveTypeAlert, setMoveTypeAlert] = useState("");
+  // const [moveType, setMoveType] = useState("");
+  // const [disableInput, setDisableInput] = useState(false);
 
   useEffect(() => {
     setStateWhere(where);
@@ -63,48 +55,48 @@ export default function WhereSection({
     });
   }
 
-  function toggleModalLocation(index) {
-    setStateModalLocation(!stateModalLocation);
-    setStateIndexOpen(index);
-  }
+  // function toggleModalLocation(index) {
+  //   setStateModalLocation(!stateModalLocation);
+  //   setStateIndexOpen(index);
+  // }
 
-  function toggleModalLocationTo(index) {
-    setStateModalLocationTo(!stateModalLocationTo);
-    setStateIndexOpenTo(index);
-  }
+  // function toggleModalLocationTo(index) {
+  //   setStateModalLocationTo(!stateModalLocationTo);
+  //   setStateIndexOpenTo(index);
+  // }
 
-  function openMaps(type) {
-    switch (type) {
-      case "start":
-        if (
-          stateWhere.location_from.length > 0 &&
-          stateWhere.location_from[0].start_address
-        ) {
-          Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&destination=${stateWhere.location_from[0].start_address}&travelmode=driving`
-          );
-        }
+  // function openMaps(type) {
+  //   switch (type) {
+  //     case "start":
+  //       if (
+  //         stateWhere.location_from.length > 0 &&
+  //         stateWhere.location_from[0].start_address
+  //       ) {
+  //         Linking.openURL(
+  //           `https://www.google.com/maps/dir/?api=1&destination=${stateWhere.location_from[0].start_address}&travelmode=driving`
+  //         );
+  //       }
 
-        // this is for test only
-        // Linking.openURL(
-        //   `https://www.google.com/maps/dir/?api=1&origin=${stateWhere.location_from[0].start_address}&destination=${stateWhere.location_to[0].stop_address}`
-        // );
+  //       // this is for test only
+  //       // Linking.openURL(
+  //       //   `https://www.google.com/maps/dir/?api=1&origin=${stateWhere.location_from[0].start_address}&destination=${stateWhere.location_to[0].stop_address}`
+  //       // );
 
-        break;
-      case "stop":
-        if (
-          stateWhere.location_to.length > 0 &&
-          stateWhere.location_to[0].stop_address
-        ) {
-          Linking.openURL(
-            `https://www.google.com/maps/dir/?api=1&destination=${stateWhere.location_to[0].stop_address}&travelmode=driving`
-          );
-        }
-        break;
-      default:
-        break;
-    }
-  }
+  //       break;
+  //     case "stop":
+  //       if (
+  //         stateWhere.location_to.length > 0 &&
+  //         stateWhere.location_to[0].stop_address
+  //       ) {
+  //         Linking.openURL(
+  //           `https://www.google.com/maps/dir/?api=1&destination=${stateWhere.location_to[0].stop_address}&travelmode=driving`
+  //         );
+  //       }
+  //       break;
+  //     default:
+  //       break;
+  //   }
+  // }
 
   function openMap(fullAddress) {
     const url = Platform.select({
@@ -303,7 +295,11 @@ export default function WhereSection({
                   style={{ height: 25 }}
                   label="ADDRESS"
                   onChangeText={text => startLocation(text)}
-                  value={whereLocationFrom.start_address}
+                  value={
+                    !statePermissions.can_view_name_street_no
+                      ? whereLocationFrom.start_address.substring(4)
+                      : whereLocationFrom.start_address
+                  }
                 />
               </View>
 
@@ -343,6 +339,7 @@ export default function WhereSection({
                   onPress={() =>
                     openMap(stateWhere.location_from[0].start_address)
                   }
+                  disabled={!statePermissions.can_view_name_street_no}
                 >
                   <FontAwesome5
                     name="map-marker-alt"
@@ -442,6 +439,7 @@ export default function WhereSection({
                 <Button
                   style={[styles.modalBtn, styles.modalBtnSecondary]}
                   onPress={() => openMap(whereLocationTo.stop_address)}
+                  disabled={!statePermissions.can_view_name_street_no}
                 >
                   <FontAwesome5
                     name="map-marker-alt"
@@ -589,140 +587,6 @@ export default function WhereSection({
           </Button>
         </View>
       </View>
-
-      {/* {stateWhere &&
-        stateWhere.location_from.length > 0 &&
-        stateWhere.location_from.map((whereLocation, index) => (
-          <View key={`where-location-${whereLocation.start_address}`}>
-            <Text style={styles.textBold}>
-              Start
-              {index + 1}
-            </Text>
-            <ContentValuesWhereLocation>
-              <Text style={styles.label}>Address</Text>
-              <Text style={styles.text}>
-                {!statePermissions.can_view_name_street_no
-                  ? `${whereLocation.start_address.substring(4)}`
-                  : `${whereLocation.start_address}`}
-              </Text>
-            </ContentValuesWhereLocation>
-
-            <ContentValuesWhereLocation>
-              <Text style={styles.label}>Start City</Text>
-              <Text style={styles.text}>
-                {!statePermissions.can_view_name_street_no
-                  ? `${whereLocation.start_address.substring(4)}`
-                  : `${whereLocation.city}`}
-              </Text>
-            </ContentValuesWhereLocation>
-
-            <ContentValuesWhereLocation>
-              <Text style={styles.label}>Access Details</Text>
-              <Text style={styles.text}>{whereLocation.access_details}</Text>
-            </ContentValuesWhereLocation>
-
-            <ContentLoadingData>
-              <LoadingDataTouchableOpacity
-                onPress={() => toggleModalLocation(index)}
-              >
-                <TextForButtonBlue>Loading Details</TextForButtonBlue>
-              </LoadingDataTouchableOpacity>
-
-              <Modal isVisible={stateIndexOpen === index && stateModalLocation}>
-                <ModalWhere
-                  whereLocation={whereLocation}
-                  toggleCloseModal={toggleModalLocation}
-                />
-              </Modal>
-            </ContentLoadingData>
-          </View>
-        ))} */}
-
-      {/* Location to */}
-      {/* {stateWhere &&
-        stateWhere.location_to.length > 0 &&
-        stateWhere.location_to.map((whereLocationTo, index) => (
-          <View key={whereLocationTo.id}>
-            <Text style={{ ...styles.textBold, marginTop: 5 }}>
-              Stop
-              {index + 1}
-            </Text>
-            <ContentValuesWhereLocation>
-              <Text style={styles.label}>Address</Text>
-              <Text style={styles.text}>{whereLocationTo.stop_address}</Text>
-            </ContentValuesWhereLocation>
-
-            <ContentValuesWhereLocation>
-              <Text style={styles.label}>Stop City</Text>
-              <Text style={styles.text}>{whereLocationTo.city}</Text>
-            </ContentValuesWhereLocation>
-
-            <ContentValuesWhereLocation>
-              <Text style={styles.label}>Access Details</Text>
-              <Text style={styles.text}>{whereLocationTo.access_details}</Text>
-            </ContentValuesWhereLocation>
-
-            <ContentLoadingData>
-              <LoadingDataTouchableOpacity
-                onPress={() => toggleModalLocationTo(index)}
-              >
-                <TextForButtonBlue>Loading Details</TextForButtonBlue>
-              </LoadingDataTouchableOpacity>
-
-              <Modal
-                isVisible={stateIndexOpenTo === index && stateModalLocationTo}
-              >
-                <ModalWhere
-                  whereLocation={whereLocationTo}
-                  toggleCloseModal={toggleModalLocationTo}
-                />
-              </Modal>
-            </ContentLoadingData>
-          </View>
-        ))} */}
-
-      {/* Note */}
-
-      {/* {stateWhere && stateWhere.location_notes ? (
-        <>
-          <Text style={{ ...styles.textBold, marginTop: 5, fontSize: 16 }}>
-            Note
-          </Text>
-          <ContentValuesWhereLocation>
-            <Text style={{ color: "gray", fontSize: 14 }}>
-              {stateWhere.location_notes}
-            </Text>
-          </ContentValuesWhereLocation>
-        </>
-      ) : null} */}
-
-      {/* Google maps */}
-      {/* <Text style={{ ...styles.textBold, marginTop: 5 }}>Google maps</Text>
-
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-around",
-          marginTop: 5
-        }}
-      >
-        <Button
-          style={[styles.modalBtn, styles.modalBtnSecondary]}
-          onPress={() => openMaps("start")}
-          disabled={!statePermissions.can_view_name_street_no}
-        >
-          <TextAddress uppercase={false}>Address 1</TextAddress>
-        </Button> */}
-      {/* <TouchableOpacity > */}
-      {/* </TouchableOpacity> */}
-      {/* <Button
-          style={[styles.modalBtn, styles.modalBtnSecondary]}
-          onPress={() => openMaps("stop")}
-          disabled={!statePermissions.can_view_name_street_no}
-        >
-          <TextAddress uppercase={false}>Address 2</TextAddress>
-        </Button>
-      </View> */}
     </ContainerWhereSection>
   );
 }

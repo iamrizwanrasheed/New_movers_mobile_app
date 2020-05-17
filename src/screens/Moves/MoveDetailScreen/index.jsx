@@ -41,7 +41,7 @@ import Review from "../../../components/Review";
 import WhatSection from "../../../components/What";
 import WhenSection from "../../../components/When";
 import WhereSection from "../../../components/Where";
-import WhoSection from "../../../components/Who/WhoSection";
+import WhoSection from "../../../components/Who";
 
 import {
   // getFormattedDate,
@@ -94,7 +94,7 @@ function MoveDetailScreen(props) {
   const [cardType, setCardType] = useState("");
   const [companyName, setStateCompanyName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessage] = useState([
+  const [messages] = useState([
     {
       _id: 1,
       text: "Hello developer",

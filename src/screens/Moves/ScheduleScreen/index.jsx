@@ -1,18 +1,17 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
+import { Calendar } from "react-native-calendars";
 import { StatusBar } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
-import { View } from "native-base"; // Body, Text, Button, Icon
+import { View } from "native-base";
 import { withNavigationFocus } from "react-navigation";
-import { Calendar } from "react-native-calendars";
 
 import { movesAction } from "../../../actions/Moves/movesAction";
 import { OpenMonthView } from "../../../actions/Schedule/scheduleActions";
 
 import WeekView from "../../../components/Schedule/WeekView";
 
-// const app = require("../../../app.json");
 import styles from "./stylesNatives";
 
 function ScheduleScreen({

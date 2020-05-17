@@ -6,6 +6,7 @@ import styles from "./stylesNative";
 const manImage = require("../../images/man.png");
 
 export default function CrewList({ ItemList }) {
+  // eslint-disable-next-line no-unused-vars
   const [roomDetailes, setRoomDetailes] = useState({});
 
   useEffect(() => {

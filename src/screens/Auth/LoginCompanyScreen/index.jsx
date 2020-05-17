@@ -1,14 +1,14 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import {
-  Image,
   AsyncStorage,
+  Image,
   KeyboardAvoidingView,
   StatusBar
 } from "react-native";
 import { useSelector } from "react-redux";
 
-import { Content, Form, Item, Input, Button, Text } from "native-base";
+import { Button, Content, Form, Item, Input, Text } from "native-base";
 import styles from "./stylesNative";
 
 const LogoIcon = require("../../../images/logo.png");

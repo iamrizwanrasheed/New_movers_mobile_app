@@ -1,14 +1,14 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
-import { Form, Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
+import { Form, Label } from "native-base";
 import { OutlinedTextField } from "react-native-material-textfield";
 
 import { subsource } from "../../api";
 
-import styles from "./stylesNative";
 import ContainerWhoSection from "./styles";
+import styles from "./stylesNative";
 
 export default function WhoSection({ who, permissions, move, editShowSave }) {
   const [stateWho, setStateWho] = useState({});

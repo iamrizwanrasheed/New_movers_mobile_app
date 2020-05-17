@@ -1,16 +1,17 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 
-import { Chip, Selectize } from "react-native-material-selectize";
+// import { Chip, Selectize } from "react-native-material-selectize";
 import { Dropdown } from "react-native-material-dropdown";
-import { FontAwesome5, Ionicons } from "@expo/vector-icons";
+// import { FontAwesome5, Ionicons } from "@expo/vector-icons";
 
 import { Form, Label } from "native-base";
 import { Image, KeyboardAvoidingView, Text, View } from "react-native";
 import { OutlinedTextField } from "react-native-material-textfield";
-import { ContainerHowSection } from "./styles";
+
+import ContainerHowSection from "./styles";
+import CrewList from "./crewLIst";
 import styles from "./stylesNative";
-import CrewList from "./CrewLIst";
 
 const groupImage = require("../../images/group.png");
 
@@ -19,47 +20,48 @@ export default function HowSection({
   editShowSave,
   calendar_truck_group_id
 }) {
+  // eslint-disable-next-line no-unused-vars
   const [stateHow, setStateHow] = useState({});
 
-  const [activeAlertBox, setActiveAlertBox] = useState(1);
+  // const [activeAlertBox, setActiveAlertBox] = useState(1);
   const [workGroup, setWorkGroup] = useState(calendar_truck_group_id);
-  const [truck, setTruck] = useState(how?.truck.truck.description);
+  const [truck, setTruck] = useState(how?.truck?.truck?.description);
   const [noofMovers, setNoofMovers] = useState(how?.truck.number_man_id);
   const [notes, setNotes] = useState(how?.equipment_note);
   const [moveTypeAlert, setMoveTypeAlert] = useState(
     how?.truck?.equipment_alert_importance
   );
   const [moveType, setMoveType] = useState(how?.truck.equipment_alert_id);
-  const [disableInput, setDisableInput] = useState(false);
-  const [selectedFurnitureItems, setSelectedFurnitureItems] = useState([]);
-  const [selectedPackageItems, setSelectedPackageItems] = useState([]);
+  // const [disableInput, setDisableInput] = useState(false);
+  // const [selectedFurnitureItems, setSelectedFurnitureItems] = useState([]);
+  // const [selectedPackageItems, setSelectedPackageItems] = useState([]);
 
   useEffect(() => {
     setStateHow(how);
   }, [how]);
 
-  const furnitureItems = [
-    { id: "Packing", value: "Packing" },
-    { id: "Unpacking ", value: "Unpacking" },
-    { id: "Crating", value: "Crating" },
-    { id: "Hoisting", value: "Hoisting" },
-    { id: "Storage", value: "Storage" },
-    { id: "Application Installation", value: " Application Installation" },
-    { id: "Dismantle & Assembl", value: "Dismantle & Assembl" },
-    { id: "Power Tailgate", value: "Power Tailgate" }
-  ];
-  const packageItems = [
-    { id: "Boxes and Paper", value: "Boxes and Paper" },
-    { id: "Bed Bags", value: "Bed Bags" },
-    { id: "Shrink Wrapping", value: "Shrink Wrapping" },
-    { id: "Packaging Disposal", value: "Packaging Disposal" },
-    { id: "Box Delivery", value: "Box Delivery" },
-    { id: "Recycled Boxes", value: "Recycled Boxes" },
-    { id: "Used Box Pickup", value: "Used Box Pickup" },
-    { id: "Reusable Totes", value: "Reusable Totes" },
-    { id: "Wardrobe Boxes", value: "Wardrobe Boxes" },
-    { id: "Rental Wardrobes", value: "Rental Wardrobes" }
-  ];
+  // const furnitureItems = [
+  //   { id: "Packing", value: "Packing" },
+  //   { id: "Unpacking ", value: "Unpacking" },
+  //   { id: "Crating", value: "Crating" },
+  //   { id: "Hoisting", value: "Hoisting" },
+  //   { id: "Storage", value: "Storage" },
+  //   { id: "Application Installation", value: " Application Installation" },
+  //   { id: "Dismantle & Assembl", value: "Dismantle & Assembl" },
+  //   { id: "Power Tailgate", value: "Power Tailgate" }
+  // ];
+  // const packageItems = [
+  //   { id: "Boxes and Paper", value: "Boxes and Paper" },
+  //   { id: "Bed Bags", value: "Bed Bags" },
+  //   { id: "Shrink Wrapping", value: "Shrink Wrapping" },
+  //   { id: "Packaging Disposal", value: "Packaging Disposal" },
+  //   { id: "Box Delivery", value: "Box Delivery" },
+  //   { id: "Recycled Boxes", value: "Recycled Boxes" },
+  //   { id: "Used Box Pickup", value: "Used Box Pickup" },
+  //   { id: "Reusable Totes", value: "Reusable Totes" },
+  //   { id: "Wardrobe Boxes", value: "Wardrobe Boxes" },
+  //   { id: "Rental Wardrobes", value: "Rental Wardrobes" }
+  // ];
 
   function editHow(item) {
     // set_disableInput(true);
@@ -143,56 +145,56 @@ export default function HowSection({
     });
   }
 
-  function handleSubmitEditingFurniture(test) {
-    // console.log(test);
-    selectedFurnitureItems.push({ id: test, value: test });
-    setSelectedFurnitureItems(selectedFurnitureItems);
+  // function handleSubmitEditingFurniture(test) {
+  //   // console.log(test);
+  //   selectedFurnitureItems.push({ id: test, value: test });
+  //   setSelectedFurnitureItems(selectedFurnitureItems);
 
-    editHow({
-      ...how,
-      Furnitureitems: selectedFurnitureItems
-    });
-  }
+  //   editHow({
+  //     ...how,
+  //     Furnitureitems: selectedFurnitureItems
+  //   });
+  // }
 
-  function handleChipCloseFurniture(onClose, items, id) {
-    // console.log(onClose, items, id);
-    const filteredArray = selectedFurnitureItems.filter(
-      item => item.value !== items.value
-    );
-    // console.log(filteredArray);
-    setSelectedFurnitureItems(filteredArray);
-    editHow({
-      ...how,
-      Furnitureitems: selectedFurnitureItems
-    });
-    onClose();
-  }
+  // function handleChipCloseFurniture(onClose, items, id) {
+  //   // console.log(onClose, items, id);
+  //   const filteredArray = selectedFurnitureItems.filter(
+  //     item => item.value !== items.value
+  //   );
+  //   // console.log(filteredArray);
+  //   setSelectedFurnitureItems(filteredArray);
+  //   editHow({
+  //     ...how,
+  //     Furnitureitems: selectedFurnitureItems
+  //   });
+  //   onClose();
+  // }
 
-  function handleSubmitEditingPackage(test) {
-    // console.log(test);
-    selectedPackageItems.push({ id: test, value: test });
-    setSelectedPackageItems(selectedPackageItems);
-    editHow({
-      ...how,
-      packageitems: selectedPackageItems
-    });
-  }
+  // function handleSubmitEditingPackage(test) {
+  //   // console.log(test);
+  //   selectedPackageItems.push({ id: test, value: test });
+  //   setSelectedPackageItems(selectedPackageItems);
+  //   editHow({
+  //     ...how,
+  //     packageitems: selectedPackageItems
+  //   });
+  // }
 
-  function handleChipClosepackage(onClose, items, id) {
-    // console.log(onClose, items, id);
-    const filteredArray = selectedPackageItems.filter(
-      item => item.value !== items.value
-    );
-    // console.log(filteredArray);
-    setSelectedFurnitureItems(filteredArray);
+  // function handleChipClosepackage(onClose, items, id) {
+  //   // console.log(onClose, items, id);
+  //   const filteredArray = selectedPackageItems.filter(
+  //     item => item.value !== items.value
+  //   );
+  //   // console.log(filteredArray);
+  //   setSelectedFurnitureItems(filteredArray);
 
-    editHow({
-      ...how,
-      Furnitureitems: selectedPackageItems
-    });
-    // onChipClose(!error && getSelectedEmails().length > 1);
-    onClose();
-  }
+  //   editHow({
+  //     ...how,
+  //     Furnitureitems: selectedPackageItems
+  //   });
+  //   // onChipClose(!error && getSelectedEmails().length > 1);
+  //   onClose();
+  // }
 
   return (
     <ContainerHowSection>

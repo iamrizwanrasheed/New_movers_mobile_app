@@ -8,6 +8,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 
 import styles from "./stylesNatives";
 
+const blueBookamove = "#4285f4";
 function ExpandableCard({
   // news
   cardType,
@@ -223,29 +224,35 @@ function ExpandableCard({
                 showSaveWho === false ? (
                   <Text style={styles.textBold}>{state_info}</Text>
                 ) : null}
+
                 {state_info &&
                 showContent === "where" &&
                 showSaveWhere === false ? (
                   <Text style={styles.textBold}>{state_info}</Text>
                 ) : null}
+
                 {state_info &&
                 showContent === "when" &&
                 showSaveWhen === false ? (
                   <Text style={styles.textBold}>{state_info}</Text>
                 ) : null}
+
                 {state_info &&
                 showContent === "what" &&
                 showSaveWhat === false ? (
                   <Text style={styles.textBold}>{state_info}</Text>
                 ) : null}
+
                 {state_info &&
                 showContent === "how" &&
                 showSaveHow === false ? (
                   <Text style={styles.textBold}>{state_info}</Text>
                 ) : null}
+
                 {state_info && showContent === "money" ? (
                   <Text style={styles.textBold}>{state_info}</Text>
                 ) : null}
+
                 {state_info &&
                 showContent === "review" &&
                 showSaveReview === false ? (
@@ -259,12 +266,12 @@ function ExpandableCard({
                       submitData(saveData);
                     }}
                   >
-                    <Text style={{ color: "#4285f4", fontWeight: "700" }}>
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
                       <Icon
                         style={{
                           fontSize: 16,
                           textAlign: "right",
-                          color: "#4285f4"
+                          color: blueBookamove
                         }}
                         type="FontAwesome5"
                         name="check"
@@ -280,12 +287,12 @@ function ExpandableCard({
                       submitData(saveData);
                     }}
                   >
-                    <Text style={{ color: "#4285f4", fontWeight: "700" }}>
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
                       <Icon
                         style={{
                           fontSize: 16,
                           textAlign: "right",
-                          color: "#4285f4"
+                          color: blueBookamove
                         }}
                         type="FontAwesome5"
                         name="check"
@@ -301,12 +308,12 @@ function ExpandableCard({
                       submitData(saveData);
                     }}
                   >
-                    <Text style={{ color: "#4285f4", fontWeight: "700" }}>
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
                       <Icon
                         style={{
                           fontSize: 16,
                           textAlign: "right",
-                          color: "#4285f4"
+                          color: blueBookamove
                         }}
                         type="FontAwesome5"
                         name="check"
@@ -322,12 +329,12 @@ function ExpandableCard({
                       submitData(saveData);
                     }}
                   >
-                    <Text style={{ color: "#4285f4", fontWeight: "700" }}>
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
                       <Icon
                         style={{
                           fontSize: 16,
                           textAlign: "right",
-                          color: "#4285f4"
+                          color: blueBookamove
                         }}
                         type="FontAwesome5"
                         name="check"
@@ -343,12 +350,12 @@ function ExpandableCard({
                       submitData(saveData);
                     }}
                   >
-                    <Text style={{ color: "#4285f4", fontWeight: "700" }}>
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
                       <Icon
                         style={{
                           fontSize: 16,
                           textAlign: "right",
-                          color: "#4285f4"
+                          color: blueBookamove
                         }}
                         type="FontAwesome5"
                         name="check"
@@ -364,12 +371,12 @@ function ExpandableCard({
                       submitData(saveData);
                     }}
                   >
-                    <Text style={{ color: "#4285f4", fontWeight: "700" }}>
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
                       <Icon
                         style={{
                           fontSize: 16,
                           textAlign: "right",
-                          color: "#4285f4"
+                          color: blueBookamove
                         }}
                         type="FontAwesome5"
                         name="check"
