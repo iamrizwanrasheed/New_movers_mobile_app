@@ -40,7 +40,7 @@ function ExpandableCard({
   const [state_title, set_state_title] = useState("");
   const [state_icon, set_state_icon] = useState("");
   const [state_info, set_state_info] = useState("");
-  // const [expanded, set_expanded] = useState(false);
+  const [expanded, set_expanded] = useState(false);
   const [animation, set_animation] = useState(new Animated.Value(50));
   const [max_height, set_max_height] = useState(0);
   const [min_height, set_min_height] = useState(0);
@@ -128,19 +128,19 @@ function ExpandableCard({
     clearData("review");
   }
 
-  // function toggle() {
-  //   const initialValue = expanded ? max_height + min_height : min_height;
+  function toggle() {
+    const initialValue = expanded ? max_height + min_height : min_height;
 
-  //   const finalValue = expanded ? min_height : max_height + min_height;
+    const finalValue = expanded ? min_height : max_height + min_height;
 
-  //   set_expanded(!expanded);
+    set_expanded(!expanded);
 
-  //   animation.setValue(initialValue);
-  //   Animated.spring(animation, {
-  //     toValue: finalValue,
-  //     friction: 10
-  //   }).start();
-  // }
+    animation.setValue(initialValue);
+    Animated.spring(animation, {
+      toValue: finalValue,
+      friction: 10
+    }).start();
+  }
 
   useEffect(() => {
     set_state_move(move);
@@ -176,7 +176,7 @@ function ExpandableCard({
       title === "Money"
     ) {
       set_state_move(move);
-      // toggle();
+      toggle();
     }
   }, [title, icon, info, move]);
 
