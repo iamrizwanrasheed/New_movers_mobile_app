@@ -1,9 +1,9 @@
 /* eslint-disable no-underscore-dangle */
 import React, { useRef, useState, useEffect } from "react";
 import {
-  Image,
   ActivityIndicator,
   AsyncStorage,
+  Image,
   KeyboardAvoidingView
 } from "react-native";
 import { Content, Form, Item, Input, Button, Text } from "native-base";

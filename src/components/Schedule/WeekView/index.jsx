@@ -1,24 +1,27 @@
 /* eslint-disable camelcase */
 import React, { useState, useEffect } from "react"; // useRef
 import PropTypes from "prop-types";
+import moment from "moment";
+
 import {
-  View,
-  ScrollView,
   Dimensions,
+  Modal,
+  ScrollView,
   Text,
   TouchableOpacity,
-  Modal
+  View
   // Animated
 } from "react-native";
-import { useSelector, useDispatch } from "react-redux";
 import { FontAwesome5 } from "@expo/vector-icons";
-import moment from "moment";
+import { Root } from "native-base";
+import { useSelector, useDispatch } from "react-redux";
 
 import { setLocale } from "../../../utils/schedule/utils";
 import { showAvailabilityMoverTime } from "../../../actions/Schedule/scheduleActions";
-import Events from "../Events";
 
+import Events from "../Events";
 import Header from "../Header/Header";
+
 import styles from "./stylesNative";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
@@ -38,12 +41,18 @@ const WeekView = ({
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
   );
-  const [loading, set_loading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const { showMoverTimeAvailable } = useSelector(state => state.schedule);
+  const { showMoverTimeAvailable, loadingAvailable } = useSelector(
+    state => state.schedule
+  );
   const dispatch = useDispatch();
 
   let calendar = null;
+
+  useEffect(() => {
+    setLoading(loadingAvailable);
+  }, [loadingAvailable]);
 
   useEffect(() => {
     if (selectedDate) {
@@ -113,7 +122,7 @@ const WeekView = ({
       }
     });
 
-    set_loading(false);
+    setLoading(false);
   }
 
   function scrollViewRef(ref) {
@@ -148,135 +157,136 @@ const WeekView = ({
   const columns = getColumns(numberOfDays, currentMoment);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Header
-          style={headerStyle}
-          formatDate={formatDateHeader}
-          selectedDate={currentMoment}
-          numberOfDays={numberOfDays}
-          columns={columns}
-        />
-      </View>
+    <Root>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <Header
+            style={headerStyle}
+            formatDate={formatDateHeader}
+            selectedDate={currentMoment}
+            numberOfDays={numberOfDays}
+            columns={columns}
+          />
+        </View>
 
-      <ScrollView>
-        <View style={styles.scrollViewContent}>
-          <View style={styles.timeColumn}>
-            {times.map(time => (
-              <View key={`time-${Math.random()}`} style={styles.timeLabel}>
-                <Text style={styles.timeText}>
-                  {time === "" || time === "7:00" ? "" : time}
-                </Text>
-              </View>
-            ))}
-          </View>
+        <ScrollView>
+          <View style={styles.scrollViewContent}>
+            <View style={styles.timeColumn}>
+              {times.map(time => (
+                <View key={`time-${Math.random()}`} style={styles.timeLabel}>
+                  <Text style={styles.timeText}>
+                    {time === "" || time === "7:00" ? "" : time}
+                  </Text>
+                </View>
+              ))}
+            </View>
 
-          <ScrollView
-            horizontal
-            pagingEnabled
-            automaticallyAdjustContentInsets={false}
-            onMomentumScrollEnd={scrollEnded}
-            onMomentumScrollBegin={() => set_loading(true)}
-            ref={scrollViewRef}
-          >
-            <Modal animationType="fade" transparent visible={loading}>
-              <View
-                style={{
-                  marginTop: 300,
-                  alignItems: "center",
-                  flex: 1
-                }}
-              >
-                <Text
+            <ScrollView
+              horizontal
+              pagingEnabled
+              automaticallyAdjustContentInsets={false}
+              onMomentumScrollEnd={scrollEnded}
+              onMomentumScrollBegin={() => setLoading(true)}
+              ref={scrollViewRef}
+            >
+              <Modal animationType="fade" transparent visible={loading}>
+                <View
                   style={{
-                    textAlign: "center",
-                    flex: 1,
-                    color: "#666"
+                    marginTop: 300,
+                    alignItems: "center",
+                    flex: 1
                   }}
                 >
-                  Loading...
-                </Text>
-              </View>
-            </Modal>
-            {dates.map(date => (
-              <View
-                key={`week-${date}`}
-                style={{
-                  flex: 1,
-                  width: SCREEN_WIDTH - 60,
-                  opacity: loading ? 0 : 1
-                }}
-              >
-                <Events
-                  key={date}
-                  times={times}
-                  selectedDate={date.toDate()}
-                  numberOfDays={numberOfDays}
-                  onEventPress={onEventPress}
-                  events={events}
-                  columns={columns}
-                />
-              </View>
-            ))}
-          </ScrollView>
-        </View>
-      </ScrollView>
+                  <Text
+                    style={{
+                      textAlign: "center",
+                      flex: 1,
+                      color: "#666"
+                    }}
+                  >
+                    Loading...
+                  </Text>
+                </View>
+              </Modal>
+              {dates.map(date => (
+                <View
+                  key={`week-${date}`}
+                  style={{
+                    flex: 1,
+                    width: SCREEN_WIDTH - 60,
+                    opacity: loading ? 0 : 1
+                  }}
+                >
+                  <Events
+                    key={date}
+                    times={times}
+                    selectedDate={date.toDate()}
+                    numberOfDays={numberOfDays}
+                    onEventPress={onEventPress}
+                    events={events}
+                    columns={columns}
+                  />
+                </View>
+              ))}
+            </ScrollView>
+          </View>
+        </ScrollView>
 
-      {showMoverTimeAvailable ? (
-        <TouchableOpacity
-          onPress={() =>
-            dispatch(showAvailabilityMoverTime(!showMoverTimeAvailable))
-          }
-          style={{
-            position: "absolute",
-            bottom: 10,
-            left: "25%",
-            // width: "20%",
-            height: 50,
-            borderRadius: 50,
-            backgroundColor: "#fff",
-            borderColor: "#4285f4",
-            borderWidth: 2,
-            paddingLeft: 10,
-            paddingRight: 10,
-            justifyContent: "center",
-            alignItems: "center"
-          }}
-        >
-          <View
+        {showMoverTimeAvailable ? (
+          <TouchableOpacity
+            onPress={() =>
+              dispatch(showAvailabilityMoverTime(!showMoverTimeAvailable))
+            }
             style={{
-              flexDirection: "row",
-              justifyContent: "center"
+              position: "absolute",
+              bottom: 10,
+              left: "25%",
+              height: 50,
+              borderRadius: 50,
+              backgroundColor: "#fff",
+              borderColor: "#4285f4",
+              borderWidth: 2,
+              paddingLeft: 10,
+              paddingRight: 10,
+              justifyContent: "center",
+              alignItems: "center"
             }}
           >
-            <Text
-              style={{
-                color: "#666666",
-                fontSize: 14,
-                fontWeight: "600",
-                paddingLeft: 16
-              }}
-            >
-              TAP TO MARK UNAVAILABLE
-            </Text>
             <View
               style={{
-                justifyContent: "center",
-                alignItems: "center",
-                backgroundColor: "#666",
-                borderRadius: 20 / 2,
-                width: 20,
-                marginLeft: 10,
-                color: "#fff",
-                fontSize: 10
+                flexDirection: "row",
+                justifyContent: "center"
               }}
             >
-              <FontAwesome5 name="times" color="#fff" />
+              <Text
+                style={{
+                  color: "#666666",
+                  fontSize: 14,
+                  fontWeight: "600",
+                  paddingLeft: 16
+                }}
+              >
+                TAP TO MARK UNAVAILABLE
+              </Text>
+              <View
+                style={{
+                  justifyContent: "center",
+                  alignItems: "center",
+                  backgroundColor: "#666",
+                  borderRadius: 20 / 2,
+                  width: 20,
+                  marginLeft: 10,
+                  color: "#fff",
+                  fontSize: 10
+                }}
+              >
+                <FontAwesome5 name="times" color="#fff" />
+              </View>
             </View>
-          </View>
-        </TouchableOpacity>
-      ) : null}
-    </View>
+          </TouchableOpacity>
+        ) : null}
+      </View>
+    </Root>
   );
 };
 

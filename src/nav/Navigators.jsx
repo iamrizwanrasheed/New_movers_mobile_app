@@ -13,8 +13,6 @@ import {
   createMaterialTopTabNavigator
 } from "react-navigation-tabs";
 
-import { getFormattedDate } from "../utils/helperFunction";
-
 import ProfileContainer from "../containers/Profile";
 import MovesContainer from "../containers/Moves/MovesContainer";
 import PastMovesContainer from "../containers/Moves/PastMovesContainer";
@@ -63,7 +61,7 @@ const PastMovesStack = createStackNavigator(
 
 const MovesStack = createMaterialTopTabNavigator(
   {
-    Moves: { screen: UpcomingMovesStack },
+    "BOOKED MOVES": { screen: UpcomingMovesStack },
     "Past Moves": {
       screen: PastMovesStack
     }
@@ -71,18 +69,25 @@ const MovesStack = createMaterialTopTabNavigator(
   {
     tabBarOptions: {
       indicatorStyle: {
-        backgroundColor: "#4285f4"
+        backgroundColor: "#4285f4",
+        borderBottomWidth: 2,
+        borderBottomColor: "#4285f4"
       },
-      activeTintColor: "#4285f4",
+      activeTintColor: "#666666",
       inactiveTintColor: "#aaa",
       labelStyle: {
         fontSize: 12,
+        fontFamily: "OpenSans-bold",
         fontWeight: "bold"
       },
       style: {
-        backgroundColor: "#eee",
-        borderBottomColor: "#ccc",
-        borderBottomWidth: 1
+        backgroundColor: "white",
+        borderRadius: 4,
+        shadowColor: "#666666",
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.8,
+        shadowRadius: 4,
+        elevation: 6
       }
     }
   }
@@ -228,22 +233,14 @@ const AppNavigator = createStackNavigator(
      */
 
     defaultNavigationOptions: ({ navigation }) => ({
+      headerStyle: {
+        elevation: 0,
+        shadowOpacity: 0,
+        borderBottomColor: "white"
+      },
       headerShown: true,
-      headerLayoutPreset: "center",
+      // headerLayoutPreset: "center",
       headerTitle: () => {
-        if (
-          navigation.getParam("clientName") &&
-          navigation.getParam("moveTime")
-        ) {
-          return (
-            <Text style={{ color: "#fff" }}>
-              {`${navigation.getParam("clientName")} · ${getFormattedDate(
-                navigation.getParam("moveTime")
-              )} `}
-            </Text>
-          );
-        }
-
         if (navigation.state.index === 0) {
           return <StatementHeader navigation={navigation} />;
         }
