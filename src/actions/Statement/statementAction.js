@@ -75,12 +75,13 @@ export const statementAction = () => async dispatch => {
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
-    const userId = await AsyncStorage.getItem("userId");
+    let user = await AsyncStorage.getItem("user");
+    user = JSON.parse(user);
 
     const response = await getStatement(
       token,
       company,
-      userId,
+      user.id,
       getPreDate(),
       getCurrentDate()
     );
