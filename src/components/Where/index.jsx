@@ -23,7 +23,9 @@ export default function WhereSection({
   where,
   permissions,
   editShowSave,
-  loadingDetailsFunction
+  loadingDetailsFunction,
+  setLoadingfun,
+  stateData
 }) {
   const [stateWhere, setStateWhere] = useState(where);
   const [statePermissions, setStatePermissions] = useState(permissions);
@@ -219,7 +221,7 @@ export default function WhereSection({
     setLoadingDetailsData({});
     setLoadingDetailsIndex("");
     setLoadingDetailsType("");
-    loadingDetailsFunction(itemLocal);
+    loadingDetailsFunction(setLoadingfun,stateData,itemLocal);
   }
 
   function alertType(val) {

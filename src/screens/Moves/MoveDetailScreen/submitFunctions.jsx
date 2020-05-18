@@ -1,18 +1,19 @@
 import { AsyncStorage } from "react-native";
 import { updateMoveDetails } from "../../../api";
 
-async function submitWho(
-  item,
+async function submitWho( 
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
-
+  // setLoading(true);
+  setCardTypefun("");
+  setShowSavefun(false);
+  setLoadingfun(true);
+  console.log(item)
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
 
@@ -54,7 +55,7 @@ async function submitWho(
     }
   ];
 
-  // console.log(data);
+  console.log(dataRequest,moveId,company,token);
 
   const { data } = await updateMoveDetails(
     token,
@@ -63,27 +64,27 @@ async function submitWho(
     dataRequest,
     []
   );
-  // console.log(data, "HI");
-  if (data) {
-    setStateData({
-      ...stateData,
-      who: data.how
-    });
+  console.log(data, "HI");
+  if (data.who) {
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
 async function submitReview(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  // setLoading(true);
+  // setCardType("");
+  // setShowSave(false);
+  setCardTypefun("");
+  setShowSavefun(false);
+  setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
 
@@ -122,23 +123,23 @@ async function submitReview(
     dataRequest,
     []
   );
-  setLoading(false);
+  setLoadingfun(false);
   console.log(data, "HI");
   // stateData.what=responseJson.data.what;
   // setStateData(stateData)
 }
 
 async function submitWhat(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  setLoadingfun(true);
+  setCardTypefun("");
+  setShowSavefun(false);
 
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
@@ -195,23 +196,23 @@ async function submitWhat(
 
   if (data) {
     // console.log(data, "HI");
-    setStateData({ ...stateData, what: data.what });
+    setStateDatafun(data);
   }
 
   setLoading(false);
 }
 
 async function submitWhen(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  setLoadingfun(true);
+  setCardTypefun("");
+  setShowSavefun(false);
 
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
@@ -280,22 +281,22 @@ async function submitWhen(
   );
   if (data) {
     // console.log(data, "HI");
-    setStateData({ ...stateData, when: data.when });
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
 async function submitHow(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  setLoadingfun(true);
+  setCardTypefun("");
+  setShowSavefun(false);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
 
@@ -336,25 +337,22 @@ async function submitHow(
     []
   );
   if (data) {
-    setStateData({
-      ...stateData,
-      how: data.how
-    });
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
 async function submitWhere(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  setLoadingfun(true);
+  setCardTypefun("");
+  setShowSavefun(false);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   // console.log(item, "text");
@@ -410,13 +408,20 @@ async function submitWhere(
     []
   );
   if (data) {
-    setStateData({ ...stateData, where: data.where });
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
-async function updateRooms(items, stateData, setLoading, whatRoomsDeatils) {
-  setLoading(true);
+async function updateRooms(
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
+  stateData,
+  items,
+   whatRoomsDeatils) {
+  setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
@@ -471,16 +476,19 @@ async function updateRooms(items, stateData, setLoading, whatRoomsDeatils) {
     // console.log(data, "HI");
     whatRoomsDeatils();
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
-async function submitLoadingDetails(item, stateData, setLoading) {
-  setLoading(true);
+async function submitLoadingDetails(
+  setLoadingfun,
+  stateData,
+  item) {
+  setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
   const { id } = item;
-  // console.log(moveId);
+  console.log(item);
 
   const dataRequest = [
     {
@@ -529,7 +537,7 @@ async function submitLoadingDetails(item, stateData, setLoading) {
     }
   ];
 
-  // console.log(dataRequest);
+  console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -541,7 +549,7 @@ async function submitLoadingDetails(item, stateData, setLoading) {
   if (data) {
     console.log(data, "HI");
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
 function showCardExpand(

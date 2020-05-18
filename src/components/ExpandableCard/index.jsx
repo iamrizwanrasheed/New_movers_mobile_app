@@ -35,7 +35,12 @@ function ExpandableCard({
   showSaveReview,
   showExpandreView,
   submitData,
-  title
+  title,
+  setLoadingfun,
+  setCardTypefun,
+  setStateDatafun,
+  setShowSavefun,
+  stateData
 }) {
   const [state_title, set_state_title] = useState("");
   const [state_icon, set_state_icon] = useState("");
@@ -263,7 +268,7 @@ function ExpandableCard({
                   <TouchableOpacity
                     style={{ position: "absolute", right: 10 }}
                     onPress={() => {
-                      submitData(saveData);
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
                     }}
                   >
                     <Text style={{ color: blueBookamove, fontWeight: "700" }}>
@@ -284,7 +289,7 @@ function ExpandableCard({
                   <TouchableOpacity
                     style={{ position: "absolute", right: 10 }}
                     onPress={() => {
-                      submitData(saveData);
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
                     }}
                   >
                     <Text style={{ color: blueBookamove, fontWeight: "700" }}>
@@ -305,7 +310,7 @@ function ExpandableCard({
                   <TouchableOpacity
                     style={{ position: "absolute", right: 10 }}
                     onPress={() => {
-                      submitData(saveData);
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
                     }}
                   >
                     <Text style={{ color: blueBookamove, fontWeight: "700" }}>
@@ -326,7 +331,7 @@ function ExpandableCard({
                   <TouchableOpacity
                     style={{ position: "absolute", right: 10 }}
                     onPress={() => {
-                      submitData(saveData);
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
                     }}
                   >
                     <Text style={{ color: blueBookamove, fontWeight: "700" }}>
@@ -347,7 +352,7 @@ function ExpandableCard({
                   <TouchableOpacity
                     style={{ position: "absolute", right: 10 }}
                     onPress={() => {
-                      submitData(saveData);
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
                     }}
                   >
                     <Text style={{ color: blueBookamove, fontWeight: "700" }}>
@@ -368,7 +373,7 @@ function ExpandableCard({
                   <TouchableOpacity
                     style={{ position: "absolute", right: 10 }}
                     onPress={() => {
-                      submitData(saveData);
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
                     }}
                   >
                     <Text style={{ color: blueBookamove, fontWeight: "700" }}>

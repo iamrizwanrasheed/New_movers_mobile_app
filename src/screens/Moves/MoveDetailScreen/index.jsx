@@ -205,6 +205,7 @@ function MoveDetailScreen(props) {
       });
     }
 
+
     // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
     //   console.log(responseJson);
     //   // console.log(responseJson.data, "HIroomstest");
@@ -566,7 +567,21 @@ function MoveDetailScreen(props) {
       />
     );
   }
-
+  function setLoadingfun(val){
+    setLoading(val)
+  }
+  function setCardTypefun(val){
+    setCardType(val);
+  }
+  function setShowSavefun(val){
+    setShowSave(val);
+  }
+ function setStateDatafun (data){
+  setStateData({
+    ...stateData,
+    who: data.who
+  });
+ } 
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
   return (
@@ -751,6 +766,11 @@ function MoveDetailScreen(props) {
                   showExpandWho={showExpandWho}
                   showSaveWho={showSave}
                   submitData={submitWho}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="Who"
                   // expandable={whoExpandable}
                   // changecard={changeExpanstion}
@@ -831,6 +851,11 @@ function MoveDetailScreen(props) {
                   showExpandWhat={showExpandWhat}
                   showSaveWhat={showSave}
                   submitData={submitWhat}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="What"
                   // expandable={whoExpandable}
                   // changecard={changeExpanstion}
@@ -911,12 +936,19 @@ function MoveDetailScreen(props) {
                   showExpandWhere={showExpandWhere}
                   showSaveWhere={showSave}
                   submitData={submitWhere}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="Where"
                 >
                   <WhereSection
                     where={stateData.where}
                     permissions={stateData.permissions}
                     loadingDetailsFunction={submitLoadingDetails}
+                    stateData={stateData}
+                    setLoadingfun={setLoadingfun}
                     editShowSave={editShowSave}
                   />
                   {stateData.where.location_from.map(where =>
@@ -990,6 +1022,11 @@ function MoveDetailScreen(props) {
                   showExpandWhen={showExpandWhen}
                   showSaveWhen={showSave}
                   submitData={submitWhen}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="When"
                 >
                   <WhenSection
@@ -1066,6 +1103,11 @@ function MoveDetailScreen(props) {
                   showExpandHow={showExpandHow}
                   showSaveHow={showSave}
                   submitData={submitHow}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="How"
                 >
                   <HowSection
@@ -1207,6 +1249,11 @@ function MoveDetailScreen(props) {
                   showExpandReview={showExpandReview}
                   showSaveReview={showSave}
                   submitData={submitReview}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="Review"
                 >
                   <Review Review={stateData.move} editShowSave={editShowSave} />
