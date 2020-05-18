@@ -4,6 +4,7 @@ import {
   CHANGE_PROFILES_STAFF,
   CHANGE_PROFILES_TRUCK,
   DELETE_AVAILABILITY_MOVER_TIME,
+  LOADING_AVAILABLE,
   OPEN_MONTH_VIEW,
   OPEN_TRUCKS,
   SCHEDULE_TRUCK_SELECT,
@@ -32,7 +33,8 @@ const initialState = {
       icon: "user-alt",
       name: "Staff"
     }
-  ]
+  ],
+  loadingAvailable: false
 };
 
 export default function openMonthViewReducer(state = initialState, action) {
@@ -53,6 +55,12 @@ export default function openMonthViewReducer(state = initialState, action) {
       return {
         ...state,
         profilesStaff: action.profilesStaff
+      };
+
+    case LOADING_AVAILABLE:
+      return {
+        ...state,
+        loadingAvailable: action.loading
       };
 
     case CHANGE_PROFILES_TRUCK:

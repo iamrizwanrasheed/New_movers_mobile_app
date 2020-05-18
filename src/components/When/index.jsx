@@ -1,46 +1,874 @@
 /* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
-// import { StyleSheet } from "react-native";
+import React, { useState } from "react";
+import DatePicker from "react-native-datepicker";
+import moment from "moment";
+
+import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
+import { Form, Item, Label, Text } from "native-base";
+import { KeyboardAvoidingView, View } from "react-native";
+import { OutlinedTextField } from "react-native-material-textfield";
 
-import {
-  ContainerWhenSection,
-  ContentValuesWhenSection,
-  Label,
-  Values,
-  LocationContent,
-  LocationTitleContent,
-  LocationTitleText
-  // LocationInput
-} from "./styles";
+import styles from "./stylesNatives";
+import { ContainerWhenSection } from "./styles";
 
-export default function WhenSection({ when }) {
-  const [state_when, set_state_when] = useState({});
+export default function WhenSection({ editShowSave, when }) {
+  // const [stateWhen, setStateWhen] = useState({});
 
-  useEffect(() => {
-    set_state_when(when);
-  }, [when]);
+  const [moveDate, setMoveDate] = useState(
+    moment(when.details.move_date).format("DD-MM-YYYY")
+  );
+  const [estimatedTime, setEstimatedTime] = useState(when?.time);
+  const [timeOfDay, settimeOfDay] = useState(when?.details.time_range);
+  const [notes, setNotes] = useState(when?.note);
+  const [vacancyTime, setVacancyTime] = useState(
+    when?.start_location?.vacancy_elevator_start
+  );
+  const [elevatorBookingStop, setElevatorBookingStop] = useState(
+    when?.start_location?.vacancy_elevator_stop
+  );
+  const [elevatorBookingStart, setElevatorBookingStart] = useState(
+    when?.start_location?.vacancy_elevator_start
+  );
+  const [possessionTime, setPossessionTime] = useState(
+    when?.stop_location?.possession_time
+  );
+  const [elevatorBookingStartsec, setElevatorBookingStartsec] = useState(
+    when?.stop_location?.possession_elevator_start
+  );
+  const [elevatorBookingStopsec, setElevatorBookingStopsec] = useState(
+    when?.stop_location?.possession_elevator_stop
+  );
+  // const [disableInput, setDisableInput] = useState(false);
+  // const [pickerInput, setPickerInput] = useState(false);
+  const [moveTypeAlert, setMoveTypeAlert] = useState(
+    when?.details?.time_alert_id
+  );
+  const [moveTypeAlertImportance, setMoveTypeAlertImportance] = useState(
+    when?.details?.time_alert_importance
+  );
+
+  // useEffect(() => {
+  //   setStateWhen(when);
+  // }, [when]);
+
+  function editWho(item) {
+    // set_disableInput(true);
+    editShowSave("when", true, item);
+  }
+
+  // function Sumbitwhen(data){
+  //   set_disableInput(!disableInput);
+  //   submitWhendata(data);
+  // }
+
+  function onChangeMoveDate(val) {
+    setMoveDate(val);
+    editWho({
+      ...when,
+      details: {
+        ...when.details,
+        move_date: val
+      }
+    });
+  }
+
+  function onChangeEstimatedTime(val) {
+    setEstimatedTime(val);
+
+    editWho({
+      ...when,
+      time: val
+    });
+  }
+
+  function onChangetimeOfDay(val) {
+    settimeOfDay(val);
+
+    editWho({
+      ...when,
+      details: {
+        ...when.details,
+        time_range: val
+      }
+    });
+  }
+
+  function onChangeNotes(val) {
+    setNotes(val);
+    editWho({
+      ...when,
+      note: val
+    });
+  }
+
+  function onChangevacancyTime(val) {
+    setVacancyTime(val);
+
+    editWho({
+      ...when,
+      start_location: {
+        ...when.start_location,
+        vacancy_time: val
+      }
+    });
+  }
+
+  function onChangeElevatorBookingStop(val) {
+    setElevatorBookingStop(val);
+
+    editWho({
+      ...when,
+      start_location: {
+        ...when.start_location,
+        vacancy_elevator_stop: val
+      }
+    });
+  }
+
+  function onChangeElevatorBookingStart(val) {
+    setElevatorBookingStart(val);
+
+    editWho({
+      ...when,
+      start_location: {
+        ...when.start_location,
+        vacancy_elevator_start: val
+      }
+    });
+  }
+
+  function onChangePossessionTime(val) {
+    setPossessionTime(val);
+
+    editWho({
+      ...when,
+      stop_location: {
+        ...when.stop_location,
+        possession_time: val
+      }
+    });
+  }
+
+  function onChangeElevatorBookingStartsec(val) {
+    setElevatorBookingStartsec(val);
+
+    editWho({
+      ...when,
+      stop_location: {
+        ...when.stop_location,
+        possession_elevator_start: val
+      }
+    });
+  }
+
+  function onChangeElevatorBookingStopsec(val) {
+    setElevatorBookingStopsec(val);
+
+    editWho({
+      ...when,
+      stop_location: {
+        ...when.stop_location,
+        possession_elevator_stop: val
+      }
+    });
+  }
+
+  function onChangeAlert(val) {
+    setMoveTypeAlert(val);
+
+    editWho({
+      ...when,
+      details: {
+        ...when.details,
+        time_alert_id: val
+      }
+    });
+  }
+
+  function alertType(val) {
+    setMoveTypeAlertImportance(val);
+
+    editWho({
+      ...when,
+      details: {
+        ...when.details,
+        time_alert_importance: val
+      }
+    });
+  }
+
+  function IconComponent() {
+    return (
+      <View style={{ position: "absolute", left: 5 }}>
+        {/* <FontAwesome5
+    name="calendar-alt"
+    size={18}
+    color="#666666"
+  /> */}
+      </View>
+    );
+  }
 
   return (
     <ContainerWhenSection>
-      {state_when && state_when.date && state_when.time ? (
+      <KeyboardAvoidingView behavior="padding">
+        <Form style={styles.form}>
+          {/* <ContentWhoValues > */}
+          <View style={{ flexDirection: "row", marginBottom: 5 }}>
+            <View style={{ flex: 1.2 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+              >
+                MOVE DATE
+              </Label>
+              <Item
+                style={{
+                  marginLeft: 0,
+                  height: 56.2,
+                  borderWidth: 0,
+                  borderBottomWidth: 0
+                }}
+              >
+                <DatePicker
+                  // disabled={disableInput}
+                  style={{ width: "100%" }}
+                  customStyles={{
+                    dateInput: {
+                      borderRadius: 4,
+                      borderColor: "#cccccc",
+                      borderWidth: 1,
+                      height: 56.2,
+                      backgroundColor: "white"
+                    }
+                  }}
+                  date={moveDate}
+                  mode="date"
+                  placeholder="select date"
+                  format="DD-MM-YYYY"
+                  confirmBtnText="Confirm"
+                  cancelBtnText="Cancel"
+                  iconComponent={<IconComponent />}
+                  onDateChange={date => {
+                    onChangeMoveDate(date);
+                  }}
+                />
+              </Item>
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+              >
+                EST-START
+              </Label>
+              <Item
+                style={{
+                  marginLeft: 0,
+                  height: 56.2,
+                  borderWidth: 0,
+                  borderBottomWidth: 0
+                }}
+              >
+                <DatePicker
+                  // disabled={disableInput}
+                  style={{ width: "100%" }}
+                  customStyles={{
+                    dateInput: {
+                      borderRadius: 4,
+                      borderColor: "#cccccc",
+                      borderWidth: 1,
+                      height: 56.2,
+                      backgroundColor: "white"
+                    }
+                  }}
+                  date={estimatedTime}
+                  is24Hour
+                  mode="time"
+                  placeholder=""
+                  format="HH:mm"
+                  confirmBtnText="Confirm"
+                  cancelBtnText="Cancel"
+                  iconComponent={<IconComponent />}
+                  onDateChange={date => {
+                    onChangeEstimatedTime(date);
+                  }}
+                />
+              </Item>
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  marginBottom: 3,
+                  minHeight: 16
+                }}
+              >
+                {timeOfDay ? "TIME OF DAY" : null}
+              </Label>
+
+              <Dropdown
+                value={timeOfDay}
+                fontSize={14}
+                activeLineWidth={0}
+                lineWidth={0}
+                placeholder="TIME OF DAY"
+                placeholderStyle={{
+                  color: "#cccccc",
+                  fontFamily: "OpenSans-bold",
+                  fontSize: 14
+                }}
+                textColor="#444444"
+                data={[
+                  {
+                    value: "Morning",
+                    label: "Morning"
+                  },
+                  {
+                    value: "Afternoon",
+                    label: "Afternoon"
+                  },
+                  {
+                    value: "Evening",
+                    label: "Evening"
+                  }
+                ]}
+                inputContainerStyle={{ paddingLeft: 7 }}
+                labelHeight={15}
+                pickerStyle={{
+                  borderBottomColor: "transparent",
+                  paddingLeft: 8,
+                  borderWidth: 0
+                }}
+                dropdownOffset={{ top: 0, left: 20 }}
+                containerStyle={{
+                  width: "100%",
+                  paddingLeft: 5,
+                  height: 56.2,
+                  backgroundColor: "white",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                  borderColor: "#cccccc"
+                }}
+                onChangeText={text => onChangetimeOfDay(text)}
+              />
+            </View>
+          </View>
+
+          <View style={{ flexDirection: "row" }}>
+            <View style={{ flex: 1, marginRight: 5 }}>
+              <OutlinedTextField
+                containerStyle={{ marginTop: 20 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                tintColor="#666666"
+                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
+                fontSize={14}
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                activeLineWidth={0}
+                lineWidth={0}
+                textColor="#444444"
+                inputContainerStyle={{
+                  width: "100%",
+                  height: 56.2,
+                  backgroundColor: "white",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                  borderColor: "#cccccc"
+                }}
+                style={{ height: 25 }}
+                label="WHEN ALERT"
+                onChangeText={text => onChangeAlert(text)}
+                value={moveTypeAlert}
+              />
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  marginBottom: 3,
+                  minHeight: 16
+                }}
+              >
+                {moveTypeAlertImportance ? "ALERT STATUS" : null}
+              </Label>
+
+              <Dropdown
+                value={moveTypeAlertImportance}
+                fontSize={14}
+                activeLineWidth={0}
+                lineWidth={0}
+                placeholder="ALERT STATUS"
+                placeholderStyle={{
+                  color: "#cccccc",
+                  fontFamily: "OpenSans-bold",
+                  fontSize: 14
+                }}
+                textColor="#444444"
+                data={[
+                  {
+                    value: "text_success",
+                    label: "Info"
+                  },
+                  {
+                    value: "text_warning",
+                    label: "Caution"
+                  },
+                  {
+                    value: "text_danger",
+                    label: "Warningtext_danger"
+                  }
+                ]}
+                inputContainerStyle={{ paddingLeft: 7 }}
+                labelHeight={15}
+                pickerStyle={{
+                  borderBottomColor: "transparent",
+                  paddingLeft: 8,
+                  borderWidth: 0
+                }}
+                dropdownOffset={{ top: 0, left: 20 }}
+                containerStyle={{
+                  width: "100%",
+                  paddingLeft: 5,
+                  height: 56.2,
+                  backgroundColor: "white",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                  borderColor: "#cccccc"
+                }}
+                onChangeText={text => alertType(text)}
+              />
+            </View>
+          </View>
+
+          <View style={{ flexDirection: "row" }}>
+            <View style={{ flex: 1 }}>
+              <OutlinedTextField
+                containerStyle={{ marginTop: 20 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                labelFontSize={12}
+                tintColor="#666666"
+                baseColor={notes ? "#666666" : "#cccccc"}
+                fontSize={14}
+                labelOffset={{ y0: 20, y1: -20, x0: 0, x1: -10 }}
+                activeLineWidth={0}
+                lineWidth={0}
+                textColor="#444444"
+                multiline
+                inputContainerStyle={{
+                  width: "100%",
+                  height: 100,
+                  backgroundColor: "white",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                  borderColor: "#cccccc"
+                }}
+                style={{ height: 100 }}
+                label="WHEN NOTES"
+                onChangeText={text => onChangeNotes(text)}
+                value={notes}
+              />
+            </View>
+          </View>
+
+          <View
+            style={{
+              flexDirection: "row",
+              borderBottomWidth: 1,
+              borderBottomColor: "#ccc",
+              paddingBottom: 10,
+              paddingTop: 10,
+              marginBottom: 5,
+              alignItems: "center"
+            }}
+          >
+            <FontAwesome5 name="map-marker-alt" color="#666666" size={14} />
+            <Text
+              style={{
+                paddingLeft: 10,
+                fontSize: 16,
+                fontFamily: "OpenSans-bold",
+                fontWeight: "600",
+                color: "#666666"
+              }}
+            >
+              Start Location
+            </Text>
+          </View>
+
+          <View style={{ flexDirection: "row", marginBottom: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+              >
+                VACANCY TIME
+              </Label>
+
+              <Item
+                style={{
+                  marginLeft: 0,
+                  height: 56.2,
+                  borderWidth: 0,
+                  borderBottomWidth: 0
+                }}
+              >
+                <DatePicker
+                  // disabled={disableInput}
+                  style={{ width: "100%" }}
+                  customStyles={{
+                    dateInput: {
+                      borderRadius: 4,
+                      borderColor: "#cccccc",
+                      borderWidth: 1,
+                      height: 56.2,
+                      backgroundColor: "white"
+                    }
+                  }}
+                  date={vacancyTime}
+                  is24Hour
+                  mode="time"
+                  // placeholder=" "
+                  placeholder=""
+                  format="HH:mm"
+                  confirmBtnText="Confirm"
+                  cancelBtnText="Cancel"
+                  iconComponent={<IconComponent />}
+                  onDateChange={date => {
+                    onChangevacancyTime(date);
+                  }}
+                />
+              </Item>
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+              >
+                ELEVATOR START
+              </Label>
+              <Item
+                style={{
+                  marginLeft: 0,
+                  height: 56.2,
+                  borderWidth: 0,
+                  borderBottomWidth: 0
+                }}
+              >
+                <DatePicker
+                  // disabled={disableInput}
+                  style={{ width: "100%" }}
+                  customStyles={{
+                    dateInput: {
+                      borderRadius: 4,
+                      borderColor: "#cccccc",
+                      borderWidth: 1,
+                      height: 56.2,
+                      backgroundColor: "white"
+                    }
+                  }}
+                  date={elevatorBookingStart}
+                  is24Hour
+                  mode="time"
+                  placeholder=""
+                  format="HH:mm"
+                  // placeholder=" "
+                  confirmBtnText="Confirm"
+                  cancelBtnText="Cancel"
+                  iconComponent={<IconComponent />}
+                  onDateChange={date => {
+                    onChangeElevatorBookingStart(date);
+                  }}
+                />
+              </Item>
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+              >
+                ELEVATOR STOP
+              </Label>
+              <Item
+                style={{
+                  marginLeft: 0,
+                  height: 56.2,
+                  borderWidth: 0,
+                  borderBottomWidth: 0
+                }}
+              >
+                <DatePicker
+                  // disabled={disableInput}
+                  style={{ width: "100%" }}
+                  customStyles={{
+                    dateInput: {
+                      borderRadius: 4,
+                      borderColor: "#cccccc",
+                      borderWidth: 1,
+                      height: 56.2,
+                      backgroundColor: "white"
+                    }
+                  }}
+                  date={elevatorBookingStop}
+                  is24Hour
+                  mode="time"
+                  placeholder=""
+                  format="HH:mm"
+                  confirmBtnText="Confirm"
+                  cancelBtnText="Cancel"
+                  iconComponent={<IconComponent />}
+                  onDateChange={date => {
+                    onChangeElevatorBookingStop(date);
+                  }}
+                />
+              </Item>
+            </View>
+          </View>
+          <View
+            style={{
+              flexDirection: "row",
+              borderBottomWidth: 1,
+              borderBottomColor: "#ccc",
+              paddingBottom: 10,
+              paddingTop: 10,
+              marginBottom: 5,
+              alignItems: "center"
+            }}
+          >
+            {/* <Image style={{width:15,height:15}} source={require('../../images/home.png')} /> */}
+            <FontAwesome5 name="map-marker-alt" color="#666666" size={14} />
+            <Text
+              style={{
+                paddingLeft: 10,
+                fontSize: 16,
+                fontFamily: "OpenSans-bold",
+                fontWeight: "600",
+                color: "#666666"
+              }}
+            >
+              Stop Location
+            </Text>
+          </View>
+          <View style={{ flexDirection: "row", marginBottom: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+              >
+                POSSESSION TIME
+              </Label>
+              <Item
+                style={{
+                  marginLeft: 0,
+                  height: 56.2,
+                  borderWidth: 0,
+                  borderBottomWidth: 0
+                }}
+              >
+                <DatePicker
+                  // disabled={disableInput}
+                  style={{ width: "100%" }}
+                  customStyles={{
+                    dateInput: {
+                      borderRadius: 4,
+                      borderColor: "#cccccc",
+                      borderWidth: 1,
+                      height: 56.2,
+                      backgroundColor: "white"
+                    }
+                  }}
+                  date={possessionTime}
+                  is24Hour
+                  mode="time"
+                  placeholder=""
+                  format="HH:mm"
+                  confirmBtnText="Confirm"
+                  cancelBtnText="Cancel"
+                  iconComponent={<IconComponent />}
+                  onDateChange={date => {
+                    onChangePossessionTime(date);
+                  }}
+                />
+              </Item>
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+              >
+                ELEVATOR START
+              </Label>
+              <Item
+                style={{
+                  marginLeft: 0,
+                  height: 56.2,
+                  borderWidth: 0,
+                  borderBottomWidth: 0
+                }}
+              >
+                <DatePicker
+                  // disabled={disableInput}
+                  style={{ width: "100%" }}
+                  customStyles={{
+                    dateInput: {
+                      borderRadius: 4,
+                      borderColor: "#cccccc",
+                      borderWidth: 1,
+                      height: 56.2,
+                      backgroundColor: "white"
+                    }
+                  }}
+                  date={elevatorBookingStartsec}
+                  is24Hour
+                  mode="time"
+                  placeholder=""
+                  format="HH:mm"
+                  confirmBtnText="Confirm"
+                  cancelBtnText="Cancel"
+                  iconComponent={<IconComponent />}
+                  onDateChange={date => {
+                    onChangeElevatorBookingStartsec(date);
+                  }}
+                />
+              </Item>
+            </View>
+            <View style={{ flex: 1, marginLeft: 5 }}>
+              <Label
+                numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+              >
+                ELEVATOR STOP
+              </Label>
+              <Item
+                style={{
+                  marginLeft: 0,
+                  height: 56.2,
+                  borderWidth: 0,
+                  borderBottomWidth: 0
+                }}
+              >
+                <DatePicker
+                  // disabled={disableInput}
+                  style={{ width: "100%" }}
+                  customStyles={{
+                    dateInput: {
+                      borderRadius: 4,
+                      borderColor: "#cccccc",
+                      borderWidth: 1,
+                      height: 56.2,
+                      backgroundColor: "white"
+                    }
+                  }}
+                  date={elevatorBookingStopsec}
+                  is24Hour
+                  mode="time"
+                  placeholder=""
+                  format="HH:mm"
+                  confirmBtnText="Confirm"
+                  cancelBtnText="Cancel"
+                  iconComponent={<IconComponent />}
+                  onDateChange={date => {
+                    onChangeElevatorBookingStopsec(date);
+                  }}
+                />
+              </Item>
+            </View>
+          </View>
+        </Form>
+      </KeyboardAvoidingView>
+
+      {/* {stateWhen && stateWhen.date && stateWhen.time ? (
         <ContentValuesWhenSection>
           <Label>Date and Time</Label>
-          <Values>{`${state_when.date} ${state_when.time}`}</Values>
+          <Values>{`${stateWhen.date} ${stateWhen.time}`}</Values>
         </ContentValuesWhenSection>
       ) : null}
 
-      {state_when && state_when.details && state_when.details.time_range ? (
+      {stateWhen && stateWhen.details && stateWhen.details.time_range ? (
         <ContentValuesWhenSection>
           <Label>Range</Label>
-          <Values>{state_when.details.time_range}</Values>
+          <Values>{stateWhen.details.time_range}</Values>
         </ContentValuesWhenSection>
       ) : null}
 
-      {state_when && state_when.note ? (
+      {stateWhen && stateWhen.note ? (
         <ContentValuesWhenSection>
           <Label>Note</Label>
-          <Values>{state_when.note}</Values>
+          <Values>{stateWhen.note}</Values>
         </ContentValuesWhenSection>
       ) : null}
 
@@ -52,44 +880,44 @@ export default function WhenSection({ when }) {
       </LocationContent>
 
       {when &&
-      state_when.start_location &&
-      state_when.start_location.vacancy_time ? (
+      stateWhen.start_location &&
+      stateWhen.start_location.vacancy_time ? (
         <ContentValuesWhenSection>
           <Label>Vacancy Time</Label>
-          <Values>{state_when.start_location.vacancy_time}</Values>
-          {/* <LocationInput
+          <Values>{stateWhen.start_location.vacancy_time}</Values> */}
+      {/* <LocationInput
               editable={false}
-              value={state_when.start_location.vacancy_time}
+              value={stateWhen.start_location.vacancy_time}
             /> */}
-        </ContentValuesWhenSection>
+      {/* </ContentValuesWhenSection>
       ) : null}
 
-      {state_when &&
-      state_when.start_location &&
-      state_when.start_location.vacancy_elevator_start ? (
+      {stateWhen &&
+      stateWhen.start_location &&
+      stateWhen.start_location.vacancy_elevator_start ? (
         <ContentValuesWhenSection>
           <Label>Elevator Booking Start</Label>
-          <Values>{state_when.start_location.vacancy_elevator_start}</Values>
+          <Values>{stateWhen.start_location.vacancy_elevator_start}</Values> */}
 
-          {/* <LocationInput
+      {/* <LocationInput
               editable={false}
-              value={state_when.start_location.vacancy_elevator_start}
+              value={stateWhen.start_location.vacancy_elevator_start}
             /> */}
-        </ContentValuesWhenSection>
+      {/* </ContentValuesWhenSection>
       ) : null}
 
-      {state_when &&
-      state_when.start_location &&
-      state_when.start_location.vacancy_elevator_stop ? (
+      {stateWhen &&
+      stateWhen.start_location &&
+      stateWhen.start_location.vacancy_elevator_stop ? (
         <ContentValuesWhenSection>
           <Label>Elevator Booking Stop</Label>
-          <Values>{state_when.start_location.vacancy_elevator_stop}</Values>
+          <Values>{stateWhen.start_location.vacancy_elevator_stop}</Values> */}
 
-          {/* <LocationInput
+      {/* <LocationInput
               editable={false}
               value={when.start_location.vacancy_elevator_stop}
             /> */}
-        </ContentValuesWhenSection>
+      {/* </ContentValuesWhenSection>
       ) : null}
 
       <LocationContent>
@@ -99,49 +927,49 @@ export default function WhenSection({ when }) {
         </LocationTitleContent>
       </LocationContent>
 
-      {state_when &&
-      state_when.stop_location &&
-      state_when.stop_location.possession_time ? (
+      {stateWhen &&
+      stateWhen.stop_location &&
+      stateWhen.stop_location.possession_time ? (
         <ContentValuesWhenSection>
           <Label>Possession Time</Label>
-          <Values>{state_when.stop_location.possession_time}</Values>
+          <Values>{stateWhen.stop_location.possession_time}</Values> */}
 
-          {/* <LocationInput
+      {/* <LocationInput
               editable={false}
-              value={state_when.stop_location.possession_time}
+              value={stateWhen.stop_location.possession_time}
             /> */}
-        </ContentValuesWhenSection>
+      {/* </ContentValuesWhenSection>
       ) : null}
 
-      {state_when &&
-      state_when.stop_location &&
-      state_when.stop_location.possession_elevator_start ? (
+      {stateWhen &&
+      stateWhen.stop_location &&
+      stateWhen.stop_location.possession_elevator_start ? (
         <ContentValuesWhenSection>
           <Label>Elevator Booking Start</Label>
-          <Values>{state_when.stop_location.possession_elevator_start}</Values>
+          <Values>{stateWhen.stop_location.possession_elevator_start}</Values> */}
 
-          {/* <LocationInput
+      {/* <LocationInput
               editable={false}
-              value={state_when.stop_location.possession_elevator_start}
+              value={stateWhen.stop_location.possession_elevator_start}
             /> */}
-        </ContentValuesWhenSection>
+      {/* </ContentValuesWhenSection>
       ) : null}
 
-      {state_when &&
-      state_when.stop_location &&
-      state_when.stop_location.possession_elevator_stop ? (
+      {stateWhen &&
+      stateWhen.stop_location &&
+      stateWhen.stop_location.possession_elevator_stop ? (
         <ContentValuesWhenSection>
           <Label>Elevator Booking Stop</Label>
-          <Values>{state_when.stop_location.possession_elevator_stop}</Values>
+          <Values>{stateWhen.stop_location.possession_elevator_stop}</Values> */}
 
-          {/* <LocationInput
+      {/* <LocationInput
               editable={false}
-              value={state_when.stop_location.possession_elevator_stop}
+              value={stateWhen.stop_location.possession_elevator_stop}
             /> */}
-        </ContentValuesWhenSection>
+      {/* </ContentValuesWhenSection>
       ) : null}
 
-      {state_when && state_when.note ? (
+      {stateWhen && stateWhen.note ? (
         <>
           <LocationContent>
             <LocationTitleContent>
@@ -151,10 +979,10 @@ export default function WhenSection({ when }) {
           </LocationContent>
 
           <ContentValuesWhenSection>
-            <Label>{state_when.note}</Label>
+            <Label>{stateWhen.note}</Label>
           </ContentValuesWhenSection>
         </>
-      ) : null}
+      ) : null} */}
     </ContainerWhenSection>
   );
 }

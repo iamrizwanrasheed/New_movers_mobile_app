@@ -22,9 +22,10 @@ function HeaderSchedule({ navigation, openModalTruck, profileInTruck }) {
           <Icon name="md-menu" size={26} style={styles.iconColor} />
         </Button>
       </View>
+
       <TouchableOpacity style={styles.contentTitle} onPress={openModalTruck}>
         <View style={styles.contentMainTitleAndIcon}>
-          <Text style={styles.mainTitle}>Statement</Text>
+          <Text style={styles.mainTitle}>Schedule</Text>
           <FontAwesome5
             name="sort-down"
             size={20}

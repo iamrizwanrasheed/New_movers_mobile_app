@@ -6,6 +6,7 @@ import {
   CHANGE_PROFILES_STAFF,
   CHANGE_PROFILES_TRUCK,
   DELETE_AVAILABILITY_MOVER_TIME,
+  LOADING_AVAILABLE,
   OPEN_MONTH_VIEW,
   OPEN_TRUCKS,
   SCHEDULE_TRUCK_SELECT,
@@ -53,6 +54,11 @@ export const setAvailabilityMoverTime = payload => ({
   payload
 });
 
+export const loadingAvailable = loading => ({
+  type: LOADING_AVAILABLE,
+  loading
+});
+
 export const deleteAvailabilityMoverTime = indexOccupation => ({
   type: DELETE_AVAILABILITY_MOVER_TIME,
   indexOccupation
@@ -61,8 +67,9 @@ export const deleteAvailabilityMoverTime = indexOccupation => ({
 // thunks
 
 export const scheduleAvailableAction = () => async dispatch => {
-  dispatch(openTrucks(!true));
+  dispatch(openTrucks(true));
   try {
+    dispatch(loadingAvailable(true));
     const { data } = await getAvailableTime();
     if (data) {
       dispatch(
@@ -71,7 +78,10 @@ export const scheduleAvailableAction = () => async dispatch => {
         })
       );
     }
+    dispatch(loadingAvailable(false));
   } catch (err) {
+    dispatch(loadingAvailable(false));
+
     // console.log(err);
   }
 };

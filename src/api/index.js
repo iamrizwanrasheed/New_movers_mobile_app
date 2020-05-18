@@ -173,6 +173,49 @@ export const getAvailableTime = async () => {
   return Promise.reject(new Error("Error in get availability"));
 };
 
+export const deleteAvailableTime = async id => {
+  const company = await AsyncStorage.getItem("company");
+  const token = await AsyncStorage.getItem("access_token");
+
+  if (company === "oomovers") {
+    try {
+      const response = await fetch(
+        `${API_OOMOVERS_URL}delete_availablility/${id}`,
+        {
+          method: "DELETE",
+          headers: getHeaders(token, API_OOMOVERS_KEY)
+        }
+      );
+      const responseJson = await response.json();
+
+      return responseJson;
+      // eslint-disable-next-line no-empty
+    } catch (err) {}
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      const response = await fetch(`${customUrl}delete_availablility/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(token, other_company_key)
+      });
+      const responseJson = await response.json();
+
+      return responseJson;
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Error in delete availability"));
+};
+
 // API for signin
 export const login = async (data, company) => {
   function testResult(result) {
@@ -544,4 +587,28 @@ export const setSendInvoiceStageAPI = async (
   }
 
   return Promise.reject(new Error("Invalid company"));
+};
+
+export const subsource = async (val, token, company_key) => {
+  // console.log(token, "testsubsourec", company_key, "test", val);
+  return fetch(`${API_OOMOVERS_URL}get_subsource_by_source?source=${val}`, {
+    method: "GET",
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  }).then(response => response.json());
+};
+
+export const WhatRooms = async (token, company_key, id) => {
+  // console.log(token, company_key, id, "rommss");
+  return fetch(`${API_OOMOVERS_URL}${id}/get_move_record_rooms`, {
+    method: "GET",
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  }).then(response => response.json());
+};
+
+export const RoomDetails = async token => {
+  // console.log(token);
+  return fetch(`${API_OOMOVERS_URL}get_all_rooms`, {
+    method: "GET",
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  }).then(response => response.json());
 };

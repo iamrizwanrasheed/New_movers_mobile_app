@@ -2,17 +2,17 @@
 import React, { useState, useEffect } from "react"; // useRef
 import moment from "moment";
 import PropTypes from "prop-types";
+import { useSelector, useDispatch } from "react-redux";
 
 import {
-  View,
-  ScrollView,
   Dimensions,
+  Modal,
+  ScrollView,
   Text,
   TouchableOpacity,
-  Modal
+  View
   // Animated
 } from "react-native";
-import { useSelector, useDispatch } from "react-redux";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { setLocale } from "../../../utils/schedule/utils";
@@ -31,15 +31,15 @@ const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const TIME_LABELS_COUNT = 17;
 
 const WeekView = ({
-  onSwipePrev,
-  onSwipeNext,
   events,
-  selectedDate,
+  formatDateHeader,
+  headerStyle,
+  locale,
   numberOfDays,
   onEventPress,
-  headerStyle,
-  formatDateHeader,
-  locale
+  onSwipeNext,
+  onSwipePrev,
+  selectedDate
 }) => {
   const [currentMoment, setCurrentMoment] = useState(
     selectedDate || new Date()
@@ -243,7 +243,6 @@ const WeekView = ({
             position: "absolute",
             bottom: 10,
             left: "25%",
-            // width: "20%",
             height: 50,
             borderRadius: 50,
             backgroundColor: "#fff",

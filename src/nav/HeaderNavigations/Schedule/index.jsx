@@ -57,6 +57,23 @@ function ScheduleHeader({ navigation }) {
         }}
       >
         <IconToggle
+          name="user-clock"
+          size={18}
+          color={showMoverTimeAvailable ? "#4285f4" : "gray"}
+          onPress={() =>
+            dispatch(showAvailabilityMoverTime(!showMoverTimeAvailable))
+          }
+        />
+      </View>
+
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center"
+        }}
+      >
+        <IconToggle
           name="md-calendar"
           size={18}
           color="gray"

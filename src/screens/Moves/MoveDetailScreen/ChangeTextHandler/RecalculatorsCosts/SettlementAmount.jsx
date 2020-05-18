@@ -12,7 +12,7 @@ function SettlementAmount(value, data, updateSettlementCostAmount) {
   let newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -
-    parseFloat(data.move.pst);
+    parseFloat(data.move.pst || 0);
   newTotalCost =
     parseFloat(newTotalCost) +
     parseFloat(data.money.settlement.amount || 0) -
