@@ -2,7 +2,7 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
-import React, { useEffect, useState,useLayoutEffect } from "react";
+import React, { useEffect, useState, useLayoutEffect } from "react";
 import * as Font from "expo-font";
 import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
@@ -15,7 +15,7 @@ import {
   AsyncStorage,
   KeyboardAvoidingView,
   Platform,
-  RefreshControl,TextInput,
+  RefreshControl,
   StatusBar
 } from "react-native";
 
@@ -152,7 +152,7 @@ function MoveDetailScreen(props) {
     //  console.log(name);
     setStateCompanyName(companyNameLocal);
   }
-   console.log('stateData' ,stateData);
+  // console.log("stateData", stateData);
   async function loadFont() {
     await Font.loadAsync({
       "roboto-regular": robotoRegular,
@@ -205,7 +205,6 @@ function MoveDetailScreen(props) {
       });
     }
 
-
     // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
     //   console.log(responseJson);
     //   // console.log(responseJson.data, "HIroomstest");
@@ -251,9 +250,9 @@ function MoveDetailScreen(props) {
     const moveRecordId = navigation.getParam("id");
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
-    console.log(moveRecordId,'moveRecordId');
+    // console.log(moveRecordId, "moveRecordId");
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
-    console.log(data);
+    // console.log(data);
     if (data) {
       setStateData(data);
       const { stage, sub_stage, color } = data;
@@ -321,7 +320,7 @@ function MoveDetailScreen(props) {
   }
 
   useLayoutEffect(() => {
-    const moveRecordId = navigation.getParam("id");
+    // const moveRecordId = navigation.getParam("id");
     // navigation.setParams({
     //   getMoveDetails
     // });
@@ -341,74 +340,12 @@ function MoveDetailScreen(props) {
     // return () => {
     //       console.log('leavenow')
     //       setStateData({});
-          
+
     //       }
   }, []);
 
   useEffect(() => {
-    if (!move.isFetching && stateData !== move.data) {
-      // console.log(props.move.data); err here
-
-      const { stage, sub_stage, color } = move.data;
-      const { received } = move.data.move;
-
-      let message;
-      let actionColor;
-      let actionName;
-      let actionIcon;
-      // Set the header bar color param to the current color returned from API
-      navigation.setParams({ color });
-      // Conditions checking stage, substage, received, invoice sent and invoice accepted
-      if ((stage === "Book" || stage === null) && sub_stage === "Start") {
-        // Move is Booked and is Started, extra check stage === null because some exceptions
-        actionColor = "#ea4335";
-        actionName = "stop";
-        actionIcon = "stop";
-      } else if ((stage === "Book" || stage === null) && sub_stage === "Stop") {
-        actionColor = "#b8cc00";
-        actionName = "sendInvoice";
-        actionIcon = "money";
-      } else if (
-        (stage === "Book" || stage === null) &&
-        !received &&
-        sub_stage !== "Invoice"
-      ) {
-        // Move is Booked and need Confirm
-        actionColor = "#34a853";
-        actionName = "confirm";
-        actionIcon = "check";
-      } else if (
-        (stage === "Book" || stage === null) &&
-        received &&
-        sub_stage !== "Invoice"
-      ) {
-        // Move is Booked and is confirmed
-        actionColor = "#34a853";
-        actionName = "start";
-        actionIcon = "play";
-      } else if (sub_stage === "Invoice") {
-        actionColor = "#1e88e5";
-        actionName = "submit";
-        actionIcon = "share";
-      }
-      // Show Unconfirmed by message if "unconfirmed" property has values
-      if (move.data.unconfirmed) {
-        message = ` Unconfirmed by ${move.data.unconfirmed}`;
-      }
-      // Check for substage Payment and Post and overwrite all message built with the following
-      if (sub_stage === "Payment") {
-        message = "Unposted";
-      }
-      if (sub_stage === "Post") {
-        message = "";
-      }
-      /* END Total cost and taxes calulation */
-      setStateData(move.data || {});
-      setStateAlert(message);
-      setStateActionColor(actionColor);
-      setStateActionIcon(actionIcon);
-      setStateActionName(actionName);
-    }
+    moveRecordDetails();
   }, [move]);
 
   function toggleCompleteModal() {
@@ -516,7 +453,7 @@ function MoveDetailScreen(props) {
         break;
       case "submit":
         // Get move record to check if move is completed or not
-        const moveId = navigation.getParam("id");;
+        const moveId = navigation.getParam("id");
         try {
           const token = await AsyncStorage.getItem("access_token");
           const companyNameLocal = await AsyncStorage.getItem("company");
@@ -533,7 +470,7 @@ function MoveDetailScreen(props) {
                 type: "error"
               });
               getMoveDetails(moveId);
-              console.log(moveRecordId,'moveRecordId2');
+              // console.log(moveRecordId, "moveRecordId2");
             } else {
               toggleCompleteModal();
             }
@@ -581,21 +518,25 @@ function MoveDetailScreen(props) {
       />
     );
   }
-  function setLoadingfun(val){
-    setLoading(val)
+
+  function setLoadingfun(val) {
+    setLoading(val);
   }
-  function setCardTypefun(val){
+
+  function setCardTypefun(val) {
     setCardType(val);
   }
-  function setShowSavefun(val){
+
+  function setShowSavefun(val) {
     setShowSave(val);
   }
- function setStateDatafun (data){
-  setStateData({
-    ...stateData,
-    who: data.who
-  });
- } 
+
+  function setStateDatafun(data) {
+    setStateData({
+      ...stateData,
+      who: data.who
+    });
+  }
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
   return (

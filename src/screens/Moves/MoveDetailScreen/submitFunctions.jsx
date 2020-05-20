@@ -1,7 +1,7 @@
 import { AsyncStorage } from "react-native";
 import { updateMoveDetails } from "../../../api";
 
-async function submitWho( 
+async function submitWho(
   setLoadingfun,
   setCardTypefun,
   setShowSavefun,
@@ -13,7 +13,7 @@ async function submitWho(
   setCardTypefun("");
   setShowSavefun(false);
   setLoadingfun(true);
-  console.log(item)
+  // console.log(item);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
 
@@ -55,7 +55,7 @@ async function submitWho(
     }
   ];
 
-  console.log(dataRequest,moveId,company,token);
+  console.log(dataRequest, moveId, company, token);
 
   const { data } = await updateMoveDetails(
     token,
@@ -199,7 +199,7 @@ async function submitWhat(
     setStateDatafun(data);
   }
 
-  setLoading(false);
+  // setLoading(false);
 }
 
 async function submitWhen(
@@ -420,7 +420,8 @@ async function updateRooms(
   setStateDatafun,
   stateData,
   items,
-   whatRoomsDeatils) {
+  whatRoomsDeatils
+) {
   setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
@@ -479,10 +480,7 @@ async function updateRooms(
   setLoadingfun(false);
 }
 
-async function submitLoadingDetails(
-  setLoadingfun,
-  stateData,
-  item) {
+async function submitLoadingDetails(setLoadingfun, stateData, item) {
   setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
@@ -537,7 +535,7 @@ async function submitLoadingDetails(
     }
   ];
 
-  console.log(dataRequest);
+  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -547,7 +545,7 @@ async function submitLoadingDetails(
   );
 
   if (data) {
-    console.log(data, "HI");
+    // console.log(data, "HI");
   }
   setLoadingfun(false);
 }
