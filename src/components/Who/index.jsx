@@ -161,9 +161,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   value={name}
                   onChangeText={text => onChangeName(text)}
                 />
-                <TextInput
-                value={name}
-                ></TextInput>
               </View>
             ) : null}
 
@@ -447,9 +444,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 value={moveTypeAlert}
                 onChangeText={text => onChangeAlert(text)}
               />
-               <TextInput
-                value={moveTypeAlert}
-                ></TextInput>
+               
             </View>
             <View style={{ flex: 1, marginLeft: 5 }}>
               {moveTypeAlertImportance !== null &&
@@ -502,9 +497,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 }}
                 onChangeText={text => alertType(text)}
               />
-               <TextInput
-                value={moveTypeAlertImportance}
-                ></TextInput>
             </View>
           </View>
 
