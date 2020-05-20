@@ -320,7 +320,7 @@ function MoveDetailScreen(props) {
     setLoading(false);
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const moveRecordId = navigation.getParam("id");
     // navigation.setParams({
     //   getMoveDetails
@@ -338,11 +338,11 @@ function MoveDetailScreen(props) {
     //   // setStateData(stateData)
     // });
     // getMoveDetails(moveRecordId);
-    return () => {
-          console.log('leavenow')
-          setStateData({});
+    // return () => {
+    //       console.log('leavenow')
+    //       setStateData({});
           
-          }
+    //       }
   }, []);
 
   useEffect(() => {

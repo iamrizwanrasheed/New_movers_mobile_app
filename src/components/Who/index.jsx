@@ -37,17 +37,17 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
     setStatePermissions(permissions);
   }, [who, permissions]);
   useLayoutEffect(() => {
-    return () => {
-          console.log('leavenowwho')
-          setName('');
-          setCellPhone('');
-          setEmail('');
-          setMoveType('');
-          setNotes('');
-          setMoveTypeAlert('');
-          setSource('');
-          setSubSource('');
-          }
+    // return () => {
+    //       console.log('leavenowwho')
+    //       setName('');
+    //       setCellPhone('');
+    //       setEmail('');
+    //       setMoveType('');
+    //       setNotes('');
+    //       setMoveTypeAlert('');
+    //       setSource('');
+    //       setSubSource('');
+    //       }
   }, []);
   function editWho(item) {
     editShowSave("who", true, item);
