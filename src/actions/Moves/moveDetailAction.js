@@ -2466,6 +2466,7 @@ export const updateOtherCostAmount = (
       fieldsToUpdate,
       []
     );
+
     if (response.status === "ok") {
       dispatch(
         setOtherCostAmountDataSuccess(

@@ -2,13 +2,46 @@
 /* eslint-disable camelcase */
 /* eslint-disable no-underscore-dangle */
 import React, { useEffect, useState } from "react";
-import { Card, CardItem, View } from "native-base";
+import { Card, CardItem, View, Icon } from "native-base";
 import { Text, TouchableOpacity, Animated } from "react-native";
-import { FontAwesome } from "@expo/vector-icons";
+import { FontAwesome5 } from "@expo/vector-icons";
 
 import styles from "./stylesNatives";
 
-function ExpandableCard({ title, icon, info, move, children }) {
+const blueBookamove = "#4285f4";
+function ExpandableCard({
+  // news
+  cardType,
+  children,
+  clearData,
+  currentConteShow,
+  icon,
+  info,
+  move,
+  saveData,
+  showContent,
+  showCardExpand,
+  showExpandHow,
+  showExpandMoney,
+  showExpandWhat,
+  showExpandWhen,
+  showExpandWhere,
+  showExpandWho,
+  showSaveHow,
+  showSaveWhat,
+  showSaveWhen,
+  showSaveWhere,
+  showSaveWho,
+  showSaveReview,
+  showExpandreView,
+  submitData,
+  title,
+  setLoadingfun,
+  setCardTypefun,
+  setStateDatafun,
+  setShowSavefun,
+  stateData
+}) {
   const [state_title, set_state_title] = useState("");
   const [state_icon, set_state_icon] = useState("");
   const [state_info, set_state_info] = useState("");
@@ -17,6 +50,88 @@ function ExpandableCard({ title, icon, info, move, children }) {
   const [max_height, set_max_height] = useState(0);
   const [min_height, set_min_height] = useState(0);
   const [state_move, set_state_move] = useState({});
+
+  if (showContent === "who" && currentConteShow === "who") {
+    const initialValue = showExpandWho ? max_height + min_height : min_height;
+    const finalValue = showExpandWho ? min_height : max_height + min_height;
+    animation.setValue(initialValue);
+    Animated.spring(animation, {
+      toValue: finalValue,
+      friction: 10
+    }).start();
+    clearData("who");
+  }
+
+  if (showContent === "what" && currentConteShow === "what") {
+    const initialValue = showExpandWhat ? max_height + min_height : min_height;
+
+    const finalValue = showExpandWhat ? min_height : max_height + min_height;
+    animation.setValue(initialValue);
+    Animated.spring(animation, {
+      toValue: finalValue,
+      friction: 10
+    }).start();
+    clearData("what");
+  }
+
+  if (showContent === "where" && currentConteShow === "where") {
+    const initialValue = showExpandWhere ? max_height + min_height : min_height;
+
+    const finalValue = showExpandWhere ? min_height : max_height + min_height;
+    animation.setValue(initialValue);
+    Animated.spring(animation, {
+      toValue: finalValue,
+      friction: 10
+    }).start();
+    clearData("where");
+  }
+
+  if (showContent === "when" && currentConteShow === "when") {
+    const initialValue = showExpandWhen ? max_height + min_height : min_height;
+
+    const finalValue = showExpandWhen ? min_height : max_height + min_height;
+    animation.setValue(initialValue);
+    Animated.spring(animation, {
+      toValue: finalValue,
+      friction: 10
+    }).start();
+    clearData("when");
+  }
+
+  if (showContent === "how" && currentConteShow === "how") {
+    const initialValue = showExpandHow ? max_height + min_height : min_height;
+    const finalValue = showExpandHow ? min_height : max_height + min_height;
+    animation.setValue(initialValue);
+    Animated.spring(animation, {
+      toValue: finalValue,
+      friction: 10
+    }).start();
+    clearData("how");
+  }
+
+  if (showContent === "money" && currentConteShow === "money") {
+    const initialValue = showExpandMoney ? max_height + min_height : min_height;
+    const finalValue = showExpandMoney ? min_height : max_height + min_height;
+    animation.setValue(initialValue);
+    Animated.spring(animation, {
+      toValue: finalValue,
+      friction: 10
+    }).start();
+    clearData("money");
+  }
+
+  if (showContent === "review" && currentConteShow === "review") {
+    const initialValue = showExpandreView
+      ? max_height + min_height
+      : min_height;
+    const finalValue = showExpandreView ? min_height : max_height + min_height;
+    animation.setValue(initialValue);
+    Animated.spring(animation, {
+      toValue: finalValue,
+      friction: 10
+    }).start();
+    clearData("review");
+  }
 
   function toggle() {
     const initialValue = expanded ? max_height + min_height : min_height;
@@ -89,21 +204,191 @@ function ExpandableCard({ title, icon, info, move, children }) {
       <View style={styles.cardWrapper}>
         <Card style={styles.modifiedCard}>
           {/* Card Header container */}
-          <TouchableOpacity onPress={toggle}>
+          <TouchableOpacity
+            onPress={() => {
+              showCardExpand(showContent);
+            }}
+          >
             <CardItem
               style={styles.cardHeaderContainer}
               onLayout={_setMin_height}
             >
               {/* Title container */}
               <View style={styles.titleContainer}>
-                <FontAwesome
+                <FontAwesome5
                   name={state_icon || "support"}
-                  size={16}
-                  color="#7a7a7a"
+                  size={20}
+                  color="#aaaaaa"
                 />
                 <Text style={styles.title}>{state_title}</Text>
-                {state_info && !expanded ? (
+                {/* {state_info && !expanded ? (
                   <Text style={{ fontWeight: "bold" }}>{state_info}</Text>
+                ) : null} */}
+                {state_info &&
+                showContent === "who" &&
+                showSaveWho === false ? (
+                  <Text style={styles.textBold}>{state_info}</Text>
+                ) : null}
+
+                {state_info &&
+                showContent === "where" &&
+                showSaveWhere === false ? (
+                  <Text style={styles.textBold}>{state_info}</Text>
+                ) : null}
+
+                {state_info &&
+                showContent === "when" &&
+                showSaveWhen === false ? (
+                  <Text style={styles.textBold}>{state_info}</Text>
+                ) : null}
+
+                {state_info &&
+                showContent === "what" &&
+                showSaveWhat === false ? (
+                  <Text style={styles.textBold}>{state_info}</Text>
+                ) : null}
+
+                {state_info &&
+                showContent === "how" &&
+                showSaveHow === false ? (
+                  <Text style={styles.textBold}>{state_info}</Text>
+                ) : null}
+
+                {state_info && showContent === "money" ? (
+                  <Text style={styles.textBold}>{state_info}</Text>
+                ) : null}
+
+                {state_info &&
+                showContent === "review" &&
+                showSaveReview === false ? (
+                  <Text style={styles.textBold}>{state_info}</Text>
+                ) : null}
+
+                {cardType === "who" && showSaveWho === true ? (
+                  <TouchableOpacity
+                    style={{ position: "absolute", right: 10 }}
+                    onPress={() => {
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
+                    }}
+                  >
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
+                      <Icon
+                        style={{
+                          fontSize: 16,
+                          textAlign: "right",
+                          color: blueBookamove
+                        }}
+                        type="FontAwesome5"
+                        name="check"
+                      />
+                      SAVE
+                    </Text>
+                  </TouchableOpacity>
+                ) : null}
+                {cardType === "where" && showSaveWhere === true ? (
+                  <TouchableOpacity
+                    style={{ position: "absolute", right: 10 }}
+                    onPress={() => {
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
+                    }}
+                  >
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
+                      <Icon
+                        style={{
+                          fontSize: 16,
+                          textAlign: "right",
+                          color: blueBookamove
+                        }}
+                        type="FontAwesome5"
+                        name="check"
+                      />
+                      SAVE
+                    </Text>
+                  </TouchableOpacity>
+                ) : null}
+                {cardType === "when" && showSaveWhen === true ? (
+                  <TouchableOpacity
+                    style={{ position: "absolute", right: 10 }}
+                    onPress={() => {
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
+                    }}
+                  >
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
+                      <Icon
+                        style={{
+                          fontSize: 16,
+                          textAlign: "right",
+                          color: blueBookamove
+                        }}
+                        type="FontAwesome5"
+                        name="check"
+                      />
+                      SAVE
+                    </Text>
+                  </TouchableOpacity>
+                ) : null}
+                {cardType === "what" && showSaveWhat === true ? (
+                  <TouchableOpacity
+                    style={{ position: "absolute", right: 10 }}
+                    onPress={() => {
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
+                    }}
+                  >
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
+                      <Icon
+                        style={{
+                          fontSize: 16,
+                          textAlign: "right",
+                          color: blueBookamove
+                        }}
+                        type="FontAwesome5"
+                        name="check"
+                      />
+                      SAVE
+                    </Text>
+                  </TouchableOpacity>
+                ) : null}
+                {cardType === "how" && showSaveHow === true ? (
+                  <TouchableOpacity
+                    style={{ position: "absolute", right: 10 }}
+                    onPress={() => {
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
+                    }}
+                  >
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
+                      <Icon
+                        style={{
+                          fontSize: 16,
+                          textAlign: "right",
+                          color: blueBookamove
+                        }}
+                        type="FontAwesome5"
+                        name="check"
+                      />
+                      SAVE
+                    </Text>
+                  </TouchableOpacity>
+                ) : null}
+                {cardType === "Review" && showSaveReview === true ? (
+                  <TouchableOpacity
+                    style={{ position: "absolute", right: 10 }}
+                    onPress={() => {
+                      submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
+                    }}
+                  >
+                    <Text style={{ color: blueBookamove, fontWeight: "700" }}>
+                      <Icon
+                        style={{
+                          fontSize: 16,
+                          textAlign: "right",
+                          color: blueBookamove
+                        }}
+                        type="FontAwesome5"
+                        name="check"
+                      />
+                      SAVE
+                    </Text>
+                  </TouchableOpacity>
                 ) : null}
               </View>
             </CardItem>
@@ -120,7 +405,12 @@ function ExpandableCard({ title, icon, info, move, children }) {
         </Card>
       </View>
       {/* Alerts container */}
-      <View style={styles.alertContainer} onPress={toggle}>
+      <View
+        style={styles.alertContainer}
+        onPress={() => {
+          showCardExpand(showContent);
+        }}
+      >
         {React.Children.map(children, (child, i) => {
           // Ignore the second child
           if (i === 0) return;

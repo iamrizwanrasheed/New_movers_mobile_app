@@ -15,6 +15,10 @@ import AppNavigator from "./src/nav/AppNavigator";
 // const Ionicons = require("native-base/Fonts/Ionicons.ttf");
 const Roboto = require("native-base/Fonts/Roboto.ttf");
 const Roboto_medium = require("native-base/Fonts/Roboto_medium.ttf");
+const robotoRegular = require("./src/assets/fonts/Roboto-Regular.ttf");
+const robotoBold = require("./src/assets/fonts/Roboto-Bold.ttf");
+const openSansRegular = require("./src/assets/fonts/OpenSans-Regular.ttf");
+const openSansSemiBold = require("./src/assets/fonts/OpenSans-SemiBold.ttf");
 
 export default function App() {
   const [is_ready, set_is_ready] = useState(false);
@@ -23,6 +27,10 @@ export default function App() {
     await Font.loadAsync({
       Roboto,
       Roboto_medium,
+      "roboto-regular": robotoRegular,
+      "roboto-bold": robotoBold,
+      "OpenSans-regular": openSansRegular,
+      "OpenSans-bold": openSansSemiBold,
       ...Ionicons.font
     });
     set_is_ready(true);

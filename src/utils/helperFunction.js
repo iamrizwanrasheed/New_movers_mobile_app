@@ -289,6 +289,11 @@ export const getCommaSeparatedValues = (
 export const getFormattedDate = date =>
   `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}`;
 
+export const getFormattedDateMoves = date =>
+  ` ${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}${
+    getHour(date) >= 12 ? "pm" : "am"
+  }`;
+
 /**
  * Helper function to convert number of month to string
  * @param {number} monthNumber
@@ -396,3 +401,16 @@ const getHour = date => date.split("T")[1].split(":")[0];
  * @param {date} date
  */
 const getMinute = date => date.split("T")[1].split(":")[1];
+
+export const getFormattedClientName = name => {
+  const nameparts = name.split(" ");
+  let initials;
+  if (nameparts[0]) {
+    [initials] = nameparts;
+  }
+  if (nameparts[1]) {
+    initials = `${initials} ${nameparts[1].substring(0, 1).toUpperCase()}`;
+  }
+  // let initials = nameparts[0]+' '+;
+  return initials;
+};
