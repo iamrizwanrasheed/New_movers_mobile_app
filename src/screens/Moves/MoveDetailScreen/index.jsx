@@ -2,7 +2,7 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState,useLayoutEffect } from "react";
 import * as Font from "expo-font";
 import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
@@ -15,7 +15,7 @@ import {
   AsyncStorage,
   KeyboardAvoidingView,
   Platform,
-  RefreshControl,
+  RefreshControl,TextInput,
   StatusBar
 } from "react-native";
 
@@ -152,7 +152,7 @@ function MoveDetailScreen(props) {
     //  console.log(name);
     setStateCompanyName(companyNameLocal);
   }
-
+   console.log('stateData' ,stateData);
   async function loadFont() {
     await Font.loadAsync({
       "roboto-regular": robotoRegular,
@@ -251,8 +251,9 @@ function MoveDetailScreen(props) {
     const moveRecordId = navigation.getParam("id");
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
-
+    console.log(moveRecordId,'moveRecordId');
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
+    console.log(data);
     if (data) {
       setStateData(data);
       const { stage, sub_stage, color } = data;
@@ -314,22 +315,34 @@ function MoveDetailScreen(props) {
       setStateActionColor(actionColor);
       setStateActionIcon(actionIcon);
       setStateActionName(actionName);
-      setStateData(move.data || {});
+      // setStateData(move.data || {});
     }
     setLoading(false);
   }
 
   useEffect(() => {
     const moveRecordId = navigation.getParam("id");
-    navigation.setParams({
-      getMoveDetails
-    });
+    // navigation.setParams({
+    //   getMoveDetails
+    // });
 
     loadFont();
     company();
     whatRoomsDeatils();
     moveRecordDetails();
-    getMoveDetails(moveRecordId);
+    // console.log(moveRecordId,'moveRecordId');
+    // updateMoveDetails(token,company,moveid,data,[]).then((responseJson) => {
+    //   setloading(false);
+    //   console.log(responseJson,'HI');
+    //   // stateData.what=responseJson.data.what;
+    //   // setStateData(stateData)
+    // });
+    // getMoveDetails(moveRecordId);
+    return () => {
+          console.log('leavenow')
+          setStateData({});
+          
+          }
   }, []);
 
   useEffect(() => {
@@ -503,7 +516,7 @@ function MoveDetailScreen(props) {
         break;
       case "submit":
         // Get move record to check if move is completed or not
-        const moveId = stateData.move.id;
+        const moveId = navigation.getParam("id");;
         try {
           const token = await AsyncStorage.getItem("access_token");
           const companyNameLocal = await AsyncStorage.getItem("company");
@@ -520,6 +533,7 @@ function MoveDetailScreen(props) {
                 type: "error"
               });
               getMoveDetails(moveId);
+              console.log(moveRecordId,'moveRecordId2');
             } else {
               toggleCompleteModal();
             }

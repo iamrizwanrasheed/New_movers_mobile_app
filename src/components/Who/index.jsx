@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
-import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
+import React, { useEffect, useState,useLayoutEffect } from "react";
+import { AsyncStorage, KeyboardAvoidingView, View,TextInput } from "react-native";
 import { Dropdown } from "react-native-material-dropdown";
 import { Form, Label } from "native-base";
 import { OutlinedTextField } from "react-native-material-textfield";
@@ -32,11 +32,23 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
   const [subSource, setSubSource] = useState(move.move_subsource_id);
   const [subSourceData, setSubSourceData] = useState([]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setStateWho(who);
     setStatePermissions(permissions);
   }, [who, permissions]);
-
+  useLayoutEffect(() => {
+    return () => {
+          console.log('leavenowwho')
+          setName('');
+          setCellPhone('');
+          setEmail('');
+          setMoveType('');
+          setNotes('');
+          setMoveTypeAlert('');
+          setSource('');
+          setSubSource('');
+          }
+  }, []);
   function editWho(item) {
     editShowSave("who", true, item);
   }
@@ -149,6 +161,9 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   value={name}
                   onChangeText={text => onChangeName(text)}
                 />
+                <TextInput
+                value={name}
+                ></TextInput>
               </View>
             ) : null}
 
@@ -432,6 +447,9 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 value={moveTypeAlert}
                 onChangeText={text => onChangeAlert(text)}
               />
+               <TextInput
+                value={moveTypeAlert}
+                ></TextInput>
             </View>
             <View style={{ flex: 1, marginLeft: 5 }}>
               {moveTypeAlertImportance !== null &&
@@ -484,6 +502,9 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 }}
                 onChangeText={text => alertType(text)}
               />
+               <TextInput
+                value={moveTypeAlertImportance}
+                ></TextInput>
             </View>
           </View>
 
