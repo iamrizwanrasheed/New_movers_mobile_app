@@ -26,9 +26,10 @@ import {
   Fab,
   Root,
   Text,
-  Toast,
+  // Toast,
   View
 } from "native-base";
+import Toast from "react-native-simple-toast";
 
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import { GiftedChat } from "react-native-gifted-chat";
@@ -464,11 +465,12 @@ function MoveDetailScreen(props) {
             const { stage } = response.data;
 
             if (stage === "Complete") {
-              Toast.show({
-                text: "Move is already paid",
-                duration: 3000,
-                type: "error"
-              });
+              // Toast.show({
+              //   text: "Move is already paid",
+              //   duration: 3000,
+              //   type: "error"
+              // });
+              Toast.show("Move is already paid", 3000, Toast.TOP);
               getMoveDetails(moveId);
               // console.log(moveRecordId, "moveRecordId2");
             } else {
