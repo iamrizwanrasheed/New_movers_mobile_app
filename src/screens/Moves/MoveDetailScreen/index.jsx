@@ -26,7 +26,7 @@ import {
   Fab,
   Root,
   Text,
-  Toast,
+  // Toast,
   View
 } from "native-base";
 
@@ -464,11 +464,11 @@ function MoveDetailScreen(props) {
             const { stage } = response.data;
 
             if (stage === "Complete") {
-              Toast.show({
-                text: "Move is already paid",
-                duration: 3000,
-                type: "error"
-              });
+              // Toast.show({
+              //   text: "Move is already paid",
+              //   duration: 3000,
+              //   type: "error"
+              // });
               getMoveDetails(moveId);
               // console.log(moveRecordId, "moveRecordId2");
             } else {
