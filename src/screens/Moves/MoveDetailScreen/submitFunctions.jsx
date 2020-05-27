@@ -486,7 +486,6 @@ async function submitLoadingDetails(setLoadingfun, stateData, item) {
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
   const { id } = item;
-  console.log(item);
 
   const dataRequest = [
     {
@@ -587,6 +586,7 @@ function showCardExpand(
   if (card === "who") {
     setShowExpandWho(!showExpandWho);
     setShowContentWho("who");
+
     if (showExpandWhat === false) {
       setShowContentWhat("what");
       setShowExpandWhat(true);
@@ -818,24 +818,6 @@ function showCardExpand(
   }
 }
 
-function clearData(
-  card,
-  setShowContentHow,
-  setShowContentReview,
-  setShowContentMoney,
-  setShowContentWhat,
-  setShowContentWhen,
-  setShowContentWhere,
-  setShowContentWho
-) {
-  if (card === "who") setShowContentWho("");
-  if (card === "what") setShowContentWhat("");
-  if (card === "where") setShowContentWhere("");
-  if (card === "when") setShowContentWhen("");
-  if (card === "how") setShowContentHow("");
-  if (card === "money") setShowContentMoney("");
-  if (card === "review") setShowContentReview("");
-}
 function onSend(messages = []) {
   console.log(messages);
   // this.setState(previousState => ({
@@ -846,7 +828,6 @@ function onSend(messages = []) {
 }
 
 export {
-  clearData,
   onSend,
   showCardExpand,
   submitWho,

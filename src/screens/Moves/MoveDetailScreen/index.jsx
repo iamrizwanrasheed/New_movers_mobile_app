@@ -64,7 +64,6 @@ import RenderCompleteMoveModal from "./CompleteMoveModal";
 import styles from "./stylesNative";
 
 import {
-  clearData,
   onSend,
   showCardExpand,
   submitWho,
@@ -489,7 +488,6 @@ function MoveDetailScreen(props) {
   }
 
   function editShowSave(card, show, item) {
-    console.log(card);
     setCardType(card);
     setShowSave(show);
     if (card === "who") {
@@ -537,6 +535,7 @@ function MoveDetailScreen(props) {
       who: data.who
     });
   }
+
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
   return (
@@ -667,18 +666,7 @@ function MoveDetailScreen(props) {
               {stateData && stateData.who ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWho("")}
                   currentConteShow={showContentWho}
                   icon="user"
                   info={
@@ -750,18 +738,7 @@ function MoveDetailScreen(props) {
               {stateData.what && whatRoomsList.length > 0 ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhat("")}
                   currentConteShow={showContentWhat}
                   icon="suitcase"
                   info={
@@ -833,18 +810,7 @@ function MoveDetailScreen(props) {
               {stateData.where ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhere("")}
                   currentConteShow={showContentWhere}
                   icon="location-arrow"
                   info={
@@ -924,18 +890,7 @@ function MoveDetailScreen(props) {
               {stateData.when && (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhen("")}
                   currentConteShow={showContentWhen}
                   icon="clock"
                   info={
@@ -998,18 +953,7 @@ function MoveDetailScreen(props) {
               {stateData.how && (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentHow("")}
                   currentConteShow={showContentHow}
                   icon="truck"
                   info={
@@ -1081,18 +1025,7 @@ function MoveDetailScreen(props) {
 
               {stateData.money && stateData.permissions.can_view_money && (
                 <ExpandableCard
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentMoney("")}
                   currentConteShow={showContentMoney}
                   icon="dollar-sign"
                   info={`Balance Due: $${round(
@@ -1152,21 +1085,11 @@ function MoveDetailScreen(props) {
                   />
                 </ExpandableCard>
               )}
+
               {stateData.move ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentReview("")}
                   currentConteShow={showContentReview}
                   icon="thumbs-up"
                   info=""
