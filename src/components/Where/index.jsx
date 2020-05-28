@@ -1,16 +1,23 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable react/no-unused-state */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Button, Icon, Label, Text } from "native-base";
-import { Image, Linking, View, Platform } from "react-native";
 import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
+import {
+  Image,
+  Linking,
+  Platform,
+  TouchableOpacity,
+  View
+  // TextInput
+} from "react-native";
 import { OutlinedTextField } from "react-native-material-textfield";
 
-// import Modal from "react-native-modal";
+import { getCitySuggestion } from "../../api";
 
-// import ModalWhere from "./ModalWhere";
+import CustomInput from "../CustomInput";
 import LoadingDeatils from "./LoadingDetails";
 
 import styles from "./stylesNatives";
@@ -29,6 +36,9 @@ export default function WhereSection({
 }) {
   const [stateWhere, setStateWhere] = useState(where);
   const [statePermissions, setStatePermissions] = useState(permissions);
+  const [stateCitiesStart, setStateCitiesStart] = useState([]);
+  const [stateCitiesStop, setStateCitiesStop] = useState([]);
+  const [stateStopIndex, setStateStopIndex] = useState(-1);
   // const [stateModalLocation, setStateModalLocation] = useState(false);
   // const [stateModalLocationTo, setStateModalLocationTo] = useState(false);
   // const [stateIndexOpen, setStateIndexOpen] = useState(-1);
@@ -41,6 +51,8 @@ export default function WhereSection({
   // const [moveTypeAlert, setMoveTypeAlert] = useState("");
   // const [moveType, setMoveType] = useState("");
   // const [disableInput, setDisableInput] = useState(false);
+
+  const cityRef = useRef();
 
   useEffect(() => {
     setStateWhere(where);
@@ -57,48 +69,9 @@ export default function WhereSection({
     });
   }
 
-  // function toggleModalLocation(index) {
-  //   setStateModalLocation(!stateModalLocation);
-  //   setStateIndexOpen(index);
-  // }
-
-  // function toggleModalLocationTo(index) {
-  //   setStateModalLocationTo(!stateModalLocationTo);
-  //   setStateIndexOpenTo(index);
-  // }
-
-  // function openMaps(type) {
-  //   switch (type) {
-  //     case "start":
-  //       if (
-  //         stateWhere.location_from.length > 0 &&
-  //         stateWhere.location_from[0].start_address
-  //       ) {
   //         Linking.openURL(
   //           `https://www.google.com/maps/dir/?api=1&destination=${stateWhere.location_from[0].start_address}&travelmode=driving`
   //         );
-  //       }
-
-  //       // this is for test only
-  //       // Linking.openURL(
-  //       //   `https://www.google.com/maps/dir/?api=1&origin=${stateWhere.location_from[0].start_address}&destination=${stateWhere.location_to[0].stop_address}`
-  //       // );
-
-  //       break;
-  //     case "stop":
-  //       if (
-  //         stateWhere.location_to.length > 0 &&
-  //         stateWhere.location_to[0].stop_address
-  //       ) {
-  //         Linking.openURL(
-  //           `https://www.google.com/maps/dir/?api=1&destination=${stateWhere.location_to[0].stop_address}&travelmode=driving`
-  //         );
-  //       }
-  //       break;
-  //     default:
-  //       break;
-  //   }
-  // }
 
   function openMap(fullAddress) {
     const url = Platform.select({
@@ -130,6 +103,9 @@ export default function WhereSection({
   }
 
   function startCity(val) {
+    const cities = getCitySuggestion(val);
+    setStateCitiesStart(cities);
+
     const locationFrom = [...stateWhere.location_from];
     locationFrom[0].city = val;
     const newWhere = {
@@ -139,6 +115,21 @@ export default function WhereSection({
     setStateWhere(newWhere);
 
     editWhere(newWhere);
+  }
+
+  function changeStartCity(val) {
+    cityRef.current.blur();
+    const locationFrom = [...stateWhere.location_from];
+    locationFrom[0].city = val;
+    const newWhere = {
+      ...stateWhere,
+      location_from: locationFrom
+    };
+
+    setStateWhere(newWhere);
+
+    editWhere(newWhere);
+    setStateCitiesStart([]);
   }
 
   function stopLocation(val, index) {
@@ -154,6 +145,10 @@ export default function WhereSection({
   }
 
   function stopCity(val, index) {
+    const cities = getCitySuggestion(val);
+    setStateCitiesStop(cities);
+    setStateStopIndex(index);
+
     const locationTo = [...stateWhere.location_to];
     locationTo[index].city = val;
     const newWhere = {
@@ -163,6 +158,21 @@ export default function WhereSection({
     setStateWhere(newWhere);
 
     editWhere(newWhere);
+  }
+
+  function changeStopCity(val, index) {
+    const locationTo = [...stateWhere.location_to];
+    console.log(locationTo[index]);
+    locationTo[index].city = val;
+    const newWhere = {
+      ...stateWhere,
+      location_to: locationTo
+    };
+    setStateWhere(newWhere);
+
+    editWhere(newWhere);
+    setStateCitiesStop([]);
+    setStateStopIndex(-1);
   }
 
   function locationNotes(val) {
@@ -221,7 +231,7 @@ export default function WhereSection({
     setLoadingDetailsData({});
     setLoadingDetailsIndex("");
     setLoadingDetailsType("");
-    loadingDetailsFunction(setLoadingfun,stateData,itemLocal);
+    loadingDetailsFunction(setLoadingfun, stateData, itemLocal);
   }
 
   function alertType(val) {
@@ -308,10 +318,40 @@ export default function WhereSection({
               <View
                 style={{
                   ...styles.contentInput,
-                  flex: 1
+                  flex: 1,
+                  position: "relative"
                 }}
               >
-                <OutlinedTextField
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={whereLocationFrom.city ? "#666666" : "#cccccc"}
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 13,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="CITY"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => startCity(text)}
+                  onBlur={() => setStateCitiesStart([])}
+                  inputStyle={{ height: 25 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={whereLocationFrom.city}
+                />
+                {/* <OutlinedTextField
+                  ref={cityRef}
                   containerStyle={{ marginTop: 20 }}
                   labelTextStyle={{
                     fontWeight: "600",
@@ -329,8 +369,40 @@ export default function WhereSection({
                   style={{ height: 25 }}
                   label="CITY"
                   onChangeText={text => startCity(text)}
+                  onBlur={() => setStateCitiesStart([])}
                   value={whereLocationFrom.city}
-                />
+                /> */}
+                {/* stateCitiesStop stateStopIndex */}
+                {stateCitiesStart && stateCitiesStart.length > 0 ? (
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: 75,
+                      backgroundColor: "#fff",
+                      // maxHeight: 100,
+                      zIndex: 20,
+                      borderRadius: 8
+                    }}
+                  >
+                    {stateCitiesStart.map(city => (
+                      <TouchableOpacity
+                        key={city.extra_data.city}
+                        onPress={() => changeStartCity(city.extra_data.city)}
+                      >
+                        <Text
+                          style={{
+                            padding: 5,
+                            paddingTop: 2.5,
+                            color: "#666"
+                          }}
+                        >
+                          {city.extra_data.city}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                ) : null}
+                {/* stateCities */}
               </View>
             </View>
 
@@ -409,10 +481,42 @@ export default function WhereSection({
               <View
                 style={{
                   ...styles.contentInput,
-                  flex: 1
+                  flex: 1,
+                  position: "relative"
                 }}
               >
-                <OutlinedTextField
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={whereLocationTo.city ? "#666666" : "#cccccc"}
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 13,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="CITY"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => stopCity(text, index)}
+                  onBlur={() => {
+                    setStateCitiesStop([]);
+                    setStateStopIndex(-1);
+                  }}
+                  inputStyle={{ height: 25 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={whereLocationTo.city}
+                />
+                {/* <OutlinedTextField
                   containerStyle={{ marginTop: 20 }}
                   labelTextStyle={{
                     fontWeight: "600",
@@ -430,9 +534,44 @@ export default function WhereSection({
                   style={{ height: 25 }}
                   label="CITY"
                   onChangeText={text => stopCity(text, index)}
+                  onBlur={() => stateStopIndex([])}
                   value={whereLocationTo.city}
                   placeholderTextColor="gray"
-                />
+                /> */}
+
+                {stateCitiesStop &&
+                stateStopIndex === index &&
+                stateCitiesStop.length > 0 ? (
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: 75,
+                      backgroundColor: "#fff",
+                      // maxHeight: 100,
+                      zIndex: 20,
+                      borderRadius: 8
+                    }}
+                  >
+                    {stateCitiesStop.map(city => (
+                      <TouchableOpacity
+                        key={city.extra_data.city}
+                        onPress={() =>
+                          changeStopCity(city.extra_data.city, index)
+                        }
+                      >
+                        <Text
+                          style={{
+                            padding: 5,
+                            paddingTop: 2.5,
+                            color: "#666"
+                          }}
+                        >
+                          {city.extra_data.city}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                ) : null}
               </View>
             </View>
 

@@ -1,9 +1,10 @@
 /* eslint-disable camelcase */
-import React, { useEffect, useState,useLayoutEffect } from "react";
-import { AsyncStorage, KeyboardAvoidingView, View,TextInput } from "react-native";
+import React, { useState, useLayoutEffect } from "react";
+import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
 import { Dropdown } from "react-native-material-dropdown";
 import { Form, Label } from "native-base";
 import { OutlinedTextField } from "react-native-material-textfield";
+// import CustomInput from "../CustomInput";
 
 import { subsource } from "../../api";
 
@@ -36,6 +37,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
     setStateWho(who);
     setStatePermissions(permissions);
   }, [who, permissions]);
+
   useLayoutEffect(() => {
     // return () => {
     //       console.log('leavenowwho')
@@ -423,15 +425,14 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             </View>
           </View>
 
-          <View style={{ flexDirection: "row", marginTop: 6 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              marginTop: 6
+            }}
+          >
             <View style={styles.contentInput}>
               <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                tintColor="#666666"
                 baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
                 fontSize={14}
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -444,8 +445,8 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 value={moveTypeAlert}
                 onChangeText={text => onChangeAlert(text)}
               />
-               
             </View>
+
             <View style={{ flex: 1, marginLeft: 5 }}>
               {moveTypeAlertImportance !== null &&
               moveTypeAlertImportance !== "" &&
