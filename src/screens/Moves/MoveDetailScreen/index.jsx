@@ -489,7 +489,6 @@ function MoveDetailScreen(props) {
   }
 
   function editShowSave(card, show, item) {
-    console.log(card);
     setCardType(card);
     setShowSave(show);
     if (card === "who") {
@@ -614,7 +613,7 @@ function MoveDetailScreen(props) {
       <StatusBar barStyle="default" />
 
       <KeyboardAvoidingView
-        behavior="padding"
+        // behavior="padding"
         style={styles.container}
         keyboardVerticalOffset={80}
       >
