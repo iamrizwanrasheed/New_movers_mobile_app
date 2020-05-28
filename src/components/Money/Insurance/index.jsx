@@ -54,10 +54,12 @@ const Insurance = ({
      * value here is fuel type
      */
 
-    const cleanValue =
+    let cleanValue =
       value === "% of Move Cost"
         ? parseInt(state_insurance_amount)
         : round(parseFloat(state_insurance_amount || 0), 2);
+
+    cleanValue = cleanValue.toString();
 
     set_state_insurance_amount(cleanValue);
 

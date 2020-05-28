@@ -121,19 +121,19 @@ const ContentNumbers = styled.TouchableHighlight`
 `;
 
 export {
-  ContentPMAM,
-  ContentModal,
-  ChildModalNumber,
-  ChildModal,
-  ContentHour,
-  ContentButton,
-  ContentTextNumber,
-  TextNumber,
-  ContentButtonsOptions,
   ButtonCancel,
-  TextCancel,
   ButtonOk,
+  ChildModal,
+  ChildModalNumber,
+  ContentButton,
+  ContentButtonsOptions,
+  ContentHour,
+  ContentModal,
+  ContentNumbers,
+  ContentPMAM,
+  ContentTextNumber,
+  TextCancel,
+  TextNumber,
   TextOk,
-  TextPicker,
-  ContentNumbers
+  TextPicker
 };

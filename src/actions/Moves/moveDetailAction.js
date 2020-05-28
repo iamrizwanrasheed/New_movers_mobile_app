@@ -1729,6 +1729,7 @@ export const updateDiscount3Amount = (
       fieldsToUpdate,
       []
     );
+
     if (response.status === "ok") {
       dispatch(
         setDiscountAmount3Success(
@@ -2466,6 +2467,7 @@ export const updateOtherCostAmount = (
       fieldsToUpdate,
       []
     );
+
     if (response.status === "ok") {
       dispatch(
         setOtherCostAmountDataSuccess(

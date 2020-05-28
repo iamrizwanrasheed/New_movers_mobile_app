@@ -14,7 +14,7 @@ function OtherCostAmount(value, data, updateOtherCostAmount) {
   newTotalCost =
     parseFloat(data.move.total_cost) -
     parseFloat(data.move.gst_hst) -
-    parseFloat(data.move.pst);
+    parseFloat(data.move.pst || 0);
 
   newTotalCost =
     parseFloat(newTotalCost) -
@@ -27,6 +27,14 @@ function OtherCostAmount(value, data, updateOtherCostAmount) {
     stopLocationListLength > 0
       ? data.where.location_to[stopLocationListLength - 1].province
       : "";
+
+  console.log(value);
+  console.log({
+    totalTip,
+    newTotalCost,
+    other_cost: data.money.other_cost.other_cost || 0,
+    value
+  });
 
   // pstTax,
   const { taxCost, hstTax } = calculateTaxes(
