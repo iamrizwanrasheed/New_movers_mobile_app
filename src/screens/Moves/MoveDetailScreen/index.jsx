@@ -649,17 +649,34 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
+                  <View style={{flexDirection:'row'}}>
+                  <View style={{justifyContent:"center",margin:3}}>
                   <Text
                     style={{
                       fontFamily: "OpenSans-bold",
                       textAlign: "left",
                       fontWeight: "600",
                       color: "#666666",
-                      fontSize: 12
+                      fontSize: 14
                     }}
                   >
-                    {stateData.move.id}.{companyName}
-                  </Text>
+                    {stateData.move.id}</Text></View>
+                    <View style={{justifyContent:"center",margin:3}}>
+                      <FontAwesome5 solid name="circle" size={3} color="#666666"/>
+                    </View>
+                    <View style={{justifyContent:"center",alignItems:"center",margin:3}}>
+                      <Text  style={{
+                      fontFamily: "OpenSans-bold",
+                      textAlign: "left",
+                      fontWeight: "600",
+                      color: "#666666",
+                      fontSize: 16,
+                      marginBottom:5
+                    }}>
+                        {companyName}
+                      </Text>
+                    </View>
+                  </View>
                 </View>
               ) : null}
 

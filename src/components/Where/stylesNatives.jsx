@@ -77,7 +77,8 @@ const styles = StyleSheet.create({
     width: "100%",
     marginBottom: 3,
     minHeight: 16
-  }
+  },
+  
 });
 
 export default styles;
