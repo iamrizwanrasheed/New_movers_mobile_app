@@ -277,13 +277,10 @@ export default function WhereSection({
 
             <View style={{ flexDirection: "row" }}>
               <View style={styles.contentInput}>
+              <Label style={styles.alertLabel}>
+                {whereLocationFrom.start_address ? "ADDRESS" : null}
+              </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  labelFontSize={12}
                   tintColor="#666666"
                   baseColor={
                     whereLocationFrom.start_address ? "#666666" : "#cccccc"
@@ -295,7 +292,7 @@ export default function WhereSection({
                   textColor="#444444"
                   inputContainerStyle={styles.inputContainerStyle}
                   style={{ height: 25 }}
-                  label="ADDRESS"
+                  placeholder="Address"
                   onChangeText={text => startLocation(text)}
                   value={
                     !statePermissions.can_view_name_street_no
@@ -311,13 +308,10 @@ export default function WhereSection({
                   flex: 1
                 }}
               >
+                <Label style={styles.alertLabel}>
+                {whereLocationFrom.city ? "CITY" : null}
+              </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  labelFontSize={12}
                   tintColor="#666666"
                   baseColor={whereLocationFrom.city ? "#666666" : "#cccccc"}
                   fontSize={14}
@@ -327,7 +321,7 @@ export default function WhereSection({
                   textColor="#444444"
                   inputContainerStyle={styles.inputContainerStyle}
                   style={{ height: 25 }}
-                  label="CITY"
+                  placeholder="City"
                   onChangeText={text => startCity(text)}
                   value={whereLocationFrom.city}
                 />
@@ -383,13 +377,11 @@ export default function WhereSection({
             </View>
             <View style={{ flexDirection: "row" }}>
               <View style={styles.contentInput}>
+              <Label style={styles.alertLabel}>
+                {whereLocationTo.stop_address ? "ADDRESS" : null}
+              </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  labelFontSize={12}
+                
                   tintColor="#666666"
                   baseColor={
                     whereLocationTo.stop_address ? "#666666" : "#cccccc"
@@ -401,7 +393,7 @@ export default function WhereSection({
                   textColor="#444444"
                   inputContainerStyle={styles.inputContainerStyle}
                   style={{ height: 25 }}
-                  label="ADDRESS"
+                  placeholder="Address"
                   onChangeText={text => stopLocation(text, index)}
                   value={whereLocationTo.stop_address}
                 />
@@ -412,13 +404,10 @@ export default function WhereSection({
                   flex: 1
                 }}
               >
+                <Label style={styles.alertLabel}>
+                {whereLocationTo.city ? "CITY" : null}
+              </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  labelFontSize={12}
                   tintColor="#666666"
                   baseColor={whereLocationTo.city ? "#666666" : "#cccccc"}
                   fontSize={14}
@@ -428,10 +417,9 @@ export default function WhereSection({
                   textColor="#444444"
                   inputContainerStyle={styles.inputContainerStyle}
                   style={{ height: 25 }}
-                  label="CITY"
+                  label={whereLocationTo.city?"":"City"}
                   onChangeText={text => stopCity(text, index)}
                   value={whereLocationTo.city}
-                  placeholderTextColor="gray"
                 />
               </View>
             </View>
@@ -475,10 +463,10 @@ export default function WhereSection({
             marginRight: 5
           }}
         >
+          <Label style={styles.alertLabel}>
+                {stateWhere.location_from[0].access_alert_id ? "WHERE ALERT" : null}
+              </Label>
           <OutlinedTextField
-            containerStyle={{ marginTop: 20 }}
-            labelTextStyle={{ fontWeight: "600", fontFamily: "OpenSans-bold" }}
-            labelFontSize={12}
             tintColor="#666666"
             baseColor={
               stateWhere.location_from[0].access_alert_id
@@ -492,7 +480,7 @@ export default function WhereSection({
             textColor="#444444"
             inputContainerStyle={styles.inputContainerStyle}
             style={{ height: 25 }}
-            label="WHERE ALERT"
+            placeholder="Where Alert"
             onChangeText={text => onChangeAlert(text)}
             value={stateWhere.location_from[0].access_alert_id}
           />
@@ -507,7 +495,7 @@ export default function WhereSection({
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
-            placeholder="ALERT STATUS"
+            placeholder="Alert Status"
             placeholderStyle={{
               color: "#cccccc",
               fontFamily: "OpenSans-bold",
@@ -546,10 +534,10 @@ export default function WhereSection({
       </View>
       <View style={{ flexDirection: "row", marginBottom: 10 }}>
         <View style={{ flex: 1 }}>
+        <Label style={styles.alertLabel}>
+                {stateWhere.location_notes?"NOTES": null}
+        </Label>
           <OutlinedTextField
-            containerStyle={{ marginTop: 20 }}
-            labelTextStyle={{ fontWeight: "600", fontFamily: "OpenSans-bold" }}
-            labelFontSize={12}
             tintColor="#666666"
             baseColor={stateWhere.location_notes ? "#666666" : "#cccccc"}
             fontSize={14}
@@ -563,7 +551,7 @@ export default function WhereSection({
               height: 100
             }}
             style={{ height: 100 }}
-            label="NOTES"
+            placeholder="Notes"
             onChangeText={text => locationNotes(text)}
             value={stateWhere.location_notes}
           />

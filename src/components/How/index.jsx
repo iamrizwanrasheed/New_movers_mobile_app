@@ -223,7 +223,7 @@ export default function HowSection({
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="WORK GROUP"
+                placeholder="Work Group"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -304,12 +304,22 @@ export default function HowSection({
                 alignItems: "center"
               }}
             >
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+              <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
+              >
+                {truck?"TRUCK" : null}
+              </Label>
+              <OutlinedTextField
+                
                 tintColor="#666666"
                 baseColor={truck ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -326,7 +336,7 @@ export default function HowSection({
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 25 }}
-                label="TRUCK"
+                placeholder="Truck"
                 onChangeText={text => onChangeTruck(text)}
                 value={truck}
               />
@@ -359,7 +369,7 @@ export default function HowSection({
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="NO OF MOVERS"
+                placeholder="No Of Movers"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -435,12 +445,21 @@ export default function HowSection({
                 alignItems: "center"
               }}
             >
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+              <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
+              >
+               {moveType?"HOW ALERT": null}
+              </Label>
+              <OutlinedTextField
                 tintColor="#666666"
                 baseColor={moveType ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -457,7 +476,7 @@ export default function HowSection({
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 25 }}
-                label="HOW ALERT"
+                placeholder="How Alert"
                 onChangeText={text => onChangeAlert(text)}
                 value={moveType}
               />
@@ -483,7 +502,7 @@ export default function HowSection({
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="ALERT STATUS"
+                placeholder="Alert Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -527,13 +546,22 @@ export default function HowSection({
           </View>
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 2, marginRight: 5 }}>
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+            <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
-                labelFontSize={12}
+              >
+               {notes?"NOTES": null}
+              </Label>
+              <OutlinedTextField
+               
                 tintColor="#666666"
                 baseColor={notes ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -551,7 +579,7 @@ export default function HowSection({
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 100 }}
-                label="NOTES"
+                placeholder="Notes"
                 onChangeText={text => onChangeNotes(text)}
                 value={notes}
               />
