@@ -24,10 +24,13 @@ export default function LoadingDeatils({
   const [loadingDetails, setLoadingDetails] = useState(loadingDetailsData);
 
   function onChangeBuildingType(val) {
+    console.log(val);
     setLoadingDetails({
       ...loadingDetails,
       building_type: val
     });
+    loadingDetailsData.building_type=val;
+    console.log(loadingDetails,loadingDetailsData);
   }
 
   function onChangeFloorLevel(val) {
@@ -35,6 +38,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       floor_level: val
     });
+    loadingDetailsData.floor_level=val;
   }
 
   function onChangeParking(val) {
@@ -42,6 +46,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       parking: val
     });
+    loadingDetailsData.parking=val;
   }
 
   function onChangeAccessCode(val) {
@@ -49,6 +54,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       access_code: val
     });
+    loadingDetailsData.access_code=val;
   }
 
   function onChangeStairsInside(val) {
@@ -56,6 +62,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       stairs_inside: val
     });
+    loadingDetailsData.stairs_inside=val;
   }
 
   function onChangeStairsOutside(val) {
@@ -63,6 +70,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       stairs_outside: val
     });
+    loadingDetailsData.stairs_outside=val;
   }
 
   function onChangePacesInside(val) {
@@ -70,6 +78,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       paces_inside: val
     });
+    loadingDetailsData.paces_inside=val;
   }
 
   function onChangePacesOutside(val) {
@@ -77,6 +86,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       paces_outside: val
     });
+    loadingDetailsData.paces_inside=val;
   }
 
   function onChangeElevator() {
@@ -84,6 +94,7 @@ export default function LoadingDeatils({
       ...loadingDetailsData,
       elevator: !loadingDetailsData.elevator
     });
+    loadingDetailsData.elevator=!loadingDetailsData.elevator;
   }
 
   function onChangeWheelChairAccess() {
@@ -91,6 +102,7 @@ export default function LoadingDeatils({
       ...loadingDetailsData,
       wheelchair_access: !loadingDetailsData.wheelchair_access
     });
+    loadingDetailsData.wheelchair_access=!loadingDetailsData.wheelchair_access;
   }
 
   function onChangeNotes(val) {
@@ -98,6 +110,7 @@ export default function LoadingDeatils({
       ...loadingDetailsData,
       loading_detail: val
     });
+    loadingDetailsData.loading_detail=val;
   }
 
   return (
