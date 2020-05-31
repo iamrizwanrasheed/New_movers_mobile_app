@@ -257,7 +257,7 @@ function LoginStack() {
 function LoggedInRouter() {
   return (
     <Drawer.Navigator
-      contentComponent={props => <SideBar {...props} />}
+      drawerContent={props => <SideBar {...props} />}
       screenOptions={{ headerShown: false }}
     >
       <Drawer.Screen name="Home" component={AppNavigator} />
