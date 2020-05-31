@@ -17,23 +17,23 @@ export default function ReviewComponent({ Review, editShowSave }) {
   const [notes, setNotes] = useState(Review.review_response);
 
   function editReview(item) {
-    // console.log(item, "testhere");
+    console.log(item, "testhere");
     editShowSave("Review", true, item);
   }
 
   function onChangeRating(val) {
     setRating(val);
-    editReview({ ...Review, rating: val });
+    editReview({ ...Review, review_rating: val });
   }
 
   function onChangeStatus(val) {
     setStatus(val);
-    editReview({ ...Review, status: val });
+    editReview({ ...Review, review_status: val });
   }
 
   function onChangeReviewLink(val) {
     setReviewLink(val);
-    editReview({ ...Review, ReviewLink: val });
+    editReview({ ...Review, review_link: val });
   }
   function onChangeReviewAlert(val) {
     SetReviewAlert(val);
@@ -41,19 +41,20 @@ export default function ReviewComponent({ Review, editShowSave }) {
   }
   function onChangeReview(val) {
     setReview(val);
-    editReview({ ...Review, Review: val });
+    editReview({ ...Review, review_text: val });
   }
 
   function onChangenotes(val) {
     setNotes(val);
-    editReview({ ...Review, Notes: val });
+    editReview({ ...Review, review_response: val });
+    console.log(Review);
   }
 
   return (
     <ContainerReviewSection>
       <KeyboardAvoidingView behavior="padding">
         <Form>
-          <View style={{ flexDirection: "row" }}>
+          {/* <View style={{ flexDirection: "row" }}>
             <View
               style={{
                 flex: 1,
@@ -158,7 +159,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 // onChangeText={text => onChangeAlertimportant(text)}
               />
             </View>
-          </View>
+          </View> */}
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
             <Label

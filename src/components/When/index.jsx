@@ -298,10 +298,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={estimatedTime}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
                   placeholder="Est-Start"
-                  format="HH:mm"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -454,7 +454,7 @@ export default function WhenSection({ editShowSave, when }) {
                   },
                   {
                     value: "text_danger",
-                    label: "Warningtext_danger"
+                    label: "Warning"
                   }
                 ]}
                 inputContainerStyle={{ paddingLeft: 7 }}
@@ -581,11 +581,11 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={vacancyTime}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
                   // placeholder=" "
                   placeholder="Vacancy Time"
-                  format="HH:mm"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -631,10 +631,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={elevatorBookingStart}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
                   placeholder="Elevator Start"
-                  format="HH:mm"
                   // placeholder=" "
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
@@ -681,10 +681,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={elevatorBookingStop}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
                   placeholder="Elevator Stop"
-                  format="HH:mm"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -757,10 +757,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={possessionTime}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
                   placeholder="Possesstion Time"
-                  format="HH:mm"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -806,10 +806,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={elevatorBookingStartsec}
-                  is24Hour
+                  is24Hour={false}
+                  format="h:mm a"
                   mode="time"
                   placeholder="Elevator Start"
-                  format="HH:mm"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -855,10 +855,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={elevatorBookingStopsec}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
                   placeholder="Elevator Stop"
-                  format="HH:mm"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}

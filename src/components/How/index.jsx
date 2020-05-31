@@ -37,8 +37,9 @@ export default function HowSection({
   // const [selectedPackageItems, setSelectedPackageItems] = useState([]);
 
   useEffect(() => {
+    how.truck.group= calendar_truck_group_id;
     setStateHow(how);
-  }, [how]);
+  }, [how,calendar_truck_group_id]);
 
   // const furnitureItems = [
   //   { id: "Packing", value: "Packing" },
