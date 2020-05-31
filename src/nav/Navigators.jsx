@@ -1,24 +1,29 @@
 /* eslint-disable no-unneeded-ternary */
 import React from "react";
-import { Text } from "native-base";
 
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
-import { createAppContainer } from "react-navigation";
-import { createStackNavigator } from "react-navigation-stack";
-import { createDrawerNavigator } from "react-navigation-drawer";
+import { createStackNavigator } from "@react-navigation/stack";
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { NavigationContainer } from "@react-navigation/native";
+import { createDrawerNavigator } from "@react-navigation/drawer";
 
-import {
-  createBottomTabNavigator,
-  createMaterialTopTabNavigator
-} from "react-navigation-tabs";
+// import { createAppContainer } from "react-navigation";
+// import { createStackNavigator } from "react-navigation-stack";
+// import { createDrawerNavigator } from "react-navigation-drawer";
+
+// import {
+// createBottomTabNavigator
+// createMaterialTopTabNavigator
+// } from "react-navigation-tabs";
 
 import ProfileContainer from "../containers/Profile";
 import MovesContainer from "../containers/Moves/MovesContainer";
 import PastMovesContainer from "../containers/Moves/PastMovesContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
 import StatementContainer from "../containers/Statement/StatementContainer";
-import ChatContainer from "../containers/Moves/ChatContainer";
+// import ChatContainer from "../containers/Moves/ChatContainer";
 // import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
 import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
@@ -38,262 +43,255 @@ import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
 
 import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
-const UpcomingMovesStack = createStackNavigator(
-  {
-    UpcomingMoves: { screen: MovesContainer }
-  },
-  {
-    initialRouteName: "UpcomingMoves"
-  }
-);
+const Stack = createStackNavigator();
+const Tab = createMaterialTopTabNavigator();
+const TabBottom = createBottomTabNavigator();
+const Drawer = createDrawerNavigator();
 
-const PastMovesStack = createStackNavigator(
-  {
-    PastMoves: {
-      screen: PastMovesContainer
-    }
-  },
-  {
-    initialRouteName: "PastMoves"
-  }
-);
+// function MovesStack() {
+//   return (
+//     <Stack.Navigator>
+//       <Stack.Screen name="UpcomingMoves" component={MovesContainer} />
+//       <Stack.Screen name="PastMoves" component={PastMovesContainer} />
+//     </Stack.Navigator>
+//   );
+// }
 
-const MovesStack = createMaterialTopTabNavigator(
-  {
-    "BOOKED MOVES": { screen: UpcomingMovesStack },
-    "Past Moves": {
-      screen: PastMovesStack
-    }
-  },
-  {
-    tabBarOptions: {
-      indicatorStyle: {
-        backgroundColor: "#4285f4",
-        borderBottomWidth: 2,
-        borderBottomColor: "#4285f4"
-      },
-      activeTintColor: "#666666",
-      inactiveTintColor: "#aaa",
-      labelStyle: {
-        fontSize: 12,
-        fontFamily: "OpenSans-bold",
-        fontWeight: "bold"
-      },
-      style: {
-        backgroundColor: "white",
-        borderRadius: 4,
-        shadowColor: "#666666",
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.8,
-        shadowRadius: 4,
-        elevation: 6
-      }
-    }
-  }
-);
-
-const ScheduleStack = createStackNavigator(
-  {
-    Schedule: { screen: ScheduleContainer }
-  },
-  {
-    initialRouteName: "Schedule"
-  }
-);
-
-const StatementStack = createStackNavigator(
-  {
-    Statement: { screen: StatementContainer },
-    Chat: { screen: ChatContainer }
-  },
-  {
-    initialRouteName: "Statement"
-  }
-);
-
-const ProfileStack = createStackNavigator(
-  {
-    Profile: { screen: ProfileContainer }
-  },
-  {
-    initialRouteName: "Profile"
-  }
-);
-
-const TabNavigator = createBottomTabNavigator(
-  {
-    Statement: {
-      screen: StatementStack,
-      navigationOptions: {
-        tabBarIcon: ({ tintColor }) => {
-          const iconName = `file-invoice-dollar`;
-          return (
-            <FontAwesome5
-              name={iconName}
-              size={20}
-              color={tintColor}
-              style={{ top: 1 }}
-            />
-          );
+function MovesTop() {
+  return (
+    <Tab.Navigator
+      screenOptions={{}}
+      tabBarOptions={{
+        activeTintColor: "#666666",
+        inactiveTintColor: "#aaa",
+        indicatorStyle: {
+          backgroundColor: "#4285f4",
+          borderBottomWidth: 2,
+          borderBottomColor: "#4285f4"
+        },
+        labelStyle: {
+          fontSize: 12,
+          fontFamily: "OpenSans-bold",
+          fontWeight: "bold"
+        },
+        style: {
+          backgroundColor: "white",
+          borderRadius: 4,
+          shadowColor: "#666666",
+          shadowOffset: { width: 0, height: 1 },
+          shadowOpacity: 0.8,
+          shadowRadius: 4,
+          elevation: 6
         }
-      }
-    },
-    Moves: {
-      screen: MovesStack, // UpcomingMovesStack,
-      navigationOptions: {
-        tabBarIcon: ({ tintColor }) => {
-          const iconName = `truck`;
-          return (
-            <FontAwesome
-              name={iconName}
-              size={22}
-              color={tintColor}
-              style={{ top: 1 }}
-            />
-          );
-        }
-      }
-    },
-    Schedule: {
-      screen: ScheduleStack,
-      navigationOptions: {
-        tabBarIcon: ({ tintColor }) => {
-          const iconName = `calendar`;
-          return (
-            <FontAwesome
-              name={iconName}
-              size={20}
-              color={tintColor}
-              style={{ top: 1 }}
-            />
-          );
-        }
-      }
-    },
-    Profile: {
-      screen: ProfileStack,
-      navigationOptions: {
-        tabBarIcon: ({ tintColor }) => {
-          const iconName = `user`;
-          return (
-            <FontAwesome
-              name={iconName}
-              size={20}
-              color={tintColor}
-              style={{ top: 1 }}
-            />
-          );
-        }
-      }
-    }
-  },
-  {
-    initialRouteName: "Moves",
-    headerVisible: false,
-    tabBarOptions: {
-      activeTintColor: "#4285f4",
-      inActiveTintColor: "#5f6368",
-      labelStyle: {
-        fontSize: 12,
-        bottom: 7
-      },
-      style: {
+      }}
+    >
+      <Tab.Screen name="BOOKED MOVES" component={MovesContainer} />
+      <Tab.Screen name="Past Moves" component={PastMovesContainer} />
+    </Tab.Navigator>
+  );
+}
+
+// function AllStacksForBottomBar() {
+//   return (
+//     <Stack.Navigator>
+//       <Stack.Screen name="Schedule" component={ScheduleContainer} />
+//       <Stack.Screen name="Statement" component={StatementContainer} />
+//       <Stack.Screen name="Profile" component={ProfileContainer} />
+//     </Stack.Navigator>
+//   );
+// }
+
+function TabNavigatorBottom() {
+  return (
+    <TabBottom.Navigator
+      initialRouteName="Moves"
+      activeColor="#4285f4"
+      inactiveColor="#5f6368"
+      barStyle={{
         backgroundColor: "#ffffff",
         height: 56,
         borderTopColor: "#ccc"
-      }
-    }
-  }
-);
+      }}
+      screenOptions={{
+        headerShown: false,
+        headerTintColor: "#5f6368"
+      }}
+    >
+      <TabBottom.Screen
+        name="Statement"
+        component={StatementContainer}
+        options={{
+          tabBarIcon: ({ color }) => {
+            const iconName = `file-invoice-dollar`;
+            return (
+              <FontAwesome5
+                name={iconName}
+                size={20}
+                color={color}
+                style={{ top: 1 }}
+              />
+            );
+          }
+        }}
+      />
+      <TabBottom.Screen
+        name="Moves"
+        component={MovesTop}
+        options={{
+          tabBarIcon: ({ color }) => {
+            const iconName = `truck`;
+            return (
+              <FontAwesome
+                name={iconName}
+                size={22}
+                color={color}
+                style={{ top: 1 }}
+              />
+            );
+          }
+        }}
+      />
+      <TabBottom.Screen
+        name="Schedule"
+        component={ScheduleContainer}
+        options={{
+          tabBarIcon: ({ color }) => {
+            const iconName = `calendar`;
+            return (
+              <FontAwesome
+                name={iconName}
+                size={20}
+                color={color}
+                style={{ top: 1 }}
+              />
+            );
+          }
+        }}
+      />
+      <TabBottom.Screen
+        name="Profile"
+        component={ProfileContainer}
+        options={{
+          tabBarIcon: ({ color }) => {
+            const iconName = `user`;
+            return (
+              <FontAwesome
+                name={iconName}
+                size={20}
+                color={color}
+                style={{ top: 1 }}
+              />
+            );
+          }
+        }}
+      />
+    </TabBottom.Navigator>
+  );
+}
 
-const AppNavigator = createStackNavigator(
-  {
-    Home: {
-      screen: TabNavigator
-    },
-    MoveDetail: { screen: MoveDetailContainer }
-  },
-  {
-    /**
-     * the navigation routes for are controlled through
-     *  navigation.state.index,
-     *  by means of the index, and when more children have,
-     *  it depends on the validations they enter the routes parameter,
-     *  controlling through the index
-     * navigation.state.index: [
-     *  Moves,
-     *  Schedule,
-     *  Statement
-     * ]
-     * navigation.state.routes[0].index : [
-     * UpcomingMoves,
-     * PastMovesStack
-     * ]
-     */
+/**
+ * the navigation routes for are controlled through
+ *  navigation.state.index,
+ *  by means of the index, and when more children have,
+ *  it depends on the validations they enter the routes parameter,
+ *  controlling through the index
+ * navigation.state.index: [
+ *  Moves,
+ *  Schedule,
+ *  Statement
+ * ]
+ * navigation.state.routes[0].index : [
+ * UpcomingMoves,
+ * PastMovesStack
+ * ]
+ */
+function AppNavigator() {
+  return (
+    <Stack.Navigator
+      screenOptions={({ navigation, route }) => ({
+        headerStyle: {
+          elevation: 0,
+          shadowOpacity: 0,
+          borderBottomColor: "white"
+        },
+        headerTitle: () => {
+          if (route?.state?.index === 0) {
+            return <StatementHeaderTitle navigation={navigation} />;
+          }
 
-    defaultNavigationOptions: ({ navigation }) => ({
-      headerStyle: {
-        elevation: 0,
-        shadowOpacity: 0,
-        borderBottomColor: "white"
-      },
-      headerShown: true,
-      // headerLayoutPreset: "center",
-      headerTitle: () => {
-        if (navigation.state.index === 0) {
-          return <StatementHeaderTitle navigation={navigation} />;
-        }
+          if (route?.state?.index === 1) {
+            return <MovesHeaderTitle navigation={navigation} />;
+          }
 
-        if (navigation.state.index === 1) {
+          if (route?.state?.index === 2) {
+            return <ScheduleHeaderTitle navigation={navigation} />;
+          }
+
+          if (route?.state?.index === 3) {
+            return <ProfileHeaderTitle navigation={navigation} />;
+          }
+
           return <MovesHeaderTitle navigation={navigation} />;
         }
+      })}
+    >
+      <Stack.Screen name="Home" component={TabNavigatorBottom} />
+      <Stack.Screen name="MoveDetail" component={MoveDetailContainer} />
+    </Stack.Navigator>
+  );
+}
 
-        if (navigation.state.index === 2) {
-          return <ScheduleHeaderTitle navigation={navigation} />;
-        }
+function LoginStack() {
+  return (
+    <Stack.Navigator initialRouteName="LoginCompany">
+      <Stack.Screen name="Login" component={LoginContainer} />
+      <Stack.Screen
+        name="LoginCompany"
+        component={LoginCompanyContainer}
+        options={{ headerShown: false }}
+      />
+    </Stack.Navigator>
+  );
+}
 
-        if (navigation.state.index === 3) {
-          return <ProfileHeaderTitle navigation={navigation} />;
-        }
+function LoggedInRouter() {
+  return (
+    <Drawer.Navigator
+      contentComponent={props => <SideBar {...props} />}
+      screenOptions={{ headerShown: false }}
+    >
+      <Drawer.Screen name="Home" component={AppNavigator} />
+      <Drawer.Screen name="LoginStack" component={LoginStack} />
+    </Drawer.Navigator>
+  );
+}
 
-        return <Text />;
-      }
-    })
-  }
-);
+function LoggedOutRouter() {
+  return (
+    <Stack.Navigator
+      screenOptions={{ headerShown: false }}
+      initialRouteName="LoginStack"
+    >
+      <Stack.Screen name="LoginStack" component={LoginStack} />
+      <Stack.Screen name="Home" component={AppNavigator} />
+    </Stack.Navigator>
+  );
+}
 
-const LoginStack = createStackNavigator(
-  {
-    Login: { screen: LoginContainer },
-    LoginCompany: { screen: LoginCompanyContainer }
-  },
-  {
-    initialRouteName: "LoginCompany"
-  }
-);
+function RootLoggedOutRouter() {
+  return (
+    <NavigationContainer>
+      <LoggedOutRouter />
+    </NavigationContainer>
+  );
+}
 
-const LoggedInRouter = createDrawerNavigator(
-  {
-    Home: { screen: AppNavigator },
-    LoginStack: { screen: LoginStack }
-  },
-  {
-    contentComponent: props => <SideBar {...props} />
-  }
-);
-
-const LoggedOutRouter = createStackNavigator(
-  {
-    LoginStack: { screen: LoginStack },
-    Home: { screen: AppNavigator }
-  },
-  {
-    headerMode: "none",
-    initialRouteName: "LoginStack"
-  }
-);
-
-const RootLoggedOutRouter = createAppContainer(LoggedOutRouter);
-const DriverRoute = createAppContainer(LoggedInRouter);
+function DriverRoute() {
+  return (
+    <NavigationContainer>
+      <LoggedInRouter />
+    </NavigationContainer>
+  );
+}
 
 export { RootLoggedOutRouter, DriverRoute };

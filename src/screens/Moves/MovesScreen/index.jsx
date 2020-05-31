@@ -5,7 +5,8 @@ import { Container, Content, Text, View } from "native-base";
 import { FontAwesome } from "@expo/vector-icons";
 import { useDispatch } from "react-redux";
 import { TouchableOpacity, RefreshControl, StatusBar } from "react-native";
-import { withNavigationFocus } from "react-navigation";
+// import { withNavigationFocus } from "@react-navigation";
+import { useNavigationState, useNavigation } from "@react-navigation/native";
 
 import {
   getFormattedDateMoves,
@@ -22,6 +23,10 @@ const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
+  const { routeNames, index: indexRouteName } = useNavigationState(
+    state => state
+  );
+  let routeName = routeNames[indexRouteName];
 
   const dispatch = useDispatch();
 
@@ -70,6 +75,8 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
       />
     );
   }
+
+  // console.log(navigation.state);
 
   return (
     <Container style={{ backgroundColor: "#fff" }}>
@@ -162,10 +169,8 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
               <View
                 key={move.id}
                 style={{
-                  paddingTop:
-                    navigation.state.routeName === "PastMoves" ? 20 : 20,
-                  paddingBottom:
-                    navigation.state.routeName === "PastMoves" ? 20 : 15,
+                  paddingTop: routeName === "PastMoves" ? 20 : 20,
+                  paddingBottom: routeName === "PastMoves" ? 20 : 15,
                   borderBottomColor: "#eeeeee",
                   borderBottomWidth: 1,
                   minHeight: 64,
@@ -201,8 +206,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
 
                   <View style={{ flex: 1 }}>
                     <Text style={styles.cardTextName}>
-                      {move.confirmed === 0 &&
-                      navigation.state.routeName !== "PastMoves" ? (
+                      {move.confirmed === 0 && routeName !== "PastMoves" ? (
                         <FontAwesome
                           name="exclamation-triangle"
                           size={16}
@@ -220,7 +224,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                       alignItems: "center"
                     }}
                   >
-                    {navigation.state.routeName === "PastMoves" ? null : (
+                    {routeName === "PastMoves" ? null : (
                       <View style={{ width: 100, marginTop: -5 }}>
                         {move.unconfirmed ? (
                           <View
@@ -256,7 +260,7 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                   </View>
                 </TouchableOpacity>
 
-                {navigation.state.routeName === "PastMoves" ? null : (
+                {routeName === "PastMoves" ? null : (
                   <TouchableOpacity
                     style={{
                       marginLeft: 10,
@@ -515,4 +519,5 @@ MovesScreen.navigationOptions = () => ({
   headerShown: false
 });
 
-export default withNavigationFocus(MovesScreen);
+export default MovesScreen;
+// export default withNavigationFocus(MovesScreen);

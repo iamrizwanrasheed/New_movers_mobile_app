@@ -86,7 +86,7 @@ export const loginAction = (
       await AsyncStorage.setItem("current_password", credentials.password);
       await AsyncStorage.setItem("current_username", user.name);
       await AsyncStorage.setItem("user", JSON.stringify(user));
-      navigate(isProfile ? "Profile" : "Moves");
+      navigate("Home", { screen: isProfile ? "Profile" : "Moves" });
     } else {
       dispatch(getDataError("LOGIN", response.error));
     }
