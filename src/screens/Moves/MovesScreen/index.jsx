@@ -6,7 +6,7 @@ import { FontAwesome } from "@expo/vector-icons";
 import { useDispatch } from "react-redux";
 import { TouchableOpacity, RefreshControl, StatusBar } from "react-native";
 // import { withNavigationFocus } from "@react-navigation";
-import { useNavigationState, useNavigation } from "@react-navigation/native";
+import { useNavigationState } from "@react-navigation/native";
 
 import {
   getFormattedDateMoves,
@@ -26,7 +26,8 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
   const { routeNames, index: indexRouteName } = useNavigationState(
     state => state
   );
-  let routeName = routeNames[indexRouteName];
+
+  const routeName = routeNames[indexRouteName];
 
   const dispatch = useDispatch();
 
@@ -75,8 +76,6 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
       />
     );
   }
-
-  // console.log(navigation.state);
 
   return (
     <Container style={{ backgroundColor: "#fff" }}>
@@ -271,21 +270,24 @@ function MovesScreen({ navigation, fetchMyMoves, isFocused, moves }) {
                       flexWrap: "wrap"
                     }}
                     onPress={() =>
-                      navigation.navigate("MoveDetail", {
-                        id: move.id,
-                        contractName: move.contract_name,
-                        color: move.color,
-                        clientName: move.client_name,
-                        unconfirmed: move.unconfirmed,
-                        moveTime: move.move_time,
-                        received: move.received,
-                        stage: move.stage,
-                        subStage: move.sub_stage,
-                        isStart: move.is_start_app,
-                        isStop: move.is_stop_app,
-                        invoiceSent: move.invoice_sent,
-                        invoiceAccepted: move.invoice_accepted,
-                        payment: move.payment
+                      navigation.navigate("Home", {
+                        screen: "MoveDetail",
+                        params: {
+                          id: move.id,
+                          contractName: move.contract_name,
+                          color: move.color,
+                          clientName: move.client_name,
+                          unconfirmed: move.unconfirmed,
+                          moveTime: move.move_time,
+                          received: move.received,
+                          stage: move.stage,
+                          subStage: move.sub_stage,
+                          isStart: move.is_start_app,
+                          isStop: move.is_stop_app,
+                          invoiceSent: move.invoice_sent,
+                          invoiceAccepted: move.invoice_accepted,
+                          payment: move.payment
+                        }
                       })
                     }
                   >

@@ -6,7 +6,6 @@ import React, { useEffect, useState, useLayoutEffect } from "react";
 import * as Font from "expo-font";
 import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
-import moment from "moment";
 import SegmentedControlTab from "react-native-segmented-control-tab";
 import Spinner from "react-native-loading-spinner-overlay";
 
@@ -20,7 +19,6 @@ import {
 } from "react-native";
 
 import {
-  Button,
   Container,
   Content,
   Fab,
@@ -43,12 +41,7 @@ import WhenSection from "../../../components/When";
 import WhereSection from "../../../components/Where";
 import WhoSection from "../../../components/Who";
 
-import {
-  // getFormattedDate,
-  getFormattedClientName,
-  showAlert,
-  round
-} from "../../../utils/helperFunction";
+import { showAlert, round } from "../../../utils/helperFunction";
 import {
   // updateMoveDetails,
   WhatRooms,
@@ -86,6 +79,7 @@ function MoveDetailScreen(props) {
   const {
     move,
     navigation,
+    route,
     getMoveDetails,
     updateCostsSelected,
     isFetching
@@ -166,7 +160,7 @@ function MoveDetailScreen(props) {
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
 
-    const moveId = props.navigation.getParam("id");
+    const moveId = route?.params?.id;
     const selectedRooms = [];
 
     const { data: whatRoomData } = await WhatRooms(
@@ -247,7 +241,7 @@ function MoveDetailScreen(props) {
 
   async function moveRecordDetails() {
     setLoading(true);
-    const moveRecordId = navigation.getParam("id");
+    const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
     // console.log(moveRecordId, "moveRecordId");
@@ -453,7 +447,7 @@ function MoveDetailScreen(props) {
         break;
       case "submit":
         // Get move record to check if move is completed or not
-        const moveId = navigation.getParam("id");
+        const moveId = route?.params?.id;
         try {
           const token = await AsyncStorage.getItem("access_token");
           const companyNameLocal = await AsyncStorage.getItem("company");
@@ -649,30 +643,45 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <View style={{flexDirection:'row'}}>
-                  <View style={{justifyContent:"center",margin:3}}>
-                  <Text
-                    style={{
-                      fontFamily: "OpenSans-bold",
-                      textAlign: "left",
-                      fontWeight: "600",
-                      color: "#666666",
-                      fontSize: 14
-                    }}
-                  >
-                    {stateData.move.id}</Text></View>
-                    <View style={{justifyContent:"center",margin:3}}>
-                      <FontAwesome5 solid name="circle" size={3} color="#666666"/>
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14
+                        }}
+                      >
+                        {stateData.move.id}
+                      </Text>
                     </View>
-                    <View style={{justifyContent:"center",alignItems:"center",margin:3}}>
-                      <Text  style={{
-                      fontFamily: "OpenSans-bold",
-                      textAlign: "left",
-                      fontWeight: "600",
-                      color: "#666666",
-                      fontSize: 16,
-                      marginBottom:5
-                    }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <FontAwesome5
+                        solid
+                        name="circle"
+                        size={3}
+                        color="#666666"
+                      />
+                    </View>
+                    <View
+                      style={{
+                        justifyContent: "center",
+                        alignItems: "center",
+                        margin: 3
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 16,
+                          marginBottom: 5
+                        }}
+                      >
                         {companyName}
                       </Text>
                     </View>
@@ -1315,50 +1324,50 @@ function MoveDetailScreen(props) {
   );
 }
 
-MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-  headerTintColor: "#666",
-  headerStyle: {
-    backgroundColor: "white",
-    elevation: 0, // remove shadow on Android
-    shadowOpacity: 0, // remove shadow on iOS,
-    borderWidth: 0
-  },
-  headerLeft: () => (
-    <View>
-      <Button transparent onPress={() => navigation.navigate("Moves")}>
-        <Text style={{ marginLeft: 10 }}>
-          <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
-        </Text>
-        <Text
-          style={{
-            marginLeft: -6,
-            color: "#666666",
-            fontWeight: "600",
-            fontSize: 20,
-            fontFamily: "OpenSans-bold",
-            textTransform: "capitalize"
-          }}
-        >
-          {`${getFormattedClientName(navigation.getParam("clientName"))}`}
-        </Text>
-      </Button>
-    </View>
-  ),
-  headerRight: () => (
-    <View>
-      <Text
-        style={{
-          color: "#888888",
-          fontWeight: "600",
-          marginRight: 10,
-          fontSize: 14,
-          fontFamily: "OpenSans-bold"
-        }}
-      >
-        {moment.utc(navigation.getParam("moveTime")).format("MMM D h:mma")}
-      </Text>
-    </View>
-  )
-});
+// MoveDetailScreen.navigationOptions = ({ navigation }) => ({
+//   headerTintColor: "#666",
+//   headerStyle: {
+//     backgroundColor: "white",
+//     elevation: 0, // remove shadow on Android
+//     shadowOpacity: 0, // remove shadow on iOS,
+//     borderWidth: 0
+//   },
+//   headerLeft: () => (
+//     <View>
+//       <Button transparent onPress={() => navigation.navigate("Moves")}>
+//         <Text style={{ marginLeft: 10 }}>
+//           <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
+//         </Text>
+//         <Text
+//           style={{
+//             marginLeft: -6,
+//             color: "#666666",
+//             fontWeight: "600",
+//             fontSize: 20,
+//             fontFamily: "OpenSans-bold",
+//             textTransform: "capitalize"
+//           }}
+//         >
+//           {`${getFormattedClientName(navigation.getParam("clientName"))}`}
+//         </Text>
+//       </Button>
+//     </View>
+//   ),
+//   headerRight: () => (
+//     <View>
+//       <Text
+//         style={{
+//           color: "#888888",
+//           fontWeight: "600",
+//           marginRight: 10,
+//           fontSize: 14,
+//           fontFamily: "OpenSans-bold"
+//         }}
+//       >
+//         {moment.utc(navigation.getParam("moveTime")).format("MMM D h:mma")}
+//       </Text>
+//     </View>
+//   )
+// });
 
 export default MoveDetailScreen;

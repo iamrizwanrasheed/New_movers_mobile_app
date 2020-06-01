@@ -1,6 +1,6 @@
 /* eslint-disable no-unneeded-ternary */
 import React from "react";
-
+import { View } from "react-native";
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import { createStackNavigator } from "@react-navigation/stack";
@@ -8,15 +8,6 @@ import { createMaterialTopTabNavigator } from "@react-navigation/material-top-ta
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
-
-// import { createAppContainer } from "react-navigation";
-// import { createStackNavigator } from "react-navigation-stack";
-// import { createDrawerNavigator } from "react-navigation-drawer";
-
-// import {
-// createBottomTabNavigator
-// createMaterialTopTabNavigator
-// } from "react-navigation-tabs";
 
 import ProfileContainer from "../containers/Profile";
 import MovesContainer from "../containers/Moves/MovesContainer";
@@ -35,6 +26,7 @@ import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
+import MovesDetailsHeaderTitle from "./HeaderNavigations/MoveDetails";
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
 
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
@@ -214,6 +206,9 @@ function AppNavigator() {
           shadowOpacity: 0,
           borderBottomColor: "white"
         },
+        headerLeftContainerStyle: {
+          color: "#aaa"
+        },
         headerTitle: () => {
           if (route?.state?.index === 0) {
             return <StatementHeaderTitle navigation={navigation} />;
@@ -229,6 +224,12 @@ function AppNavigator() {
 
           if (route?.state?.index === 3) {
             return <ProfileHeaderTitle navigation={navigation} />;
+          }
+
+          if (route?.name === "MoveDetail") {
+            return (
+              <MovesDetailsHeaderTitle navigation={navigation} route={route} />
+            );
           }
 
           return <MovesHeaderTitle navigation={navigation} />;
