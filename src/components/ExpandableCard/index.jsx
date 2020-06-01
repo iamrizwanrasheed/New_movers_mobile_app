@@ -33,7 +33,7 @@ function ExpandableCard({
   showSaveWhere,
   showSaveWho,
   showSaveReview,
-  showExpandreView,
+  showExpandReview,
   submitData,
   title,
   setLoadingfun,
@@ -121,10 +121,10 @@ function ExpandableCard({
   }
 
   if (showContent === "review" && currentConteShow === "review") {
-    const initialValue = showExpandreView
+    const initialValue = showExpandReview
       ? max_height + min_height
       : min_height;
-    const finalValue = showExpandreView ? min_height : max_height + min_height;
+    const finalValue = showExpandReview ? min_height : max_height + min_height;
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,

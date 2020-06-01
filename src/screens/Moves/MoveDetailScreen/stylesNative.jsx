@@ -88,7 +88,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: 24
   },
-  badgeText: { fontSize: 10 },
+  badgeText: {  fontSize: 12,
+    fontWeight: "600",
+    textTransform: "uppercase",
+  color:'white'},
   label: {
     fontSize: 14,
     fontWeight: "100",
