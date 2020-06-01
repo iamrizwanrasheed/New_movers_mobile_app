@@ -255,7 +255,7 @@ function MoveDetailScreen(props) {
       let actionName;
       let actionIcon;
       // Set the header bar color param to the current color returned from API
-      navigation.setParams({ color });
+      // navigation.setParams({ color });
       // Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage === null) && sub_stage === "Start") {
         // Move is Booked and is Started, extra check stage === null because some exceptions

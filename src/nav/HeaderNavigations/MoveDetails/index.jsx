@@ -9,10 +9,8 @@ import { Dimensions } from "react-native";
 
 import { getFormattedClientName } from "../../../utils/helperFunction";
 
-function MovesDetailsHeaderTitle({ navigation, route }) {
+function MovesDetailsHeaderTitle({ route }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
-  // console.log(props);
-
   return (
     <View
       style={{
@@ -67,4 +65,14 @@ function MovesDetailsHeaderTitle({ navigation, route }) {
   );
 }
 
-export default MovesDetailsHeaderTitle;
+function HeaderLeftMoveDetails({ navigation }) {
+  return (
+    <Button transparent onPress={() => navigation.goBack()}>
+      <Text style={{ marginLeft: 10 }}>
+        <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
+      </Text>
+    </Button>
+  );
+}
+
+export { MovesDetailsHeaderTitle, HeaderLeftMoveDetails };

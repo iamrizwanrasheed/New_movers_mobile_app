@@ -26,7 +26,10 @@ import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
 // import screenLoginStack from "./NavigatorsLoggetOut";
 
-import MovesDetailsHeaderTitle from "./HeaderNavigations/MoveDetails";
+import {
+  MovesDetailsHeaderTitle,
+  HeaderLeftMoveDetails
+} from "./HeaderNavigations/MoveDetails";
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
 
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
@@ -208,6 +211,11 @@ function AppNavigator() {
         },
         headerLeftContainerStyle: {
           color: "#aaa"
+        },
+        headerLeft: () => {
+          if (route?.name === "MoveDetail") {
+            return <HeaderLeftMoveDetails navigation={navigation} />;
+          }
         },
         headerTitle: () => {
           if (route?.state?.index === 0) {
