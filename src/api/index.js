@@ -540,7 +540,7 @@ export const setSendInvoiceStageAPI = async (
 export const getCitySuggestion = city =>
   cities.filter(
     cityLocal =>
-      cityLocal.extra_data.city.toLowerCase().search(city.toLowerCase()) > 0
+      cityLocal.extra_data.city.toLowerCase().search(city.toLowerCase()) >= 0
   );
 
 export const subsource = async (val, token, company_key) => {

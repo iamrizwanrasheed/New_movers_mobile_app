@@ -97,7 +97,6 @@ export default function WhereSection({
       ...stateWhere,
       location_from: locationFrom
     };
-    console.log(stateWhere);
     setStateWhere(newWhere);
 
     editWhere(newWhere);
