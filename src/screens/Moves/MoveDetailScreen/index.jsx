@@ -267,11 +267,11 @@ function MoveDetailScreen(props) {
       // Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage === null) && sub_stage === "Start") {
         // Move is Booked and is Started, extra check stage === null because some exceptions
-        actionColor = "#ea4335";
+        actionColor = "#4285f4";
         actionName = "stop";
         actionIcon = "stop";
       } else if ((stage === "Book" || stage === null) && sub_stage === "Stop") {
-        actionColor = "#b8cc00";
+        actionColor = "#4285f4";
         actionName = "sendInvoice";
         actionIcon = "money";
       } else if (
@@ -280,7 +280,7 @@ function MoveDetailScreen(props) {
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and need Confirm
-        actionColor = "#34a853";
+        actionColor = "#4285f4";
         actionName = "confirm";
         actionIcon = "check";
       } else if (
@@ -289,11 +289,11 @@ function MoveDetailScreen(props) {
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and is confirmed
-        actionColor = "#34a853";
+        actionColor = "#4285f4";
         actionName = "start";
         actionIcon = "play";
       } else if (sub_stage === "Invoice") {
-        actionColor = "#1e88e5";
+        actionColor = "#4285f4";
         actionName = "submit";
         actionIcon = "share";
       }
@@ -489,11 +489,25 @@ function MoveDetailScreen(props) {
   }
 
   function editShowSave(card, show, item) {
-    console.log(card);
     setCardType(card);
     setShowSave(show);
     if (card === "who") {
       setStateData({ ...stateData, who: item });
+    }
+    if (card === "when") {
+      setStateData({ ...stateData, when: item });
+    }
+    if (card === "where") {
+      setStateData({ ...stateData, where: item });
+    }
+    if (card === "how") {
+      setStateData({ ...stateData, how: item });
+    }
+    if (card === "what") {
+      setStateData({ ...stateData, what: item });
+    }
+    if (card === "Review") {
+      setStateData({ ...stateData, move: item });
     }
   }
 
@@ -614,7 +628,7 @@ function MoveDetailScreen(props) {
       <StatusBar barStyle="default" />
 
       <KeyboardAvoidingView
-        behavior="padding"
+        // behavior="padding"
         style={styles.container}
         keyboardVerticalOffset={80}
       >
@@ -650,17 +664,34 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
+                  <View style={{flexDirection:'row'}}>
+                  <View style={{justifyContent:"center",margin:3}}>
                   <Text
                     style={{
                       fontFamily: "OpenSans-bold",
                       textAlign: "left",
                       fontWeight: "600",
                       color: "#666666",
-                      fontSize: 12
+                      fontSize: 14
                     }}
                   >
-                    {stateData.move.id}.{companyName}
-                  </Text>
+                    {stateData.move.id}</Text></View>
+                    <View style={{justifyContent:"center",margin:3}}>
+                      <FontAwesome5 solid name="circle" size={3} color="#666666"/>
+                    </View>
+                    <View style={{justifyContent:"center",alignItems:"center",margin:3}}>
+                      <Text  style={{
+                      fontFamily: "OpenSans-bold",
+                      textAlign: "left",
+                      fontWeight: "600",
+                      color: "#666666",
+                      fontSize: 16,
+                      marginBottom:5
+                    }}>
+                        {companyName}
+                      </Text>
+                    </View>
+                  </View>
                 </View>
               ) : null}
 
@@ -1285,15 +1316,17 @@ function MoveDetailScreen(props) {
             <Fab
               active={false}
               direction="up"
-              containerStyle={{}}
-              style={{ backgroundColor: stateActionColor }}
+              containerStyle={{width:'100%',flexDirection:'row',justifyContent:"flex-end"}}
+              style={{ minWidth:130,backgroundColor: stateActionColor }}
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
-              <FontAwesome name={stateActionIcon || "spinner"} />
+              <View style={{flexDirection:'row'}}>
+              <FontAwesome color='white' name={stateActionIcon || "spinner"} />
+              <Text style={{marginLeft:10,color:'white',fontSize:14,fontWeight:'600', textTransform: "capitalize"}}>{stateActionName}</Text></View>
             </Fab>
           </View>
-        ) : null}
+       ) : null} 
       </KeyboardAvoidingView>
     </Root>
   );

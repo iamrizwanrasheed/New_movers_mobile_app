@@ -11,46 +11,50 @@ export default function ReviewComponent({ Review, editShowSave }) {
   const [rating, setRating] = useState(Review.review_rating);
   const [status, setStatus] = useState(Review.review_status);
   // const [type, setType] = useState("");
-  const [reviewAlert] = useState("");
+  const [reviewAlert , SetReviewAlert] = useState("");
   const [review, setReview] = useState(Review.review_text);
   const [reviewLink, setReviewLink] = useState(Review.review_link);
   const [notes, setNotes] = useState(Review.review_response);
 
   function editReview(item) {
-    // console.log(item, "testhere");
+    console.log(item, "testhere");
     editShowSave("Review", true, item);
   }
 
   function onChangeRating(val) {
     setRating(val);
-    editReview({ ...Review, rating: val });
+    editReview({ ...Review, review_rating: val });
   }
 
   function onChangeStatus(val) {
     setStatus(val);
-    editReview({ ...Review, status: val });
+    editReview({ ...Review, review_status: val });
   }
 
   function onChangeReviewLink(val) {
     setReviewLink(val);
-    editReview({ ...Review, ReviewLink: val });
+    editReview({ ...Review, review_link: val });
   }
-
+  function onChangeReviewAlert(val) {
+    SetReviewAlert(val);
+    editReview({ ...Review, ReviewAlert: val });
+  }
   function onChangeReview(val) {
     setReview(val);
-    editReview({ ...Review, Review: val });
+    editReview({ ...Review, review_text: val });
   }
 
   function onChangenotes(val) {
     setNotes(val);
-    editReview({ ...Review, Notes: val });
+    editReview({ ...Review, review_response: val });
+    console.log(Review);
   }
 
   return (
     <ContainerReviewSection>
       <KeyboardAvoidingView behavior="padding">
         <Form>
-          <View style={{ flexDirection: "row" }}>
+          {/* <View style={{ flexDirection: "row" }}>
             <View
               style={{
                 flex: 1,
@@ -58,14 +62,21 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 alignItems: "center"
               }}
             >
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                Active
-                labelTextStyle={{
+               <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
-                labelFontSize={12}
+              >
+                {reviewAlert ? "REVIEW ALERT" : null}
+              </Label>
+              <OutlinedTextField
                 tintColor="#666666"
                 baseColor={reviewAlert ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -82,9 +93,9 @@ export default function ReviewComponent({ Review, editShowSave }) {
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 25 }}
-                label="REVIEW ALERT"
+                placeholder="Review Alert"
                 value={reviewAlert}
-                // onChangeText={text => onChangeName(text)}
+                onChangeText={text => onChangeReviewAlert(text)}
               />
             </View>
             <View style={{ flex: 1, marginLeft: 5 }}>
@@ -107,7 +118,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="ALERT STATUS"
+                placeholder="Alert Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -148,16 +159,24 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 // onChangeText={text => onChangeAlertimportant(text)}
               />
             </View>
-          </View>
+          </View> */}
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+            <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
-                labelFontSize={12}
+              >
+                {notes ? "NOTES" : null}
+              </Label>
+              <OutlinedTextField
                 tintColor="#666666"
                 baseColor={notes ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -175,7 +194,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 100 }}
-                label="NOTES"
+                placeholder="Notes"
                 value={notes}
                 onChangeText={text => onChangenotes(text)}
               />
@@ -220,7 +239,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="STATUS"
+                placeholder="Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -290,7 +309,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="RATING"
+                placeholder="Rating"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -389,14 +408,22 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 alignItems: "center"
               }}
             >
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                Active
-                labelTextStyle={{
+              <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
-                labelFontSize={12}
+              >
+                {review?"REVIEW" : null}
+              </Label>
+              <OutlinedTextField
+                
                 tintColor="#666666"
                 baseColor={review ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -413,7 +440,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 25 }}
-                label="REVIEW"
+                placeholder="Review"
                 value={review}
                 onChangeText={text => onChangeReview(text)}
               />
@@ -426,14 +453,21 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 alignItems: "center"
               }}
             >
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                Active
-                labelTextStyle={{
+                 <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
-                labelFontSize={12}
+              >
+                {reviewLink?"REVIEW LINK" : null}
+              </Label>
+              <OutlinedTextField
                 tintColor="#666666"
                 baseColor={reviewLink ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -450,7 +484,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 25 }}
-                label="REVIEW LINK"
+                placeholder="Review Link"
                 value={reviewLink}
                 onChangeText={text => onChangeReviewLink(text)}
               />
