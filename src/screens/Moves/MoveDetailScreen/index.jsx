@@ -488,6 +488,21 @@ function MoveDetailScreen(props) {
     if (card === "who") {
       setStateData({ ...stateData, who: item });
     }
+    if (card === "when") {
+      setStateData({ ...stateData, when: item });
+    }
+    if (card === "where") {
+      setStateData({ ...stateData, where: item });
+    }
+    if (card === "how") {
+      setStateData({ ...stateData, how: item });
+    }
+    if (card === "what") {
+      setStateData({ ...stateData, what: item });
+    }
+    if (card === "Review") {
+      setStateData({ ...stateData, move: item });
+    }
   }
 
   function renderAlerts(item, importance) {

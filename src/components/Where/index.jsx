@@ -124,6 +124,7 @@ export default function WhereSection({
       ...stateWhere,
       location_from: locationFrom
     };
+    console.log(stateWhere);
     setStateWhere(newWhere);
 
     editWhere(newWhere);
@@ -166,12 +167,15 @@ export default function WhereSection({
   }
 
   function locationNotes(val) {
+    console.log(val);
+    let locationNotes = [...stateWhere.location_notes];
+    locationNotes = val;
     const newWhere = {
       ...stateWhere,
-      location_notes: val
+      location_notes: locationNotes
     };
     setStateWhere(newWhere);
-
+    console.log(stateWhere);
     editWhere(newWhere);
   }
 
@@ -188,6 +192,7 @@ export default function WhereSection({
   }
 
   function submitLoadingDetails(item) {
+    console.log(item,'fromloader');
     const itemLocal = { ...item };
 
     if (itemLocal.wheelchair_access === true) {
@@ -221,6 +226,7 @@ export default function WhereSection({
     setLoadingDetailsData({});
     setLoadingDetailsIndex("");
     setLoadingDetailsType("");
+    console.log(setLoadingfun,stateData,itemLocal,'test');
     loadingDetailsFunction(setLoadingfun,stateData,itemLocal);
   }
 
@@ -417,7 +423,7 @@ export default function WhereSection({
                   textColor="#444444"
                   inputContainerStyle={styles.inputContainerStyle}
                   style={{ height: 25 }}
-                  label={whereLocationTo.city?"":"City"}
+                  placeholder="City"
                   onChangeText={text => stopCity(text, index)}
                   value={whereLocationTo.city}
                 />

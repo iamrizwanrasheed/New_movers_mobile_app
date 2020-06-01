@@ -289,6 +289,7 @@ function ExpandableCard({
                   <TouchableOpacity
                     style={{ position: "absolute", right: 10 }}
                     onPress={() => {
+                      console.log(stateData,saveData,'testertertse')
                       submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
                     }}
                   >
@@ -310,6 +311,7 @@ function ExpandableCard({
                   <TouchableOpacity
                     style={{ position: "absolute", right: 10 }}
                     onPress={() => {
+                      console.log(stateData,saveData,'testertertse')
                       submitData(setLoadingfun,setCardTypefun,setShowSavefun,setStateDatafun,stateData,saveData);
                     }}
                   >
