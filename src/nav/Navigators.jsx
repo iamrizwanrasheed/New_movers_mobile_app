@@ -1,6 +1,6 @@
 /* eslint-disable no-unneeded-ternary */
 import React from "react";
-import { View } from "react-native";
+// import { View } from "react-native";
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import { createStackNavigator } from "@react-navigation/stack";
