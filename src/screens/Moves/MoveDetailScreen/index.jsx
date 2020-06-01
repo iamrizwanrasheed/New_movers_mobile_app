@@ -492,6 +492,21 @@ function MoveDetailScreen(props) {
     if (card === "who") {
       setStateData({ ...stateData, who: item });
     }
+    if (card === "when") {
+      setStateData({ ...stateData, when: item });
+    }
+    if (card === "where") {
+      setStateData({ ...stateData, where: item });
+    }
+    if (card === "how") {
+      setStateData({ ...stateData, how: item });
+    }
+    if (card === "what") {
+      setStateData({ ...stateData, what: item });
+    }
+    if (card === "Review") {
+      setStateData({ ...stateData, move: item });
+    }
   }
 
   function renderAlerts(item, importance) {
@@ -647,17 +662,49 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <Text
-                    style={{
-                      fontFamily: "OpenSans-bold",
-                      textAlign: "left",
-                      fontWeight: "600",
-                      color: "#666666",
-                      fontSize: 12
-                    }}
-                  >
-                    {stateData.move.id}.{companyName}
-                  </Text>
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14
+                        }}
+                      >
+                        {stateData.move.id}
+                      </Text>
+                    </View>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <FontAwesome5
+                        solid
+                        name="circle"
+                        size={3}
+                        color="#666666"
+                      />
+                    </View>
+                    <View
+                      style={{
+                        justifyContent: "center",
+                        alignItems: "center",
+                        margin: 3
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 16,
+                          marginBottom: 5
+                        }}
+                      >
+                        {companyName}
+                      </Text>
+                    </View>
+                  </View>
                 </View>
               ) : null}
 

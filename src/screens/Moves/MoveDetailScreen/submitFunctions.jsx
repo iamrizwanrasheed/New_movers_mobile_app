@@ -55,7 +55,7 @@ async function submitWho(
     }
   ];
 
-  console.log(dataRequest, moveId, company, token);
+  // console.log(dataRequest, moveId, company, token);
 
   const { data } = await updateMoveDetails(
     token,
@@ -64,7 +64,8 @@ async function submitWho(
     dataRequest,
     []
   );
-  console.log(data, "HI");
+
+  // console.log(data, "HI");
   if (data.who) {
     setStateDatafun(data);
   }
@@ -213,7 +214,15 @@ async function submitWhen(
   setLoadingfun(true);
   setCardTypefun("");
   setShowSavefun(false);
-
+  // console.log(
+  //   setLoadingfun,
+  //   setCardTypefun,
+  //   setShowSavefun,
+  //   setStateDatafun,
+  //   stateData,
+  //   item,
+  //   "test fiction"
+  // );
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
@@ -313,9 +322,7 @@ async function submitHow(
       value: item.truck.equipment_alert_id
     },
     {
-      fieldId: `move_record_origin[
-        ${stateData.where.location_from[0].id}
-        ][calendar_truck_group_id]`,
+      fieldId: `move_record_origin[${stateData.where.location_from[0].id}][calendar_truck_group_id]`,
       value: item.truck.group
     },
     {
@@ -328,7 +335,7 @@ async function submitHow(
     }
   ];
 
-  // console.log(dataRequest);
+  console.log(dataRequest, "/test");
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -337,6 +344,7 @@ async function submitHow(
     []
   );
   if (data) {
+    console.log(data, "/test");
     setStateDatafun(data);
   }
   setLoadingfun(false);
@@ -350,6 +358,15 @@ async function submitWhere(
   stateData,
   item
 ) {
+  console.log(
+    setLoadingfun,
+    setCardTypefun,
+    setShowSavefun,
+    setStateDatafun,
+    stateData,
+    item,
+    "test fiction"
+  );
   setLoadingfun(true);
   setCardTypefun("");
   setShowSavefun(false);
@@ -394,12 +411,11 @@ async function submitWhere(
     value: item.location_from[0].access_alert_id
   });
   dataRequest.push({
-    fieldId: `move_record_origin[${item.location_from[0].id}
-      ][access_alert_importance]`,
+    fieldId: `move_record_origin[${item.location_from[0].id}][access_alert_importance]`,
     value: item.location_from[0].access_alert_importance
   });
 
-  // console.log(dataRequest);
+  console.log(dataRequest, "test");
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -408,6 +424,7 @@ async function submitWhere(
     []
   );
   if (data) {
+    console.log(data);
     setStateDatafun(data);
   }
   setLoadingfun(false);
