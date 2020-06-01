@@ -118,7 +118,7 @@ export default function WhereSection({
   }
 
   function changeStartCity(val) {
-    cityRef.current.blur();
+    // cityRef.current.blur();
     const locationFrom = [...stateWhere.location_from];
     locationFrom[0].city = val;
     const newWhere = {
