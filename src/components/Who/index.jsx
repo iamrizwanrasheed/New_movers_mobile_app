@@ -1,9 +1,11 @@
 /* eslint-disable camelcase */
-import React, { useEffect, useState,useLayoutEffect } from "react";
-import { AsyncStorage, KeyboardAvoidingView, View,TextInput } from "react-native";
+import React, { useState, useLayoutEffect } from "react";
+import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
+
 import { Dropdown } from "react-native-material-dropdown";
 import { Form, Label } from "native-base";
 import { OutlinedTextField } from "react-native-material-textfield";
+// import CustomInput from "../CustomInput";
 
 import { subsource } from "../../api";
 
@@ -36,6 +38,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
     setStateWho(who);
     setStatePermissions(permissions);
   }, [who, permissions]);
+
   useLayoutEffect(() => {
     // return () => {
     //       console.log('leavenowwho')
@@ -141,8 +144,8 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.name && statePermissions?.can_view_customer_contact ? (
               <View style={styles.contentInput}>
                 <Label style={styles.labelSubSource}>
-                {name ? "NAME" : null}
-              </Label>
+                  {name ? "NAME" : null}
+                </Label>
                 <OutlinedTextField
                   labelFontSize={12}
                   tintColor="#666666"
@@ -165,8 +168,8 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
                 <Label style={styles.labelSubSource}>
-                {homePhone ? "PHONE NUMBER" : null}
-              </Label>
+                  {homePhone ? "PHONE NUMBER" : null}
+                </Label>
                 <OutlinedTextField
                   tintColor="#666666"
                   baseColor={homePhone ? "#666666" : "#cccccc"}
@@ -189,9 +192,9 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.cell_phone &&
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
-                 <Label style={styles.labelSubSource}>
-                {cellPhone ? "PHONE" : null}
-              </Label>
+                <Label style={styles.labelSubSource}>
+                  {cellPhone ? "PHONE" : null}
+                </Label>
                 <OutlinedTextField
                   tintColor="#666666"
                   baseColor={cellPhone ? "#666666" : "#cccccc"}
@@ -219,9 +222,9 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.work_phone &&
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
-                 <Label style={styles.labelSubSource}>
-                {workPhone ? "WORK PHONE" : null}
-              </Label>
+                <Label style={styles.labelSubSource}>
+                  {workPhone ? "WORK PHONE" : null}
+                </Label>
                 <OutlinedTextField
                   tintColor="#666666"
                   baseColor={workPhone ? "#666666" : "#cccccc"}
@@ -251,8 +254,8 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho.email && statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
                 <Label style={styles.labelSubSource}>
-                {email ? "EMAIL" : null}
-              </Label>
+                  {email ? "EMAIL" : null}
+                </Label>
                 <OutlinedTextField
                   tintColor="#666666"
                   baseColor={email ? "#666666" : "#cccccc"}
@@ -275,8 +278,8 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.move_type ? (
               <View style={styles.contentInput}>
                 <Label style={styles.labelSubSource}>
-                {moveType ? "MOVE TYPE" : null}
-              </Label>
+                  {moveType ? "MOVE TYPE" : null}
+                </Label>
                 <OutlinedTextField
                   tintColor="#666666"
                   baseColor={moveType ? "#666666" : "#cccccc"}
@@ -410,14 +413,19 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             </View>
           </View>
 
-          <View style={{ flexDirection: "row", marginTop: 6 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              marginTop: 6
+            }}
+          >
             <View style={styles.contentInput}>
               <Label style={styles.labelSubSource}>
                 {moveTypeAlert ? "WHO ALERT" : null}
               </Label>
               <OutlinedTextField
                 tintColor="#666666"
-                baseColor={moveTypeAlert? "#666666" : "#cccccc"}
+                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
                 fontSize={14}
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 activeLineWidth={0}
@@ -429,8 +437,8 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 value={moveTypeAlert}
                 onChangeText={text => onChangeAlert(text)}
               />
-               
             </View>
+
             <View style={{ flex: 1, marginLeft: 5 }}>
               {moveTypeAlertImportance !== null &&
               moveTypeAlertImportance !== "" &&
@@ -487,7 +495,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
-            <Label style={styles.labelSubSource}>
+              <Label style={styles.labelSubSource}>
                 {notes ? "NOTES" : null}
               </Label>
               <OutlinedTextField

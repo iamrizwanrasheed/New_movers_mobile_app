@@ -6,7 +6,6 @@ import React, { useEffect, useState, useLayoutEffect } from "react";
 import * as Font from "expo-font";
 import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
-import moment from "moment";
 import SegmentedControlTab from "react-native-segmented-control-tab";
 import Spinner from "react-native-loading-spinner-overlay";
 
@@ -20,11 +19,9 @@ import {
 } from "react-native";
 
 import {
-  Button,
   Container,
   Content,
   Fab,
-  Root,
   Text,
   // Toast,
   View
@@ -43,12 +40,7 @@ import WhenSection from "../../../components/When";
 import WhereSection from "../../../components/Where";
 import WhoSection from "../../../components/Who";
 
-import {
-  // getFormattedDate,
-  getFormattedClientName,
-  showAlert,
-  round
-} from "../../../utils/helperFunction";
+import { showAlert, round } from "../../../utils/helperFunction";
 import {
   // updateMoveDetails,
   WhatRooms,
@@ -64,7 +56,6 @@ import RenderCompleteMoveModal from "./CompleteMoveModal";
 import styles from "./stylesNative";
 
 import {
-  clearData,
   onSend,
   showCardExpand,
   submitWho,
@@ -86,6 +77,7 @@ function MoveDetailScreen(props) {
   const {
     move,
     navigation,
+    route,
     getMoveDetails,
     updateCostsSelected,
     isFetching
@@ -166,7 +158,7 @@ function MoveDetailScreen(props) {
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
 
-    const moveId = props.navigation.getParam("id");
+    const moveId = route?.params?.id;
     const selectedRooms = [];
 
     const { data: whatRoomData } = await WhatRooms(
@@ -247,7 +239,7 @@ function MoveDetailScreen(props) {
 
   async function moveRecordDetails() {
     setLoading(true);
-    const moveRecordId = navigation.getParam("id");
+    const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
     // console.log(moveRecordId, "moveRecordId");
@@ -255,7 +247,7 @@ function MoveDetailScreen(props) {
     // console.log(data);
     if (data) {
       setStateData(data);
-      const { stage, sub_stage, color } = data;
+      const { stage, sub_stage } = data; // , color
       const { received } = data.move;
 
       let message;
@@ -263,7 +255,7 @@ function MoveDetailScreen(props) {
       let actionName;
       let actionIcon;
       // Set the header bar color param to the current color returned from API
-      navigation.setParams({ color });
+      // navigation.setParams({ color });
       // Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage === null) && sub_stage === "Start") {
         // Move is Booked and is Started, extra check stage === null because some exceptions
@@ -453,7 +445,7 @@ function MoveDetailScreen(props) {
         break;
       case "submit":
         // Get move record to check if move is completed or not
-        const moveId = navigation.getParam("id");
+        const moveId = route?.params?.id;
         try {
           const token = await AsyncStorage.getItem("access_token");
           const companyNameLocal = await AsyncStorage.getItem("company");
@@ -551,10 +543,11 @@ function MoveDetailScreen(props) {
       who: data.who
     });
   }
+
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
   return (
-    <Root>
+    <>
       <View
         style={{
           backgroundColor: "white",
@@ -628,7 +621,6 @@ function MoveDetailScreen(props) {
       <StatusBar barStyle="default" />
 
       <KeyboardAvoidingView
-        // behavior="padding"
         style={styles.container}
         keyboardVerticalOffset={80}
       >
@@ -664,30 +656,45 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <View style={{flexDirection:'row'}}>
-                  <View style={{justifyContent:"center",margin:3}}>
-                  <Text
-                    style={{
-                      fontFamily: "OpenSans-bold",
-                      textAlign: "left",
-                      fontWeight: "600",
-                      color: "#666666",
-                      fontSize: 14
-                    }}
-                  >
-                    {stateData.move.id}</Text></View>
-                    <View style={{justifyContent:"center",margin:3}}>
-                      <FontAwesome5 solid name="circle" size={3} color="#666666"/>
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14
+                        }}
+                      >
+                        {stateData.move.id}
+                      </Text>
                     </View>
-                    <View style={{justifyContent:"center",alignItems:"center",margin:3}}>
-                      <Text  style={{
-                      fontFamily: "OpenSans-bold",
-                      textAlign: "left",
-                      fontWeight: "600",
-                      color: "#666666",
-                      fontSize: 16,
-                      marginBottom:5
-                    }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <FontAwesome5
+                        solid
+                        name="circle"
+                        size={3}
+                        color="#666666"
+                      />
+                    </View>
+                    <View
+                      style={{
+                        justifyContent: "center",
+                        alignItems: "center",
+                        margin: 3
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 16,
+                          marginBottom: 5
+                        }}
+                      >
                         {companyName}
                       </Text>
                     </View>
@@ -698,18 +705,7 @@ function MoveDetailScreen(props) {
               {stateData && stateData.who ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWho("")}
                   currentConteShow={showContentWho}
                   icon="user"
                   info={
@@ -781,18 +777,7 @@ function MoveDetailScreen(props) {
               {stateData.what && whatRoomsList.length > 0 ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhat("")}
                   currentConteShow={showContentWhat}
                   icon="suitcase"
                   info={
@@ -864,18 +849,7 @@ function MoveDetailScreen(props) {
               {stateData.where ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhere("")}
                   currentConteShow={showContentWhere}
                   icon="location-arrow"
                   info={
@@ -955,18 +929,7 @@ function MoveDetailScreen(props) {
               {stateData.when && (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhen("")}
                   currentConteShow={showContentWhen}
                   icon="clock"
                   info={
@@ -1029,18 +992,7 @@ function MoveDetailScreen(props) {
               {stateData.how && (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentHow("")}
                   currentConteShow={showContentHow}
                   icon="truck"
                   info={
@@ -1112,18 +1064,7 @@ function MoveDetailScreen(props) {
 
               {stateData.money && stateData.permissions.can_view_money && (
                 <ExpandableCard
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentMoney("")}
                   currentConteShow={showContentMoney}
                   icon="dollar-sign"
                   info={`Balance Due: $${round(
@@ -1183,21 +1124,11 @@ function MoveDetailScreen(props) {
                   />
                 </ExpandableCard>
               )}
+
               {stateData.move ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentReview("")}
                   currentConteShow={showContentReview}
                   icon="thumbs-up"
                   info=""
@@ -1316,66 +1247,38 @@ function MoveDetailScreen(props) {
             <Fab
               active={false}
               direction="up"
-              containerStyle={{width:'100%',flexDirection:'row',justifyContent:"flex-end"}}
-              style={{ minWidth:130,backgroundColor: stateActionColor }}
+              containerStyle={{
+                width: "100%",
+                flexDirection: "row",
+                justifyContent: "flex-end"
+              }}
+              style={{ minWidth: 130, backgroundColor: stateActionColor }}
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
-              <View style={{flexDirection:'row'}}>
-              <FontAwesome color='white' name={stateActionIcon || "spinner"} />
-              <Text style={{marginLeft:10,color:'white',fontSize:14,fontWeight:'600', textTransform: "capitalize"}}>{stateActionName}</Text></View>
+              <View style={{ flexDirection: "row" }}>
+                <FontAwesome
+                  color="white"
+                  name={stateActionIcon || "spinner"}
+                />
+                <Text
+                  style={{
+                    marginLeft: 10,
+                    color: "white",
+                    fontSize: 14,
+                    fontWeight: "600",
+                    textTransform: "capitalize"
+                  }}
+                >
+                  {stateActionName}
+                </Text>
+              </View>
             </Fab>
           </View>
-       ) : null} 
+        ) : null}
       </KeyboardAvoidingView>
-    </Root>
+    </>
   );
 }
-
-MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-  headerTintColor: "#666",
-  headerStyle: {
-    backgroundColor: "white",
-    elevation: 0, // remove shadow on Android
-    shadowOpacity: 0, // remove shadow on iOS,
-    borderWidth: 0
-  },
-  headerLeft: () => (
-    <View>
-      <Button transparent onPress={() => navigation.navigate("Moves")}>
-        <Text style={{ marginLeft: 10 }}>
-          <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
-        </Text>
-        <Text
-          style={{
-            marginLeft: -6,
-            color: "#666666",
-            fontWeight: "600",
-            fontSize: 20,
-            fontFamily: "OpenSans-bold",
-            textTransform: "capitalize"
-          }}
-        >
-          {`${getFormattedClientName(navigation.getParam("clientName"))}`}
-        </Text>
-      </Button>
-    </View>
-  ),
-  headerRight: () => (
-    <View>
-      <Text
-        style={{
-          color: "#888888",
-          fontWeight: "600",
-          marginRight: 10,
-          fontSize: 14,
-          fontFamily: "OpenSans-bold"
-        }}
-      >
-        {moment.utc(navigation.getParam("moveTime")).format("MMM D h:mma")}
-      </Text>
-    </View>
-  )
-});
 
 export default MoveDetailScreen;
