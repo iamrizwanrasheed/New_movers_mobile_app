@@ -1,5 +1,5 @@
 /* eslint-disable camelcase */
-import React, { useState, useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { Body, Button, CheckBox, Form, Icon, Item, Label } from "native-base";
 import {
   KeyboardAvoidingView,
@@ -24,16 +24,14 @@ export default function LoadingDeatils({
   const [loadingDetails, setLoadingDetails] = useState({});
 
   useEffect(() => {
-    setLoadingDetails(loadingDetailsData)
+    setLoadingDetails(loadingDetailsData);
   }, [loadingDetailsData]);
   function onChangeBuildingType(val) {
-    console.log(val);
     setLoadingDetails({
       ...loadingDetails,
       building_type: val
     });
-    loadingDetailsData.building_type=val;
-    console.log(loadingDetails,loadingDetailsData);
+    loadingDetailsData.building_type = val;
   }
 
   function onChangeFloorLevel(val) {
@@ -41,7 +39,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       floor_level: val
     });
-    loadingDetailsData.floor_level=val;
+    loadingDetailsData.floor_level = val;
   }
 
   function onChangeParking(val) {
@@ -49,7 +47,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       parking: val
     });
-    loadingDetailsData.parking=val;
+    loadingDetailsData.parking = val;
   }
 
   function onChangeAccessCode(val) {
@@ -57,7 +55,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       access_code: val
     });
-    loadingDetailsData.access_code=val;
+    loadingDetailsData.access_code = val;
   }
 
   function onChangeStairsInside(val) {
@@ -65,7 +63,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       stairs_inside: val
     });
-    loadingDetailsData.stairs_inside=val;
+    loadingDetailsData.stairs_inside = val;
   }
 
   function onChangeStairsOutside(val) {
@@ -73,7 +71,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       stairs_outside: val
     });
-    loadingDetailsData.stairs_outside=val;
+    loadingDetailsData.stairs_outside = val;
   }
 
   function onChangePacesInside(val) {
@@ -81,7 +79,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       paces_inside: val
     });
-    loadingDetailsData.paces_inside=val;
+    loadingDetailsData.paces_inside = val;
   }
 
   function onChangePacesOutside(val) {
@@ -89,7 +87,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       paces_outside: val
     });
-    loadingDetailsData.paces_outside=val;
+    loadingDetailsData.paces_outside = val;
   }
 
   function onChangeElevator() {
@@ -97,7 +95,7 @@ export default function LoadingDeatils({
       ...loadingDetailsData,
       elevator: !loadingDetailsData.elevator
     });
-    loadingDetailsData.elevator=!loadingDetailsData.elevator;
+    loadingDetailsData.elevator = !loadingDetailsData.elevator;
   }
 
   function onChangeWheelChairAccess() {
@@ -105,7 +103,7 @@ export default function LoadingDeatils({
       ...loadingDetailsData,
       wheelchair_access: !loadingDetailsData.wheelchair_access
     });
-    loadingDetailsData.wheelchair_access=!loadingDetailsData.wheelchair_access;
+    loadingDetailsData.wheelchair_access = !loadingDetailsData.wheelchair_access;
   }
 
   function onChangeNotes(val) {
@@ -113,9 +111,9 @@ export default function LoadingDeatils({
       ...loadingDetailsData,
       loading_detail: val
     });
-    loadingDetailsData.loading_detail=val;
+    loadingDetailsData.loading_detail = val;
   }
-  console.log(loadingDetails,'inner');
+  console.log(loadingDetails, "inner");
 
   return (
     <Modal
@@ -201,9 +199,7 @@ export default function LoadingDeatils({
                         minHeight: 16
                       }}
                     >
-                      {loadingDetails.building_type
-                        ? "BUILDING TYPE"
-                        : null}
+                      {loadingDetails.building_type ? "BUILDING TYPE" : null}
                     </Label>
 
                     <Dropdown
@@ -481,9 +477,7 @@ export default function LoadingDeatils({
                       labelFontSize={12}
                       tintColor="#666666"
                       baseColor={
-                        loadingDetails.stairs_outside
-                          ? "#666666"
-                          : "#cccccc"
+                        loadingDetails.stairs_outside ? "#666666" : "#cccccc"
                       }
                       fontSize={14}
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -617,9 +611,7 @@ export default function LoadingDeatils({
                       labelFontSize={12}
                       tintColor="#666666"
                       baseColor={
-                        loadingDetails.loading_detail
-                          ? "#666666"
-                          : "#cccccc"
+                        loadingDetails.loading_detail ? "#666666" : "#cccccc"
                       }
                       fontSize={14}
                       labelOffset={{ y0: 20, y1: -20, x0: 0, x1: -10 }}

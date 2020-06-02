@@ -246,7 +246,6 @@ function MoveDetailScreen(props) {
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     // console.log(data);
     if (data) {
-      console.log(data,'data');
       setStateData(data);
       const { stage, sub_stage } = data; // , color
       const { received } = data.move;
@@ -505,9 +504,9 @@ function MoveDetailScreen(props) {
   }
 
   function renderAlerts(item, importance) {
-    console.log('renderAlerts',item,importance)
+    // console.log("renderAlerts", item, importance);
     if (item !== "") {
-      console.log('renderAlerts enter')
+      // console.log("renderAlerts enter");
       return RenderBadge(item, importance);
     }
     return null;
@@ -656,31 +655,45 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <View style={{flexDirection:'row'}}>
-                  <View style={{justifyContent:"center",margin:3}}>
-                  <Text
-                    style={{
-                      fontFamily: "OpenSans-bold",
-                      textAlign: "left",
-                      fontWeight: "600",
-                      color: "#666666",
-                      fontSize: 14
-                      
-                    }}
-                  >
-                    {stateData.move.id}</Text></View>
-                    <View style={{justifyContent:"center",margin:3}}>
-                      <FontAwesome5 solid name="circle" size={3} color="#666666"/>
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14
+                        }}
+                      >
+                        {stateData.move.id}
+                      </Text>
                     </View>
-                    <View style={{justifyContent:"center",alignItems:"center",margin:3}}>
-                      <Text  style={{
-                      fontFamily: "OpenSans-bold",
-                      textAlign: "left",
-                      fontWeight: "600",
-                      color: "#666666",
-                      fontSize: 14,
-                      marginBottom:3
-                    }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <FontAwesome5
+                        solid
+                        name="circle"
+                        size={3}
+                        color="#666666"
+                      />
+                    </View>
+                    <View
+                      style={{
+                        justifyContent: "center",
+                        alignItems: "center",
+                        margin: 3
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14,
+                          marginBottom: 3
+                        }}
+                      >
                         {companyName}
                       </Text>
                     </View>
@@ -1244,9 +1257,30 @@ function MoveDetailScreen(props) {
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
-              <View style={{flexDirection:'row',justifyContent:"center",alignItems:"center"}}>
-              <FontAwesome color='white' name={stateActionIcon || "spinner"} size={15}/>
-              <Text style={{marginLeft:10,color:'white',fontSize:15,fontWeight:'700', textTransform: "capitalize"}}>{stateActionName}</Text></View>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center"
+                }}
+              >
+                <FontAwesome
+                  color="white"
+                  name={stateActionIcon || "spinner"}
+                  size={15}
+                />
+                <Text
+                  style={{
+                    marginLeft: 10,
+                    color: "white",
+                    fontSize: 15,
+                    fontWeight: "700",
+                    textTransform: "capitalize"
+                  }}
+                >
+                  {stateActionName}
+                </Text>
+              </View>
             </Fab>
           </View>
         ) : null}
