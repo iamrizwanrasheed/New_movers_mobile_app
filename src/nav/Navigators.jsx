@@ -43,15 +43,6 @@ const Tab = createMaterialTopTabNavigator();
 const TabBottom = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
 
-// function MovesStack() {
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen name="UpcomingMoves" component={MovesContainer} />
-//       <Stack.Screen name="PastMoves" component={PastMovesContainer} />
-//     </Stack.Navigator>
-//   );
-// }
-
 function MovesTop() {
   return (
     <Tab.Navigator
@@ -85,16 +76,6 @@ function MovesTop() {
     </Tab.Navigator>
   );
 }
-
-// function AllStacksForBottomBar() {
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen name="Schedule" component={ScheduleContainer} />
-//       <Stack.Screen name="Statement" component={StatementContainer} />
-//       <Stack.Screen name="Profile" component={ProfileContainer} />
-//     </Stack.Navigator>
-//   );
-// }
 
 function TabNavigatorBottom() {
   return (

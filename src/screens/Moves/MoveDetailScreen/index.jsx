@@ -76,7 +76,7 @@ const openSansSemiBold = require("../../../assets/fonts/OpenSans-SemiBold.ttf");
 function MoveDetailScreen(props) {
   const {
     move,
-    navigation,
+    // navigation,
     route,
     getMoveDetails,
     updateCostsSelected,
@@ -618,7 +618,7 @@ function MoveDetailScreen(props) {
         </View>
       </View>
 
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <KeyboardAvoidingView
         style={styles.container}

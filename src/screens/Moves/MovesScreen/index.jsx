@@ -69,7 +69,7 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
 
   return (
     <Container style={{ backgroundColor: "#fff" }}>
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <Content padder refreshControl={refreshControl()}>
         {moves.data && !moves.isFetching && moves.data.length === 0 && (

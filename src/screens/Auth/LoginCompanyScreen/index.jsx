@@ -47,7 +47,7 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
 
   return (
     <KeyboardAvoidingView style={styles.container}>
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
       <Content contentContainerStyle={styles.container}>
         <Image style={styles.image} source={LogoIcon} />
         <Form style={styles.form}>

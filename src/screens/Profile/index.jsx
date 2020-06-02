@@ -2,7 +2,7 @@
 import React from "react";
 // import Expo from "expo";
 import { Ionicons } from "@expo/vector-icons";
-import { ScrollView, AsyncStorage, Image } from "react-native";
+import { ScrollView, AsyncStorage, Image, StatusBar } from "react-native";
 
 import { Root, Container, Content, View, Text, Input, Item } from "native-base";
 
@@ -29,6 +29,7 @@ function Profile({ navigation, user }) {
         style={styles.container}
         keyboardVerticalOffset={80}
       > */}
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <Container padder>
         <Content style={{ padding: 15 }}>
