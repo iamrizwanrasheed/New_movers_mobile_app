@@ -30,12 +30,10 @@ import {
   MovesDetailsHeaderTitle,
   HeaderLeftMoveDetails
 } from "./HeaderNavigations/MoveDetails";
+
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
-
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
-
 import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
-
 import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
 const Stack = createStackNavigator();
