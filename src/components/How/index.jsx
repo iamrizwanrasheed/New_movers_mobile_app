@@ -26,7 +26,7 @@ export default function HowSection({
   // const [activeAlertBox, setActiveAlertBox] = useState(1);
   const [workGroup, setWorkGroup] = useState(calendar_truck_group_id);
   const [truck, setTruck] = useState(how?.truck?.truck?.description);
-  const [noofMovers, setNoofMovers] = useState(how?.truck.number_man_id);
+  const [noofMovers, setNoofMovers] = useState(how?.truck.number_man_id==null?"":how.truck.number_man_id);
   const [notes, setNotes] = useState(how?.equipment_note);
   const [moveTypeAlert, setMoveTypeAlert] = useState(
     how?.truck?.equipment_alert_importance
@@ -35,7 +35,7 @@ export default function HowSection({
   // const [disableInput, setDisableInput] = useState(false);
   // const [selectedFurnitureItems, setSelectedFurnitureItems] = useState([]);
   // const [selectedPackageItems, setSelectedPackageItems] = useState([]);
-
+console.log(how,'how');
   useEffect(() => {
     const newHow = {
       ...how,
@@ -372,7 +372,7 @@ export default function HowSection({
               </Label>
 
               <Dropdown
-                value={String(noofMovers) || ""}
+                value={noofMovers}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}

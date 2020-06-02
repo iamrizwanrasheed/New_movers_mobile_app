@@ -1,5 +1,5 @@
 /* eslint-disable camelcase */
-import React, { useState } from "react";
+import React, { useState, useEffect} from "react";
 import { Body, Button, CheckBox, Form, Icon, Item, Label } from "native-base";
 import {
   KeyboardAvoidingView,
@@ -21,8 +21,11 @@ export default function LoadingDeatils({
   back,
   done
 }) {
-  const [loadingDetails, setLoadingDetails] = useState(loadingDetailsData);
+  const [loadingDetails, setLoadingDetails] = useState({});
 
+  useEffect(() => {
+    setLoadingDetails(loadingDetailsData)
+  }, [loadingDetailsData]);
   function onChangeBuildingType(val) {
     console.log(val);
     setLoadingDetails({
@@ -86,7 +89,7 @@ export default function LoadingDeatils({
       ...loadingDetails,
       paces_outside: val
     });
-    loadingDetailsData.paces_inside=val;
+    loadingDetailsData.paces_outside=val;
   }
 
   function onChangeElevator() {
@@ -112,6 +115,7 @@ export default function LoadingDeatils({
     });
     loadingDetailsData.loading_detail=val;
   }
+  console.log(loadingDetails,'inner');
 
   return (
     <Modal
@@ -197,13 +201,13 @@ export default function LoadingDeatils({
                         minHeight: 16
                       }}
                     >
-                      {loadingDetailsData.building_type
+                      {loadingDetails.building_type
                         ? "BUILDING TYPE"
                         : null}
                     </Label>
 
                     <Dropdown
-                      value={loadingDetailsData?.building_type || ""}
+                      value={loadingDetails?.building_type || ""}
                       fontSize={14}
                       activeLineWidth={0}
                       lineWidth={0}
@@ -270,11 +274,11 @@ export default function LoadingDeatils({
                         minHeight: 16
                       }}
                     >
-                      {loadingDetailsData.floor_level ? "FLOOR LEVEL" : null}
+                      {loadingDetails.floor_level ? "FLOOR LEVEL" : null}
                     </Label>
 
                     <Dropdown
-                      value={loadingDetailsData?.floor_level || ""}
+                      value={loadingDetails?.floor_level || ""}
                       fontSize={14}
                       activeLineWidth={0}
                       lineWidth={0}
@@ -335,11 +339,11 @@ export default function LoadingDeatils({
                         minHeight: 16
                       }}
                     >
-                      {loadingDetailsData.parking ? "PARKING" : null}
+                      {loadingDetails.parking ? "PARKING" : null}
                     </Label>
 
                     <Dropdown
-                      value={loadingDetailsData?.parking || ""}
+                      value={loadingDetails?.parking || ""}
                       fontSize={14}
                       activeLineWidth={0}
                       lineWidth={0}
@@ -402,7 +406,7 @@ export default function LoadingDeatils({
                       labelFontSize={12}
                       tintColor="#666666"
                       baseColor={
-                        loadingDetailsData.access_code ? "#666666" : "#cccccc"
+                        loadingDetails.access_code ? "#666666" : "#cccccc"
                       }
                       fontSize={14}
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -420,7 +424,7 @@ export default function LoadingDeatils({
                       style={{ height: 25 }}
                       label="ACCESS CODE"
                       onChangeText={text => onChangeAccessCode(text)}
-                      value={loadingDetailsData.access_code}
+                      value={loadingDetails.access_code}
                     />
                   </View>
                 </View>
@@ -446,7 +450,7 @@ export default function LoadingDeatils({
                       labelFontSize={12}
                       tintColor="#666666"
                       baseColor={
-                        loadingDetailsData.stairs_inside ? "#666666" : "#cccccc"
+                        loadingDetails.stairs_inside ? "#666666" : "#cccccc"
                       }
                       fontSize={14}
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -464,7 +468,7 @@ export default function LoadingDeatils({
                       style={{ height: 25 }}
                       label="STAIRS"
                       onChangeText={text => onChangeStairsInside(text)}
-                      value={loadingDetailsData.stairs_inside}
+                      value={loadingDetails.stairs_inside}
                     />
                   </View>
                   <View style={{ flex: 1, marginLeft: 5 }}>
@@ -477,7 +481,7 @@ export default function LoadingDeatils({
                       labelFontSize={12}
                       tintColor="#666666"
                       baseColor={
-                        loadingDetailsData.stairs_outside
+                        loadingDetails.stairs_outside
                           ? "#666666"
                           : "#cccccc"
                       }
@@ -497,14 +501,14 @@ export default function LoadingDeatils({
                       style={{ height: 25 }}
                       label="PACES"
                       onChangeText={text => onChangeStairsOutside(text)}
-                      value={loadingDetailsData.stairs_outside}
+                      value={loadingDetails.stairs_outside}
                     />
                   </View>
                   <View style={{ flex: 1, justifyContent: "center" }}>
                     <Item style={{ marginLeft: 0, borderBottomWidth: 0 }}>
                       <CheckBox
                         noBorder
-                        checked={loadingDetailsData.wheelchair_access}
+                        checked={loadingDetails.wheelchair_access}
                         onPress={() => onChangeWheelChairAccess()}
                       />
                       <Body style={{ paddingLeft: 15 }}>
@@ -536,7 +540,7 @@ export default function LoadingDeatils({
                       labelFontSize={12}
                       tintColor="#666666"
                       baseColor={
-                        loadingDetailsData.paces_inside ? "#666666" : "#cccccc"
+                        loadingDetails.paces_inside ? "#666666" : "#cccccc"
                       }
                       fontSize={14}
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -554,7 +558,7 @@ export default function LoadingDeatils({
                       style={{ height: 25 }}
                       label="STAIRS"
                       onChangeText={text => onChangePacesInside(text)}
-                      value={loadingDetailsData.paces_inside}
+                      value={loadingDetails.paces_inside}
                     />
                   </View>
                   <View style={{ flex: 1, marginLeft: 5 }}>
@@ -567,7 +571,7 @@ export default function LoadingDeatils({
                       labelFontSize={12}
                       tintColor="#666666"
                       baseColor={
-                        loadingDetailsData.paces_outside ? "#666666" : "#cccccc"
+                        loadingDetails.paces_outside ? "#666666" : "#cccccc"
                       }
                       fontSize={14}
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -585,14 +589,14 @@ export default function LoadingDeatils({
                       style={{ height: 25 }}
                       label="PACES"
                       onChangeText={text => onChangePacesOutside(text)}
-                      value={loadingDetailsData.paces_outside}
+                      value={loadingDetails.paces_outside}
                     />
                   </View>
                   <View style={{ flex: 1, justifyContent: "center" }}>
                     <Item style={{ marginLeft: 0, borderBottomWidth: 0 }}>
                       <CheckBox
                         noBorder
-                        checked={loadingDetailsData.elevator}
+                        checked={loadingDetails.elevator}
                         onPress={() => onChangeElevator()}
                       />
                       <Body style={{ paddingLeft: 15 }}>
@@ -613,7 +617,7 @@ export default function LoadingDeatils({
                       labelFontSize={12}
                       tintColor="#666666"
                       baseColor={
-                        loadingDetailsData.loading_detail
+                        loadingDetails.loading_detail
                           ? "#666666"
                           : "#cccccc"
                       }
@@ -634,7 +638,7 @@ export default function LoadingDeatils({
                       style={{ height: 100 }}
                       placeholder="Describe the path from your door to our truck . The more detailed the information you give now, the more prepared we can be on move day"
                       label="NOTES"
-                      value={loadingDetailsData.loading_detail}
+                      value={loadingDetails.loading_detail}
                       onChangeText={text => onChangeNotes(text)}
                     />
                   </View>
