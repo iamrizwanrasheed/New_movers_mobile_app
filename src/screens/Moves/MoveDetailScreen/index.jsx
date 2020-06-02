@@ -254,6 +254,7 @@ function MoveDetailScreen(props) {
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     // console.log(data);
     if (data) {
+      console.log(data,'data');
       setStateData(data);
       const { stage, sub_stage, color } = data;
       const { received } = data.move;
@@ -272,8 +273,8 @@ function MoveDetailScreen(props) {
         actionIcon = "stop";
       } else if ((stage === "Book" || stage === null) && sub_stage === "Stop") {
         actionColor = "#4285f4";
-        actionName = "sendInvoice";
-        actionIcon = "money";
+        actionName = "Send Invoice";
+        actionIcon = "file-invoice-dollar";
       } else if (
         (stage === "Book" || stage === null) &&
         !received &&
@@ -294,8 +295,8 @@ function MoveDetailScreen(props) {
         actionIcon = "play";
       } else if (sub_stage === "Invoice") {
         actionColor = "#4285f4";
-        actionName = "submit";
-        actionIcon = "share";
+        actionName = "Payment";
+        actionIcon = "cash-register";
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
       if (data.unconfirmed) {
@@ -446,12 +447,12 @@ function MoveDetailScreen(props) {
         alertContent = "A Travel time will be recorded on the move contract.";
         moveHandleClick(time, "travel", alertTitle, alertContent);
         break;
-      case "sendInvoice":
+      case "Send Invoice":
         alertTitle = "Send Invoice";
         alertContent = "Pay now mail will be sent to customer";
-        moveHandleClick(time, "sendInvoice", alertTitle, alertContent);
+        moveHandleClick(time, "Send Invoice", alertTitle, alertContent);
         break;
-      case "submit":
+      case "Payment":
         // Get move record to check if move is completed or not
         const moveId = navigation.getParam("id");
         try {
@@ -512,7 +513,9 @@ function MoveDetailScreen(props) {
   }
 
   function renderAlerts(item, importance) {
+    console.log('renderAlerts',item,importance)
     if (item !== "") {
+      console.log('renderAlerts enter')
       return RenderBadge(item, importance);
     }
     return null;
@@ -546,10 +549,7 @@ function MoveDetailScreen(props) {
   }
 
   function setStateDatafun(data) {
-    setStateData({
-      ...stateData,
-      who: data.who
-    });
+    setStateData(data);
   }
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
@@ -673,6 +673,7 @@ function MoveDetailScreen(props) {
                       fontWeight: "600",
                       color: "#666666",
                       fontSize: 14
+                      
                     }}
                   >
                     {stateData.move.id}</Text></View>
@@ -685,8 +686,8 @@ function MoveDetailScreen(props) {
                       textAlign: "left",
                       fontWeight: "600",
                       color: "#666666",
-                      fontSize: 16,
-                      marginBottom:5
+                      fontSize: 14,
+                      marginBottom:3
                     }}>
                         {companyName}
                       </Text>
@@ -936,6 +937,7 @@ function MoveDetailScreen(props) {
                     stateData={stateData}
                     setLoadingfun={setLoadingfun}
                     editShowSave={editShowSave}
+                    setStateDatafun={setStateDatafun}
                   />
                   {stateData.where.location_from.map(where =>
                     renderAlerts(
@@ -1105,7 +1107,7 @@ function MoveDetailScreen(props) {
                   />
                   {renderAlerts(
                     stateData.how.truck.equipment_alert_id,
-                    stateData.how.equipment_alert_importance
+                    stateData.how.truck.equipment_alert_importance
                   )}
                 </ExpandableCard>
               )}
@@ -1300,6 +1302,7 @@ function MoveDetailScreen(props) {
               backgroundColor={stateActionColor}
               icon={stateActionIcon}
               handleActionButton={handleActionButton}
+              ActionName={stateActionName}
             />
           )}
 
@@ -1321,9 +1324,9 @@ function MoveDetailScreen(props) {
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
-              <View style={{flexDirection:'row'}}>
-              <FontAwesome color='white' name={stateActionIcon || "spinner"} />
-              <Text style={{marginLeft:10,color:'white',fontSize:14,fontWeight:'600', textTransform: "capitalize"}}>{stateActionName}</Text></View>
+              <View style={{flexDirection:'row',justifyContent:"center",alignItems:"center"}}>
+              <FontAwesome color='white' name={stateActionIcon || "spinner"} size={15}/>
+              <Text style={{marginLeft:10,color:'white',fontSize:15,fontWeight:'700', textTransform: "capitalize"}}>{stateActionName}</Text></View>
             </Fab>
           </View>
        ) : null} 
