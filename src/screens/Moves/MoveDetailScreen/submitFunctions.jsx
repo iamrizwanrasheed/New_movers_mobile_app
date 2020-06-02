@@ -126,6 +126,7 @@ async function submitReview(
   );
   setLoadingfun(false);
   console.log(data, "HI");
+  setStateDatafun(data);
   // stateData.what=responseJson.data.what;
   // setStateData(stateData)
 }
@@ -497,7 +498,8 @@ async function updateRooms(
   setLoadingfun(false);
 }
 
-async function submitLoadingDetails(setLoadingfun, stateData, item) {
+async function submitLoadingDetails(setLoadingfun, stateData, item,setStateDatafun) {
+  console.log('enter')
   setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
@@ -561,7 +563,8 @@ async function submitLoadingDetails(setLoadingfun, stateData, item) {
   );
 
   if (data) {
-    // console.log(data, "HI");
+    console.log(data, "HI");
+    setStateDatafun(data);
   }
   setLoadingfun(false);
 }

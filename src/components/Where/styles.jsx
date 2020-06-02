@@ -9,6 +9,8 @@ const ContainerWhereSection = styled.View`
 const TextAddress = styled.Text`
   font-size: 14px;
   color: #444;
+  font-weight: 600;
+  font-family: "OpenSans-bold";
 `;
 
 const TextAddressLink = styled.Text`

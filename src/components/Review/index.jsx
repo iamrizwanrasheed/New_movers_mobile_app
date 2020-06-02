@@ -207,7 +207,8 @@ export default function ReviewComponent({ Review, editShowSave }) {
               borderBottomColor: "#ccc",
               paddingBottom: 10,
               paddingTop: 10,
-              marginBottom: 10
+              marginBottom: 5,
+              alignItems:"center"
             }}
           >
             <MaterialCommunityIcons
@@ -215,10 +216,13 @@ export default function ReviewComponent({ Review, editShowSave }) {
               size={18}
               style={{ color: "#aaa" }}
             />
-            <Text style={{ paddingLeft: 10 }}>External Review</Text>
+            <Text style={{ paddingLeft: 10, fontSize: 16,
+    fontFamily: "OpenSans-bold",
+    fontWeight: "600",
+    color: "#666666" }}>External Review</Text>
           </View>
-          <View style={{ flexDirection: "row", marginBottom: 5 }}>
-            <View style={{ flex: 1, marginLeft: 5 }}>
+          <View style={{ flexDirection: "row",marginBottom:5}}>
+            <View style={{ flex: 1, marginRight: 4 }}>
               <Label
                 style={{
                   paddingLeft: 5,
@@ -288,7 +292,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 onChangeText={text => onChangeStatus(text)}
               />
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
+            <View style={{ flex: 1, marginLeft: 4 }}>
               <Label
                 style={{
                   paddingLeft: 5,
@@ -399,13 +403,13 @@ export default function ReviewComponent({ Review, editShowSave }) {
               />
             </View>
           </View>
-          <View style={{ flexDirection: "row", marginBottom: 10 }}>
+
+          <View style={{ flexDirection: "row",  marginBottom: 5}}>
             <View
               style={{
                 flex: 1,
-                marginRight: 5,
-                justifyContent: "center",
-                alignItems: "center"
+                marginRight: 4,
+                
               }}
             >
               <Label
@@ -449,8 +453,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
             <View
               style={{
                 flex: 1,
-                justifyContent: "center",
-                alignItems: "center"
+                marginLeft:4
               }}
             >
                  <Label

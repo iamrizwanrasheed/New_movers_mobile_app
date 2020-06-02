@@ -5,6 +5,7 @@ import { Text, Badge } from "native-base";
 import styles from "../stylesNative";
 
 function RenderBadge(item, importance) {
+  console.log(importance,'importance');
   if (importance === "text_danger") {
     return (
       <Badge
