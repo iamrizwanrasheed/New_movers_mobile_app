@@ -247,7 +247,7 @@ function MoveDetailScreen(props) {
     // console.log(data);
     if (data) {
       setStateData(data);
-      const { stage, sub_stage, color } = data;
+      const { stage, sub_stage } = data; // , color
       const { received } = data.move;
 
       let message;
@@ -1280,51 +1280,5 @@ function MoveDetailScreen(props) {
     </>
   );
 }
-
-// MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-//   headerTintColor: "#666",
-//   headerStyle: {
-//     backgroundColor: "white",
-//     elevation: 0, // remove shadow on Android
-//     shadowOpacity: 0, // remove shadow on iOS,
-//     borderWidth: 0
-//   },
-//   headerLeft: () => (
-//     <View>
-//       <Button transparent onPress={() => navigation.navigate("Moves")}>
-//         <Text style={{ marginLeft: 10 }}>
-//           <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
-//         </Text>
-//         <Text
-//           style={{
-//             marginLeft: -6,
-//             color: "#666666",
-//             fontWeight: "600",
-//             fontSize: 20,
-//             fontFamily: "OpenSans-bold",
-//             textTransform: "capitalize"
-//           }}
-//         >
-//           {`${getFormattedClientName(navigation.getParam("clientName"))}`}
-//         </Text>
-//       </Button>
-//     </View>
-//   ),
-//   headerRight: () => (
-//     <View>
-//       <Text
-//         style={{
-//           color: "#888888",
-//           fontWeight: "600",
-//           marginRight: 10,
-//           fontSize: 14,
-//           fontFamily: "OpenSans-bold"
-//         }}
-//       >
-//         {moment.utc(navigation.getParam("moveTime")).format("MMM D h:mma")}
-//       </Text>
-//     </View>
-//   )
-// });
 
 export default MoveDetailScreen;

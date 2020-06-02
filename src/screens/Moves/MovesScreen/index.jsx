@@ -80,7 +80,7 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
         !moves.isFetching &&
         moves.data.length > 0 &&
         fontLoaded &&
-        route?.name === "PastMoves"
+        route?.name === "Past Moves"
           ? moves.data
               .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
               .map(move => (
