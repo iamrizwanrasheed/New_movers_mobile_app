@@ -12,6 +12,8 @@ import {
 // import { API_TEST1_URL, API_TEST1_KEY } from "../constants/ApiTest1";
 // import { API_TEST2_URL, API_TEST2_KEY } from "../constants/ApiTest2";
 
+import cities from "./city_locations.json";
+
 const getHeaders = (token, API_KEY) => ({
   Accept: "application/json",
   "Content-Type": "application/json",
@@ -534,6 +536,12 @@ export const setSendInvoiceStageAPI = async (
 
   return Promise.reject(new Error("Invalid company"));
 };
+
+export const getCitySuggestion = city =>
+  cities.filter(
+    cityLocal =>
+      cityLocal.extra_data.city.toLowerCase().search(city.toLowerCase()) >= 0
+  );
 
 export const subsource = async (val, token, company_key) => {
   // console.log(token, "testsubsourec", company_key, "test", val);

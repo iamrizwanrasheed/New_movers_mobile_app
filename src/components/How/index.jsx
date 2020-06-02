@@ -37,9 +37,16 @@ export default function HowSection({
   // const [selectedPackageItems, setSelectedPackageItems] = useState([]);
 console.log(how,'how');
   useEffect(() => {
-    how.truck.group= calendar_truck_group_id;
-    setStateHow(how);
-  }, [how,calendar_truck_group_id]);
+    const newHow = {
+      ...how,
+      truck: {
+        ...how.truck,
+        group: calendar_truck_group_id
+      }
+    };
+
+    setStateHow(newHow);
+  }, [how, calendar_truck_group_id]);
 
   // const furnitureItems = [
   //   { id: "Packing", value: "Packing" },
@@ -317,10 +324,9 @@ console.log(how,'how');
                   minHeight: 16
                 }}
               >
-                {truck?"TRUCK" : null}
+                {truck ? "TRUCK" : null}
               </Label>
               <OutlinedTextField
-                
                 tintColor="#666666"
                 baseColor={truck ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -458,7 +464,7 @@ console.log(how,'how');
                   minHeight: 16
                 }}
               >
-               {moveType?"HOW ALERT": null}
+                {moveType ? "HOW ALERT" : null}
               </Label>
               <OutlinedTextField
                 tintColor="#666666"
@@ -547,7 +553,7 @@ console.log(how,'how');
           </View>
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 2, marginRight: 5 }}>
-            <Label
+              <Label
                 style={{
                   paddingLeft: 5,
                   marginBottom: 3,
@@ -559,10 +565,9 @@ console.log(how,'how');
                   minHeight: 16
                 }}
               >
-               {notes?"NOTES": null}
+                {notes ? "NOTES" : null}
               </Label>
               <OutlinedTextField
-               
                 tintColor="#666666"
                 baseColor={notes ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -605,100 +610,6 @@ console.log(how,'how');
           <CrewList ItemList={how.truck.truck.mover_display_name} />
         </Form>
       </KeyboardAvoidingView>
-
-      {/* {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.truck &&
-      stateHow.truck.truck.description ? (
-        <ContentValuesHowSection isFirst>
-          <Label>Truck</Label>
-          <TagValue>{stateHow.truck.truck.description}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.truck &&
-      stateHow.truck.truck.size ? (
-        <ContentValuesHowSection>
-          <Label>Truck Size</Label>
-          <TagValue>{stateHow.truck.truck.size}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow && stateHow.equipment_note ? (
-        <ContentValuesHowSection>
-          <Label>Notes</Label>
-          <TagValue>{stateHow.equipment_note}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow && stateHow.truck && stateHow.truck.number_man_id ? (
-        <ContentValuesHowSection>
-          <Label>Movers</Label>
-          <TagValue>{stateHow.truck.number_man_id}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {how &&
-      stateHow.truck &&
-      stateHow.truck.user &&
-      stateHow.truck.user.name ? (
-        <ContentValuesHowSection>
-          <Label>Driver</Label>
-          <TagValue>{stateHow.truck.user.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover2 &&
-      stateHow.truck.mover2.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 1</Label>
-          <TagValue>{stateHow.truck.mover2.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover3 &&
-      stateHow.truck.mover3.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 2</Label>
-          <TagValue>{stateHow.truck.mover3.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover4 &&
-      stateHow.truck.mover4.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 3</Label>
-          <TagValue>{stateHow.truck.mover4.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover5 &&
-      stateHow.truck.mover5.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 4</Label>
-          <TagValue>{stateHow.truck.mover5.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover6 &&
-      stateHow.truck.mover6.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 5</Label>
-          <TagValue>{stateHow.truck.mover6.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null} */}
     </ContainerHowSection>
   );
 }

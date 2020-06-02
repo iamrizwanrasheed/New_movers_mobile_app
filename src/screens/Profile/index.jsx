@@ -13,7 +13,9 @@ function Profile({ navigation, user }) {
   function logout() {
     try {
       AsyncStorage.clear().then(() => {
-        navigation.navigate("LoginCompany");
+        navigation.navigate("LoginStack", {
+          screen: "LoginCompany"
+        });
       });
     } catch (err) {
       // console.log(err);

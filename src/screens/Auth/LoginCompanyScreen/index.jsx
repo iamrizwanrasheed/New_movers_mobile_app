@@ -78,7 +78,7 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
   );
 }
 
-LoginCompanyScreen.navigationOptions = () => ({
+LoginCompanyScreen.screenOptions = () => ({
   headerShown: false
 });
 

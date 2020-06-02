@@ -5,7 +5,7 @@ import { Calendar } from "react-native-calendars";
 import { StatusBar } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 import { View } from "native-base";
-import { withNavigationFocus } from "react-navigation";
+// import { withNavigationFocus } from "react-navigation";
 
 import { movesAction } from "../../../actions/Moves/movesAction";
 import { OpenMonthView } from "../../../actions/Schedule/scheduleActions";
@@ -142,4 +142,5 @@ ScheduleScreen.navigationOptions = () => ({
   headerShown: false
 });
 
-export default withNavigationFocus(ScheduleScreen);
+export default ScheduleScreen;
+// export default withNavigationFocus(ScheduleScreen);
