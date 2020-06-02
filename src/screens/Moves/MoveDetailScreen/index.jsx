@@ -141,10 +141,9 @@ function MoveDetailScreen(props) {
 
   async function company() {
     const companyNameLocal = await AsyncStorage.getItem("company");
-    //  console.log(name);
     setStateCompanyName(companyNameLocal);
   }
-  // console.log("stateData", stateData);
+
   async function loadFont() {
     await Font.loadAsync({
       "roboto-regular": robotoRegular,
@@ -175,7 +174,6 @@ function MoveDetailScreen(props) {
         const elementLocal = { ...element };
 
         if (whatRoomData[elementLocal.id]) {
-          // console.log(whatRoomData[elementLocal.id][0].quantity, "testcount");
           elementLocal.alreadySelected = true;
           elementLocal.count = whatRoomData[elementLocal.id][0].quantity;
           elementLocal.selectedId = whatRoomData[elementLocal.id][0].id;
@@ -188,7 +186,7 @@ function MoveDetailScreen(props) {
           elementLocal.count = 0;
           setWhatRoomsList(roomDetails);
         }
-        // console.log(roomDetails.length,'test',lengthofRooms);
+
         if (roomDetails.length === lengthofRooms) {
           setLoading(false);
           // SetWhatSectionOnly(false);
@@ -198,13 +196,8 @@ function MoveDetailScreen(props) {
     }
 
     // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
-    //   console.log(responseJson);
-    //   // console.log(responseJson.data, "HIroomstest");
 
     //   RoomDetails(token).then(response => {
-    //     // console.log(response.data, "HIroomstest");
-
-    //     console.log(response);
 
     //     let lengthofRooms = 0;
     //     response.data.forEach(element => {
@@ -212,7 +205,6 @@ function MoveDetailScreen(props) {
     //       const elementLocal = { ...element };
 
     //       if (responseJson.data[elementLocal.id]) {
-    //         // console.log(responseJson.data[elementLocal.id][0].quantity, "testcount");
     //         elementLocal.alreadySelected = true;
     //         elementLocal.count = responseJson.data[elementLocal.id][0].quantity;
     //         elementLocal.selectedId = responseJson.data[elementLocal.id][0].id;
@@ -225,7 +217,6 @@ function MoveDetailScreen(props) {
     //         elementLocal.count = 0;
     //         setWhatRoomsList(response.data);
     //       }
-    //       // console.log(response.data.length,'test',lengthofRooms);
     //       if (response.data.length === lengthofRooms) {
     //         setLoading(false);
     //         // SetWhatSectionOnly(false);
@@ -233,7 +224,6 @@ function MoveDetailScreen(props) {
     //       }
     //     });
     //   });
-    //   // console.log(responseJson.data[4], "hhh");
     // });
   }
 
@@ -242,9 +232,8 @@ function MoveDetailScreen(props) {
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
-    // console.log(moveRecordId, "moveRecordId");
+
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
-    // console.log(data);
     if (data) {
       setStateData(data);
       const { stage, sub_stage } = data; // , color
@@ -321,18 +310,14 @@ function MoveDetailScreen(props) {
     company();
     whatRoomsDeatils();
     moveRecordDetails();
-    // console.log(moveRecordId,'moveRecordId');
     // updateMoveDetails(token,company,moveid,data,[]).then((responseJson) => {
     //   setloading(false);
-    //   console.log(responseJson,'HI');
     //   // stateData.what=responseJson.data.what;
     //   // setStateData(stateData)
     // });
     // getMoveDetails(moveRecordId);
     // return () => {
-    //       console.log('leavenow')
     //       setStateData({});
-
     //       }
   }, []);
 
@@ -462,7 +447,6 @@ function MoveDetailScreen(props) {
               //   type: "error"
               // });
               getMoveDetails(moveId);
-              // console.log(moveRecordId, "moveRecordId2");
             } else {
               toggleCompleteModal();
             }
@@ -504,9 +488,7 @@ function MoveDetailScreen(props) {
   }
 
   function renderAlerts(item, importance) {
-    // console.log("renderAlerts", item, importance);
     if (item !== "") {
-      // console.log("renderAlerts enter");
       return RenderBadge(item, importance);
     }
     return null;

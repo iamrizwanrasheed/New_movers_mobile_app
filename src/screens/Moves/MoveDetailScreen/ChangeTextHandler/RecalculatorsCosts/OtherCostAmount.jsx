@@ -28,14 +28,6 @@ function OtherCostAmount(value, data, updateOtherCostAmount) {
       ? data.where.location_to[stopLocationListLength - 1].province
       : "";
 
-  // console.log(value);
-  // console.log({
-  //   totalTip,
-  //   newTotalCost,
-  //   other_cost: data.money.other_cost.other_cost || 0,
-  //   value
-  // });
-
   // pstTax,
   const { taxCost, hstTax } = calculateTaxes(
     // data.move.pst_checked,

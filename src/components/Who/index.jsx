@@ -41,7 +41,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
   useLayoutEffect(() => {
     // return () => {
-    //       console.log('leavenowwho')
     //       setName('');
     //       setCellPhone('');
     //       setEmail('');
@@ -64,8 +63,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
   function onChangeName(val) {
     setName(val);
     editWho({ ...who, name: val });
-
-    // console.log(who);
   }
 
   function onChangePhone(val) {
@@ -114,7 +111,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
     const response = await subsource(val, token, company);
     const subsoce = [];
-    // console.log(response, "responsetest");
 
     response.forEach(element => {
       subsoce.push({
@@ -123,7 +119,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
       });
 
       setSubSourceData(subsoce);
-      // console.log(subSourceData, "subsourecval");
     });
 
     setSource(val);

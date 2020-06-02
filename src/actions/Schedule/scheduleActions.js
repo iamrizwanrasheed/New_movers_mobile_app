@@ -47,7 +47,5 @@ export const scheduleAvailableAction = () => async dispatch => {
     dispatch(loadingAvailable(false));
   } catch (err) {
     dispatch(loadingAvailable(false));
-
-    // console.log(err);
   }
 };

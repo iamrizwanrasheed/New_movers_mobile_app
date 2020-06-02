@@ -17,7 +17,6 @@ export default function ReviewComponent({ Review, editShowSave }) {
   const [notes, setNotes] = useState(Review.review_response);
 
   function editReview(item) {
-    // console.log(item, "testhere");
     editShowSave("Review", true, item);
   }
 
@@ -47,7 +46,6 @@ export default function ReviewComponent({ Review, editShowSave }) {
   function onChangenotes(val) {
     setNotes(val);
     editReview({ ...Review, review_response: val });
-    // console.log(Review);
   }
 
   return (

@@ -162,7 +162,6 @@ export function addTimes(t0, t1) {
   return `${z(newHour)}:${z(newMinutes)}`;
 
   // old
-  // console.log("object", timeFromMins(timeToMins(t0) + timeToMins(t1)));
   // return timeFromMins(timeToMins(t0) + timeToMins(t1));
 }
 

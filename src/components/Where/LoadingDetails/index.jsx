@@ -26,6 +26,7 @@ export default function LoadingDeatils({
   useEffect(() => {
     setLoadingDetails(loadingDetailsData);
   }, [loadingDetailsData]);
+
   function onChangeBuildingType(val) {
     setLoadingDetails({
       ...loadingDetails,
@@ -113,7 +114,6 @@ export default function LoadingDeatils({
     });
     loadingDetailsData.loading_detail = val;
   }
-  console.log(loadingDetails, "inner");
 
   return (
     <Modal

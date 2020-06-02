@@ -155,7 +155,6 @@ export default function HowSection({
   }
 
   // function handleSubmitEditingFurniture(test) {
-  //   // console.log(test);
   //   selectedFurnitureItems.push({ id: test, value: test });
   //   setSelectedFurnitureItems(selectedFurnitureItems);
 
@@ -166,11 +165,9 @@ export default function HowSection({
   // }
 
   // function handleChipCloseFurniture(onClose, items, id) {
-  //   // console.log(onClose, items, id);
   //   const filteredArray = selectedFurnitureItems.filter(
   //     item => item.value !== items.value
   //   );
-  //   // console.log(filteredArray);
   //   setSelectedFurnitureItems(filteredArray);
   //   editHow({
   //     ...how,
@@ -180,7 +177,6 @@ export default function HowSection({
   // }
 
   // function handleSubmitEditingPackage(test) {
-  //   // console.log(test);
   //   selectedPackageItems.push({ id: test, value: test });
   //   setSelectedPackageItems(selectedPackageItems);
   //   editHow({
@@ -190,11 +186,9 @@ export default function HowSection({
   // }
 
   // function handleChipClosepackage(onClose, items, id) {
-  //   // console.log(onClose, items, id);
   //   const filteredArray = selectedPackageItems.filter(
   //     item => item.value !== items.value
   //   );
-  //   // console.log(filteredArray);
   //   setSelectedFurnitureItems(filteredArray);
 
   //   editHow({

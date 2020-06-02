@@ -13,13 +13,11 @@ async function submitWho(
   setCardTypefun("");
   setShowSavefun(false);
   setLoadingfun(true);
-  // console.log(item);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
 
   const moveId = stateData.move.id;
   const whoId = item.id;
-  // console.log(moveId);
   const dataRequest = [
     {
       fieldId: `clients[${whoId}][name]`,
@@ -55,8 +53,6 @@ async function submitWho(
     }
   ];
 
-  // console.log(dataRequest, moveId, company, token);
-
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -65,7 +61,6 @@ async function submitWho(
     []
   );
 
-  // console.log(data, "HI");
   if (data.who) {
     setStateDatafun(data);
   }
@@ -91,8 +86,6 @@ async function submitReview(
 
   const moveId = stateData.move.id;
 
-  // console.log(item, "test");
-
   const dataRequest = [
     {
       fieldId: "move_record[review_rating]",
@@ -116,7 +109,6 @@ async function submitReview(
     }
   ];
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -125,7 +117,6 @@ async function submitReview(
     []
   );
   setLoadingfun(false);
-  // console.log(data, "HI");
   setStateDatafun(data);
   // stateData.what=responseJson.data.what;
   // setStateData(stateData)
@@ -147,7 +138,6 @@ async function submitWhat(
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
 
-  // console.log(item.special_cargo);
   const dataRequest = [];
   item.special_cargo.forEach(element => {
     dataRequest.push({
@@ -187,7 +177,6 @@ async function submitWhat(
     }
   );
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -197,11 +186,8 @@ async function submitWhat(
   );
 
   if (data) {
-    // console.log(data, "HI");
     setStateDatafun(data);
   }
-
-  // setLoading(false);
 }
 
 async function submitWhen(
@@ -215,20 +201,11 @@ async function submitWhen(
   setLoadingfun(true);
   setCardTypefun("");
   setShowSavefun(false);
-  // console.log(
-  //   setLoadingfun,
-  //   setCardTypefun,
-  //   setShowSavefun,
-  //   setStateDatafun,
-  //   stateData,
-  //   item,
-  //   "test fiction"
-  // );
+
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
   const whenId = item.details.id;
-  // console.log(moveId);
 
   const dataRequest = [
     {
@@ -281,7 +258,6 @@ async function submitWhen(
     }
   ];
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -290,7 +266,6 @@ async function submitWhen(
     []
   );
   if (data) {
-    // console.log(data, "HI");
     setStateDatafun(data);
   }
   setLoadingfun(false);
@@ -312,7 +287,6 @@ async function submitHow(
 
   const moveId = stateData.move.id;
   const howId = item.truck.id;
-  // console.log(moveId);
   const dataRequest = [
     {
       fieldId: "move_record[how_note]",
@@ -336,7 +310,6 @@ async function submitHow(
     }
   ];
 
-  // console.log(dataRequest, "/test");
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -345,7 +318,6 @@ async function submitHow(
     []
   );
   if (data) {
-    // console.log(data, "/test");
     setStateDatafun(data);
   }
   setLoadingfun(false);
@@ -359,21 +331,11 @@ async function submitWhere(
   stateData,
   item
 ) {
-  console.log(
-    setLoadingfun,
-    setCardTypefun,
-    setShowSavefun,
-    setStateDatafun,
-    stateData,
-    item,
-    "test fiction"
-  );
   setLoadingfun(true);
   setCardTypefun("");
   setShowSavefun(false);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
-  // console.log(item, "text");
 
   const moveId = stateData.move.id;
 
@@ -416,7 +378,6 @@ async function submitWhere(
     value: item.location_from[0].access_alert_importance
   });
 
-  console.log(dataRequest, "test");
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -425,7 +386,6 @@ async function submitWhere(
     []
   );
   if (data) {
-    console.log(data);
     setStateDatafun(data);
   }
   setLoadingfun(false);
@@ -446,7 +406,6 @@ async function updateRooms(
   const moveId = stateData.move.id;
   const dataRequest = [];
 
-  // console.log(items);
   items.forEach((element, index) => {
     if (element.count > 0 && element.alreadySelected === false) {
       dataRequest.push(
@@ -473,7 +432,6 @@ async function updateRooms(
     }
   });
 
-  // console.log(moveId);
   //  const data=[{
   //   fieldId: "move_record_room[new_1][room_id]",
   //   value: 4
@@ -483,7 +441,6 @@ async function updateRooms(
   //   value : 1
   //  }]
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -492,7 +449,6 @@ async function updateRooms(
     []
   );
   if (data) {
-    // console.log(data, "HI");
     whatRoomsDeatils();
   }
   setLoadingfun(false);
@@ -504,7 +460,6 @@ async function submitLoadingDetails(
   item,
   setStateDatafun
 ) {
-  console.log("enter");
   setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
@@ -558,7 +513,6 @@ async function submitLoadingDetails(
     }
   ];
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -568,7 +522,6 @@ async function submitLoadingDetails(
   );
 
   if (data) {
-    // console.log(data, "HI");
     setStateDatafun(data);
   }
   setLoadingfun(false);

@@ -544,7 +544,6 @@ export const getCitySuggestion = city =>
   );
 
 export const subsource = async (val, token, company_key) => {
-  // console.log(token, "testsubsourec", company_key, "test", val);
   return fetch(`${API_OOMOVERS_URL}get_subsource_by_source?source=${val}`, {
     method: "GET",
     headers: getHeaders(token, API_OOMOVERS_KEY)
@@ -552,7 +551,6 @@ export const subsource = async (val, token, company_key) => {
 };
 
 export const WhatRooms = async (token, company_key, id) => {
-  // console.log(token, company_key, id, "rommss");
   return fetch(`${API_OOMOVERS_URL}${id}/get_move_record_rooms`, {
     method: "GET",
     headers: getHeaders(token, API_OOMOVERS_KEY)
@@ -560,7 +558,6 @@ export const WhatRooms = async (token, company_key, id) => {
 };
 
 export const RoomDetails = async token => {
-  // console.log(token);
   return fetch(`${API_OOMOVERS_URL}get_all_rooms`, {
     method: "GET",
     headers: getHeaders(token, API_OOMOVERS_KEY)

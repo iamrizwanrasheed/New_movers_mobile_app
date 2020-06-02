@@ -8,7 +8,6 @@ function StairChargeStair(value, data, updateStairChargeStairs) {
   const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
   const timeDiffDecimal = timeDiff.diffInDecimal || 0;
   // const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
-  // console.log(data);
   const allCost = recalculateAllCosts(
     data.money.move_cost.cost_type,
     timeStop,
