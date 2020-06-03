@@ -56,7 +56,7 @@ function onPressOk(
     case "stop":
       Stop(data, date, props.setCostHourlyStopAction);
       break;
-    case "sendInvoice":
+    case "Send Invoice":
       // Set paynow to true
       props.setSendInvoiceStage(data.move.id, true);
       break;

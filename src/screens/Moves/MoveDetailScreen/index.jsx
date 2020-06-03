@@ -27,7 +27,7 @@ import {
   View
 } from "native-base";
 
-import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome5 } from "@expo/vector-icons";
 import { GiftedChat } from "react-native-gifted-chat";
 
 import ExpandableCard from "../../../components/ExpandableCard";
@@ -255,6 +255,7 @@ function MoveDetailScreen(props) {
         actionColor = "#4285f4";
         actionName = "Send Invoice";
         actionIcon = "file-invoice-dollar";
+        // <i class="fas fa-file-invoice-dollar"></i>
       } else if (
         (stage === "Book" || stage === null) &&
         !received &&
@@ -1044,7 +1045,7 @@ function MoveDetailScreen(props) {
                 </ExpandableCard>
               )}
 
-              {stateData.money && stateData.permissions.can_view_money && (
+              {stateData.money && stateData?.permissions?.can_view_money && (
                 <ExpandableCard
                   clearData={() => setShowContentMoney("")}
                   currentConteShow={showContentMoney}
@@ -1235,7 +1236,7 @@ function MoveDetailScreen(props) {
                 flexDirection: "row",
                 justifyContent: "flex-end"
               }}
-              style={{ minWidth: 130, backgroundColor: stateActionColor }}
+              style={{ minWidth: 150, backgroundColor: stateActionColor }}
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
@@ -1246,7 +1247,7 @@ function MoveDetailScreen(props) {
                   alignItems: "center"
                 }}
               >
-                <FontAwesome
+                <FontAwesome5
                   color="white"
                   name={stateActionIcon || "spinner"}
                   size={15}
