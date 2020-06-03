@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import * as Font from "expo-font";
-import { Text, View } from "native-base";
+import { View } from "native-base";
 
 import { StatusBar, ActivityIndicator } from "react-native";
 
@@ -52,7 +52,7 @@ const StatementScreen = ({ fetchStatement, navigation, statement }) => {
 
   return (
     <View style={styles.contentStatement}>
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
       <StatementTable
         onRefresh={onRefresh}
         data={statement.data}

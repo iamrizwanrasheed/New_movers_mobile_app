@@ -27,7 +27,7 @@ import {
   View
 } from "native-base";
 
-import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome5 } from "@expo/vector-icons";
 import { GiftedChat } from "react-native-gifted-chat";
 
 import ExpandableCard from "../../../components/ExpandableCard";
@@ -76,7 +76,7 @@ const openSansSemiBold = require("../../../assets/fonts/OpenSans-SemiBold.ttf");
 function MoveDetailScreen(props) {
   const {
     move,
-    navigation,
+    // navigation,
     route,
     getMoveDetails,
     updateCostsSelected,
@@ -141,10 +141,9 @@ function MoveDetailScreen(props) {
 
   async function company() {
     const companyNameLocal = await AsyncStorage.getItem("company");
-    //  console.log(name);
     setStateCompanyName(companyNameLocal);
   }
-  // console.log("stateData", stateData);
+
   async function loadFont() {
     await Font.loadAsync({
       "roboto-regular": robotoRegular,
@@ -175,7 +174,6 @@ function MoveDetailScreen(props) {
         const elementLocal = { ...element };
 
         if (whatRoomData[elementLocal.id]) {
-          // console.log(whatRoomData[elementLocal.id][0].quantity, "testcount");
           elementLocal.alreadySelected = true;
           elementLocal.count = whatRoomData[elementLocal.id][0].quantity;
           elementLocal.selectedId = whatRoomData[elementLocal.id][0].id;
@@ -188,7 +186,7 @@ function MoveDetailScreen(props) {
           elementLocal.count = 0;
           setWhatRoomsList(roomDetails);
         }
-        // console.log(roomDetails.length,'test',lengthofRooms);
+
         if (roomDetails.length === lengthofRooms) {
           setLoading(false);
           // SetWhatSectionOnly(false);
@@ -198,13 +196,8 @@ function MoveDetailScreen(props) {
     }
 
     // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
-    //   console.log(responseJson);
-    //   // console.log(responseJson.data, "HIroomstest");
 
     //   RoomDetails(token).then(response => {
-    //     // console.log(response.data, "HIroomstest");
-
-    //     console.log(response);
 
     //     let lengthofRooms = 0;
     //     response.data.forEach(element => {
@@ -212,7 +205,6 @@ function MoveDetailScreen(props) {
     //       const elementLocal = { ...element };
 
     //       if (responseJson.data[elementLocal.id]) {
-    //         // console.log(responseJson.data[elementLocal.id][0].quantity, "testcount");
     //         elementLocal.alreadySelected = true;
     //         elementLocal.count = responseJson.data[elementLocal.id][0].quantity;
     //         elementLocal.selectedId = responseJson.data[elementLocal.id][0].id;
@@ -225,7 +217,6 @@ function MoveDetailScreen(props) {
     //         elementLocal.count = 0;
     //         setWhatRoomsList(response.data);
     //       }
-    //       // console.log(response.data.length,'test',lengthofRooms);
     //       if (response.data.length === lengthofRooms) {
     //         setLoading(false);
     //         // SetWhatSectionOnly(false);
@@ -233,7 +224,6 @@ function MoveDetailScreen(props) {
     //       }
     //     });
     //   });
-    //   // console.log(responseJson.data[4], "hhh");
     // });
   }
 
@@ -242,9 +232,8 @@ function MoveDetailScreen(props) {
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
-    // console.log(moveRecordId, "moveRecordId");
+
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
-    // console.log(data);
     if (data) {
       setStateData(data);
       const { stage, sub_stage } = data; // , color
@@ -264,8 +253,9 @@ function MoveDetailScreen(props) {
         actionIcon = "stop";
       } else if ((stage === "Book" || stage === null) && sub_stage === "Stop") {
         actionColor = "#4285f4";
-        actionName = "sendInvoice";
-        actionIcon = "money";
+        actionName = "Send Invoice";
+        actionIcon = "file-invoice-dollar";
+        // <i class="fas fa-file-invoice-dollar"></i>
       } else if (
         (stage === "Book" || stage === null) &&
         !received &&
@@ -286,8 +276,8 @@ function MoveDetailScreen(props) {
         actionIcon = "play";
       } else if (sub_stage === "Invoice") {
         actionColor = "#4285f4";
-        actionName = "submit";
-        actionIcon = "share";
+        actionName = "Payment";
+        actionIcon = "cash-register";
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
       if (data.unconfirmed) {
@@ -321,18 +311,14 @@ function MoveDetailScreen(props) {
     company();
     whatRoomsDeatils();
     moveRecordDetails();
-    // console.log(moveRecordId,'moveRecordId');
     // updateMoveDetails(token,company,moveid,data,[]).then((responseJson) => {
     //   setloading(false);
-    //   console.log(responseJson,'HI');
     //   // stateData.what=responseJson.data.what;
     //   // setStateData(stateData)
     // });
     // getMoveDetails(moveRecordId);
     // return () => {
-    //       console.log('leavenow')
     //       setStateData({});
-
     //       }
   }, []);
 
@@ -438,12 +424,12 @@ function MoveDetailScreen(props) {
         alertContent = "A Travel time will be recorded on the move contract.";
         moveHandleClick(time, "travel", alertTitle, alertContent);
         break;
-      case "sendInvoice":
+      case "Send Invoice":
         alertTitle = "Send Invoice";
         alertContent = "Pay now mail will be sent to customer";
-        moveHandleClick(time, "sendInvoice", alertTitle, alertContent);
+        moveHandleClick(time, "Send Invoice", alertTitle, alertContent);
         break;
-      case "submit":
+      case "Payment":
         // Get move record to check if move is completed or not
         const moveId = route?.params?.id;
         try {
@@ -462,7 +448,6 @@ function MoveDetailScreen(props) {
               //   type: "error"
               // });
               getMoveDetails(moveId);
-              // console.log(moveRecordId, "moveRecordId2");
             } else {
               toggleCompleteModal();
             }
@@ -538,10 +523,7 @@ function MoveDetailScreen(props) {
   }
 
   function setStateDatafun(data) {
-    setStateData({
-      ...stateData,
-      who: data.who
-    });
+    setStateData(data);
   }
 
   const isComplete = !!(stateData && stateData.stage === "Complete");
@@ -618,7 +600,7 @@ function MoveDetailScreen(props) {
         </View>
       </View>
 
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <KeyboardAvoidingView
         style={styles.container}
@@ -691,8 +673,8 @@ function MoveDetailScreen(props) {
                           textAlign: "left",
                           fontWeight: "600",
                           color: "#666666",
-                          fontSize: 16,
-                          marginBottom: 5
+                          fontSize: 14,
+                          marginBottom: 3
                         }}
                       >
                         {companyName}
@@ -774,7 +756,7 @@ function MoveDetailScreen(props) {
                 </ExpandableCard>
               ) : null}
 
-              {stateData.what && whatRoomsList.length > 0 ? (
+              {stateData && stateData.what ? (
                 <ExpandableCard
                   cardType={cardType}
                   clearData={() => setShowContentWhat("")}
@@ -910,6 +892,7 @@ function MoveDetailScreen(props) {
                     stateData={stateData}
                     setLoadingfun={setLoadingfun}
                     editShowSave={editShowSave}
+                    setStateDatafun={setStateDatafun}
                   />
                   {stateData.where.location_from.map(where =>
                     renderAlerts(
@@ -1057,12 +1040,12 @@ function MoveDetailScreen(props) {
                   />
                   {renderAlerts(
                     stateData.how.truck.equipment_alert_id,
-                    stateData.how.equipment_alert_importance
+                    stateData.how.truck.equipment_alert_importance
                   )}
                 </ExpandableCard>
               )}
 
-              {stateData.money && stateData.permissions.can_view_money && (
+              {stateData.money && stateData?.permissions?.can_view_money && (
                 <ExpandableCard
                   clearData={() => setShowContentMoney("")}
                   currentConteShow={showContentMoney}
@@ -1231,6 +1214,7 @@ function MoveDetailScreen(props) {
               backgroundColor={stateActionColor}
               icon={stateActionIcon}
               handleActionButton={handleActionButton}
+              ActionName={stateActionName}
             />
           )}
 
@@ -1252,21 +1236,28 @@ function MoveDetailScreen(props) {
                 flexDirection: "row",
                 justifyContent: "flex-end"
               }}
-              style={{ minWidth: 130, backgroundColor: stateActionColor }}
+              style={{ minWidth: 150, backgroundColor: stateActionColor }}
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
-              <View style={{ flexDirection: "row" }}>
-                <FontAwesome
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center"
+                }}
+              >
+                <FontAwesome5
                   color="white"
                   name={stateActionIcon || "spinner"}
+                  size={15}
                 />
                 <Text
                   style={{
                     marginLeft: 10,
                     color: "white",
-                    fontSize: 14,
-                    fontWeight: "600",
+                    fontSize: 15,
+                    fontWeight: "700",
                     textTransform: "capitalize"
                   }}
                 >

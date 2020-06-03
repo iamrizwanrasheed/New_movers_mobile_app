@@ -30,27 +30,16 @@ import {
   MovesDetailsHeaderTitle,
   HeaderLeftMoveDetails
 } from "./HeaderNavigations/MoveDetails";
+
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
-
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
-
 import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
-
 import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
 const Stack = createStackNavigator();
 const Tab = createMaterialTopTabNavigator();
 const TabBottom = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
-
-// function MovesStack() {
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen name="UpcomingMoves" component={MovesContainer} />
-//       <Stack.Screen name="PastMoves" component={PastMovesContainer} />
-//     </Stack.Navigator>
-//   );
-// }
 
 function MovesTop() {
   return (
@@ -85,16 +74,6 @@ function MovesTop() {
     </Tab.Navigator>
   );
 }
-
-// function AllStacksForBottomBar() {
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen name="Schedule" component={ScheduleContainer} />
-//       <Stack.Screen name="Statement" component={StatementContainer} />
-//       <Stack.Screen name="Profile" component={ProfileContainer} />
-//     </Stack.Navigator>
-//   );
-// }
 
 function TabNavigatorBottom() {
   return (

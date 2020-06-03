@@ -99,7 +99,7 @@ function ScheduleScreen({
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
       {openMonthView && (
         <Calendar
           current={initial_date}

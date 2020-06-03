@@ -32,7 +32,8 @@ export default function WhereSection({
   editShowSave,
   loadingDetailsFunction,
   setLoadingfun,
-  stateData
+  stateData,
+  setStateDatafun
 }) {
   const [stateWhere, setStateWhere] = useState(where);
   const [statePermissions, setStatePermissions] = useState(permissions);
@@ -198,7 +199,6 @@ export default function WhereSection({
   }
 
   function submitLoadingDetails(item) {
-    console.log(item, "fromloader");
     const itemLocal = { ...item };
 
     if (itemLocal.wheelchair_access === true) {
@@ -213,14 +213,14 @@ export default function WhereSection({
     }
 
     if (loadingDetailsType === "start") {
-      const locationFrom = [...stateWhere.location_from];
+      var locationFrom = [...stateWhere.location_from];
       locationFrom[loadingDetailsIndex] = itemLocal;
       setStateWhere({
         ...stateWhere,
         location_from: locationFrom
       });
     } else {
-      const locationTo = [...stateWhere.location_to];
+      var locationTo = [...stateWhere.location_to];
       locationTo[loadingDetailsIndex] = itemLocal;
       setStateWhere({
         ...stateWhere,
@@ -228,11 +228,18 @@ export default function WhereSection({
       });
     }
 
-    setLoadingDetails(false);
-    setLoadingDetailsData({});
-    setLoadingDetailsIndex("");
-    setLoadingDetailsType("");
-    loadingDetailsFunction(setLoadingfun, stateData, itemLocal);
+    setTimeout(() => {
+      setLoadingDetails(false);
+      setLoadingDetailsData({});
+      setLoadingDetailsIndex("");
+      setLoadingDetailsType("");
+      loadingDetailsFunction(
+        setLoadingfun,
+        stateData,
+        itemLocal,
+        setStateDatafun
+      );
+    }, 300);
   }
 
   function alertType(val) {
@@ -255,16 +262,19 @@ export default function WhereSection({
     } else {
       itemLocal.wheelchair_access = false;
     }
+
     if (itemLocal.elevator === 1) {
       itemLocal.elevator = true;
     } else {
       itemLocal.elevator = false;
     }
 
-    setLoadingDetails(true);
     setLoadingDetailsData(itemLocal);
     setLoadingDetailsIndex(index);
     setLoadingDetailsType(type);
+    setTimeout(() => {
+      setLoadingDetails(true);
+    }, 300);
   }
 
   return (
@@ -287,7 +297,7 @@ export default function WhereSection({
             </View>
 
             <View style={{ flexDirection: "row" }}>
-              <View style={styles.contentInput}>
+              <View style={{ flex: 2, marginRight: 4 }}>
                 <Label style={styles.alertLabel}>
                   {whereLocationFrom.start_address ? "ADDRESS" : null}
                 </Label>
@@ -307,7 +317,9 @@ export default function WhereSection({
                   onChangeText={text => startLocation(text)}
                   value={
                     !statePermissions.can_view_name_street_no
-                      ? whereLocationFrom.start_address.substring(4)
+                      ? !whereLocationFrom.start_address
+                        ? whereLocationFrom.start_address
+                        : whereLocationFrom.start_address.substring(4)
                       : whereLocationFrom.start_address
                   }
                 />
@@ -315,9 +327,8 @@ export default function WhereSection({
 
               <View
                 style={{
-                  ...styles.contentInput,
                   flex: 1,
-                  position: "relative"
+                  marginLeft: 4
                 }}
               >
                 <CustomInput
@@ -326,7 +337,7 @@ export default function WhereSection({
                   borderColor="#cccccc"
                   borderRadius={4}
                   containerStyle={{
-                    marginTop: 13,
+                    marginTop: 20,
                     borderColor: "#ccc",
                     borderWidth: 1
                   }}
@@ -447,13 +458,10 @@ export default function WhereSection({
           <View key={whereLocationTo.id}>
             <View style={styles.whereLocationContent}>
               <Image style={{ width: 15, height: 15 }} source={homeImage} />
-              <Text style={styles.locationContent}>
-                Location
-                {index + 2}
-              </Text>
+              <Text style={styles.locationContent}>Location {index + 2}</Text>
             </View>
             <View style={{ flexDirection: "row" }}>
-              <View style={styles.contentInput}>
+              <View style={{ flex: 2, marginRight: 4 }}>
                 <Label style={styles.alertLabel}>
                   {whereLocationTo.stop_address ? "ADDRESS" : null}
                 </Label>
@@ -476,9 +484,8 @@ export default function WhereSection({
               </View>
               <View
                 style={{
-                  ...styles.contentInput,
-                  flex: 1,
-                  position: "relative"
+                  marginLeft: 4,
+                  flex: 1
                 }}
               >
                 <CustomInput
@@ -487,7 +494,7 @@ export default function WhereSection({
                   borderColor="#cccccc"
                   borderRadius={4}
                   containerStyle={{
-                    marginTop: 13,
+                    marginTop: 20,
                     borderColor: "#ccc",
                     borderWidth: 1
                   }}
@@ -605,9 +612,8 @@ export default function WhereSection({
       <View style={{ flexDirection: "row" }}>
         <View
           style={{
-            ...styles.contentInput,
             flex: 1,
-            marginRight: 5
+            marginRight: 4
           }}
         >
           <Label style={styles.alertLabel}>
@@ -632,7 +638,7 @@ export default function WhereSection({
             value={stateWhere.location_from[0].access_alert_id}
           />
         </View>
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, marginLeft: 4 }}>
           <Label style={styles.alertLabel}>
             {stateWhere.access_alert_importance ? "ALERT STATUS" : null}
           </Label>
@@ -710,7 +716,7 @@ export default function WhereSection({
             onPress={() => addLocation()}
             style={[styles.modalBtn, styles.modalBtnSecondary]}
           >
-            <Icon
+            {/* <Icon
               style={{
                 fontSize: 15,
                 marginLeft: 0,
@@ -719,8 +725,9 @@ export default function WhereSection({
               }}
               type="FontAwesome5"
               name="plus"
-            />
-            <TextAddress>Add Stop</TextAddress>
+            /> */}
+            <FontAwesome5 name="plus" size={12} color="#666666" />
+            <TextAddress> Add Stop</TextAddress>
           </Button>
         </View>
       </View>

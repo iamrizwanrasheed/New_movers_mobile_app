@@ -13,8 +13,6 @@ function DiscoundAmoun3(value, data, updateDiscount3Amount) {
   // let timeDiffFormatted;
   // let allCost;
 
-  // console.log(value);
-
   // let valueIn = value.replace("$", "");
   // valueIn = valueIn.replace("%", "");
   // valueIn = valueIn || 0;

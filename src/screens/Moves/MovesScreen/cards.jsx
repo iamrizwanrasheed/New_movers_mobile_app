@@ -143,7 +143,7 @@ function Cards({ move, navigation, navigate, route }) {
             alignItems: "center"
           }}
         >
-          {route?.name === "PastMoves" ? null : (
+          {route?.name === "Past Moves" ? null : (
             <View style={{ width: 100, marginTop: -5 }}>
               {move.unconfirmed ? (
                 <View
@@ -179,7 +179,7 @@ function Cards({ move, navigation, navigate, route }) {
         </View>
       </TouchableOpacity>
 
-      {route?.name === "PastMoves" ? null : (
+      {route?.name === "Past Moves" ? null : (
         <TouchableOpacity
           style={{
             marginLeft: 10,
