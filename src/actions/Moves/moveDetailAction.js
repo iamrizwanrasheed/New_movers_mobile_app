@@ -1729,6 +1729,7 @@ export const updateDiscount3Amount = (
       fieldsToUpdate,
       []
     );
+
     if (response.status === "ok") {
       dispatch(
         setDiscountAmount3Success(

@@ -1,9 +1,11 @@
 /* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
+import React, { useState, useLayoutEffect } from "react";
 import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
+
 import { Dropdown } from "react-native-material-dropdown";
 import { Form, Label } from "native-base";
 import { OutlinedTextField } from "react-native-material-textfield";
+// import CustomInput from "../CustomInput";
 
 import { subsource } from "../../api";
 
@@ -32,11 +34,23 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
   const [subSource, setSubSource] = useState(move.move_subsource_id);
   const [subSourceData, setSubSourceData] = useState([]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setStateWho(who);
     setStatePermissions(permissions);
   }, [who, permissions]);
 
+  useLayoutEffect(() => {
+    // return () => {
+    //       setName('');
+    //       setCellPhone('');
+    //       setEmail('');
+    //       setMoveType('');
+    //       setNotes('');
+    //       setMoveTypeAlert('');
+    //       setSource('');
+    //       setSubSource('');
+    //       }
+  }, []);
   function editWho(item) {
     editShowSave("who", true, item);
   }
@@ -49,8 +63,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
   function onChangeName(val) {
     setName(val);
     editWho({ ...who, name: val });
-
-    // console.log(who);
   }
 
   function onChangePhone(val) {
@@ -99,7 +111,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
     const response = await subsource(val, token, company);
     const subsoce = [];
-    // console.log(response, "responsetest");
 
     response.forEach(element => {
       subsoce.push({
@@ -108,7 +119,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
       });
 
       setSubSourceData(subsoce);
-      // console.log(subSourceData, "subsourecval");
     });
 
     setSource(val);
@@ -128,13 +138,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
           <View style={{ flexDirection: "row" }}>
             {stateWho?.name && statePermissions?.can_view_customer_contact ? (
               <View style={styles.contentInput}>
+                <Label style={styles.labelSubSource}>
+                  {name ? "NAME" : null}
+                </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  Active
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
                   labelFontSize={12}
                   tintColor="#666666"
                   baseColor={name ? "#666666" : "#cccccc"}
@@ -145,7 +152,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   textColor="#444444"
                   inputContainerStyle={styles.inputContainerStyle}
                   style={{ height: 25 }}
-                  label="NAME"
+                  placeholder="Name"
                   value={name}
                   onChangeText={text => onChangeName(text)}
                 />
@@ -155,12 +162,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.home_phone &&
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
+                <Label style={styles.labelSubSource}>
+                  {homePhone ? "PHONE NUMBER" : null}
+                </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
                   tintColor="#666666"
                   baseColor={homePhone ? "#666666" : "#cccccc"}
                   fontSize={14}
@@ -170,7 +175,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   textColor="#444444"
                   inputContainerStyle={styles.inputContainerStyle}
                   style={{ height: 25 }}
-                  label="HOME PHONE"
+                  placeholder="Phone Number"
                   value={homePhone}
                   onChangeText={text => onChangeHomePhone(text)}
                 />
@@ -182,12 +187,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.cell_phone &&
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
+                <Label style={styles.labelSubSource}>
+                  {cellPhone ? "PHONE" : null}
+                </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
                   tintColor="#666666"
                   baseColor={cellPhone ? "#666666" : "#cccccc"}
                   fontSize={14}
@@ -204,7 +207,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                     borderColor: "#cccccc"
                   }}
                   style={{ height: 25 }}
-                  label="PHONE"
+                  placeholder="Phone"
                   value={cellPhone}
                   onChangeText={text => onChangePhone(text)}
                 />
@@ -214,12 +217,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.work_phone &&
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
+                <Label style={styles.labelSubSource}>
+                  {workPhone ? "WORK PHONE" : null}
+                </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
                   tintColor="#666666"
                   baseColor={workPhone ? "#666666" : "#cccccc"}
                   fontSize={14}
@@ -236,7 +237,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                     borderColor: "#cccccc"
                   }}
                   style={{ height: 25 }}
-                  label="WORK PHONE"
+                  placeholder="Work Phone"
                   value={workPhone}
                   onChangeText={text => onChangeWorkPhone(text)}
                 />
@@ -247,12 +248,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
           <View style={{ flexDirection: "row" }}>
             {stateWho.email && statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
+                <Label style={styles.labelSubSource}>
+                  {email ? "EMAIL" : null}
+                </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
                   tintColor="#666666"
                   baseColor={email ? "#666666" : "#cccccc"}
                   fontSize={14}
@@ -262,7 +261,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   textColor="#444444"
                   inputContainerStyle={styles.inputContainerStyle}
                   style={{ height: 25 }}
-                  label="EMAIL"
+                  placeholder="Email"
                   value={email}
                   onChangeText={text => onChangeEmail(text)}
                 />
@@ -273,12 +272,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
           <View style={{ flexDirection: "row" }}>
             {stateWho?.move_type ? (
               <View style={styles.contentInput}>
+                <Label style={styles.labelSubSource}>
+                  {moveType ? "MOVE TYPE" : null}
+                </Label>
                 <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
                   tintColor="#666666"
                   baseColor={moveType ? "#666666" : "#cccccc"}
                   fontSize={14}
@@ -295,7 +292,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                     borderColor: "#cccccc"
                   }}
                   style={{ height: 25 }}
-                  label="MOVE TYPE"
+                  placeholder="Move Type"
                   value={moveType}
                   onChangeText={text => onChangeMoveType(text)}
                 />
@@ -314,7 +311,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="SOURCE"
+                placeholder="Source"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -386,7 +383,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="SUB SOURCE"
+                placeholder="Sub Source"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -411,14 +408,17 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             </View>
           </View>
 
-          <View style={{ flexDirection: "row", marginTop: 6 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              marginTop: 6
+            }}
+          >
             <View style={styles.contentInput}>
+              <Label style={styles.labelSubSource}>
+                {moveTypeAlert ? "WHO ALERT" : null}
+              </Label>
               <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
                 tintColor="#666666"
                 baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -428,11 +428,12 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 textColor="#444444"
                 inputContainerStyle={styles.inputContainerStyle}
                 style={{ height: 25 }}
-                label="WHO ALERT"
+                placeholder="Who Alert"
                 value={moveTypeAlert}
                 onChangeText={text => onChangeAlert(text)}
               />
             </View>
+
             <View style={{ flex: 1, marginLeft: 5 }}>
               {moveTypeAlertImportance !== null &&
               moveTypeAlertImportance !== "" &&
@@ -449,7 +450,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="ALERT STATUS"
+                placeholder="Alert Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -489,12 +490,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
+              <Label style={styles.labelSubSource}>
+                {notes ? "NOTES" : null}
+              </Label>
               <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
                 labelFontSize={12}
                 tintColor="#666666"
                 baseColor={notes ? "#666666" : "#cccccc"}
@@ -509,7 +508,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   height: 100
                 }}
                 style={{ height: 100 }}
-                label="NOTES"
+                placeholder="Notes"
                 value={notes}
                 onChangeText={text => onChangeNotes(text)}
               />

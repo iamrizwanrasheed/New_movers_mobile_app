@@ -2,23 +2,22 @@ import { AsyncStorage } from "react-native";
 import { updateMoveDetails } from "../../../api";
 
 async function submitWho(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
-
+  // setLoading(true);
+  setCardTypefun("");
+  setShowSavefun(false);
+  setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
 
   const moveId = stateData.move.id;
   const whoId = item.id;
-  // console.log(moveId);
   const dataRequest = [
     {
       fieldId: `clients[${whoId}][name]`,
@@ -54,8 +53,6 @@ async function submitWho(
     }
   ];
 
-  // console.log(data);
-
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -63,33 +60,31 @@ async function submitWho(
     dataRequest,
     []
   );
-  // console.log(data, "HI");
-  if (data) {
-    setStateData({
-      ...stateData,
-      who: data.how
-    });
+
+  if (data.who) {
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
 async function submitReview(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  // setLoading(true);
+  // setCardType("");
+  // setShowSave(false);
+  setCardTypefun("");
+  setShowSavefun(false);
+  setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
 
   const moveId = stateData.move.id;
-
-  // console.log(item, "test");
 
   const dataRequest = [
     {
@@ -114,7 +109,6 @@ async function submitReview(
     }
   ];
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -122,29 +116,28 @@ async function submitReview(
     dataRequest,
     []
   );
-  setLoading(false);
-  console.log(data, "HI");
+  setLoadingfun(false);
+  setStateDatafun(data);
   // stateData.what=responseJson.data.what;
   // setStateData(stateData)
 }
 
 async function submitWhat(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  setLoadingfun(true);
+  setCardTypefun("");
+  setShowSavefun(false);
 
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
 
-  // console.log(item.special_cargo);
   const dataRequest = [];
   item.special_cargo.forEach(element => {
     dataRequest.push({
@@ -184,7 +177,6 @@ async function submitWhat(
     }
   );
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -194,30 +186,26 @@ async function submitWhat(
   );
 
   if (data) {
-    // console.log(data, "HI");
-    setStateData({ ...stateData, what: data.what });
+    setStateDatafun(data);
   }
-
-  setLoading(false);
 }
 
 async function submitWhen(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  setLoadingfun(true);
+  setCardTypefun("");
+  setShowSavefun(false);
 
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
   const whenId = item.details.id;
-  // console.log(moveId);
 
   const dataRequest = [
     {
@@ -270,7 +258,6 @@ async function submitWhen(
     }
   ];
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -279,29 +266,27 @@ async function submitWhen(
     []
   );
   if (data) {
-    // console.log(data, "HI");
-    setStateData({ ...stateData, when: data.when });
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
 async function submitHow(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  setLoadingfun(true);
+  setCardTypefun("");
+  setShowSavefun(false);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
 
   const moveId = stateData.move.id;
   const howId = item.truck.id;
-  // console.log(moveId);
   const dataRequest = [
     {
       fieldId: "move_record[how_note]",
@@ -312,9 +297,7 @@ async function submitHow(
       value: item.truck.equipment_alert_id
     },
     {
-      fieldId: `move_record_origin[
-        ${stateData.where.location_from[0].id}
-        ][calendar_truck_group_id]`,
+      fieldId: `move_record_origin[${stateData.where.location_from[0].id}][calendar_truck_group_id]`,
       value: item.truck.group
     },
     {
@@ -327,7 +310,6 @@ async function submitHow(
     }
   ];
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -336,28 +318,24 @@ async function submitHow(
     []
   );
   if (data) {
-    setStateData({
-      ...stateData,
-      how: data.how
-    });
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
 async function submitWhere(
-  item,
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
   stateData,
-  setStateData,
-  setLoading,
-  setCardType,
-  setShowSave
+  item
 ) {
-  setLoading(true);
-  setCardType("");
-  setShowSave(false);
+  setLoadingfun(true);
+  setCardTypefun("");
+  setShowSavefun(false);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
-  // console.log(item, "text");
 
   const moveId = stateData.move.id;
 
@@ -396,12 +374,10 @@ async function submitWhere(
     value: item.location_from[0].access_alert_id
   });
   dataRequest.push({
-    fieldId: `move_record_origin[${item.location_from[0].id}
-      ][access_alert_importance]`,
+    fieldId: `move_record_origin[${item.location_from[0].id}][access_alert_importance]`,
     value: item.location_from[0].access_alert_importance
   });
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -410,19 +386,26 @@ async function submitWhere(
     []
   );
   if (data) {
-    setStateData({ ...stateData, where: data.where });
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
-async function updateRooms(items, stateData, setLoading, whatRoomsDeatils) {
-  setLoading(true);
+async function updateRooms(
+  setLoadingfun,
+  setCardTypefun,
+  setShowSavefun,
+  setStateDatafun,
+  stateData,
+  items,
+  whatRoomsDeatils
+) {
+  setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
   const dataRequest = [];
 
-  // console.log(items);
   items.forEach((element, index) => {
     if (element.count > 0 && element.alreadySelected === false) {
       dataRequest.push(
@@ -449,7 +432,6 @@ async function updateRooms(items, stateData, setLoading, whatRoomsDeatils) {
     }
   });
 
-  // console.log(moveId);
   //  const data=[{
   //   fieldId: "move_record_room[new_1][room_id]",
   //   value: 4
@@ -459,7 +441,6 @@ async function updateRooms(items, stateData, setLoading, whatRoomsDeatils) {
   //   value : 1
   //  }]
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -468,19 +449,22 @@ async function updateRooms(items, stateData, setLoading, whatRoomsDeatils) {
     []
   );
   if (data) {
-    // console.log(data, "HI");
     whatRoomsDeatils();
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
-async function submitLoadingDetails(item, stateData, setLoading) {
-  setLoading(true);
+async function submitLoadingDetails(
+  setLoadingfun,
+  stateData,
+  item,
+  setStateDatafun
+) {
+  setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
   const { id } = item;
-  // console.log(moveId);
 
   const dataRequest = [
     {
@@ -529,7 +513,6 @@ async function submitLoadingDetails(item, stateData, setLoading) {
     }
   ];
 
-  // console.log(dataRequest);
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -539,9 +522,9 @@ async function submitLoadingDetails(item, stateData, setLoading) {
   );
 
   if (data) {
-    console.log(data, "HI");
+    setStateDatafun(data);
   }
-  setLoading(false);
+  setLoadingfun(false);
 }
 
 function showCardExpand(
@@ -581,6 +564,7 @@ function showCardExpand(
   if (card === "who") {
     setShowExpandWho(!showExpandWho);
     setShowContentWho("who");
+
     if (showExpandWhat === false) {
       setShowContentWhat("what");
       setShowExpandWhat(true);
@@ -812,24 +796,6 @@ function showCardExpand(
   }
 }
 
-function clearData(
-  card,
-  setShowContentHow,
-  setShowContentReview,
-  setShowContentMoney,
-  setShowContentWhat,
-  setShowContentWhen,
-  setShowContentWhere,
-  setShowContentWho
-) {
-  if (card === "who") setShowContentWho("");
-  if (card === "what") setShowContentWhat("");
-  if (card === "where") setShowContentWhere("");
-  if (card === "when") setShowContentWhen("");
-  if (card === "how") setShowContentHow("");
-  if (card === "money") setShowContentMoney("");
-  if (card === "review") setShowContentReview("");
-}
 function onSend(messages = []) {
   console.log(messages);
   // this.setState(previousState => ({
@@ -840,7 +806,6 @@ function onSend(messages = []) {
 }
 
 export {
-  clearData,
   onSend,
   showCardExpand,
   submitWho,

@@ -252,7 +252,7 @@ export default function WhenSection({ editShowSave, when }) {
                   }}
                   date={moveDate}
                   mode="date"
-                  placeholder="select date"
+                  placeholder="Move Date"
                   format="DD-MM-YYYY"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
@@ -298,10 +298,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={estimatedTime}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
-                  placeholder=""
-                  format="HH:mm"
+                  placeholder="Est-Start"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -333,7 +333,7 @@ export default function WhenSection({ editShowSave, when }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="TIME OF DAY"
+                placeholder="Time Of Day"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -378,12 +378,21 @@ export default function WhenSection({ editShowSave, when }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1, marginRight: 5 }}>
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+            <Label numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  marginBottom: 3,
+                  minHeight: 16
+                }}>
+                {moveTypeAlert?"WHEN ALERT": null}
+            </Label>
+              <OutlinedTextField
+              
                 tintColor="#666666"
                 baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -400,7 +409,7 @@ export default function WhenSection({ editShowSave, when }) {
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 25 }}
-                label="WHEN ALERT"
+                placeholder="When Alert"
                 onChangeText={text => onChangeAlert(text)}
                 value={moveTypeAlert}
               />
@@ -427,7 +436,7 @@ export default function WhenSection({ editShowSave, when }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="ALERT STATUS"
+                placeholder="Alert Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -445,7 +454,7 @@ export default function WhenSection({ editShowSave, when }) {
                   },
                   {
                     value: "text_danger",
-                    label: "Warningtext_danger"
+                    label: "Warning"
                   }
                 ]}
                 inputContainerStyle={{ paddingLeft: 7 }}
@@ -472,13 +481,20 @@ export default function WhenSection({ editShowSave, when }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+            <Label numberOfLines={1}
+                style={{
+                  paddingLeft: 5,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                labelFontSize={12}
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  marginBottom: 3,
+                  minHeight: 16
+                }}>
+                {notes?"WHEN NOTES": null}
+            </Label>
+              <OutlinedTextField
                 tintColor="#666666"
                 baseColor={notes ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -496,7 +512,7 @@ export default function WhenSection({ editShowSave, when }) {
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 100 }}
-                label="WHEN NOTES"
+                placeholder="When Notes"
                 onChangeText={text => onChangeNotes(text)}
                 value={notes}
               />
@@ -541,7 +557,7 @@ export default function WhenSection({ editShowSave, when }) {
                   fontFamily: "OpenSans-bold"
                 }}
               >
-                VACANCY TIME
+                {vacancyTime?"VACANCY TIME":null}
               </Label>
 
               <Item
@@ -565,11 +581,11 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={vacancyTime}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
                   // placeholder=" "
-                  placeholder=""
-                  format="HH:mm"
+                  placeholder="Vacancy Time"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -588,10 +604,11 @@ export default function WhenSection({ editShowSave, when }) {
                   color: "#666666",
                   fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  height:17
                 }}
               >
-                ELEVATOR START
+                {elevatorBookingStart?"ELEVATOR START":null}
               </Label>
               <Item
                 style={{
@@ -614,10 +631,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={elevatorBookingStart}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
-                  placeholder=""
-                  format="HH:mm"
+                  placeholder="Elevator Start"
                   // placeholder=" "
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
@@ -637,10 +654,11 @@ export default function WhenSection({ editShowSave, when }) {
                   color: "#666666",
                   fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  height:17
                 }}
               >
-                ELEVATOR STOP
+               {elevatorBookingStop?"ELEVATOR STOP":null} 
               </Label>
               <Item
                 style={{
@@ -663,10 +681,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={elevatorBookingStop}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
-                  placeholder=""
-                  format="HH:mm"
+                  placeholder="Elevator Stop"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -712,10 +730,11 @@ export default function WhenSection({ editShowSave, when }) {
                   color: "#666666",
                   fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  height:17
                 }}
               >
-                POSSESSION TIME
+                {possessionTime?"POSSESSION TIME":null}
               </Label>
               <Item
                 style={{
@@ -738,10 +757,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={possessionTime}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
-                  placeholder=""
-                  format="HH:mm"
+                  placeholder="Possesstion Time"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -760,10 +779,11 @@ export default function WhenSection({ editShowSave, when }) {
                   color: "#666666",
                   fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  height:17
                 }}
               >
-                ELEVATOR START
+                {elevatorBookingStartsec?"ELEVATOR START":null}
               </Label>
               <Item
                 style={{
@@ -786,10 +806,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={elevatorBookingStartsec}
-                  is24Hour
+                  is24Hour={false}
+                  format="h:mm a"
                   mode="time"
-                  placeholder=""
-                  format="HH:mm"
+                  placeholder="Elevator Start"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}
@@ -808,10 +828,11 @@ export default function WhenSection({ editShowSave, when }) {
                   color: "#666666",
                   fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  height:17
                 }}
               >
-                ELEVATOR STOP
+               {elevatorBookingStopsec?"ELEVATOR STOP":null} 
               </Label>
               <Item
                 style={{
@@ -834,10 +855,10 @@ export default function WhenSection({ editShowSave, when }) {
                     }
                   }}
                   date={elevatorBookingStopsec}
-                  is24Hour
+                  is24Hour={false}
+                  format="hh:mm a"
                   mode="time"
-                  placeholder=""
-                  format="HH:mm"
+                  placeholder="Elevator Stop"
                   confirmBtnText="Confirm"
                   cancelBtnText="Cancel"
                   iconComponent={<IconComponent />}

@@ -26,7 +26,9 @@ export default function HowSection({
   // const [activeAlertBox, setActiveAlertBox] = useState(1);
   const [workGroup, setWorkGroup] = useState(calendar_truck_group_id);
   const [truck, setTruck] = useState(how?.truck?.truck?.description);
-  const [noofMovers, setNoofMovers] = useState(how?.truck.number_man_id);
+  const [noofMovers, setNoofMovers] = useState(
+    how?.truck.number_man_id == null ? "" : how.truck.number_man_id
+  );
   const [notes, setNotes] = useState(how?.equipment_note);
   const [moveTypeAlert, setMoveTypeAlert] = useState(
     how?.truck?.equipment_alert_importance
@@ -35,10 +37,17 @@ export default function HowSection({
   // const [disableInput, setDisableInput] = useState(false);
   // const [selectedFurnitureItems, setSelectedFurnitureItems] = useState([]);
   // const [selectedPackageItems, setSelectedPackageItems] = useState([]);
-
   useEffect(() => {
-    setStateHow(how);
-  }, [how]);
+    const newHow = {
+      ...how,
+      truck: {
+        ...how.truck,
+        group: calendar_truck_group_id
+      }
+    };
+
+    setStateHow(newHow);
+  }, [how, calendar_truck_group_id]);
 
   // const furnitureItems = [
   //   { id: "Packing", value: "Packing" },
@@ -146,7 +155,6 @@ export default function HowSection({
   }
 
   // function handleSubmitEditingFurniture(test) {
-  //   // console.log(test);
   //   selectedFurnitureItems.push({ id: test, value: test });
   //   setSelectedFurnitureItems(selectedFurnitureItems);
 
@@ -157,11 +165,9 @@ export default function HowSection({
   // }
 
   // function handleChipCloseFurniture(onClose, items, id) {
-  //   // console.log(onClose, items, id);
   //   const filteredArray = selectedFurnitureItems.filter(
   //     item => item.value !== items.value
   //   );
-  //   // console.log(filteredArray);
   //   setSelectedFurnitureItems(filteredArray);
   //   editHow({
   //     ...how,
@@ -171,7 +177,6 @@ export default function HowSection({
   // }
 
   // function handleSubmitEditingPackage(test) {
-  //   // console.log(test);
   //   selectedPackageItems.push({ id: test, value: test });
   //   setSelectedPackageItems(selectedPackageItems);
   //   editHow({
@@ -181,11 +186,9 @@ export default function HowSection({
   // }
 
   // function handleChipClosepackage(onClose, items, id) {
-  //   // console.log(onClose, items, id);
   //   const filteredArray = selectedPackageItems.filter(
   //     item => item.value !== items.value
   //   );
-  //   // console.log(filteredArray);
   //   setSelectedFurnitureItems(filteredArray);
 
   //   editHow({
@@ -223,7 +226,7 @@ export default function HowSection({
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="WORK GROUP"
+                placeholder="Work Group"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -304,12 +307,21 @@ export default function HowSection({
                 alignItems: "center"
               }}
             >
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+              <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
+              >
+                {truck ? "TRUCK" : null}
+              </Label>
+              <OutlinedTextField
                 tintColor="#666666"
                 baseColor={truck ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -326,7 +338,7 @@ export default function HowSection({
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 25 }}
-                label="TRUCK"
+                placeholder="Truck"
                 onChangeText={text => onChangeTruck(text)}
                 value={truck}
               />
@@ -355,11 +367,11 @@ export default function HowSection({
               </Label>
 
               <Dropdown
-                value={String(noofMovers) || ""}
+                value={noofMovers}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="NO OF MOVERS"
+                placeholder="No Of Movers"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -435,12 +447,21 @@ export default function HowSection({
                 alignItems: "center"
               }}
             >
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+              <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
+              >
+                {moveType ? "HOW ALERT" : null}
+              </Label>
+              <OutlinedTextField
                 tintColor="#666666"
                 baseColor={moveType ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -457,7 +478,7 @@ export default function HowSection({
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 25 }}
-                label="HOW ALERT"
+                placeholder="How Alert"
                 onChangeText={text => onChangeAlert(text)}
                 value={moveType}
               />
@@ -483,7 +504,7 @@ export default function HowSection({
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="ALERT STATUS"
+                placeholder="Alert Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -527,13 +548,21 @@ export default function HowSection({
           </View>
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 2, marginRight: 5 }}>
-              <OutlinedTextField
-                containerStyle={{ marginTop: 20 }}
-                labelTextStyle={{
+              <Label
+                style={{
+                  paddingLeft: 5,
+                  marginBottom: 3,
+                  color: "#666666",
+                  fontSize: 12,
                   fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
+                  fontFamily: "OpenSans-bold",
+                  width: "100%",
+                  minHeight: 16
                 }}
-                labelFontSize={12}
+              >
+                {notes ? "NOTES" : null}
+              </Label>
+              <OutlinedTextField
                 tintColor="#666666"
                 baseColor={notes ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -551,7 +580,7 @@ export default function HowSection({
                   borderColor: "#cccccc"
                 }}
                 style={{ height: 100 }}
-                label="NOTES"
+                placeholder="Notes"
                 onChangeText={text => onChangeNotes(text)}
                 value={notes}
               />
@@ -576,100 +605,6 @@ export default function HowSection({
           <CrewList ItemList={how.truck.truck.mover_display_name} />
         </Form>
       </KeyboardAvoidingView>
-
-      {/* {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.truck &&
-      stateHow.truck.truck.description ? (
-        <ContentValuesHowSection isFirst>
-          <Label>Truck</Label>
-          <TagValue>{stateHow.truck.truck.description}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.truck &&
-      stateHow.truck.truck.size ? (
-        <ContentValuesHowSection>
-          <Label>Truck Size</Label>
-          <TagValue>{stateHow.truck.truck.size}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow && stateHow.equipment_note ? (
-        <ContentValuesHowSection>
-          <Label>Notes</Label>
-          <TagValue>{stateHow.equipment_note}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow && stateHow.truck && stateHow.truck.number_man_id ? (
-        <ContentValuesHowSection>
-          <Label>Movers</Label>
-          <TagValue>{stateHow.truck.number_man_id}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {how &&
-      stateHow.truck &&
-      stateHow.truck.user &&
-      stateHow.truck.user.name ? (
-        <ContentValuesHowSection>
-          <Label>Driver</Label>
-          <TagValue>{stateHow.truck.user.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover2 &&
-      stateHow.truck.mover2.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 1</Label>
-          <TagValue>{stateHow.truck.mover2.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover3 &&
-      stateHow.truck.mover3.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 2</Label>
-          <TagValue>{stateHow.truck.mover3.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover4 &&
-      stateHow.truck.mover4.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 3</Label>
-          <TagValue>{stateHow.truck.mover4.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover5 &&
-      stateHow.truck.mover5.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 4</Label>
-          <TagValue>{stateHow.truck.mover5.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null}
-
-      {stateHow &&
-      stateHow.truck &&
-      stateHow.truck.mover6 &&
-      stateHow.truck.mover6.name ? (
-        <ContentValuesHowSection>
-          <Label>Helper 5</Label>
-          <TagValue>{stateHow.truck.mover6.name}</TagValue>
-        </ContentValuesHowSection>
-      ) : null} */}
     </ContainerHowSection>
   );
 }

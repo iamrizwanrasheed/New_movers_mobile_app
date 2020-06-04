@@ -57,8 +57,6 @@ const Events = ({
   function updateAvailableDates(dates, allDatesLocal) {
     let allFilteredDate = [];
 
-    // console.log(allDatesLocal);
-
     dates.forEach(date => {
       const filteredDate = allDatesLocal.filter(
         oneDate =>
@@ -73,8 +71,6 @@ const Events = ({
       hash[current.id] = true;
       return exists;
     });
-
-    // console.log(allFilteredDate);
 
     return allFilteredDate;
   }
