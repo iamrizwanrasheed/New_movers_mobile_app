@@ -1,13 +1,15 @@
+/* eslint-disable camelcase */
 /* eslint-disable no-unneeded-ternary */
-import React from "react";
-// import { View } from "react-native";
+import React, { useState, useEffect } from "react";
+// import { AsyncStorage } from "react-native";
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
-import { createStackNavigator } from "@react-navigation/stack";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { createStackNavigator } from "@react-navigation/stack";
+import { NavigationContainer } from "@react-navigation/native";
+import { useSelector } from "react-redux";
 
 import ProfileContainer from "../containers/Profile";
 import MovesContainer from "../containers/Moves/MovesContainer";
@@ -22,6 +24,7 @@ import SideBar from "../components/SideBar/SideBar";
 /**
  * auth import
  */
+
 import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
 // import screenLoginStack from "./NavigatorsLoggetOut";
@@ -33,16 +36,14 @@ import {
 
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
-// import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
-import ProfileNewHeader from "./HeaderNavigations/Profile/newHeader";
+import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
+import AdminProfileHeader from "./HeaderNavigations/Profile/AdminProfileHeader";
 
-import ScheduleHeader from "./HeaderNavigations/Schedule/newHeader";
-// import ScheduleHeader from "./HeaderNavigations/Schedule";
-// import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
+import AdminScheduleHeader from "./HeaderNavigations/Schedule/AdminScheduleHeader";
+import ScheduleHeader from "./HeaderNavigations/Schedule";
 
-import StatementHeader from "./HeaderNavigations/Statement/newHeader";
-// import StatementHeaderTitle from "./HeaderNavigations/Statement";
-// import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
+import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
+import StatementHeaderTitle from "./HeaderNavigations/Statement";
 
 const Stack = createStackNavigator();
 const Tab = createMaterialTopTabNavigator();
@@ -188,6 +189,22 @@ function TabNavigatorBottom() {
  * ]
  */
 function AppNavigator() {
+  const [userState, setUserState] = useState({});
+  const { user } = useSelector(state => state.user);
+
+  // async function getUser() {
+  // let userLocal = await AsyncStorage.getItem("user");
+  // userLocal = JSON.parse(userLocal);
+
+  // }
+
+  useEffect(() => {
+    setUserState(user);
+  }, [user]);
+
+  // console.log(userState);
+  // console.log(user, "user");
+
   return (
     <Stack.Navigator
       screenOptions={({ navigation, route }) => ({
@@ -208,7 +225,11 @@ function AppNavigator() {
         },
         headerTitle: () => {
           if (route?.state?.index === 0) {
-            return <StatementHeader navigation={navigation} />;
+            if (userState?.role?.role_level >= 85) {
+              return <AdminStatementHeader navigation={navigation} />;
+            }
+
+            return <StatementHeaderTitle navigation={navigation} />;
           }
 
           if (route?.state?.index === 1) {
@@ -216,11 +237,17 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 2) {
+            if (userState?.role?.role_level >= 85) {
+              return <AdminScheduleHeader navigation={navigation} />;
+            }
             return <ScheduleHeader navigation={navigation} />;
           }
 
           if (route?.state?.index === 3) {
-            return <ProfileNewHeader navigation={navigation} />;
+            if (userState?.role?.role_level >= 85) {
+              return <AdminProfileHeader navigation={navigation} />;
+            }
+            return <ProfileHeaderTitle navigation={navigation} />;
           }
 
           if (route?.name === "MoveDetail") {

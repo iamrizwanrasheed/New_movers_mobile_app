@@ -10,7 +10,7 @@ import {
 
 import HeaderSchedule from "./header";
 
-const StatementNewHeader = ({ navigation }) => {
+const AdminScheduleHeader = ({ navigation }) => {
   const { truckModalStatus, profileInTruck } = useSelector(
     state => state.schedule
   );
@@ -46,4 +46,4 @@ const StatementNewHeader = ({ navigation }) => {
   );
 };
 
-export default StatementNewHeader;
+export default AdminScheduleHeader;

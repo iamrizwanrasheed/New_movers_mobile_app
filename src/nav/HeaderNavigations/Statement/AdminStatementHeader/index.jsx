@@ -9,7 +9,7 @@ import {
 
 import HeaderStatement from "./header";
 
-const StatementNewHeader = ({ navigation }) => {
+const AdminStatementHeader = ({ navigation }) => {
   const { userStatementModalStatus, profileInStatement } = useSelector(
     state => state.statement
   );
@@ -45,4 +45,4 @@ const StatementNewHeader = ({ navigation }) => {
   );
 };
 
-export default StatementNewHeader;
+export default AdminStatementHeader;

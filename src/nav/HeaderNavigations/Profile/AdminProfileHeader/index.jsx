@@ -10,7 +10,7 @@ import {
 
 import HeaderProfile from "./header";
 
-const ProfileNewHeader = ({ navigation }) => {
+const AdminProfileHeader = ({ navigation }) => {
   const { profileSelected } = useSelector(state => state.profile);
 
   const dispatch = useDispatch();
@@ -46,4 +46,4 @@ const ProfileNewHeader = ({ navigation }) => {
   );
 };
 
-export default ProfileNewHeader;
+export default AdminProfileHeader;
