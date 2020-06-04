@@ -41,8 +41,9 @@ export const companyAction = (company, navigate) => async dispatch => {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       dispatch(getDataSuccess("COMPANY", customUrl));
 
-      navigate("Login", {
-        company
+      navigate("LoginStack", {
+        screen: "Login",
+        params: { company }
       });
     } else {
       dispatch(getDataError("COMPANY", response.error));

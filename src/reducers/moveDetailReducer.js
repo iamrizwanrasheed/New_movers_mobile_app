@@ -52,7 +52,7 @@ import {
 } from "../constants/ActionType";
 
 const initialState = {
-  data: [],
+  data: {},
   isFetching: false,
   updating: false,
   error: false,
@@ -71,7 +71,7 @@ export default function moveDetailsReducer(state = initialState, action) {
       case FETCHING_DATA:
         return {
           ...state,
-          data: [],
+          data: {},
           isFetching: true
         };
       case FETCHING_DATA_SUCCESS:

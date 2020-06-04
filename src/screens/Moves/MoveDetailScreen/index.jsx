@@ -2,11 +2,10 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useLayoutEffect } from "react";
 import * as Font from "expo-font";
 import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
-import moment from "moment";
 import SegmentedControlTab from "react-native-segmented-control-tab";
 import Spinner from "react-native-loading-spinner-overlay";
 
@@ -20,17 +19,15 @@ import {
 } from "react-native";
 
 import {
-  Button,
   Container,
   Content,
   Fab,
-  Root,
   Text,
-  Toast,
+  // Toast,
   View
 } from "native-base";
 
-import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome5 } from "@expo/vector-icons";
 import { GiftedChat } from "react-native-gifted-chat";
 
 import ExpandableCard from "../../../components/ExpandableCard";
@@ -43,12 +40,7 @@ import WhenSection from "../../../components/When";
 import WhereSection from "../../../components/Where";
 import WhoSection from "../../../components/Who";
 
-import {
-  // getFormattedDate,
-  getFormattedClientName,
-  showAlert,
-  round
-} from "../../../utils/helperFunction";
+import { showAlert, round } from "../../../utils/helperFunction";
 import {
   // updateMoveDetails,
   WhatRooms,
@@ -64,7 +56,6 @@ import RenderCompleteMoveModal from "./CompleteMoveModal";
 import styles from "./stylesNative";
 
 import {
-  clearData,
   onSend,
   showCardExpand,
   submitWho,
@@ -85,7 +76,8 @@ const openSansSemiBold = require("../../../assets/fonts/OpenSans-SemiBold.ttf");
 function MoveDetailScreen(props) {
   const {
     move,
-    navigation,
+    // navigation,
+    route,
     getMoveDetails,
     updateCostsSelected,
     isFetching
@@ -149,7 +141,6 @@ function MoveDetailScreen(props) {
 
   async function company() {
     const companyNameLocal = await AsyncStorage.getItem("company");
-    //  console.log(name);
     setStateCompanyName(companyNameLocal);
   }
 
@@ -166,7 +157,7 @@ function MoveDetailScreen(props) {
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
 
-    const moveId = props.navigation.getParam("id");
+    const moveId = route?.params?.id;
     const selectedRooms = [];
 
     const { data: whatRoomData } = await WhatRooms(
@@ -183,7 +174,6 @@ function MoveDetailScreen(props) {
         const elementLocal = { ...element };
 
         if (whatRoomData[elementLocal.id]) {
-          // console.log(whatRoomData[elementLocal.id][0].quantity, "testcount");
           elementLocal.alreadySelected = true;
           elementLocal.count = whatRoomData[elementLocal.id][0].quantity;
           elementLocal.selectedId = whatRoomData[elementLocal.id][0].id;
@@ -196,7 +186,7 @@ function MoveDetailScreen(props) {
           elementLocal.count = 0;
           setWhatRoomsList(roomDetails);
         }
-        // console.log(roomDetails.length,'test',lengthofRooms);
+
         if (roomDetails.length === lengthofRooms) {
           setLoading(false);
           // SetWhatSectionOnly(false);
@@ -206,13 +196,8 @@ function MoveDetailScreen(props) {
     }
 
     // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
-    //   console.log(responseJson);
-    //   // console.log(responseJson.data, "HIroomstest");
 
     //   RoomDetails(token).then(response => {
-    //     // console.log(response.data, "HIroomstest");
-
-    //     console.log(response);
 
     //     let lengthofRooms = 0;
     //     response.data.forEach(element => {
@@ -220,7 +205,6 @@ function MoveDetailScreen(props) {
     //       const elementLocal = { ...element };
 
     //       if (responseJson.data[elementLocal.id]) {
-    //         // console.log(responseJson.data[elementLocal.id][0].quantity, "testcount");
     //         elementLocal.alreadySelected = true;
     //         elementLocal.count = responseJson.data[elementLocal.id][0].quantity;
     //         elementLocal.selectedId = responseJson.data[elementLocal.id][0].id;
@@ -233,7 +217,6 @@ function MoveDetailScreen(props) {
     //         elementLocal.count = 0;
     //         setWhatRoomsList(response.data);
     //       }
-    //       // console.log(response.data.length,'test',lengthofRooms);
     //       if (response.data.length === lengthofRooms) {
     //         setLoading(false);
     //         // SetWhatSectionOnly(false);
@@ -241,20 +224,19 @@ function MoveDetailScreen(props) {
     //       }
     //     });
     //   });
-    //   // console.log(responseJson.data[4], "hhh");
     // });
   }
 
   async function moveRecordDetails() {
     setLoading(true);
-    const moveRecordId = navigation.getParam("id");
+    const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
 
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
-      const { stage, sub_stage, color } = data;
+      const { stage, sub_stage } = data; // , color
       const { received } = data.move;
 
       let message;
@@ -262,24 +244,25 @@ function MoveDetailScreen(props) {
       let actionName;
       let actionIcon;
       // Set the header bar color param to the current color returned from API
-      navigation.setParams({ color });
+      // navigation.setParams({ color });
       // Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage === null) && sub_stage === "Start") {
         // Move is Booked and is Started, extra check stage === null because some exceptions
-        actionColor = "#ea4335";
+        actionColor = "#4285f4";
         actionName = "stop";
         actionIcon = "stop";
       } else if ((stage === "Book" || stage === null) && sub_stage === "Stop") {
-        actionColor = "#b8cc00";
-        actionName = "sendInvoice";
-        actionIcon = "money";
+        actionColor = "#4285f4";
+        actionName = "Send Invoice";
+        actionIcon = "file-invoice-dollar";
+        // <i class="fas fa-file-invoice-dollar"></i>
       } else if (
         (stage === "Book" || stage === null) &&
         !received &&
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and need Confirm
-        actionColor = "#34a853";
+        actionColor = "#4285f4";
         actionName = "confirm";
         actionIcon = "check";
       } else if (
@@ -288,13 +271,13 @@ function MoveDetailScreen(props) {
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and is confirmed
-        actionColor = "#34a853";
+        actionColor = "#4285f4";
         actionName = "start";
         actionIcon = "play";
       } else if (sub_stage === "Invoice") {
-        actionColor = "#1e88e5";
-        actionName = "submit";
-        actionIcon = "share";
+        actionColor = "#4285f4";
+        actionName = "Payment";
+        actionIcon = "cash-register";
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
       if (data.unconfirmed) {
@@ -313,88 +296,34 @@ function MoveDetailScreen(props) {
       setStateActionColor(actionColor);
       setStateActionIcon(actionIcon);
       setStateActionName(actionName);
-      setStateData(move.data || {});
+      // setStateData(move.data || {});
     }
     setLoading(false);
   }
 
-  useEffect(() => {
-    const moveRecordId = navigation.getParam("id");
-    navigation.setParams({
-      getMoveDetails
-    });
+  useLayoutEffect(() => {
+    // const moveRecordId = navigation.getParam("id");
+    // navigation.setParams({
+    //   getMoveDetails
+    // });
 
     loadFont();
     company();
     whatRoomsDeatils();
     moveRecordDetails();
-    getMoveDetails(moveRecordId);
+    // updateMoveDetails(token,company,moveid,data,[]).then((responseJson) => {
+    //   setloading(false);
+    //   // stateData.what=responseJson.data.what;
+    //   // setStateData(stateData)
+    // });
+    // getMoveDetails(moveRecordId);
+    // return () => {
+    //       setStateData({});
+    //       }
   }, []);
 
   useEffect(() => {
-    if (!move.isFetching && stateData !== move.data) {
-      // console.log(props.move.data); err here
-
-      const { stage, sub_stage, color } = move.data;
-      const { received } = move.data.move;
-
-      let message;
-      let actionColor;
-      let actionName;
-      let actionIcon;
-      // Set the header bar color param to the current color returned from API
-      navigation.setParams({ color });
-      // Conditions checking stage, substage, received, invoice sent and invoice accepted
-      if ((stage === "Book" || stage === null) && sub_stage === "Start") {
-        // Move is Booked and is Started, extra check stage === null because some exceptions
-        actionColor = "#ea4335";
-        actionName = "stop";
-        actionIcon = "stop";
-      } else if ((stage === "Book" || stage === null) && sub_stage === "Stop") {
-        actionColor = "#b8cc00";
-        actionName = "sendInvoice";
-        actionIcon = "money";
-      } else if (
-        (stage === "Book" || stage === null) &&
-        !received &&
-        sub_stage !== "Invoice"
-      ) {
-        // Move is Booked and need Confirm
-        actionColor = "#34a853";
-        actionName = "confirm";
-        actionIcon = "check";
-      } else if (
-        (stage === "Book" || stage === null) &&
-        received &&
-        sub_stage !== "Invoice"
-      ) {
-        // Move is Booked and is confirmed
-        actionColor = "#34a853";
-        actionName = "start";
-        actionIcon = "play";
-      } else if (sub_stage === "Invoice") {
-        actionColor = "#1e88e5";
-        actionName = "submit";
-        actionIcon = "share";
-      }
-      // Show Unconfirmed by message if "unconfirmed" property has values
-      if (move.data.unconfirmed) {
-        message = ` Unconfirmed by ${move.data.unconfirmed}`;
-      }
-      // Check for substage Payment and Post and overwrite all message built with the following
-      if (sub_stage === "Payment") {
-        message = "Unposted";
-      }
-      if (sub_stage === "Post") {
-        message = "";
-      }
-      /* END Total cost and taxes calulation */
-      setStateData(move.data || {});
-      setStateAlert(message);
-      setStateActionColor(actionColor);
-      setStateActionIcon(actionIcon);
-      setStateActionName(actionName);
-    }
+    moveRecordDetails();
   }, [move]);
 
   function toggleCompleteModal() {
@@ -495,14 +424,14 @@ function MoveDetailScreen(props) {
         alertContent = "A Travel time will be recorded on the move contract.";
         moveHandleClick(time, "travel", alertTitle, alertContent);
         break;
-      case "sendInvoice":
+      case "Send Invoice":
         alertTitle = "Send Invoice";
         alertContent = "Pay now mail will be sent to customer";
-        moveHandleClick(time, "sendInvoice", alertTitle, alertContent);
+        moveHandleClick(time, "Send Invoice", alertTitle, alertContent);
         break;
-      case "submit":
+      case "Payment":
         // Get move record to check if move is completed or not
-        const moveId = stateData.move.id;
+        const moveId = route?.params?.id;
         try {
           const token = await AsyncStorage.getItem("access_token");
           const companyNameLocal = await AsyncStorage.getItem("company");
@@ -513,11 +442,11 @@ function MoveDetailScreen(props) {
             const { stage } = response.data;
 
             if (stage === "Complete") {
-              Toast.show({
-                text: "Move is already paid",
-                duration: 3000,
-                type: "error"
-              });
+              // Toast.show({
+              //   text: "Move is already paid",
+              //   duration: 3000,
+              //   type: "error"
+              // });
               getMoveDetails(moveId);
             } else {
               toggleCompleteModal();
@@ -537,11 +466,25 @@ function MoveDetailScreen(props) {
   }
 
   function editShowSave(card, show, item) {
-    console.log(card);
     setCardType(card);
     setShowSave(show);
     if (card === "who") {
       setStateData({ ...stateData, who: item });
+    }
+    if (card === "when") {
+      setStateData({ ...stateData, when: item });
+    }
+    if (card === "where") {
+      setStateData({ ...stateData, where: item });
+    }
+    if (card === "how") {
+      setStateData({ ...stateData, how: item });
+    }
+    if (card === "what") {
+      setStateData({ ...stateData, what: item });
+    }
+    if (card === "Review") {
+      setStateData({ ...stateData, move: item });
     }
   }
 
@@ -567,10 +510,26 @@ function MoveDetailScreen(props) {
     );
   }
 
+  function setLoadingfun(val) {
+    setLoading(val);
+  }
+
+  function setCardTypefun(val) {
+    setCardType(val);
+  }
+
+  function setShowSavefun(val) {
+    setShowSave(val);
+  }
+
+  function setStateDatafun(data) {
+    setStateData(data);
+  }
+
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
   return (
-    <Root>
+    <>
       <View
         style={{
           backgroundColor: "white",
@@ -641,10 +600,9 @@ function MoveDetailScreen(props) {
         </View>
       </View>
 
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <KeyboardAvoidingView
-        behavior="padding"
         style={styles.container}
         keyboardVerticalOffset={80}
       >
@@ -680,35 +638,56 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <Text
-                    style={{
-                      fontFamily: "OpenSans-bold",
-                      textAlign: "left",
-                      fontWeight: "600",
-                      color: "#666666",
-                      fontSize: 12
-                    }}
-                  >
-                    {stateData.move.id}.{companyName}
-                  </Text>
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14
+                        }}
+                      >
+                        {stateData.move.id}
+                      </Text>
+                    </View>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <FontAwesome5
+                        solid
+                        name="circle"
+                        size={3}
+                        color="#666666"
+                      />
+                    </View>
+                    <View
+                      style={{
+                        justifyContent: "center",
+                        alignItems: "center",
+                        margin: 3
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14,
+                          marginBottom: 3
+                        }}
+                      >
+                        {companyName}
+                      </Text>
+                    </View>
+                  </View>
                 </View>
               ) : null}
 
               {stateData && stateData.who ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWho("")}
                   currentConteShow={showContentWho}
                   icon="user"
                   info={
@@ -751,6 +730,11 @@ function MoveDetailScreen(props) {
                   showExpandWho={showExpandWho}
                   showSaveWho={showSave}
                   submitData={submitWho}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="Who"
                   // expandable={whoExpandable}
                   // changecard={changeExpanstion}
@@ -775,18 +759,7 @@ function MoveDetailScreen(props) {
               {stateData.what && whatRoomsList.length > 0 ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhat("")}
                   currentConteShow={showContentWhat}
                   icon="suitcase"
                   info={
@@ -831,6 +804,11 @@ function MoveDetailScreen(props) {
                   showExpandWhat={showExpandWhat}
                   showSaveWhat={showSave}
                   submitData={submitWhat}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="What"
                   // expandable={whoExpandable}
                   // changecard={changeExpanstion}
@@ -853,18 +831,7 @@ function MoveDetailScreen(props) {
               {stateData.where ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhere("")}
                   currentConteShow={showContentWhere}
                   icon="location-arrow"
                   info={
@@ -911,13 +878,21 @@ function MoveDetailScreen(props) {
                   showExpandWhere={showExpandWhere}
                   showSaveWhere={showSave}
                   submitData={submitWhere}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="Where"
                 >
                   <WhereSection
                     where={stateData.where}
                     permissions={stateData.permissions}
                     loadingDetailsFunction={submitLoadingDetails}
+                    stateData={stateData}
+                    setLoadingfun={setLoadingfun}
                     editShowSave={editShowSave}
+                    setStateDatafun={setStateDatafun}
                   />
                   {stateData.where.location_from.map(where =>
                     renderAlerts(
@@ -937,18 +912,7 @@ function MoveDetailScreen(props) {
               {stateData.when && (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentWhen("")}
                   currentConteShow={showContentWhen}
                   icon="clock"
                   info={
@@ -990,6 +954,11 @@ function MoveDetailScreen(props) {
                   showExpandWhen={showExpandWhen}
                   showSaveWhen={showSave}
                   submitData={submitWhen}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="When"
                 >
                   <WhenSection
@@ -1006,18 +975,7 @@ function MoveDetailScreen(props) {
               {stateData.how && (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentHow("")}
                   currentConteShow={showContentHow}
                   icon="truck"
                   info={
@@ -1066,6 +1024,11 @@ function MoveDetailScreen(props) {
                   showExpandHow={showExpandHow}
                   showSaveHow={showSave}
                   submitData={submitHow}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="How"
                 >
                   <HowSection
@@ -1077,25 +1040,14 @@ function MoveDetailScreen(props) {
                   />
                   {renderAlerts(
                     stateData.how.truck.equipment_alert_id,
-                    stateData.how.equipment_alert_importance
+                    stateData.how.truck.equipment_alert_importance
                   )}
                 </ExpandableCard>
               )}
 
-              {stateData.money && stateData.permissions.can_view_money && (
+              {stateData.money && stateData?.permissions?.can_view_money && (
                 <ExpandableCard
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentMoney("")}
                   currentConteShow={showContentMoney}
                   icon="dollar-sign"
                   info={`Balance Due: $${round(
@@ -1155,21 +1107,11 @@ function MoveDetailScreen(props) {
                   />
                 </ExpandableCard>
               )}
+
               {stateData.move ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={card =>
-                    clearData(
-                      card,
-                      setShowContentHow,
-                      setShowContentReview,
-                      setShowContentMoney,
-                      setShowContentWhat,
-                      setShowContentWhen,
-                      setShowContentWhere,
-                      setShowContentWho
-                    )
-                  }
+                  clearData={() => setShowContentReview("")}
                   currentConteShow={showContentReview}
                   icon="thumbs-up"
                   info=""
@@ -1207,6 +1149,11 @@ function MoveDetailScreen(props) {
                   showExpandReview={showExpandReview}
                   showSaveReview={showSave}
                   submitData={submitReview}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
                   title="Review"
                 >
                   <Review Review={stateData.move} editShowSave={editShowSave} />
@@ -1267,6 +1214,7 @@ function MoveDetailScreen(props) {
               backgroundColor={stateActionColor}
               icon={stateActionIcon}
               handleActionButton={handleActionButton}
+              ActionName={stateActionName}
             />
           )}
 
@@ -1283,64 +1231,45 @@ function MoveDetailScreen(props) {
             <Fab
               active={false}
               direction="up"
-              containerStyle={{}}
-              style={{ backgroundColor: stateActionColor }}
+              containerStyle={{
+                width: "100%",
+                flexDirection: "row",
+                justifyContent: "flex-end"
+              }}
+              style={{ minWidth: 150, backgroundColor: stateActionColor }}
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
-              <FontAwesome name={stateActionIcon || "spinner"} />
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center"
+                }}
+              >
+                <FontAwesome5
+                  color="white"
+                  name={stateActionIcon || "spinner"}
+                  size={15}
+                />
+                <Text
+                  style={{
+                    marginLeft: 10,
+                    color: "white",
+                    fontSize: 15,
+                    fontWeight: "700",
+                    textTransform: "capitalize"
+                  }}
+                >
+                  {stateActionName}
+                </Text>
+              </View>
             </Fab>
           </View>
         ) : null}
       </KeyboardAvoidingView>
-    </Root>
+    </>
   );
 }
-
-MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-  headerTintColor: "#666",
-  headerStyle: {
-    backgroundColor: "white",
-    elevation: 0, // remove shadow on Android
-    shadowOpacity: 0, // remove shadow on iOS,
-    borderWidth: 0
-  },
-  headerLeft: () => (
-    <View>
-      <Button transparent onPress={() => navigation.navigate("Moves")}>
-        <Text style={{ marginLeft: 10 }}>
-          <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
-        </Text>
-        <Text
-          style={{
-            marginLeft: -6,
-            color: "#666666",
-            fontWeight: "600",
-            fontSize: 20,
-            fontFamily: "OpenSans-bold",
-            textTransform: "capitalize"
-          }}
-        >
-          {`${getFormattedClientName(navigation.getParam("clientName"))}`}
-        </Text>
-      </Button>
-    </View>
-  ),
-  headerRight: () => (
-    <View>
-      <Text
-        style={{
-          color: "#888888",
-          fontWeight: "600",
-          marginRight: 10,
-          fontSize: 14,
-          fontFamily: "OpenSans-bold"
-        }}
-      >
-        {moment.utc(navigation.getParam("moveTime")).format("MMM D h:mma")}
-      </Text>
-    </View>
-  )
-});
 
 export default MoveDetailScreen;
