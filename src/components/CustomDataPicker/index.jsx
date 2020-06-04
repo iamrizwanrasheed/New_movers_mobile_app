@@ -8,21 +8,21 @@ import { Modal, View, Text, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import {
-  ContentPMAM,
-  ContentModal,
-  ChildModalNumber,
-  ChildModal,
-  ContentButton,
-  ContentHour,
-  ContentTextNumber,
-  TextNumber,
   ButtonCancel,
-  TextCancel,
   ButtonOk,
-  TextOk,
+  ChildModal,
+  ChildModalNumber,
+  ContentButton,
   ContentButtonsOptions,
-  TextPicker,
-  ContentNumbers
+  ContentHour,
+  ContentModal,
+  ContentNumbers,
+  ContentPMAM,
+  ContentTextNumber,
+  TextCancel,
+  TextNumber,
+  TextOk,
+  TextPicker
 } from "./styles";
 
 function DatePicker({

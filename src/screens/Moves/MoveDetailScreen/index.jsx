@@ -1,134 +1,268 @@
+/* eslint-disable react/jsx-indent */
+/* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
-import { FontAwesome, Ionicons } from "@expo/vector-icons";
+import React, { useEffect, useState, useLayoutEffect } from "react";
 import * as Font from "expo-font";
-import Spinner from "react-native-loading-spinner-overlay";
+import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
+import SegmentedControlTab from "react-native-segmented-control-tab";
+import Spinner from "react-native-loading-spinner-overlay";
 
 import {
-  // ScrollView,
-  KeyboardAvoidingView,
+  ActivityIndicator,
   AsyncStorage,
+  KeyboardAvoidingView,
+  Platform,
   RefreshControl,
   StatusBar
-  // TouchableOpacity
 } from "react-native";
 
 import {
-  Root,
-  Text,
-  View,
-  Fab,
   Container,
   Content,
-  Button,
-  Toast,
-  Icon
+  Fab,
+  Text,
+  // Toast,
+  View
 } from "native-base";
 
-import {
-  showAlert,
-  getFormattedDate,
-  round
-} from "../../../utils/helperFunction";
-import MoneySection from "../../../components/Money/MoneySection/index";
-import WhoSection from "../../../components/Who/WhoSection";
-import WhatSection from "../../../components/What";
-import WhereSection from "../../../components/Where";
-import WhenSection from "../../../components/When";
-import HowSection from "../../../components/How";
+import { FontAwesome5 } from "@expo/vector-icons";
+import { GiftedChat } from "react-native-gifted-chat";
+
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
-import { movedetails } from "../../../api";
+import HowSection from "../../../components/How";
+import MoneySection from "../../../components/Money/MoneySection/index";
+import Review from "../../../components/Review";
+import WhatSection from "../../../components/What";
+import WhenSection from "../../../components/When";
+import WhereSection from "../../../components/Where";
+import WhoSection from "../../../components/Who";
+
+import { showAlert, round } from "../../../utils/helperFunction";
+import {
+  // updateMoveDetails,
+  WhatRooms,
+  movedetails,
+  RoomDetails
+} from "../../../api";
 
 import onChangeTextHandler from "./ChangeTextHandler";
 import onPressOk from "./OnPressOk";
 
-import styles from "./stylesNative";
-
 import RenderBadge from "./Badge";
 import RenderCompleteMoveModal from "./CompleteMoveModal";
+import styles from "./stylesNative";
+
+import {
+  onSend,
+  showCardExpand,
+  submitWho,
+  submitReview,
+  submitWhat,
+  submitWhen,
+  submitHow,
+  submitWhere,
+  submitLoadingDetails,
+  updateRooms
+} from "./submitFunctions";
 
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
+const openSansRegular = require("../../../assets/fonts/OpenSans-Regular.ttf");
+const openSansSemiBold = require("../../../assets/fonts/OpenSans-SemiBold.ttf");
 
 function MoveDetailScreen(props) {
   const {
     move,
-    navigation,
+    // navigation,
+    route,
     getMoveDetails,
     updateCostsSelected,
     isFetching
   } = props;
 
-  const [stateData, setStateData] = useState((move && move.data) || {});
-  const [timeout, set_timeout] = useState(0);
+  const [cardType, setCardType] = useState("");
+  const [companyName, setStateCompanyName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [messages] = useState([
+    {
+      _id: 1,
+      text: "Hello developer",
+      createdAt: new Date(),
+      user: {
+        _id: 2,
+        name: "React Native",
+        avatar: "https://placeimg.com/140/140/any"
+      }
+    }
+  ]);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [showSave, setShowSave] = useState(false);
   // Message to show on app
   const [stateAlert, setStateAlert] = useState("");
-
   // Complete modal values
-  const [stateReceiverSelected, setStateReceiverSelected] = useState(null);
+  const [stateActionColor, setStateActionColor] = useState("");
+  const [stateActionIcon, setStateActionIcon] = useState("");
+  const [stateActionName, setStateActionName] = useState("");
+  const [stateData, setStateData] = useState(move?.data || {});
+  // const [stateIsConfirm, setStateIsConfirm] = useState(false);
+  const [stateIsCompleteMoveModal, setStateIsCompleteMoveModal] = useState(
+    false
+  );
+  // const [stateIsStartmove, setStateIsStartmove] = useState(false);
   const [statePaymentTypeSelected, setStatePaymentTypeSelected] = useState(
     null
   );
   const [statePaymentAmount, setStatePaymentAmount] = useState(0);
-  const [stateIsCompleteMoveModal, setStateIsCompleteMoveModal] = useState(
-    false
-  );
+  const [stateReceiverSelected, setStateReceiverSelected] = useState(null);
 
-  const [stateActionColor, setStateActionColor] = useState("");
-  const [stateActionIcon, setStateActionIcon] = useState("");
-  const [stateActionName, setStateActionName] = useState("");
+  const [showContentHow, setShowContentHow] = useState("");
+  const [showContentMoney, setShowContentMoney] = useState("");
+  const [showContentWhat, setShowContentWhat] = useState("");
+  const [showContentWhen, setShowContentWhen] = useState("");
+  const [showContentWhere, setShowContentWhere] = useState("");
+  const [showContentWho, setShowContentWho] = useState("");
+  const [showContentReview, setShowContentReview] = useState("");
+  const [showExpandHow, setShowExpandHow] = useState(true);
+  const [showExpandMoney, setShowExpandMoney] = useState(true);
+  const [showExpandWhat, setShowExpandWhat] = useState(true);
+  const [showExpandWhen, setShowExpandWhen] = useState(true);
+  const [showExpandWhere, setShowExpandWhere] = useState(true);
+  const [showExpandWho, setShowExpandWho] = useState(true);
+  const [showExpandReview, setShowExpandReview] = useState(true);
+
+  const [timeout, set_timeout] = useState(0);
+
+  const [whatRooms, setWhatRooms] = useState([]);
+  const [whatRoomsList, setWhatRoomsList] = useState([]);
+  // const [whatSectionOnly, setWhatSectionOnly] = useState(false);
+
+  async function company() {
+    const companyNameLocal = await AsyncStorage.getItem("company");
+    setStateCompanyName(companyNameLocal);
+  }
 
   async function loadFont() {
     await Font.loadAsync({
       "roboto-regular": robotoRegular,
-      "roboto-bold": robotoBold
+      "roboto-bold": robotoBold,
+      "OpenSans-regular": openSansRegular,
+      "OpenSans-bold": openSansSemiBold
     });
   }
 
-  useEffect(() => {
-    const moveRecordId = navigation.getParam("id");
-    navigation.setParams({
-      getMoveDetails
-    });
+  async function whatRoomsDeatils() {
+    const token = await AsyncStorage.getItem("access_token");
+    const companyNameLocal = await AsyncStorage.getItem("company");
 
-    loadFont();
+    const moveId = route?.params?.id;
+    const selectedRooms = [];
 
-    getMoveDetails(moveRecordId);
-  }, []);
+    const { data: whatRoomData } = await WhatRooms(
+      token,
+      companyNameLocal,
+      moveId
+    );
+    const { data: roomDetails } = await RoomDetails(token);
 
-  useEffect(() => {
-    if (!move.isFetching && stateData !== move.data) {
-      // console.log(props.move.data); err here
+    if (whatRoomData && roomDetails) {
+      let lengthofRooms = 0;
+      roomDetails.forEach(element => {
+        lengthofRooms += 1;
+        const elementLocal = { ...element };
 
-      const { stage, sub_stage, color } = move.data;
-      const { received } = move.data.move;
+        if (whatRoomData[elementLocal.id]) {
+          elementLocal.alreadySelected = true;
+          elementLocal.count = whatRoomData[elementLocal.id][0].quantity;
+          elementLocal.selectedId = whatRoomData[elementLocal.id][0].id;
+          selectedRooms.push(whatRoomData[elementLocal.id][0]);
+          // whatRooms.push(whatRoomData[element.id]);
+          setWhatRooms(selectedRooms);
+          setWhatRoomsList(roomDetails);
+        } else {
+          elementLocal.alreadySelected = false;
+          elementLocal.count = 0;
+          setWhatRoomsList(roomDetails);
+        }
+
+        if (roomDetails.length === lengthofRooms) {
+          setLoading(false);
+          // SetWhatSectionOnly(false);
+          // showCardexpand('what');
+        }
+      });
+    }
+
+    // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
+
+    //   RoomDetails(token).then(response => {
+
+    //     let lengthofRooms = 0;
+    //     response.data.forEach(element => {
+    //       lengthofRooms += 1;
+    //       const elementLocal = { ...element };
+
+    //       if (responseJson.data[elementLocal.id]) {
+    //         elementLocal.alreadySelected = true;
+    //         elementLocal.count = responseJson.data[elementLocal.id][0].quantity;
+    //         elementLocal.selectedId = responseJson.data[elementLocal.id][0].id;
+    //         selectedRooms.push(responseJson.data[elementLocal.id][0]);
+    //         // whatRooms.push(responseJson.data[element.id]);
+    //         setWhatRooms(selectedRooms);
+    //         setWhatRoomsList(response.data);
+    //       } else {
+    //         elementLocal.alreadySelected = false;
+    //         elementLocal.count = 0;
+    //         setWhatRoomsList(response.data);
+    //       }
+    //       if (response.data.length === lengthofRooms) {
+    //         setLoading(false);
+    //         // SetWhatSectionOnly(false);
+    //         // showCardexpand('what');
+    //       }
+    //     });
+    //   });
+    // });
+  }
+
+  async function moveRecordDetails() {
+    setLoading(true);
+    const moveRecordId = route?.params?.id;
+    const token = await AsyncStorage.getItem("access_token");
+    const companyNameLocal = await AsyncStorage.getItem("company");
+
+    const { data } = await movedetails(token, companyNameLocal, moveRecordId);
+    if (data) {
+      setStateData(data);
+      const { stage, sub_stage } = data; // , color
+      const { received } = data.move;
 
       let message;
       let actionColor;
       let actionName;
       let actionIcon;
       // Set the header bar color param to the current color returned from API
-      navigation.setParams({ color });
+      // navigation.setParams({ color });
       // Conditions checking stage, substage, received, invoice sent and invoice accepted
       if ((stage === "Book" || stage === null) && sub_stage === "Start") {
         // Move is Booked and is Started, extra check stage === null because some exceptions
-        actionColor = "#ea4335";
+        actionColor = "#4285f4";
         actionName = "stop";
         actionIcon = "stop";
       } else if ((stage === "Book" || stage === null) && sub_stage === "Stop") {
-        actionColor = "#b8cc00";
-        actionName = "sendInvoice";
-        actionIcon = "money";
+        actionColor = "#4285f4";
+        actionName = "Send Invoice";
+        actionIcon = "file-invoice-dollar";
+        // <i class="fas fa-file-invoice-dollar"></i>
       } else if (
         (stage === "Book" || stage === null) &&
         !received &&
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and need Confirm
-        actionColor = "#34a853";
+        actionColor = "#4285f4";
         actionName = "confirm";
         actionIcon = "check";
       } else if (
@@ -137,32 +271,59 @@ function MoveDetailScreen(props) {
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and is confirmed
-        actionColor = "#34a853";
+        actionColor = "#4285f4";
         actionName = "start";
         actionIcon = "play";
       } else if (sub_stage === "Invoice") {
-        actionColor = "#1e88e5";
-        actionName = "submit";
-        actionIcon = "share";
+        actionColor = "#4285f4";
+        actionName = "Payment";
+        actionIcon = "cash-register";
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
-      if (move.data.unconfirmed) {
-        message = ` Unconfirmed by ${move.data.unconfirmed}`;
+      if (data.unconfirmed) {
+        message = ` Unconfirmed by ${data.unconfirmed}`;
       }
       // Check for substage Payment and Post and overwrite all message built with the following
       if (sub_stage === "Payment") {
         message = "Unposted";
       }
+
       if (sub_stage === "Post") {
         message = "";
       }
       /* END Total cost and taxes calulation */
-      setStateData(move.data || {});
       setStateAlert(message);
       setStateActionColor(actionColor);
       setStateActionIcon(actionIcon);
       setStateActionName(actionName);
+      // setStateData(move.data || {});
     }
+    setLoading(false);
+  }
+
+  useLayoutEffect(() => {
+    // const moveRecordId = navigation.getParam("id");
+    // navigation.setParams({
+    //   getMoveDetails
+    // });
+
+    loadFont();
+    company();
+    whatRoomsDeatils();
+    moveRecordDetails();
+    // updateMoveDetails(token,company,moveid,data,[]).then((responseJson) => {
+    //   setloading(false);
+    //   // stateData.what=responseJson.data.what;
+    //   // setStateData(stateData)
+    // });
+    // getMoveDetails(moveRecordId);
+    // return () => {
+    //       setStateData({});
+    //       }
+  }, []);
+
+  useEffect(() => {
+    moveRecordDetails();
   }, [move]);
 
   function toggleCompleteModal() {
@@ -179,6 +340,19 @@ function MoveDetailScreen(props) {
       toggleCompleteModal();
     }, 1500);
   }
+
+  // alert Cancel click event
+  // function onPressCancel(action) {
+  //   switch (action) {
+  //     case "confirm":
+  //       setStateIsConfirm(false);
+  //       break;
+  //     case "start":
+  //       setStateIsStartmove(false);
+  //       break;
+  //     default:
+  //   }
+  // }
 
   /**
    * Generic move handleclick,
@@ -250,30 +424,30 @@ function MoveDetailScreen(props) {
         alertContent = "A Travel time will be recorded on the move contract.";
         moveHandleClick(time, "travel", alertTitle, alertContent);
         break;
-      case "sendInvoice":
+      case "Send Invoice":
         alertTitle = "Send Invoice";
         alertContent = "Pay now mail will be sent to customer";
-        moveHandleClick(time, "sendInvoice", alertTitle, alertContent);
+        moveHandleClick(time, "Send Invoice", alertTitle, alertContent);
         break;
-      case "submit":
+      case "Payment":
         // Get move record to check if move is completed or not
-        const moveId = stateData.move.id;
+        const moveId = route?.params?.id;
         try {
           const token = await AsyncStorage.getItem("access_token");
-          const company = await AsyncStorage.getItem("company");
+          const companyNameLocal = await AsyncStorage.getItem("company");
 
-          const response = await movedetails(token, company, moveId);
+          const response = await movedetails(token, companyNameLocal, moveId);
 
           if (response.status === "ok") {
             const { stage } = response.data;
 
             if (stage === "Complete") {
-              Toast.show({
-                text: "Move is already paid",
-                duration: 3000,
-                type: "error"
-              });
-              props.getMoveDetails(moveId);
+              // Toast.show({
+              //   text: "Move is already paid",
+              //   duration: 3000,
+              //   type: "error"
+              // });
+              getMoveDetails(moveId);
             } else {
               toggleCompleteModal();
             }
@@ -291,6 +465,29 @@ function MoveDetailScreen(props) {
     }
   }
 
+  function editShowSave(card, show, item) {
+    setCardType(card);
+    setShowSave(show);
+    if (card === "who") {
+      setStateData({ ...stateData, who: item });
+    }
+    if (card === "when") {
+      setStateData({ ...stateData, when: item });
+    }
+    if (card === "where") {
+      setStateData({ ...stateData, where: item });
+    }
+    if (card === "how") {
+      setStateData({ ...stateData, how: item });
+    }
+    if (card === "what") {
+      setStateData({ ...stateData, what: item });
+    }
+    if (card === "Review") {
+      setStateData({ ...stateData, move: item });
+    }
+  }
+
   function renderAlerts(item, importance) {
     if (item !== "") {
       return RenderBadge(item, importance);
@@ -298,229 +495,715 @@ function MoveDetailScreen(props) {
     return null;
   }
 
+  function handleSingleIndexSelect(index) {
+    // handle tab selection for single Tab Selection SegmentedControlTab
+    setSelectedIndex(index);
+  }
+
   function refreshControl() {
     return (
       <RefreshControl
         refreshing={move.isFetching}
-        onRefresh={() => getMoveDetails(stateData.move.id)}
+        // onRefresh={() => getMoveDetails(stateData.move.id)}
+        onRefresh={() => moveRecordDetails()}
       />
     );
   }
+
+  function setLoadingfun(val) {
+    setLoading(val);
+  }
+
+  function setCardTypefun(val) {
+    setCardType(val);
+  }
+
+  function setShowSavefun(val) {
+    setShowSave(val);
+  }
+
+  function setStateDatafun(data) {
+    setStateData(data);
+  }
+
   const isComplete = !!(stateData && stateData.stage === "Complete");
 
   return (
-    <Root>
-      <StatusBar barStyle="default" />
+    <>
+      <View
+        style={{
+          backgroundColor: "white",
+          height: 45,
+          zIndex: 99999,
+          position: "absolute",
+          width: "100%",
+          overflow: "hidden"
+        }}
+      >
+        <View
+          style={{
+            marginTop: -5,
+            shadowColor: "#666666",
+            shadowOffset: { width: 0, height: 1 },
+            shadowOpacity: 0.8,
+            shadowRadius: 4,
+            elevation: 6,
+            ...Platform.select({
+              ios: {
+                // backgroundColor: 'red',
+              },
+              android: {
+                overflow: "hidden"
+              }
+            }),
+            backgroundColor: "white"
+          }}
+        >
+          <SegmentedControlTab
+            values={["DETAILS", "CHAT"]}
+            selectedIndex={selectedIndex}
+            tabsContainerStyle={{
+              height: 40,
+              backgroundColor: "white",
+              borderBottomColor: "white",
+              borderColor: "white",
+              borderWidth: 0
+            }}
+            tabStyle={{
+              backgroundColor: "white",
+              borderRadius: 0,
+              borderColor: "white",
+              borderWidth: 0
+            }}
+            onTabPress={handleSingleIndexSelect}
+            borderRadius={0}
+            activeTabStyle={{
+              backgroundColor: "white",
+              borderBottomWidth: 2,
+              borderBottomColor: "#4285f4",
+              borderBottomStyle: "ridge"
+            }}
+            activeTabTextStyle={{
+              fontFamily: "OpenSans-bold",
+              color: "#666666",
+              fontWeight: "bold",
+              opacity: 1
+            }}
+            tabTextStyle={{
+              fontFamily: "OpenSans-bold",
+              fontWeight: "bold",
+              fontSize: 12,
+              color: "#aaaaaa",
+              opacity: 1
+            }}
+          />
+        </View>
+      </View>
+
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <KeyboardAvoidingView
-        behavior="padding"
         style={styles.container}
         keyboardVerticalOffset={80}
       >
-        <Container>
-          <Content padder refreshControl={refreshControl()}>
-            {stateAlert ? (
-              <Text style={styles.cardConfirmationText}>
-                <FontAwesome
-                  name="exclamation-triangle"
-                  size={12}
-                  color="#e74c3c"
-                />
-                {stateAlert}
-              </Text>
+        {selectedIndex === 0 ? (
+          <Container style={{ marginTop: 30 }}>
+            {loading === true ? (
+              <ActivityIndicator
+                animating
+                color="#000"
+                size="large"
+                style={{
+                  backgroundColor: "transparent",
+                  position: "absolute",
+                  height: "100%",
+                  width: "100%",
+                  justifyContent: "center",
+                  zIndex: 99999
+                }}
+              />
             ) : null}
 
-            {stateData && stateData.who ? (
-              <ExpandableCard
-                title="Who"
-                icon="user"
-                info={
-                  stateData.who.name !== "" &&
-                  stateData.permissions.can_view_customer_contact
-                    ? stateData.who.name
-                    : ""
-                }
-                move={stateData.move}
-              >
-                <WhoSection
-                  who={stateData.who}
-                  permissions={stateData.permissions}
-                />
-                {renderAlerts(
-                  stateData.who.move_type_alert,
-                  stateData.who.move_type_alert_importance
-                )}
-                {renderAlerts(
-                  stateData.who.move_source_alert,
-                  stateData.who.move_source_alert_importance
-                )}
-              </ExpandableCard>
-            ) : null}
+            <Content padder refreshControl={refreshControl()}>
+              {stateAlert ? (
+                <Text style={styles.cardConfirmationText}>
+                  <FontAwesome5
+                    name="exclamation-triangle"
+                    size={12}
+                    color="#e74c3c"
+                  />
+                  {stateAlert}
+                </Text>
+              ) : null}
 
-            {stateData.what ? (
-              <ExpandableCard
-                title="What"
-                icon="suitcase"
-                info={
-                  (stateData.what.cargo_type !== ""
-                    ? stateData.what.cargo_type
-                    : "") +
-                  (stateData.what.descriptor !== ""
-                    ? ` | ${stateData.what.descriptor}`
-                    : "")
-                }
-                move={stateData.move}
-              >
-                <WhatSection what={stateData.what} />
-                {renderAlerts(
-                  stateData.what.cargo_alert_id,
-                  stateData.what.cargo_alert_importance
-                )}
-              </ExpandableCard>
-            ) : null}
+              {stateData.move ? (
+                <View style={{ padding: 10 }}>
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14
+                        }}
+                      >
+                        {stateData.move.id}
+                      </Text>
+                    </View>
+                    <View style={{ justifyContent: "center", margin: 3 }}>
+                      <FontAwesome5
+                        solid
+                        name="circle"
+                        size={3}
+                        color="#666666"
+                      />
+                    </View>
+                    <View
+                      style={{
+                        justifyContent: "center",
+                        alignItems: "center",
+                        margin: 3
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: "OpenSans-bold",
+                          textAlign: "left",
+                          fontWeight: "600",
+                          color: "#666666",
+                          fontSize: 14,
+                          marginBottom: 3
+                        }}
+                      >
+                        {companyName}
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+              ) : null}
 
-            {stateData.where ? (
-              <ExpandableCard
-                title="Where"
-                icon="location-arrow"
-                info={
-                  (stateData.where.location_from.length > 0 &&
-                  stateData.where.location_from[0].locale !== ""
-                    ? stateData.where.location_from[0].locale
-                    : "") +
-                  (stateData.where.location_to.length > 0 &&
-                  stateData.where.location_to[0].locale !== ""
-                    ? ` | ${stateData.where.location_to[0].locale}`
-                    : "")
-                }
-                move={stateData.move}
-              >
-                <WhereSection
-                  where={stateData.where}
-                  permissions={stateData.permissions}
-                />
-                {stateData.where.location_from.map(where =>
-                  renderAlerts(
-                    where.access_alert_id,
-                    where.access_alert_importance
-                  )
-                )}
-                {stateData.where.location_to.map(where =>
-                  renderAlerts(
-                    where.access_alert_id,
-                    where.access_alert_importance
-                  )
-                )}
-              </ExpandableCard>
-            ) : null}
-
-            {stateData.when && (
-              <ExpandableCard
-                title="When"
-                icon="clock-o"
-                info={
-                  stateData.money.move_cost.minimum_time !== ""
-                    ? `Est: ${stateData.money.move_cost.minimum_time}`
-                    : ""
-                }
-                move={stateData.move}
-              >
-                <WhenSection when={stateData.when} />
-                {renderAlerts(
-                  stateData.when.details.time_alert_id,
-                  stateData.when.details.time_alert_importance
-                )}
-              </ExpandableCard>
-            )}
-
-            {stateData.how && (
-              <ExpandableCard
-                title="How"
-                icon="truck"
-                info={
-                  (stateData &&
-                  stateData.how &&
-                  stateData.how.truck &&
-                  stateData.how.truck.truck &&
-                  stateData.how.truck.truck.description !== ""
-                    ? stateData.how.truck.truck.description
-                    : "") +
-                  (stateData.how.truck.user
-                    ? ` | ${stateData.how.truck.user.name}`
-                    : "")
-                }
-                move={stateData.move}
-              >
-                <HowSection how={stateData.how} />
-                {renderAlerts(
-                  stateData.how.truck.equipment_alert_id,
-                  stateData.how.equipment_alert_importance
-                )}
-              </ExpandableCard>
-            )}
-
-            {stateData.money && stateData.permissions.can_view_money && (
-              <ExpandableCard
-                title="Money"
-                icon="dollar"
-                info={`Balance Due: $${round(
-                  parseFloat(stateData.move.balance_due || 0),
-                  2
-                )}`}
-                move={stateData.move}
-              >
-                <MoneySection
-                  money={stateData.money}
+              {stateData && stateData.who ? (
+                <ExpandableCard
+                  cardType={cardType}
+                  clearData={() => setShowContentWho("")}
+                  currentConteShow={showContentWho}
+                  icon="user"
+                  info={
+                    stateData.who.name !== "" &&
+                    stateData.permissions.can_view_customer_contact
+                      ? stateData.who.name
+                      : ""
+                  }
                   move={stateData.move}
-                  when={stateData.when}
-                  where={stateData.where}
-                  permissions={stateData.permissions}
-                  provinceTaxes={stateData.province_taxes}
-                  payment={stateData.payment}
-                  actionName={stateActionName}
-                  isComplete={isComplete}
-                  handleActionButton={handleActionButton}
-                  onChangeTextHandler={onChangeTextHandler}
-                  actionsProps={props}
+                  saveData={stateData.who}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
+                  showContent="who"
+                  showExpandWho={showExpandWho}
+                  showSaveWho={showSave}
+                  submitData={submitWho}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
                   stateData={stateData}
-                  timeout={timeout}
-                  set_timeout={set_timeout}
-                  updateCostsSelected={updateCostsSelected}
-                />
-              </ExpandableCard>
-            )}
+                  setStateDatafun={setStateDatafun}
+                  title="Who"
+                  // expandable={whoExpandable}
+                  // changecard={changeExpanstion}
+                >
+                  <WhoSection
+                    who={stateData.who}
+                    move={stateData.move}
+                    permissions={stateData.permissions}
+                    editShowSave={editShowSave}
+                  />
+                  {renderAlerts(
+                    stateData.who.move_type_alert,
+                    stateData.who.move_type_alert_importance
+                  )}
+                  {renderAlerts(
+                    stateData.who.move_source_alert,
+                    stateData.who.move_source_alert_importance
+                  )}
+                </ExpandableCard>
+              ) : null}
 
-            {/* Empty space to prevent overlap FAB button with the last card */}
-            <View style={{ height: 100 }} />
-            <Spinner
-              visible={move.updating}
-              textContent="Updating costs..."
-              textStyle={styles.spinnerTextStyle}
+              {stateData.what && whatRoomsList.length > 0 ? (
+                <ExpandableCard
+                  cardType={cardType}
+                  clearData={() => setShowContentWhat("")}
+                  currentConteShow={showContentWhat}
+                  icon="suitcase"
+                  info={
+                    (stateData.what.cargo_type !== ""
+                      ? stateData.what.cargo_type
+                      : "") +
+                    (stateData.what.descriptor !== ""
+                      ? ` | ${stateData.what.descriptor}`
+                      : "")
+                  }
+                  move={stateData.move}
+                  saveData={stateData.what}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
+                  showContent="what"
+                  showExpandWhat={showExpandWhat}
+                  showSaveWhat={showSave}
+                  submitData={submitWhat}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
+                  title="What"
+                  // expandable={whoExpandable}
+                  // changecard={changeExpanstion}
+                >
+                  <WhatSection
+                    what={stateData.what}
+                    whatRoomslist={whatRooms}
+                    allRoomsList={whatRoomsList}
+                    updateRoom={updateRooms}
+                    editShowSave={editShowSave}
+                    // roomsopenCloseexpancard={roomsopenCloseexpancard}
+                  />
+                  {renderAlerts(
+                    stateData.what.cargo_alert_id,
+                    stateData.what.cargo_alert_importance
+                  )}
+                </ExpandableCard>
+              ) : null}
+
+              {stateData.where ? (
+                <ExpandableCard
+                  cardType={cardType}
+                  clearData={() => setShowContentWhere("")}
+                  currentConteShow={showContentWhere}
+                  icon="location-arrow"
+                  info={
+                    (stateData.where.location_from.length > 0 &&
+                    stateData.where.location_from[0].locale !== ""
+                      ? stateData.where.location_from[0].locale
+                      : "") +
+                    (stateData.where.location_to.length > 0 &&
+                    stateData.where.location_to[0].locale !== ""
+                      ? ` | ${stateData.where.location_to[0].locale}`
+                      : "")
+                  }
+                  move={stateData.move}
+                  saveData={stateData.where}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
+                  showContent="where"
+                  showExpandWhere={showExpandWhere}
+                  showSaveWhere={showSave}
+                  submitData={submitWhere}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
+                  title="Where"
+                >
+                  <WhereSection
+                    where={stateData.where}
+                    permissions={stateData.permissions}
+                    loadingDetailsFunction={submitLoadingDetails}
+                    stateData={stateData}
+                    setLoadingfun={setLoadingfun}
+                    editShowSave={editShowSave}
+                    setStateDatafun={setStateDatafun}
+                  />
+                  {stateData.where.location_from.map(where =>
+                    renderAlerts(
+                      where.access_alert_id,
+                      where.access_alert_importance
+                    )
+                  )}
+                  {stateData.where.location_to.map(where =>
+                    renderAlerts(
+                      where.access_alert_id,
+                      where.access_alert_importance
+                    )
+                  )}
+                </ExpandableCard>
+              ) : null}
+
+              {stateData.when && (
+                <ExpandableCard
+                  cardType={cardType}
+                  clearData={() => setShowContentWhen("")}
+                  currentConteShow={showContentWhen}
+                  icon="clock"
+                  info={
+                    stateData.money.move_cost.minimum_time !== ""
+                      ? `Est: ${stateData.money.move_cost.minimum_time}`
+                      : ""
+                  }
+                  move={stateData.move}
+                  saveData={stateData.when}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
+                  showContent="when"
+                  showExpandWhen={showExpandWhen}
+                  showSaveWhen={showSave}
+                  submitData={submitWhen}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
+                  title="When"
+                >
+                  <WhenSection
+                    when={stateData.when}
+                    editShowSave={editShowSave}
+                  />
+                  {renderAlerts(
+                    stateData.when.details.time_alert_id,
+                    stateData.when.details.time_alert_importance
+                  )}
+                </ExpandableCard>
+              )}
+
+              {stateData.how && (
+                <ExpandableCard
+                  cardType={cardType}
+                  clearData={() => setShowContentHow("")}
+                  currentConteShow={showContentHow}
+                  icon="truck"
+                  info={
+                    (stateData &&
+                    stateData.how &&
+                    stateData.how.truck &&
+                    stateData.how.truck.truck &&
+                    stateData.how.truck.truck.description !== ""
+                      ? stateData.how.truck.truck.description
+                      : "") +
+                    (stateData.how.truck.user
+                      ? ` | ${stateData.how.truck.user.name}`
+                      : "")
+                  }
+                  move={stateData.move}
+                  saveData={stateData.how}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
+                  showContent="how"
+                  showExpandHow={showExpandHow}
+                  showSaveHow={showSave}
+                  submitData={submitHow}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
+                  title="How"
+                >
+                  <HowSection
+                    how={stateData.how}
+                    calendar_truck_group_id={
+                      stateData.where.location_from[0].calendar_truck_group_id
+                    }
+                    editShowSave={editShowSave}
+                  />
+                  {renderAlerts(
+                    stateData.how.truck.equipment_alert_id,
+                    stateData.how.truck.equipment_alert_importance
+                  )}
+                </ExpandableCard>
+              )}
+
+              {stateData.money && stateData?.permissions?.can_view_money && (
+                <ExpandableCard
+                  clearData={() => setShowContentMoney("")}
+                  currentConteShow={showContentMoney}
+                  icon="dollar-sign"
+                  info={`Balance Due: $${round(
+                    parseFloat(stateData.move.balance_due || 0),
+                    2
+                  )}`}
+                  move={stateData.move}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
+                  showContent="money"
+                  showExpandMoney={showExpandMoney}
+                  title="Money"
+                >
+                  <MoneySection
+                    money={stateData.money}
+                    move={stateData.move}
+                    when={stateData.when}
+                    where={stateData.where}
+                    permissions={stateData.permissions}
+                    provinceTaxes={stateData.province_taxes}
+                    payment={stateData.payment}
+                    actionName={stateActionName}
+                    isComplete={isComplete}
+                    handleActionButton={handleActionButton}
+                    onChangeTextHandler={onChangeTextHandler}
+                    actionsProps={props}
+                    stateData={stateData}
+                    timeout={timeout}
+                    set_timeout={set_timeout}
+                    updateCostsSelected={updateCostsSelected}
+                  />
+                </ExpandableCard>
+              )}
+
+              {stateData.move ? (
+                <ExpandableCard
+                  cardType={cardType}
+                  clearData={() => setShowContentReview("")}
+                  currentConteShow={showContentReview}
+                  icon="thumbs-up"
+                  info=""
+                  move={stateData.move}
+                  saveData={stateData.move}
+                  showCardExpand={card =>
+                    showCardExpand(
+                      card,
+                      setShowContentHow,
+                      setShowContentWhat,
+                      setShowContentWhen,
+                      setShowContentWhere,
+                      setShowContentWho,
+                      setShowContentMoney,
+                      setShowContentReview,
+                      //
+                      setShowExpandHow,
+                      setShowExpandMoney,
+                      setShowExpandWhat,
+                      setShowExpandWhen,
+                      setShowExpandWhere,
+                      setShowExpandWho,
+                      setShowExpandReview,
+                      //
+                      showExpandHow,
+                      showExpandMoney,
+                      showExpandWhat,
+                      showExpandWhen,
+                      showExpandWhere,
+                      showExpandWho,
+                      showExpandReview
+                    )
+                  }
+                  showContent="review"
+                  showExpandReview={showExpandReview}
+                  showSaveReview={showSave}
+                  submitData={submitReview}
+                  setLoadingfun={setLoadingfun}
+                  setCardTypefun={setCardTypefun}
+                  setShowSavefun={setShowSavefun}
+                  stateData={stateData}
+                  setStateDatafun={setStateDatafun}
+                  title="Review"
+                >
+                  <Review Review={stateData.move} editShowSave={editShowSave} />
+                </ExpandableCard>
+              ) : null}
+
+              {/* Empty space to prevent overlap FAB button with the last card */}
+              <View style={{ height: 100 }} />
+              <Spinner
+                visible={move.updating}
+                textContent="Updating costs..."
+                textStyle={styles.spinnerTextStyle}
+              />
+
+              {!move.isFetching && (
+                <Modal
+                  isVisible={stateIsCompleteMoveModal}
+                  style={styles.modal}
+                  onBackButtonPress={() => toggleCompleteModal()}
+                  propagateSwipe
+                >
+                  <RenderCompleteMoveModal
+                    isFetching={isFetching}
+                    data={stateData}
+                    receiverSelected={stateReceiverSelected}
+                    paymentTypeSelected={statePaymentTypeSelected}
+                    paymentAmount={statePaymentAmount}
+                    setStateReceiverSelected={setStateReceiverSelected}
+                    setStatePaymentTypeSelected={setStatePaymentTypeSelected}
+                    setStatePaymentAmount={setStatePaymentAmount}
+                    // setState={this.setState}
+                    toggleCompleteModal={toggleCompleteModal}
+                    acceptCompleteModal={acceptCompleteModal}
+                  />
+                </Modal>
+              )}
+            </Content>
+          </Container>
+        ) : (
+          <View style={{ flex: 1 }}>
+            <GiftedChat
+              messages={messages}
+              onSend={messagesSend => onSend(messagesSend)}
+              user={{
+                _id: 1
+              }}
             />
-            {!move.isFetching && (
-              <Modal
-                isVisible={stateIsCompleteMoveModal}
-                style={styles.modal}
-                onBackButtonPress={() => toggleCompleteModal()}
-                propagateSwipe
-              >
-                <RenderCompleteMoveModal
-                  isFetching={isFetching}
-                  data={stateData}
-                  receiverSelected={stateReceiverSelected}
-                  paymentTypeSelected={statePaymentTypeSelected}
-                  paymentAmount={statePaymentAmount}
-                  setStateReceiverSelected={setStateReceiverSelected}
-                  setStatePaymentTypeSelected={setStatePaymentTypeSelected}
-                  setStatePaymentAmount={setStatePaymentAmount}
-                  // setState={this.setState}
-                  toggleCompleteModal={toggleCompleteModal}
-                  acceptCompleteModal={acceptCompleteModal}
-                />
-              </Modal>
-            )}
-          </Content>
-        </Container>
+            {Platform.OS === "android" ? <KeyboardSpacer /> : null}
+          </View>
+        )}
 
         {!move.isFetching &&
           stateData.permissions &&
@@ -531,6 +1214,7 @@ function MoveDetailScreen(props) {
               backgroundColor={stateActionColor}
               icon={stateActionIcon}
               handleActionButton={handleActionButton}
+              ActionName={stateActionName}
             />
           )}
 
@@ -547,49 +1231,45 @@ function MoveDetailScreen(props) {
             <Fab
               active={false}
               direction="up"
-              containerStyle={{}}
-              style={{ backgroundColor: stateActionColor }}
+              containerStyle={{
+                width: "100%",
+                flexDirection: "row",
+                justifyContent: "flex-end"
+              }}
+              style={{ minWidth: 150, backgroundColor: stateActionColor }}
               position="bottomRight"
               onPress={() => handleActionButton(stateActionName)}
             >
-              <FontAwesome name={stateActionIcon || "spinner"} />
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center"
+                }}
+              >
+                <FontAwesome5
+                  color="white"
+                  name={stateActionIcon || "spinner"}
+                  size={15}
+                />
+                <Text
+                  style={{
+                    marginLeft: 10,
+                    color: "white",
+                    fontSize: 15,
+                    fontWeight: "700",
+                    textTransform: "capitalize"
+                  }}
+                >
+                  {stateActionName}
+                </Text>
+              </View>
             </Fab>
           </View>
         ) : null}
       </KeyboardAvoidingView>
-    </Root>
+    </>
   );
 }
-
-MoveDetailScreen.navigationOptions = ({ navigation }) => ({
-  title: `${navigation.getParam("clientName")} · ${getFormattedDate(
-    navigation.getParam("moveTime")
-  )} `,
-  headerTintColor: "#fff",
-  headerStyle: {
-    backgroundColor: navigation.getParam("color")
-  },
-  headerLeft: () => (
-    <View>
-      <Button transparent onPress={() => navigation.navigate("Moves")}>
-        <Text style={{ color: "white", fontSize: 20 }}>
-          <Ionicons name="ios-arrow-round-back" size={30} color="#fff" />
-        </Text>
-      </Button>
-    </View>
-  ),
-  headerRight: () => (
-    <View>
-      <Button
-        transparent
-        onPress={() =>
-          navigation.state.params.getMoveDetails(navigation.getParam("id"))
-        }
-      >
-        <Icon name="ios-refresh" style={{ color: "white", fontSize: 20 }} />
-      </Button>
-    </View>
-  )
-});
 
 export default MoveDetailScreen;

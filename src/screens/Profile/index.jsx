@@ -1,7 +1,8 @@
 /* eslint-disable no-nested-ternary */
 import React, { useEffect, useState } from "react";
 // import Expo from "expo";
-import { AsyncStorage } from "react-native";
+
+import { AsyncStorage, StatusBar } from "react-native";
 import { Container, Root, Text, View } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -74,7 +75,9 @@ function Profile({ navigation, user }) {
   function logout() {
     try {
       AsyncStorage.clear().then(() => {
-        navigation.navigate("LoginCompany");
+        navigation.navigate("LoginStack", {
+          screen: "LoginCompany"
+        });
       });
     } catch (err) {
       // console.log(err);
@@ -83,6 +86,13 @@ function Profile({ navigation, user }) {
 
   return (
     <Root>
+      {/* <KeyboardAvoidingView
+        behavior="padding"
+        style={styles.container}
+        keyboardVerticalOffset={80}
+      > */}
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
+
       <Container padder>
         <ModalProfile
           closeModalTypeUser={closeModalTypeUser}

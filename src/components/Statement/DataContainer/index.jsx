@@ -3,18 +3,18 @@ import React from "react";
 import styles from "./stylesNatives";
 
 import {
+  Block,
+  BlockSmall,
+  ContentBlocks,
+  ContentShareTypeAndDate,
+  DataBottomView,
   DataContainer,
   DataSubContainer,
   DataTopView,
-  ContentShareTypeAndDate,
-  TextShareType,
-  TextDate,
-  ContentBlocks,
-  BlockSmall,
-  Block,
   GreyText,
-  DataBottomView,
-  NoteText
+  NoteText,
+  TextDate,
+  TextShareType
 } from "./styles";
 
 export default function DataContainerComponent({ item }) {

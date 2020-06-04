@@ -1,18 +1,17 @@
 /* eslint-disable radix */
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
+import { Calendar } from "react-native-calendars";
 import { StatusBar } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
-import { View } from "native-base"; // Body, Text, Button, Icon
-import { withNavigationFocus } from "react-navigation";
-import { Calendar } from "react-native-calendars";
+import { View } from "native-base";
+// import { withNavigationFocus } from "react-navigation";
 
 import { movesAction } from "../../../actions/Moves/movesAction";
 import { OpenMonthView } from "../../../actions/Schedule/scheduleActions";
 
 import WeekView from "../../../components/Schedule/WeekView";
 
-// const app = require("../../../app.json");
 import styles from "./stylesNatives";
 
 function ScheduleScreen({
@@ -100,7 +99,7 @@ function ScheduleScreen({
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
       {openMonthView && (
         <Calendar
           current={initial_date}
@@ -143,4 +142,5 @@ ScheduleScreen.navigationOptions = () => ({
   headerShown: false
 });
 
-export default withNavigationFocus(ScheduleScreen);
+export default ScheduleScreen;
+// export default withNavigationFocus(ScheduleScreen);

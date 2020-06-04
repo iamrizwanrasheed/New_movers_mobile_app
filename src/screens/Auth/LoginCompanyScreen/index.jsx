@@ -1,14 +1,14 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import {
-  Image,
   AsyncStorage,
+  Image,
   KeyboardAvoidingView,
   StatusBar
 } from "react-native";
 import { useSelector } from "react-redux";
 
-import { Content, Form, Item, Input, Button, Text } from "native-base";
+import { Button, Content, Form, Item, Input, Text } from "native-base";
 import styles from "./stylesNative";
 
 const LogoIcon = require("../../../images/logo.png");
@@ -47,7 +47,7 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
 
   return (
     <KeyboardAvoidingView style={styles.container}>
-      <StatusBar barStyle="default" />
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
       <Content contentContainerStyle={styles.container}>
         <Image style={styles.image} source={LogoIcon} />
         <Form style={styles.form}>
@@ -78,7 +78,7 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
   );
 }
 
-LoginCompanyScreen.navigationOptions = () => ({
+LoginCompanyScreen.screenOptions = () => ({
   headerShown: false
 });
 

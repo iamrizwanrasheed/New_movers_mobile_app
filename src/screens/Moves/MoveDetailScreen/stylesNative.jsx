@@ -44,8 +44,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    padding: 0,
-    marginTop: -8
+    padding: 0
+    // marginTop: -8
   },
   modal: {
     backgroundColor: "white",
@@ -88,7 +88,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: 24
   },
-  badgeText: { fontSize: 10 },
+  badgeText: {  fontSize: 12,
+    fontWeight: "600",
+    textTransform: "uppercase",
+  color:'white'},
   label: {
     fontSize: 14,
     fontWeight: "100",
@@ -310,6 +313,14 @@ const styles = StyleSheet.create({
     height: 14,
     borderRadius: 7,
     backgroundColor: "#4285f4"
+  },
+  tabStyle: {
+    // // borderColor: '#D52C43',
+    // height:50,
+    // backgroundColor:navigation.getParam("color")
+  },
+  activeTabStyle: {
+    borderColor: "#D52C43"
   }
 });
 

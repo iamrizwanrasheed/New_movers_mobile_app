@@ -13,8 +13,9 @@ import {
   // Animated
 } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { useSelector, useDispatch } from "react-redux";
 import { Root } from "native-base";
+import { useSelector, useDispatch } from "react-redux";
+
 import { setLocale } from "../../../utils/schedule/utils";
 import { showAvailabilityMoverTime } from "../../../actions/Schedule/scheduleActions";
 

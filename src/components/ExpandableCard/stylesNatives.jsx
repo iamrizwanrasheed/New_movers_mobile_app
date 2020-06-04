@@ -53,14 +53,19 @@ const styles = StyleSheet.create({
     top: -8,
     justifyContent: "flex-end",
     alignSelf: "flex-end",
-    zIndex: 1
+    zIndex: 1,
+    fontSize: 12,
+    textTransform: "uppercase",
+    fontWeight: "600",
+    fontFamily: "OpenSans-bold"
   },
   title: {
     flex: 1,
-    marginLeft: 8,
-    color: "#444",
-    fontWeight: "bold",
-    fontSize: 16
+    paddingLeft: 10,
+    color: "#666666",
+    fontWeight: "600",
+    fontSize: 20,
+    fontFamily: "OpenSans-bold"
   },
   button: {},
   buttonImage: {
@@ -74,7 +79,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#eee",
     borderColor: "#ccc",
     borderTopWidth: 1
-  }
+  },
+  textBold: { fontWeight: "bold" }
 });
 
 export default styles;

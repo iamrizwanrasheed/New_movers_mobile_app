@@ -56,7 +56,6 @@ function MoneySection(props) {
   const [stairChargeSelected, set_stairChargeSelected] = useState(false);
 
   useEffect(() => {
-    // console.log(props.move);
     set_addChargeModalVisible(false);
     set_packingSelected(props.move.packing_selected || false);
     set_otherCostSelected(props.move.other_cost_selected || false);
@@ -216,7 +215,7 @@ function MoneySection(props) {
   return (
     <View style={styles.moneySectionView}>
       {/* Move cost section */}
-      {money && move && money.move_cost ? (
+      {move && money?.move_cost ? (
         <MoveCost
           money={money}
           when={when}
@@ -235,7 +234,7 @@ function MoneySection(props) {
       ) : null}
 
       {/** 3% Discount */}
-      {move && money && move.three_p_cash_discount_selected ? (
+      {money && move?.three_p_cash_discount_selected ? (
         <PercentDiscount
           title="3% Cash Discount"
           amount={money.discount.amountthree_p_cash_discount}
@@ -246,7 +245,7 @@ function MoneySection(props) {
       ) : null}
 
       {/** 5% Discount */}
-      {move && money && move.five_p_seniors_discount_selected ? (
+      {money && move?.five_p_seniors_discount_selected ? (
         <PercentDiscount
           title="5% Seniors Discount"
           amount={money.discount.amountfive_p_seniors_discount}
@@ -257,7 +256,7 @@ function MoneySection(props) {
       ) : null}
 
       {/** 10% Discount */}
-      {move && money && move.ten_p_mid_month_discount_selected ? (
+      {money && move?.ten_p_mid_month_discount_selected ? (
         <PercentDiscount
           title="10% Mid Month 3-25 Discount"
           amount={money.discount.amountten_p_mid_month_discount}
@@ -268,7 +267,7 @@ function MoneySection(props) {
       ) : null}
 
       {/* Discount 1 section */}
-      {move && money && move.discount_selected ? (
+      {money && move?.discount_selected ? (
         <Discount1
           amount={money.discount.amount}
           isComplete={isComplete}
@@ -285,8 +284,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Discount 2 section */}
-      {move && money && move.discount2_selected ? (
+      {money && move?.discount2_selected ? (
         <Discount2
           amount={money.discount.amount2}
           isComplete={isComplete}
@@ -303,8 +303,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Discount 3 section */}
-      {move && money && move.discount3_selected ? (
+      {money && move?.discount3_selected ? (
         <Discount3
           amount={money.discount.amount3}
           isComplete={isComplete}
@@ -321,8 +322,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Settlement section */}
-      {move && money && move.settlement_selected ? (
+      {money && move?.settlement_selected ? (
         <Settlement
           money={money}
           isComplete={isComplete}
@@ -334,8 +336,9 @@ function MoneySection(props) {
           state_set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Packing section */}
-      {move && money && move.packing_selected ? (
+      {money && move?.packing_selected ? (
         <Packing
           money={money}
           permissions={permissions}
@@ -349,7 +352,7 @@ function MoneySection(props) {
         />
       ) : null}
       {/* Other cost section */}
-      {money && move && move.other_cost_selected ? (
+      {money && move?.other_cost_selected ? (
         <OtherCost
           money={money}
           permissions={permissions}
@@ -362,8 +365,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Surcharge section */}
-      {move && money && move.surchage_selected ? (
+      {money && move?.surchage_selected ? (
         <Surcharge
           money={money}
           permissions={permissions}
@@ -376,8 +380,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Fuel section */}
-      {move && money && move.fuel_cost_selected ? (
+      {money && move?.fuel_cost_selected ? (
         <Fuel
           money={money}
           permissions={permissions}
@@ -391,8 +396,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Insurance section */}
-      {move && money && move.insurance_selected ? (
+      {money && move?.insurance_selected ? (
         <Insurance
           money={money}
           permissions={permissions}
@@ -406,8 +412,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Ferries section */}
-      {move && money && move.ferries_selected ? (
+      {money && move?.ferries_selected ? (
         <Ferries
           money={money}
           permissions={permissions}
@@ -419,8 +426,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Tip section */}
-      {move && money && move.tip_selected ? (
+      {money && move?.tip_selected ? (
         <Tip
           money={money}
           permissions={permissions}
@@ -432,7 +440,8 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
-      {move && move.stair_charge_selected ? (
+
+      {move?.stair_charge_selected ? (
         <StairCharge
           money={money}
           permissions={permissions}
@@ -447,8 +456,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       ) : null}
+
       {/* Taxes section */}
-      {move && move.taxes_selected ? (
+      {move?.taxes_selected ? (
         <Taxes
           move={move}
           permissions={permissions}
@@ -476,8 +486,9 @@ function MoneySection(props) {
           set_timeout={set_timeout}
         />
       )}
+
       {/* Payment section */}
-      {move && money && money.payment && money.payment !== 0 ? (
+      {money && money?.payment && money.payment !== 0 ? (
         <Payment money={money} payment={payment} />
       ) : null}
       {!isComplete && permissions.can_edit_my_moves && (

@@ -1,28 +1,20 @@
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
-  cardHeaderText: {
-    color: "white",
-    fontFamily: "roboto-bold"
+  cardTextTime: {
+    color: "#444444",
+    fontFamily: "OpenSans-bold",
+    fontSize: 14,
+    textAlign: "left",
+    paddingLeft: 10,
+    fontWeight: "400"
   },
-  cardList: {
-    backgroundColor: "transparent",
-    borderWidth: 0,
-    marginTop: 0,
-    marginBottom: 0,
-    marginLeft: 0,
-    marginRight: 0,
-    borderColor: "transparent",
-    shadowColor: null,
-    shadowOffset: null,
-    shadowOpacity: null,
-    shadowRadius: null,
-    elevation: null
-  },
-  cartListContent: {
-    paddingTop: 5,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8
+  cardTextName: {
+    color: "#444444",
+    fontFamily: "OpenSans-bold",
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "left"
   },
   cardFooterText: {
     fontSize: 14,
@@ -30,11 +22,11 @@ const styles = StyleSheet.create({
     marginTop: 7
   },
   cardConfirmationText: {
-    fontFamily: "roboto-bold",
+    fontFamily: "OpenSans-bold",
     fontSize: 14,
-    color: "#7a7a7a",
+    color: "#444",
     fontWeight: "bold",
-    marginBottom: 7
+    height: 24
   },
   cardBasicInfo: {
     color: "black",

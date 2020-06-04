@@ -30,15 +30,21 @@ export function formatAMPM(date) {
  */
 export const convertHourAndDateForEvents = data => {
   const { start_time, end_time } = data;
-  const start_time_local = new Date(start_time);
-  const end_time_local = new Date(end_time);
+  const startTimeLocal = new Date(start_time);
+  const endTimeLocal = new Date(end_time);
 
-  const hour_start_time = start_time_local.getHours() + 4;
-  const hour_end_time = end_time_local.getHours() + 4;
+  const d = new Date();
+  const gmtHours = d.getTimezoneOffset() / 60;
 
-  const occupation_date = new Date(start_time);
+  // const hourStartTime = startTimeLocal.getUTCHours();
+  // const hourEndTime = endTimeLocal.getUTCHours();
 
-  return [occupation_date, hour_start_time, hour_end_time];
+  const hourStartTime = startTimeLocal.getHours() + gmtHours;
+  const hourEndTime = endTimeLocal.getHours() + gmtHours;
+
+  const occupation_date = startTimeLocal;
+
+  return [occupation_date, hourStartTime, hourEndTime];
 };
 
 /**
@@ -156,7 +162,6 @@ export function addTimes(t0, t1) {
   return `${z(newHour)}:${z(newMinutes)}`;
 
   // old
-  // console.log("object", timeFromMins(timeToMins(t0) + timeToMins(t1)));
   // return timeFromMins(timeToMins(t0) + timeToMins(t1));
 }
 
@@ -283,6 +288,11 @@ export const getCommaSeparatedValues = (
 export const getFormattedDate = date =>
   `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}`;
 
+export const getFormattedDateMoves = date =>
+  ` ${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}${
+    getHour(date) >= 12 ? "pm" : "am"
+  }`;
+
 /**
  * Helper function to convert number of month to string
  * @param {number} monthNumber
@@ -390,3 +400,16 @@ const getHour = date => date.split("T")[1].split(":")[0];
  * @param {date} date
  */
 const getMinute = date => date.split("T")[1].split(":")[1];
+
+export const getFormattedClientName = name => {
+  const nameparts = name.split(" ");
+  let initials;
+  if (nameparts[0]) {
+    [initials] = nameparts;
+  }
+  if (nameparts[1]) {
+    initials = `${initials} ${nameparts[1].substring(0, 1).toUpperCase()}`;
+  }
+  // let initials = nameparts[0]+' '+;
+  return initials;
+};

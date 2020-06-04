@@ -20,12 +20,12 @@ import { getStatement } from "../../api";
 import styles from "./stylesNatives";
 import {
   ButtonData,
-  TextBtnDate,
-  ContentModal,
-  ChildModal,
-  ForCloseModal,
-  ContentButtonsOptions,
   ButtonOk,
+  ChildModal,
+  ContentButtonsOptions,
+  ContentModal,
+  ForCloseModal,
+  TextBtnDate,
   TextOk
 } from "./styles";
 import DataContainerComponent from "./DataContainer";

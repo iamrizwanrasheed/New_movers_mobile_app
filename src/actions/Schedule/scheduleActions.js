@@ -43,11 +43,9 @@ export const scheduleAvailableAction = () => async dispatch => {
           allDates: data
         })
       );
-      dispatch(loadingAvailable(false));
     }
+    dispatch(loadingAvailable(false));
   } catch (err) {
     dispatch(loadingAvailable(false));
-
-    // console.log(err);
   }
 };

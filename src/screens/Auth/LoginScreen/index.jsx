@@ -1,10 +1,11 @@
 /* eslint-disable no-underscore-dangle */
 import React, { useRef, useState, useEffect } from "react";
 import {
-  Image,
   ActivityIndicator,
   AsyncStorage,
-  KeyboardAvoidingView
+  Image,
+  KeyboardAvoidingView,
+  StatusBar
 } from "react-native";
 import { Content, Form, Item, Input, Button, Text } from "native-base";
 
@@ -63,6 +64,7 @@ function LoginScreen({
 
   return (
     <KeyboardAvoidingView style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
       <Content contentContainerStyle={styles.container}>
         <Image style={styles.image} source={LogoImage} />
         <Form style={styles.form}>

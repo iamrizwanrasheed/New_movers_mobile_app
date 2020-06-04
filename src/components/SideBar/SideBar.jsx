@@ -33,7 +33,7 @@ export default function SideBar({ navigation }) {
     // const { navigation } = this.props;
     try {
       AsyncStorage.clear();
-      navigation.navigate("LoginCompany");
+      navigation.navigate("LoginStack", { screen: "LoginCompany" });
     } catch (err) {
       // console.log(err);
     }

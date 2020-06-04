@@ -12,6 +12,8 @@ import {
 // import { API_TEST1_URL, API_TEST1_KEY } from "../constants/ApiTest1";
 // import { API_TEST2_URL, API_TEST2_KEY } from "../constants/ApiTest2";
 
+import cities from "./city_locations.json";
+
 const getHeaders = (token, API_KEY) => ({
   Accept: "application/json",
   "Content-Type": "application/json",
@@ -587,4 +589,31 @@ export const setSendInvoiceStageAPI = async (
   }
 
   return Promise.reject(new Error("Invalid company"));
+};
+
+export const getCitySuggestion = city =>
+  cities.filter(
+    cityLocal =>
+      cityLocal.extra_data.city.toLowerCase().search(city.toLowerCase()) >= 0
+  );
+
+export const subsource = async (val, token, company_key) => {
+  return fetch(`${API_OOMOVERS_URL}get_subsource_by_source?source=${val}`, {
+    method: "GET",
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  }).then(response => response.json());
+};
+
+export const WhatRooms = async (token, company_key, id) => {
+  return fetch(`${API_OOMOVERS_URL}${id}/get_move_record_rooms`, {
+    method: "GET",
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  }).then(response => response.json());
+};
+
+export const RoomDetails = async token => {
+  return fetch(`${API_OOMOVERS_URL}get_all_rooms`, {
+    method: "GET",
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  }).then(response => response.json());
 };
