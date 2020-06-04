@@ -2,12 +2,10 @@
 /* eslint-disable react/destructuring-assignment */
 import React, { useEffect, useState } from "react";
 import * as Font from "expo-font";
+
 import { Container, Content, View } from "native-base";
-import { useDispatch } from "react-redux";
 import { RefreshControl, StatusBar } from "react-native";
 // import { withNavigationFocus } from "@react-navigation";
-
-import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActions";
 
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
@@ -19,7 +17,7 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   async function loadFont() {
     await Font.loadAsync({
@@ -34,7 +32,7 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
     loadFont();
     // Fetch moves from action, dispatching Actions
     fetchMyMoves(navigate);
-    dispatch(scheduleAvailableAction());
+    // dispatch(scheduleAvailableAction());
   }, []);
 
   useEffect(() => {

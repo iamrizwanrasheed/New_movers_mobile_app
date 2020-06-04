@@ -323,7 +323,7 @@ export const getStatement = async (
 ) => {
   if (company === "oomovers") {
     return fetch(
-      `${API_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,
+      `${API_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&userId=${userId}`,
       {
         method: "GET",
         headers: getHeaders(token, API_OOMOVERS_KEY)
@@ -339,7 +339,7 @@ export const getStatement = async (
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(
-        `${customUrl}fill_table_statements_report.json/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,
+        `${customUrl}fill_table_statements_report.json/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&userId=${userId}`,
         {
           method: "GET",
           headers: getHeaders(token, other_company_key)

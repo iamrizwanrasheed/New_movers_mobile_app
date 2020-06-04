@@ -34,7 +34,9 @@ import {
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
-import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
+// import StatementHeaderTitle from "./HeaderNavigations/Statement";
+import StatementHeader from "./HeaderNavigations/Statement/newHeader";
+// import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
 const Stack = createStackNavigator();
 const Tab = createMaterialTopTabNavigator();
@@ -195,10 +197,12 @@ function AppNavigator() {
           if (route?.name === "MoveDetail") {
             return <HeaderLeftMoveDetails navigation={navigation} />;
           }
+
+          return;
         },
         headerTitle: () => {
           if (route?.state?.index === 0) {
-            return <StatementHeaderTitle navigation={navigation} />;
+            return <StatementHeader navigation={navigation} />;
           }
 
           if (route?.state?.index === 1) {
