@@ -31,8 +31,10 @@ import {
   HeaderLeftMoveDetails
 } from "./HeaderNavigations/MoveDetails";
 
-import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
+
+// import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
+import ProfileNewHeader from "./HeaderNavigations/Profile/newHeader";
 
 import ScheduleHeader from "./HeaderNavigations/Schedule/newHeader";
 // import ScheduleHeader from "./HeaderNavigations/Schedule";
@@ -218,7 +220,7 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 3) {
-            return <ProfileHeaderTitle navigation={navigation} />;
+            return <ProfileNewHeader navigation={navigation} />;
           }
 
           if (route?.name === "MoveDetail") {
