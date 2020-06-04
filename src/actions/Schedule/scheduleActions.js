@@ -1,15 +1,46 @@
-import { getAvailableTime } from "../../api";
+import { getAvailableTime, getSchedule } from "../../api";
 
 import {
-  OPENMONTHVIEW,
-  SHOW_AVAILABILITY_MOVER_TIME,
   AVAILABILITY_MOVER_TIME,
+  CHANGE_PROFILES_MOVES,
+  CHANGE_PROFILES_STAFF,
+  CHANGE_PROFILES_TRUCK,
   DELETE_AVAILABILITY_MOVER_TIME,
-  LOADING_AVAILABLE
+  LOADING_AVAILABLE,
+  OPEN_MONTH_VIEW,
+  OPEN_TRUCKS,
+  SCHEDULE_TRUCK_SELECT,
+  SHOW_AVAILABILITY_MOVER_TIME
 } from "../../constants/schedule";
 
-export const OpenMonthView = openMonthView => ({
-  type: OPENMONTHVIEW,
+// actions
+export const changeProfileMoves = profilesMoves => ({
+  type: CHANGE_PROFILES_MOVES,
+  profilesMoves
+});
+
+export const changeProfileStaff = profilesStaff => ({
+  type: CHANGE_PROFILES_STAFF,
+  profilesStaff
+});
+
+export const changeProfileTrucks = profilesTruck => ({
+  type: CHANGE_PROFILES_TRUCK,
+  profilesTruck
+});
+
+export const openTrucks = truckModalStatus => ({
+  type: OPEN_TRUCKS,
+  truckModalStatus
+});
+
+export const changeProfileTruckSchedule = profileInTruck => ({
+  type: SCHEDULE_TRUCK_SELECT,
+  profileInTruck
+});
+
+export const openMonthViewAction = openMonthView => ({
+  type: OPEN_MONTH_VIEW,
   openMonthView
 });
 
@@ -33,7 +64,10 @@ export const deleteAvailabilityMoverTime = indexOccupation => ({
   indexOccupation
 });
 
+// thunks
+
 export const scheduleAvailableAction = () => async dispatch => {
+  dispatch(openTrucks(true));
   try {
     dispatch(loadingAvailable(true));
     const { data } = await getAvailableTime();
@@ -47,5 +81,19 @@ export const scheduleAvailableAction = () => async dispatch => {
     dispatch(loadingAvailable(false));
   } catch (err) {
     dispatch(loadingAvailable(false));
+  }
+};
+
+export const scheduleProfilesGet = () => async dispatch => {
+  try {
+    const { status, data } = await getSchedule();
+
+    if (status === "ok") {
+      dispatch(changeProfileMoves(data));
+      dispatch(changeProfileStaff(data));
+      dispatch(changeProfileTrucks(data));
+    }
+  } catch (err) {
+    // console.log(err);
   }
 };

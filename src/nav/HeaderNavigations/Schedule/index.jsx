@@ -8,13 +8,13 @@ import { Dimensions } from "react-native";
 import { View, Text, Button, Icon } from "native-base";
 
 import {
-  OpenMonthView,
+  openMonthViewAction,
   showAvailabilityMoverTime
 } from "../../../actions/Schedule/scheduleActions";
 
 import IconToggle from "./ButtonAvailable";
 
-function ScheduleHeaderTitle({ navigation }) {
+function ScheduleHeader({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
   const { openMonthView, showMoverTimeAvailable } = useSelector(
@@ -77,39 +77,11 @@ function ScheduleHeaderTitle({ navigation }) {
           name="md-calendar"
           size={18}
           color="gray"
-          onPress={() => dispatch(OpenMonthView(!openMonthView))}
+          onPress={() => dispatch(openMonthViewAction(!openMonthView))}
         />
       </View>
     </View>
   );
 }
 
-/** probably these lines are removed, need to test in ios to confirm  */
-
-function ScheduleHeaderLeft({ navigation }) {
-  return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Button transparent onPress={() => navigation.openDrawer()}>
-        <Icon name="md-menu" size={26} style={{ color: "gray" }} />
-      </Button>
-    </View>
-  );
-}
-
-function ScheduleHeaderRight() {
-  const { openMonthView } = useSelector(state => state.openMonthView);
-  const dispatch = useDispatch();
-  return (
-    <View>
-      <Button
-        transparent
-        onPress={() => dispatch(OpenMonthView(!openMonthView))}
-        // onPress={() => navigation.state.params.openMonthView()}
-      >
-        <Icon name="md-calendar" style={{ color: "gray", fontSize: 25 }} />
-      </Button>
-    </View>
-  );
-}
-
-export { ScheduleHeaderTitle, ScheduleHeaderLeft, ScheduleHeaderRight };
+export default ScheduleHeader;

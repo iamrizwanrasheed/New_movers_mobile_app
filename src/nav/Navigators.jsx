@@ -33,9 +33,13 @@ import {
 
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
 import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
-import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
-// import StatementHeaderTitle from "./HeaderNavigations/Statement";
+
+import ScheduleHeader from "./HeaderNavigations/Schedule/newHeader";
+// import ScheduleHeader from "./HeaderNavigations/Schedule";
+// import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
+
 import StatementHeader from "./HeaderNavigations/Statement/newHeader";
+// import StatementHeaderTitle from "./HeaderNavigations/Statement";
 // import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
 const Stack = createStackNavigator();
@@ -210,7 +214,7 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 2) {
-            return <ScheduleHeaderTitle navigation={navigation} />;
+            return <ScheduleHeader navigation={navigation} />;
           }
 
           if (route?.state?.index === 3) {
