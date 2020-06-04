@@ -216,7 +216,7 @@ export default function WhenSection({ editShowSave, when }) {
         <Form style={styles.form}>
           {/* <ContentWhoValues > */}
           <View style={{ flexDirection: "row", marginBottom: 5 }}>
-            <View style={{ flex: 1.2 }}>
+            <View style={{ flex: 1.2, marginRight: 4 }}>
               <Label
                 numberOfLines={1}
                 style={{
@@ -263,7 +263,7 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
+            <View style={{ flex: 1, marginLeft: 4 ,marginRight: 4}}>
               <Label
                 numberOfLines={1}
                 style={{
@@ -311,7 +311,7 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
+            <View style={{ flex: 1, marginLeft: 4 }}>
               <Label
                 numberOfLines={1}
                 style={{
@@ -545,7 +545,7 @@ export default function WhenSection({ editShowSave, when }) {
           </View>
 
           <View style={{ flexDirection: "row", marginBottom: 10 }}>
-            <View style={{ flex: 1 }}>
+            <View style={{ flex: 1,marginRight:4 }}>
               <Label
                 numberOfLines={1}
                 style={{
@@ -595,7 +595,7 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
+            <View style={{ flex: 1, marginLeft: 4,marginRight:4 }}>
               <Label
                 numberOfLines={1}
                 style={{
@@ -645,7 +645,7 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
+            <View style={{ flex: 1, marginLeft: 4 }}>
               <Label
                 numberOfLines={1}
                 style={{
@@ -721,7 +721,7 @@ export default function WhenSection({ editShowSave, when }) {
             </Text>
           </View>
           <View style={{ flexDirection: "row", marginBottom: 10 }}>
-            <View style={{ flex: 1 }}>
+            <View style={{ flex: 1,marginRight:4 }}>
               <Label
                 numberOfLines={1}
                 style={{
@@ -770,7 +770,7 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
+            <View style={{ flex: 1, marginLeft: 4,marginRight:4 }}>
               <Label
                 numberOfLines={1}
                 style={{
@@ -819,7 +819,7 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
+            <View style={{ flex: 1, marginLeft: 4 }}>
               <Label
                 numberOfLines={1}
                 style={{

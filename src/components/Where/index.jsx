@@ -337,7 +337,7 @@ export default function WhereSection({
                   borderColor="#cccccc"
                   borderRadius={4}
                   containerStyle={{
-                    marginTop: 13,
+                    marginTop: 20,
                     borderColor: "#ccc",
                     borderWidth: 1
                   }}
@@ -494,7 +494,7 @@ export default function WhereSection({
                   borderColor="#cccccc"
                   borderRadius={4}
                   containerStyle={{
-                    marginTop: 13,
+                    marginTop: 20,
                     borderColor: "#ccc",
                     borderWidth: 1
                   }}

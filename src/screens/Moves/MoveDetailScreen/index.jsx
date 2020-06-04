@@ -756,7 +756,7 @@ function MoveDetailScreen(props) {
                 </ExpandableCard>
               ) : null}
 
-              {stateData.what && whatRoomsList.length > 0 ? (
+              {stateData && stateData.what ? (
                 <ExpandableCard
                   cardType={cardType}
                   clearData={() => setShowContentWhat("")}
