@@ -79,7 +79,6 @@ export const loginAction = (
 
       dispatch(getDataSuccess("LOGIN"));
       dispatch(userSuccess("USER", user));
-      console.log("USER", user);
 
       await AsyncStorage.setItem("access_token", response.token);
       await AsyncStorage.setItem("company", company);

@@ -1,6 +1,5 @@
 /* eslint-disable no-nested-ternary */
 import React, { useEffect, useState } from "react";
-// import Expo from "expo";
 
 import { AsyncStorage, StatusBar } from "react-native";
 import { Container, Root, Text, View } from "native-base";
@@ -86,11 +85,6 @@ function Profile({ navigation, user }) {
 
   return (
     <Root>
-      {/* <KeyboardAvoidingView
-        behavior="padding"
-        style={styles.container}
-        keyboardVerticalOffset={80}
-      > */}
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <Container padder>

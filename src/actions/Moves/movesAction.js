@@ -44,6 +44,7 @@ export const movesAction = navigate => async dispatch => {
       const firstTodayIndex = response.move_records.findIndex(
         getFirstTodayIndex
       );
+
       dispatch(getDataSuccess("MOVES", response.move_records, firstTodayIndex));
     } else {
       dispatch(getDataError("MOVES", response.error));

@@ -4,8 +4,10 @@ import React, { useEffect, useState } from "react";
 import * as Font from "expo-font";
 
 import { Container, Content, View } from "native-base";
-import { RefreshControl, StatusBar } from "react-native";
-// import { withNavigationFocus } from "@react-navigation";
+import { FlatList, RefreshControl, StatusBar } from "react-native";
+import { useDispatch } from "react-redux";
+
+import { getDataSuccess } from "../../../actions/Moves/movesAction";
 
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
@@ -15,9 +17,10 @@ const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
 function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
   const [fontLoaded, setFontLoaded] = useState(false);
+  const [itemPosition, setItemPosition] = useState(20);
   const { navigate } = navigation;
 
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
   async function loadFont() {
     await Font.loadAsync({
@@ -65,6 +68,25 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
     );
   }
 
+  function fetchAllBeers() {
+    // const { page } = this.state;
+    // const URL = `/beers?page=${page}&per_page=10`;
+    if (route?.name === "Past Moves") {
+      dispatch(
+        getDataSuccess("PAST_MOVES", [...moves.data, ...moves.data], -1)
+      );
+    } else {
+      dispatch(getDataSuccess("MOVES", [...moves.data, ...moves.data], -1));
+    }
+    setFontLoaded(false);
+  }
+
+  function handleLoadMore() {
+    setFontLoaded(true);
+    setItemPosition(itemPosition + 10);
+    fetchAllBeers();
+  }
+
   return (
     <Container style={{ backgroundColor: "#fff" }}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
@@ -78,30 +100,70 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
         !moves.isFetching &&
         moves.data.length > 0 &&
         fontLoaded &&
-        route?.name === "Past Moves"
-          ? moves.data
-              .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
-              .map(move => (
-                <View key={move.id}>
-                  <Cards
-                    move={move}
-                    navigation={navigation}
-                    navigate={navigate}
-                    route={route}
-                  />
-                </View>
-              ))
-          : moves.data.map(move => (
-              <View key={move.id}>
+        route?.name === "Past Moves" ? (
+          <FlatList
+            data={moves.data.sort(
+              (a, b) => new Date(b.move_time) - new Date(a.move_time)
+            )}
+            renderItem={({ item }) => (
+              <View key={item.id}>
                 <Cards
-                  key={move.id}
-                  move={move}
+                  move={item}
                   navigation={navigation}
                   navigate={navigate}
                   route={route}
                 />
               </View>
-            ))}
+            )}
+            onEndReached={handleLoadMore}
+            onEndReachedThreshold={0.5}
+            initialNumToRender={10}
+          />
+        ) : (
+          <FlatList
+            data={moves.data}
+            renderItem={({ item }) => (
+              <View key={item.id}>
+                <Cards
+                  key={item.id}
+                  move={item}
+                  navigation={navigation}
+                  navigate={navigate}
+                  route={route}
+                />
+              </View>
+            )}
+            onEndReached={handleLoadMore}
+            onEndReachedThreshold={0.5}
+            initialNumToRender={10}
+          />
+          // first
+          // moves.data
+          //     .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
+          //     .map(move => (
+          //       <View key={move.id}>
+          //         <Cards
+          //           move={move}
+          //           navigation={navigation}
+          //           navigate={navigate}
+          //           route={route}
+          //         />
+          //       </View>
+          //     ))
+
+          // second
+          //   moves.data.map(move => (
+          //     <View key={move.id}>
+          //       <Cards
+          //         key={move.id}
+          //         move={move}
+          //         navigation={navigation}
+          //         navigate={navigate}
+          //         route={route}
+          //       />
+          //     </View>
+          //   ))
+        )}
       </Content>
     </Container>
   );
@@ -112,4 +174,3 @@ MovesScreen.navigationOptions = () => ({
 });
 
 export default MovesScreen;
-// export default withNavigationFocus(MovesScreen);

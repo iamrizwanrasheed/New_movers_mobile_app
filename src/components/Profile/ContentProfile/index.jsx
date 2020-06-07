@@ -1,18 +1,18 @@
-import React, { useEffect } from "react";
+import React from "react"; // , { useEffect }
 /* eslint-disable no-nested-ternary */
 
 import { Image, ScrollView } from "react-native";
 import { Content, Input, Item, Text, View } from "native-base";
 import { Ionicons } from "@expo/vector-icons";
-import { useDispatch } from "react-redux";
+// import { useDispatch } from "react-redux";
 
-import { userSuccess } from "../../../actions/Auth/loginAction";
+// import { userSuccess } from "../../../actions/Auth/loginAction";
 
 import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
 
 function ContentProfile({ logout, user }) {
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   return (
     <Content style={{ padding: 15 }}>
