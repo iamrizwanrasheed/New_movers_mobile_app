@@ -48,7 +48,9 @@ export const movesAction = navigate => async dispatch => {
     } else {
       dispatch(getDataError("MOVES", response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("Login");
+        navigate("LoginStack", {
+          screen: "Login"
+        });
       });
     }
   } catch (err) {
@@ -75,7 +77,9 @@ export const pastMovesAction = navigate => async dispatch => {
     } else {
       dispatch(getDataError("PAST_MOVES", response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("Login");
+        navigate("LoginStack", {
+          screen: "Login"
+        });
       });
     }
   } catch (err) {
