@@ -8,17 +8,6 @@ const styles = StyleSheet.create({
     // marginLeft: 32,
     // marginRight: 32
   },
-  // textInput: {
-  //   height: 40,
-  //   fontSize: 16,
-  //   paddingLeft: 10,
-  //   borderColor: "#cccccc",
-  //   borderWidth: 1,
-  //   color: "#444444",
-  //   backgroundColor:'white',
-  //   borderRadius:4
-  //   // marginLeft:-10
-  // },
   textInput: {
     fontSize: 16,
     paddingLeft: 12,
