@@ -1,11 +1,11 @@
 import { getAvailableTime } from "../../api";
 
 import {
-  OPENMONTHVIEW,
-  SHOW_AVAILABILITY_MOVER_TIME,
   AVAILABILITY_MOVER_TIME,
   DELETE_AVAILABILITY_MOVER_TIME,
-  LOADING_AVAILABLE
+  LOADING_AVAILABLE,
+  OPENMONTHVIEW,
+  SHOW_AVAILABILITY_MOVER_TIME
 } from "../../constants/schedule";
 
 export const OpenMonthView = openMonthView => ({

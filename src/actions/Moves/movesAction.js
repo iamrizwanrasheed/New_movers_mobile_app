@@ -1,6 +1,6 @@
 import { AsyncStorage } from "react-native";
-import { moves, pastMoves } from "../../api";
 import { getFirstTodayIndex } from "../../utils/helperFunction";
+import { moves, pastMoves } from "../../api";
 import {
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,

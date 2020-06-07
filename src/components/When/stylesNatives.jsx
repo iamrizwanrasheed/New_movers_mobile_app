@@ -58,6 +58,54 @@ const styles = StyleSheet.create({
   goButtonText: {
     color: "white",
     fontSize: 20
+  },
+  whenNotesInputContainerStyle: {
+    width: "100%",
+    height: 100,
+    backgroundColor: "white",
+    borderWidth: 1,
+    borderRadius: 4,
+    borderColor: "#cccccc"
+  },
+  labelsWhen: {
+    paddingLeft: 5,
+    color: "#666666",
+    fontSize: 12,
+    fontWeight: "600",
+    fontFamily: "OpenSans-bold",
+    width: "100%",
+    marginBottom: 3,
+    minHeight: 16
+  },
+  labelsWhenTwo: {
+    paddingLeft: 5,
+    marginBottom: 3,
+    color: "#666666",
+    fontSize: 12,
+    fontWeight: "600",
+    fontFamily: "OpenSans-bold",
+    height: 17
+  },
+  labelMoveDate: {
+    paddingLeft: 5,
+    marginBottom: 3,
+    color: "#666666",
+    fontSize: 12,
+    fontWeight: "600",
+    fontFamily: "OpenSans-bold"
+  },
+  dateInputStyle: {
+    borderRadius: 4,
+    borderColor: "#cccccc",
+    borderWidth: 1,
+    height: 56.2,
+    backgroundColor: "white"
+  },
+  contentDatePicker: {
+    marginLeft: 0,
+    height: 56.2,
+    borderWidth: 0,
+    borderBottomWidth: 0
   }
 });
 

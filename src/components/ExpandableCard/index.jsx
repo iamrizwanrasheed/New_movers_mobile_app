@@ -290,7 +290,8 @@ function ExpandableCard({
                         }}
                         type="FontAwesome5"
                         name="check"
-                      />{`  SAVE`}
+                      />
+                      {`  SAVE`}
                     </Text>
                   </TouchableOpacity>
                 ) : null}
@@ -318,7 +319,8 @@ function ExpandableCard({
                         }}
                         type="FontAwesome5"
                         name="check"
-                      />{`  SAVE`}
+                      />
+                      {`  SAVE`}
                     </Text>
                   </TouchableOpacity>
                 ) : null}
@@ -346,7 +348,8 @@ function ExpandableCard({
                         }}
                         type="FontAwesome5"
                         name="check"
-                      />{`  SAVE`}
+                      />
+                      {`  SAVE`}
                     </Text>
                   </TouchableOpacity>
                 ) : null}
@@ -374,7 +377,8 @@ function ExpandableCard({
                         }}
                         type="FontAwesome5"
                         name="check"
-                      />{`  SAVE`}
+                      />
+                      {`  SAVE`}
                     </Text>
                   </TouchableOpacity>
                 ) : null}
@@ -402,7 +406,8 @@ function ExpandableCard({
                         }}
                         type="FontAwesome5"
                         name="check"
-                      />{`  SAVE`}
+                      />
+                      {`  SAVE`}
                     </Text>
                   </TouchableOpacity>
                 ) : null}
@@ -430,8 +435,8 @@ function ExpandableCard({
                         }}
                         type="FontAwesome5"
                         name="check"
-                      />{`  SAVE`}
-                      
+                      />
+                      {`  SAVE`}
                     </Text>
                   </TouchableOpacity>
                 ) : null}
