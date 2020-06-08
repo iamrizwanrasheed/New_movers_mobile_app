@@ -259,14 +259,15 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
       <Form style={styles.form}>
          <View style={{flexDirection:'row',marginBottom:5,justifyContent:'center',alignItems:'center'}}>
            <View style={{flex:1,marginRight:5}}>
-            <Label style={{paddingLeft:5,color: '#666666',fontSize:12,fontWeight:'600',fontFamily:'OpenSans-bold',marginBottom:3,minHeight:16}}>{moveType?'MOVE TYPE':null}</Label>
-       
+            <Label numberOfLines={1} style={styles.lablenew}>
+            {moveType?'MOVE TYPE':null}  
+              </Label>
             <Dropdown
                 value={moveType}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="MOVE TYPE"
+                placeholder="Move Type"
                 placeholderStyle={{ color: "#cccccc",fontFamily:'OpenSans-bold',fontSize:14,}}
                 textColor={'#444444'}
                 data={ [{
@@ -330,14 +331,15 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
             {/* </Item> */}
            </View>
            <View style={{flex:1,marginLeft:5}}>
-            <Label style={{paddingLeft:5,color: '#666666',fontSize:12,fontWeight:'600',fontFamily:'OpenSans-bold',marginBottom:3,minHeight:16}}>{moveSize?'MOVE SIZE':null}</Label>
-      
+            <Label numberOfLines={1} style={styles.lablenew}>
+                {moveSize?'MOVE SIZE':null}
+              </Label>
             <Dropdown
                 value={moveSize}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="MOVE SIZE"
+                placeholder="Move Size"
                 placeholderStyle={{ color: "#cccccc",fontFamily:'OpenSans-bold',fontSize:14,}}
                 textColor={'#444444'}
                 data={ [{
@@ -369,13 +371,11 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
 
          </View>
          <View style={{flexDirection:'row'}}>
-         <View style={{flex:1,marginRight:5,justifyContent:'center',alignItems:'center'}}>
-          
+         <View style={{flex:1,marginRight:4,justifyContent:'center',alignItems:'center'}}>
+         <Label numberOfLines={1} style={styles.lablenew}>
+                {MoveWeight?'WEIGHT':null}
+              </Label>
           <OutlinedTextField
-            containerStyle={{marginTop:20}}
-            Activ={true}
-            labelTextStyle={{fontWeight:'600',fontFamily:'OpenSans-bold'}}
-            labelFontSize={12}
             tintColor={'#666666'}
             baseColor={MoveWeight?'#666666':'#cccccc'}
             fontSize={14}
@@ -389,18 +389,16 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
             borderColor: "#cccccc",
           }}
           style={{height:25}}
-            label='WEIGHT'
+            placeholder='Weight'
             onChangeText={text => onChangeMoveWeight(text)}
             value={MoveWeight}
           />
            </View>
-           <View style={{flex:1,marginLeft:5,justifyContent:'center',alignItems:'center'}}>
-          
+           <View style={{flex:1,marginLeft:4,justifyContent:'center',alignItems:'center'}}>
+           <Label numberOfLines={1} style={styles.lablenew}>
+                {MoveVolume?'VOLUME':null}
+              </Label>
              <OutlinedTextField
-              containerStyle={{marginTop:20}}
-              // Activ={true}
-              labelTextStyle={{fontWeight:'600',fontFamily:'OpenSans-bold'}}
-              labelFontSize={12}
               tintColor={'#666666'}
               baseColor={MoveVolume?'#666666':'#cccccc'}
               fontSize={14}
@@ -414,7 +412,7 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
               borderColor: "#cccccc",
             }}
             style={{height:25}}
-              label='VOLUME'
+              placeholder='Volume'
               onChangeText={text => onChangeMoveVolume(text)}
               value={MoveVolume}
             />
@@ -486,12 +484,11 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
               </View>
            </View> */}
          <View style={{flexDirection:'row'}}>
-         <View style={{flex:1,marginRight:5,justifyContent:'center',alignItems:'center'}}>
+         <View style={{flex:1,marginRight:4,justifyContent:'center',alignItems:'center'}}>
+         <Label numberOfLines={1} style={styles.lablenew}>
+                {moveTypeAlert?'WHAT ALERT':null}
+              </Label>
              <OutlinedTextField
-                containerStyle={{marginTop:20}}
-                Activ={true}
-                labelTextStyle={{fontWeight:'600',fontFamily:'OpenSans-bold'}}
-                labelFontSize={12}
                 tintColor={'#666666'}
                 baseColor={moveTypeAlert?'#666666':'#cccccc'}
                 fontSize={14}
@@ -505,19 +502,21 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
                 borderColor: "#cccccc",
               }}
           style={{height:25}}
-            label='WHAT ALERT'
+            placeholder='What Alert'
             onChangeText={text => onChangeWhatAlert(text)}
             value={moveTypeAlert}
           />
            </View>
-           <View style={{flex:1,marginLeft:5}}>
-           <Label style={{paddingLeft:5,color: '#666666',fontSize:12,fontWeight:'600',fontFamily:'OpenSans-bold',width:'100%',marginBottom:3,minHeight:16}}>{moveTypeInfo?'ALERT STATUS':null}</Label>
+           <View style={{flex:1,marginLeft:4}}>
+           <Label numberOfLines={1} style={styles.lablenew}>
+                {moveTypeInfo?'ALERT STATUS':null}
+              </Label>
              <Dropdown
                 value={moveTypeInfo}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="ALERT STATUS"
+                placeholder="Alert Status"
                 placeholderStyle={{ color: "#cccccc",fontFamily:'OpenSans-bold',fontSize:14,}}
                 textColor={'#444444'}
                 data={ [{
@@ -546,10 +545,10 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
           </View>
          <View style={{flexDirection:'row',marginBottom:5}}>
            <View style={{flex:1}}>
+           <Label numberOfLines={1} style={styles.lablenew}>
+                {WhatNotes ? "NOTES" : null}
+              </Label>
              <OutlinedTextField
-                containerStyle={{marginTop:20,}}
-                labelTextStyle={{fontWeight:'600',fontFamily:'OpenSans-bold'}}
-                labelFontSize={12}
                 tintColor={'#666666'}
                 baseColor={WhatNotes?'#666666':'#cccccc'}
                 fontSize={14}
@@ -565,7 +564,7 @@ export default function WhatSection({setLoadingfun,stateData, what ,allRoomsList
               }}
              style={{height:100}}
 
-            label='NOTES'
+            placeholder='Notes'
             onChangeText={text => onChangeWhatNotes(text)}
             value={WhatNotes}
           />
