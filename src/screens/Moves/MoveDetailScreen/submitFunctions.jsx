@@ -466,6 +466,7 @@ async function submitLoadingDetails(
   setStateDatafun
 ) {
   setLoadingfun(true);
+  console.log(item);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;

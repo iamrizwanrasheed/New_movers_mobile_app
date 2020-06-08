@@ -673,7 +673,8 @@ function MoveDetailScreen(props) {
                           fontWeight: "600",
                           color: "#666666",
                           fontSize: 14,
-                          marginBottom: 3
+                          marginBottom: 3,
+                          textTransform: "uppercase"
                         }}
                       >
                         {companyName}
