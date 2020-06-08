@@ -95,6 +95,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     textAlign:'center'
   },
+  lablenew:{
+    paddingLeft: 5,
+    color: "#666666",
+    fontSize: 12,
+    fontWeight: "600",
+    fontFamily: "OpenSans-bold",
+    width: "100%",
+    marginBottom: 3,
+    minHeight: 16
+  },
   modalBtn: {
     height: 45,
     width: "49%",
