@@ -21,6 +21,12 @@ export default function movesReducer(state = initialState, action) {
           isFetching: false,
           error: null
         };
+      case "FETCHING_DATA_SCROLL_SUCCESS":
+        return {
+          ...state,
+          data: [...state.data, ...action.data],
+          pageNumber: state.pageNumber + 1
+        };
       case "FETCHING_DATA_ERROR":
         return {
           ...state,

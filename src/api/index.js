@@ -391,6 +391,35 @@ export const moves = async (token, company) => {
   return Promise.reject(new Error("Invalid company"));
 };
 
+// API for gets moves records for specific token or user
+export const movesForScroll = async (token, company, pageNumber) => {
+  if (company === "oomovers") {
+    return fetch(`${API_OOMOVERS_URL}get_move_records?page=${pageNumber}`, {
+      method: "GET",
+      headers: getHeaders(token, API_OOMOVERS_KEY)
+    }).then(response => response.json());
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(`${customUrl}get_move_records?page=${pageNumber}`, {
+        method: "GET",
+        headers: getHeaders(token, other_company_key)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
 // API for gets pasts moves records for specific token or user
 export const pastMoves = async (token, company) => {
   if (company === "oomovers") {
@@ -411,6 +440,40 @@ export const pastMoves = async (token, company) => {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
+export const pastMovesForScroll = async (token, company, pageNumber) => {
+  if (company === "oomovers") {
+    return fetch(
+      `${API_OOMOVERS_URL}get_move_records?mode=past&page=${pageNumber}`,
+      {
+        method: "GET",
+        headers: getHeaders(token, API_OOMOVERS_KEY)
+      }
+    ).then(response => response.json());
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+      return fetch(
+        `${customUrl}get_move_records?mode=past&page=${pageNumber}`,
+        {
+          method: "GET",
+          headers: getHeaders(token, other_company_key)
+        }
+      ).then(response => response.json());
     } catch (err) {
       // return invalid company if fails
       // console.log(err);

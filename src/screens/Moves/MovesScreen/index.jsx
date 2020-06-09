@@ -5,9 +5,9 @@ import * as Font from "expo-font";
 
 import { Container, Content, View } from "native-base";
 import { FlatList, RefreshControl, StatusBar } from "react-native";
-import { useDispatch } from "react-redux";
+// import { useDispatch } from "react-redux";
 
-import { getDataSuccess } from "../../../actions/Moves/movesAction";
+// import { getDataSuccess } from "../../../actions/Moves/movesAction";
 
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
@@ -15,12 +15,18 @@ import Cards from "./cards";
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
-function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
+function MovesScreen({
+  navigation,
+  route,
+  fetchMyMoves,
+  fetchMyMovesForScroll,
+  isFocused,
+  moves
+}) {
   const [fontLoaded, setFontLoaded] = useState(false);
-  const [itemPosition, setItemPosition] = useState(20);
   const { navigate } = navigation;
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   async function loadFont() {
     await Font.loadAsync({
@@ -68,27 +74,16 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
     );
   }
 
-  function fetchAllBeers() {
-    // const { page } = this.state;
-    // const URL = `/beers?page=${page}&per_page=10`;
-    if (route?.name === "Past Moves") {
-      dispatch(
-        getDataSuccess("PAST_MOVES", [...moves.data, ...moves.data], -1)
-      );
-    } else {
-      dispatch(getDataSuccess("MOVES", [...moves.data, ...moves.data], -1));
-    }
-    setFontLoaded(false);
-  }
-
   function handleLoadMore() {
-    setFontLoaded(true);
-    setItemPosition(itemPosition + 10);
-    fetchAllBeers();
+    console.log("entre");
+    fetchMyMovesForScroll(navigate, moves.pageNumber, [...moves.data]);
   }
 
   return (
-    <Container style={{ backgroundColor: "#fff" }}>
+    <Container
+      style={{ backgroundColor: "#fff", flex: 1 }}
+      contentContainerStyle={{ flex: 1 }}
+    >
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <Content padder refreshControl={refreshControl()}>
@@ -106,7 +101,7 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
               (a, b) => new Date(b.move_time) - new Date(a.move_time)
             )}
             renderItem={({ item }) => (
-              <View key={item.id}>
+              <View key={`${item.id}`}>
                 <Cards
                   move={item}
                   navigation={navigation}
@@ -117,13 +112,13 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
             )}
             onEndReached={handleLoadMore}
             onEndReachedThreshold={0.5}
-            initialNumToRender={10}
+            initialNumToRender={20}
           />
         ) : (
           <FlatList
             data={moves.data}
             renderItem={({ item }) => (
-              <View key={item.id}>
+              <View key={`${item.id}`}>
                 <Cards
                   key={item.id}
                   move={item}
@@ -135,34 +130,8 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
             )}
             onEndReached={handleLoadMore}
             onEndReachedThreshold={0.5}
-            initialNumToRender={10}
+            initialNumToRender={20}
           />
-          // first
-          // moves.data
-          //     .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
-          //     .map(move => (
-          //       <View key={move.id}>
-          //         <Cards
-          //           move={move}
-          //           navigation={navigation}
-          //           navigate={navigate}
-          //           route={route}
-          //         />
-          //       </View>
-          //     ))
-
-          // second
-          //   moves.data.map(move => (
-          //     <View key={move.id}>
-          //       <Cards
-          //         key={move.id}
-          //         move={move}
-          //         navigation={navigation}
-          //         navigate={navigate}
-          //         route={route}
-          //       />
-          //     </View>
-          //   ))
         )}
       </Content>
     </Container>
