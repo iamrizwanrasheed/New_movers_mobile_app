@@ -1,12 +1,13 @@
 import { AsyncStorage } from "react-native";
+
 import {
   moves,
   movesForScroll,
   pastMoves,
   pastMovesForScroll
 } from "../../api";
-
 import { getFirstTodayIndex } from "../../utils/helperFunction";
+
 import {
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,

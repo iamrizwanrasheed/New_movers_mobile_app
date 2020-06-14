@@ -10,8 +10,6 @@ const styles = StyleSheet.create({
   },
   modalBackground: {
     flex: 1,
-    // alignItems: 'center',
-    // justifyContent: 'space-around',
     backgroundColor: "white"
   },
 

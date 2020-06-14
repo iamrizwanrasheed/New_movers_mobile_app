@@ -217,38 +217,15 @@ export default function WhenSection({ editShowSave, when }) {
           {/* <ContentWhoValues > */}
           <View style={{ flexDirection: "row", marginBottom: 5 }}>
             <View style={{ flex: 1.2, marginRight: 4 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-              >
+              <Label numberOfLines={1} style={styles.labelMoveDate}>
                 MOVE DATE
               </Label>
-              <Item
-                style={{
-                  marginLeft: 0,
-                  height: 56.2,
-                  borderWidth: 0,
-                  borderBottomWidth: 0
-                }}
-              >
+              <Item style={styles.contentDatePicker}>
                 <DatePicker
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: {
-                      borderRadius: 4,
-                      borderColor: "#cccccc",
-                      borderWidth: 1,
-                      height: 56.2,
-                      backgroundColor: "white"
-                    }
+                    dateInput: styles.dateInputStyle
                   }}
                   date={moveDate}
                   mode="date"
@@ -263,39 +240,16 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 4 ,marginRight: 4}}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-              >
+            <View style={{ flex: 1, marginLeft: 4, marginRight: 4 }}>
+              <Label numberOfLines={1} style={styles.labelMoveDate}>
                 EST-START
               </Label>
-              <Item
-                style={{
-                  marginLeft: 0,
-                  height: 56.2,
-                  borderWidth: 0,
-                  borderBottomWidth: 0
-                }}
-              >
+              <Item style={styles.contentDatePicker}>
                 <DatePicker
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: {
-                      borderRadius: 4,
-                      borderColor: "#cccccc",
-                      borderWidth: 1,
-                      height: 56.2,
-                      backgroundColor: "white"
-                    }
+                    dateInput: styles.dateInputStyle
                   }}
                   date={estimatedTime}
                   is24Hour={false}
@@ -312,19 +266,7 @@ export default function WhenSection({ editShowSave, when }) {
               </Item>
             </View>
             <View style={{ flex: 1, marginLeft: 4 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  width: "100%",
-                  marginBottom: 3,
-                  minHeight: 16
-                }}
-              >
+              <Label numberOfLines={1} style={styles.labelsWhen}>
                 {timeOfDay ? "TIME OF DAY" : null}
               </Label>
 
@@ -378,21 +320,10 @@ export default function WhenSection({ editShowSave, when }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1, marginRight: 5 }}>
-            <Label numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  width: "100%",
-                  marginBottom: 3,
-                  minHeight: 16
-                }}>
-                {moveTypeAlert?"WHEN ALERT": null}
-            </Label>
+              <Label numberOfLines={1} style={styles.labelsWhen}>
+                {moveTypeAlert ? "WHEN ALERT" : null}
+              </Label>
               <OutlinedTextField
-              
                 tintColor="#666666"
                 baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -415,19 +346,7 @@ export default function WhenSection({ editShowSave, when }) {
               />
             </View>
             <View style={{ flex: 1, marginLeft: 5 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  width: "100%",
-                  marginBottom: 3,
-                  minHeight: 16
-                }}
-              >
+              <Label numberOfLines={1} style={styles.labelsWhen}>
                 {moveTypeAlertImportance ? "ALERT STATUS" : null}
               </Label>
 
@@ -481,19 +400,9 @@ export default function WhenSection({ editShowSave, when }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
-            <Label numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  width: "100%",
-                  marginBottom: 3,
-                  minHeight: 16
-                }}>
-                {notes?"WHEN NOTES": null}
-            </Label>
+              <Label numberOfLines={1} style={styles.labelsWhen}>
+                {notes ? "WHEN NOTES" : null}
+              </Label>
               <OutlinedTextField
                 tintColor="#666666"
                 baseColor={notes ? "#666666" : "#cccccc"}
@@ -503,14 +412,7 @@ export default function WhenSection({ editShowSave, when }) {
                 lineWidth={0}
                 textColor="#444444"
                 multiline
-                inputContainerStyle={{
-                  width: "100%",
-                  height: 100,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
+                inputContainerStyle={styles.whenNotesInputContainerStyle}
                 style={{ height: 100 }}
                 placeholder="When Notes"
                 onChangeText={text => onChangeNotes(text)}
@@ -545,40 +447,17 @@ export default function WhenSection({ editShowSave, when }) {
           </View>
 
           <View style={{ flexDirection: "row", marginBottom: 10 }}>
-            <View style={{ flex: 1,marginRight:4 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-              >
-                {vacancyTime?"VACANCY TIME":null}
+            <View style={{ flex: 1, marginRight: 4 }}>
+              <Label numberOfLines={1} style={styles.labelsWhen}>
+                {vacancyTime ? "VACANCY TIME" : null}
               </Label>
 
-              <Item
-                style={{
-                  marginLeft: 0,
-                  height: 56.2,
-                  borderWidth: 0,
-                  borderBottomWidth: 0
-                }}
-              >
+              <Item style={styles.contentDatePicker}>
                 <DatePicker
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: {
-                      borderRadius: 4,
-                      borderColor: "#cccccc",
-                      borderWidth: 1,
-                      height: 56.2,
-                      backgroundColor: "white"
-                    }
+                    dateInput: styles.dateInputStyle
                   }}
                   date={vacancyTime}
                   is24Hour={false}
@@ -595,40 +474,16 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 4,marginRight:4 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  height:17
-                }}
-              >
-                {elevatorBookingStart?"ELEVATOR START":null}
+            <View style={{ flex: 1, marginLeft: 4, marginRight: 4 }}>
+              <Label numberOfLines={1} style={styles.labelsWhenTwo}>
+                {elevatorBookingStart ? "ELEVATOR START" : null}
               </Label>
-              <Item
-                style={{
-                  marginLeft: 0,
-                  height: 56.2,
-                  borderWidth: 0,
-                  borderBottomWidth: 0
-                }}
-              >
+              <Item style={styles.contentDatePicker}>
                 <DatePicker
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: {
-                      borderRadius: 4,
-                      borderColor: "#cccccc",
-                      borderWidth: 1,
-                      height: 56.2,
-                      backgroundColor: "white"
-                    }
+                    dateInput: styles.dateInputStyle
                   }}
                   date={elevatorBookingStart}
                   is24Hour={false}
@@ -646,39 +501,15 @@ export default function WhenSection({ editShowSave, when }) {
               </Item>
             </View>
             <View style={{ flex: 1, marginLeft: 4 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  height:17
-                }}
-              >
-               {elevatorBookingStop?"ELEVATOR STOP":null} 
+              <Label numberOfLines={1} style={styles.labelsWhenTwo}>
+                {elevatorBookingStop ? "ELEVATOR STOP" : null}
               </Label>
-              <Item
-                style={{
-                  marginLeft: 0,
-                  height: 56.2,
-                  borderWidth: 0,
-                  borderBottomWidth: 0
-                }}
-              >
+              <Item style={styles.contentDatePicker}>
                 <DatePicker
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: {
-                      borderRadius: 4,
-                      borderColor: "#cccccc",
-                      borderWidth: 1,
-                      height: 56.2,
-                      backgroundColor: "white"
-                    }
+                    dateInput: styles.dateInputStyle
                   }}
                   date={elevatorBookingStop}
                   is24Hour={false}
@@ -721,40 +552,16 @@ export default function WhenSection({ editShowSave, when }) {
             </Text>
           </View>
           <View style={{ flexDirection: "row", marginBottom: 10 }}>
-            <View style={{ flex: 1,marginRight:4 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  height:17
-                }}
-              >
-                {possessionTime?"POSSESSION TIME":null}
+            <View style={{ flex: 1, marginRight: 4 }}>
+              <Label numberOfLines={1} style={styles.labelsWhenTwo}>
+                {possessionTime ? "POSSESSION TIME" : null}
               </Label>
-              <Item
-                style={{
-                  marginLeft: 0,
-                  height: 56.2,
-                  borderWidth: 0,
-                  borderBottomWidth: 0
-                }}
-              >
+              <Item style={styles.contentDatePicker}>
                 <DatePicker
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: {
-                      borderRadius: 4,
-                      borderColor: "#cccccc",
-                      borderWidth: 1,
-                      height: 56.2,
-                      backgroundColor: "white"
-                    }
+                    dateInput: styles.dateInputStyle
                   }}
                   date={possessionTime}
                   is24Hour={false}
@@ -770,40 +577,16 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 4,marginRight:4 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  height:17
-                }}
-              >
-                {elevatorBookingStartsec?"ELEVATOR START":null}
+            <View style={{ flex: 1, marginLeft: 4, marginRight: 4 }}>
+              <Label numberOfLines={1} style={styles.labelsWhenTwo}>
+                {elevatorBookingStartsec ? "ELEVATOR START" : null}
               </Label>
-              <Item
-                style={{
-                  marginLeft: 0,
-                  height: 56.2,
-                  borderWidth: 0,
-                  borderBottomWidth: 0
-                }}
-              >
+              <Item style={styles.contentDatePicker}>
                 <DatePicker
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: {
-                      borderRadius: 4,
-                      borderColor: "#cccccc",
-                      borderWidth: 1,
-                      height: 56.2,
-                      backgroundColor: "white"
-                    }
+                    dateInput: styles.dateInputStyle
                   }}
                   date={elevatorBookingStartsec}
                   is24Hour={false}
@@ -820,39 +603,15 @@ export default function WhenSection({ editShowSave, when }) {
               </Item>
             </View>
             <View style={{ flex: 1, marginLeft: 4 }}>
-              <Label
-                numberOfLines={1}
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  height:17
-                }}
-              >
-               {elevatorBookingStopsec?"ELEVATOR STOP":null} 
+              <Label numberOfLines={1} style={styles.labelsWhenTwo}>
+                {elevatorBookingStopsec ? "ELEVATOR STOP" : null}
               </Label>
-              <Item
-                style={{
-                  marginLeft: 0,
-                  height: 56.2,
-                  borderWidth: 0,
-                  borderBottomWidth: 0
-                }}
-              >
+              <Item style={styles.contentDatePicker}>
                 <DatePicker
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: {
-                      borderRadius: 4,
-                      borderColor: "#cccccc",
-                      borderWidth: 1,
-                      height: 56.2,
-                      backgroundColor: "white"
-                    }
+                    dateInput: styles.dateInputStyle
                   }}
                   date={elevatorBookingStopsec}
                   is24Hour={false}
@@ -871,139 +630,6 @@ export default function WhenSection({ editShowSave, when }) {
           </View>
         </Form>
       </KeyboardAvoidingView>
-
-      {/* {stateWhen && stateWhen.date && stateWhen.time ? (
-        <ContentValuesWhenSection>
-          <Label>Date and Time</Label>
-          <Values>{`${stateWhen.date} ${stateWhen.time}`}</Values>
-        </ContentValuesWhenSection>
-      ) : null}
-
-      {stateWhen && stateWhen.details && stateWhen.details.time_range ? (
-        <ContentValuesWhenSection>
-          <Label>Range</Label>
-          <Values>{stateWhen.details.time_range}</Values>
-        </ContentValuesWhenSection>
-      ) : null}
-
-      {stateWhen && stateWhen.note ? (
-        <ContentValuesWhenSection>
-          <Label>Note</Label>
-          <Values>{stateWhen.note}</Values>
-        </ContentValuesWhenSection>
-      ) : null}
-
-      <LocationContent>
-        <LocationTitleContent>
-          <FontAwesome5 name="map-marker-alt" color="gray" size={16} />
-          <LocationTitleText>Start Location</LocationTitleText>
-        </LocationTitleContent>
-      </LocationContent>
-
-      {when &&
-      stateWhen.start_location &&
-      stateWhen.start_location.vacancy_time ? (
-        <ContentValuesWhenSection>
-          <Label>Vacancy Time</Label>
-          <Values>{stateWhen.start_location.vacancy_time}</Values> */}
-      {/* <LocationInput
-              editable={false}
-              value={stateWhen.start_location.vacancy_time}
-            /> */}
-      {/* </ContentValuesWhenSection>
-      ) : null}
-
-      {stateWhen &&
-      stateWhen.start_location &&
-      stateWhen.start_location.vacancy_elevator_start ? (
-        <ContentValuesWhenSection>
-          <Label>Elevator Booking Start</Label>
-          <Values>{stateWhen.start_location.vacancy_elevator_start}</Values> */}
-
-      {/* <LocationInput
-              editable={false}
-              value={stateWhen.start_location.vacancy_elevator_start}
-            /> */}
-      {/* </ContentValuesWhenSection>
-      ) : null}
-
-      {stateWhen &&
-      stateWhen.start_location &&
-      stateWhen.start_location.vacancy_elevator_stop ? (
-        <ContentValuesWhenSection>
-          <Label>Elevator Booking Stop</Label>
-          <Values>{stateWhen.start_location.vacancy_elevator_stop}</Values> */}
-
-      {/* <LocationInput
-              editable={false}
-              value={when.start_location.vacancy_elevator_stop}
-            /> */}
-      {/* </ContentValuesWhenSection>
-      ) : null}
-
-      <LocationContent>
-        <LocationTitleContent>
-          <FontAwesome5 name="map-marker-alt" color="gray" size={16} />
-          <LocationTitleText>Stop Location</LocationTitleText>
-        </LocationTitleContent>
-      </LocationContent>
-
-      {stateWhen &&
-      stateWhen.stop_location &&
-      stateWhen.stop_location.possession_time ? (
-        <ContentValuesWhenSection>
-          <Label>Possession Time</Label>
-          <Values>{stateWhen.stop_location.possession_time}</Values> */}
-
-      {/* <LocationInput
-              editable={false}
-              value={stateWhen.stop_location.possession_time}
-            /> */}
-      {/* </ContentValuesWhenSection>
-      ) : null}
-
-      {stateWhen &&
-      stateWhen.stop_location &&
-      stateWhen.stop_location.possession_elevator_start ? (
-        <ContentValuesWhenSection>
-          <Label>Elevator Booking Start</Label>
-          <Values>{stateWhen.stop_location.possession_elevator_start}</Values> */}
-
-      {/* <LocationInput
-              editable={false}
-              value={stateWhen.stop_location.possession_elevator_start}
-            /> */}
-      {/* </ContentValuesWhenSection>
-      ) : null}
-
-      {stateWhen &&
-      stateWhen.stop_location &&
-      stateWhen.stop_location.possession_elevator_stop ? (
-        <ContentValuesWhenSection>
-          <Label>Elevator Booking Stop</Label>
-          <Values>{stateWhen.stop_location.possession_elevator_stop}</Values> */}
-
-      {/* <LocationInput
-              editable={false}
-              value={stateWhen.stop_location.possession_elevator_stop}
-            /> */}
-      {/* </ContentValuesWhenSection>
-      ) : null}
-
-      {stateWhen && stateWhen.note ? (
-        <>
-          <LocationContent>
-            <LocationTitleContent>
-              <FontAwesome5 name="clipboard" color="gray" size={16} />
-              <LocationTitleText>Note</LocationTitleText>
-            </LocationTitleContent>
-          </LocationContent>
-
-          <ContentValuesWhenSection>
-            <Label>{stateWhen.note}</Label>
-          </ContentValuesWhenSection>
-        </>
-      ) : null} */}
     </ContainerWhenSection>
   );
 }

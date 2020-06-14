@@ -30,7 +30,6 @@ const routes = [
 
 export default function SideBar({ navigation }) {
   function logout() {
-    // const { navigation } = this.props;
     try {
       AsyncStorage.clear();
       navigation.navigate("LoginStack", { screen: "LoginCompany" });

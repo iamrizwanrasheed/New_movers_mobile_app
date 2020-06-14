@@ -7,11 +7,11 @@ import { Form, Label } from "native-base";
 import ContainerReviewSection from "./styles";
 
 export default function ReviewComponent({ Review, editShowSave }) {
-  const [moveTypeAlertImportance] = useState("");
+  // const [moveTypeAlertImportance] = useState("");
   const [rating, setRating] = useState(Review.review_rating);
   const [status, setStatus] = useState(Review.review_status);
   // const [type, setType] = useState("");
-  const [reviewAlert, SetReviewAlert] = useState("");
+  // const [reviewAlert, setReviewAlert] = useState("");
   const [review, setReview] = useState(Review.review_text);
   const [reviewLink, setReviewLink] = useState(Review.review_link);
   const [notes, setNotes] = useState(Review.review_response);
@@ -34,10 +34,12 @@ export default function ReviewComponent({ Review, editShowSave }) {
     setReviewLink(val);
     editReview({ ...Review, review_link: val });
   }
-  function onChangeReviewAlert(val) {
-    SetReviewAlert(val);
-    editReview({ ...Review, ReviewAlert: val });
-  }
+
+  // function onChangeReviewAlert(val) {
+  //   setReviewAlert(val);
+  //   editReview({ ...Review, ReviewAlert: val });
+  // }
+
   function onChangeReview(val) {
     setReview(val);
     editReview({ ...Review, review_text: val });
@@ -52,112 +54,6 @@ export default function ReviewComponent({ Review, editShowSave }) {
     <ContainerReviewSection>
       <KeyboardAvoidingView behavior="padding">
         <Form>
-          {/* <View style={{ flexDirection: "row" }}>
-            <View
-              style={{
-                flex: 1,
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-               <Label
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  width: "100%",
-                  minHeight: 16
-                }}
-              >
-                {reviewAlert ? "REVIEW ALERT" : null}
-              </Label>
-              <OutlinedTextField
-                tintColor="#666666"
-                baseColor={reviewAlert ? "#666666" : "#cccccc"}
-                fontSize={14}
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                activeLineWidth={0}
-                lineWidth={0}
-                textColor="#444444"
-                inputContainerStyle={{
-                  width: "100%",
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                style={{ height: 25 }}
-                placeholder="Review Alert"
-                value={reviewAlert}
-                onChangeText={text => onChangeReviewAlert(text)}
-              />
-            </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              <Label
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold",
-                  width: "100%",
-                  minHeight: 16
-                }}
-              >
-                {moveTypeAlertImportance ? "ALERT STATUS" : null}
-              </Label>
-              <Dropdown
-                value={moveTypeAlertImportance}
-                fontSize={14}
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Alert Status"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
-                data={[
-                  {
-                    value: "text_success",
-                    label: "Info"
-                  },
-                  {
-                    value: "text_warning",
-                    label: "Caution"
-                  },
-                  {
-                    value: "text_danger",
-                    label: "Warning"
-                  }
-                ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                // onChangeText={text => onChangeAlertimportant(text)}
-              />
-            </View>
-          </View> */}
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
               <Label
