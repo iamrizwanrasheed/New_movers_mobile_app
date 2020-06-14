@@ -1,34 +1,30 @@
 /* eslint-disable no-unneeded-ternary */
 import React from "react";
-// import { View } from "react-native";
-import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
-import { createStackNavigator } from "@react-navigation/stack";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { createStackNavigator } from "@react-navigation/stack";
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
+import { NavigationContainer } from "@react-navigation/native";
 
+import PastMovesContainer from "../containers/Moves/PastMovesContainer";
 import ProfileContainer from "../containers/Profile";
 import MovesContainer from "../containers/Moves/MovesContainer";
-import PastMovesContainer from "../containers/Moves/PastMovesContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
-import StatementContainer from "../containers/Statement/StatementContainer";
-// import ChatContainer from "../containers/Moves/ChatContainer";
-// import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
 import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
+import StatementContainer from "../containers/Statement/StatementContainer";
 
 /**
  * auth import
  */
 import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
-// import screenLoginStack from "./NavigatorsLoggetOut";
 
 import {
-  MovesDetailsHeaderTitle,
-  HeaderLeftMoveDetails
+  HeaderLeftMoveDetails,
+  MovesDetailsHeaderTitle
 } from "./HeaderNavigations/MoveDetails";
 
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
@@ -36,10 +32,10 @@ import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
 import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
+const Drawer = createDrawerNavigator();
 const Stack = createStackNavigator();
 const Tab = createMaterialTopTabNavigator();
 const TabBottom = createBottomTabNavigator();
-const Drawer = createDrawerNavigator();
 
 function MovesTop() {
   return (

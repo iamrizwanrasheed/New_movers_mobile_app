@@ -2,26 +2,6 @@
   "name": "movers_mobile",
   "version": "0.1.0",
   "private": true,
-  "devDependencies": {
-    "babel-eslint": "^10.0.3",
-    "enzyme": "^3.10.0",
-    "enzyme-adapter-react-16": "^1.15.1",
-    "eslint": "^5.6.0",
-    "eslint-config-airbnb": "^17.1.0",
-    "eslint-config-prettier": "^3.0.1",
-    "eslint-plugin-import": "^2.14.0",
-    "eslint-plugin-jsx-a11y": "^6.1.1",
-    "eslint-plugin-prettier": "^2.6.2",
-    "eslint-plugin-react": "^7.16.0",
-    "eslint-plugin-react-native": "^3.3.0",
-    "husky": "^3.1.0",
-    "jest-expo": "^36.0.0",
-    "prettier": "^1.14.3",
-    "react-test-renderer": "16.3.1",
-    "schedule": "0.4.0",
-    "stylelint": "^13.0.0",
-    "stylelint-react-native": "^2.1.1"
-  },
   "main": "./node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "react-native-scripts start",
@@ -120,5 +100,25 @@
     "styled-components": "^5.0.0",
     "url": "^0.11.0",
     "whatwg-fetch": "^2.0.4"
+  },
+  "devDependencies": {
+    "babel-eslint": "^10.0.3",
+    "enzyme": "^3.10.0",
+    "enzyme-adapter-react-16": "^1.15.1",
+    "eslint": "^5.6.0",
+    "eslint-config-airbnb": "^17.1.0",
+    "eslint-config-prettier": "^3.0.1",
+    "eslint-plugin-import": "^2.14.0",
+    "eslint-plugin-jsx-a11y": "^6.1.1",
+    "eslint-plugin-prettier": "^2.6.2",
+    "eslint-plugin-react": "^7.16.0",
+    "eslint-plugin-react-native": "^3.3.0",
+    "husky": "^3.1.0",
+    "jest-expo": "^36.0.0",
+    "prettier": "^1.14.3",
+    "react-test-renderer": "16.3.1",
+    "schedule": "0.4.0",
+    "stylelint": "^13.0.0",
+    "stylelint-react-native": "^2.1.1"
   }
 }

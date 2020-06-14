@@ -26,12 +26,12 @@ import {
 } from "./styles";
 
 function DatePicker({
-  openModal,
-  type,
-  is24Hour,
-  value,
   closeModal,
-  returnDate
+  is24Hour,
+  openModal,
+  returnDate,
+  type,
+  value
 }) {
   const [state_modal, set_state_modal] = useState(false);
   const [hour, set_hour] = useState(0);

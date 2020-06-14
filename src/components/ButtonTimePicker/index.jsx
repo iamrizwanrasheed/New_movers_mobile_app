@@ -11,12 +11,12 @@ import styles from "./stylesNative";
 import { TextPicker } from "./styles";
 
 function ButtonTimePicker({
+  handleActionButton,
   isEditable,
-  value,
   is24Hour,
   title,
   type,
-  handleActionButton
+  value
 }) {
   const [state_isEditable, set_state_isEditable] = useState(isEditable);
   const [state_timePickerVisible, set_state_timePickerVisible] = useState(
