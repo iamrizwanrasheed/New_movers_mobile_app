@@ -164,7 +164,11 @@ export const deleteAvailableTime = async id => {
 export const login = async (data, company) => {
   function testResult(result) {
     if (result.error && result.status && result.status === "fail") {
-      return Promise.reject(new Error(`Invalid credentials`));
+      if (result.error === "Invalid email or password") {
+        return Promise.reject(new Error(result.error));
+      }
+
+      return Promise.reject(new Error(`An unexpected error has occurred`));
     }
 
     return result;
