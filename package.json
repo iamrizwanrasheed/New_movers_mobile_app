@@ -98,8 +98,7 @@
     "redux-thunk": "^2.3.0",
     "reduxsauce": "^1.1.2",
     "styled-components": "^5.0.0",
-    "url": "^0.11.0",
-    "whatwg-fetch": "^2.0.4"
+    "url": "^0.11.0"
   },
   "devDependencies": {
     "babel-eslint": "^10.0.3",
@@ -119,6 +118,8 @@
     "react-test-renderer": "16.3.1",
     "schedule": "0.4.0",
     "stylelint": "^13.0.0",
-    "stylelint-react-native": "^2.1.1"
+    "stylelint-react-native": "^2.1.1",
+    "whatwg-fetch": "^2.0.4",
+    "expo-camera": "~8.0.0"
   }
 }

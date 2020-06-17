@@ -1,10 +1,11 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, { useEffect, useState } from "react";
-import { StyleSheet } from "react-native";
 import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { round } from "../../utils/helperFunction";
+
+import { round } from "../../../utils/helperFunction";
+import styles from "./stylesNatives";
 
 function Tip({
   money,
@@ -78,52 +79,5 @@ function Tip({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  grayLine: {
-    borderBottomColor: "#ccc",
-    borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 10
-  },
-  sectionContainer: {
-    marginBottom: 24,
-    flexDirection: "row",
-    justifyContent: "space-between"
-  },
-  sectionHeader: {
-    marginTop: 8,
-    flexDirection: "row",
-    justifyContent: "space-between"
-  },
-  titleAndIcon: {
-    flexDirection: "row",
-    alignItems: "baseline"
-  },
-  title: {
-    marginLeft: 5,
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  icon: {
-    color: "gray",
-    paddingBottom: 2
-  },
-  amount: {
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  input: {
-    width: "99%",
-    height: 55,
-    borderRadius: 5,
-    backgroundColor: "#ffffff"
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: "bold",
-    color: "gray"
-  }
-});
 
 export default Tip;

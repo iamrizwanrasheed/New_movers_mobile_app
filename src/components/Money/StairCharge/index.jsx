@@ -11,15 +11,15 @@ import styles from "./stylesNatives";
 
 const StairCharge = ({
   isComplete,
-  permissions,
   money,
   onChangeTextHandler,
-  updateStairChargeType,
+  permissions,
+  stateData,
+  set_timeout,
+  timeout,
   updateStairChargeAmount,
   updateStairChargeStairs,
-  stateData,
-  timeout,
-  set_timeout
+  updateStairChargeType
 }) => {
   const [state_stair_charge_amount, set_state_stair_charge_amount] = useState(
     round(parseFloat(money.stair_charge.amount || 0), 2)

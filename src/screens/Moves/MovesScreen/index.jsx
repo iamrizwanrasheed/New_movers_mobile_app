@@ -76,7 +76,7 @@ function MovesScreen({
 
   function handleLoadMore() {
     console.log("entre");
-    fetchMyMovesForScroll(navigate, moves.pageNumber, [...moves.data]);
+    // fetchMyMovesForScroll(navigate, moves.pageNumber, [...moves.data]);
   }
 
   return (

@@ -3,14 +3,10 @@ import FormData from "form-data";
 import { AsyncStorage } from "react-native";
 
 import {
-  API_OOMOVERS_URL,
   API_OOMOVERS_KEY,
-  API_OOMOVERS_CUSTOM_URL
-  // API_OTHER_COMPANY_KEY
-  // API_GLOBAL_OOMOVERS_CUSTOM_URL
+  API_OOMOVERS_CUSTOM_URL,
+  DOMAIN
 } from "../constants/ApiOomovers";
-// import { API_TEST1_URL, API_TEST1_KEY } from "../constants/ApiTest1";
-// import { API_TEST2_URL, API_TEST2_KEY } from "../constants/ApiTest2";
 
 import cities from "./city_locations.json";
 
@@ -33,6 +29,105 @@ const getHeadersForm = (token, API_KEY) => ({
   Pragma: "no-cache",
   Expires: 0
 });
+
+// API for signin
+export const login = async (data, company) => {
+  const errorMessage = Promise.reject(
+    new Error(`An unexpected error has occurred`)
+  );
+
+  function testResult(result) {
+    if (result.error && result.status && result.status === "fail") {
+      if (result.error === "Invalid email or password") {
+        return Promise.reject(new Error(result.error));
+      }
+
+      return errorMessage;
+    }
+
+    if (Array.isArray(result.errors) && result.errors.length === 1) {
+      return Promise.reject(new Error(`${result.errors[0].detail}`));
+    }
+
+    return Promise.resolve(result);
+  }
+
+  const { email, password } = data;
+  if (!email || !password) {
+    return Promise.reject(new Error("Do not leave empty fields"));
+  }
+
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  if (company === "oomovers") {
+    try {
+      const loginRespone = await fetch(`${customUrl}login`, {
+        method: "POST",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY),
+        body: JSON.stringify(data)
+      });
+
+      const loginResponseJson = await loginRespone.json();
+
+      return testResult(loginResponseJson);
+    } catch (err) {
+      return errorMessage;
+    }
+  } else {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const loginRespone = await fetch(`${customUrl}login`, {
+        method: "POST",
+        headers: getHeaders(undefined, other_company_key),
+        body: JSON.stringify(data)
+      });
+
+      const loginResponseJson = await loginRespone.json();
+
+      return testResult(loginResponseJson);
+    } catch (err) {
+      return errorMessage;
+    }
+  }
+};
+
+// API for company validation
+export const companyValidation = async company => {
+  if (!company || company === "") {
+    return Promise.reject(new Error("Do not leave empty field"));
+  }
+
+  // here you should check in a url whether or not the company exists
+
+  if (company === "oomovers") {
+    return Promise.resolve(true);
+  }
+
+  try {
+    const companyResponse = await fetch(
+      `${
+        DOMAIN === "bookamove.com" ? "https" : "http"
+      }://oomovers.${DOMAIN}/api/v1/get_api_keys?account_subdomain=${company}`,
+      {
+        method: "GET",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY)
+      }
+    );
+
+    if (companyResponse.status === 200 && companyResponse.ok) {
+      const credentials = await companyResponse.json();
+
+      await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
+      return Promise.resolve(true);
+    }
+
+    return Promise.reject(new Error("Invalid company"));
+  } catch (err) {
+    return Promise.reject(new Error("An unexpected error has occurred"));
+  }
+};
 
 export const getSchedule = async () => ({
   status: "ok",
@@ -145,9 +240,10 @@ export const saveAvailableTime = async date_available => {
   const company = await AsyncStorage.getItem("company");
   const token = await AsyncStorage.getItem("access_token");
 
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     try {
-      const response = await fetch(`${API_OOMOVERS_URL}update_availablility`, {
+      const response = await fetch(`${customUrl}update_availablility`, {
         method: "POST",
         headers: getHeaders(token, API_OOMOVERS_KEY),
         body: JSON.stringify(date_available)
@@ -168,7 +264,6 @@ export const saveAvailableTime = async date_available => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       const response = await fetch(`${customUrl}update_availablility`, {
         method: "POST",
         headers: getHeaders(token, other_company_key),
@@ -190,9 +285,10 @@ export const getAvailableTime = async () => {
   const company = await AsyncStorage.getItem("company");
   const token = await AsyncStorage.getItem("access_token");
 
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     try {
-      const response = await fetch(`${API_OOMOVERS_URL}get_availablilities`, {
+      const response = await fetch(`${customUrl}get_availablilities`, {
         method: "GET",
         headers: getHeaders(token, API_OOMOVERS_KEY)
       });
@@ -211,7 +307,6 @@ export const getAvailableTime = async () => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       const response = await fetch(`${customUrl}get_availablilities`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
@@ -232,15 +327,13 @@ export const deleteAvailableTime = async id => {
   const company = await AsyncStorage.getItem("company");
   const token = await AsyncStorage.getItem("access_token");
 
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     try {
-      const response = await fetch(
-        `${API_OOMOVERS_URL}delete_availablility/${id}`,
-        {
-          method: "DELETE",
-          headers: getHeaders(token, API_OOMOVERS_KEY)
-        }
-      );
+      const response = await fetch(`${customUrl}delete_availablility/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(token, API_OOMOVERS_KEY)
+      });
       const responseJson = await response.json();
 
       return responseJson;
@@ -254,7 +347,6 @@ export const deleteAvailableTime = async id => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       const response = await fetch(`${customUrl}delete_availablility/${id}`, {
         method: "DELETE",
         headers: getHeaders(token, other_company_key)
@@ -271,101 +363,11 @@ export const deleteAvailableTime = async id => {
   return Promise.reject(new Error("Error in delete availability"));
 };
 
-// API for signin
-export const login = async (data, company) => {
-  function testResult(result) {
-    if (result.error && result.status && result.status === "fail") {
-      return Promise.reject(new Error(`Invalid credentials`));
-    }
-
-    return result;
-  }
-
-  const { email, password } = data;
-  if (!email || !password) {
-    return Promise.reject(new Error("Do not leave empty fields"));
-  }
-
-  if (company === "oomovers") {
-    try {
-      const loginRespone = await fetch(`${API_OOMOVERS_URL}login`, {
-        method: "POST",
-        headers: getHeaders(undefined, API_OOMOVERS_KEY),
-        body: JSON.stringify(data)
-      });
-      const loginResponseJson = await loginRespone.json();
-
-      return testResult(loginResponseJson);
-    } catch (err) {
-      // return invalid company if fails
-      // console.log(err);
-    }
-  }
-
-  if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage.getItem(
-      "API_OTHER_COMPANY_KEY"
-    );
-
-    try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-      const loginRespone = await fetch(`${customUrl}login`, {
-        method: "POST",
-        headers: getHeaders(undefined, other_company_key),
-        body: JSON.stringify(data)
-      });
-      const loginResponseJson = await loginRespone.json();
-
-      return testResult(loginResponseJson);
-    } catch (err) {
-      // return invalid company if fails
-      // console.log(err);
-    }
-  }
-
-  return Promise.reject(new Error("Invalid company"));
-};
-
-// API for company validation
-export const companyValidation = async company => {
-  if (!company || company === "") {
-    return Promise.reject(new Error("Do not leave empty field"));
-  }
-
-  // here you should check in a url whether or not the company exists
-
-  if (company === "oomovers") {
-    return Promise.resolve(true);
-  }
-
-  try {
-    const companyResponse = await fetch(
-      `${API_OOMOVERS_URL}get_api_keys?account_subdomain=${company}`,
-      {
-        method: "GET",
-        headers: getHeaders(undefined, API_OOMOVERS_KEY)
-      }
-    );
-
-    if (companyResponse.status === 200 && companyResponse.ok) {
-      const credentials = await companyResponse.json();
-
-      await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
-      return Promise.resolve(true);
-    }
-
-    return Promise.reject(new Error("Invalid company"));
-  } catch (err) {
-    // console.log(err);
-  }
-
-  return Promise.reject(new Error("Invalid company"));
-};
-
 // API for gets moves records for specific token or user
 export const moves = async (token, company) => {
   if (company === "oomovers") {
-    return fetch(`${API_OOMOVERS_URL}get_move_records`, {
+    const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+    return fetch(`${customUrl}get_move_records`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -393,8 +395,10 @@ export const moves = async (token, company) => {
 
 // API for gets moves records for specific token or user
 export const movesForScroll = async (token, company, pageNumber) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
   if (company === "oomovers") {
-    return fetch(`${API_OOMOVERS_URL}get_move_records?page=${pageNumber}`, {
+    return fetch(`${customUrl}get_move_records?page=${pageNumber}`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -406,7 +410,6 @@ export const movesForScroll = async (token, company, pageNumber) => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}get_move_records?page=${pageNumber}`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
@@ -422,8 +425,9 @@ export const movesForScroll = async (token, company, pageNumber) => {
 
 // API for gets pasts moves records for specific token or user
 export const pastMoves = async (token, company) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${API_OOMOVERS_URL}get_move_records?mode=past`, {
+    return fetch(`${customUrl}get_move_records?mode=past`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -435,7 +439,6 @@ export const pastMoves = async (token, company) => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}get_move_records?mode=past`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
@@ -450,14 +453,13 @@ export const pastMoves = async (token, company) => {
 };
 
 export const pastMovesForScroll = async (token, company, pageNumber) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
   if (company === "oomovers") {
-    return fetch(
-      `${API_OOMOVERS_URL}get_move_records?mode=past&page=${pageNumber}`,
-      {
-        method: "GET",
-        headers: getHeaders(token, API_OOMOVERS_KEY)
-      }
-    ).then(response => response.json());
+    return fetch(`${customUrl}get_move_records?mode=past&page=${pageNumber}`, {
+      method: "GET",
+      headers: getHeaders(token, API_OOMOVERS_KEY)
+    }).then(response => response.json());
   }
 
   if (company !== "oomovers") {
@@ -466,7 +468,6 @@ export const pastMovesForScroll = async (token, company, pageNumber) => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(
         `${customUrl}get_move_records?mode=past&page=${pageNumber}`,
         {
@@ -491,9 +492,10 @@ export const getStatement = async (
   startDate,
   endDate
 ) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     return fetch(
-      `${API_OOMOVERS_URL}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&userId=${userId}`,
+      `${customUrl}get_statements/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,
       {
         method: "GET",
         headers: getHeaders(token, API_OOMOVERS_KEY)
@@ -507,7 +509,6 @@ export const getStatement = async (
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(
         `${customUrl}fill_table_statements_report.json/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&userId=${userId}`,
         {
@@ -526,8 +527,9 @@ export const getStatement = async (
 
 // API for gets moves records for specific token and move
 export const movedetails = async (token, company, id) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${API_OOMOVERS_URL}get_move_details/${id}?env=test`, {
+    return fetch(`${customUrl}get_move_details/${id}?env=test`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -539,7 +541,6 @@ export const movedetails = async (token, company, id) => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}get_move_details/${id}?env=test`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
@@ -555,8 +556,9 @@ export const movedetails = async (token, company, id) => {
 
 // API for driver to save CONFIRM STATUS in database
 export const setConfirmAPI = async (token, company, id) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${API_OOMOVERS_URL}set_confirm_move/${id}/receive_pending`, {
+    return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -568,7 +570,6 @@ export const setConfirmAPI = async (token, company, id) => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
@@ -598,16 +599,14 @@ export const updateMoveDetails = async (
   fieldsToUpdate.forEach(obj => {
     formData.append(obj.fieldId, obj.value);
   });
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
 
   if (company === "oomovers") {
-    return fetch(
-      `${API_OOMOVERS_URL}update_move_details/${moveId}?${params_func}`,
-      {
-        method: "PUT",
-        body: formData,
-        headers: getHeadersForm(token, API_OOMOVERS_KEY)
-      }
-    ).then(response => response.json());
+    return fetch(`${customUrl}update_move_details/${moveId}?${params_func}`, {
+      method: "PUT",
+      body: formData,
+      headers: getHeadersForm(token, API_OOMOVERS_KEY)
+    }).then(response => response.json());
   }
 
   if (company !== "oomovers") {
@@ -616,7 +615,6 @@ export const updateMoveDetails = async (
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       const response = await fetch(
         `${customUrl}update_move_details/${moveId}?${params_func}`,
         {
@@ -640,8 +638,10 @@ export const updateMoveDetails = async (
 export const setCompleteStageAPI = async (token, company, id) => {
   const formData = new FormData();
   formData.append("stage_name", "Complete");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
   if (company === "oomovers") {
-    return fetch(`${API_OOMOVERS_URL}update_move_stage/${id}`, {
+    return fetch(`${customUrl}update_move_stage/${id}`, {
       method: "POST",
       body: formData,
       headers: getHeadersForm(token, API_OOMOVERS_KEY)
@@ -654,7 +654,6 @@ export const setCompleteStageAPI = async (token, company, id) => {
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}update_move_stage/${id}`, {
         method: "POST",
         body: formData,
@@ -678,8 +677,10 @@ export const setSendInvoiceStageAPI = async (
   const formData = new FormData();
   formData.append("send_pay_now_email", payNow);
   formData.append("stage_name", "Invoice");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
   if (company === "oomovers") {
-    return fetch(`${API_OOMOVERS_URL}update_move_stage/${moveId}`, {
+    return fetch(`${customUrl}update_move_stage/${moveId}`, {
       method: "POST",
       body: formData,
       headers: getHeadersForm(token, API_OOMOVERS_KEY)
@@ -692,7 +693,6 @@ export const setSendInvoiceStageAPI = async (
     );
 
     try {
-      const customUrl = API_OOMOVERS_CUSTOM_URL(company);
       return fetch(`${customUrl}update_move_stage/${moveId}`, {
         method: "POST",
         body: formData,
@@ -716,20 +716,32 @@ export const getCitySuggestion = city =>
 export const subsource = async (
   val,
   token // , company_key
-) =>
-  fetch(`${API_OOMOVERS_URL}get_subsource_by_source?source=${val}`, {
-    method: "GET",
-    headers: getHeaders(token, API_OOMOVERS_KEY)
-  }).then(response => response.json());
+) => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
 
-export const WhatRooms = async (token, company_key, id) =>
-  fetch(`${API_OOMOVERS_URL}${id}/get_move_record_rooms`, {
+  return fetch(`${customUrl}get_subsource_by_source?source=${val}`, {
     method: "GET",
     headers: getHeaders(token, API_OOMOVERS_KEY)
   }).then(response => response.json());
+};
 
-export const RoomDetails = async token =>
-  fetch(`${API_OOMOVERS_URL}get_all_rooms`, {
+export const WhatRooms = async (token, company_key, id) => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
+  return fetch(`${customUrl}${id}/get_move_record_rooms`, {
     method: "GET",
     headers: getHeaders(token, API_OOMOVERS_KEY)
   }).then(response => response.json());
+};
+
+export const RoomDetails = async token => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
+  return fetch(`${customUrl}get_all_rooms`, {
+    method: "GET",
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  }).then(response => response.json());
+};

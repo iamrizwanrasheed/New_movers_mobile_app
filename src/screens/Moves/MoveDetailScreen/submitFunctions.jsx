@@ -139,12 +139,18 @@ async function submitWhat(
   const moveId = stateData.move.id;
 
   const dataRequest = [];
-  item.special_cargo.forEach(element => {
+  console.log(item.special_cargo);
+  if(item.special_cargo && item.special_cargo.length>0)
+  {  
+    item.special_cargo.forEach(element => {
     dataRequest.push({
       fieldId: "move_record[special_cargo]",
       value: element.value
     });
   });
+
+  }
+
 
   dataRequest.push(
     {
@@ -188,6 +194,7 @@ async function submitWhat(
   if (data) {
     setStateDatafun(data);
   }
+  setLoadingfun(false);
 }
 
 async function submitWhen(
@@ -393,14 +400,12 @@ async function submitWhere(
 
 async function updateRooms(
   setLoadingfun,
-  setCardTypefun,
-  setShowSavefun,
-  setStateDatafun,
   stateData,
   items,
   whatRoomsDeatils
 ) {
   setLoadingfun(true);
+  console.log(stateData);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
@@ -461,6 +466,7 @@ async function submitLoadingDetails(
   setStateDatafun
 ) {
   setLoadingfun(true);
+  console.log(item);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;

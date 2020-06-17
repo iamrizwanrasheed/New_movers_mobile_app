@@ -58,7 +58,7 @@ function LoginScreen({
 
       signIn(credentials, company, navigate);
     } catch (err) {
-      // console.log(err);
+      console.log(err);
     }
   }
 

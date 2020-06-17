@@ -1,6 +1,7 @@
 import React from "react";
-import { StyleSheet } from "react-native";
 import { View, Text } from "native-base";
+
+import styles from "./stylesNative";
 
 const HoursMove = ({ data }) => (
   <View style={styles.container}>
@@ -11,17 +12,5 @@ const HoursMove = ({ data }) => (
     </Text>
   </View>
 );
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    paddingTop: 15
-  },
-  label: {
-    fontSize: 11,
-    color: "gray"
-  }
-});
 
 export default HoursMove;
