@@ -4,7 +4,8 @@ import { AsyncStorage } from "react-native";
 
 import {
   API_OOMOVERS_KEY,
-  API_OOMOVERS_CUSTOM_URL
+  API_OOMOVERS_CUSTOM_URL,
+  DOMAIN
 } from "../constants/ApiOomovers";
 
 import cities from "./city_locations.json";
@@ -28,6 +29,105 @@ const getHeadersForm = (token, API_KEY) => ({
   Pragma: "no-cache",
   Expires: 0
 });
+
+// API for signin
+export const login = async (data, company) => {
+  const errorMessage = Promise.reject(
+    new Error(`An unexpected error has occurred`)
+  );
+
+  function testResult(result) {
+    if (result.error && result.status && result.status === "fail") {
+      if (result.error === "Invalid email or password") {
+        return Promise.reject(new Error(result.error));
+      }
+
+      return errorMessage;
+    }
+
+    if (Array.isArray(result.errors) && result.errors.length === 1) {
+      return Promise.reject(new Error(`${result.errors[0].detail}`));
+    }
+
+    return Promise.resolve(result);
+  }
+
+  const { email, password } = data;
+  if (!email || !password) {
+    return Promise.reject(new Error("Do not leave empty fields"));
+  }
+
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  if (company === "oomovers") {
+    try {
+      const loginRespone = await fetch(`${customUrl}login`, {
+        method: "POST",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY),
+        body: JSON.stringify(data)
+      });
+
+      const loginResponseJson = await loginRespone.json();
+
+      return testResult(loginResponseJson);
+    } catch (err) {
+      return errorMessage;
+    }
+  } else {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const loginRespone = await fetch(`${customUrl}login`, {
+        method: "POST",
+        headers: getHeaders(undefined, other_company_key),
+        body: JSON.stringify(data)
+      });
+
+      const loginResponseJson = await loginRespone.json();
+
+      return testResult(loginResponseJson);
+    } catch (err) {
+      return errorMessage;
+    }
+  }
+};
+
+// API for company validation
+export const companyValidation = async company => {
+  if (!company || company === "") {
+    return Promise.reject(new Error("Do not leave empty field"));
+  }
+
+  // here you should check in a url whether or not the company exists
+
+  if (company === "oomovers") {
+    return Promise.resolve(true);
+  }
+
+  try {
+    const companyResponse = await fetch(
+      `${
+        DOMAIN === "bookamove.com" ? "https" : "http"
+      }://oomovers.${DOMAIN}/api/v1/get_api_keys?account_subdomain=${company}`,
+      {
+        method: "GET",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY)
+      }
+    );
+
+    if (companyResponse.status === 200 && companyResponse.ok) {
+      const credentials = await companyResponse.json();
+
+      await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
+      return Promise.resolve(true);
+    }
+
+    return Promise.reject(new Error("Invalid company"));
+  } catch (err) {
+    return Promise.reject(new Error("An unexpected error has occurred"));
+  }
+};
 
 export const saveAvailableTime = async date_available => {
   const company = await AsyncStorage.getItem("company");
@@ -154,102 +254,6 @@ export const deleteAvailableTime = async id => {
   }
 
   return Promise.reject(new Error("Error in delete availability"));
-};
-
-// API for signin
-export const login = async (data, company) => {
-  function testResult(result) {
-    if (result.error && result.status && result.status === "fail") {
-      if (result.error === "Invalid email or password") {
-        return Promise.reject(new Error(result.error));
-      }
-
-      return Promise.reject(new Error(`An unexpected error has occurred`));
-    }
-
-    return result;
-  }
-
-  const { email, password } = data;
-  if (!email || !password) {
-    return Promise.reject(new Error("Do not leave empty fields"));
-  }
-
-  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-  if (company === "oomovers") {
-    try {
-      const loginRespone = await fetch(`${customUrl}login`, {
-        method: "POST",
-        headers: getHeaders(undefined, API_OOMOVERS_KEY),
-        body: JSON.stringify(data)
-      });
-      const loginResponseJson = await loginRespone.json();
-
-      return testResult(loginResponseJson);
-    } catch (err) {
-      // return invalid company if fails
-      // console.log(err);
-    }
-  }
-
-  if (company !== "oomovers") {
-    const other_company_key = await AsyncStorage.getItem(
-      "API_OTHER_COMPANY_KEY"
-    );
-
-    try {
-      const loginRespone = await fetch(`${customUrl}login`, {
-        method: "POST",
-        headers: getHeaders(undefined, other_company_key),
-        body: JSON.stringify(data)
-      });
-      const loginResponseJson = await loginRespone.json();
-
-      return testResult(loginResponseJson);
-    } catch (err) {
-      // return invalid company if fails
-      // console.log(err);
-    }
-  }
-
-  return Promise.reject(new Error("Invalid company"));
-};
-
-// API for company validation
-export const companyValidation = async company => {
-  if (!company || company === "") {
-    return Promise.reject(new Error("Do not leave empty field"));
-  }
-
-  // here you should check in a url whether or not the company exists
-
-  if (company === "oomovers") {
-    return Promise.resolve(true);
-  }
-
-  try {
-    const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-    const companyResponse = await fetch(
-      `${customUrl}get_api_keys?account_subdomain=${company}`,
-      {
-        method: "GET",
-        headers: getHeaders(undefined, API_OOMOVERS_KEY)
-      }
-    );
-
-    if (companyResponse.status === 200 && companyResponse.ok) {
-      const credentials = await companyResponse.json();
-
-      await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
-      return Promise.resolve(true);
-    }
-
-    return Promise.reject(new Error("Invalid company"));
-  } catch (err) {
-    // console.log(err);
-  }
-
-  return Promise.reject(new Error("Invalid company"));
 };
 
 // API for gets moves records for specific token or user
