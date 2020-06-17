@@ -2,20 +2,21 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, { useEffect, useState } from "react";
 import { Feather } from "@expo/vector-icons";
-import { StyleSheet } from "react-native";
 import { View, Text, Item, Input } from "native-base";
-import { round } from "../../utils/helperFunction";
+
+import { round } from "../../../utils/helperFunction";
+import styles from "./stylesNatives";
 
 const Packing = ({
   isComplete,
   money,
   onChangeTextHandler,
   permissions,
-  updateCharges,
-  updatePackingAmount,
+  set_timeout,
   stateData,
   timeout,
-  set_timeout
+  updateCharges,
+  updatePackingAmount
 }) => {
   const [
     state_packing_supplies_other,
@@ -104,57 +105,5 @@ const Packing = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  grayLine: {
-    borderBottomColor: "#ccc",
-    borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 10
-  },
-  sectionContainer: {
-    marginBottom: 24,
-    flexDirection: "row",
-    justifyContent: "space-between"
-  },
-  sectionHeader: {
-    marginTop: 8,
-    flexDirection: "row",
-    justifyContent: "space-between"
-  },
-  titleAndIcon: {
-    flexDirection: "row",
-    alignItems: "baseline"
-  },
-  title: {
-    marginLeft: 5,
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  icon: {
-    color: "gray",
-    paddingBottom: 2
-  },
-  amount: {
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  input: {
-    height: 55,
-    borderRadius: 5,
-    backgroundColor: "#ffffff"
-  },
-  fullInput: {
-    width: 350,
-    height: 55,
-    borderRadius: 5,
-    backgroundColor: "#ffffff"
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: "bold",
-    color: "gray"
-  }
-});
 
 export default Packing;

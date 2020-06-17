@@ -1,8 +1,9 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from "react";
-import { StyleSheet } from "react-native";
 import { View, Text } from "native-base";
-import { round } from "../../utils/helperFunction";
+
+import { round } from "../../../utils/helperFunction";
+import styles from "./stylesNative";
 
 const Payment = ({ money, payment }) => (
   <View>
@@ -38,50 +39,5 @@ const Payment = ({ money, payment }) => (
     </View>
   </View>
 );
-
-const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 10,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "baseline"
-  },
-  titleAndIcon: {
-    flexDirection: "row",
-    alignItems: "baseline"
-  },
-  title: {
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  icon: {
-    color: "gray",
-    paddingBottom: 2
-  },
-  amount: {
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  total: {
-    marginTop: 12
-  },
-  grayLine: {
-    borderBottomColor: "#ccc",
-    borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 5
-  },
-  input: {
-    width: "99%",
-    height: 55,
-    borderRadius: 5,
-    backgroundColor: "#ffffff"
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: "bold",
-    color: "gray"
-  }
-});
 
 export default Payment;
