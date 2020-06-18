@@ -24,8 +24,15 @@ import { timeToDecimal } from "../../helperFunction";
 export const calculateMoveCost = (moveCostType, hourlyRate, totalHours) => {
   // console.log("total hours", totalHours);
   let moveCost = 0.0;
-  if (moveCostType === "Hourly" || moveCostType === "") {
-    // console.log("hourlyRate", hourlyRate);
+
+  if (
+    moveCostType === "Hourly" ||
+    moveCostType === "1 Mover Hourly" ||
+    moveCostType === "2 Mover Hourly" ||
+    moveCostType === "3 Mover Hourly" ||
+    moveCostType === "3+ Mover Hourly" ||
+    moveCostType === ""
+  ) {
     moveCost = totalHours * parseFloat(hourlyRate || 0.0);
   }
 

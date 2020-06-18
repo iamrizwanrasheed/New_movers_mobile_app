@@ -67,6 +67,10 @@ function MoveCost({
                 )
               }
             >
+              <Item label="1 Mover Hourly" value="1 Mover Hourly" />
+              <Item label="2 Mover Hourly" value="2 Mover Hourly" />
+              <Item label="3 Mover Hourly" value="3 Mover Hourly" />
+              <Item label="3+ Mover Hourly" value="3+ Mover Hourly" />
               <Item label="Hourly" value="Hourly" />
               <Item label="Flat" value="Flat" />
             </Picker>
