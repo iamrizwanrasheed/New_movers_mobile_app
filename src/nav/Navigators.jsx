@@ -8,10 +8,11 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import { NavigationContainer } from "@react-navigation/native";
 
-import PastMovesContainer from "../containers/Moves/PastMovesContainer";
-import ProfileContainer from "../containers/Profile";
 import MovesContainer from "../containers/Moves/MovesContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
+import MyMovesContainer from "../containers/Moves/MyMoveContainer";
+import PastMovesContainer from "../containers/Moves/PastMovesContainer";
+import ProfileContainer from "../containers/Profile";
 import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
 import StatementContainer from "../containers/Statement/StatementContainer";
@@ -67,6 +68,7 @@ function MovesTop() {
     >
       <Tab.Screen name="BOOKED MOVES" component={MovesContainer} />
       <Tab.Screen name="Past Moves" component={PastMovesContainer} />
+      <Tab.Screen name="My Moves" component={MyMovesContainer} />
     </Tab.Navigator>
   );
 }

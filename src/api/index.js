@@ -315,6 +315,35 @@ export const pastMoves = async (token, company) => {
   return Promise.reject(new Error("Invalid company"));
 };
 
+// API for gets pasts moves records for specific token or user
+export const myMoves = async (token, company) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  if (company === "oomovers") {
+    return fetch(`${customUrl}get_move_records?mode=past`, {
+      method: "GET",
+      headers: getHeaders(token, API_OOMOVERS_KEY)
+    }).then(response => response.json());
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      return fetch(`${customUrl}get_move_records?mode=past`, {
+        method: "GET",
+        headers: getHeaders(token, other_company_key)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
 // API for gets statement records for specific token or user
 export const getStatement = async (
   token,

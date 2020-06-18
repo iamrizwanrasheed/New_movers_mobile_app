@@ -5,10 +5,11 @@ import thunk from "redux-thunk";
 // Navigation
 import companyReducer from "../reducers/companyReducer";
 import loginReducer from "../reducers/loginReducer";
+import moveDetailReducer from "../reducers/moveDetailReducer";
 import movesReducer from "../reducers/movesReducer";
+import myMovesReducer from "../reducers/myMoveReducer";
 import pastMovesReducer from "../reducers/pastMoveReducer";
 import statementReducer from "../reducers/statementReducer";
-import moveDetailReducer from "../reducers/moveDetailReducer";
 import scheduleReducer from "../reducers/scheduleReducer";
 import userReducer from "../reducers/userReducer";
 
@@ -19,10 +20,11 @@ export default createStore(
   combineReducers({
     company: companyReducer,
     login: loginReducer,
+    moveDetail: moveDetailReducer,
     moves: movesReducer,
+    myMove: myMovesReducer,
     pastMove: pastMovesReducer,
     statement: statementReducer,
-    moveDetail: moveDetailReducer,
     schedule: scheduleReducer,
     user: userReducer
   }),

@@ -1,6 +1,6 @@
 import { AsyncStorage } from "react-native";
 import { getFirstTodayIndex } from "../../utils/helperFunction";
-import { moves, pastMoves } from "../../api";
+import { moves, pastMoves, myMoves } from "../../api";
 import {
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,
@@ -76,6 +76,35 @@ export const pastMovesAction = navigate => async dispatch => {
       );
     } else {
       dispatch(getDataError("PAST_MOVES", response.error));
+      AsyncStorage.removeItem("access_token", () => {
+        navigate("LoginStack", {
+          screen: "Login"
+        });
+      });
+    }
+  } catch (err) {
+    dispatch(getDataFailure("PAST_MOVES"));
+  }
+};
+
+export const myMovesAction = navigate => async dispatch => {
+  dispatch(getData("MY_MOVES"));
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const response = await myMoves(token, company);
+
+    if (response.status === "ok") {
+      const firstTodayIndex = response.move_records.findIndex(
+        getFirstTodayIndex
+      );
+      dispatch(
+        getDataSuccess("MY_MOVES", response.move_records, firstTodayIndex)
+      );
+    } else {
+      dispatch(getDataError("MY_MOVES", response.error));
       AsyncStorage.removeItem("access_token", () => {
         navigate("LoginStack", {
           screen: "Login"
