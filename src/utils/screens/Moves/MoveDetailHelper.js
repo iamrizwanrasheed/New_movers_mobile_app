@@ -28,8 +28,11 @@ export const calculateMoveCost = (moveCostType, hourlyRate, totalHours) => {
   // 1 Mover Hourly // Hourly
   if (
     moveCostType === "Hourly" ||
-    moveCostType === "" ||
-    moveCostType === "1 Mover Hourly"
+    moveCostType === "1 Mover Hourly" ||
+    moveCostType === "2 Mover Hourly" ||
+    moveCostType === "3 Mover Hourly" ||
+    moveCostType === "3+ Mover Hourly" ||
+    moveCostType === ""
   ) {
     // console.log("hourlyRate", hourlyRate);
     moveCost = totalHours * parseFloat(hourlyRate || 0.0);
