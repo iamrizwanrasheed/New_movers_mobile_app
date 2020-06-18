@@ -2,18 +2,8 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function MoveHourlyRate(value, data, updateMoveHourlyRate) {
-  // let newTotalCost;
-  // let totalCostWithTaxes;
-  // let newBalanceDue;
-  // let timeStart;
-  // let timeStop;
-  // let timeBreak;
-  // let timeDiff;
-  // let timeDiffDecimal;
-  // let timeDiffFormatted;
-  // let allCost;
-
   let valueIn = value.replace("$", "");
+  // console.log("valueIn", valueIn);
   valueIn = valueIn || 0;
 
   const timeStart = data.money.start_time;
@@ -22,6 +12,8 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
   const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
   const timeDiffDecimal = timeDiff.diffInDecimal || 0;
   const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
+
+  // console.log("data.money.move_cost.cost_type", data.money.move_cost.cost_type);
 
   const allCost = recalculateAllCosts(
     data.money.move_cost.cost_type,
@@ -152,6 +144,8 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
     //   value: allCost.pstTax
     // }
   ];
+
+  // console.log("newMoveCost", allCost.newMoveCost);
 
   updateMoveHourlyRate(
     data.move.id,

@@ -139,18 +139,16 @@ async function submitWhat(
   const moveId = stateData.move.id;
 
   const dataRequest = [];
-  console.log(item.special_cargo);
-  if(item.special_cargo && item.special_cargo.length>0)
-  {  
+  // console.log(item.special_cargo);
+  // if(item.special_cargo && item.special_cargo.length>0)
+  {
     item.special_cargo.forEach(element => {
-    dataRequest.push({
-      fieldId: "move_record[special_cargo]",
-      value: element.value
+      dataRequest.push({
+        fieldId: "move_record[special_cargo]",
+        value: element.value
+      });
     });
-  });
-
   }
-
 
   dataRequest.push(
     {
@@ -398,14 +396,9 @@ async function submitWhere(
   setLoadingfun(false);
 }
 
-async function updateRooms(
-  setLoadingfun,
-  stateData,
-  items,
-  whatRoomsDeatils
-) {
+async function updateRooms(setLoadingfun, stateData, items, whatRoomsDeatils) {
   setLoadingfun(true);
-  console.log(stateData);
+  // console.log(stateData);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
@@ -466,7 +459,7 @@ async function submitLoadingDetails(
   setStateDatafun
 ) {
   setLoadingfun(true);
-  console.log(item);
+  // console.log(item);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
@@ -803,7 +796,7 @@ function showCardExpand(
 }
 
 function onSend(messages = []) {
-  console.log(messages);
+  // console.log(messages);
   // this.setState(previousState => ({
   //   // messages: GiftedChat.append(previousState.messages, [{ ...messages[0], sent: true, image: 'https://i.ytimg.com/vi/EK_glgkT42g/hqdefault.jpg' }]),
   //   messages: GiftedChat.append(previousState.messages, messages)

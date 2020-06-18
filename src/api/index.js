@@ -32,17 +32,15 @@ const getHeadersForm = (token, API_KEY) => ({
 
 // API for signin
 export const login = async (data, company) => {
-  const errorMessage = Promise.reject(
-    new Error(`An unexpected error has occurred`)
-  );
-
   function testResult(result) {
     if (result.error && result.status && result.status === "fail") {
       if (result.error === "Invalid email or password") {
         return Promise.reject(new Error(result.error));
       }
 
-      return errorMessage;
+      return Promise.reject(
+        new Error(`An unexpected error has occurred me ejecuto`)
+      );
     }
 
     if (Array.isArray(result.errors) && result.errors.length === 1) {
@@ -70,7 +68,9 @@ export const login = async (data, company) => {
 
       return testResult(loginResponseJson);
     } catch (err) {
-      return errorMessage;
+      return Promise.reject(
+        new Error(`An unexpected error has occurred me ejecuto`)
+      );
     }
   } else {
     const other_company_key = await AsyncStorage.getItem(
@@ -88,7 +88,9 @@ export const login = async (data, company) => {
 
       return testResult(loginResponseJson);
     } catch (err) {
-      return errorMessage;
+      return Promise.reject(
+        new Error(`An unexpected error has occurred me ejecuto`)
+      );
     }
   }
 };
