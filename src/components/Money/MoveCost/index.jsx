@@ -19,6 +19,7 @@ import styles from "./stylesNatives";
 function MoveCost({
   money,
   permissions,
+  what,
   when,
   actionName,
   handleActionButton,
@@ -26,6 +27,7 @@ function MoveCost({
   onChangeTextHandler,
   updateMoveCostType,
   updateMoveHourlyRate,
+  updateMoveCargoWeight,
   stateData,
   timeout,
   set_timeout
@@ -73,6 +75,7 @@ function MoveCost({
               <Item label="3+ Mover Hourly" value="3+ Mover Hourly" />
               <Item label="Hourly" value="Hourly" />
               <Item label="Flat" value="Flat" />
+              <Item label="$ Per Pound" value="$ Per Pound" />
             </Picker>
           </View>
         </View>
@@ -104,24 +107,51 @@ function MoveCost({
         </View>
 
         <View style={{ flex: 1 }}>
-          <Text style={styles.label}>MIN TOTAL TIME</Text>
-          <ButtonTimePicker
-            style={styles.input}
-            title="Min Total Time"
-            type="min_total_time"
-            isEditable={
-              !!(
-                (actionName === "start" ||
-                  actionName === "stop" ||
-                  actionName === "sendInvoice" ||
-                  actionName === "submit") &&
-                permissions.can_edit_my_moves
-              )
-            }
-            is24Hour
-            value={money.move_cost.minimum_time}
-            handleActionButton={handleActionButton}
-          />
+          <Text style={styles.label}>
+            {money.move_cost.cost_type === "$ Per Pound"
+              ? "WEIGHT (LBS)"
+              : "MIN TOTAL TIME"}
+          </Text>
+
+          {money.move_cost.cost_type === "$ Per Pound" ? (
+            <Item regular style={styles.input}>
+              <Input
+                placeholderTextColor="gray"
+                defaultValue={`${what.cargo_weight || 0}`}
+                editable={!isComplete && permissions.can_edit_my_moves}
+                style={styles.input}
+                onChange={event =>
+                  onChangeTextHandler(
+                    timeout,
+                    set_timeout,
+                    event.nativeEvent.text,
+                    "cargo_weight",
+                    stateData,
+                    updateMoveCargoWeight
+                  )
+                }
+                keyboardType="decimal-pad"
+              />
+            </Item>
+          ) : (
+            <ButtonTimePicker
+              style={styles.input}
+              title="Min Total Time"
+              type="min_total_time"
+              isEditable={
+                !!(
+                  (actionName === "start" ||
+                    actionName === "stop" ||
+                    actionName === "sendInvoice" ||
+                    actionName === "submit") &&
+                  permissions.can_edit_my_moves
+                )
+              }
+              is24Hour
+              value={money.move_cost.minimum_time}
+              handleActionButton={handleActionButton}
+            />
+          )}
         </View>
       </View>
 

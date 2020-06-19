@@ -1,5 +1,6 @@
 import MoveCostType from "./MoveCostType";
 import MoveHourlyRate from "./MoveHourlyRate";
+import MoveCargoWeight from "./MoveCargoWeight";
 import DiscoundType from "./DiscoundType";
 import DiscoundType2 from "./DiscoundType2";
 import DiscoundType3 from "./DiscoundType3";
@@ -35,6 +36,7 @@ import StairChargeType from "./StairChargeType";
 export {
   MoveCostType,
   MoveHourlyRate,
+  MoveCargoWeight,
   DiscoundType,
   DiscoundType2,
   DiscoundType3,

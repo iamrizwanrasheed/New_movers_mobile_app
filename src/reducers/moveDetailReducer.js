@@ -26,6 +26,7 @@ import {
   UPDATING_DATA_ERROR,
   SET_MOVE_COST_TYPE_SUCCESS,
   SET_MOVE_HOURLY_RATE_SUCCESS,
+  SET_MOVE_CARGO_WEIGHT_RATE_SUCCESS,
   SET_DISCOUNT_TYPE1_SUCCESS,
   SET_DISCOUNT_AMOUNT1_SUCCESS,
   SET_DISCOUNT_NOTES1_SUCCESS,
@@ -502,6 +503,58 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.move_cost,
               move_cost: action.moveCost,
               hourly_rate: action.value
+            },
+            discount: {
+              ...state.data.money.discount,
+              discount: action.discount1Cost,
+              discount2: action.discount2Cost,
+              discount3: action.discount3Cost,
+              discountthree_p_cash_discount:
+                action.newTotalCostCalculateThreePercent,
+              discountfive_p_seniors_discount:
+                action.newTotalCostCalculateFiveSeniorsPercent,
+              discountten_p_mid_month_discount:
+                action.newTotalCostCalculateTenMidMonthPercent
+            },
+            fuel: {
+              ...state.data.money.fuel,
+              fuel_cost: action.fuelCost
+            },
+            insurance: {
+              ...state.data.money.insurance,
+              insurance_cost: action.insuranceCost
+            },
+            stair_charge: {
+              ...state.data.money.stair_charge,
+              stair_charge_cost: action.stairChargeCost
+            }
+          },
+          move: {
+            ...state.data.move,
+            total_cost: action.totalCostWithTaxes,
+            balance_due: action.balanceDue,
+            gst_hst: action.hstTax,
+            pst: action.pstTax
+          }
+        };
+        return {
+          ...state,
+          data,
+          updating: false
+        };
+
+      case SET_MOVE_CARGO_WEIGHT_RATE_SUCCESS:
+        data = {
+          ...state.data,
+          what: {
+            ...state.data.what,
+            cargo_weight: action.value
+          },
+          money: {
+            ...state.data.money,
+            move_cost: {
+              ...state.data.money.move_cost,
+              move_cost: action.moveCost
             },
             discount: {
               ...state.data.money.discount,

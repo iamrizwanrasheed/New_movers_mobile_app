@@ -24,6 +24,7 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
     data.when.details.estimation_time,
     data.money.move_cost.minimum_time,
     valueIn,
+    data.what.cargo_weight,
 
     data.move.discount_selected,
     data.money.discount.amount,

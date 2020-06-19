@@ -3,6 +3,7 @@
 import {
   MoveCostType,
   MoveHourlyRate,
+  MoveCargoWeight,
   DiscoundType,
   DiscoundType2,
   DiscoundType3,
@@ -55,6 +56,11 @@ function onChangeTextHandler(
       if (type === "move_hourly_rate") {
         // MoveHourlyRate(value, data, updateMoveHourlyRate);
         MoveHourlyRate(value, data, actionForChange);
+      }
+
+      if (type === "cargo_weight") {
+        // MoveHourlyRate(value, data, updateMoveHourlyRate);
+        MoveCargoWeight(value, data, actionForChange);
       }
 
       /** Discount */
