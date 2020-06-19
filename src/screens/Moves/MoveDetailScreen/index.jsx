@@ -166,7 +166,7 @@ function MoveDetailScreen(props) {
       moveId
     );
     const { data: roomDetails } = await RoomDetails(token);
- console.log(roomDetails,"roomDetails",whatRoomData,"whatRoomData")
+    // console.log(roomDetails, "roomDetails", whatRoomData, "whatRoomData");
     if (whatRoomData && roomDetails) {
       let lengthofRooms = 0;
       roomDetails.forEach(element => {
@@ -756,7 +756,7 @@ function MoveDetailScreen(props) {
                 </ExpandableCard>
               ) : null}
 
-              {stateData && stateData.what && whatRoomsList.length>0 ? (
+              {stateData && stateData.what && whatRoomsList.length > 0 ? (
                 <ExpandableCard
                   cardType={cardType}
                   clearData={() => setShowContentWhat("")}

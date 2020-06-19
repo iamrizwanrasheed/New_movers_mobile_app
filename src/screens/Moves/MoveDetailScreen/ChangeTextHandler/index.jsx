@@ -42,49 +42,7 @@ function onChangeTextHandler(
   type,
   data,
   actionForChange
-  // updateMoveCostType,
-  // updateMoveHourlyRate,
-  // updateDiscount1Type,
-  // updateDiscount2Type,
-  // updateDiscount3Type,
-  // updateDiscount1Amount,
-  // updateDiscount2Amount,
-  // updateDiscount3Amount,
-  // updateDiscount1Notes,
-  // updateDiscount2Notes,
-  // updateDiscount3Notes,
-  // updateCharges,
-  // updatePackingAmount,
-  // updateOtherCostAmount,
-  // updateSurchargeCostAmount,
-  // updateFuelType,
-  // updateFuelAmount,
-  // updateFuelKilometers,
-  // updateInsuranceType,
-  // updateInsuranceAmount,
-  // updateInsuranceValuation,
-  // updateFerryCostAmount,
-  // updateTipCostAmount,
-  // updateSettlementCostAmount,
-  // updateDeposit,
-  // updateGstTaxChecked,
-  // updatePstTaxChecked
 ) {
-  // let newTotalCost;
-  // let totalCostWithTaxes;
-  // let newBalanceDue;
-  // let timeStart;
-  // let timeStop;
-  // let timeBreak;
-  // let timeDiff;
-  // let timeDiffDecimal;
-  // let timeDiffFormatted;
-  // let allCost;
-
-  /** */
-  // const { data } = this.state;
-  // const totalTip =
-  //   (data && data.money && data.money.tip && data.money.tip.amount) || 0;
   if (timeout) clearTimeout(timeout);
   set_timeout(
     setTimeout(() => {

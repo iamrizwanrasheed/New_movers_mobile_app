@@ -132,9 +132,9 @@ export const pastMovesActionForScroll = (
     const company = await AsyncStorage.getItem("company");
 
     const response = await pastMovesForScroll(token, company, pageNumber);
-    console.log("opa", response.move_records.length);
 
     if (response.status === "ok") {
+      console.log(response.move_records.length);
       if (response.move_records.length > 0) {
         dispatch(getDataSuccessScroll("MOVES", response.move_records));
       }

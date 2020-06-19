@@ -76,7 +76,7 @@ function MovesScreen({
 
   function handleLoadMore() {
     console.log("entre");
-    // fetchMyMovesForScroll(navigate, moves.pageNumber, [...moves.data]);
+    fetchMyMovesForScroll(navigate, moves.pageNumber, [...moves.data]);
   }
 
   return (
@@ -101,7 +101,7 @@ function MovesScreen({
               (a, b) => new Date(b.move_time) - new Date(a.move_time)
             )}
             renderItem={({ item }) => (
-              <View key={`${item.id}`}>
+              <View key={`${item.id}-${new Date(item.move_time)}`}>
                 <Cards
                   move={item}
                   navigation={navigation}
@@ -118,7 +118,7 @@ function MovesScreen({
           <FlatList
             data={moves.data}
             renderItem={({ item }) => (
-              <View key={`${item.id}`}>
+              <View key={`${item.id}-${new Date(item.move_time)}`}>
                 <Cards
                   key={item.id}
                   move={item}

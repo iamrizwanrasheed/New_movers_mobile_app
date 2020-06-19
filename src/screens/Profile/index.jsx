@@ -1,5 +1,7 @@
 /* eslint-disable no-nested-ternary */
+
 import React, { useEffect, useState } from "react";
+import { CommonActions } from "@react-navigation/native";
 
 import { AsyncStorage, StatusBar } from "react-native";
 import { Container, Root, Text, View } from "native-base";
@@ -14,6 +16,8 @@ import {
   getProfilesAction,
   openModalProfileAction
 } from "../../actions/Profile/profileAction";
+
+// import { logoutUser } from "../../actions/Auth/loginAction";
 
 import styles from "./stylesNatives";
 
@@ -73,6 +77,18 @@ function Profile({ navigation, user }) {
 
   function logout() {
     try {
+      // dispatch(logoutUser());
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 1,
+          routes: [
+            {
+              name: "LoginStack",
+              params: { user: "LoginCompany" }
+            }
+          ]
+        })
+      );
       AsyncStorage.clear().then(() => {
         navigation.navigate("LoginStack", {
           screen: "LoginCompany"
