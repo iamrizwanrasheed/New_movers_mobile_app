@@ -160,7 +160,7 @@ export default function WhatSection({
       actionsProps.updateMoveCargoWeight
     );
     // what.cargo_weight = val;
-    editWhat(stateWhat);
+    // editWhat(stateWhat);
   }
 
   function onChangemoveVolume(val) {
@@ -433,7 +433,7 @@ export default function WhatSection({
                 borderColor="#cccccc"
                 borderRadius={4}
                 containerStyle={{
-                  marginTop: 20,
+                  marginTop: 14,
                   borderColor: "#ccc",
                   borderWidth: 1
                 }}
@@ -472,7 +472,7 @@ export default function WhatSection({
               }}
             >
               <Label numberOfLines={1} style={styles.lablenew}>
-                {moveVolume ? "VOLUME" : null}
+                {moveVolume || moveWeight ? "VOLUME" : null}
               </Label>
               <OutlinedTextField
                 tintColor="#666666"
