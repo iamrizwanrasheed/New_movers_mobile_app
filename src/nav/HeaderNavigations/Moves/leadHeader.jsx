@@ -103,7 +103,7 @@ function LeadHeader({ navigation }) {
             <FontAwesome5 name="search" size={20} color="#fff" />
           </View>
         ) : (
-          <Button onPress={() => openSearch(true)}>
+          <Button transparent onPress={() => openSearch(true)}>
             <FontAwesome5 name="search" size={20} color="#aaaaaa" />
           </Button>
         )}

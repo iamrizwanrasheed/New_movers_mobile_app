@@ -11,7 +11,7 @@ const LeadFilter = () => {
   const [boxSalesFlag, changeBoxSalesFlag] = useState(false);
 
   return (
-    <View style={styles.container}>
+    <View style={styles.containerLead}>
       <View style={{ flex: 1 }}>
         <Label
           numberOfLines={1}
