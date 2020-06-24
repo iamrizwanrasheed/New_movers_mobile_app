@@ -1,14 +1,34 @@
 import React, { useState } from "react";
-import { View } from "react-native";
-import { Label, CheckBox } from "native-base";
+import { CheckBox, Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
+import { useDispatch } from "react-redux";
+import { View } from "react-native";
+
+import { filterLead } from "../../../../actions/Moves/headerAction";
 
 import styles from "./stylesNative";
 
 const LeadFilter = () => {
-  const [value, changeValue] = useState("1");
+  const [estimatorValue, changeEstimatorValue] = useState("1");
   const [boxQuote, changeBoxQuote] = useState(false);
   const [boxSalesFlag, changeBoxSalesFlag] = useState(false);
+
+  const dispatch = useDispatch();
+
+  function onChangeEstimator(text) {
+    changeEstimatorValue(text);
+    dispatch(filterLead({ name: "estimator", value: text }));
+  }
+
+  function onChangeCheckBox(name, value) {
+    if (name === "quote") {
+      changeBoxQuote(value);
+    } else if (name === "salesflag") {
+      changeBoxSalesFlag(value);
+    }
+
+    dispatch(filterLead({ name, value }));
+  }
 
   return (
     <View style={styles.containerLead}>
@@ -29,7 +49,7 @@ const LeadFilter = () => {
           ESTIMATOR
         </Label>
         <Dropdown
-          value={value}
+          value={estimatorValue}
           fontSize={14}
           activeLineWidth={0}
           lineWidth={0}
@@ -59,7 +79,7 @@ const LeadFilter = () => {
           }}
           dropdownOffset={{ top: 0, left: 20 }}
           containerStyle={styles.containerStyleDropDown}
-          onChangeText={text => changeValue(text)}
+          onChangeText={text => onChangeEstimator(text)}
         />
       </View>
       <View style={{ flex: 1, marginLeft: 15 }}>
@@ -72,7 +92,7 @@ const LeadFilter = () => {
         >
           <CheckBox
             checked={boxQuote}
-            onPress={() => changeBoxQuote(!boxQuote)}
+            onPress={() => onChangeCheckBox("quote", !boxQuote)}
             style={{
               alignSelf: "center",
               borderColor: boxQuote ? "#4285f4" : "#888",
@@ -100,7 +120,7 @@ const LeadFilter = () => {
         >
           <CheckBox
             checked={boxSalesFlag}
-            onPress={() => changeBoxSalesFlag(!boxSalesFlag)}
+            onPress={() => onChangeCheckBox("salesflag", !boxSalesFlag)}
             style={{
               alignSelf: "center",
               borderColor: boxSalesFlag ? "#4285f4" : "#888",

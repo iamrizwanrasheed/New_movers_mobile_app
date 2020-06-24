@@ -7,7 +7,8 @@ import { Dimensions, Image, TextInput } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 import {
   changeComplete,
-  changeOpenComplete
+  changeOpenComplete,
+  cleanComplete
 } from "../../../actions/Moves/headerAction";
 
 const IconImage = require("../../../images/logo.png");
@@ -24,6 +25,11 @@ function CompleteHeader({ navigation }) {
 
   function openSearch(statusOpen) {
     dispatch(changeOpenComplete(statusOpen));
+  }
+
+  function closedSearch(statusOpen) {
+    dispatch(changeOpenComplete(statusOpen));
+    dispatch(cleanComplete());
   }
 
   return (
@@ -44,7 +50,7 @@ function CompleteHeader({ navigation }) {
         }}
       >
         {openComplete ? (
-          <Button transparent onPress={() => openSearch(false)}>
+          <Button transparent onPress={() => closedSearch(false)}>
             <FontAwesome5 name="arrow-left" size={20} color="#aaaaaa" />
           </Button>
         ) : (

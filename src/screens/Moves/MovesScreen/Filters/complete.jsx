@@ -1,15 +1,37 @@
 import React, { useState } from "react";
-import { View } from "react-native";
-import { Label, CheckBox } from "native-base";
+import { CheckBox, Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
+import { useDispatch } from "react-redux";
+import { View } from "react-native";
+
+import { filterComplete } from "../../../../actions/Moves/headerAction";
 
 import styles from "./stylesNative";
 
 const CompleteFilter = () => {
-  const [value, changeValue] = useState("1");
+  const [flagValue, changeFlagValue] = useState("1");
+  const [reviewValue, changeReviewValue] = useState("1");
   const [unpaid, changeUnpaid] = useState(false);
   const [accountingFlag, changeAccountingFlag] = useState(false);
   const [supportFlag, changeSupportFlag] = useState(false);
+
+  const dispatch = useDispatch();
+
+  function onChange(name, value) {
+    if (name === "flag") {
+      changeFlagValue(value);
+    } else if (name === "review") {
+      changeReviewValue(value);
+    } else if (name === "unpaid") {
+      changeUnpaid(value);
+    } else if (name === "accoutingflag") {
+      changeAccountingFlag(value);
+    } else if (name === "supportflag") {
+      changeSupportFlag(value);
+    }
+
+    dispatch(filterComplete({ name, value }));
+  }
 
   return (
     <View style={styles.containerComplete}>
@@ -24,7 +46,7 @@ const CompleteFilter = () => {
             FLAG
           </Label>
           <Dropdown
-            value={value}
+            value={flagValue}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
@@ -54,7 +76,7 @@ const CompleteFilter = () => {
             }}
             dropdownOffset={{ top: 0, left: 20 }}
             containerStyle={styles.containerStyleDropDown}
-            onChangeText={text => changeValue(text)}
+            onChangeText={text => onChange("flag", text)}
           />
         </View>
 
@@ -63,7 +85,7 @@ const CompleteFilter = () => {
             REVIEW STATUS
           </Label>
           <Dropdown
-            value={value}
+            value={reviewValue}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
@@ -93,7 +115,7 @@ const CompleteFilter = () => {
             }}
             dropdownOffset={{ top: 0, left: 20 }}
             containerStyle={styles.containerStyleDropDown}
-            onChangeText={text => changeValue(text)}
+            onChangeText={text => onChange("review", text)}
           />
         </View>
       </View>
@@ -108,7 +130,7 @@ const CompleteFilter = () => {
           >
             <CheckBox
               checked={unpaid}
-              onPress={() => changeUnpaid(!unpaid)}
+              onPress={() => onChange("unpaid", !unpaid)}
               style={{
                 borderColor: unpaid ? "#4285f4" : "#888",
                 backgroundColor: unpaid ? "#4285f4" : "#fff",
@@ -133,7 +155,7 @@ const CompleteFilter = () => {
           >
             <CheckBox
               checked={accountingFlag}
-              onPress={() => changeAccountingFlag(!accountingFlag)}
+              onPress={() => onChange("accoutingflag", !accountingFlag)}
               style={{
                 borderColor: accountingFlag ? "#4285f4" : "#888",
                 backgroundColor: accountingFlag ? "#4285f4" : "#fff",
@@ -158,7 +180,7 @@ const CompleteFilter = () => {
           >
             <CheckBox
               checked={supportFlag}
-              onPress={() => changeSupportFlag(!supportFlag)}
+              onPress={() => onChange("supportflag", !supportFlag)}
               style={{
                 borderColor: supportFlag ? "#4285f4" : "#888",
                 backgroundColor: supportFlag ? "#4285f4" : "#fff",

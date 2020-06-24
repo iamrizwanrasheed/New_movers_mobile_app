@@ -1,19 +1,41 @@
 import {
-  LEAD_HEADER,
+  CLEAN_LEADS,
+  FILTERS_LEADS,
   IS_LEAD,
-  BOOKED_HEADER,
+  LEAD_HEADER,
+  CLEAN_BOOKED,
+  FILTERS_BOOKED,
   IS_BOOKED,
-  COMPLETE_HEADER,
-  IS_COMPLETE
+  BOOKED_HEADER,
+  CLEAN_COMPLETE,
+  FILTERS_COMPLETE,
+  IS_COMPLETE,
+  COMPLETE_HEADER
 } from "../constants/headersInput";
 
 const initialState = {
   lead: "",
   isLead: false,
+  estimator: "",
+  quote: "",
+  salesflag: "",
+  //
   booked: "",
   isBooked: false,
+  booker: "",
+  crewmember: "",
+  unconfirmeby: "",
+  truck: "",
+  cancelledmoves: "",
+  operationssflag: "",
+  //
   complete: "",
-  isComplete: false
+  isComplete: false,
+  flag: "",
+  review: "",
+  unpaid: "",
+  accoutingflag: "",
+  supportflag: ""
 };
 
 export default function headerReducer(state = initialState, action) {
@@ -29,6 +51,20 @@ export default function headerReducer(state = initialState, action) {
           ...state,
           openLead: action.isOpen
         };
+      case CLEAN_LEADS:
+        return {
+          ...state,
+          lead: "",
+          isLead: false,
+          estimator: "",
+          quote: "",
+          salesflag: ""
+        };
+      case FILTERS_LEADS:
+        return {
+          ...state,
+          [action.dataFilter.name]: action.dataFilter.value
+        };
       case BOOKED_HEADER:
         return {
           ...state,
@@ -39,6 +75,23 @@ export default function headerReducer(state = initialState, action) {
           ...state,
           openBooked: action.isOpen
         };
+      case CLEAN_BOOKED:
+        return {
+          ...state,
+          booked: "",
+          isBooked: false,
+          booker: "",
+          crewmember: "",
+          unconfirmeby: "",
+          truck: "",
+          cancelledmoves: "",
+          operationssflag: ""
+        };
+      case FILTERS_BOOKED:
+        return {
+          ...state,
+          [action.dataFilter.name]: action.dataFilter.value
+        };
       case COMPLETE_HEADER:
         return {
           ...state,
@@ -48,6 +101,22 @@ export default function headerReducer(state = initialState, action) {
         return {
           ...state,
           openComplete: action.isOpen
+        };
+      case CLEAN_COMPLETE:
+        return {
+          ...state,
+          complete: "",
+          isComplete: false,
+          flag: "",
+          review: "",
+          unpaid: "",
+          accoutingflag: "",
+          supportflag: ""
+        };
+      case FILTERS_COMPLETE:
+        return {
+          ...state,
+          [action.dataFilter.name]: action.dataFilter.value
         };
       default:
         return state;

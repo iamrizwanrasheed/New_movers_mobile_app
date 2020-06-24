@@ -1,6 +1,14 @@
-export const LEAD_HEADER = "LEAD_HEADER";
+export const CLEAN_LEADS = "CLEAN_LEADS";
+export const FILTERS_LEADS = "FILTERS_LEADS";
 export const IS_LEAD = "IS_LEAD";
-export const BOOKED_HEADER = "BOOKED_HEADER";
+export const LEAD_HEADER = "LEAD_HEADER";
+
+export const CLEAN_BOOKED = "CLEAN_BOOKED";
+export const FILTERS_BOOKED = "FILTERS_BOOKED";
 export const IS_BOOKED = "IS_BOOKED";
-export const COMPLETE_HEADER = "COMPLETE_HEADER";
+export const BOOKED_HEADER = "BOOKED_HEADER";
+
+export const CLEAN_COMPLETE = "CLEAN_COMPLETE";
+export const FILTERS_COMPLETE = "FILTERS_COMPLETE";
 export const IS_COMPLETE = "IS_COMPLETE";
+export const COMPLETE_HEADER = "COMPLETE_HEADER";

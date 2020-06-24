@@ -1,10 +1,16 @@
 import {
-  LEAD_HEADER,
+  CLEAN_LEADS,
+  FILTERS_LEADS,
   IS_LEAD,
-  BOOKED_HEADER,
+  LEAD_HEADER,
+  CLEAN_BOOKED,
+  FILTERS_BOOKED,
   IS_BOOKED,
-  COMPLETE_HEADER,
-  IS_COMPLETE
+  BOOKED_HEADER,
+  CLEAN_COMPLETE,
+  FILTERS_COMPLETE,
+  IS_COMPLETE,
+  COMPLETE_HEADER
 } from "../../constants/headersInput";
 
 const item = "HEADER";
@@ -21,6 +27,17 @@ const changeOpenLead = isOpen => ({
   isOpen
 });
 
+const cleanLead = () => ({
+  type: CLEAN_LEADS,
+  item
+});
+
+const filterLead = dataFilter => ({
+  type: FILTERS_LEADS,
+  item,
+  dataFilter
+});
+
 const changeBooked = text => ({
   type: BOOKED_HEADER,
   item,
@@ -31,6 +48,17 @@ const changeOpenBooked = isOpen => ({
   type: IS_BOOKED,
   item,
   isOpen
+});
+
+const cleanBooked = () => ({
+  type: CLEAN_BOOKED,
+  item
+});
+
+const filterBooked = dataFilter => ({
+  type: FILTERS_BOOKED,
+  item,
+  dataFilter
 });
 
 const changeComplete = text => ({
@@ -45,11 +73,28 @@ const changeOpenComplete = isOpen => ({
   isOpen
 });
 
+const cleanComplete = () => ({
+  type: CLEAN_COMPLETE,
+  item
+});
+
+const filterComplete = dataFilter => ({
+  type: FILTERS_COMPLETE,
+  item,
+  dataFilter
+});
+
 export {
   changeLead,
   changeOpenLead,
+  cleanLead,
+  filterLead,
   changeBooked,
   changeOpenBooked,
+  cleanBooked,
+  filterBooked,
   changeComplete,
-  changeOpenComplete
+  changeOpenComplete,
+  cleanComplete,
+  filterComplete
 };

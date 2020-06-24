@@ -7,7 +7,8 @@ import { Dimensions, Image, TextInput } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 import {
   changeLead,
-  changeOpenLead
+  changeOpenLead,
+  cleanLead
 } from "../../../actions/Moves/headerAction";
 
 const IconImage = require("../../../images/logo.png");
@@ -24,6 +25,11 @@ function LeadHeader({ navigation }) {
 
   function openSearch(statusOpen) {
     dispatch(changeOpenLead(statusOpen));
+  }
+
+  function closedSearch(statusOpen) {
+    dispatch(changeOpenLead(statusOpen));
+    dispatch(cleanLead());
   }
 
   return (
@@ -44,7 +50,7 @@ function LeadHeader({ navigation }) {
         }}
       >
         {openLead ? (
-          <Button transparent onPress={() => openSearch(false)}>
+          <Button transparent onPress={() => closedSearch(false)}>
             <FontAwesome5 name="arrow-left" size={20} color="#aaaaaa" />
           </Button>
         ) : (

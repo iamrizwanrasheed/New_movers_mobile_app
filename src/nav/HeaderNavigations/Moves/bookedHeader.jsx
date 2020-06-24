@@ -7,7 +7,8 @@ import { Dimensions, Image, TextInput } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 import {
   changeBooked,
-  changeOpenBooked
+  changeOpenBooked,
+  cleanBooked
 } from "../../../actions/Moves/headerAction";
 
 const IconImage = require("../../../images/logo.png");
@@ -24,6 +25,11 @@ function BookedHeader({ navigation }) {
 
   function openSearch(statusOpen) {
     dispatch(changeOpenBooked(statusOpen));
+  }
+
+  function closedSearch(statusOpen) {
+    dispatch(changeOpenBooked(statusOpen));
+    dispatch(cleanBooked());
   }
 
   return (
@@ -44,7 +50,7 @@ function BookedHeader({ navigation }) {
         }}
       >
         {openBooked ? (
-          <Button transparent onPress={() => openSearch(false)}>
+          <Button transparent onPress={() => closedSearch(false)}>
             <FontAwesome5 name="arrow-left" size={20} color="#aaaaaa" />
           </Button>
         ) : (

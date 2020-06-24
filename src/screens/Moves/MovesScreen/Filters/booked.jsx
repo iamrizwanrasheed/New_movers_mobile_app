@@ -1,7 +1,10 @@
 import React, { useState } from "react";
-import { View } from "react-native";
-import { Label, CheckBox } from "native-base";
+import { CheckBox, Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
+import { useDispatch } from "react-redux";
+import { View } from "react-native";
+
+import { filterBooked } from "../../../../actions/Moves/headerAction";
 
 import styles from "./stylesNative";
 
@@ -12,6 +15,26 @@ const BookedFilter = () => {
   const [truck, changeTruck] = useState("1");
   const [cancelledMoves, changeCancelledMoves] = useState(false);
   const [operationsFlag, changeOperationsFlag] = useState(false);
+
+  const dispatch = useDispatch();
+
+  function onChange(name, value) {
+    if (name === "booker") {
+      changeBooker(value);
+    } else if (name === "crewmember") {
+      changeCrewMember(value);
+    } else if (name === "unconfirmeby") {
+      changeUnconfirmedBy(value);
+    } else if (name === "truck") {
+      changeTruck(value);
+    } else if (name === "cancelledmoves") {
+      changeCancelledMoves(value);
+    } else if (name === "operationssflag") {
+      changeOperationsFlag(value);
+    }
+
+    dispatch(filterBooked({ name, value }));
+  }
 
   return (
     <View style={styles.containerBooked}>
@@ -57,7 +80,7 @@ const BookedFilter = () => {
             }}
             dropdownOffset={{ top: 0, left: 20 }}
             containerStyle={styles.containerStyleDropDown}
-            onChangeText={text => changeBooker(text)}
+            onChangeText={text => onChange("booker", text)}
           />
         </View>
 
@@ -97,7 +120,7 @@ const BookedFilter = () => {
             }}
             dropdownOffset={{ top: 0, left: 20 }}
             containerStyle={styles.containerStyleDropDown}
-            onChangeText={text => changeCrewMember(text)}
+            onChangeText={text => onChange("crewmember", text)}
           />
         </View>
       </View>
@@ -143,7 +166,7 @@ const BookedFilter = () => {
             }}
             dropdownOffset={{ top: 0, left: 20 }}
             containerStyle={styles.containerStyleDropDown}
-            onChangeText={text => changeUnconfirmedBy(text)}
+            onChangeText={text => onChange("unconfirmeby", text)}
           />
         </View>
 
@@ -183,7 +206,7 @@ const BookedFilter = () => {
             }}
             dropdownOffset={{ top: 0, left: 20 }}
             containerStyle={styles.containerStyleDropDown}
-            onChangeText={text => changeTruck(text)}
+            onChangeText={text => onChange("truck", text)}
           />
         </View>
       </View>
@@ -198,7 +221,7 @@ const BookedFilter = () => {
           >
             <CheckBox
               checked={cancelledMoves}
-              onPress={() => changeCancelledMoves(!cancelledMoves)}
+              onPress={() => onChange("cancelledmoves", !cancelledMoves)}
               style={{
                 borderColor: cancelledMoves ? "#4285f4" : "#888",
                 backgroundColor: cancelledMoves ? "#4285f4" : "#fff",
@@ -223,7 +246,7 @@ const BookedFilter = () => {
           >
             <CheckBox
               checked={operationsFlag}
-              onPress={() => changeOperationsFlag(!operationsFlag)}
+              onPress={() => onChange("operationssflag", !operationsFlag)}
               style={{
                 borderColor: operationsFlag ? "#4285f4" : "#888",
                 backgroundColor: operationsFlag ? "#4285f4" : "#fff",
