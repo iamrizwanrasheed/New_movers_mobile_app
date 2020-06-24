@@ -3,7 +3,11 @@ import { bindActionCreators } from "redux";
 import { movesAction } from "../../actions/Moves/movesAction";
 import MovesScreen from "../../screens/Moves/MovesScreen";
 
-const mapStateToProps = state => ({ moves: state.moves });
+const mapStateToProps = state => ({
+  moves: state.moves,
+  headerType: "lead",
+  headerOpen: state.headerReducer.openLead
+});
 const mapDispatchToProps = dispatch => ({
   fetchMyMoves: bindActionCreators(movesAction, dispatch)
 });

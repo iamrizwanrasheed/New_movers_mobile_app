@@ -1,0 +1,245 @@
+import React, { useState } from "react";
+import { View } from "react-native";
+import { Label, CheckBox } from "native-base";
+import { Dropdown } from "react-native-material-dropdown";
+
+import styles from "./stylesNative";
+
+const BookedFilter = () => {
+  const [booker, changeBooker] = useState("1");
+  const [crewMember, changeCrewMember] = useState("1");
+  const [unconfirmedBy, changeUnconfirmedBy] = useState("1");
+  const [truck, changeTruck] = useState("1");
+  const [cancelledMoves, changeCancelledMoves] = useState(false);
+  const [operationsFlag, changeOperationsFlag] = useState(false);
+
+  return (
+    <View style={styles.containerBooked}>
+      <View
+        style={{
+          flex: 1,
+          flexDirection: "row"
+        }}
+      >
+        <View style={{ flex: 1, paddingRight: 5, paddingLeft: 5 }}>
+          <Label numberOfLines={1} style={styles.labelDropdown}>
+            BOOKER
+          </Label>
+
+          <Dropdown
+            value={booker}
+            fontSize={14}
+            activeLineWidth={0}
+            lineWidth={0}
+            placeholder="booker"
+            placeholderStyle={{
+              color: "#cccccc",
+              fontFamily: "OpenSans-bold",
+              fontSize: 14
+            }}
+            textColor="#444444"
+            data={[
+              {
+                value: "1",
+                label: "Test1"
+              },
+              {
+                value: "2",
+                label: "Test2"
+              }
+            ]}
+            inputContainerStyle={{ paddingLeft: 7 }}
+            labelHeight={15}
+            pickerStyle={{
+              borderBottomColor: "transparent",
+              paddingLeft: 8,
+              borderWidth: 0
+            }}
+            dropdownOffset={{ top: 0, left: 20 }}
+            containerStyle={styles.containerStyleDropDown}
+            onChangeText={text => changeBooker(text)}
+          />
+        </View>
+
+        <View style={{ flex: 1, paddingRight: 5, paddingLeft: 5 }}>
+          <Label numberOfLines={1} style={styles.labelDropdown}>
+            CREW MEMBER
+          </Label>
+
+          <Dropdown
+            value={crewMember}
+            fontSize={14}
+            activeLineWidth={0}
+            lineWidth={0}
+            placeholder="Crew Member"
+            placeholderStyle={{
+              color: "#cccccc",
+              fontFamily: "OpenSans-bold",
+              fontSize: 14
+            }}
+            textColor="#444444"
+            data={[
+              {
+                value: "1",
+                label: "Test1"
+              },
+              {
+                value: "2",
+                label: "Test2"
+              }
+            ]}
+            inputContainerStyle={{ paddingLeft: 7 }}
+            labelHeight={15}
+            pickerStyle={{
+              borderBottomColor: "transparent",
+              paddingLeft: 8,
+              borderWidth: 0
+            }}
+            dropdownOffset={{ top: 0, left: 20 }}
+            containerStyle={styles.containerStyleDropDown}
+            onChangeText={text => changeCrewMember(text)}
+          />
+        </View>
+      </View>
+
+      <View
+        style={{
+          flex: 1,
+          flexDirection: "row"
+        }}
+      >
+        <View style={{ flex: 1, paddingRight: 5, paddingLeft: 5 }}>
+          <Label numberOfLines={1} style={styles.labelDropdown}>
+            UNCONFIRMED BY
+          </Label>
+          <Dropdown
+            value={unconfirmedBy}
+            fontSize={14}
+            activeLineWidth={0}
+            lineWidth={0}
+            placeholder="Unconfirmed By"
+            placeholderStyle={{
+              color: "#cccccc",
+              fontFamily: "OpenSans-bold",
+              fontSize: 14
+            }}
+            textColor="#444444"
+            data={[
+              {
+                value: "1",
+                label: "Test1"
+              },
+              {
+                value: "2",
+                label: "Test2"
+              }
+            ]}
+            inputContainerStyle={{ paddingLeft: 7 }}
+            labelHeight={15}
+            pickerStyle={{
+              borderBottomColor: "transparent",
+              paddingLeft: 8,
+              borderWidth: 0
+            }}
+            dropdownOffset={{ top: 0, left: 20 }}
+            containerStyle={styles.containerStyleDropDown}
+            onChangeText={text => changeUnconfirmedBy(text)}
+          />
+        </View>
+
+        <View style={{ flex: 1, paddingRight: 5, paddingLeft: 5 }}>
+          <Label numberOfLines={1} style={styles.labelDropdown}>
+            BOOKER
+          </Label>
+
+          <Dropdown
+            value={truck}
+            fontSize={14}
+            activeLineWidth={0}
+            lineWidth={0}
+            placeholder="booker"
+            placeholderStyle={{
+              color: "#cccccc",
+              fontFamily: "OpenSans-bold",
+              fontSize: 14
+            }}
+            textColor="#444444"
+            data={[
+              {
+                value: "1",
+                label: "Test1"
+              },
+              {
+                value: "2",
+                label: "Test2"
+              }
+            ]}
+            inputContainerStyle={{ paddingLeft: 7 }}
+            labelHeight={15}
+            pickerStyle={{
+              borderBottomColor: "transparent",
+              paddingLeft: 8,
+              borderWidth: 0
+            }}
+            dropdownOffset={{ top: 0, left: 20 }}
+            containerStyle={styles.containerStyleDropDown}
+            onChangeText={text => changeTruck(text)}
+          />
+        </View>
+      </View>
+
+      <View style={{ flex: 0.5, flexDirection: "row" }}>
+        <View style={{ flex: 1, marginLeft: 15 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}
+          >
+            <CheckBox
+              checked={cancelledMoves}
+              onPress={() => changeCancelledMoves(!cancelledMoves)}
+              style={{
+                borderColor: cancelledMoves ? "#4285f4" : "#888",
+                backgroundColor: cancelledMoves ? "#4285f4" : "#fff",
+                borderWidth: 2,
+                borderRadius: 5
+              }}
+              color="#4285f4"
+            />
+            <Label numberOfLines={1} style={styles.labelCheckbox}>
+              Cancelled Moves
+            </Label>
+          </View>
+        </View>
+
+        <View style={{ flex: 1 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center"
+            }}
+          >
+            <CheckBox
+              checked={operationsFlag}
+              onPress={() => changeOperationsFlag(!operationsFlag)}
+              style={{
+                borderColor: operationsFlag ? "#4285f4" : "#888",
+                backgroundColor: operationsFlag ? "#4285f4" : "#fff",
+                borderWidth: 2,
+                borderRadius: 5
+              }}
+              color="#4285f4"
+            />
+            <Label numberOfLines={1} style={styles.labelCheckbox}>
+              Operations Flag
+            </Label>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default BookedFilter;

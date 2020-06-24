@@ -4,6 +4,7 @@ import thunk from "redux-thunk";
 
 // Navigation
 import companyReducer from "../reducers/companyReducer";
+import headerReducer from "../reducers/headerMoves";
 import loginReducer from "../reducers/loginReducer";
 import moveDetailReducer from "../reducers/moveDetailReducer";
 import movesReducer from "../reducers/movesReducer";
@@ -19,6 +20,7 @@ const middleware = () => applyMiddleware(thunk); // logger
 export default createStore(
   combineReducers({
     company: companyReducer,
+    headerReducer,
     login: loginReducer,
     moveDetail: moveDetailReducer,
     moves: movesReducer,
