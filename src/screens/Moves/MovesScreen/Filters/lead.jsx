@@ -17,7 +17,9 @@ const LeadFilter = () => {
 
   function onChangeEstimator(text) {
     changeEstimatorValue(text);
+    changeBoxQuote(true);
     dispatch(filterLead({ name: "estimator", value: text }));
+    dispatch(filterLead({ name: "quotes", value: true }));
   }
 
   function onChangeCheckBox(name, value) {

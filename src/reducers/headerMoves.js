@@ -17,8 +17,8 @@ const initialState = {
   lead: "",
   isLead: false,
   estimator: "",
-  quote: "",
-  salesflag: "",
+  quote: false,
+  salesflag: false,
   //
   booked: "",
   isBooked: false,
@@ -26,16 +26,16 @@ const initialState = {
   crewmember: "",
   unconfirmeby: "",
   truck: "",
-  cancelledmoves: "",
-  operationssflag: "",
+  cancelledmoves: false,
+  operationssflag: false,
   //
   complete: "",
   isComplete: false,
   flag: "",
   review: "",
-  unpaid: "",
-  accoutingflag: "",
-  supportflag: ""
+  unpaid: false,
+  accoutingflag: false,
+  supportflag: false
 };
 
 export default function headerReducer(state = initialState, action) {

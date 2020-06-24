@@ -8,14 +8,23 @@ import { useSelector, useDispatch } from "react-redux";
 import {
   changeComplete,
   changeOpenComplete,
-  cleanComplete
+  cleanComplete,
+  searchComplete
 } from "../../../actions/Moves/headerAction";
 
 const IconImage = require("../../../images/logo.png");
 
 function CompleteHeader({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
-  const { complete, openComplete } = useSelector(state => state.headerReducer);
+  const {
+    complete,
+    openComplete,
+    flag,
+    review,
+    unpaid,
+    accoutingflag,
+    supportflag
+  } = useSelector(state => state.headerReducer);
 
   const dispatch = useDispatch();
 
@@ -30,6 +39,12 @@ function CompleteHeader({ navigation }) {
   function closedSearch(statusOpen) {
     dispatch(changeOpenComplete(statusOpen));
     dispatch(cleanComplete());
+  }
+
+  function search() {
+    dispatch(
+      searchComplete(complete, flag, review, unpaid, accoutingflag, supportflag)
+    );
   }
 
   return (
@@ -96,7 +111,8 @@ function CompleteHeader({ navigation }) {
         }}
       >
         {openComplete ? (
-          <View
+          <Button
+            transparent
             style={{
               width: 40,
               height: 40,
@@ -105,9 +121,10 @@ function CompleteHeader({ navigation }) {
               backgroundColor: "#4285f4",
               borderRadius: 20
             }}
+            onPress={search}
           >
             <FontAwesome5 name="search" size={20} color="#fff" />
-          </View>
+          </Button>
         ) : (
           <Button transparent onPress={() => openSearch(true)}>
             <FontAwesome5 name="search" size={20} color="#aaaaaa" />

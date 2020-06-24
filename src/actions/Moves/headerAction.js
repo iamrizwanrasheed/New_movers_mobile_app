@@ -84,17 +84,55 @@ const filterComplete = dataFilter => ({
   dataFilter
 });
 
+const searchLead = (lead, estimator, quote, salesflag) => async dispatch => {
+  console.log(lead, estimator, quote, salesflag);
+};
+
+const searchBooked = (
+  booked,
+  booker,
+  crewmember,
+  unconfirmeby,
+  truck,
+  cancelledmoves,
+  operationssflag
+) => async dispatch => {
+  console.log(
+    booked,
+    booker,
+    crewmember,
+    unconfirmeby,
+    truck,
+    cancelledmoves,
+    operationssflag
+  );
+};
+
+const searchComplete = (
+  complete,
+  flag,
+  review,
+  unpaid,
+  accoutingflag,
+  supportflag
+) => async dispatch => {
+  console.log(complete, flag, review, unpaid, accoutingflag, supportflag);
+};
+
 export {
   changeLead,
   changeOpenLead,
   cleanLead,
   filterLead,
+  searchLead,
   changeBooked,
   changeOpenBooked,
   cleanBooked,
   filterBooked,
+  searchBooked,
   changeComplete,
   changeOpenComplete,
   cleanComplete,
-  filterComplete
+  filterComplete,
+  searchComplete
 };

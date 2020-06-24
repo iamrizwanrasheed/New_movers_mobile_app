@@ -8,14 +8,24 @@ import { useSelector, useDispatch } from "react-redux";
 import {
   changeBooked,
   changeOpenBooked,
-  cleanBooked
+  cleanBooked,
+  searchBooked
 } from "../../../actions/Moves/headerAction";
 
 const IconImage = require("../../../images/logo.png");
 
 function BookedHeader({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
-  const { booked, openBooked } = useSelector(state => state.headerReducer);
+  const {
+    booked,
+    openBooked,
+    booker,
+    crewmember,
+    unconfirmeby,
+    truck,
+    cancelledmoves,
+    operationssflag
+  } = useSelector(state => state.headerReducer);
 
   const dispatch = useDispatch();
 
@@ -30,6 +40,20 @@ function BookedHeader({ navigation }) {
   function closedSearch(statusOpen) {
     dispatch(changeOpenBooked(statusOpen));
     dispatch(cleanBooked());
+  }
+
+  function search() {
+    dispatch(
+      searchBooked(
+        booked,
+        booker,
+        crewmember,
+        unconfirmeby,
+        truck,
+        cancelledmoves,
+        operationssflag
+      )
+    );
   }
 
   return (
@@ -96,7 +120,8 @@ function BookedHeader({ navigation }) {
         }}
       >
         {openBooked ? (
-          <View
+          <Button
+            transparent
             style={{
               width: 40,
               height: 40,
@@ -105,9 +130,10 @@ function BookedHeader({ navigation }) {
               backgroundColor: "#4285f4",
               borderRadius: 20
             }}
+            onPress={search}
           >
             <FontAwesome5 name="search" size={20} color="#fff" />
-          </View>
+          </Button>
         ) : (
           <Button transparent onPress={() => openSearch(true)}>
             <FontAwesome5 name="search" size={20} color="#aaaaaa" />

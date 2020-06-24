@@ -8,14 +8,17 @@ import { useSelector, useDispatch } from "react-redux";
 import {
   changeLead,
   changeOpenLead,
-  cleanLead
+  cleanLead,
+  searchLead
 } from "../../../actions/Moves/headerAction";
 
 const IconImage = require("../../../images/logo.png");
 
 function LeadHeader({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
-  const { lead, openLead } = useSelector(state => state.headerReducer);
+  const { lead, openLead, estimator, quote, salesflag } = useSelector(
+    state => state.headerReducer
+  );
 
   const dispatch = useDispatch();
 
@@ -30,6 +33,10 @@ function LeadHeader({ navigation }) {
   function closedSearch(statusOpen) {
     dispatch(changeOpenLead(statusOpen));
     dispatch(cleanLead());
+  }
+
+  function search() {
+    dispatch(searchLead(lead, estimator, quote, salesflag));
   }
 
   return (
@@ -96,7 +103,8 @@ function LeadHeader({ navigation }) {
         }}
       >
         {openLead ? (
-          <View
+          <Button
+            transparent
             style={{
               width: 40,
               height: 40,
@@ -105,9 +113,10 @@ function LeadHeader({ navigation }) {
               backgroundColor: "#4285f4",
               borderRadius: 20
             }}
+            onPress={search}
           >
             <FontAwesome5 name="search" size={20} color="#fff" />
-          </View>
+          </Button>
         ) : (
           <Button transparent onPress={() => openSearch(true)}>
             <FontAwesome5 name="search" size={20} color="#aaaaaa" />
