@@ -5,12 +5,18 @@ import {
   FETCHING_DATA_SUCCESS_LOGIN,
   FETCHING_DATA_ERROR_LOGIN,
   FETCHING_DATA_FAILURE_LOGIN,
-  USER_LOAD
+  USER_LOAD,
+  USER_LOGOUT
 } from "../../constants/ActionType";
 
 export const getData = item => ({
   type: FETCHING_DATA_LOGIN,
   item
+});
+
+export const logoutUser = () => ({
+  type: USER_LOGOUT,
+  item: "LOGIN"
 });
 
 export const getDataSuccess = (item, data = null) => ({
@@ -40,8 +46,7 @@ export const getDataFailure = (item, reason) => ({
 export const loginAction = (
   credentials,
   company,
-  navigate,
-  isProfile = false
+  navigate
 ) => async dispatch => {
   dispatch(getData("LOGIN"));
   try {
@@ -86,7 +91,8 @@ export const loginAction = (
       await AsyncStorage.setItem("current_password", credentials.password);
       await AsyncStorage.setItem("current_username", user.name);
       await AsyncStorage.setItem("user", JSON.stringify(user));
-      navigate("Home", { screen: isProfile ? "Profile" : "Moves" });
+
+      navigate("Home", { screen: "Moves" });
     } else {
       dispatch(getDataError("LOGIN", response.error));
     }

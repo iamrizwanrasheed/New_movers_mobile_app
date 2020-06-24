@@ -2,7 +2,7 @@
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable react/no-unused-state */
 import React, { useEffect, useState } from "react";
-import { Button, Icon, Label, Text } from "native-base";
+import { Button, Label, Text } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 import {

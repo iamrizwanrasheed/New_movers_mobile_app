@@ -9,6 +9,7 @@ import {
   UPDATE_CHARGE_SUCCESS,
   SET_MOVE_COST_TYPE_SUCCESS,
   SET_MOVE_HOURLY_RATE_SUCCESS,
+  SET_MOVE_CARGO_WEIGHT_RATE_SUCCESS,
   SET_CONFIRM_DATA_SUCCESS,
   SET_COST_HOURLY_MINIMUM_TIME_DATA_SUCCESS,
   SET_ESTIMATED_WORK_TIME_DATA_SUCCESS,
@@ -577,6 +578,45 @@ export const updateMoveHourlyRateSuccess = (
   timeDiffFormatted
 ) => ({
   type: SET_MOVE_HOURLY_RATE_SUCCESS,
+  item,
+  value,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
+  totalCostWithTaxes,
+  hstTax,
+  // pstTax,
+  balanceDue,
+  timeDiffFormatted
+});
+
+export const updateMoveCargoWeightSuccess = (
+  item,
+  value,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  stairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
+  totalCostWithTaxes,
+  hstTax,
+  // pstTax,
+  balanceDue,
+  timeDiffFormatted
+) => ({
+  type: SET_MOVE_CARGO_WEIGHT_RATE_SUCCESS,
   item,
   value,
   moveCost,
@@ -2165,6 +2205,69 @@ export const updateMoveCostType = (
   }
 };
 
+export const updateMoveCargoWeight = (
+  moveId,
+  fieldsToUpdate,
+  value,
+  moveCost,
+  discount1Cost,
+  discount2Cost,
+  discount3Cost,
+  fuelCost,
+  insuranceCost,
+  newStairChargeCost,
+  newTotalCostCalculateThreePercent,
+  newTotalCostCalculateFiveSeniorsPercent,
+  newTotalCostCalculateTenMidMonthPercent,
+  totalCostWithTaxes,
+  hstTax,
+  // pstTax,
+  balanceDue,
+  timeBreak,
+  timeDiffFormatted
+) => async dispatch => {
+  dispatch(updateData("MOVEDETAIL"));
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+    if (response.status === "ok") {
+      dispatch(
+        updateMoveCargoWeightSuccess(
+          "MOVEDETAIL",
+          value,
+          moveCost,
+          discount1Cost,
+          discount2Cost,
+          discount3Cost,
+          fuelCost,
+          insuranceCost,
+          newStairChargeCost,
+          newTotalCostCalculateThreePercent,
+          newTotalCostCalculateFiveSeniorsPercent,
+          newTotalCostCalculateTenMidMonthPercent,
+          totalCostWithTaxes,
+          hstTax,
+          // pstTax,
+          balanceDue,
+          timeDiffFormatted
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
+};
+
 export const updateMoveHourlyRate = (
   moveId,
   fieldsToUpdate,
@@ -2196,6 +2299,7 @@ export const updateMoveHourlyRate = (
       fieldsToUpdate,
       []
     );
+
     if (response.status === "ok") {
       dispatch(
         updateMoveHourlyRateSuccess(

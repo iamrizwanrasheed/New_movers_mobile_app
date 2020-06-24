@@ -166,7 +166,7 @@ function MoveDetailScreen(props) {
       moveId
     );
     const { data: roomDetails } = await RoomDetails(token);
- console.log(roomDetails,"roomDetails",whatRoomData,"whatRoomData")
+    // console.log(roomDetails, "roomDetails", whatRoomData, "whatRoomData");
     if (whatRoomData && roomDetails) {
       let lengthofRooms = 0;
       roomDetails.forEach(element => {
@@ -756,7 +756,7 @@ function MoveDetailScreen(props) {
                 </ExpandableCard>
               ) : null}
 
-              {stateData && stateData.what && whatRoomsList.length>0 ? (
+              {stateData && stateData.what && whatRoomsList.length > 0 ? (
                 <ExpandableCard
                   cardType={cardType}
                   clearData={() => setShowContentWhat("")}
@@ -814,6 +814,7 @@ function MoveDetailScreen(props) {
                   // changecard={changeExpanstion}
                 >
                   <WhatSection
+                    money={stateData.money}
                     what={stateData.what}
                     whatRoomslist={whatRooms}
                     allRoomsList={whatRoomsList}
@@ -824,6 +825,10 @@ function MoveDetailScreen(props) {
                     editShowSave={editShowSave}
                     setStateDatafun={setStateDatafun}
                     whatRoomsDeatils={whatRoomsDeatils}
+                    onChangeTextHandler={onChangeTextHandler}
+                    actionsProps={props}
+                    timeout={timeout}
+                    set_timeout={set_timeout}
                     // roomsopenCloseexpancard={roomsopenCloseexpancard}
                   />
                   {renderAlerts(
@@ -1095,6 +1100,7 @@ function MoveDetailScreen(props) {
                   <MoneySection
                     money={stateData.money}
                     move={stateData.move}
+                    what={stateData.what}
                     when={stateData.when}
                     where={stateData.where}
                     permissions={stateData.permissions}

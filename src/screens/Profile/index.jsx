@@ -1,17 +1,33 @@
 /* eslint-disable no-nested-ternary */
 import React from "react";
 // import Expo from "expo";
+import { CommonActions } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import { ScrollView, AsyncStorage, Image, StatusBar } from "react-native";
-
 import { Root, Container, Content, View, Text, Input, Item } from "native-base";
+// import { useDispatch } from "react-redux";
+
+// import { logoutUser } from "../../actions/Auth/loginAction";
 
 import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
 
 function Profile({ navigation, user }) {
+  // const dispatch = useDispatch();
   function logout() {
     try {
+      // dispatch(logoutUser());
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 1,
+          routes: [
+            {
+              name: "LoginStack",
+              params: { user: "LoginCompany" }
+            }
+          ]
+        })
+      );
       AsyncStorage.clear().then(() => {
         navigation.navigate("LoginStack", {
           screen: "LoginCompany"
@@ -24,11 +40,6 @@ function Profile({ navigation, user }) {
 
   return (
     <Root>
-      {/* <KeyboardAvoidingView
-        behavior="padding"
-        style={styles.container}
-        keyboardVerticalOffset={80}
-      > */}
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
       <Container padder>
@@ -212,111 +223,8 @@ function Profile({ navigation, user }) {
               </SignOutTouchableOpacity>
             </View>
           </View>
-
-          {/* <View style={styles.sectionContainer}>
-              <View
-                style={{
-                  flex: 1,
-                  marginRight: 8,
-                  borderBottomWidth: 2,
-                  paddingBottom: 10,
-                  borderColor: "#ccc"
-                }}
-              >
-                <Text
-                  style={{ fontSize: 18, color: "#4c4c4c", fontWeight: "bold" }}
-                >
-                  Estimator/Booker Shares
-                </Text>
-              </View>
-            </View>
-
-            <View style={styles.sectionContainer}>
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>MOVE COST</Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="gray"
-                    placeholder="0.0"
-                    defaultValue=""
-                    editable={false}
-                    keyboardType="number-pad"
-                  />
-                </Item>
-              </View>
-
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>FUEL</Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="gray"
-                    placeholder="Fuel"
-                    defaultValue=""
-                    editable={false}
-                  />
-                </Item>
-              </View>
-
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>INSURANCE</Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="gray"
-                    placeholder="Insurance"
-                    defaultValue=""
-                    editable={false}
-                  />
-                </Item>
-              </View>
-            </View>
-
-            <View style={styles.sectionContainer}>
-              <View
-                style={{
-                  flex: 1,
-                  marginRight: 8
-                }}
-              >
-                <Text style={styles.label}>OTHER</Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="gray"
-                    placeholder="Other"
-                    defaultValue=""
-                    editable={false}
-                    keyboardType="number-pad"
-                  />
-                </Item>
-              </View>
-
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>SURCHARGE</Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="gray"
-                    placeholder="Surcharge"
-                    defaultValue=""
-                    editable={false}
-                  />
-                </Item>
-              </View>
-
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.label}>PACKING</Text>
-                <Item regular style={styles.input}>
-                  <Input
-                    placeholderTextColor="gray"
-                    placeholder="Packing"
-                    defaultValue=""
-                    editable={false}
-                  />
-                </Item>
-              </View>
-            </View> */}
         </Content>
       </Container>
-
-      {/* </KeyboardAvoidingView> */}
     </Root>
   );
 }
