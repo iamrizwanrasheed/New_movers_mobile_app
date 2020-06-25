@@ -5,7 +5,7 @@ import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
 import { RefreshControl, StatusBar } from "react-native";
-// import { withNavigationFocus } from "@react-navigation";
+
 import BookedFilter from "./Filters/booked";
 import CompleteFilter from "./Filters/complete";
 import LeadFilter from "./Filters/lead";
@@ -19,13 +19,14 @@ const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
 function MovesScreen({
-  navigation,
-  route,
   fetchMyMoves,
+  headerOpen,
+  headerSearchStatus,
+  headerType,
   isFocused,
   moves,
-  headerType,
-  headerOpen
+  navigation,
+  route
 }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
@@ -69,7 +70,16 @@ function MovesScreen({
   //   return null;
   // }
 
-  function refreshControl() {
+  function refreshControl(statusRefresh, typeRefresh) {
+    if (typeRefresh === "headerRefresh") {
+      return (
+        <RefreshControl
+          refreshing={statusRefresh}
+          // onRefresh={() => fetchMyMoves(navigate)}
+        />
+      );
+    }
+
     return (
       <RefreshControl
         refreshing={moves.isFetching}
@@ -99,7 +109,14 @@ function MovesScreen({
 
       {headerOpen ? returnHeader(headerType) : null}
 
-      <Content padder refreshControl={refreshControl()}>
+      <Content
+        padder
+        refreshControl={
+          headerSearchStatus
+            ? refreshControl(headerSearchStatus, "headerRefresh")
+            : refreshControl(moves.isFetching, "movesRefresh")
+        }
+      >
         {moves.data && !moves.isFetching && moves.data.length === 0 && (
           <NoMoves />
         )}
@@ -146,4 +163,3 @@ MovesScreen.navigationOptions = () => ({
 });
 
 export default MovesScreen;
-// export default withNavigationFocus(MovesScreen);

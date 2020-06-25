@@ -10,11 +10,13 @@ import {
   CLEAN_COMPLETE,
   FILTERS_COMPLETE,
   IS_COMPLETE,
-  COMPLETE_HEADER
+  COMPLETE_HEADER,
+  LOADING_STATUS_SEARCH_IN_HEADER
 } from "../constants/headersInput";
 
 const initialState = {
   lead: "",
+  loadingLead: false,
   isLead: false,
   estimator: "",
   quote: false,
@@ -24,6 +26,7 @@ const initialState = {
   isBooked: false,
   booker: "",
   crewmember: "",
+  loadingBooked: false,
   unconfirmeby: "",
   truck: "",
   cancelledmoves: false,
@@ -32,6 +35,7 @@ const initialState = {
   complete: "",
   isComplete: false,
   flag: "",
+  loadingComplete: false,
   review: "",
   unpaid: false,
   accoutingflag: false,
@@ -117,6 +121,11 @@ export default function headerReducer(state = initialState, action) {
         return {
           ...state,
           [action.dataFilter.name]: action.dataFilter.value
+        };
+      case LOADING_STATUS_SEARCH_IN_HEADER:
+        return {
+          ...state,
+          [action.statusSearch.nameStatus]: action.statusSearch.valueStatus
         };
       default:
         return state;

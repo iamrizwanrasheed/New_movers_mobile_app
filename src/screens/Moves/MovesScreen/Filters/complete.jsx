@@ -9,8 +9,8 @@ import { filterComplete } from "../../../../actions/Moves/headerAction";
 import styles from "./stylesNative";
 
 const CompleteFilter = () => {
-  const [flagValue, changeFlagValue] = useState("1");
-  const [reviewValue, changeReviewValue] = useState("1");
+  const [flagValue, changeFlagValue] = useState("");
+  const [reviewValue, changeReviewValue] = useState("");
   const [unpaid, changeUnpaid] = useState(false);
   const [accountingFlag, changeAccountingFlag] = useState(false);
   const [supportFlag, changeSupportFlag] = useState(false);
@@ -59,12 +59,20 @@ const CompleteFilter = () => {
             textColor="#444444"
             data={[
               {
-                value: "1",
-                label: "Test1"
+                value: "accounting",
+                label: "Accounting"
               },
               {
-                value: "2",
-                label: "Test2"
+                value: "operations",
+                label: "Operations"
+              },
+              {
+                value: "sales",
+                label: "Sales"
+              },
+              {
+                value: "support",
+                label: "Support"
               }
             ]}
             inputContainerStyle={{ paddingLeft: 7 }}

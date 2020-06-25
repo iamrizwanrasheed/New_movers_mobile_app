@@ -9,10 +9,10 @@ import { filterBooked } from "../../../../actions/Moves/headerAction";
 import styles from "./stylesNative";
 
 const BookedFilter = () => {
-  const [booker, changeBooker] = useState("1");
-  const [crewMember, changeCrewMember] = useState("1");
-  const [unconfirmedBy, changeUnconfirmedBy] = useState("1");
-  const [truck, changeTruck] = useState("1");
+  const [booker, changeBooker] = useState("");
+  const [crewMember, changeCrewMember] = useState("");
+  const [unconfirmedBy, changeUnconfirmedBy] = useState("");
+  const [truck, changeTruck] = useState("");
   const [cancelledMoves, changeCancelledMoves] = useState(false);
   const [operationsFlag, changeOperationsFlag] = useState(false);
 
@@ -149,12 +149,16 @@ const BookedFilter = () => {
             textColor="#444444"
             data={[
               {
-                value: "1",
-                label: "Test1"
+                value: "customer",
+                label: "Customer"
               },
               {
-                value: "2",
-                label: "Test2"
+                value: "crew",
+                label: "Crew"
+              },
+              {
+                value: "company",
+                label: "Company"
               }
             ]}
             inputContainerStyle={{ paddingLeft: 7 }}

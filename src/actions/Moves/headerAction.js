@@ -1,3 +1,4 @@
+// import { AsyncStorage } from "react-native";
 import {
   CLEAN_LEADS,
   FILTERS_LEADS,
@@ -10,8 +11,11 @@ import {
   CLEAN_COMPLETE,
   FILTERS_COMPLETE,
   IS_COMPLETE,
-  COMPLETE_HEADER
+  COMPLETE_HEADER,
+  LOADING_STATUS_SEARCH_IN_HEADER
 } from "../../constants/headersInput";
+
+import { getDataSuccess } from "./movesAction";
 
 const item = "HEADER";
 
@@ -84,8 +88,47 @@ const filterComplete = dataFilter => ({
   dataFilter
 });
 
+const changeSearchStatus = statusSearch => ({
+  type: LOADING_STATUS_SEARCH_IN_HEADER,
+  item,
+  statusSearch
+});
+
 const searchLead = (lead, estimator, quote, salesflag) => async dispatch => {
+  dispatch(
+    changeSearchStatus({
+      nameStatus: "loadingLead",
+      valueStatus: true
+    })
+  );
   console.log(lead, estimator, quote, salesflag);
+  try {
+    // const token = await AsyncStorage.getItem("access_token");
+    // const company = await AsyncStorage.getItem("company");
+
+    // const response = await getMovesSearch(token, company);
+
+    // if (response.status === "ok") {
+    // const firstTodayIndex = response.move_records.findIndex(
+    //   getFirstTodayIndex
+    // );
+    setTimeout(() => {
+      dispatch(getDataSuccess("MOVES", []));
+      dispatch(
+        changeSearchStatus({
+          nameStatus: "loadingLead",
+          valueStatus: false
+        })
+      );
+    }, 3000);
+
+    // } else {
+    // dispatch(getDataError("MOVES", response.error));
+
+    // }
+  } catch (err) {
+    // dispatch(getDataFailure("MOVES"));
+  }
 };
 
 const searchBooked = (
@@ -97,6 +140,13 @@ const searchBooked = (
   cancelledmoves,
   operationssflag
 ) => async dispatch => {
+  dispatch(
+    changeSearchStatus({
+      nameStatus: "loadingBooked",
+      valueStatus: true
+    })
+  );
+
   console.log(
     booked,
     booker,
@@ -106,6 +156,15 @@ const searchBooked = (
     cancelledmoves,
     operationssflag
   );
+
+  setTimeout(() => {
+    dispatch(
+      changeSearchStatus({
+        nameStatus: "loadingBooked",
+        valueStatus: false
+      })
+    );
+  }, 3000);
 };
 
 const searchComplete = (
@@ -116,7 +175,23 @@ const searchComplete = (
   accoutingflag,
   supportflag
 ) => async dispatch => {
+  dispatch(
+    changeSearchStatus({
+      nameStatus: "loadingComplete",
+      valueStatus: true
+    })
+  );
+
   console.log(complete, flag, review, unpaid, accoutingflag, supportflag);
+
+  setTimeout(() => {
+    dispatch(
+      changeSearchStatus({
+        nameStatus: "loadingComplete",
+        valueStatus: false
+      })
+    );
+  }, 3000);
 };
 
 export {

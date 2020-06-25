@@ -9,7 +9,7 @@ import { filterLead } from "../../../../actions/Moves/headerAction";
 import styles from "./stylesNative";
 
 const LeadFilter = () => {
-  const [estimatorValue, changeEstimatorValue] = useState("1");
+  const [estimatorValue, changeEstimatorValue] = useState("");
   const [boxQuote, changeBoxQuote] = useState(false);
   const [boxSalesFlag, changeBoxSalesFlag] = useState(false);
 
