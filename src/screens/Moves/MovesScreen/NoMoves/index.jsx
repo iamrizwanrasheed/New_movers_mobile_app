@@ -6,9 +6,7 @@ import styles from "./stylesNative";
 function NoMoves() {
   return (
     <View style={styles.emptyListContainer}>
-      <Text style={styles.emptyListMessage}>
-        There are no moves assigned to you!
-      </Text>
+      <Text style={styles.emptyListMessage}>No moves found!</Text>
     </View>
   );
 }
