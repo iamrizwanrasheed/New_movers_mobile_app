@@ -1,16 +1,16 @@
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { myMovesAction } from "../../actions/Moves/movesAction";
+import { completeMovesAction } from "../../actions/Moves/movesAction";
 import MovesScreen from "../../screens/Moves/MovesScreen";
 
 const mapStateToProps = state => ({
-  moves: state.myMove,
+  moves: state.completeMoves,
   headerType: state.headerReducer.headerType,
   headerSearchStatus: state.headerReducer.loadingComplete,
   headerOpen: true
 });
 const mapDispatchToProps = dispatch => ({
-  fetchMyMoves: bindActionCreators(myMovesAction, dispatch)
+  fetchMyMoves: bindActionCreators(completeMovesAction, dispatch)
 });
 
 const SearchMovesContainer = connect(

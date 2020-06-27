@@ -7,7 +7,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { View } from "native-base";
 // import { withNavigationFocus } from "react-navigation";
 
-import { movesAction } from "../../../actions/Moves/movesAction";
+import { leadsMovesAction } from "../../../actions/Moves/movesAction";
 import { OpenMonthView } from "../../../actions/Schedule/scheduleActions";
 
 import WeekView from "../../../components/Schedule/WeekView";
@@ -30,11 +30,11 @@ function ScheduleScreen({
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(movesAction(navigation.navigate));
+    dispatch(leadsMovesAction(navigation.navigate));
   }, [isFocused]);
 
   useEffect(() => {
-    dispatch(movesAction(navigation.navigate));
+    dispatch(leadsMovesAction(navigation.navigate));
   }, [isFocused]);
 
   useEffect(() => {
@@ -127,7 +127,7 @@ function ScheduleScreen({
             invoiceSent: event.move.invoice_sent,
             invoiceAccepted: event.move.invoice_accepted,
             payment: event.move.payment,
-            refresh: () => dispatch(movesAction(navigation.navigate))
+            refresh: () => dispatch(leadsMovesAction(navigation.navigate))
           })
         }
         headerStyle={styles.headerStyle}

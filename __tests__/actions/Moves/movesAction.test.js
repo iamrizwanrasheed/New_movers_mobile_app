@@ -6,7 +6,7 @@
 import configureStore from "redux-mock-store";
 
 // Actions to be tested
-import * as movesAction from "../../../src/actions/Moves/movesAction";
+import * as leadsMovesAction from "../../../src/actions/Moves/movesAction";
 
 const mockStore = configureStore();
 const store = mockStore();
@@ -17,7 +17,7 @@ describe("moves_action", () => {
     store.clearActions();
   });
   test("getData", () => {
-    store.dispatch(movesAction.getData("MOVES"));
+    store.dispatch(leadsMovesAction.getData("MOVES"));
     const expectedAction = [
       {
         type: "FETCHING_DATA",
@@ -36,7 +36,7 @@ describe("moves_action", () => {
         firstTodayIndex: undefined
       }
     ];
-    store.dispatch(movesAction.getDataSuccess("MOVES", "ok"));
+    store.dispatch(leadsMovesAction.getDataSuccess("MOVES", "ok"));
     expect(store.getActions()).toEqual(expectedAction);
     // expect(store.getActions()).toMatchSnapshot();
   });
@@ -48,7 +48,7 @@ describe("moves_action", () => {
         error: "Failed to fetch"
       }
     ];
-    store.dispatch(movesAction.getDataError("MOVES", "Failed to fetch"));
+    store.dispatch(leadsMovesAction.getDataError("MOVES", "Failed to fetch"));
     expect(store.getActions()).toEqual(expectedAction);
     // expect(store.getActions()).toMatchSnapshot();
   });
@@ -59,7 +59,7 @@ describe("moves_action", () => {
         item: "MOVES"
       }
     ];
-    store.dispatch(movesAction.getDataFailure("MOVES", "Failed to fetch"));
+    store.dispatch(leadsMovesAction.getDataFailure("MOVES", "Failed to fetch"));
     expect(store.getActions()).toEqual(expectedAction);
     // expect(store.getActions()).toMatchSnapshot();
   });

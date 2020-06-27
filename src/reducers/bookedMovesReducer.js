@@ -4,8 +4,8 @@ const initialState = {
   error: false
 };
 
-export default function myMovesReducer(state = initialState, action) {
-  if (action.item === "MY_MOVES") {
+export default function bookedMovesReducer(state = initialState, action) {
+  if (action.item === "BOOKED_MOVES") {
     switch (action.type) {
       case "FETCHING_DATA":
         return {

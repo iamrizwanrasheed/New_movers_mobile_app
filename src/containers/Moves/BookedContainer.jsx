@@ -1,21 +1,21 @@
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { movesAction } from "../../actions/Moves/movesAction";
+import { bookedMovesAction } from "../../actions/Moves/movesAction";
 import MovesScreen from "../../screens/Moves/MovesScreen";
 
 const mapStateToProps = state => ({
-  moves: state.moves,
+  moves: state.bookedMoves,
   headerType: "",
   headerSearchStatus: false,
   headerOpen: false
 });
 const mapDispatchToProps = dispatch => ({
-  fetchMyMoves: bindActionCreators(movesAction, dispatch)
+  fetchMyMoves: bindActionCreators(bookedMovesAction, dispatch)
 });
 
-const MovesContainer = connect(
+const BookedContainer = connect(
   mapStateToProps,
   mapDispatchToProps
 )(MovesScreen);
 
-export default MovesContainer;
+export default BookedContainer;

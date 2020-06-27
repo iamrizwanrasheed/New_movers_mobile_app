@@ -1,35 +1,38 @@
 /* eslint-disable camelcase */
 /* eslint-disable radix */
 import React from "react";
-import { Icon, View, Button } from "native-base";
-import { FontAwesome5 } from "@expo/vector-icons";
-import { useDispatch } from "react-redux";
+import { Text, Icon, View, Button } from "native-base";
+// import { FontAwesome5 } from "@expo/vector-icons";
+// import { useDispatch } from "react-redux";
 import { Image, Dimensions } from "react-native";
 
-import { changeSearchType } from "../../../actions/Moves/headerAction";
+const app = require("../../../../app.json");
+
+// import { changeSearchType } from "../../../actions/Moves/headerAction";
 
 const IconImage = require("../../../images/logo.png");
 
-function MovesHeaderTitle({ navigation, route }) {
+function MovesHeaderTitle({ navigation }) {
+  // , route
   const screenWidth = Math.round(Dimensions.get("window").width);
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
-  function searchItem() {
-    let headerType = "";
+  // function searchItem() {
+  //   let headerType = "";
 
-    if (route?.state?.routes[1]?.state?.index === 0) {
-      headerType = "lead";
-    } else if (route?.state?.routes[1]?.state?.index === 1) {
-      headerType = "booked";
-    } else if (route?.state?.routes[1]?.state?.index === 2) {
-      headerType = "complete";
-    } else {
-      headerType = "lead";
-    }
-    dispatch(changeSearchType(headerType));
-    navigation.navigate("SearchMove");
-  }
+  //   if (route?.state?.routes[1]?.state?.index === 0) {
+  //     headerType = "lead";
+  //   } else if (route?.state?.routes[1]?.state?.index === 1) {
+  //     headerType = "booked";
+  //   } else if (route?.state?.routes[1]?.state?.index === 2) {
+  //     headerType = "complete";
+  //   } else {
+  //     headerType = "lead";
+  //   }
+  //   dispatch(changeSearchType(headerType));
+  //   navigation.navigate("SearchMove");
+  // }
 
   return (
     <View
@@ -71,9 +74,18 @@ function MovesHeaderTitle({ navigation, route }) {
           alignItems: "center"
         }}
       >
-        <Button transparent onPress={() => searchItem()}>
+        {/* <Button transparent onPress={() => searchItem()}>
           <FontAwesome5 name="search" size={20} color="#aaaaaa" />
-        </Button>
+        </Button> */}
+        <Text
+          style={{
+            color: "#ccc",
+            fontSize: 12,
+            marginRight: 8
+          }}
+        >
+          {app.expo.version}
+        </Text>
       </View>
     </View>
   );

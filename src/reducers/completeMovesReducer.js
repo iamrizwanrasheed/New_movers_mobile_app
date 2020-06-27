@@ -4,8 +4,8 @@ const initialState = {
   error: false
 };
 
-export default function pastMovesReducer(state = initialState, action) {
-  if (action.item === "PAST_MOVES") {
+export default function completeMovesReducer(state = initialState, action) {
+  if (action.item === "COMPLETE_MOVES") {
     switch (action.type) {
       case "FETCHING_DATA":
         return {

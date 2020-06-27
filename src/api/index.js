@@ -259,10 +259,10 @@ export const deleteAvailableTime = async id => {
 };
 
 // API for gets moves records for specific token or user
-export const moves = async (token, company) => {
+export const leadsMoves = async (token, company) => {
   if (company === "oomovers") {
     const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-    return fetch(`${customUrl}get_move_records`, {
+    return fetch(`${customUrl}get_move_records?stage=leads`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -275,7 +275,7 @@ export const moves = async (token, company) => {
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-      return fetch(`${customUrl}get_move_records`, {
+      return fetch(`${customUrl}get_move_records?stage=leads`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
@@ -289,10 +289,10 @@ export const moves = async (token, company) => {
 };
 
 // API for gets pasts moves records for specific token or user
-export const pastMoves = async (token, company) => {
+export const bookedMoves = async (token, company) => {
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${customUrl}get_move_records?mode=past`, {
+    return fetch(`${customUrl}get_move_records?stage=booked`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -304,7 +304,7 @@ export const pastMoves = async (token, company) => {
     );
 
     try {
-      return fetch(`${customUrl}get_move_records?mode=past`, {
+      return fetch(`${customUrl}get_move_records?stage=booked`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
@@ -318,10 +318,10 @@ export const pastMoves = async (token, company) => {
 };
 
 // API for gets pasts moves records for specific token or user
-export const myMoves = async (token, company) => {
+export const completeMoves = async (token, company) => {
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${customUrl}get_move_records?mode=past`, {
+    return fetch(`${customUrl}get_move_records?stage=complete`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -333,7 +333,7 @@ export const myMoves = async (token, company) => {
     );
 
     try {
-      return fetch(`${customUrl}get_move_records?mode=past`, {
+      return fetch(`${customUrl}get_move_records?stage=complete`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());

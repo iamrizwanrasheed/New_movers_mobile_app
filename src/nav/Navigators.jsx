@@ -8,10 +8,10 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import { NavigationContainer } from "@react-navigation/native";
 
-import MovesContainer from "../containers/Moves/MovesContainer";
+import LeadsContainer from "../containers/Moves/LeadsContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
-import MyMovesContainer from "../containers/Moves/MyMoveContainer";
-import PastMovesContainer from "../containers/Moves/PastMovesContainer";
+import CompleteContainer from "../containers/Moves/CompleteContainer";
+import BookedContainer from "../containers/Moves/BookedContainer";
 import ProfileContainer from "../containers/Profile";
 import SearchMovesContainer from "../containers/Moves/MoveSearch";
 import ScheduleContainer from "../containers/Moves/ScheduleContainer";
@@ -68,9 +68,9 @@ function MovesTop() {
         }
       }}
     >
-      <Tab.Screen name="LEADS" component={MovesContainer} />
-      <Tab.Screen name="BOOKED" component={PastMovesContainer} />
-      <Tab.Screen name="COMPLETE" component={MyMovesContainer} />
+      <Tab.Screen name="LEADS" component={LeadsContainer} />
+      <Tab.Screen name="BOOKED" component={BookedContainer} />
+      <Tab.Screen name="COMPLETE" component={CompleteContainer} />
     </Tab.Navigator>
   );
 }
@@ -174,9 +174,10 @@ function TabNavigatorBottom() {
  *  Schedule,
  *  Statement
  * ]
- * navigation.state.routes[0].index : [
- * UpcomingMoves,
- * PastMovesStack
+ * route?.state?.index : [
+ * LEADS,
+ * BOOKED,
+ * COMPLETE
  * ]
  */
 function AppNavigator() {

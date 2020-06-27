@@ -4,8 +4,8 @@ const initialState = {
   error: false
 };
 
-export default function movesReducer(state = initialState, action) {
-  if (action.item === "MOVES") {
+export default function leadsMovesReducer(state = initialState, action) {
+  if (action.item === "LEADS_MOVES") {
     switch (action.type) {
       case "FETCHING_DATA":
         return {
