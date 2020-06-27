@@ -33,7 +33,7 @@ import CompleteHeader from "./HeaderNavigations/Moves/completeHeader";
 import BookedHeader from "./HeaderNavigations/Moves/bookedHeader";
 
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
-// import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
+import MovesHeaderTitle from "./HeaderNavigations/Moves";
 import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
 import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
@@ -204,17 +204,18 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 1) {
-            if (route?.state?.routes[1]?.state?.index === 0) {
-              return <LeadHeader navigation={navigation} />;
-            }
+            return <MovesHeaderTitle navigation={navigation} route={route} />;
+            // if (route?.state?.routes[1]?.state?.index === 0) {
+            //   return <LeadHeader navigation={navigation} />;
+            // }
 
-            if (route?.state?.routes[1]?.state?.index === 1) {
-              return <BookedHeader navigation={navigation} />;
-            }
+            // if (route?.state?.routes[1]?.state?.index === 1) {
+            //   return <BookedHeader navigation={navigation} />;
+            // }
 
-            if (route?.state?.routes[1]?.state?.index === 2) {
-              return <CompleteHeader navigation={navigation} />;
-            }
+            // if (route?.state?.routes[1]?.state?.index === 2) {
+            //   return <CompleteHeader navigation={navigation} />;
+            // }
           }
 
           if (route?.state?.index === 2) {
@@ -231,7 +232,7 @@ function AppNavigator() {
             );
           }
 
-          return <LeadHeader navigation={navigation} />;
+          return <MovesHeaderTitle navigation={navigation} />;
         }
       })}
     >

@@ -1,15 +1,20 @@
 /* eslint-disable camelcase */
 /* eslint-disable radix */
 import React from "react";
-import { Text, Icon, View, Button } from "native-base";
+import { Icon, View, Button } from "native-base";
+import { FontAwesome5 } from "@expo/vector-icons";
 
 import { Image, Dimensions } from "react-native";
 
-const app = require("../../../../app.json");
+// const app = require("../../../../app.json");
 const IconImage = require("../../../images/logo.png");
 
 function MovesHeaderTitle({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
+
+  function searchItem() {
+    console.log("searh item");
+  }
 
   return (
     <View
@@ -51,49 +56,14 @@ function MovesHeaderTitle({ navigation }) {
           alignItems: "center"
         }}
       >
-        <Text
-          style={{
-            color: "#ccc",
-            fontSize: 12,
-            marginRight: 8
-          }}
-        >
-          {app.expo.version}
-        </Text>
+        <Button transparent onPress={() => searchItem()}>
+          <FontAwesome5 name="search" size={20} color="#aaaaaa" />
+        </Button>
       </View>
     </View>
   );
 }
 
 /** probably these lines are removed, need to test in ios to confirm  */
-function MovesHeaderLeft({ navigation }) {
-  return (
-    <View
-      style={{
-        flexDirection: "row",
-        justifyContent: "center",
-        alignItems: "center"
-      }}
-    >
-      <Button transparent onPress={() => navigation.openDrawer()}>
-        <Icon name="md-menu" size={26} style={{ color: "gray" }} />
-      </Button>
-    </View>
-  );
-}
 
-function MovesHeaderRight() {
-  return (
-    <Text
-      style={{
-        color: "#ccc",
-        fontSize: 12,
-        marginRight: 8
-      }}
-    >
-      {app.expo.version}
-    </Text>
-  );
-}
-
-export { MovesHeaderTitle, MovesHeaderLeft, MovesHeaderRight };
+export default MovesHeaderTitle;
