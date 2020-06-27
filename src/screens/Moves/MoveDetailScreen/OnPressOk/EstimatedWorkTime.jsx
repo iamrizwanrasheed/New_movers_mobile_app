@@ -23,6 +23,7 @@ function EstimatedWorkTime(data, date, setEstimatedWorkTimeAction) {
     estimatedWorkTime,
     data.money.move_cost.minimum_time,
     data.money.move_cost.hourly_rate,
+    data.what.cargo_weight,
 
     data.move.discount_selected,
     data.money.discount.amount,

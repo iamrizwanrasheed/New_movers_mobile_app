@@ -23,6 +23,7 @@ function MinTotalTime(data, date, setMinimumTotalTimeAction) {
     data.when.details.estimation_time,
     minimumTotalTime,
     data.money.move_cost.hourly_rate,
+    data.what.cargo_weight,
 
     data.move.discount_selected,
     data.money.discount.amount,
