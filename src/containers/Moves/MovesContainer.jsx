@@ -5,9 +5,9 @@ import MovesScreen from "../../screens/Moves/MovesScreen";
 
 const mapStateToProps = state => ({
   moves: state.moves,
-  headerType: "lead",
-  headerOpen: state.headerReducer.openLead,
-  headerSearchStatus: state.headerReducer.loadingLead
+  headerType: "",
+  headerSearchStatus: false,
+  headerOpen: false
 });
 const mapDispatchToProps = dispatch => ({
   fetchMyMoves: bindActionCreators(movesAction, dispatch)

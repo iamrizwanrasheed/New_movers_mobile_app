@@ -2,33 +2,23 @@
 import {
   CLEAN_LEADS,
   FILTERS_LEADS,
-  IS_LEAD,
-  LEAD_HEADER,
   CLEAN_BOOKED,
   FILTERS_BOOKED,
-  IS_BOOKED,
-  BOOKED_HEADER,
   CLEAN_COMPLETE,
   FILTERS_COMPLETE,
-  IS_COMPLETE,
-  COMPLETE_HEADER,
-  LOADING_STATUS_SEARCH_IN_HEADER
+  LOADING_STATUS_SEARCH_IN_HEADER,
+  SEARCH_INPUT,
+  TYPE_SEARCH
 } from "../../constants/headersInput";
 
 import { getDataSuccess } from "./movesAction";
 
 const item = "HEADER";
 
-const changeLead = text => ({
-  type: LEAD_HEADER,
+const searchInput = inputForSearch => ({
+  type: SEARCH_INPUT,
   item,
-  header: text
-});
-
-const changeOpenLead = isOpen => ({
-  type: IS_LEAD,
-  item,
-  isOpen
+  inputForSearch
 });
 
 const cleanLead = () => ({
@@ -42,18 +32,6 @@ const filterLead = dataFilter => ({
   dataFilter
 });
 
-const changeBooked = text => ({
-  type: BOOKED_HEADER,
-  item,
-  header: text
-});
-
-const changeOpenBooked = isOpen => ({
-  type: IS_BOOKED,
-  item,
-  isOpen
-});
-
 const cleanBooked = () => ({
   type: CLEAN_BOOKED,
   item
@@ -63,18 +41,6 @@ const filterBooked = dataFilter => ({
   type: FILTERS_BOOKED,
   item,
   dataFilter
-});
-
-const changeComplete = text => ({
-  type: COMPLETE_HEADER,
-  item,
-  header: text
-});
-
-const changeOpenComplete = isOpen => ({
-  type: IS_COMPLETE,
-  item,
-  isOpen
 });
 
 const cleanComplete = () => ({
@@ -92,6 +58,12 @@ const changeSearchStatus = statusSearch => ({
   type: LOADING_STATUS_SEARCH_IN_HEADER,
   item,
   statusSearch
+});
+
+const changeSearchType = headerType => ({
+  type: TYPE_SEARCH,
+  item,
+  headerType
 });
 
 const searchLead = (lead, estimator, quote, salesflag) => async dispatch => {
@@ -195,19 +167,15 @@ const searchComplete = (
 };
 
 export {
-  changeLead,
-  changeOpenLead,
+  searchInput,
   cleanLead,
   filterLead,
-  searchLead,
-  changeBooked,
-  changeOpenBooked,
   cleanBooked,
   filterBooked,
-  searchBooked,
-  changeComplete,
-  changeOpenComplete,
   cleanComplete,
+  searchBooked,
+  searchComplete,
+  searchLead,
   filterComplete,
-  searchComplete
+  changeSearchType
 };

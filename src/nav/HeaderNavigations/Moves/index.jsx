@@ -3,17 +3,33 @@
 import React from "react";
 import { Icon, View, Button } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-
+import { useDispatch } from "react-redux";
 import { Image, Dimensions } from "react-native";
 
-// const app = require("../../../../app.json");
+import { changeSearchType } from "../../../actions/Moves/headerAction";
+
 const IconImage = require("../../../images/logo.png");
 
-function MovesHeaderTitle({ navigation }) {
+function MovesHeaderTitle({ navigation, route }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
 
+  const dispatch = useDispatch();
+
   function searchItem() {
-    console.log("searh item");
+    let headerType = "";
+
+    if (route?.state?.routes[1]?.state?.index === 0) {
+      headerType = "lead";
+    } else if (route?.state?.routes[1]?.state?.index === 1) {
+      headerType = "booked";
+    } else if (route?.state?.routes[1]?.state?.index === 2) {
+      headerType = "complete";
+    } else {
+      headerType = "lead";
+    }
+    dispatch(changeSearchType(headerType));
+    console.log("entre");
+    navigation.navigate("SearchMove");
   }
 
   return (
@@ -63,7 +79,5 @@ function MovesHeaderTitle({ navigation }) {
     </View>
   );
 }
-
-/** probably these lines are removed, need to test in ios to confirm  */
 
 export default MovesHeaderTitle;

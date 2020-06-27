@@ -1,29 +1,24 @@
 import {
   CLEAN_LEADS,
   FILTERS_LEADS,
-  IS_LEAD,
-  LEAD_HEADER,
   CLEAN_BOOKED,
   FILTERS_BOOKED,
-  IS_BOOKED,
-  BOOKED_HEADER,
   CLEAN_COMPLETE,
   FILTERS_COMPLETE,
-  IS_COMPLETE,
-  COMPLETE_HEADER,
-  LOADING_STATUS_SEARCH_IN_HEADER
+  LOADING_STATUS_SEARCH_IN_HEADER,
+  TYPE_SEARCH,
+  SEARCH_INPUT
 } from "../constants/headersInput";
 
 const initialState = {
-  lead: "",
-  loadingLead: false,
+  headerType: "",
+  headerInput: "",
+  //
   isLead: false,
   estimator: "",
   quote: false,
   salesflag: false,
   //
-  booked: "",
-  isBooked: false,
   booker: "",
   crewmember: "",
   loadingBooked: false,
@@ -32,8 +27,6 @@ const initialState = {
   cancelledmoves: false,
   operationssflag: false,
   //
-  complete: "",
-  isComplete: false,
   flag: "",
   loadingComplete: false,
   review: "",
@@ -45,15 +38,10 @@ const initialState = {
 export default function headerReducer(state = initialState, action) {
   if (action.item === "HEADER") {
     switch (action.type) {
-      case LEAD_HEADER:
+      case SEARCH_INPUT:
         return {
           ...state,
-          lead: action.header
-        };
-      case IS_LEAD:
-        return {
-          ...state,
-          openLead: action.isOpen
+          headerInput: action.inputForSearch
         };
       case CLEAN_LEADS:
         return {
@@ -68,16 +56,6 @@ export default function headerReducer(state = initialState, action) {
         return {
           ...state,
           [action.dataFilter.name]: action.dataFilter.value
-        };
-      case BOOKED_HEADER:
-        return {
-          ...state,
-          booked: action.header
-        };
-      case IS_BOOKED:
-        return {
-          ...state,
-          openBooked: action.isOpen
         };
       case CLEAN_BOOKED:
         return {
@@ -95,16 +73,6 @@ export default function headerReducer(state = initialState, action) {
         return {
           ...state,
           [action.dataFilter.name]: action.dataFilter.value
-        };
-      case COMPLETE_HEADER:
-        return {
-          ...state,
-          complete: action.header
-        };
-      case IS_COMPLETE:
-        return {
-          ...state,
-          openComplete: action.isOpen
         };
       case CLEAN_COMPLETE:
         return {
@@ -126,6 +94,11 @@ export default function headerReducer(state = initialState, action) {
         return {
           ...state,
           [action.statusSearch.nameStatus]: action.statusSearch.valueStatus
+        };
+      case TYPE_SEARCH:
+        return {
+          ...state,
+          headerType: action.headerType
         };
       default:
         return state;
