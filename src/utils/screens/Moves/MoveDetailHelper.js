@@ -450,14 +450,6 @@ export const recalculateAllCosts = (
     moveCargoWeight,
     totalHours
   );
-  // console.log(
-  //   "moveCostType",
-  //   moveCostType,
-  //   "moveCostHourlyRate",
-  //   moveCostHourlyRate,
-  //   "totalHours",
-  //   totalHours
-  // );
   // console.log(`Move cost: ${moveCost}`);
 
   // Discount 1 cost calculation

@@ -82,7 +82,7 @@ function Start(data, date, setCostHourlyStartAction) {
     data.move.five_p_seniors_discount_selected,
     data.move.ten_p_mid_month_discount_selected
   );
-  console.log("entre");
+
   setCostHourlyStartAction(
     data.move.id,
     data.money.move_cost.id,
