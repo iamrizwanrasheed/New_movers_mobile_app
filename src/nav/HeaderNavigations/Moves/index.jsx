@@ -28,7 +28,6 @@ function MovesHeaderTitle({ navigation, route }) {
       headerType = "lead";
     }
     dispatch(changeSearchType(headerType));
-    console.log("entre");
     navigation.navigate("SearchMove");
   }
 
