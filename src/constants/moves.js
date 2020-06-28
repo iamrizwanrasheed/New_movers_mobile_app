@@ -1,0 +1,3 @@
+export const BOOKED_MOVES = "BOOKED_MOVES";
+export const COMPLETE_MOVES = "COMPLETE_MOVES";
+export const LEADS_MOVES = "LEADS_MOVES";

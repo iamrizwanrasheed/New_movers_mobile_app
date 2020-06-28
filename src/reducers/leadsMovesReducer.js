@@ -1,3 +1,5 @@
+import { LEADS_MOVES } from "../constants/moves";
+
 const initialState = {
   data: [],
   isFetching: false,
@@ -5,7 +7,7 @@ const initialState = {
 };
 
 export default function leadsMovesReducer(state = initialState, action) {
-  if (action.item === "LEADS_MOVES") {
+  if (action.item === LEADS_MOVES) {
     switch (action.type) {
       case "FETCHING_DATA":
         return {

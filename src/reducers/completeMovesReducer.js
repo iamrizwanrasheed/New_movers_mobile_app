@@ -1,3 +1,5 @@
+import { COMPLETE_MOVES } from "../constants/moves";
+
 const initialState = {
   data: [],
   isFetching: false,
@@ -5,7 +7,7 @@ const initialState = {
 };
 
 export default function completeMovesReducer(state = initialState, action) {
-  if (action.item === "COMPLETE_MOVES") {
+  if (action.item === COMPLETE_MOVES) {
     switch (action.type) {
       case "FETCHING_DATA":
         return {
