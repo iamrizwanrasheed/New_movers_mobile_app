@@ -196,6 +196,7 @@ function MoneySection(props) {
   const {
     money,
     move,
+    what,
     when,
     where,
     payment,
@@ -218,6 +219,7 @@ function MoneySection(props) {
       {move && money?.move_cost ? (
         <MoveCost
           money={money}
+          what={what}
           when={when}
           move={move}
           isComplete={isComplete}
@@ -226,6 +228,7 @@ function MoneySection(props) {
           onChangeTextHandler={onChangeTextHandler}
           updateMoveCostType={actionsProps.updateMoveCostType}
           updateMoveHourlyRate={actionsProps.updateMoveHourlyRate}
+          updateMoveCargoWeight={actionsProps.updateMoveCargoWeight}
           stateData={stateData}
           timeout={timeout}
           set_timeout={set_timeout}

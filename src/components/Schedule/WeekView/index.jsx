@@ -1,5 +1,5 @@
 /* eslint-disable camelcase */
-import React, { useState, useEffect } from "react"; // useRef
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import moment from "moment";
 
@@ -293,11 +293,6 @@ const WeekView = ({
 WeekView.propTypes = {
   events: Events.propTypes.events,
   numberOfDays: PropTypes.oneOf([1, 3, 7]).isRequired,
-  // onSwipeNext: PropTypes.func,
-  // onSwipePrev: PropTypes.func,
-  // formatDateHeader: PropTypes.string,
-  // onEventPress: PropTypes.func,
-  // headerStyle: PropTypes.object,
   selectedDate: PropTypes.instanceOf(Date).isRequired,
   locale: PropTypes.string
 };

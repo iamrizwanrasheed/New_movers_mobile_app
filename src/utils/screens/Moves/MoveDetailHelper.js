@@ -21,10 +21,16 @@ import { timeToDecimal } from "../../helperFunction";
  *
  * @returns {number} - The total move cost in decimal
  */
-export const calculateMoveCost = (moveCostType, hourlyRate, totalHours) => {
+export const calculateMoveCost = (
+  moveCostType,
+  hourlyRate,
+  moveCargoWeight,
+  totalHours
+) => {
   // console.log("total hours", totalHours);
   let moveCost = 0.0;
 
+  // 1 Mover Hourly // Hourly
   if (
     moveCostType === "Hourly" ||
     moveCostType === "1 Mover Hourly" ||
@@ -34,6 +40,10 @@ export const calculateMoveCost = (moveCostType, hourlyRate, totalHours) => {
     moveCostType === ""
   ) {
     moveCost = totalHours * parseFloat(hourlyRate || 0.0);
+  }
+
+  if (moveCostType === "$ Per Pound") {
+    moveCost = parseFloat(hourlyRate || 0.0) * parseFloat(moveCargoWeight);
   }
 
   if (moveCostType === "Flat") {
@@ -375,6 +385,7 @@ export const recalculateAllCosts = (
   estimatedWorkTime,
   minimumTotalTime,
   moveCostHourlyRate,
+  moveCargoWeight,
   discount1Selected,
   discount1Amount,
   discount1Type,
@@ -435,6 +446,7 @@ export const recalculateAllCosts = (
   const moveCost = calculateMoveCost(
     moveCostType,
     moveCostHourlyRate,
+    moveCargoWeight,
     totalHours
   );
   // console.log(`Move cost: ${moveCost}`);

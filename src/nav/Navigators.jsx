@@ -1,45 +1,44 @@
 /* eslint-disable no-unneeded-ternary */
 import React from "react";
-// import { View } from "react-native";
-import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
-import { createStackNavigator } from "@react-navigation/stack";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { createStackNavigator } from "@react-navigation/stack";
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
+import { NavigationContainer } from "@react-navigation/native";
 
-import ProfileContainer from "../containers/Profile";
-import MovesContainer from "../containers/Moves/MovesContainer";
-import PastMovesContainer from "../containers/Moves/PastMovesContainer";
+import LeadsContainer from "../containers/Moves/LeadsContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
-import StatementContainer from "../containers/Statement/StatementContainer";
-// import ChatContainer from "../containers/Moves/ChatContainer";
-// import LoginCompanyScreen from "../screens/Auth/LoginCompanyScreen";
+import CompleteContainer from "../containers/Moves/CompleteContainer";
+import BookedContainer from "../containers/Moves/BookedContainer";
+import ProfileContainer from "../containers/Profile";
+import SearchMovesContainer from "../containers/Moves/MoveSearch";
 import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
+import StatementContainer from "../containers/Statement/StatementContainer";
 
 /**
  * auth import
  */
 import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
-// import screenLoginStack from "./NavigatorsLoggetOut";
 
 import {
-  MovesDetailsHeaderTitle,
-  HeaderLeftMoveDetails
+  HeaderLeftMoveDetails,
+  MovesDetailsHeaderTitle
 } from "./HeaderNavigations/MoveDetails";
 
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
-import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
+import MovesHeaderTitle from "./HeaderNavigations/Moves";
+import MovesSearchHeader from "./HeaderNavigations/MovesSearch";
 import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
 import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
 
+const Drawer = createDrawerNavigator();
 const Stack = createStackNavigator();
 const Tab = createMaterialTopTabNavigator();
 const TabBottom = createBottomTabNavigator();
-const Drawer = createDrawerNavigator();
 
 function MovesTop() {
   return (
@@ -69,8 +68,9 @@ function MovesTop() {
         }
       }}
     >
-      <Tab.Screen name="BOOKED MOVES" component={MovesContainer} />
-      <Tab.Screen name="Past Moves" component={PastMovesContainer} />
+      <Tab.Screen name="LEADS" component={LeadsContainer} />
+      <Tab.Screen name="BOOKED" component={BookedContainer} />
+      <Tab.Screen name="COMPLETE" component={CompleteContainer} />
     </Tab.Navigator>
   );
 }
@@ -174,9 +174,10 @@ function TabNavigatorBottom() {
  *  Schedule,
  *  Statement
  * ]
- * navigation.state.routes[0].index : [
- * UpcomingMoves,
- * PastMovesStack
+ * route?.state?.index : [
+ * LEADS,
+ * BOOKED,
+ * COMPLETE
  * ]
  */
 function AppNavigator() {
@@ -202,7 +203,7 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 1) {
-            return <MovesHeaderTitle navigation={navigation} />;
+            return <MovesHeaderTitle navigation={navigation} route={route} />;
           }
 
           if (route?.state?.index === 2) {
@@ -219,12 +220,17 @@ function AppNavigator() {
             );
           }
 
-          return <MovesHeaderTitle navigation={navigation} />;
+          if (route?.name === "SearchMove") {
+            return <MovesSearchHeader navigation={navigation} />;
+          }
+
+          return <MovesHeaderTitle navigation={navigation} route={route} />;
         }
       })}
     >
       <Stack.Screen name="Home" component={TabNavigatorBottom} />
       <Stack.Screen name="MoveDetail" component={MoveDetailContainer} />
+      <Stack.Screen name="SearchMove" component={SearchMovesContainer} />
     </Stack.Navigator>
   );
 }

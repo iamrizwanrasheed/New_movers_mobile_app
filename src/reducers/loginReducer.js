@@ -2,7 +2,8 @@ import {
   FETCHING_DATA_LOGIN,
   FETCHING_DATA_SUCCESS_LOGIN,
   FETCHING_DATA_ERROR_LOGIN,
-  FETCHING_DATA_FAILURE_LOGIN
+  FETCHING_DATA_FAILURE_LOGIN,
+  USER_LOGOUT
 } from "../constants/ActionType";
 
 const initialState = {
@@ -37,6 +38,8 @@ export default function loginReducer(state = initialState, action) {
           errorLogin: action.reason,
           isFetching: false
         };
+      case USER_LOGOUT:
+        return {};
       default:
         return state;
     }

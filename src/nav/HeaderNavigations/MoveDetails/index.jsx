@@ -8,6 +8,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { Dimensions } from "react-native";
 
 import { getFormattedClientName } from "../../../utils/helperFunction";
+import debounce from "./debounce";
 
 function MovesDetailsHeaderTitle({ route }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
@@ -66,8 +67,12 @@ function MovesDetailsHeaderTitle({ route }) {
 }
 
 function HeaderLeftMoveDetails({ navigation }) {
+  const debouncer = debounce(() => {
+    navigation.goBack();
+  }, 1000);
+
   return (
-    <Button transparent onPress={() => navigation.goBack()}>
+    <Button transparent onPress={debouncer}>
       <Text style={{ marginLeft: 10 }}>
         <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
       </Text>

@@ -23,5 +23,19 @@ const TagValue = styled.Text`
   margin-left: 8px;
   font-size: 14px;
 `;
+const TextAddress = styled.Text`
+  font-size: 14px;
+  color: #444;
+  font-weight: 800;
+  font-family: "OpenSans-bold";
+  padding-left: 10;
+  padding-right: 10;
+`;
 
-export { ContainerWhatSection, ContentValuesWhatSection, Label, TagValue };
+export {
+  ContainerWhatSection,
+  TextAddress,
+  ContentValuesWhatSection,
+  Label,
+  TagValue
+};

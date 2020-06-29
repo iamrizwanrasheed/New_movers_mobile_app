@@ -143,7 +143,7 @@ function Cards({ move, navigation, navigate, route }) {
             alignItems: "center"
           }}
         >
-          {route?.name === "Past Moves" ? null : (
+          {route?.name === "BOOKED" ? null : (
             <View style={{ width: 100, marginTop: -5 }}>
               {move.unconfirmed ? (
                 <View
@@ -179,7 +179,7 @@ function Cards({ move, navigation, navigate, route }) {
         </View>
       </TouchableOpacity>
 
-      {route?.name === "Past Moves" ? null : (
+      {route?.name === "BOOKED" ? null : (
         <TouchableOpacity
           style={{
             marginLeft: 10,
@@ -214,217 +214,88 @@ function Cards({ move, navigation, navigate, route }) {
           {move.move_type_alert_id ? (
             <View
               style={{
-                backgroundColor: colorMoveTypeAlert,
-                borderRadius: 50,
-                height: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingLeft: 10,
-                paddingRight: 10,
-                margin: 5
+                ...styles.contentAlert,
+                backgroundColor: colorMoveTypeAlert
               }}
             >
-              <Text
-                style={{
-                  color: "white",
-                  textAlign: "center",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  textTransform: "uppercase"
-                }}
-              >
-                {move.move_type_alert_id}
-              </Text>
+              <Text style={styles.textAlert}>{move.move_type_alert_id}</Text>
             </View>
           ) : null}
+
           {move.move_source_alert_id ? (
             <View
               style={{
-                backgroundColor: colorMoveSourceAlert,
-                borderRadius: 50,
-                height: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingLeft: 10,
-                paddingRight: 10,
-                margin: 5
+                ...styles.contentAlert,
+                backgroundColor: colorMoveSourceAlert
               }}
             >
-              <Text
-                style={{
-                  color: "white",
-                  textAlign: "center",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  textTransform: "uppercase"
-                }}
-              >
-                {move.move_source_alert_id}
-              </Text>
+              <Text style={styles.textAlert}>{move.move_source_alert_id}</Text>
             </View>
           ) : null}
           {move.cargo_alert_id ? (
             <View
               style={{
-                backgroundColor: colorCargoAlert,
-                borderRadius: 50,
-                height: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingLeft: 10,
-                paddingRight: 10,
-                margin: 5
+                ...styles.contentAlert,
+                backgroundColor: colorCargoAlert
               }}
             >
-              <Text
-                style={{
-                  color: "white",
-                  textAlign: "center",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  textTransform: "uppercase"
-                }}
-              >
-                {move.cargo_alert_id}
-              </Text>
+              <Text style={styles.textAlert}>{move.cargo_alert_id}</Text>
             </View>
           ) : null}
+
           {move.contract_stage_alert_id ? (
             <View
               style={{
-                backgroundColor: colorContractStageAlert,
-                borderRadius: 50,
-                height: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingLeft: 10,
-                paddingRight: 10,
-                margin: 5
+                ...styles.contentAlert,
+                backgroundColor: colorContractStageAlert
               }}
             >
-              <Text
-                style={{
-                  color: "white",
-                  textAlign: "center",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  textTransform: "uppercase"
-                }}
-              >
+              <Text style={styles.textAlert}>
                 {move.contract_stage_alert_id}
               </Text>
             </View>
           ) : null}
+
           {move.start_access_alert_id ? (
             <View
               style={{
-                backgroundColor: colorStartAccessAlert,
-                borderRadius: 50,
-                height: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingLeft: 10,
-                paddingRight: 10,
-                margin: 5
+                ...styles.contentAlert,
+                backgroundColor: colorStartAccessAlert
               }}
             >
-              <Text
-                style={{
-                  color: "white",
-                  textAlign: "center",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  textTransform: "uppercase"
-                }}
-              >
-                {move.start_access_alert_id}
-              </Text>
+              <Text style={styles.textAlert}>{move.start_access_alert_id}</Text>
             </View>
           ) : null}
+
           {move.equipment_alert_id ? (
             <View
               style={{
-                backgroundColor: colorEquipmentAlert,
-                borderRadius: 50,
-                height: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingLeft: 10,
-                paddingRight: 10,
-                margin: 5
+                ...styles.contentAlert,
+                backgroundColor: colorEquipmentAlert
               }}
             >
-              <Text
-                style={{
-                  color: "white",
-                  textAlign: "center",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  textTransform: "uppercase"
-                }}
-              >
-                {move.equipment_alert_id}
-              </Text>
+              <Text style={styles.textAlert}>{move.equipment_alert_id}</Text>
             </View>
           ) : null}
+
           {move.time_alert_id ? (
             <View
               style={{
-                backgroundColor: colorTimeAlert,
-                borderRadius: 50,
-                height: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingLeft: 10,
-                paddingRight: 10,
-                margin: 5
+                ...styles.contentAlert,
+                backgroundColor: colorTimeAlert
               }}
             >
-              <Text
-                style={{
-                  color: "white",
-                  textAlign: "center",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  textTransform: "uppercase"
-                }}
-              >
-                {move.time_alert_id}
-              </Text>
+              <Text style={styles.textAlert}>{move.time_alert_id}</Text>
             </View>
           ) : null}
           {move.payment_alert_id ? (
             <View
               style={{
-                backgroundColor: colorPaymentAlert,
-                borderRadius: 50,
-                height: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingLeft: 10,
-                paddingRight: 10,
-                margin: 5
+                ...styles.contentAlert,
+                backgroundColor: colorPaymentAlert
               }}
             >
-              <Text
-                style={{
-                  color: "white",
-                  textAlign: "center",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 12,
-                  fontWeight: "600",
-                  textTransform: "uppercase"
-                }}
-              >
-                {move.payment_alert_id}
-              </Text>
+              <Text style={styles.textAlert}>{move.payment_alert_id}</Text>
             </View>
           ) : null}
         </TouchableOpacity>

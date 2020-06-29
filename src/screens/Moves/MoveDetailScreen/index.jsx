@@ -166,29 +166,29 @@ function MoveDetailScreen(props) {
       moveId
     );
     const { data: roomDetails } = await RoomDetails(token);
-
+    // console.log(roomDetails, "roomDetails", whatRoomData, "whatRoomData");
     if (whatRoomData && roomDetails) {
       let lengthofRooms = 0;
       roomDetails.forEach(element => {
         lengthofRooms += 1;
-        const elementLocal = { ...element };
+        // const elementLocal = { ...element };
 
-        if (whatRoomData[elementLocal.id]) {
-          elementLocal.alreadySelected = true;
-          elementLocal.count = whatRoomData[elementLocal.id][0].quantity;
-          elementLocal.selectedId = whatRoomData[elementLocal.id][0].id;
-          selectedRooms.push(whatRoomData[elementLocal.id][0]);
+        if (whatRoomData[element.id]) {
+          element.alreadySelected = true;
+          element.count = whatRoomData[element.id][0].quantity;
+          element.selectedId = whatRoomData[element.id][0].id;
+          selectedRooms.push(whatRoomData[element.id][0]);
           // whatRooms.push(whatRoomData[element.id]);
           setWhatRooms(selectedRooms);
           setWhatRoomsList(roomDetails);
         } else {
-          elementLocal.alreadySelected = false;
-          elementLocal.count = 0;
+          element.alreadySelected = false;
+          element.count = 0;
           setWhatRoomsList(roomDetails);
         }
 
         if (roomDetails.length === lengthofRooms) {
-          setLoading(false);
+          // setLoading(false);
           // SetWhatSectionOnly(false);
           // showCardexpand('what');
         }
@@ -306,10 +306,9 @@ function MoveDetailScreen(props) {
     // navigation.setParams({
     //   getMoveDetails
     // });
-
+    whatRoomsDeatils();
     loadFont();
     company();
-    whatRoomsDeatils();
     moveRecordDetails();
     // updateMoveDetails(token,company,moveid,data,[]).then((responseJson) => {
     //   setloading(false);
@@ -674,7 +673,8 @@ function MoveDetailScreen(props) {
                           fontWeight: "600",
                           color: "#666666",
                           fontSize: 14,
-                          marginBottom: 3
+                          marginBottom: 3,
+                          textTransform: "uppercase"
                         }}
                       >
                         {companyName}
@@ -756,7 +756,7 @@ function MoveDetailScreen(props) {
                 </ExpandableCard>
               ) : null}
 
-              {stateData && stateData.what ? (
+              {stateData && stateData.what && whatRoomsList.length > 0 ? (
                 <ExpandableCard
                   cardType={cardType}
                   clearData={() => setShowContentWhat("")}
@@ -814,11 +814,21 @@ function MoveDetailScreen(props) {
                   // changecard={changeExpanstion}
                 >
                   <WhatSection
+                    money={stateData.money}
                     what={stateData.what}
                     whatRoomslist={whatRooms}
                     allRoomsList={whatRoomsList}
                     updateRoom={updateRooms}
+                    loadingDetailsFunction={submitLoadingDetails}
+                    stateData={stateData}
+                    setLoadingfun={setLoadingfun}
                     editShowSave={editShowSave}
+                    setStateDatafun={setStateDatafun}
+                    whatRoomsDeatils={whatRoomsDeatils}
+                    onChangeTextHandler={onChangeTextHandler}
+                    actionsProps={props}
+                    timeout={timeout}
+                    set_timeout={set_timeout}
                     // roomsopenCloseexpancard={roomsopenCloseexpancard}
                   />
                   {renderAlerts(
@@ -1090,6 +1100,7 @@ function MoveDetailScreen(props) {
                   <MoneySection
                     money={stateData.money}
                     move={stateData.move}
+                    what={stateData.what}
                     when={stateData.when}
                     where={stateData.where}
                     permissions={stateData.permissions}

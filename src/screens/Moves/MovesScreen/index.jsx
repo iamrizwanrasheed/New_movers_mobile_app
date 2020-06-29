@@ -5,7 +5,10 @@ import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
 import { RefreshControl, StatusBar } from "react-native";
-// import { withNavigationFocus } from "@react-navigation";
+
+import BookedFilter from "./Filters/booked";
+import CompleteFilter from "./Filters/complete";
+import LeadFilter from "./Filters/lead";
 
 import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActions";
 
@@ -15,7 +18,16 @@ import Cards from "./cards";
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
-function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
+function MovesScreen({
+  fetchMyMoves,
+  headerOpen,
+  headerSearchStatus,
+  headerType,
+  isFocused,
+  moves,
+  navigation,
+  route
+}) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
 
@@ -58,7 +70,16 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
   //   return null;
   // }
 
-  function refreshControl() {
+  function refreshControl(statusRefresh, typeRefresh) {
+    if (typeRefresh === "headerRefresh") {
+      return (
+        <RefreshControl
+          refreshing={statusRefresh}
+          // onRefresh={() => fetchMyMoves(navigate)}
+        />
+      );
+    }
+
     return (
       <RefreshControl
         refreshing={moves.isFetching}
@@ -67,11 +88,35 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
     );
   }
 
+  function returnHeader(headerTypeLocal) {
+    if (headerTypeLocal === "lead") {
+      return <LeadFilter />;
+    }
+    if (headerTypeLocal === "booked") {
+      return <BookedFilter />;
+    }
+
+    if (headerTypeLocal === "complete") {
+      return <CompleteFilter />;
+    }
+
+    return null;
+  }
+
   return (
     <Container style={{ backgroundColor: "#fff" }}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
 
-      <Content padder refreshControl={refreshControl()}>
+      {headerOpen ? returnHeader(headerType) : null}
+
+      <Content
+        padder
+        refreshControl={
+          headerSearchStatus
+            ? refreshControl(headerSearchStatus, "headerRefresh")
+            : refreshControl(moves.isFetching, "movesRefresh")
+        }
+      >
         {moves.data && !moves.isFetching && moves.data.length === 0 && (
           <NoMoves />
         )}
@@ -80,7 +125,7 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
         !moves.isFetching &&
         moves.data.length > 0 &&
         fontLoaded &&
-        route?.name === "Past Moves"
+        route?.name === "BOOKED"
           ? moves.data
               .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
               .map(move => (
@@ -90,6 +135,8 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
                     navigation={navigation}
                     navigate={navigate}
                     route={route}
+                    headerType={headerType}
+                    headerOpen={headerOpen}
                   />
                 </View>
               ))
@@ -101,6 +148,8 @@ function MovesScreen({ navigation, route, fetchMyMoves, isFocused, moves }) {
                   navigation={navigation}
                   navigate={navigate}
                   route={route}
+                  headerType={headerType}
+                  headerOpen={headerOpen}
                 />
               </View>
             ))}
@@ -114,4 +163,3 @@ MovesScreen.navigationOptions = () => ({
 });
 
 export default MovesScreen;
-// export default withNavigationFocus(MovesScreen);

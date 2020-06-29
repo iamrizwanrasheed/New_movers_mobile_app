@@ -1,11 +1,10 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, { useEffect, useState } from "react";
-
 import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { round } from "../../../utils/helperFunction";
 
+import { round } from "../../../utils/helperFunction";
 import styles from "./stylesNatives";
 
 export default function Ferries({

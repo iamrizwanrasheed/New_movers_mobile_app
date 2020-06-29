@@ -17,11 +17,11 @@ describe("move_detail_action", () => {
     store.clearActions();
   });
   test("getData", () => {
-    store.dispatch(moveDetailAction.getData("MOVES"));
+    store.dispatch(moveDetailAction.getData("LEADS_MOVES"));
     const expectedAction = [
       {
         type: "FETCHING_DATA",
-        item: "MOVES"
+        item: "LEADS_MOVES"
       }
     ];
     expect(store.getActions()).toEqual(expectedAction);
@@ -34,7 +34,7 @@ describe("move_detail_action", () => {
   //         data: 'ok',
   //         firstTodayIndex: undefined
   //     }]
-  //     store.dispatch(movesAction.getDataSuccess("MOVES", "ok"));
+  //     store.dispatch(leadsMovesAction.getDataSuccess("MOVES", "ok"));
   //     expect(store.getActions()).toEqual(expectedAction)
   //     // expect(store.getActions()).toMatchSnapshot();
   // });
@@ -44,7 +44,7 @@ describe("move_detail_action", () => {
   //         item: 'MOVES',
   //         error: 'Failed to fetch'
   //     }]
-  //     store.dispatch(movesAction.getDataError("MOVES", "Failed to fetch"));
+  //     store.dispatch(leadsMovesAction.getDataError("MOVES", "Failed to fetch"));
   //     expect(store.getActions()).toEqual(expectedAction)
   //     // expect(store.getActions()).toMatchSnapshot();
   // });
@@ -53,7 +53,7 @@ describe("move_detail_action", () => {
   //         type: 'FETCHING_DATA_FAILURE',
   //         item: 'MOVES',
   //     }]
-  //     store.dispatch(movesAction.getDataFailure("MOVES", 'Failed to fetch'));
+  //     store.dispatch(leadsMovesAction.getDataFailure("MOVES", 'Failed to fetch'));
   //     expect(store.getActions()).toEqual(expectedAction)
   //     // expect(store.getActions()).toMatchSnapshot();
   // });

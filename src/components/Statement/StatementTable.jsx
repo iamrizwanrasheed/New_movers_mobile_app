@@ -3,7 +3,6 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { Text, View } from "native-base";
-// import * as Font from "expo-font";
 import {
   ScrollView,
   AsyncStorage,
@@ -12,8 +11,7 @@ import {
   Platform,
   Modal
 } from "react-native";
-import { FontAwesome } from "@expo/vector-icons"; // AntDesign is comment
-// import DatePicker from "react-native-datepicker";
+import { FontAwesome } from "@expo/vector-icons";
 import DatePicker from "@react-native-community/datetimepicker";
 import { getStatement } from "../../api";
 
@@ -341,8 +339,6 @@ const StatementTable = ({ data, loading, onRefresh }) => {
               refreshControl={
                 <RefreshControl onRefresh={() => onRefreshLocal()} />
               }
-              //   renderItem={({ item }) => renderItem(item)}
-              //   keyExtractor={(item, index) => index.toString()}
             >
               {stateData.map((item, index) => (
                 <DataContainerComponent key={index} item={item} />

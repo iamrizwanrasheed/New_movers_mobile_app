@@ -54,6 +54,23 @@ const styles = StyleSheet.create({
     color: "gray",
     fontSize: 12,
     alignSelf: "center"
+  },
+  contentAlert: {
+    borderRadius: 50,
+    height: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingLeft: 10,
+    paddingRight: 10,
+    margin: 5
+  },
+  textAlert: {
+    color: "white",
+    textAlign: "center",
+    fontFamily: "OpenSans-bold",
+    fontSize: 12,
+    fontWeight: "600",
+    textTransform: "uppercase"
   }
 });
 
