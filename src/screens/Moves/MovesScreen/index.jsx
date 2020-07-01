@@ -129,7 +129,7 @@ function MovesScreen({
           ? moves.data
               .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
               .map(move => (
-                <View key={move.id}>
+                <View key={move.move_id}>
                   <Cards
                     move={move}
                     navigation={navigation}
@@ -141,9 +141,9 @@ function MovesScreen({
                 </View>
               ))
           : moves.data.map(move => (
-              <View key={move.id}>
+              <View key={move.move_id}>
                 <Cards
-                  key={move.id}
+                  key={move.move_id}
                   move={move}
                   navigation={navigation}
                   navigate={navigate}

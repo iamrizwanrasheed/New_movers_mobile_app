@@ -2,6 +2,7 @@ import { calculateTaxes } from "../../../../../utils/screens/Moves/MoveDetailHel
 
 function SettlementAmount(value, data, updateSettlementCostAmount) {
   // Split value to get confirmation (eg. true_$12345, false_12345)
+
   const splittedSettlement = value && value.split("_");
   const sendConfirm =
     splittedSettlement.length > 0 ? splittedSettlement[0] : "";

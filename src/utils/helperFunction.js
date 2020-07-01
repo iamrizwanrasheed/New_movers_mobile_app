@@ -381,28 +381,52 @@ export const singleAlert = (onPress, alertTitle, alertContent) => {
  * Helper function to get Day from ISOString date format
  * @param {date} date
  */
-const getDay = date => date.split("T")[0].split("-")[2];
+const getDay = date => {
+  if (date === null) {
+    return "";
+  }
+
+  return date.split("T")[0].split("-")[2];
+};
 
 /**
  * Helper function to get Month number from ISOString date format
  * @param {date} date
  */
-const getMonth = date => getTextMonth(date.split("T")[0].split("-")[1]);
+const getMonth = date => {
+  if (date === null) {
+    return "";
+  }
+
+  return getTextMonth(date.split("T")[0].split("-")[1]);
+};
 
 /**
  * Helper function to get Hour from ISOString date format
  * @param {date} date
  */
-const getHour = date => date.split("T")[1].split(":")[0];
+const getHour = date => {
+  if (date === null) {
+    return "";
+  }
+
+  return date.split("T")[1].split(":")[0];
+};
 
 /**
  * Helper function to get minute from ISOString date format
  * @param {date} date
  */
-const getMinute = date => date.split("T")[1].split(":")[1];
+const getMinute = date => {
+  if (date === null) {
+    return "";
+  }
+
+  return date.split("T")[1].split(":")[1];
+};
 
 export const getFormattedClientName = name => {
-  const nameparts = name.split(" ");
+  const nameparts = name ? name.split(" ") : "";
   let initials;
   if (nameparts[0]) {
     [initials] = nameparts;
