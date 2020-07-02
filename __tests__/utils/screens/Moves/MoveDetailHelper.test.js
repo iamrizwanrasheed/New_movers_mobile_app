@@ -188,12 +188,18 @@ describe("MOVE COST CALCULATION", () => {
     const data = {
       moveCostType: "Hourly",
       hourlyRate: 119,
+      moveCargoWeight: 0,
       totalHours: 10
     };
 
     const expected = 1190;
     expect(
-      calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
     ).toBe(expected);
   });
 
@@ -201,12 +207,18 @@ describe("MOVE COST CALCULATION", () => {
     const data = {
       moveCostType: "Flat",
       hourlyRate: 119,
+      moveCargoWeight: 0,
       totalHours: 10
     };
 
     const expected = 119;
     expect(
-      calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
     ).toBe(expected);
   });
 
@@ -214,12 +226,18 @@ describe("MOVE COST CALCULATION", () => {
     const data = {
       moveCostType: "Hourly",
       hourlyRate: 119,
+      moveCargoWeight: 0,
       totalHours: 10
     };
 
     const expected = 1190;
     expect(
-      calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
     ).toBe(expected);
   });
 
@@ -227,12 +245,18 @@ describe("MOVE COST CALCULATION", () => {
     const data = {
       moveCostType: "",
       hourlyRate: 119,
+      moveCargoWeight: 0,
       totalHours: 10
     };
 
     const expected = 1190;
     expect(
-      calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
     ).toBe(expected);
   });
 
@@ -240,12 +264,113 @@ describe("MOVE COST CALCULATION", () => {
     const data = {
       moveCostType: "Hourly",
       hourlyRate: 0,
+      moveCargoWeight: 0,
       totalHours: 10
     };
 
     const expected = 0;
     expect(
-      calculateMoveCost(data.moveCostType, data.hourlyRate, data.totalHours)
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
+    ).toBe(expected);
+  });
+
+  test("Move Cost Type is $ Per Pound", () => {
+    const data = {
+      moveCostType: "$ Per Pound",
+      hourlyRate: 5,
+      moveCargoWeight: 5,
+      totalHours: 10
+    };
+
+    const expected = 25;
+    expect(
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
+    ).toBe(expected);
+  });
+
+  test("Move Cost Type is 1 Mover Hourly", () => {
+    const data = {
+      moveCostType: "1 Mover Hourly",
+      hourlyRate: 5,
+      moveCargoWeight: 5,
+      totalHours: 10
+    };
+
+    const expected = 50;
+    expect(
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
+    ).toBe(expected);
+  });
+
+  test("Move Cost Type is 2 Mover Hourly", () => {
+    const data = {
+      moveCostType: "2 Mover Hourly",
+      hourlyRate: 5,
+      moveCargoWeight: 5,
+      totalHours: 20
+    };
+
+    const expected = 100;
+    expect(
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
+    ).toBe(expected);
+  });
+
+  test("Move Cost Type is 3 Mover Hourly", () => {
+    const data = {
+      moveCostType: "3 Mover Hourly",
+      hourlyRate: 5,
+      moveCargoWeight: 5,
+      totalHours: 30
+    };
+
+    const expected = 150;
+    expect(
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
+    ).toBe(expected);
+  });
+
+  test("Move Cost Type is 3+ Mover Hourly", () => {
+    const data = {
+      moveCostType: "3+ Mover Hourly",
+      hourlyRate: 5,
+      moveCargoWeight: 5,
+      totalHours: 1
+    };
+
+    const expected = 5;
+    expect(
+      calculateMoveCost(
+        data.moveCostType,
+        data.hourlyRate,
+        data.moveCargoWeight,
+        data.totalHours
+      )
     ).toBe(expected);
   });
 });

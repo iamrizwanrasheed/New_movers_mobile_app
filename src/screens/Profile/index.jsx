@@ -5,18 +5,13 @@ import { CommonActions } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import { ScrollView, AsyncStorage, Image, StatusBar } from "react-native";
 import { Root, Container, Content, View, Text, Input, Item } from "native-base";
-// import { useDispatch } from "react-redux";
-
-// import { logoutUser } from "../../actions/Auth/loginAction";
 
 import { SignOutTouchableOpacity, TextForButtonBlue } from "./styles";
 import styles from "./stylesNatives";
 
 function Profile({ navigation, user }) {
-  // const dispatch = useDispatch();
   function logout() {
     try {
-      // dispatch(logoutUser());
       navigation.dispatch(
         CommonActions.reset({
           index: 1,

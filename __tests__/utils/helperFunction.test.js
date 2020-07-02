@@ -27,6 +27,10 @@ describe("helper functions", () => {
     expect("12:00 PM").toStrictEqual(dateTwoFormat);
   });
 
+  // new Date(start_time).toLocaleString("en-US", {
+  //   timeZone: "America/Vancouver"
+  // });
+
   test("convertHourAndDateForEvents", () => {
     const expected = [new Date("2020-04-09T11:00:00.000Z"), 7, 16];
 

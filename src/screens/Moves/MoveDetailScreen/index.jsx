@@ -166,7 +166,6 @@ function MoveDetailScreen(props) {
       moveId
     );
     const { data: roomDetails } = await RoomDetails(token);
-    // console.log(roomDetails, "roomDetails", whatRoomData, "whatRoomData");
     if (whatRoomData && roomDetails) {
       let lengthofRooms = 0;
       roomDetails.forEach(element => {
