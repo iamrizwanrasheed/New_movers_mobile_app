@@ -8,6 +8,12 @@ import {
   FETCHING_DATA_FAILURE
 } from "../../constants/ActionType";
 
+import {
+  BOOKED_MOVES,
+  COMPLETE_MOVES,
+  LEADS_MOVES
+} from "../../constants/moves";
+
 export const getData = item => ({
   type: FETCHING_DATA,
   item
@@ -32,7 +38,7 @@ export const getDataFailure = item => ({
 });
 
 export const leadsMovesAction = navigate => async dispatch => {
-  dispatch(getData("LEADS_MOVES"));
+  dispatch(getData(LEADS_MOVES));
 
   try {
     const token = await AsyncStorage.getItem("access_token");
@@ -45,10 +51,10 @@ export const leadsMovesAction = navigate => async dispatch => {
         getFirstTodayIndex
       );
       dispatch(
-        getDataSuccess("LEADS_MOVES", response.move_records, firstTodayIndex)
+        getDataSuccess(LEADS_MOVES, response.move_records, firstTodayIndex)
       );
     } else {
-      dispatch(getDataError("LEADS_MOVES", response.error));
+      dispatch(getDataError(LEADS_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
         navigate("LoginStack", {
           screen: "Login"
@@ -56,12 +62,12 @@ export const leadsMovesAction = navigate => async dispatch => {
       });
     }
   } catch (err) {
-    dispatch(getDataFailure("LEADS_MOVES"));
+    dispatch(getDataFailure(LEADS_MOVES));
   }
 };
 
 export const bookedMovesAction = navigate => async dispatch => {
-  dispatch(getData("BOOKED_MOVES"));
+  dispatch(getData(BOOKED_MOVES));
 
   try {
     const token = await AsyncStorage.getItem("access_token");
@@ -74,10 +80,10 @@ export const bookedMovesAction = navigate => async dispatch => {
         getFirstTodayIndex
       );
       dispatch(
-        getDataSuccess("BOOKED_MOVES", response.move_records, firstTodayIndex)
+        getDataSuccess(BOOKED_MOVES, response.move_records, firstTodayIndex)
       );
     } else {
-      dispatch(getDataError("BOOKED_MOVES", response.error));
+      dispatch(getDataError(BOOKED_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
         navigate("LoginStack", {
           screen: "Login"
@@ -85,12 +91,12 @@ export const bookedMovesAction = navigate => async dispatch => {
       });
     }
   } catch (err) {
-    dispatch(getDataFailure("BOOKED_MOVES"));
+    dispatch(getDataFailure(BOOKED_MOVES));
   }
 };
 
 export const completeMovesAction = navigate => async dispatch => {
-  dispatch(getData("COMPLETE_MOVES"));
+  dispatch(getData(COMPLETE_MOVES));
 
   try {
     const token = await AsyncStorage.getItem("access_token");
@@ -103,10 +109,10 @@ export const completeMovesAction = navigate => async dispatch => {
         getFirstTodayIndex
       );
       dispatch(
-        getDataSuccess("COMPLETE_MOVES", response.move_records, firstTodayIndex)
+        getDataSuccess(COMPLETE_MOVES, response.move_records, firstTodayIndex)
       );
     } else {
-      dispatch(getDataError("COMPLETE_MOVES", response.error));
+      dispatch(getDataError(COMPLETE_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
         navigate("LoginStack", {
           screen: "Login"
@@ -114,6 +120,6 @@ export const completeMovesAction = navigate => async dispatch => {
       });
     }
   } catch (err) {
-    dispatch(getDataFailure("BOOKED_MOVES"));
+    dispatch(getDataFailure(COMPLETE_MOVES));
   }
 };

@@ -17,11 +17,11 @@ describe("move_detail_action", () => {
     store.clearActions();
   });
   test("getData", () => {
-    store.dispatch(moveDetailAction.getData("MOVES"));
+    store.dispatch(moveDetailAction.getData("LEADS_MOVES"));
     const expectedAction = [
       {
         type: "FETCHING_DATA",
-        item: "MOVES"
+        item: "LEADS_MOVES"
       }
     ];
     expect(store.getActions()).toEqual(expectedAction);

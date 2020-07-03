@@ -1,3 +1,5 @@
+import { BOOKED_MOVES } from "../constants/moves";
+
 const initialState = {
   data: [],
   isFetching: false,
@@ -5,7 +7,7 @@ const initialState = {
 };
 
 export default function bookedMovesReducer(state = initialState, action) {
-  if (action.item === "BOOKED_MOVES") {
+  if (action.item === BOOKED_MOVES) {
     switch (action.type) {
       case "FETCHING_DATA":
         return {

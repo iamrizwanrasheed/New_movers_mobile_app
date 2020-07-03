@@ -11,6 +11,8 @@ import {
   TYPE_SEARCH
 } from "../../constants/headersInput";
 
+import { LEADS_MOVES } from "../../constants/moves";
+
 import { getDataSuccess } from "./movesAction";
 
 const item = "HEADER";
@@ -85,7 +87,7 @@ const searchLead = (lead, estimator, quote, salesflag) => async dispatch => {
     //   getFirstTodayIndex
     // );
     setTimeout(() => {
-      dispatch(getDataSuccess("MOVES", []));
+      dispatch(getDataSuccess(LEADS_MOVES, []));
       dispatch(
         changeSearchStatus({
           nameStatus: "loadingLead",
@@ -95,7 +97,7 @@ const searchLead = (lead, estimator, quote, salesflag) => async dispatch => {
     }, 3000);
 
     // } else {
-    // dispatch(getDataError("MOVES", response.error));
+    // dispatch(getDataError(LEADS_MOVES, response.error));
 
     // }
   } catch (err) {
