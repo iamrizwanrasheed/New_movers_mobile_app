@@ -1,6 +1,7 @@
 import {
   CLEAN_LEADS,
   FILTERS_LEADS,
+  ESTIMATORS_IDS,
   CLEAN_BOOKED,
   FILTERS_BOOKED,
   CLEAN_COMPLETE,
@@ -17,7 +18,8 @@ const initialState = {
   isLead: false,
   estimator: "",
   quote: false,
-  salesflag: false,
+  salesFlag: false,
+  estimatorIds: [],
   //
   booker: "",
   crewmember: "",
@@ -38,6 +40,11 @@ const initialState = {
 export default function headerReducer(state = initialState, action) {
   if (action.item === "HEADER") {
     switch (action.type) {
+      case ESTIMATORS_IDS:
+        return {
+          ...state,
+          estimatorIds: action.estimatorIds
+        };
       case SEARCH_INPUT:
         return {
           ...state,
@@ -50,7 +57,7 @@ export default function headerReducer(state = initialState, action) {
           isLead: false,
           estimator: "",
           quote: "",
-          salesflag: ""
+          salesFlag: ""
         };
       case FILTERS_LEADS:
         return {

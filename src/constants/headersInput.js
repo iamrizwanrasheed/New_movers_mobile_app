@@ -1,5 +1,6 @@
 export const CLEAN_LEADS = "CLEAN_LEADS";
 export const FILTERS_LEADS = "FILTERS_LEADS";
+export const ESTIMATORS_IDS = "ESTIMATORS_IDS";
 
 export const CLEAN_BOOKED = "CLEAN_BOOKED";
 export const FILTERS_BOOKED = "FILTERS_BOOKED";

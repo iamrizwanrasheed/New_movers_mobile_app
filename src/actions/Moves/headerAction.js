@@ -1,7 +1,8 @@
-// import { AsyncStorage } from "react-native";
+import { AsyncStorage } from "react-native";
 import {
   CLEAN_LEADS,
   FILTERS_LEADS,
+  ESTIMATORS_IDS,
   CLEAN_BOOKED,
   FILTERS_BOOKED,
   CLEAN_COMPLETE,
@@ -11,11 +12,19 @@ import {
   TYPE_SEARCH
 } from "../../constants/headersInput";
 
+import { leadsMoves, bookedMoves, completeMoves } from "../../api";
+
 import { LEADS_MOVES } from "../../constants/moves";
 
-import { getDataSuccess } from "./movesAction";
+import { getDataSuccess, getDataError, getDataFailure } from "./movesAction";
 
 const item = "HEADER";
+
+const estimatorIdsActions = estimatorIds => ({
+  type: ESTIMATORS_IDS,
+  item,
+  estimatorIds
+});
 
 const searchInput = inputForSearch => ({
   type: SEARCH_INPUT,
@@ -68,40 +77,45 @@ const changeSearchType = headerType => ({
   headerType
 });
 
-const searchLead = (lead, estimator, quote, salesflag) => async dispatch => {
+const searchLead = ({
+  lead,
+  estimator,
+  quote,
+  salesflag
+}) => async dispatch => {
   dispatch(
     changeSearchStatus({
       nameStatus: "loadingLead",
       valueStatus: true
     })
   );
-  console.log(lead, estimator, quote, salesflag);
+
   try {
-    // const token = await AsyncStorage.getItem("access_token");
-    // const company = await AsyncStorage.getItem("company");
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
 
-    // const response = await getMovesSearch(token, company);
+    const response = await leadsMoves({
+      token,
+      company,
+      lead,
+      estimator,
+      quote,
+      salesflag
+    });
 
-    // if (response.status === "ok") {
-    // const firstTodayIndex = response.move_records.findIndex(
-    //   getFirstTodayIndex
-    // );
-    setTimeout(() => {
-      dispatch(getDataSuccess(LEADS_MOVES, []));
-      dispatch(
-        changeSearchStatus({
-          nameStatus: "loadingLead",
-          valueStatus: false
-        })
-      );
-    }, 3000);
-
-    // } else {
-    // dispatch(getDataError(LEADS_MOVES, response.error));
-
-    // }
+    if (response.status === "ok") {
+      console.log(response);
+      dispatch(getDataSuccess(LEADS_MOVES, response.move_records));
+    } else {
+      dispatch(getDataError(LEADS_MOVES, response.error));
+      // AsyncStorage.removeItem("access_token", () => {
+      //   navigate("LoginStack", {
+      //     screen: "Login"
+      //   });
+      // });
+    }
   } catch (err) {
-    // dispatch(getDataFailure("MOVES"));
+    dispatch(getDataFailure(LEADS_MOVES));
   }
 };
 
@@ -169,6 +183,7 @@ const searchComplete = (
 };
 
 export {
+  estimatorIdsActions,
   searchInput,
   cleanLead,
   filterLead,

@@ -15,6 +15,12 @@ import {
   searchLead
 } from "../../../actions/Moves/headerAction";
 
+import {
+  bookedMovesAction,
+  completeMovesAction,
+  leadsMovesAction
+} from "../../../actions/Moves/movesAction";
+
 function MovesSearchHeader({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
   const {
@@ -29,7 +35,7 @@ function MovesSearchHeader({ navigation }) {
     operationssflag,
     quote,
     review,
-    salesflag,
+    salesFlag,
     supportflag,
     truck,
     unconfirmeby,
@@ -43,6 +49,14 @@ function MovesSearchHeader({ navigation }) {
   }
 
   function closedSearch() {
+    if (headerType === "lead") {
+      dispatch(leadsMovesAction(navigation));
+    } else if (headerType === "booked") {
+      dispatch(bookedMovesAction(navigation));
+    } else if (headerType === "complete") {
+      dispatch(completeMovesAction(navigation));
+    }
+
     dispatch(cleanLead());
     dispatch(cleanBooked());
     dispatch(cleanComplete());
@@ -51,7 +65,7 @@ function MovesSearchHeader({ navigation }) {
 
   function search() {
     if (headerType === "lead") {
-      dispatch(searchLead(headerInput, estimator, quote, salesflag));
+      dispatch(searchLead({ headerInput, estimator, quote, salesFlag }));
     } else if (headerType === "booked") {
       dispatch(
         searchBooked(

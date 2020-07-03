@@ -259,10 +259,38 @@ export const deleteAvailableTime = async id => {
 };
 
 // API for gets moves records for specific token or user
-export const leadsMoves = async (token, company) => {
+export const leadsMoves = async ({
+  token,
+  company,
+  // lead,
+  estimator,
+  quote,
+  salesFlag
+}) => {
+  let urlFilters = "get_move_records?stage=leads";
+
+  // if (!lead) {
+  //   urlFilters = `&estimator=${quote}`;
+
+  // }
+
+  if (estimator) {
+    urlFilters = `${urlFilters}&estimator=${estimator}`;
+  }
+
+  if (quote === true || quote === false) {
+    urlFilters = `${urlFilters}&is_quotes=${quote}`;
+  }
+
+  if (salesFlag === true || salesFlag === false) {
+    urlFilters = `${urlFilters}&flagged=${salesFlag}`;
+  }
+
   if (company === "oomovers") {
     const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-    return fetch(`${customUrl}get_move_records?stage=leads`, {
+    console.log(`${customUrl}${urlFilters}`);
+
+    return fetch(`${customUrl}${urlFilters}`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -275,7 +303,7 @@ export const leadsMoves = async (token, company) => {
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-      return fetch(`${customUrl}get_move_records?stage=leads`, {
+      return fetch(`${customUrl}${urlFilters}`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());

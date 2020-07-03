@@ -44,7 +44,7 @@ export const leadsMovesAction = navigate => async dispatch => {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
 
-    const response = await leadsMoves(token, company);
+    const response = await leadsMoves({ token, company });
 
     if (response.status === "ok") {
       const firstTodayIndex = response.move_records.findIndex(

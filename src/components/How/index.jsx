@@ -222,7 +222,7 @@ export default function HowSection({
               </Label>
 
               <Dropdown
-                value={workGroup}
+                value={workGroup || 0}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -602,7 +602,7 @@ export default function HowSection({
               HELPERS
             </Text>
           </View>
-          <CrewList ItemList={how.truck.truck.mover_display_name} />
+          <CrewList ItemList={how?.truck?.truck?.mover_display_name} />
         </Form>
       </KeyboardAvoidingView>
     </ContainerHowSection>

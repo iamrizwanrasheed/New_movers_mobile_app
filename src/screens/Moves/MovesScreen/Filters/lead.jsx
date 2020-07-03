@@ -1,35 +1,47 @@
-import React, { useState } from "react";
+import React from "react";
 import { CheckBox, Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { View } from "react-native";
 
-import { filterLead } from "../../../../actions/Moves/headerAction";
+import { filterLead, searchLead } from "../../../../actions/Moves/headerAction";
 
 import styles from "./stylesNative";
 
 const LeadFilter = () => {
-  const [estimatorValue, changeEstimatorValue] = useState("");
-  const [boxQuote, changeBoxQuote] = useState(false);
-  const [boxSalesFlag, changeBoxSalesFlag] = useState(false);
+  const {
+    estimator,
+    quote,
+    salesFlag,
+    estimatorIds,
+    headerInput
+  } = useSelector(state => state.headerReducer);
 
   const dispatch = useDispatch();
 
   function onChangeEstimator(text) {
-    changeEstimatorValue(text);
-    changeBoxQuote(true);
     dispatch(filterLead({ name: "estimator", value: text }));
-    dispatch(filterLead({ name: "quotes", value: true }));
+    dispatch(filterLead({ name: "quote", value: true }));
+    dispatch(
+      searchLead({
+        headerInput,
+        estimator,
+        quote: true,
+        salesFlag
+      })
+    );
   }
 
   function onChangeCheckBox(name, value) {
-    if (name === "quote") {
-      changeBoxQuote(value);
-    } else if (name === "salesflag") {
-      changeBoxSalesFlag(value);
-    }
-
     dispatch(filterLead({ name, value }));
+    dispatch(
+      searchLead({
+        headerInput,
+        estimator: name === "quote" ? estimator : value,
+        quote: name === "quote" ? value : quote,
+        salesFlag
+      })
+    );
   }
 
   return (
@@ -51,7 +63,7 @@ const LeadFilter = () => {
           ESTIMATOR
         </Label>
         <Dropdown
-          value={estimatorValue}
+          value={estimator}
           fontSize={14}
           activeLineWidth={0}
           lineWidth={0}
@@ -62,16 +74,14 @@ const LeadFilter = () => {
             fontSize: 14
           }}
           textColor="#444444"
-          data={[
-            {
-              value: "1",
-              label: "Test1"
-            },
-            {
-              value: "2",
-              label: "Test2"
-            }
-          ]}
+          data={
+            Array.isArray(estimatorIds)
+              ? estimatorIds?.map(id => ({
+                  value: id,
+                  label: id
+                }))
+              : []
+          }
           inputContainerStyle={{ paddingLeft: 7 }}
           labelHeight={15}
           pickerStyle={{
@@ -93,12 +103,12 @@ const LeadFilter = () => {
           }}
         >
           <CheckBox
-            checked={boxQuote}
-            onPress={() => onChangeCheckBox("quote", !boxQuote)}
+            checked={quote}
+            onPress={() => onChangeCheckBox("quote", !quote)}
             style={{
               alignSelf: "center",
-              borderColor: boxQuote ? "#4285f4" : "#888",
-              backgroundColor: boxQuote ? "#4285f4" : "#fff",
+              borderColor: quote ? "#4285f4" : "#888",
+              backgroundColor: quote ? "#4285f4" : "#fff",
               borderWidth: 2,
               borderRadius: 5,
               marginTop: 10
@@ -121,12 +131,12 @@ const LeadFilter = () => {
           }}
         >
           <CheckBox
-            checked={boxSalesFlag}
-            onPress={() => onChangeCheckBox("salesflag", !boxSalesFlag)}
+            checked={salesFlag}
+            onPress={() => onChangeCheckBox("salesFlag", !salesFlag)}
             style={{
               alignSelf: "center",
-              borderColor: boxSalesFlag ? "#4285f4" : "#888",
-              backgroundColor: boxSalesFlag ? "#4285f4" : "#fff",
+              borderColor: salesFlag ? "#4285f4" : "#888",
+              backgroundColor: salesFlag ? "#4285f4" : "#fff",
               borderWidth: 2,
               borderRadius: 5,
               marginTop: 10

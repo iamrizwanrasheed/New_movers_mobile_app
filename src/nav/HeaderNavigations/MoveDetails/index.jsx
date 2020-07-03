@@ -69,7 +69,7 @@ function MovesDetailsHeaderTitle({ route }) {
 function HeaderLeftMoveDetails({ navigation }) {
   const debouncer = debounce(() => {
     navigation.goBack();
-  }, 1000);
+  }, 1500);
 
   return (
     <Button transparent onPress={debouncer}>

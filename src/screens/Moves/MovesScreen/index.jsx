@@ -90,7 +90,7 @@ function MovesScreen({
 
   function returnHeader(headerTypeLocal) {
     if (headerTypeLocal === "lead") {
-      return <LeadFilter />;
+      return <LeadFilter moves={moves.data} />;
     }
     if (headerTypeLocal === "booked") {
       return <BookedFilter />;

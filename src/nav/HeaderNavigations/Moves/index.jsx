@@ -3,31 +3,47 @@
 import React from "react";
 import { Icon, View, Button } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Image, Dimensions } from "react-native";
 
-import { changeSearchType } from "../../../actions/Moves/headerAction";
+import {
+  changeSearchType,
+  estimatorIdsActions
+} from "../../../actions/Moves/headerAction";
 
 const IconImage = require("../../../images/logo.png");
 
 function MovesHeaderTitle({ navigation, route }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
+  const moves = useSelector(state => state.leadsMoves);
 
   const dispatch = useDispatch();
 
   function searchItem() {
     let headerType = "";
+    let estimatorIds = [];
 
     if (route?.state?.routes[1]?.state?.index === 0) {
       headerType = "lead";
+      estimatorIds = moves.data
+        .map(move => move.estimator_id)
+        .filter(move => move);
+      dispatch(estimatorIdsActions(estimatorIds));
     } else if (route?.state?.routes[1]?.state?.index === 1) {
       headerType = "booked";
     } else if (route?.state?.routes[1]?.state?.index === 2) {
       headerType = "complete";
     } else {
       headerType = "lead";
+      estimatorIds = moves.data
+        .map(move => move.estimator_id)
+        .filter(move => move);
+      console.log("estimatorIds", estimatorIds);
+      dispatch(estimatorIdsActions(estimatorIds));
     }
+
     dispatch(changeSearchType(headerType));
+
     navigation.navigate("SearchMove");
   }
 
