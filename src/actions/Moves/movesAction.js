@@ -1,12 +1,7 @@
 import { AsyncStorage } from "react-native";
 import { getFirstTodayIndex } from "../../utils/helperFunction";
 import { leadsMoves, bookedMoves, completeMoves } from "../../api";
-import {
-  FETCHING_DATA,
-  FETCHING_DATA_SUCCESS,
-  FETCHING_DATA_ERROR,
-  FETCHING_DATA_FAILURE
-} from "../../constants/ActionType";
+import { FETCHING_DATA } from "../../constants/ActionType";
 
 import {
   BOOKED_MOVES,
@@ -14,26 +9,17 @@ import {
   LEADS_MOVES
 } from "../../constants/moves";
 
+import {
+  getDataSuccess,
+  getDataError,
+  getDataFailure,
+  staffAndMembersActions,
+  truckBookedActions
+} from "./commonHeaderAndMoves";
+import { estimatorIdsActions } from "./headerAction";
+
 export const getData = item => ({
   type: FETCHING_DATA,
-  item
-});
-
-export const getDataSuccess = (item, data = null, firstTodayIndex) => ({
-  type: FETCHING_DATA_SUCCESS,
-  item,
-  data,
-  firstTodayIndex
-});
-
-export const getDataError = (item, error) => ({
-  type: FETCHING_DATA_ERROR,
-  item,
-  error
-});
-
-export const getDataFailure = item => ({
-  type: FETCHING_DATA_FAILURE,
   item
 });
 
@@ -53,6 +39,8 @@ export const leadsMovesAction = navigate => async dispatch => {
       dispatch(
         getDataSuccess(LEADS_MOVES, response.move_records, firstTodayIndex)
       );
+      dispatch(estimatorIdsActions(response.estimators));
+      dispatch(staffAndMembersActions(response.staff_and_movers));
     } else {
       dispatch(getDataError(LEADS_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
@@ -73,7 +61,7 @@ export const bookedMovesAction = navigate => async dispatch => {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
 
-    const response = await bookedMoves(token, company);
+    const response = await bookedMoves({ token, company });
 
     if (response.status === "ok") {
       const firstTodayIndex = response.move_records.findIndex(
@@ -82,6 +70,16 @@ export const bookedMovesAction = navigate => async dispatch => {
       dispatch(
         getDataSuccess(BOOKED_MOVES, response.move_records, firstTodayIndex)
       );
+      dispatch(
+        truckBookedActions(
+          response.move_records.map(mover => ({
+            label: mover.truck_name,
+            value: mover.truck_id
+          }))
+        )
+      );
+      dispatch(estimatorIdsActions(response.estimators));
+      dispatch(staffAndMembersActions(response.staff_and_movers));
     } else {
       dispatch(getDataError(BOOKED_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
@@ -102,7 +100,7 @@ export const completeMovesAction = navigate => async dispatch => {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
 
-    const response = await completeMoves(token, company);
+    const response = await completeMoves({ token, company });
 
     if (response.status === "ok") {
       const firstTodayIndex = response.move_records.findIndex(
@@ -111,6 +109,8 @@ export const completeMovesAction = navigate => async dispatch => {
       dispatch(
         getDataSuccess(COMPLETE_MOVES, response.move_records, firstTodayIndex)
       );
+      dispatch(estimatorIdsActions(response.estimators));
+      dispatch(staffAndMembersActions(response.staff_and_movers));
     } else {
       dispatch(getDataError(COMPLETE_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {

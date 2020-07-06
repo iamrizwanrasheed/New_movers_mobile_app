@@ -2,21 +2,29 @@ import { AsyncStorage } from "react-native";
 import {
   CLEAN_LEADS,
   FILTERS_LEADS,
-  ESTIMATORS_IDS,
   CLEAN_BOOKED,
   FILTERS_BOOKED,
   CLEAN_COMPLETE,
   FILTERS_COMPLETE,
   LOADING_STATUS_SEARCH_IN_HEADER,
   SEARCH_INPUT,
-  TYPE_SEARCH
+  TYPE_SEARCH,
+  ESTIMATORS_IDS
 } from "../../constants/headersInput";
 
 import { leadsMoves, bookedMoves, completeMoves } from "../../api";
 
-import { LEADS_MOVES } from "../../constants/moves";
+import {
+  LEADS_MOVES,
+  BOOKED_MOVES,
+  COMPLETE_MOVES
+} from "../../constants/moves";
 
-import { getDataSuccess, getDataError, getDataFailure } from "./movesAction";
+import {
+  getDataSuccess,
+  getDataError,
+  getDataFailure
+} from "./commonHeaderAndMoves";
 
 const item = "HEADER";
 
@@ -26,10 +34,13 @@ const estimatorIdsActions = estimatorIds => ({
   estimatorIds
 });
 
-const searchInput = inputForSearch => ({
+const searchInput = (inputForSearch, type) => ({
   type: SEARCH_INPUT,
   item,
-  inputForSearch
+  payload: {
+    inputForSearch,
+    type
+  }
 });
 
 const cleanLead = () => ({
@@ -104,30 +115,30 @@ const searchLead = ({
     });
 
     if (response.status === "ok") {
-      console.log(response);
       dispatch(getDataSuccess(LEADS_MOVES, response.move_records));
     } else {
       dispatch(getDataError(LEADS_MOVES, response.error));
-      // AsyncStorage.removeItem("access_token", () => {
-      //   navigate("LoginStack", {
-      //     screen: "Login"
-      //   });
-      // });
     }
   } catch (err) {
     dispatch(getDataFailure(LEADS_MOVES));
   }
+
+  dispatch(
+    changeSearchStatus({
+      nameStatus: "loadingLead",
+      valueStatus: false
+    })
+  );
 };
 
-const searchBooked = (
+const searchBooked = ({
   booked,
-  booker,
-  crewmember,
-  unconfirmeby,
+  crewMember,
+  unconfirmeBy,
   truck,
-  cancelledmoves,
-  operationssflag
-) => async dispatch => {
+  cancelledMoves,
+  operationsFlag
+}) => async dispatch => {
   dispatch(
     changeSearchStatus({
       nameStatus: "loadingBooked",
@@ -137,32 +148,52 @@ const searchBooked = (
 
   console.log(
     booked,
-    booker,
-    crewmember,
-    unconfirmeby,
+    crewMember,
+    unconfirmeBy,
     truck,
-    cancelledmoves,
-    operationssflag
+    cancelledMoves,
+    operationsFlag
   );
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
 
-  setTimeout(() => {
-    dispatch(
-      changeSearchStatus({
-        nameStatus: "loadingBooked",
-        valueStatus: false
-      })
-    );
-  }, 3000);
+    const response = await bookedMoves({
+      token,
+      company,
+      booked,
+      crewMember,
+      unconfirmeBy,
+      truck,
+      cancelledMoves,
+      operationsFlag
+    });
+
+    if (response.status === "ok") {
+      dispatch(getDataSuccess(BOOKED_MOVES, response.move_records));
+    } else {
+      dispatch(getDataError(BOOKED_MOVES, response.error));
+    }
+  } catch (err) {
+    dispatch(getDataFailure(BOOKED_MOVES));
+  }
+
+  dispatch(
+    changeSearchStatus({
+      nameStatus: "loadingBooked",
+      valueStatus: false
+    })
+  );
 };
 
-const searchComplete = (
+const searchComplete = ({
   complete,
   flag,
   review,
   unpaid,
   accoutingflag,
   supportflag
-) => async dispatch => {
+}) => async dispatch => {
   dispatch(
     changeSearchStatus({
       nameStatus: "loadingComplete",
@@ -172,14 +203,36 @@ const searchComplete = (
 
   console.log(complete, flag, review, unpaid, accoutingflag, supportflag);
 
-  setTimeout(() => {
-    dispatch(
-      changeSearchStatus({
-        nameStatus: "loadingComplete",
-        valueStatus: false
-      })
-    );
-  }, 3000);
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const response = await completeMoves({
+      token,
+      company,
+      complete,
+      flag,
+      review,
+      unpaid,
+      accoutingflag,
+      supportflag
+    });
+
+    if (response.status === "ok") {
+      dispatch(getDataSuccess(COMPLETE_MOVES, response.move_records));
+    } else {
+      dispatch(getDataError(COMPLETE_MOVES, response.error));
+    }
+  } catch (err) {
+    dispatch(getDataFailure(COMPLETE_MOVES));
+  }
+
+  dispatch(
+    changeSearchStatus({
+      nameStatus: "loadingComplete",
+      valueStatus: false
+    })
+  );
 };
 
 export {

@@ -262,17 +262,16 @@ export const deleteAvailableTime = async id => {
 export const leadsMoves = async ({
   token,
   company,
-  // lead,
+  lead,
   estimator,
   quote,
   salesFlag
 }) => {
   let urlFilters = "get_move_records?stage=leads";
 
-  // if (!lead) {
-  //   urlFilters = `&estimator=${quote}`;
-
-  // }
+  if (lead) {
+    urlFilters = `${urlFilters}&search=${quote}`;
+  }
 
   if (estimator) {
     urlFilters = `${urlFilters}&estimator=${estimator}`;
@@ -288,7 +287,6 @@ export const leadsMoves = async ({
 
   if (company === "oomovers") {
     const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-    console.log(`${customUrl}${urlFilters}`);
 
     return fetch(`${customUrl}${urlFilters}`, {
       method: "GET",
@@ -317,10 +315,55 @@ export const leadsMoves = async ({
 };
 
 // API for gets pasts moves records for specific token or user
-export const bookedMoves = async (token, company) => {
+export const bookedMoves = async ({
+  token,
+  company,
+  booked,
+  crewMember,
+  unconfirmeBy,
+  truck,
+  cancelledMoves,
+  operationsFlag
+}) => {
+  let urlFilters = "get_move_records?stage=booked";
+
+  if (booked) {
+    urlFilters = `${urlFilters}&search=${booked}`;
+  }
+
+  if (crewMember) {
+    urlFilters = `${urlFilters}&staff_member=${crewMember}`;
+  }
+
+  if (unconfirmeBy) {
+    if (unconfirmeBy === "customer") {
+      urlFilters = `${urlFilters}&customer=true`;
+    } else if (unconfirmeBy === "crew") {
+      urlFilters = `${urlFilters}&crew=true`;
+    } else if (unconfirmeBy === "company") {
+      urlFilters = `${urlFilters}&company_checked=true`;
+    } else {
+      urlFilters = `${urlFilters}&page_type=unconfirmed`;
+    }
+  }
+
+  if (truck) {
+    urlFilters = `${urlFilters}&truck=${truck}`;
+  }
+
+  if (cancelledMoves) {
+    urlFilters = `${urlFilters}&page_type=canceled`;
+  }
+
+  if (operationsFlag) {
+    urlFilters = `${urlFilters}&flagged=${operationsFlag}`;
+  }
+
+  console.log(urlFilters);
+
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${customUrl}get_move_records?stage=booked`, {
+    return fetch(`${customUrl}${urlFilters}`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -332,7 +375,7 @@ export const bookedMoves = async (token, company) => {
     );
 
     try {
-      return fetch(`${customUrl}get_move_records?stage=booked`, {
+      return fetch(`${customUrl}${urlFilters}`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
@@ -346,10 +389,53 @@ export const bookedMoves = async (token, company) => {
 };
 
 // API for gets pasts moves records for specific token or user
-export const completeMoves = async (token, company) => {
+export const completeMoves = async ({
+  token,
+  company,
+  complete,
+  flag,
+  review,
+  unpaid
+  // accoutingflag,
+  // supportflag
+}) => {
+  let urlFilters = "get_move_records?stage=complete";
+
+  if (complete) {
+    urlFilters = `${urlFilters}&search=${complete}`;
+  }
+
+  if (flag) {
+    urlFilters = `${urlFilters}&search=${complete}`;
+  }
+
+  if (review) {
+    if (review === "Negative") {
+      urlFilters = `${urlFilters}&review_status=Negative`;
+    } else if (review === "Positive") {
+      urlFilters = `${urlFilters}&review_status=Positive`;
+    } else if (review === "Pending") {
+      urlFilters = `${urlFilters}&review_status=Pending`;
+    } else if (review === "Resolved") {
+      urlFilters = `${urlFilters}&review_status=Resolved`;
+    } else if (review === "Complaint") {
+      urlFilters = `${urlFilters}&review_status=Complaint`;
+    } else {
+      urlFilters = `${urlFilters}&review_status=review`;
+    }
+  }
+
+  if (unpaid) {
+    urlFilters = `${urlFilters}&page_type="unpaid`;
+  }
+
+  // if (accoutingflag) {
+  //   urlFilters = `${urlFilters}&flagged=${accoutingflag}`;
+  // }
+
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${customUrl}get_move_records?stage=complete`, {
+    return fetch(`${customUrl}${urlFilters}`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -361,7 +447,7 @@ export const completeMoves = async (token, company) => {
     );
 
     try {
-      return fetch(`${customUrl}get_move_records?stage=complete`, {
+      return fetch(`${customUrl}${urlFilters}`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());

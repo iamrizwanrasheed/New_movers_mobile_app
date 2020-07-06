@@ -2,20 +2,17 @@ import React from "react";
 import { CheckBox, Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
 import { useDispatch, useSelector } from "react-redux";
-import { View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
+import { FontAwesome5 } from "@expo/vector-icons";
 
 import { filterLead, searchLead } from "../../../../actions/Moves/headerAction";
 
 import styles from "./stylesNative";
 
 const LeadFilter = () => {
-  const {
-    estimator,
-    quote,
-    salesFlag,
-    estimatorIds,
-    headerInput
-  } = useSelector(state => state.headerReducer);
+  const { estimator, quote, salesFlag, estimatorIds, lead } = useSelector(
+    state => state.headerReducer
+  );
 
   const dispatch = useDispatch();
 
@@ -24,7 +21,7 @@ const LeadFilter = () => {
     dispatch(filterLead({ name: "quote", value: true }));
     dispatch(
       searchLead({
-        headerInput,
+        lead,
         estimator,
         quote: true,
         salesFlag
@@ -36,7 +33,7 @@ const LeadFilter = () => {
     dispatch(filterLead({ name, value }));
     dispatch(
       searchLead({
-        headerInput,
+        lead,
         estimator: name === "quote" ? estimator : value,
         quote: name === "quote" ? value : quote,
         salesFlag
@@ -94,12 +91,13 @@ const LeadFilter = () => {
           onChangeText={text => onChangeEstimator(text)}
         />
       </View>
-      <View style={{ flex: 1, marginLeft: 15 }}>
+      <View style={{ flex: 1, paddingLeft: 15 }}>
         <View
           style={{
             flex: 1,
             flexDirection: "row",
-            alignItems: "center"
+            justifyContent: "center",
+            marginTop: 5
           }}
         >
           <CheckBox
@@ -108,45 +106,49 @@ const LeadFilter = () => {
             style={{
               alignSelf: "center",
               borderColor: quote ? "#4285f4" : "#888",
-              backgroundColor: quote ? "#4285f4" : "#fff",
+              backgroundColor: quote ? "#4285f4" : "transparent",
               borderWidth: 2,
-              borderRadius: 5,
-              marginTop: 10
+              borderRadius: 5
+              // marginTop: 10
             }}
             color="#4285f4"
           />
           <Label numberOfLines={1} style={styles.labelCheckbox}>
-            Quotes
+            QUOTES
           </Label>
         </View>
       </View>
 
-      <View style={{ flex: 1 }}>
-        <View
+      <View style={{ flex: 1, justifyContent: "center" }}>
+        <TouchableOpacity
+          onPress={() => onChangeCheckBox("salesFlag", !salesFlag)}
           style={{
-            flex: 1,
-            flexDirection: "row",
-            alignItems: "center",
             justifyContent: "center"
           }}
         >
-          <CheckBox
-            checked={salesFlag}
-            onPress={() => onChangeCheckBox("salesFlag", !salesFlag)}
+          <View
             style={{
-              alignSelf: "center",
-              borderColor: salesFlag ? "#4285f4" : "#888",
-              backgroundColor: salesFlag ? "#4285f4" : "#fff",
-              borderWidth: 2,
-              borderRadius: 5,
-              marginTop: 10
+              flexDirection: "row"
             }}
-            color="#4285f4"
-          />
-          <Label numberOfLines={1} style={styles.labelCheckbox}>
-            Sales Flag
-          </Label>
-        </View>
+          >
+            <FontAwesome5
+              name="flag"
+              size={20}
+              color={salesFlag ? "#4285f4" : "#888"}
+              style={{ paddingTop: 5 }}
+            />
+
+            <Label
+              numberOfLines={1}
+              style={{
+                ...styles.labelCheckbox,
+                paddingLeft: 5
+              }}
+            >
+              SALES FLAG
+            </Label>
+          </View>
+        </TouchableOpacity>
       </View>
     </View>
   );

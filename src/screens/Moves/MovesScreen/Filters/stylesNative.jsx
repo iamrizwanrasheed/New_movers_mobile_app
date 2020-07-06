@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#eee",
     width: "100%",
     padding: 10,
-    height: 280
+    height: 200
   },
   containerComplete: {
     backgroundColor: "#eee",
@@ -36,8 +36,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     fontFamily: "OpenSans-bold",
     width: "100%",
-    alignSelf: "center",
-    marginTop: 5
+    alignSelf: "center"
   },
   containerStyleDropDown: {
     width: "100%",

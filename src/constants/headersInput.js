@@ -1,6 +1,5 @@
 export const CLEAN_LEADS = "CLEAN_LEADS";
 export const FILTERS_LEADS = "FILTERS_LEADS";
-export const ESTIMATORS_IDS = "ESTIMATORS_IDS";
 
 export const CLEAN_BOOKED = "CLEAN_BOOKED";
 export const FILTERS_BOOKED = "FILTERS_BOOKED";
@@ -13,3 +12,6 @@ export const LOADING_STATUS_SEARCH_IN_HEADER =
 
 export const TYPE_SEARCH = "TYPE_SEARCH";
 export const SEARCH_INPUT = "SEARCH_INPUT";
+export const ESTIMATORS_IDS = "ESTIMATORS_IDS";
+export const STAFF_AND_MEMBERS = "STAFF_AND_MEMBERS";
+export const TRUCK_BOOKED = "TRUCK_BOOKED";

@@ -1,34 +1,44 @@
+/* eslint-disable no-case-declarations */
+/* eslint-disable prefer-const */
 import {
   CLEAN_LEADS,
   FILTERS_LEADS,
-  ESTIMATORS_IDS,
   CLEAN_BOOKED,
   FILTERS_BOOKED,
   CLEAN_COMPLETE,
   FILTERS_COMPLETE,
   LOADING_STATUS_SEARCH_IN_HEADER,
   TYPE_SEARCH,
-  SEARCH_INPUT
+  SEARCH_INPUT,
+  ESTIMATORS_IDS,
+  STAFF_AND_MEMBERS,
+  TRUCK_BOOKED
 } from "../constants/headersInput";
 
 const initialState = {
   headerType: "",
   headerInput: "",
+  staffAndMovers: [],
+  estimatorIds: [],
+  truckBooked: [],
   //
+  lead: "",
   isLead: false,
   estimator: "",
   quote: false,
   salesFlag: false,
-  estimatorIds: [],
+
   //
+  booked: "",
   booker: "",
-  crewmember: "",
+  crewMember: "",
   loadingBooked: false,
-  unconfirmeby: "",
+  unconfirmeBy: "",
   truck: "",
-  cancelledmoves: false,
-  operationssflag: false,
+  cancelledMoves: false,
+  operationsFlag: false,
   //
+  complete: "",
   flag: "",
   loadingComplete: false,
   review: "",
@@ -45,11 +55,43 @@ export default function headerReducer(state = initialState, action) {
           ...state,
           estimatorIds: action.estimatorIds
         };
-      case SEARCH_INPUT:
+      case STAFF_AND_MEMBERS:
         return {
           ...state,
-          headerInput: action.inputForSearch
+          staffAndMovers: action.staffAndMembers
         };
+      case TRUCK_BOOKED:
+        return {
+          ...state,
+          truckBooked: action.truckBooked
+        };
+      case SEARCH_INPUT:
+        let { inputForSearch } = action.payload;
+
+        if (action.payload.type === "lead") {
+          return {
+            ...state,
+            headerInput: inputForSearch,
+            lead: inputForSearch
+          };
+        }
+
+        if (action.payload.type === "booked") {
+          return {
+            ...state,
+            headerInput: inputForSearch,
+            booked: inputForSearch
+          };
+        }
+
+        if (action.payload.type === "complete") {
+          return {
+            ...state,
+            headerInput: inputForSearch,
+            complete: inputForSearch
+          };
+        }
+        return state;
       case CLEAN_LEADS:
         return {
           ...state,
@@ -70,11 +112,11 @@ export default function headerReducer(state = initialState, action) {
           booked: "",
           isBooked: false,
           booker: "",
-          crewmember: "",
-          unconfirmeby: "",
+          crewMember: "",
+          unconfirmeBy: "",
           truck: "",
-          cancelledmoves: "",
-          operationssflag: ""
+          cancelledMoves: "",
+          operationsFlag: ""
         };
       case FILTERS_BOOKED:
         return {

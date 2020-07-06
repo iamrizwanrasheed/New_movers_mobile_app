@@ -25,27 +25,30 @@ function MovesSearchHeader({ navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
   const {
     accoutingflag,
+    booked,
     booker,
-    cancelledmoves,
-    crewmember,
+    cancelledMoves,
+    complete,
+    crewMember,
     estimator,
     flag,
     headerInput,
     headerType,
-    operationssflag,
+    lead,
+    operationsFlag,
     quote,
     review,
     salesFlag,
     supportflag,
     truck,
-    unconfirmeby,
+    unconfirmeBy,
     unpaid
   } = useSelector(state => state.headerReducer);
 
   const dispatch = useDispatch();
 
   function onChangeText(text) {
-    dispatch(searchInput(text));
+    dispatch(searchInput(text, headerType));
   }
 
   function closedSearch() {
@@ -65,29 +68,29 @@ function MovesSearchHeader({ navigation }) {
 
   function search() {
     if (headerType === "lead") {
-      dispatch(searchLead({ headerInput, estimator, quote, salesFlag }));
+      dispatch(searchLead({ lead, estimator, quote, salesFlag }));
     } else if (headerType === "booked") {
       dispatch(
-        searchBooked(
-          headerInput,
+        searchBooked({
+          booked,
           booker,
-          crewmember,
-          unconfirmeby,
+          crewMember,
+          unconfirmeBy,
           truck,
-          cancelledmoves,
-          operationssflag
-        )
+          cancelledMoves,
+          operationsFlag
+        })
       );
     } else if (headerType === "complete") {
       dispatch(
-        searchComplete(
-          headerInput,
+        searchComplete({
+          complete,
           flag,
           review,
           unpaid,
           accoutingflag,
           supportflag
-        )
+        })
       );
     }
   }

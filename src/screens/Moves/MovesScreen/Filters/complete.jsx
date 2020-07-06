@@ -2,14 +2,15 @@ import React, { useState } from "react";
 import { CheckBox, Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
 import { useDispatch } from "react-redux";
-import { View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
+import { FontAwesome5 } from "@expo/vector-icons";
 
 import { filterComplete } from "../../../../actions/Moves/headerAction";
 
 import styles from "./stylesNative";
 
 const CompleteFilter = () => {
-  const [flagValue, changeFlagValue] = useState("");
+  // const [flagValue, changeFlagValue] = useState("");
   const [reviewValue, changeReviewValue] = useState("");
   const [unpaid, changeUnpaid] = useState(false);
   const [accountingFlag, changeAccountingFlag] = useState(false);
@@ -18,9 +19,11 @@ const CompleteFilter = () => {
   const dispatch = useDispatch();
 
   function onChange(name, value) {
-    if (name === "flag") {
-      changeFlagValue(value);
-    } else if (name === "review") {
+    // if (name === "flag") {
+    //   changeFlagValue(value);
+    // } else
+
+    if (name === "review") {
       changeReviewValue(value);
     } else if (name === "unpaid") {
       changeUnpaid(value);
@@ -41,53 +44,6 @@ const CompleteFilter = () => {
           flexDirection: "row"
         }}
       >
-        <View style={{ flex: 1, paddingRight: 5, paddingLeft: 5 }}>
-          <Label numberOfLines={1} style={styles.labelDropdown}>
-            FLAG
-          </Label>
-          <Dropdown
-            value={flagValue}
-            fontSize={14}
-            activeLineWidth={0}
-            lineWidth={0}
-            placeholder="Flag"
-            placeholderStyle={{
-              color: "#cccccc",
-              fontFamily: "OpenSans-bold",
-              fontSize: 14
-            }}
-            textColor="#444444"
-            data={[
-              {
-                value: "accounting",
-                label: "Accounting"
-              },
-              {
-                value: "operations",
-                label: "Operations"
-              },
-              {
-                value: "sales",
-                label: "Sales"
-              },
-              {
-                value: "support",
-                label: "Support"
-              }
-            ]}
-            inputContainerStyle={{ paddingLeft: 7 }}
-            labelHeight={15}
-            pickerStyle={{
-              borderBottomColor: "transparent",
-              paddingLeft: 8,
-              borderWidth: 0
-            }}
-            dropdownOffset={{ top: 0, left: 20 }}
-            containerStyle={styles.containerStyleDropDown}
-            onChangeText={text => onChange("flag", text)}
-          />
-        </View>
-
         <View style={{ flex: 1, paddingRight: 5, paddingLeft: 5 }}>
           <Label numberOfLines={1} style={styles.labelDropdown}>
             REVIEW STATUS
@@ -126,14 +82,18 @@ const CompleteFilter = () => {
             onChangeText={text => onChange("review", text)}
           />
         </View>
-      </View>
 
-      <View style={{ flex: 0.5, flexDirection: "row" }}>
-        <View style={{ flex: 0.7 }}>
+        <View
+          style={{
+            flex: 1,
+            paddingRight: 5,
+            paddingLeft: 5,
+            justifyContent: "center"
+          }}
+        >
           <View
             style={{
-              flexDirection: "row",
-              alignItems: "center"
+              flexDirection: "row"
             }}
           >
             <CheckBox
@@ -141,7 +101,7 @@ const CompleteFilter = () => {
               onPress={() => onChange("unpaid", !unpaid)}
               style={{
                 borderColor: unpaid ? "#4285f4" : "#888",
-                backgroundColor: unpaid ? "#4285f4" : "#fff",
+                backgroundColor: unpaid ? "#4285f4" : "transparent",
                 borderWidth: 2,
                 borderRadius: 5
               }}
@@ -152,55 +112,72 @@ const CompleteFilter = () => {
             </Label>
           </View>
         </View>
+      </View>
 
-        <View style={{ flex: 1.05 }}>
-          <View
+      <View style={{ flex: 0.5, flexDirection: "row" }}>
+        <View style={{ flex: 1 }}>
+          <TouchableOpacity
+            onPress={() => onChange("accoutingflag", !accountingFlag)}
             style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center"
+              justifyContent: "center",
+              paddingLeft: 15
             }}
           >
-            <CheckBox
-              checked={accountingFlag}
-              onPress={() => onChange("accoutingflag", !accountingFlag)}
+            <View
               style={{
-                borderColor: accountingFlag ? "#4285f4" : "#888",
-                backgroundColor: accountingFlag ? "#4285f4" : "#fff",
-                borderWidth: 2,
-                borderRadius: 5
+                flexDirection: "row"
               }}
-              color="#4285f4"
-            />
-            <Label numberOfLines={1} style={styles.labelCheckbox}>
-              Accounting Flag
-            </Label>
-          </View>
+            >
+              <FontAwesome5
+                name="flag"
+                size={20}
+                color={accountingFlag ? "#4285f4" : "#888"}
+                style={{ paddingTop: 5 }}
+              />
+              <Label
+                numberOfLines={1}
+                style={{
+                  ...styles.labelCheckbox,
+                  paddingLeft: 5
+                }}
+              >
+                Accounting Flag
+              </Label>
+            </View>
+          </TouchableOpacity>
         </View>
 
         <View style={{ flex: 1 }}>
-          <View
+          <TouchableOpacity
+            onPress={() => onChange("supportflag", !supportFlag)}
             style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center"
+              justifyContent: "center",
+              paddingLeft: 15
             }}
           >
-            <CheckBox
-              checked={supportFlag}
-              onPress={() => onChange("supportflag", !supportFlag)}
+            <View
               style={{
-                borderColor: supportFlag ? "#4285f4" : "#888",
-                backgroundColor: supportFlag ? "#4285f4" : "#fff",
-                borderWidth: 2,
-                borderRadius: 5
+                flexDirection: "row"
               }}
-              color="#4285f4"
-            />
-            <Label numberOfLines={1} style={styles.labelCheckbox}>
-              Support Flag
-            </Label>
-          </View>
+            >
+              <FontAwesome5
+                name="flag"
+                size={20}
+                color={supportFlag ? "#4285f4" : "#888"}
+                style={{ paddingTop: 5 }}
+              />
+
+              <Label
+                numberOfLines={1}
+                style={{
+                  ...styles.labelCheckbox,
+                  paddingLeft: 5
+                }}
+              >
+                Support Flag
+              </Label>
+            </View>
+          </TouchableOpacity>
         </View>
       </View>
     </View>

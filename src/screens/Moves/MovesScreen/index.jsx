@@ -125,7 +125,8 @@ function MovesScreen({
         !moves.isFetching &&
         moves.data.length > 0 &&
         fontLoaded &&
-        route?.name === "BOOKED"
+        route?.name === "BOOKED" &&
+        moves?.data
           ? moves.data
               .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
               .map(move => (
@@ -140,7 +141,8 @@ function MovesScreen({
                   />
                 </View>
               ))
-          : moves.data.map(move => (
+          : moves?.data &&
+            moves.data.map(move => (
               <View key={move.move_id}>
                 <Cards
                   key={move.move_id}
