@@ -393,11 +393,10 @@ export const completeMoves = async ({
   token,
   company,
   complete,
-  flag,
   review,
   unpaid
-  // accoutingflag,
-  // supportflag
+  // accoutingFlag,
+  // supportFlag
 }) => {
   let urlFilters = "get_move_records?stage=complete";
 
@@ -405,11 +404,8 @@ export const completeMoves = async ({
     urlFilters = `${urlFilters}&search=${complete}`;
   }
 
-  if (flag) {
-    urlFilters = `${urlFilters}&search=${complete}`;
-  }
-
   if (review) {
+    urlFilters = `${urlFilters}&review_status=review`;
     if (review === "Negative") {
       urlFilters = `${urlFilters}&review_status=Negative`;
     } else if (review === "Positive") {
@@ -420,8 +416,6 @@ export const completeMoves = async ({
       urlFilters = `${urlFilters}&review_status=Resolved`;
     } else if (review === "Complaint") {
       urlFilters = `${urlFilters}&review_status=Complaint`;
-    } else {
-      urlFilters = `${urlFilters}&review_status=review`;
     }
   }
 

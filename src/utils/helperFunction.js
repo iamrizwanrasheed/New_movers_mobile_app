@@ -427,13 +427,18 @@ const getMinute = date => {
 
 export const getFormattedClientName = name => {
   const nameparts = name ? name.split(" ") : "";
-  let initials;
+
+  let initials = "";
+
   if (nameparts[0]) {
     [initials] = nameparts;
   }
-  if (nameparts[1]) {
+
+  if (typeof nameparts[1] === "string") {
     initials = `${initials} ${nameparts[1].substring(0, 1).toUpperCase()}`;
   }
+
   // let initials = nameparts[0]+' '+;
+  // console.log(initials);
   return initials;
 };

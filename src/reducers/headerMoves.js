@@ -27,10 +27,8 @@ const initialState = {
   estimator: "",
   quote: false,
   salesFlag: false,
-
   //
   booked: "",
-  booker: "",
   crewMember: "",
   loadingBooked: false,
   unconfirmeBy: "",
@@ -39,12 +37,11 @@ const initialState = {
   operationsFlag: false,
   //
   complete: "",
-  flag: "",
   loadingComplete: false,
   review: "",
   unpaid: false,
-  accoutingflag: false,
-  supportflag: false
+  accoutingFlag: false,
+  supportFlag: false
 };
 
 export default function headerReducer(state = initialState, action) {
@@ -111,7 +108,6 @@ export default function headerReducer(state = initialState, action) {
           ...state,
           booked: "",
           isBooked: false,
-          booker: "",
           crewMember: "",
           unconfirmeBy: "",
           truck: "",
@@ -128,11 +124,10 @@ export default function headerReducer(state = initialState, action) {
           ...state,
           complete: "",
           isComplete: false,
-          flag: "",
           review: "",
           unpaid: "",
-          accoutingflag: "",
-          supportflag: ""
+          accoutingFlag: "",
+          supportFlag: ""
         };
       case FILTERS_COMPLETE:
         return {

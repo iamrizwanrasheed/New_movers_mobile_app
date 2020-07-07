@@ -1,37 +1,40 @@
-import React, { useState } from "react";
+import React from "react";
 import { CheckBox, Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { TouchableOpacity, View } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { filterComplete } from "../../../../actions/Moves/headerAction";
+import {
+  filterComplete,
+  searchComplete
+} from "../../../../actions/Moves/headerAction";
 
 import styles from "./stylesNative";
 
 const CompleteFilter = () => {
   // const [flagValue, changeFlagValue] = useState("");
-  const [reviewValue, changeReviewValue] = useState("");
-  const [unpaid, changeUnpaid] = useState(false);
-  const [accountingFlag, changeAccountingFlag] = useState(false);
-  const [supportFlag, changeSupportFlag] = useState(false);
+  // const [reviewValue, changeReviewValue] = useState("");
+  // const [unpaid, changeUnpaid] = useState(false);
+  // const [accountingFlag, changeAccountingFlag] = useState(false);
+  // const [supportFlag, changeSupportFlag] = useState(false);
+
+  const { complete, review, unpaid, accoutingFlag, supportFlag } = useSelector(
+    state => state.headerReducer
+  );
 
   const dispatch = useDispatch();
 
   function onChange(name, value) {
-    // if (name === "flag") {
-    //   changeFlagValue(value);
-    // } else
-
-    if (name === "review") {
-      changeReviewValue(value);
-    } else if (name === "unpaid") {
-      changeUnpaid(value);
-    } else if (name === "accoutingflag") {
-      changeAccountingFlag(value);
-    } else if (name === "supportflag") {
-      changeSupportFlag(value);
-    }
+    dispatch(
+      searchComplete({
+        complete,
+        review: name === "review" ? value : review,
+        unpaid: name === "unpaid" ? value : unpaid,
+        accoutingFlag: name === "accoutingFlag" ? value : accoutingFlag,
+        supportFlag: name === "supportFlag" ? value : supportFlag
+      })
+    );
 
     dispatch(filterComplete({ name, value }));
   }
@@ -49,7 +52,7 @@ const CompleteFilter = () => {
             REVIEW STATUS
           </Label>
           <Dropdown
-            value={reviewValue}
+            value={review}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
@@ -62,12 +65,24 @@ const CompleteFilter = () => {
             textColor="#444444"
             data={[
               {
-                value: "1",
-                label: "Test1"
+                value: "Negative",
+                label: "Negative"
               },
               {
-                value: "2",
-                label: "Test2"
+                value: "Positive",
+                label: "Positive"
+              },
+              {
+                value: "Pending",
+                label: "Pending"
+              },
+              {
+                value: "Resolved",
+                label: "Resolved"
+              },
+              {
+                value: "Complaint",
+                label: "Complaint"
               }
             ]}
             inputContainerStyle={{ paddingLeft: 7 }}
@@ -117,7 +132,7 @@ const CompleteFilter = () => {
       <View style={{ flex: 0.5, flexDirection: "row" }}>
         <View style={{ flex: 1 }}>
           <TouchableOpacity
-            onPress={() => onChange("accoutingflag", !accountingFlag)}
+            onPress={() => onChange("accoutingFlag", !accoutingFlag)}
             style={{
               justifyContent: "center",
               paddingLeft: 15
@@ -131,7 +146,7 @@ const CompleteFilter = () => {
               <FontAwesome5
                 name="flag"
                 size={20}
-                color={accountingFlag ? "#4285f4" : "#888"}
+                color={accoutingFlag ? "#4285f4" : "#888"}
                 style={{ paddingTop: 5 }}
               />
               <Label

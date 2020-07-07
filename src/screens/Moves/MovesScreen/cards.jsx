@@ -132,7 +132,7 @@ function Cards({ move, navigation, navigate, route }) {
                 style={{ color: "#e74c3c" }}
               />
             ) : null}
-            {`${getFormattedClientName(move.client_name)}`}
+            {`${getFormattedClientName(move.client_name || "")}`}
           </Text>
         </View>
 

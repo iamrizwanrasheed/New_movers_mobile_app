@@ -188,11 +188,10 @@ const searchBooked = ({
 
 const searchComplete = ({
   complete,
-  flag,
   review,
   unpaid,
-  accoutingflag,
-  supportflag
+  accoutingFlag,
+  supportFlag
 }) => async dispatch => {
   dispatch(
     changeSearchStatus({
@@ -201,7 +200,7 @@ const searchComplete = ({
     })
   );
 
-  console.log(complete, flag, review, unpaid, accoutingflag, supportflag);
+  console.log(complete, review, unpaid, accoutingFlag, supportFlag);
 
   try {
     const token = await AsyncStorage.getItem("access_token");
@@ -211,11 +210,10 @@ const searchComplete = ({
       token,
       company,
       complete,
-      flag,
       review,
       unpaid,
-      accoutingflag,
-      supportflag
+      accoutingFlag,
+      supportFlag
     });
 
     if (response.status === "ok") {
