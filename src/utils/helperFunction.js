@@ -293,6 +293,9 @@ export const getFormattedDateMoves = date =>
     getHour(date) >= 12 ? "pm" : "am"
   }`;
 
+export const getFormattedDateWhenTime = date =>
+  ` ${getDay(date)}-${getMonthInNumber(date)}-${getYear(date)}`;
+
 /**
  * Helper function to convert number of month to string
  * @param {number} monthNumber
@@ -399,6 +402,30 @@ const getMonth = date => {
   }
 
   return getTextMonth(date.split("T")[0].split("-")[1]);
+};
+
+/**
+ * Helper function to get Year from ISOString date format
+ * @param {date} date
+ */
+const getYear = date => {
+  if (date === null) {
+    return "";
+  }
+
+  return date.split("T")[0].split("-")[0];
+};
+
+/**
+ * Helper function to get Month number
+ * @param {date} date
+ */
+const getMonthInNumber = date => {
+  if (date === null) {
+    return "";
+  }
+
+  return date.split("T")[0].split("-")[1];
 };
 
 /**
