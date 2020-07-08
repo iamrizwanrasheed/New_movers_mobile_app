@@ -1,7 +1,6 @@
 /* eslint-disable camelcase */
 import React, { useState } from "react";
 import DatePicker from "react-native-datepicker";
-import moment from "moment";
 
 import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -9,14 +8,14 @@ import { Form, Item, Label, Text } from "native-base";
 import { KeyboardAvoidingView, View } from "react-native";
 import { OutlinedTextField } from "react-native-material-textfield";
 
+import { getFormattedDateWhenTime } from "../../utils/helperFunction";
+
 import styles from "./stylesNatives";
 import { ContainerWhenSection } from "./styles";
 
 export default function WhenSection({ editShowSave, when }) {
-  // const [stateWhen, setStateWhen] = useState({});
-
   const [moveDate, setMoveDate] = useState(
-    moment(when.details.move_date).format("DD-MM-YYYY")
+    getFormattedDateWhenTime(when.details.move_date)
   );
   const [estimatedTime, setEstimatedTime] = useState(when?.time);
   const [timeOfDay, settimeOfDay] = useState(when?.details.time_range);
