@@ -359,8 +359,6 @@ export const bookedMoves = async ({
     urlFilters = `${urlFilters}&flagged=${operationsFlag}`;
   }
 
-  console.log(urlFilters);
-
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     return fetch(`${customUrl}${urlFilters}`, {
@@ -394,9 +392,9 @@ export const completeMoves = async ({
   company,
   complete,
   review,
-  unpaid
-  // accoutingFlag,
-  // supportFlag
+  unpaid,
+  accoutingFlag,
+  supportFlag
 }) => {
   let urlFilters = "get_move_records?stage=complete";
 
@@ -423,9 +421,13 @@ export const completeMoves = async ({
     urlFilters = `${urlFilters}&page_type="unpaid`;
   }
 
-  // if (accoutingflag) {
-  //   urlFilters = `${urlFilters}&flagged=${accoutingflag}`;
-  // }
+  if (accoutingFlag) {
+    urlFilters = `${urlFilters}&accouting_flag=true`;
+  }
+
+  if (supportFlag) {
+    urlFilters = `${urlFilters}&support_flag=true`;
+  }
 
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {

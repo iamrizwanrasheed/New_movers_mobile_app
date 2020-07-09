@@ -146,14 +146,6 @@ const searchBooked = ({
     })
   );
 
-  console.log(
-    booked,
-    crewMember,
-    unconfirmeBy,
-    truck,
-    cancelledMoves,
-    operationsFlag
-  );
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
@@ -199,8 +191,6 @@ const searchComplete = ({
       valueStatus: true
     })
   );
-
-  console.log(complete, review, unpaid, accoutingFlag, supportFlag);
 
   try {
     const token = await AsyncStorage.getItem("access_token");
