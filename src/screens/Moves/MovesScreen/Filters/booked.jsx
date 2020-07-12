@@ -128,7 +128,6 @@ const BookedFilter = () => {
                 justifyContent: "center"
               }}
             >
-              {console.log(cancelledMoves)}
               <View
                 style={{
                   flexDirection: "row"
