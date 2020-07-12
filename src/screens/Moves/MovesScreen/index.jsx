@@ -23,7 +23,6 @@ function MovesScreen({
   headerOpen,
   headerSearchStatus,
   headerType,
-  isFocused,
   moves,
   navigation,
   route
@@ -50,25 +49,14 @@ function MovesScreen({
   }, []);
 
   useEffect(() => {
-    if (isFocused) {
-      fetchMyMoves(navigate);
-    }
-  }, [isFocused]);
-
-  /**
-   * This function return 'for over 24 hours' if the diff between Today and moveTime
-   * is greater than 24 hour
-   * @param {*} moveTime
-   */
-  // function isGreaterThan24Hours(moveTime) {
-  //   const now = new Date();
-  //   const mtime = new Date(moveTime);
-  //   const diff = (now - mtime) / 1000 / 60 / 60;
-  //   if (diff >= 24) {
-  //     return "for over 24 hours";
-  //   }
-  //   return null;
-  // }
+    const unsubscribe = navigation.addListener("focus", () =>
+      fetchMyMoves(navigate)
+    );
+    // if (isFocused) {
+    //   fetchMyMoves(navigate);
+    // }
+    return unsubscribe;
+  }, [navigation]);
 
   function refreshControl(statusRefresh, typeRefresh) {
     if (typeRefresh === "headerRefresh") {
@@ -130,7 +118,7 @@ function MovesScreen({
           ? moves.data
               .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
               .map(move => (
-                <View key={move.move_id}>
+                <View key={`${move.move_id}-${move.id}`}>
                   <Cards
                     move={move}
                     navigation={navigation}
@@ -143,7 +131,7 @@ function MovesScreen({
               ))
           : moves?.data &&
             moves.data.map(move => (
-              <View key={move.move_id}>
+              <View key={`${move.move_id}-${move.id}`}>
                 <Cards
                   key={move.move_id}
                   move={move}

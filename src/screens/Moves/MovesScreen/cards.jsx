@@ -2,7 +2,7 @@ import React from "react";
 import { Text, View } from "native-base";
 import { FontAwesome } from "@expo/vector-icons";
 import { TouchableOpacity } from "react-native";
-// import { Container } from './styles';
+
 import styles from "./stylesNative";
 
 import {
@@ -288,6 +288,7 @@ function Cards({ move, navigation, navigate, route }) {
               <Text style={styles.textAlert}>{move.time_alert_id}</Text>
             </View>
           ) : null}
+
           {move.payment_alert_id ? (
             <View
               style={{

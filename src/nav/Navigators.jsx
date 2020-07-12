@@ -7,6 +7,7 @@ import { createMaterialTopTabNavigator } from "@react-navigation/material-top-ta
 import { createStackNavigator } from "@react-navigation/stack";
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import { NavigationContainer } from "@react-navigation/native";
+import { useSelector } from "react-redux";
 
 import LeadsContainer from "../containers/Moves/LeadsContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
@@ -41,6 +42,10 @@ const Tab = createMaterialTopTabNavigator();
 const TabBottom = createBottomTabNavigator();
 
 function MovesTop() {
+  const { isLead, isBooked, isComplete } = useSelector(
+    state => state.headerReducer
+  );
+
   return (
     <Tab.Navigator
       screenOptions={{}}
@@ -68,9 +73,18 @@ function MovesTop() {
         }
       }}
     >
-      <Tab.Screen name="LEADS" component={LeadsContainer} />
-      <Tab.Screen name="BOOKED" component={BookedContainer} />
-      <Tab.Screen name="COMPLETE" component={CompleteContainer} />
+      <Tab.Screen
+        name="LEADS"
+        component={isLead ? SearchMovesContainer : LeadsContainer}
+      />
+      <Tab.Screen
+        name="BOOKED"
+        component={isBooked ? SearchMovesContainer : BookedContainer}
+      />
+      <Tab.Screen
+        name="COMPLETE"
+        component={isComplete ? SearchMovesContainer : CompleteContainer}
+      />
     </Tab.Navigator>
   );
 }
@@ -181,6 +195,9 @@ function TabNavigatorBottom() {
  * ]
  */
 function AppNavigator() {
+  const { isLead, isBooked, isComplete } = useSelector(
+    state => state.headerReducer
+  );
   return (
     <Stack.Navigator
       screenOptions={({ navigation, route }) => ({
@@ -203,6 +220,16 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 1) {
+            if (isLead && route?.state?.routes[1]?.state?.index === 0) {
+              return <MovesSearchHeader navigation={navigation} />;
+            }
+            if (isBooked && route?.state?.routes[1]?.state?.index === 1) {
+              return <MovesSearchHeader navigation={navigation} />;
+            }
+            if (isComplete && route?.state?.routes[1]?.state?.index === 2) {
+              return <MovesSearchHeader navigation={navigation} />;
+            }
+
             return <MovesHeaderTitle navigation={navigation} route={route} />;
           }
 
@@ -220,7 +247,7 @@ function AppNavigator() {
             );
           }
 
-          if (route?.name === "SearchMove") {
+          if (isLead || isBooked || isComplete) {
             return <MovesSearchHeader navigation={navigation} />;
           }
 
@@ -230,7 +257,6 @@ function AppNavigator() {
     >
       <Stack.Screen name="Home" component={TabNavigatorBottom} />
       <Stack.Screen name="MoveDetail" component={MoveDetailContainer} />
-      <Stack.Screen name="SearchMove" component={SearchMovesContainer} />
     </Stack.Navigator>
   );
 }

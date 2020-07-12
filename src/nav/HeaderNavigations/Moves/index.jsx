@@ -38,13 +38,13 @@ function MovesHeaderTitle({ navigation, route }) {
       estimatorIds = moves.data
         .map(move => move.estimator_id)
         .filter(move => move);
-      console.log("estimatorIds", estimatorIds);
+      // console.log("estimatorIds", estimatorIds);
       dispatch(estimatorIdsActions(estimatorIds));
     }
 
     dispatch(changeSearchType(headerType));
 
-    navigation.navigate("SearchMove");
+    // navigation.navigate("SearchMove");
   }
 
   return (

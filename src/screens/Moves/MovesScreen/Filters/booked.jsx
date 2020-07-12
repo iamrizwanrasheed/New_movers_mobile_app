@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckBox, Label } from "native-base";
+import { Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { TouchableOpacity, View } from "react-native";
@@ -121,29 +121,38 @@ const BookedFilter = () => {
             </TouchableOpacity>
           </View>
 
-          <View style={{ marginTop: 20 }}>
-            <View
+          <View style={{ flex: 1, justifyContent: "center", marginTop: 20 }}>
+            <TouchableOpacity
+              onPress={() => onChange("cancelledMoves", !cancelledMoves)}
               style={{
-                flexDirection: "row",
-                justifyContent: "center",
-                paddingLeft: 5
+                justifyContent: "center"
               }}
             >
-              <CheckBox
-                checked={cancelledMoves}
-                onPress={() => onChange("cancelledMoves", !cancelledMoves)}
+              {console.log(cancelledMoves)}
+              <View
                 style={{
-                  borderColor: cancelledMoves ? "#4285f4" : "#888",
-                  backgroundColor: cancelledMoves ? "#4285f4" : "transparent",
-                  borderWidth: 2,
-                  borderRadius: 5
+                  flexDirection: "row"
                 }}
-                color="#4285f4"
-              />
-              <Label numberOfLines={1} style={styles.labelCheckbox}>
-                CANCELLED MOVES
-              </Label>
-            </View>
+              >
+                <FontAwesome5
+                  name={cancelledMoves ? "check-square" : "square"}
+                  size={20}
+                  color={cancelledMoves ? "#4285f4" : "#888"}
+                  style={{ paddingTop: 5 }}
+                  solid={cancelledMoves}
+                />
+
+                <Label
+                  numberOfLines={1}
+                  style={{
+                    ...styles.labelCheckbox,
+                    paddingLeft: 5
+                  }}
+                >
+                  CANCELLED MOVES
+                </Label>
+              </View>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
@@ -202,7 +211,7 @@ const BookedFilter = () => {
             TRUCK
           </Label>
           <Dropdown
-            value={unconfirmeBy}
+            value={truckBooked}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}

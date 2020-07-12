@@ -288,10 +288,15 @@ export const getCommaSeparatedValues = (
 export const getFormattedDate = date =>
   `${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}`;
 
-export const getFormattedDateMoves = date =>
-  ` ${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(date)}${
-    getHour(date) >= 12 ? "pm" : "am"
-  }`;
+export const getFormattedDateMoves = date => {
+  if (!date) {
+    return "";
+  }
+
+  return ` ${getDay(date)} ${getMonth(date)} ${getHour(date)}:${getMinute(
+    date
+  )}${getHour(date) >= 12 ? "pm" : "am"}`;
+};
 
 export const getFormattedDateWhenTime = date =>
   ` ${getDay(date)}-${getMonthInNumber(date)}-${getYear(date)}`;

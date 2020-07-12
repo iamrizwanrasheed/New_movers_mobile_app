@@ -31,12 +31,14 @@ const initialState = {
   booked: "",
   crewMember: "",
   loadingBooked: false,
+  isBooked: false,
   unconfirmeBy: "",
   truck: "",
   cancelledMoves: false,
   operationsFlag: false,
   //
   complete: "",
+  isComplete: false,
   loadingComplete: false,
   review: "",
   unpaid: false,
@@ -95,8 +97,8 @@ export default function headerReducer(state = initialState, action) {
           lead: "",
           isLead: false,
           estimator: "",
-          quote: "",
-          salesFlag: ""
+          quote: false,
+          salesFlag: false
         };
       case FILTERS_LEADS:
         return {
@@ -111,8 +113,8 @@ export default function headerReducer(state = initialState, action) {
           crewMember: "",
           unconfirmeBy: "",
           truck: "",
-          cancelledMoves: "",
-          operationsFlag: ""
+          cancelledMoves: false,
+          operationsFlag: false
         };
       case FILTERS_BOOKED:
         return {
@@ -125,9 +127,9 @@ export default function headerReducer(state = initialState, action) {
           complete: "",
           isComplete: false,
           review: "",
-          unpaid: "",
-          accoutingFlag: "",
-          supportFlag: ""
+          unpaid: false,
+          accoutingFlag: false,
+          supportFlag: false
         };
       case FILTERS_COMPLETE:
         return {
@@ -142,7 +144,10 @@ export default function headerReducer(state = initialState, action) {
       case TYPE_SEARCH:
         return {
           ...state,
-          headerType: action.headerType
+          headerType: action.headerType,
+          isLead: action.headerType === "lead",
+          isBooked: action.headerType === "booked",
+          isComplete: action.headerType === "complete"
         };
       default:
         return state;

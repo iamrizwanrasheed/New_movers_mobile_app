@@ -63,7 +63,6 @@ function MovesSearchHeader({ navigation }) {
     dispatch(cleanLead());
     dispatch(cleanBooked());
     dispatch(cleanComplete());
-    navigation.goBack();
   }
 
   function search() {
@@ -127,7 +126,7 @@ function MovesSearchHeader({ navigation }) {
             borderRadius: 100,
             paddingLeft: 15
           }}
-          placeholderTextColor="#444"
+          placeholderTextColor="#888"
           onChangeText={text => onChangeText(text)}
           value={headerInput}
           placeholder="Search by name, ID, email, phone"

@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckBox, Label } from "native-base";
+import { Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { TouchableOpacity, View } from "react-native";
@@ -13,12 +13,6 @@ import {
 import styles from "./stylesNative";
 
 const CompleteFilter = () => {
-  // const [flagValue, changeFlagValue] = useState("");
-  // const [reviewValue, changeReviewValue] = useState("");
-  // const [unpaid, changeUnpaid] = useState(false);
-  // const [accountingFlag, changeAccountingFlag] = useState(false);
-  // const [supportFlag, changeSupportFlag] = useState(false);
-
   const { complete, review, unpaid, accoutingFlag, supportFlag } = useSelector(
     state => state.headerReducer
   );
@@ -103,29 +97,41 @@ const CompleteFilter = () => {
             flex: 1,
             paddingRight: 5,
             paddingLeft: 5,
-            justifyContent: "center"
+            marginLeft: 15,
+            justifyContent: "center",
+            marginBottom: 15
           }}
         >
-          <View
+          <TouchableOpacity
+            onPress={() => onChange("unpaid", !unpaid)}
             style={{
-              flexDirection: "row"
+              justifyContent: "center"
             }}
           >
-            <CheckBox
-              checked={unpaid}
-              onPress={() => onChange("unpaid", !unpaid)}
+            <View
               style={{
-                borderColor: unpaid ? "#4285f4" : "#888",
-                backgroundColor: unpaid ? "#4285f4" : "transparent",
-                borderWidth: 2,
-                borderRadius: 5
+                flexDirection: "row"
               }}
-              color="#4285f4"
-            />
-            <Label numberOfLines={1} style={styles.labelCheckbox}>
-              Unpaid
-            </Label>
-          </View>
+            >
+              <FontAwesome5
+                name={unpaid ? "check-square" : "square"}
+                size={20}
+                color={unpaid ? "#4285f4" : "#888"}
+                style={{ paddingTop: 5 }}
+                solid={unpaid}
+              />
+
+              <Label
+                numberOfLines={1}
+                style={{
+                  ...styles.labelCheckbox,
+                  paddingLeft: 5
+                }}
+              >
+                UNPAIND
+              </Label>
+            </View>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -156,7 +162,7 @@ const CompleteFilter = () => {
                   paddingLeft: 5
                 }}
               >
-                Accounting Flag
+                ACCOUTING FLAG
               </Label>
             </View>
           </TouchableOpacity>
@@ -189,7 +195,7 @@ const CompleteFilter = () => {
                   paddingLeft: 5
                 }}
               >
-                Support Flag
+                SUPPORT FLAG
               </Label>
             </View>
           </TouchableOpacity>

@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckBox, Label } from "native-base";
+import { Label } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { TouchableOpacity, View } from "react-native";
@@ -91,32 +91,38 @@ const LeadFilter = () => {
           onChangeText={text => onChangeEstimator(text)}
         />
       </View>
-      <View style={{ flex: 1, paddingLeft: 15 }}>
-        <View
+
+      <View style={{ flex: 1, justifyContent: "center", paddingLeft: 15 }}>
+        <TouchableOpacity
+          onPress={() => onChangeCheckBox("quote", !quote)}
           style={{
-            flex: 1,
-            flexDirection: "row",
-            justifyContent: "center",
-            marginTop: 5
+            justifyContent: "center"
           }}
         >
-          <CheckBox
-            checked={quote}
-            onPress={() => onChangeCheckBox("quote", !quote)}
+          <View
             style={{
-              alignSelf: "center",
-              borderColor: quote ? "#4285f4" : "#888",
-              backgroundColor: quote ? "#4285f4" : "transparent",
-              borderWidth: 2,
-              borderRadius: 5
-              // marginTop: 10
+              flexDirection: "row"
             }}
-            color="#4285f4"
-          />
-          <Label numberOfLines={1} style={styles.labelCheckbox}>
-            QUOTES
-          </Label>
-        </View>
+          >
+            <FontAwesome5
+              name={quote ? "check-square" : "square"}
+              size={20}
+              color={quote ? "#4285f4" : "#888"}
+              style={{ paddingTop: 5 }}
+              solid={quote}
+            />
+
+            <Label
+              numberOfLines={1}
+              style={{
+                ...styles.labelCheckbox,
+                paddingLeft: 5
+              }}
+            >
+              QUOTES
+            </Label>
+          </View>
+        </TouchableOpacity>
       </View>
 
       <View style={{ flex: 1, justifyContent: "center" }}>
