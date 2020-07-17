@@ -95,6 +95,45 @@ export const login = async (data, company) => {
   }
 };
 
+export const confirm = async ({ token, company, moveId }) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  if (company === "oomovers") {
+    try {
+      const response = await fetch(`${customUrl}mover_confirm`, {
+        method: "POST",
+        headers: getHeaders(token, API_OOMOVERS_KEY),
+        body: {
+          id: moveId || "",
+          mode: "Confirm Company"
+        }
+      });
+
+      return response;
+    } catch (err) {
+      return Promise.reject(new Error(`An unexpected error has occurred`));
+    }
+  } else {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const response = await fetch(`${customUrl}mover_confirm`, {
+        method: "POST",
+        headers: getHeaders(token, other_company_key),
+        body: JSON.stringify({
+          id: moveId,
+          mode: "Confirm Company"
+        })
+      });
+
+      return response;
+    } catch (err) {
+      return Promise.reject(new Error(`An unexpected error has occurred`));
+    }
+  }
+};
+
 // API for company validation
 export const companyValidation = async company => {
   if (!company || company === "") {

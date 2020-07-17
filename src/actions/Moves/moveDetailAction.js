@@ -58,7 +58,8 @@ import {
   setConfirmAPI,
   setCompleteStageAPI,
   setSendInvoiceStageAPI,
-  updateMoveDetails
+  updateMoveDetails,
+  confirm
 } from "../../api";
 
 export const getData = item => ({
@@ -3876,5 +3877,24 @@ export const updateStairChargeStairs = (
     }
   } catch (error) {
     dispatch(updateDataFailure("MOVEDETAIL"));
+  }
+};
+
+export const confirmAction = moveId => async dispatch => {
+  dispatch(getData("MOVEDETAIL"));
+
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await confirm({ token, company, moveId });
+
+    if (response.status) {
+      moveDetailsAction(moveId);
+    }
+    // else {
+    //   dispatch(updateDataError("MOVEDETAIL", response.error));
+    // }
+  } catch (error) {
+    // dispatch(updateDataFailure("MOVEDETAIL"));
   }
 };

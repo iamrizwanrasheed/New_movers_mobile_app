@@ -90,6 +90,8 @@ export const SET_STAIR_CHARGE_TYPE_SUCCESS = "SET_STAIR_CHARGE_TYPE_SUCCESS";
 export const SET_STAIR_CHARGE_STAIRS_SUCCESS =
   "SET_STAIR_CHARGE_STAIRS_SUCCESS";
 
+export const CONFIRM = "CONFIRM";
+
 /**
  *  Login constants
  */

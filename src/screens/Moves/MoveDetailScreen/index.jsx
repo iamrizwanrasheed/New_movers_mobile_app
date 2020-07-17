@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-indent */
 /* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
@@ -77,6 +78,7 @@ function MoveDetailScreen(props) {
   const {
     move,
     // navigation,
+    confirmAction,
     route,
     getMoveDetails,
     updateCostsSelected,
@@ -298,6 +300,11 @@ function MoveDetailScreen(props) {
       // setStateData(move.data || {});
     }
     setLoading(false);
+  }
+
+  async function confirmLocale(moveID) {
+    const response = await confirmAction(moveID);
+    console.log(response);
   }
 
   useLayoutEffect(() => {
@@ -1228,13 +1235,66 @@ function MoveDetailScreen(props) {
             />
           )}
 
+        {stateData?.unconfirmed.toLowerCase().indexOf("company") >= 0 && (
+          <View>
+            <Fab
+              active
+              direction="up"
+              containerStyle={{
+                width: "100%",
+                flexDirection: "row",
+                justifyContent: "flex-end"
+              }}
+              style={{ minWidth: 200, backgroundColor: "#4285f4" }}
+              position="bottomRight"
+              onPress={() => confirmLocale(stateData.move.id)}
+            >
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  backgroundColor: "#4285f4"
+                }}
+              >
+                <FontAwesome5 color="white" name="check" size={15} />
+                <Text
+                  style={{
+                    marginLeft: 10,
+                    color: "white",
+                    fontSize: 15,
+                    fontWeight: "700",
+                    textTransform: "capitalize"
+                  }}
+                >
+                  Confirm Company
+                </Text>
+              </View>
+            </Fab>
+          </View>
+        )}
+        {console.log(
+          stateActionName === "confirm" ||
+            (stateData?.permissions?.can_edit_my_moves &&
+              stateData.sub_stage !== "Payment" &&
+              stateData.sub_stage !== "Post" &&
+              stateActionName &&
+              stateActionName !== "start" &&
+              stateActionName !== "stop")
+        )}
+
+        {console.log(stateActionName === "confirm")}
+        {console.log(stateData?.permissions?.can_edit_my_moves)}
+        {console.log(stateData.sub_stage)}
+        {console.log(stateActionName)}
+
         {!move.isFetching &&
         !isComplete &&
         (stateActionName === "confirm" ||
-          (stateData.permissions &&
-            stateData.permissions.can_edit_my_moves &&
+          (stateData?.permissions?.can_edit_my_moves &&
             stateData.sub_stage !== "Payment" &&
             stateData.sub_stage !== "Post" &&
+            stateActionName &&
             stateActionName !== "start" &&
             stateActionName !== "stop")) ? (
           <View>

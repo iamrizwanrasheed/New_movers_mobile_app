@@ -43,12 +43,14 @@ import {
   updatePstTaxChecked,
   updateStairChargeType,
   updateStairChargeAmount,
-  updateStairChargeStairs
+  updateStairChargeStairs,
+  confirmAction
 } from "../../actions/Moves/moveDetailAction";
 import MoveDetailScreen from "../../screens/Moves/MoveDetailScreen";
 
 const mapStateToProps = state => ({ move: state.moveDetail });
 const mapDispatchToProps = dispatch => ({
+  confirmAction: bindActionCreators(confirmAction, dispatch),
   getMoveDetails: bindActionCreators(moveDetailsAction, dispatch),
   updateCharges: bindActionCreators(updateCharges, dispatch),
   updateMoveCostType: bindActionCreators(updateMoveCostType, dispatch),
