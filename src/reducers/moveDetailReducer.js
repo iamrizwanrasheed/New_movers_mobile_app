@@ -49,7 +49,8 @@ import {
   SET_STAIR_CHARGE_AMOUNT_SUCCESS,
   SET_STAIR_CHARGE_TYPE_SUCCESS,
   SET_STAIR_CHARGE_STAIRS_SUCCESS,
-  UPDATE_CHARGE_SUCCESS
+  UPDATE_CHARGE_SUCCESS,
+  CONFIRM
 } from "../constants/ActionType";
 
 const initialState = {
@@ -69,6 +70,14 @@ export default function moveDetailsReducer(state = initialState, action) {
   let data;
   if (action.item === "MOVEDETAIL") {
     switch (action.type) {
+      case CONFIRM:
+        return {
+          ...state,
+          data: {
+            ...state.data,
+            unconfirmed: "driver"
+          }
+        };
       case FETCHING_DATA:
         return {
           ...state,

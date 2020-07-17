@@ -51,7 +51,8 @@ import {
   SET_PST_TAX_CHECKED_SUCCESS,
   SET_STAIR_CHARGE_AMOUNT_SUCCESS,
   SET_STAIR_CHARGE_TYPE_SUCCESS,
-  SET_STAIR_CHARGE_STAIRS_SUCCESS
+  SET_STAIR_CHARGE_STAIRS_SUCCESS,
+  CONFIRM
 } from "../../constants/ActionType";
 import {
   movedetails,
@@ -61,6 +62,11 @@ import {
   updateMoveDetails,
   confirm
 } from "../../api";
+
+export const changeUnconfirm = item => ({
+  type: CONFIRM,
+  item
+});
 
 export const getData = item => ({
   type: FETCHING_DATA,
@@ -3889,7 +3895,7 @@ export const confirmAction = moveId => async dispatch => {
     const response = await confirm({ token, company, moveId });
 
     if (response.status) {
-      moveDetailsAction(moveId);
+      dispatch(changeUnconfirm("MOVEDETAIL"));
     }
     // else {
     //   dispatch(updateDataError("MOVEDETAIL", response.error));
