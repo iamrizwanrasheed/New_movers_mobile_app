@@ -1273,20 +1273,6 @@ function MoveDetailScreen(props) {
             </Fab>
           </View>
         )}
-        {console.log(
-          stateActionName === "confirm" ||
-            (stateData?.permissions?.can_edit_my_moves &&
-              stateData.sub_stage !== "Payment" &&
-              stateData.sub_stage !== "Post" &&
-              stateActionName &&
-              stateActionName !== "start" &&
-              stateActionName !== "stop")
-        )}
-
-        {console.log(stateActionName === "confirm")}
-        {console.log(stateData?.permissions?.can_edit_my_moves)}
-        {console.log(stateData.sub_stage)}
-        {console.log(stateActionName)}
 
         {!move.isFetching &&
         !isComplete &&
