@@ -1237,7 +1237,7 @@ function MoveDetailScreen(props) {
 
         {stateData?.unconfirmed &&
           typeof stateData?.unconfirmed === "string" &&
-          stateData?.unconfirmed.toLowerCase().indexOf("company") >= 0 && (
+          stateData?.unconfirmed?.toLowerCase().indexOf("company") >= 0 && (
             <View>
               <Fab
                 active
