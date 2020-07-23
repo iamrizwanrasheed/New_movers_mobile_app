@@ -34,13 +34,12 @@ const getHeadersForm = (token, API_KEY) => ({
 export const login = async (data, company) => {
   function testResult(result) {
     if (result.error && result.status && result.status === "fail") {
+      console.log(result.error);
       if (result.error === "Invalid email or password") {
         return Promise.reject(new Error(result.error));
       }
 
-      return Promise.reject(
-        new Error(`An unexpected error has occurred me ejecuto`)
-      );
+      return Promise.reject(new Error(`An unexpected error has occurred`));
     }
 
     if (Array.isArray(result.errors) && result.errors.length === 1) {
@@ -58,19 +57,20 @@ export const login = async (data, company) => {
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     try {
-      const loginRespone = await fetch(`${customUrl}login`, {
+      const loginResponse = await fetch(`${customUrl}login`, {
         method: "POST",
         headers: getHeaders(undefined, API_OOMOVERS_KEY),
         body: JSON.stringify(data)
       });
 
-      const loginResponseJson = await loginRespone.json();
+      console.log(data);
+      console.log(loginResponse);
+
+      const loginResponseJson = await loginResponse.json();
 
       return testResult(loginResponseJson);
     } catch (err) {
-      return Promise.reject(
-        new Error(`An unexpected error has occurred me ejecuto`)
-      );
+      return Promise.reject(new Error(`An unexpected error has occurred`));
     }
   } else {
     const other_company_key = await AsyncStorage.getItem(
@@ -78,19 +78,20 @@ export const login = async (data, company) => {
     );
 
     try {
-      const loginRespone = await fetch(`${customUrl}login`, {
+      const loginResponse = await fetch(`${customUrl}login`, {
         method: "POST",
         headers: getHeaders(undefined, other_company_key),
         body: JSON.stringify(data)
       });
 
-      const loginResponseJson = await loginRespone.json();
+      console.log(data);
+      console.log(loginResponse);
+
+      const loginResponseJson = await loginResponse.json();
 
       return testResult(loginResponseJson);
     } catch (err) {
-      return Promise.reject(
-        new Error(`An unexpected error has occurred me ejecuto`)
-      );
+      return Promise.reject(new Error(`An unexpected error has occurred`));
     }
   }
 };
