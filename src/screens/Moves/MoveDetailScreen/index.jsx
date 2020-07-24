@@ -304,7 +304,7 @@ function MoveDetailScreen(props) {
 
   async function confirmLocale(moveID) {
     const response = await confirmAction(moveID);
-    console.log(response);
+    // console.log(response);
   }
 
   useLayoutEffect(() => {
@@ -1236,45 +1236,45 @@ function MoveDetailScreen(props) {
           )}
 
         {stateData?.unconfirmed &&
-          typeof stateData?.unconfirmed === "string" &&
-          stateData?.unconfirmed?.toLowerCase().indexOf("company") >= 0 && (
-            <View>
-              <Fab
-                active
-                direction="up"
-                containerStyle={{
-                  width: "100%",
+        typeof stateData?.unconfirmed === "string" &&
+        stateData?.unconfirmed?.toLowerCase().indexOf("company") >= 0 ? (
+          <View>
+            <Fab
+              active
+              direction="up"
+              containerStyle={{
+                width: "100%",
+                flexDirection: "row",
+                justifyContent: "flex-end"
+              }}
+              style={{ minWidth: 200, backgroundColor: "#4285f4" }}
+              position="bottomRight"
+              onPress={() => confirmLocale(stateData.move.id)}
+            >
+              <View
+                style={{
                   flexDirection: "row",
-                  justifyContent: "flex-end"
+                  justifyContent: "center",
+                  alignItems: "center",
+                  backgroundColor: "#4285f4"
                 }}
-                style={{ minWidth: 200, backgroundColor: "#4285f4" }}
-                position="bottomRight"
-                onPress={() => confirmLocale(stateData.move.id)}
               >
-                <View
+                <FontAwesome5 color="white" name="check" size={15} />
+                <Text
                   style={{
-                    flexDirection: "row",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    backgroundColor: "#4285f4"
+                    marginLeft: 10,
+                    color: "white",
+                    fontSize: 15,
+                    fontWeight: "700",
+                    textTransform: "capitalize"
                   }}
                 >
-                  <FontAwesome5 color="white" name="check" size={15} />
-                  <Text
-                    style={{
-                      marginLeft: 10,
-                      color: "white",
-                      fontSize: 15,
-                      fontWeight: "700",
-                      textTransform: "capitalize"
-                    }}
-                  >
-                    Confirm Company
-                  </Text>
-                </View>
-              </Fab>
-            </View>
-          )}
+                  Confirm Company
+                </Text>
+              </View>
+            </Fab>
+          </View>
+        ) : null}
 
         {!move.isFetching &&
         !isComplete &&

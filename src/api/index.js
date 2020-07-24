@@ -63,9 +63,6 @@ export const login = async (data, company) => {
         body: JSON.stringify(data)
       });
 
-      console.log(data);
-      console.log(loginResponse);
-
       const loginResponseJson = await loginResponse.json();
 
       return testResult(loginResponseJson);
@@ -83,9 +80,6 @@ export const login = async (data, company) => {
         headers: getHeaders(undefined, other_company_key),
         body: JSON.stringify(data)
       });
-
-      console.log(data);
-      console.log(loginResponse);
 
       const loginResponseJson = await loginResponse.json();
 
