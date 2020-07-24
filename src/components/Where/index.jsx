@@ -359,29 +359,7 @@ export default function WhereSection({
                   styleContainer={{ height: 54 }}
                   value={whereLocationFrom.city}
                 />
-                {/* <OutlinedTextField
-                  ref={cityRef}
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  labelFontSize={12}
 
-                  tintColor="#666666"
-                  baseColor={whereLocationFrom.city ? "#666666" : "#cccccc"}
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={styles.inputContainerStyle}
-                  style={{ height: 25 }}
-                  placeholder="City"
-                  onChangeText={text => startCity(text)}
-                  onBlur={() => setStateCitiesStart([])}
-                  value={whereLocationFrom.city}
-                /> */}
                 {/* stateCitiesStop stateStopIndex */}
                 {stateCitiesStart && stateCitiesStart.length > 0 ? (
                   <View
@@ -519,28 +497,6 @@ export default function WhereSection({
                   styleContainer={{ height: 54 }}
                   value={whereLocationTo.city}
                 />
-                {/* <OutlinedTextField
-                  containerStyle={{ marginTop: 20 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  labelFontSize={12}
-                  tintColor="#666666"
-                  baseColor={whereLocationTo.city ? "#666666" : "#cccccc"}
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={styles.inputContainerStyle}
-                  style={{ height: 25 }}
-                  placeholder="City"
-                  onChangeText={text => stopCity(text, index)}
-                  onBlur={() => stateStopIndex([])}
-                  value={whereLocationTo.city}
-                  placeholderTextColor="gray"
-                /> */}
 
                 {stateCitiesStop &&
                 stateStopIndex === index &&
@@ -638,13 +594,19 @@ export default function WhereSection({
             value={stateWhere.location_from[0].access_alert_id}
           />
         </View>
+
         <View style={{ flex: 1, marginLeft: 4 }}>
           <Label style={styles.alertLabel}>
             {stateWhere.access_alert_importance ? "ALERT STATUS" : null}
           </Label>
 
+          {console.log(
+            "access_alert_importance",
+            stateWhere.location_from[0].access_alert_importance
+          )}
+
           <Dropdown
-            value={stateWhere.location_from[0].access_alert_importance}
+            value={stateWhere.location_from[0].access_alert_importance || ""}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
@@ -685,6 +647,7 @@ export default function WhereSection({
           />
         </View>
       </View>
+
       <View style={{ flexDirection: "row", marginBottom: 10 }}>
         <View style={{ flex: 1 }}>
           <Label style={styles.alertLabel}>
@@ -710,6 +673,7 @@ export default function WhereSection({
           />
         </View>
       </View>
+
       <View style={{ flexDirection: "row" }}>
         <View style={{ flex: 1, alignItems: "flex-start" }}>
           <Button

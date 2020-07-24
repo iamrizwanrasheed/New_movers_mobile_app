@@ -18,7 +18,7 @@ export default function WhenSection({ editShowSave, when }) {
     getFormattedDateWhenTime(when.details.move_date)
   );
   const [estimatedTime, setEstimatedTime] = useState(when?.time);
-  const [timeOfDay, settimeOfDay] = useState(when?.details.time_range);
+  const [timeOfDay, setTimeOfDay] = useState(when?.details.time_range);
   const [notes, setNotes] = useState(when?.note);
   const [vacancyTime, setVacancyTime] = useState(
     when?.start_location?.vacancy_elevator_start
@@ -82,7 +82,7 @@ export default function WhenSection({ editShowSave, when }) {
   }
 
   function onChangetimeOfDay(val) {
-    settimeOfDay(val);
+    setTimeOfDay(val);
 
     editWho({
       ...when,
@@ -270,7 +270,7 @@ export default function WhenSection({ editShowSave, when }) {
               </Label>
 
               <Dropdown
-                value={timeOfDay}
+                value={timeOfDay || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -350,7 +350,7 @@ export default function WhenSection({ editShowSave, when }) {
               </Label>
 
               <Dropdown
-                value={moveTypeAlertImportance}
+                value={moveTypeAlertImportance || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}

@@ -367,7 +367,7 @@ export default function HowSection({
               </Label>
 
               <Dropdown
-                value={noofMovers}
+                value={noofMovers || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -499,8 +499,10 @@ export default function HowSection({
                 {moveTypeAlert ? "ALERT STATUS" : null}
               </Label>
 
+              {console.log("moveTypeAlert", moveTypeAlert)}
+
               <Dropdown
-                value={moveTypeAlert}
+                value={moveTypeAlert || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}

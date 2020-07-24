@@ -1235,6 +1235,10 @@ function MoveDetailScreen(props) {
             />
           )}
 
+        {/* {console.log(stateData?.unconfirmed)}
+        {console.log(stateData?.move?.id)}
+        {console.log(stateData?.move?.unconfirmed)} */}
+
         {stateData?.unconfirmed &&
         typeof stateData?.unconfirmed === "string" &&
         stateData?.unconfirmed?.toLowerCase().indexOf("company") >= 0 ? (
