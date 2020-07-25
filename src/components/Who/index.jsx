@@ -139,7 +139,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
           <View style={{ flexDirection: "row" }}>
             {stateWho?.name && statePermissions?.can_view_customer_contact ? (
               <View style={styles.contentInput}>
-                <Label style={styles.labelSubSource}>
+                {/* <Label style={styles.labelSubSource}>
                   {name ? "NAME" : null}
                 </Label>
                 <OutlinedTextField
@@ -156,6 +156,38 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   placeholder="Name"
                   value={name}
                   onChangeText={text => onChangeName(text)}
+                /> */}
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={notes ? "#666666" : "#cccccc"}
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 20,
+                    marginBottom: 10,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="NAME"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => onChangeName(text)}
+                  // onBlur={() => {
+                  //   setStateCitiesStop([]);
+                  //   setStateStopIndex(-1);
+                  // }}
+                  inputStyle={{ height: 54 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={name}
                 />
               </View>
             ) : null}
@@ -188,7 +220,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.cell_phone &&
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
-                <Label style={styles.labelSubSource}>
+                {/* <Label style={styles.labelSubSource}>
                   {cellPhone ? "PHONE" : null}
                 </Label>
                 <OutlinedTextField
@@ -211,6 +243,38 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   placeholder="Phone"
                   value={cellPhone}
                   onChangeText={text => onChangePhone(text)}
+                /> */}
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={notes ? "#666666" : "#cccccc"}
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 20,
+                    marginBottom: 10,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="PHONE"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => onChangeWorkPhone(text)}
+                  // onBlur={() => {
+                  //   setStateCitiesStop([]);
+                  //   setStateStopIndex(-1);
+                  // }}
+                  inputStyle={{ height: 54 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={cellPhone}
                 />
               </View>
             ) : null}
@@ -218,7 +282,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.work_phone &&
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
-                <Label style={styles.labelSubSource}>
+                {/* <Label style={styles.labelSubSource}>
                   {workPhone ? "WORK PHONE" : null}
                 </Label>
                 <OutlinedTextField
@@ -241,6 +305,38 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   placeholder="Work Phone"
                   value={workPhone}
                   onChangeText={text => onChangeWorkPhone(text)}
+                /> */}
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={notes ? "#666666" : "#cccccc"}
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 20,
+                    marginBottom: 10,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="WORK PHONE"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => onChangeWorkPhone(text)}
+                  // onBlur={() => {
+                  //   setStateCitiesStop([]);
+                  //   setStateStopIndex(-1);
+                  // }}
+                  inputStyle={{ height: 54 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={workPhone}
                 />
               </View>
             ) : null}
@@ -249,7 +345,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
           <View style={{ flexDirection: "row" }}>
             {stateWho.email && statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
-                <Label style={styles.labelSubSource}>
+                {/* <Label style={styles.labelSubSource}>
                   {email ? "EMAIL" : null}
                 </Label>
                 <OutlinedTextField
@@ -265,6 +361,39 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   placeholder="Email"
                   value={email}
                   onChangeText={text => onChangeEmail(text)}
+                />
+                */}
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={notes ? "#666666" : "#cccccc"}
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 20,
+                    // marginBottom: 10,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="EMAIL"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => onChangeEmail(text)}
+                  // onBlur={() => {
+                  //   setStateCitiesStop([]);
+                  //   setStateStopIndex(-1);
+                  // }}
+                  inputStyle={{ height: 54 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={email}
                 />
               </View>
             ) : null}
@@ -440,6 +569,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 borderRadius={4}
                 containerStyle={{
                   marginTop: 20,
+                  marginBottom: 10,
                   borderColor: "#ccc",
                   borderWidth: 1
                 }}
@@ -571,11 +701,12 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 //   setStateCitiesStop([]);
                 //   setStateStopIndex(-1);
                 // }}
-                inputStyle={{ height: 100 }}
+                inputStyle={{ height: 100, paddingTop: 10 }}
                 textColor="#444444"
                 styleContainer={{ height: 100 }}
                 value={notes}
                 multiline
+                textAlignVertical="top"
               />
             </View>
           </View>

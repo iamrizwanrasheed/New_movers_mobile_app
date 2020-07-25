@@ -22,7 +22,8 @@ function CustomInput({
   inputStyle,
   textColor,
   value,
-  multiline
+  multiline,
+  textAlignVertical
 }) {
   const [valueState, setValueState] = useState("");
 
@@ -136,7 +137,6 @@ function CustomInput({
             fontSize: fontSizeInput,
             color: textColor || "#555",
             paddingLeft: 10,
-            paddingTop: 10,
             ...inputStyle
           }}
           onFocus={handleFocus}
@@ -144,7 +144,8 @@ function CustomInput({
           blurOnSubmit={blurOnSubmit}
           onChangeText={onChangeTextLocal}
           multiline={!!multiline}
-          textAlignVertical="top"
+          // textAlignVertical={!!multiline ? "top" : ""}
+          textAlignVertical={textAlignVertical}
         />
       </View>
     </View>
