@@ -33,7 +33,7 @@ export default function WhatSection({
   setLoadingfun,
   editShowSave,
   // setStateDatafun,
-  whatRoomsDeatils,
+  whatRoomsDetails,
   onChangeTextHandler,
   actionsProps,
   timeout,
@@ -213,7 +213,7 @@ export default function WhatSection({
 
   function done(itemsLocale) {
     setShowAddRooms(false);
-    updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDeatils);
+    updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
   }
 
   function handleSubmitEditing(test) {

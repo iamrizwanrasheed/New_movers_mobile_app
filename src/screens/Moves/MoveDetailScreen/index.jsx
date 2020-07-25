@@ -85,6 +85,8 @@ function MoveDetailScreen(props) {
     isFetching
   } = props;
 
+  // console.log(move.isFetching);
+
   const [cardType, setCardType] = useState("");
   const [companyName, setStateCompanyName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -155,7 +157,7 @@ function MoveDetailScreen(props) {
     });
   }
 
-  async function whatRoomsDeatils() {
+  async function whatRoomsDetails() {
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
 
@@ -302,29 +304,16 @@ function MoveDetailScreen(props) {
     setLoading(false);
   }
 
-  async function confirmLocale(moveID) {
-    const response = await confirmAction(moveID);
-    // console.log(response);
+  function confirmLocale(moveID) {
+    confirmAction(moveID);
+    route.params.unconfirmed = "customer";
   }
 
   useLayoutEffect(() => {
-    // const moveRecordId = navigation.getParam("id");
-    // navigation.setParams({
-    //   getMoveDetails
-    // });
-    whatRoomsDeatils();
+    whatRoomsDetails();
     loadFont();
     company();
     moveRecordDetails();
-    // updateMoveDetails(token,company,moveid,data,[]).then((responseJson) => {
-    //   setloading(false);
-    //   // stateData.what=responseJson.data.what;
-    //   // setStateData(stateData)
-    // });
-    // getMoveDetails(moveRecordId);
-    // return () => {
-    //       setStateData({});
-    //       }
   }, []);
 
   useEffect(() => {
@@ -762,7 +751,7 @@ function MoveDetailScreen(props) {
                 </ExpandableCard>
               ) : null}
 
-              {stateData && stateData.what && whatRoomsList.length > 0 ? (
+              {stateData && stateData.what ? (
                 <ExpandableCard
                   cardType={cardType}
                   clearData={() => setShowContentWhat("")}
@@ -830,7 +819,7 @@ function MoveDetailScreen(props) {
                     setLoadingfun={setLoadingfun}
                     editShowSave={editShowSave}
                     setStateDatafun={setStateDatafun}
-                    whatRoomsDeatils={whatRoomsDeatils}
+                    whatRoomsDetails={whatRoomsDetails}
                     onChangeTextHandler={onChangeTextHandler}
                     actionsProps={props}
                     timeout={timeout}
@@ -1235,13 +1224,13 @@ function MoveDetailScreen(props) {
             />
           )}
 
-        {/* {console.log(stateData?.unconfirmed)}
-        {console.log(stateData?.move?.id)}
-        {console.log(stateData?.move?.unconfirmed)} */}
+        {/** @type {stateData?.unconfirmed &&
+          typeof stateData?.unconfirmed === "string" &&
+          stateData?.unconfirmed?.toLowerCase().indexOf("company")}
+        */}
 
-        {stateData?.unconfirmed &&
-        typeof stateData?.unconfirmed === "string" &&
-        stateData?.unconfirmed?.toLowerCase().indexOf("company") >= 0 ? (
+        {route?.params?.unconfirmed &&
+        route?.params?.unconfirmed.toLowerCase().indexOf("company") >= 0 ? (
           <View>
             <Fab
               active
@@ -1278,9 +1267,57 @@ function MoveDetailScreen(props) {
               </View>
             </Fab>
           </View>
+        ) : !move.isFetching &&
+          !isComplete &&
+          (stateActionName === "confirm" ||
+            (stateData?.permissions?.can_edit_my_moves &&
+              stateData.sub_stage !== "Payment" &&
+              stateData.sub_stage !== "Post" &&
+              stateActionName &&
+              stateActionName !== "start" &&
+              stateActionName !== "stop")) ? (
+          <View>
+            <Fab
+              active={false}
+              direction="up"
+              containerStyle={{
+                width: "100%",
+                flexDirection: "row",
+                justifyContent: "flex-end"
+              }}
+              style={{ minWidth: 150, backgroundColor: stateActionColor }}
+              position="bottomRight"
+              onPress={() => handleActionButton(stateActionName)}
+            >
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center"
+                }}
+              >
+                <FontAwesome5
+                  color="white"
+                  name={stateActionIcon || "spinner"}
+                  size={15}
+                />
+                <Text
+                  style={{
+                    marginLeft: 10,
+                    color: "white",
+                    fontSize: 15,
+                    fontWeight: "700",
+                    textTransform: "capitalize"
+                  }}
+                >
+                  {stateActionName}
+                </Text>
+              </View>
+            </Fab>
+          </View>
         ) : null}
 
-        {!move.isFetching &&
+        {/* {!move.isFetching &&
         !isComplete &&
         (stateActionName === "confirm" ||
           (stateData?.permissions?.can_edit_my_moves &&
@@ -1328,7 +1365,7 @@ function MoveDetailScreen(props) {
               </View>
             </Fab>
           </View>
-        ) : null}
+        ) : null} */}
       </KeyboardAvoidingView>
     </>
   );

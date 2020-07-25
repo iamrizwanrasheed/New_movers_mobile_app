@@ -5,7 +5,7 @@ import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
 import { Dropdown } from "react-native-material-dropdown";
 import { Form, Label } from "native-base";
 import { OutlinedTextField } from "react-native-material-textfield";
-// import CustomInput from "../CustomInput";
+import CustomInput from "../CustomInput";
 
 import { subsource } from "../../api";
 
@@ -51,6 +51,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
     //       setSubSource('');
     //       }
   }, []);
+
   function editWho(item) {
     editShowSave("who", true, item);
   }
@@ -415,7 +416,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             }}
           >
             <View style={styles.contentInput}>
-              <Label style={styles.labelSubSource}>
+              {/* <Label style={styles.labelSubSource}>
                 {moveTypeAlert ? "WHO ALERT" : null}
               </Label>
               <OutlinedTextField
@@ -431,6 +432,37 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 placeholder="Who Alert"
                 value={moveTypeAlert}
                 onChangeText={text => onChangeAlert(text)}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={notes ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={styles.inputContainerStyle}
+                label="WHO ALERT"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeAlert(text)}
+                // onBlur={() => {
+                //   setStateCitiesStop([]);
+                //   setStateStopIndex(-1);
+                // }}
+                inputStyle={{ height: 54 }}
+                textColor="#444444"
+                styleContainer={{ height: 54 }}
+                value={moveTypeAlert}
               />
             </View>
 
@@ -490,10 +522,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
-              <Label style={styles.labelSubSource}>
+              {/* <Label style={styles.labelSubSource}>
                 {notes ? "NOTES" : null}
-              </Label>
-              <OutlinedTextField
+              </Label> */}
+              {/* <OutlinedTextField
                 labelFontSize={12}
                 tintColor="#666666"
                 baseColor={notes ? "#666666" : "#cccccc"}
@@ -511,6 +543,39 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 placeholder="Notes"
                 value={notes}
                 onChangeText={text => onChangeNotes(text)}
+              /> */}
+
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={notes ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={styles.inputContainerStyle}
+                label="NOTES"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeNotes(text)}
+                // onBlur={() => {
+                //   setStateCitiesStop([]);
+                //   setStateStopIndex(-1);
+                // }}
+                inputStyle={{ height: 100 }}
+                textColor="#444444"
+                styleContainer={{ height: 100 }}
+                value={notes}
+                multiline
               />
             </View>
           </View>

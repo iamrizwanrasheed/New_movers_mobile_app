@@ -21,7 +21,8 @@ function CustomInput({
   blurOnSubmit = false,
   inputStyle,
   textColor,
-  value
+  value,
+  multiline
 }) {
   const [valueState, setValueState] = useState("");
 
@@ -95,7 +96,11 @@ function CustomInput({
   }, []);
 
   useEffect(() => {
-    setValueState(value);
+    setTimeout(() => {
+      if (value !== valueState) {
+        setValueState(value);
+      }
+    }, 2000);
   }, [value]);
 
   return (
@@ -126,18 +131,20 @@ function CustomInput({
         <TextInput
           value={valueState}
           style={{
-            ...inputStyle,
             width: "100%",
             height: 54,
             fontSize: fontSizeInput,
             color: textColor || "#555",
             paddingLeft: 10,
-            paddingTop: 0
+            paddingTop: 10,
+            ...inputStyle
           }}
           onFocus={handleFocus}
           onBlur={handleBlur}
           blurOnSubmit={blurOnSubmit}
           onChangeText={onChangeTextLocal}
+          multiline={!!multiline}
+          textAlignVertical="top"
         />
       </View>
     </View>

@@ -396,7 +396,7 @@ async function submitWhere(
   setLoadingfun(false);
 }
 
-async function updateRooms(setLoadingfun, stateData, items, whatRoomsDeatils) {
+async function updateRooms(setLoadingfun, stateData, items, whatRoomsDetails) {
   setLoadingfun(true);
   // console.log(stateData);
   const token = await AsyncStorage.getItem("access_token");
@@ -447,7 +447,7 @@ async function updateRooms(setLoadingfun, stateData, items, whatRoomsDeatils) {
     []
   );
   if (data) {
-    whatRoomsDeatils();
+    whatRoomsDetails();
   }
   setLoadingfun(false);
 }

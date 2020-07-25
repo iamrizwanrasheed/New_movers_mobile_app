@@ -131,10 +131,9 @@ export const setPaymentAmountDataSuccess = (
   paymentTypeSelected
 });
 
-export const setConfirmDataSuccess = (item, response) => ({
+export const setConfirmDataSuccess = item => ({
   type: SET_CONFIRM_DATA_SUCCESS,
-  item,
-  response
+  item
 });
 
 export const setCostsSelectedSuccess = (
@@ -1250,15 +1249,15 @@ export const setConfirmAction = moveRecordId => async dispatch => {
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
-    const response = await setConfirmAPI(token, company, moveRecordId);
+    await setConfirmAPI(token, company, moveRecordId);
 
-    if (response.status === "ok") {
-      dispatch(setConfirmDataSuccess("MOVEDETAIL", response.data));
-    } else {
-      dispatch(getDataError("MOVEDETAIL", response.error));
-    }
+    // if (response.status === "ok") {
+    dispatch(setConfirmDataSuccess("MOVEDETAIL"));
+    // } else {
+    //   dispatch(getDataError("MOVEDETAIL", response.error));
+    // }
   } catch (err) {
-    dispatch(getDataFailure("MOVEDETAIL"));
+    // dispatch(getDataFailure("MOVEDETAIL"));
   }
 };
 

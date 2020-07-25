@@ -499,8 +499,6 @@ export default function HowSection({
                 {moveTypeAlert ? "ALERT STATUS" : null}
               </Label>
 
-              {console.log("moveTypeAlert", moveTypeAlert)}
-
               <Dropdown
                 value={moveTypeAlert || ""}
                 fontSize={14}

@@ -600,11 +600,6 @@ export default function WhereSection({
             {stateWhere.access_alert_importance ? "ALERT STATUS" : null}
           </Label>
 
-          {console.log(
-            "access_alert_importance",
-            stateWhere.location_from[0].access_alert_importance
-          )}
-
           <Dropdown
             value={stateWhere.location_from[0].access_alert_importance || ""}
             fontSize={14}

@@ -76,7 +76,8 @@ export default function moveDetailsReducer(state = initialState, action) {
           data: {
             ...state.data,
             unconfirmed: "driver"
-          }
+          },
+          isFetching: false
         };
       case FETCHING_DATA:
         return {
@@ -115,6 +116,7 @@ export default function moveDetailsReducer(state = initialState, action) {
           error: "Server Error",
           updating: false
         };
+
       case UPDATING_DATA_ERROR:
         return {
           ...state,
@@ -129,15 +131,9 @@ export default function moveDetailsReducer(state = initialState, action) {
         };
 
       case SET_CONFIRM_DATA_SUCCESS:
-        data = {
-          ...state.data,
-          color: action.response.color,
-          move: action.response.move,
-          permissions: action.response.permissions
-        };
         return {
           ...state,
-          data,
+          isFetching: false,
           updating: false
         };
 
