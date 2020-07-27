@@ -140,8 +140,7 @@ async function submitWhat(
 
   const dataRequest = [];
   // console.log(item.special_cargo);
-  // if(item.special_cargo && item.special_cargo.length>0)
-  {
+  if (item.special_cargo && item.special_cargo.length > 0) {
     item.special_cargo.forEach(element => {
       dataRequest.push({
         fieldId: "move_record[special_cargo]",

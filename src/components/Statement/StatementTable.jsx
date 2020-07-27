@@ -1,7 +1,5 @@
-/* eslint-disable react/no-array-index-key */
 /* eslint-disable no-unused-expressions */
-/* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Text, View } from "native-base";
 import {
   ScrollView,
@@ -43,57 +41,34 @@ const monthNames = [
   "Dec"
 ];
 
-const getPreDate = () => {
-  const d = new Date();
-
-  const yyyy = d.getFullYear();
-
-  return new Date(yyyy, 0, 1);
-};
-
-const getCurrentDate = () => {
-  const d = new Date();
-
-  let dd = d.getDate();
-  let mm = d.getMonth(); // January is 0!
-  const yyyy = d.getFullYear();
-  if (dd < 10) {
-    dd = `0${dd}`;
-  }
-  if (mm < 10) {
-    mm = `0${mm}`;
-  }
-  return new Date(yyyy, mm, dd);
-};
-
-const StatementTable = ({ data, loading, onRefresh }) => {
+const StatementTable = ({
+  stateData,
+  setStateData,
+  stateLoading,
+  setStateLoading,
+  onRefresh,
+  dateFrom,
+  setDateFrom,
+  dateTo,
+  setDateTo,
+  getPreDate,
+  getCurrentDate
+}) => {
   const [showDateTo, setShowDateTo] = useState(false);
   const [showDateFrom, setShowDateFrom] = useState(false);
-
-  const [dateFrom, setDateFrom] = useState(getPreDate());
-  const [dateTo, setDateTo] = useState(getCurrentDate());
-  const [stateData, setStateData] = useState(data);
-  const [stateLoading, setStateLoading] = useState(false);
-
-  useEffect(() => {
-    setStateData(data);
-  }, [data]);
-
-  useEffect(() => {
-    setStateLoading(loading);
-  }, [loading]);
 
   async function sendDataFun(startDate, endDate) {
     setStateLoading(true);
     try {
       const token = await AsyncStorage.getItem("access_token");
       const company = await AsyncStorage.getItem("company");
-      const user_id = await AsyncStorage.getItem("user_id");
+      let user = await AsyncStorage.getItem("user");
+      user = JSON.parse(user);
 
       const response = await getStatement(
         token,
         company,
-        user_id,
+        user.id,
         startDate,
         endDate
       );
@@ -124,10 +99,10 @@ const StatementTable = ({ data, loading, onRefresh }) => {
       }
     });
 
-    const comb_date = `${yyyyDateFormat}/${
+    const combDate = `${yyyyDateFormat}/${
       index < 10 ? `0${index}` : index
     }/${ddDateFormat}`;
-    return comb_date;
+    return combDate;
   }
 
   function convertDateToShow(date) {
@@ -335,13 +310,15 @@ const StatementTable = ({ data, loading, onRefresh }) => {
                 marginBottom: 130,
                 paddingBottom: 130
               }}
-              // data={stateData}
               refreshControl={
                 <RefreshControl onRefresh={() => onRefreshLocal()} />
               }
             >
-              {stateData.map((item, index) => (
-                <DataContainerComponent key={index} item={item} />
+              {stateData.map(item => (
+                <DataContainerComponent
+                  key={`data key ${Math.random()}`}
+                  item={item}
+                />
               ))}
             </ScrollView>
           ) : null}

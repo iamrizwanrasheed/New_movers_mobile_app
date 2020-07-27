@@ -3,7 +3,8 @@ import { COMPLETE_MOVES } from "../constants/moves";
 const initialState = {
   data: [],
   isFetching: false,
-  error: false
+  error: false,
+  pageNumber: 1
 };
 
 export default function completeMovesReducer(state = initialState, action) {
@@ -22,6 +23,12 @@ export default function completeMovesReducer(state = initialState, action) {
           firstTodayIndex: action.firstTodayIndex,
           isFetching: false,
           error: null
+        };
+      case "FETCHING_DATA_SCROLL_SUCCESS":
+        return {
+          ...state,
+          data: [...state.data, ...action.data],
+          pageNumber: state.pageNumber + 1
         };
       case "FETCHING_DATA_ERROR":
         return {

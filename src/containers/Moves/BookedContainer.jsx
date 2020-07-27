@@ -1,6 +1,9 @@
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { bookedMovesAction } from "../../actions/Moves/movesAction";
+import {
+  bookedMovesAction,
+  bookedMovesActionForScroll
+} from "../../actions/Moves/movesAction";
 import MovesScreen from "../../screens/Moves/MovesScreen";
 
 const mapStateToProps = state => ({
@@ -10,7 +13,11 @@ const mapStateToProps = state => ({
   headerOpen: false
 });
 const mapDispatchToProps = dispatch => ({
-  fetchMyMoves: bindActionCreators(bookedMovesAction, dispatch)
+  fetchMyMoves: bindActionCreators(bookedMovesAction, dispatch),
+  fetchMyMovesForScroll: bindActionCreators(
+    bookedMovesActionForScroll,
+    dispatch
+  )
 });
 
 const BookedContainer = connect(

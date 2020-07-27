@@ -1,11 +1,12 @@
+/* eslint-disable camelcase */
 /* eslint-disable no-unneeded-ternary */
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { FontAwesome5, FontAwesome } from "@expo/vector-icons";
 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { createStackNavigator } from "@react-navigation/stack";
-import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import { NavigationContainer } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 
@@ -22,6 +23,7 @@ import StatementContainer from "../containers/Statement/StatementContainer";
 /**
  * auth import
  */
+
 import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
 
@@ -31,10 +33,26 @@ import {
 } from "./HeaderNavigations/MoveDetails";
 
 import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
+import AdminProfileHeader from "./HeaderNavigations/Profile/AdminProfileHeader";
+
 import MovesHeaderTitle from "./HeaderNavigations/Moves";
 import MovesSearchHeader from "./HeaderNavigations/MovesSearch";
-import { ScheduleHeaderTitle } from "./HeaderNavigations/Schedule";
-import { StatementHeaderTitle } from "./HeaderNavigations/Statement";
+
+import ScheduleHeader from "./HeaderNavigations/Schedule";
+import AdminScheduleHeader from "./HeaderNavigations/Schedule/AdminScheduleHeader";
+
+import StatementHeaderTitle from "./HeaderNavigations/Statement";
+import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
+
+// import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
+
+// import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
+
+//
+// import ScheduleHeader from "./HeaderNavigations/Schedule";
+
+//
+// import StatementHeaderTitle from "./HeaderNavigations/Statement";
 
 const Drawer = createDrawerNavigator();
 const Stack = createStackNavigator();
@@ -198,6 +216,23 @@ function AppNavigator() {
   const { isLead, isBooked, isComplete } = useSelector(
     state => state.headerReducer
   );
+
+  const [userState, setUserState] = useState({});
+  const { user } = useSelector(state => state.user);
+
+  // async function getUser() {
+  // let userLocal = await AsyncStorage.getItem("user");
+  // userLocal = JSON.parse(userLocal);
+
+  // }
+
+  useEffect(() => {
+    setUserState(user);
+  }, [user]);
+
+  // console.log(userState);
+  // console.log(user, "user");
+
   return (
     <Stack.Navigator
       screenOptions={({ navigation, route }) => ({
@@ -213,9 +248,15 @@ function AppNavigator() {
           if (route?.name === "MoveDetail") {
             return <HeaderLeftMoveDetails navigation={navigation} />;
           }
+
+          return;
         },
         headerTitle: () => {
           if (route?.state?.index === 0) {
+            if (userState?.role?.role_level >= 85) {
+              return <AdminStatementHeader navigation={navigation} />;
+            }
+
             return <StatementHeaderTitle navigation={navigation} />;
           }
 
@@ -234,10 +275,16 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 2) {
-            return <ScheduleHeaderTitle navigation={navigation} />;
+            if (userState?.role?.role_level >= 85) {
+              return <AdminScheduleHeader navigation={navigation} />;
+            }
+            return <ScheduleHeader navigation={navigation} />;
           }
 
           if (route?.state?.index === 3) {
+            if (userState?.role?.role_level >= 85) {
+              return <AdminProfileHeader navigation={navigation} />;
+            }
             return <ProfileHeaderTitle navigation={navigation} />;
           }
 

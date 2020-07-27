@@ -1,7 +1,15 @@
 import { AsyncStorage } from "react-native";
+
 import { getFirstTodayIndex } from "../../utils/helperFunction";
-import { leadsMoves, bookedMoves, completeMoves } from "../../api";
-import { FETCHING_DATA } from "../../constants/ActionType";
+
+import {
+  leadsMoves,
+  leadsMovesForScroll,
+  bookedMoves,
+  bookedMovesForScroll,
+  completeMoves,
+  completeMovesForScroll
+} from "../../api";
 
 import {
   BOOKED_MOVES,
@@ -10,6 +18,8 @@ import {
 } from "../../constants/moves";
 
 import {
+  getData,
+  getDataSuccessScroll,
   getDataSuccess,
   getDataError,
   getDataFailure,
@@ -18,10 +28,13 @@ import {
 } from "./commonHeaderAndMoves";
 import { estimatorIdsActions } from "./headerAction";
 
-export const getData = item => ({
-  type: FETCHING_DATA,
-  item
-});
+// import {
+//   FETCHING_DATA,
+//   FETCHING_DATA_SUCCESS,
+//   FETCHING_DATA_ERROR,
+//   FETCHING_DATA_FAILURE,
+//   FETCHING_DATA_SCROLL_SUCCESS
+// } from "../../constants/ActionType";
 
 export const leadsMovesAction = navigate => async dispatch => {
   dispatch(getData(LEADS_MOVES));
@@ -54,6 +67,31 @@ export const leadsMovesAction = navigate => async dispatch => {
   }
 };
 
+export const leadsMovesActionForScroll = (
+  navigate,
+  pageNumber
+) => async dispatch => {
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const response = await leadsMovesForScroll(token, company, pageNumber);
+
+    if (response.status === "ok") {
+      if (response.move_records.length > 0) {
+        dispatch(getDataSuccessScroll(LEADS_MOVES, response.move_records));
+      }
+    } else {
+      dispatch(getDataError(LEADS_MOVES, response.error));
+      AsyncStorage.removeItem("access_token", () => {
+        navigate("LoginStack", { screen: "Login" });
+      });
+    }
+  } catch (err) {
+    // dispatch(getDataFailure("MOVES"));
+  }
+};
+
 export const bookedMovesAction = navigate => async dispatch => {
   dispatch(getData(BOOKED_MOVES));
 
@@ -67,6 +105,7 @@ export const bookedMovesAction = navigate => async dispatch => {
       const firstTodayIndex = response.move_records.findIndex(
         getFirstTodayIndex
       );
+
       dispatch(
         getDataSuccess(BOOKED_MOVES, response.move_records, firstTodayIndex)
       );
@@ -80,16 +119,41 @@ export const bookedMovesAction = navigate => async dispatch => {
       );
       dispatch(estimatorIdsActions(response.estimators));
       dispatch(staffAndMembersActions(response.staff_and_movers));
+
+      // dispatch(getDataSuccess("MOVES", response.move_records, firstTodayIndex));
     } else {
       dispatch(getDataError(BOOKED_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("LoginStack", {
-          screen: "Login"
-        });
+        navigate("LoginStack", { screen: "Login" });
       });
     }
   } catch (err) {
     dispatch(getDataFailure(BOOKED_MOVES));
+  }
+};
+
+export const bookedMovesActionForScroll = (
+  navigate,
+  pageNumber
+) => async dispatch => {
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const response = await bookedMovesForScroll(token, company, pageNumber);
+
+    if (response.status === "ok") {
+      if (response.move_records.length > 0) {
+        dispatch(getDataSuccessScroll(BOOKED_MOVES, response.move_records));
+      }
+    } else {
+      dispatch(getDataError(BOOKED_MOVES, response.error));
+      AsyncStorage.removeItem("access_token", () => {
+        navigate("LoginStack", { screen: "Login" });
+      });
+    }
+  } catch (err) {
+    // dispatch(getDataFailure("MOVES"));
   }
 };
 
@@ -114,12 +178,35 @@ export const completeMovesAction = navigate => async dispatch => {
     } else {
       dispatch(getDataError(COMPLETE_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("LoginStack", {
-          screen: "Login"
-        });
+        navigate("LoginStack", { screen: "Login" });
       });
     }
   } catch (err) {
     dispatch(getDataFailure(COMPLETE_MOVES));
+  }
+};
+
+export const completeMovesActionForScroll = (
+  navigate,
+  pageNumber
+) => async dispatch => {
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+
+    const response = await completeMovesForScroll(token, company, pageNumber);
+
+    if (response.status === "ok") {
+      if (response.move_records.length > 0) {
+        dispatch(getDataSuccessScroll(COMPLETE_MOVES, response.move_records));
+      }
+    } else {
+      dispatch(getDataError(COMPLETE_MOVES, response.error));
+      AsyncStorage.removeItem("access_token", () => {
+        navigate("LoginStack", { screen: "Login" });
+      });
+    }
+  } catch (err) {
+    // dispatch(getDataFailure("MOVES"));
   }
 };

@@ -13,6 +13,7 @@ import bookedMovesReducer from "../reducers/bookedMovesReducer";
 import statementReducer from "../reducers/statementReducer";
 import scheduleReducer from "../reducers/scheduleReducer";
 import userReducer from "../reducers/userReducer";
+import profileReducer from "../reducers/profileReducer";
 
 // Middleware
 const middleware = () => applyMiddleware(thunk); // logger
@@ -28,7 +29,8 @@ export default createStore(
     bookedMoves: bookedMovesReducer,
     statement: statementReducer,
     schedule: scheduleReducer,
-    user: userReducer
+    user: userReducer,
+    profile: profileReducer
   }),
   middleware()
 );

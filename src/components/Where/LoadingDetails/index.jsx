@@ -18,7 +18,7 @@ import CustomInput from "../../CustomInput";
 import styles from "./stylesNative";
 
 // Loader component
-export default function LoadingDeatils({
+export default function LoadingDetails({
   loadingDetailsData,
   show,
   back,

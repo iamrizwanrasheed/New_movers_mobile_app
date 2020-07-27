@@ -1,6 +1,9 @@
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { leadsMovesAction } from "../../actions/Moves/movesAction";
+import {
+  leadsMovesAction,
+  leadsMovesActionForScroll
+} from "../../actions/Moves/movesAction";
 import MovesScreen from "../../screens/Moves/MovesScreen";
 
 const mapStateToProps = state => ({
@@ -10,7 +13,8 @@ const mapStateToProps = state => ({
   headerOpen: false
 });
 const mapDispatchToProps = dispatch => ({
-  fetchMyMoves: bindActionCreators(leadsMovesAction, dispatch)
+  fetchMyMoves: bindActionCreators(leadsMovesAction, dispatch),
+  fetchMyMovesForScroll: bindActionCreators(leadsMovesActionForScroll, dispatch)
 });
 
 const LeadsContainer = connect(

@@ -1,10 +1,23 @@
 import { STAFF_AND_MEMBERS, TRUCK_BOOKED } from "../../constants/headersInput";
 
 import {
+  FETCHING_DATA,
+  FETCHING_DATA_SCROLL_SUCCESS,
   FETCHING_DATA_SUCCESS,
   FETCHING_DATA_ERROR,
   FETCHING_DATA_FAILURE
 } from "../../constants/ActionType";
+
+export const getData = item => ({
+  type: FETCHING_DATA,
+  item
+});
+
+export const getDataSuccessScroll = (item, data = null) => ({
+  type: FETCHING_DATA_SCROLL_SUCCESS,
+  item,
+  data
+});
 
 export const staffAndMembersActions = staffAndMembers => ({
   type: STAFF_AND_MEMBERS,

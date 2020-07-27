@@ -34,7 +34,7 @@ const getHeadersForm = (token, API_KEY) => ({
 export const login = async (data, company) => {
   function testResult(result) {
     if (result.error && result.status && result.status === "fail") {
-      console.log(result.error);
+      // console.log(result.error);
       if (result.error === "Invalid email or password") {
         return Promise.reject(new Error(result.error));
       }
@@ -164,6 +164,113 @@ export const companyValidation = async company => {
     return Promise.reject(new Error("An unexpected error has occurred"));
   }
 };
+
+export const getSchedule = async () => ({
+  status: "ok",
+  data: [
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc07c463ce0353687a38_Nathillard_Headshot-p-500.jpeg",
+      name: "Truck 1",
+      role: "VANCOUVER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Truck 2",
+      role: "VANCOUVER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Truck 3",
+      role: "VANCOUVER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Truck 4",
+      role: "VANCOUVER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc06198975053423b7f1_pro-headshots-photography-tips.jpg",
+      name: "Truck 5",
+      role: "VANCOUVER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Truck 6",
+      role: "VANCOUVERS MANAGER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Truck 7",
+      role: "VANCOUVER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc06198975053423b7f1_pro-headshots-photography-tips.jpg",
+      name: "Truck 8",
+      role: "VANCOUVER"
+    }
+  ]
+});
+export const getAllProfiles = async () => ({
+  status: "ok",
+  data: [
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc07c463ce0353687a38_Nathillard_Headshot-p-500.jpeg",
+      name: "Jack A",
+      role: "OPERATION"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "John A",
+      role: "OWNER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Stepan M",
+      role: "OPERATIONS MANAGER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Ivan A",
+      role: "SALES"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc06198975053423b7f1_pro-headshots-photography-tips.jpg",
+      name: "Lance B",
+      role: "SALES"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Test M",
+      role: "OPERATIONS MANAGER"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc076a54937f3353bc95_headshotphotos.ca-headshots-ottawa-actor-headshots-ottawa-headshot-photographer-in-ottawa-0225-p-500.jpeg",
+      name: "Test A",
+      role: "SALES"
+    },
+    {
+      image:
+        "https://uploads-ssl.webflow.com/5e617c4f85ebc2679c402c7a/5ea0cc06198975053423b7f1_pro-headshots-photography-tips.jpg",
+      name: "Test B",
+      role: "SALES"
+    }
+  ]
+});
 
 export const saveAvailableTime = async date_available => {
   const company = await AsyncStorage.getItem("company");
@@ -348,6 +455,37 @@ export const leadsMoves = async ({
   return Promise.reject(new Error("Invalid company"));
 };
 
+// API for gets moves records for specific token or user
+export const leadsMovesForScroll = async (token, company, pageNumber) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const url = `${customUrl}get_move_records?stage=leads&page=${pageNumber}`;
+
+  if (company === "oomovers") {
+    return fetch(url, {
+      method: "GET",
+      headers: getHeaders(token, API_OOMOVERS_KEY)
+    }).then(response => response.json());
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      return fetch(url, {
+        method: "GET",
+        headers: getHeaders(token, other_company_key)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
 // API for gets pasts moves records for specific token or user
 export const bookedMoves = async ({
   token,
@@ -408,6 +546,36 @@ export const bookedMoves = async ({
 
     try {
       return fetch(`${customUrl}${urlFilters}`, {
+        method: "GET",
+        headers: getHeaders(token, other_company_key)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
+export const bookedMovesForScroll = async (token, company, pageNumber) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const url = `${customUrl}get_move_records?stage=booked&page=${pageNumber}`;
+
+  if (company === "oomovers") {
+    return fetch(url, {
+      method: "GET",
+      headers: getHeaders(token, API_OOMOVERS_KEY)
+    }).then(response => response.json());
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      return fetch(url, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
@@ -490,6 +658,36 @@ export const completeMoves = async ({
   return Promise.reject(new Error("Invalid company"));
 };
 
+export const completeMovesForScroll = async (token, company, pageNumber) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const url = `${customUrl}get_move_records?stage=complete&page=${pageNumber}`;
+
+  if (company === "oomovers") {
+    return fetch(url, {
+      method: "GET",
+      headers: getHeaders(token, API_OOMOVERS_KEY)
+    }).then(response => response.json());
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      return fetch(url, {
+        method: "GET",
+        headers: getHeaders(token, other_company_key)
+      }).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
 // API for gets statement records for specific token or user
 export const getStatement = async (
   token,
@@ -516,7 +714,7 @@ export const getStatement = async (
 
     try {
       return fetch(
-        `${customUrl}fill_table_statements_report.json/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&user_id=${userId}`,
+        `${customUrl}fill_table_statements_report.json/?report_calendar_start=${startDate}&report_calendar_end=${endDate}&userId=${userId}`,
         {
           method: "GET",
           headers: getHeaders(token, other_company_key)
@@ -606,6 +804,14 @@ export const updateMoveDetails = async (
     formData.append(obj.fieldId, obj.value);
   });
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
+  // console.log(formData);
+  // console.log("params_func", params_func);
+  // console.log(moveId);
+  // console.log(
+  //   "url",
+  //   `${customUrl}update_move_details/${moveId}?${params_func}`
+  // );
 
   if (company === "oomovers") {
     return fetch(`${customUrl}update_move_details/${moveId}?${params_func}`, {

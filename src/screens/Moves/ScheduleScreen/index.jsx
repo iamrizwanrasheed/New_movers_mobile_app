@@ -7,8 +7,8 @@ import { useSelector, useDispatch } from "react-redux";
 import { View } from "native-base";
 // import { withNavigationFocus } from "react-navigation";
 
-import { leadsMovesAction } from "../../../actions/Moves/movesAction";
-import { OpenMonthView } from "../../../actions/Schedule/scheduleActions";
+import { bookedMovesAction } from "../../../actions/Moves/movesAction";
+import { openMonthViewAction } from "../../../actions/Schedule/scheduleActions";
 
 import WeekView from "../../../components/Schedule/WeekView";
 
@@ -23,23 +23,25 @@ function ScheduleScreen({
   const [events, set_events] = useState([]);
   const [initial_date, set_initial_date] = useState(new Date());
   const {
-    moves,
+    bookedMoves,
     schedule: { openMonthView }
   } = useSelector(state => state);
+
+  // console.log(bookedMoves);
 
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(leadsMovesAction(navigation.navigate));
+    dispatch(bookedMovesAction(navigation.navigate));
   }, [isFocused]);
 
   useEffect(() => {
-    dispatch(leadsMovesAction(navigation.navigate));
+    dispatch(bookedMovesAction(navigation.navigate));
   }, [isFocused]);
 
   useEffect(() => {
     const eventsEffect = [];
-    moves.data.forEach(move => {
+    bookedMoves.data.forEach(move => {
       const estimationTimeSplitted = move.estimation_time.split(":");
       const estimationTimeHours = estimationTimeSplitted[0];
       const estimationTimeMinutes = estimationTimeSplitted[1];
@@ -89,12 +91,12 @@ function ScheduleScreen({
 
   function onDayPress(day) {
     set_initial_date(new Date(day.timestamp));
-    dispatch(OpenMonthView(!openMonthView));
+    dispatch(openMonthViewAction(!openMonthView));
   }
 
   function onDayLongPress(day) {
     set_initial_date(new Date(day.timestamp));
-    dispatch(OpenMonthView(!openMonthView));
+    dispatch(openMonthViewAction(!openMonthView));
   }
 
   return (
@@ -127,7 +129,7 @@ function ScheduleScreen({
             invoiceSent: event.move.invoice_sent,
             invoiceAccepted: event.move.invoice_accepted,
             payment: event.move.payment,
-            refresh: () => dispatch(leadsMovesAction(navigation.navigate))
+            refresh: () => dispatch(bookedMovesAction(navigation.navigate))
           })
         }
         headerStyle={styles.headerStyle}

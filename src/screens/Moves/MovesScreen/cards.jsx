@@ -86,7 +86,6 @@ function Cards({ move, navigation, navigate, route }) {
 
   return (
     <View
-      key={move.id}
       style={{
         paddingTop: route?.name === "PastMoves" ? 20 : 20,
         paddingBottom: route?.name === "PastMoves" ? 20 : 15,

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
-import { RefreshControl, StatusBar } from "react-native";
+import { FlatList, RefreshControl, StatusBar } from "react-native";
 
 import BookedFilter from "./Filters/booked";
 import CompleteFilter from "./Filters/complete";
@@ -20,9 +20,11 @@ const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
 function MovesScreen({
   fetchMyMoves,
+  fetchMyMovesForScroll,
   headerOpen,
   headerSearchStatus,
   headerType,
+  isFocused,
   moves,
   navigation,
   route
@@ -58,6 +60,12 @@ function MovesScreen({
     return unsubscribe;
   }, [navigation]);
 
+  useEffect(() => {
+    if (isFocused) {
+      fetchMyMoves(navigate);
+    }
+  }, [isFocused]);
+
   function refreshControl(statusRefresh, typeRefresh) {
     if (typeRefresh === "headerRefresh") {
       return (
@@ -74,6 +82,10 @@ function MovesScreen({
         onRefresh={() => fetchMyMoves(navigate)}
       />
     );
+  }
+
+  function handleLoadMore() {
+    fetchMyMovesForScroll(navigate, moves.pageNumber + 1, [...moves.data]);
   }
 
   function returnHeader(headerTypeLocal) {
@@ -114,27 +126,15 @@ function MovesScreen({
         moves.data.length > 0 &&
         fontLoaded &&
         route?.name === "BOOKED" &&
-        moves?.data
-          ? moves.data
-              .sort((a, b) => new Date(b.move_time) - new Date(a.move_time))
-              .map(move => (
-                <View key={`${move.move_id}-${move.id}`}>
-                  <Cards
-                    move={move}
-                    navigation={navigation}
-                    navigate={navigate}
-                    route={route}
-                    headerType={headerType}
-                    headerOpen={headerOpen}
-                  />
-                </View>
-              ))
-          : moves?.data &&
-            moves.data.map(move => (
-              <View key={`${move.move_id}-${move.id}`}>
+        moves?.data ? (
+          <FlatList
+            data={moves.data.sort(
+              (a, b) => new Date(b.move_time) - new Date(a.move_time)
+            )}
+            renderItem={({ item }) => (
+              <View key={`${item.id}-${new Date(item.move_time)}`}>
                 <Cards
-                  key={move.move_id}
-                  move={move}
+                  move={item}
                   navigation={navigation}
                   navigate={navigate}
                   route={route}
@@ -142,7 +142,32 @@ function MovesScreen({
                   headerOpen={headerOpen}
                 />
               </View>
-            ))}
+            )}
+            onEndReached={handleLoadMore}
+            onEndReachedThreshold={0.5}
+            initialNumToRender={20}
+          />
+        ) : (
+          <FlatList
+            data={moves.data}
+            renderItem={({ item }) => (
+              <View key={`${item.id}-`}>
+                <Cards
+                  key={item.id}
+                  move={item}
+                  navigation={navigation}
+                  navigate={navigate}
+                  route={route}
+                  headerType={headerType}
+                  headerOpen={headerOpen}
+                />
+              </View>
+            )}
+            onEndReached={handleLoadMore}
+            onEndReachedThreshold={0.5}
+            initialNumToRender={20}
+          />
+        )}
       </Content>
     </Container>
   );
