@@ -13,12 +13,11 @@ import {
   View
   // TextInput
 } from "react-native";
-import { OutlinedTextField } from "react-native-material-textfield";
 
 import { getCitySuggestion } from "../../api";
 
 import CustomInput from "../CustomInput";
-import LoadingDeatils from "./LoadingDetails";
+import LoadingDetails from "./LoadingDetails";
 
 import styles from "./stylesNatives";
 import { ContainerWhereSection, TextAddress, TextAddressLink } from "./styles";
@@ -281,7 +280,7 @@ export default function WhereSection({
     <ContainerWhereSection>
       {/* Location from */}
 
-      <LoadingDeatils
+      <LoadingDetails
         show={loadingDetails}
         back={back}
         loadingDetailsData={loadingDetailsData}
@@ -298,7 +297,7 @@ export default function WhereSection({
 
             <View style={{ flexDirection: "row" }}>
               <View style={{ flex: 2, marginRight: 4 }}>
-                <Label style={styles.alertLabel}>
+                {/* <Label style={styles.alertLabel}>
                   {whereLocationFrom.start_address ? "ADDRESS" : null}
                 </Label>
                 <OutlinedTextField
@@ -322,6 +321,35 @@ export default function WhereSection({
                         : whereLocationFrom.start_address.substring(4)
                       : whereLocationFrom.start_address
                   }
+                /> */}
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={
+                    whereLocationFrom.start_address ? "#666666" : "#cccccc"
+                  }
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 20,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="ADDRESS"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => startLocation(text)}
+                  inputStyle={{ height: 54 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={whereLocationFrom.start_address}
                 />
               </View>
 
@@ -353,8 +381,7 @@ export default function WhereSection({
                   }}
                   lineWidth={0}
                   onChangeText={text => startCity(text)}
-                  onBlur={() => setStateCitiesStart([])}
-                  inputStyle={{ height: 25 }}
+                  inputStyle={{ height: 54 }}
                   textColor="#444444"
                   styleContainer={{ height: 54 }}
                   value={whereLocationFrom.city}
@@ -436,11 +463,13 @@ export default function WhereSection({
           <View key={whereLocationTo.id}>
             <View style={styles.whereLocationContent}>
               <Image style={{ width: 15, height: 15 }} source={homeImage} />
-              <Text style={styles.locationContent}>Location {index + 2}</Text>
+              <Text style={styles.locationContent}>
+                {`Location ${index + 2}`}
+              </Text>
             </View>
             <View style={{ flexDirection: "row" }}>
               <View style={{ flex: 2, marginRight: 4 }}>
-                <Label style={styles.alertLabel}>
+                {/* <Label style={styles.alertLabel}>
                   {whereLocationTo.stop_address ? "ADDRESS" : null}
                 </Label>
                 <OutlinedTextField
@@ -457,6 +486,35 @@ export default function WhereSection({
                   style={{ height: 25 }}
                   placeholder="Address"
                   onChangeText={text => stopLocation(text, index)}
+                  value={whereLocationTo.stop_address}
+                /> */}
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={
+                    whereLocationTo.stop_address ? "#666666" : "#cccccc"
+                  }
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 20,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="ADDRESS"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => stopLocation(text, index)}
+                  inputStyle={{ height: 54 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
                   value={whereLocationTo.stop_address}
                 />
               </View>
@@ -492,7 +550,7 @@ export default function WhereSection({
                     setStateCitiesStop([]);
                     setStateStopIndex(-1);
                   }}
-                  inputStyle={{ height: 25 }}
+                  inputStyle={{ height: 54 }}
                   textColor="#444444"
                   styleContainer={{ height: 54 }}
                   value={whereLocationTo.city}
@@ -572,10 +630,10 @@ export default function WhereSection({
             marginRight: 4
           }}
         >
-          <Label style={styles.alertLabel}>
+          {/* <Label style={styles.alertLabel}>
             {stateWhere.location_from[0].access_alert_id ? "WHERE ALERT" : null}
-          </Label>
-          <OutlinedTextField
+          </Label> */}
+          {/* <OutlinedTextField
             tintColor="#666666"
             baseColor={
               stateWhere.location_from[0].access_alert_id
@@ -591,6 +649,38 @@ export default function WhereSection({
             style={{ height: 25 }}
             placeholder="Where Alert"
             onChangeText={text => onChangeAlert(text)}
+            value={stateWhere.location_from[0].access_alert_id}
+          /> */}
+          <CustomInput
+            activeLineWidth={0}
+            baseColor={
+              stateWhere.location_from[0].access_alert_id
+                ? "#666666"
+                : "#cccccc"
+            }
+            borderColor="#cccccc"
+            borderRadius={4}
+            containerStyle={{
+              marginTop: 21.5,
+              marginBottom: 10,
+              borderColor: "#ccc",
+              borderWidth: 1
+            }}
+            focusColorLabel="#666666"
+            fontSizeLabel={12}
+            fontSizeInput={14}
+            inputContainerStyle={styles.inputContainerStyle}
+            label="WHERE ALERT"
+            labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+            labelTextStyle={{
+              fontWeight: "600",
+              fontFamily: "OpenSans-bold"
+            }}
+            lineWidth={0}
+            onChangeText={text => onChangeAlert(text)}
+            inputStyle={{ height: 54 }}
+            textColor="#444444"
+            styleContainer={{ height: 54 }}
             value={stateWhere.location_from[0].access_alert_id}
           />
         </View>
@@ -645,7 +735,7 @@ export default function WhereSection({
 
       <View style={{ flexDirection: "row", marginBottom: 10 }}>
         <View style={{ flex: 1 }}>
-          <Label style={styles.alertLabel}>
+          {/* <Label style={styles.alertLabel}>
             {stateWhere.location_notes ? "NOTES" : null}
           </Label>
           <OutlinedTextField
@@ -665,6 +755,35 @@ export default function WhereSection({
             placeholder="Notes"
             onChangeText={text => locationNotes(text)}
             value={stateWhere.location_notes}
+          /> */}
+          <CustomInput
+            activeLineWidth={0}
+            baseColor={stateWhere.location_notes ? "#666666" : "#cccccc"}
+            borderColor="#cccccc"
+            borderRadius={4}
+            containerStyle={{
+              marginTop: 20,
+              borderColor: "#ccc",
+              borderWidth: 1
+            }}
+            focusColorLabel="#666666"
+            fontSizeLabel={12}
+            fontSizeInput={14}
+            inputContainerStyle={styles.inputContainerStyle}
+            label="NOTES"
+            labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+            labelTextStyle={{
+              fontWeight: "600",
+              fontFamily: "OpenSans-bold"
+            }}
+            lineWidth={0}
+            onChangeText={text => locationNotes(text)}
+            inputStyle={{ height: 100, paddingTop: 10 }}
+            textColor="#444444"
+            styleContainer={{ height: 100 }}
+            value={stateWhere.location_notes}
+            multiline
+            textAlignVertical="top"
           />
         </View>
       </View>

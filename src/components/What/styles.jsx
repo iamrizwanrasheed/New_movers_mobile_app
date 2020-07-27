@@ -28,8 +28,8 @@ const TextAddress = styled.Text`
   color: #444;
   font-weight: 800;
   font-family: "OpenSans-bold";
-  padding-left: 10;
-  padding-right: 10;
+  padding-left: 5px;
+  padding-right: 10px;
 `;
 
 export {

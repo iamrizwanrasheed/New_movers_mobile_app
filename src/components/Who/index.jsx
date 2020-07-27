@@ -22,7 +22,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
   const [email, setEmail] = useState(who?.email || "");
   const [homePhone, setHomePhone] = useState(who?.home_phone || "");
   const [workPhone, setWorkPhone] = useState(who?.work_phone || "");
-  const [moveType, setMoveType] = useState(who?.move_type || "");
+  // const [moveType, setMoveType] = useState(who?.move_type || "");
   const [notes, setNotes] = useState(move?.who_note || "");
   const [moveTypeAlert, setMoveTypeAlert] = useState(
     who?.move_type_alert || ""
@@ -37,6 +37,13 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
   useLayoutEffect(() => {
     setStateWho(who);
     setStatePermissions(permissions);
+    setName(who?.name || "");
+    setCellPhone(who?.cell_phone || "");
+    setEmail(who?.email || "");
+    setHomePhone(who?.home_phone || "");
+    setWorkPhone(who?.work_phone || "");
+    // setMoveType(who?.move_type || "");
+    setNotes(move?.who_note || "");
   }, [who, permissions]);
 
   useLayoutEffect(() => {
@@ -159,7 +166,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 /> */}
                 <CustomInput
                   activeLineWidth={0}
-                  baseColor={notes ? "#666666" : "#cccccc"}
+                  baseColor={name ? "#666666" : "#cccccc"}
                   borderColor="#cccccc"
                   borderRadius={4}
                   containerStyle={{
@@ -195,7 +202,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             {stateWho?.home_phone &&
             statePermissions.can_view_customer_contact ? (
               <View style={styles.contentInput}>
-                <Label style={styles.labelSubSource}>
+                {/* <Label style={styles.labelSubSource}>
                   {homePhone ? "PHONE NUMBER" : null}
                 </Label>
                 <OutlinedTextField
@@ -211,6 +218,33 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   placeholder="Phone Number"
                   value={homePhone}
                   onChangeText={text => onChangeHomePhone(text)}
+                /> */}
+                <CustomInput
+                  activeLineWidth={0}
+                  baseColor={homePhone ? "#666666" : "#cccccc"}
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 20,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="PHONE NUMBER"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => onChangeHomePhone(text)}
+                  inputStyle={{ height: 54, paddingRight: 10 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={homePhone}
                 />
               </View>
             ) : null}
@@ -246,7 +280,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 /> */}
                 <CustomInput
                   activeLineWidth={0}
-                  baseColor={notes ? "#666666" : "#cccccc"}
+                  baseColor={cellPhone ? "#666666" : "#cccccc"}
                   borderColor="#cccccc"
                   borderRadius={4}
                   containerStyle={{
@@ -308,7 +342,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 /> */}
                 <CustomInput
                   activeLineWidth={0}
-                  baseColor={notes ? "#666666" : "#cccccc"}
+                  baseColor={workPhone ? "#666666" : "#cccccc"}
                   borderColor="#cccccc"
                   borderRadius={4}
                   containerStyle={{
@@ -365,12 +399,12 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 */}
                 <CustomInput
                   activeLineWidth={0}
-                  baseColor={notes ? "#666666" : "#cccccc"}
+                  baseColor={email ? "#666666" : "#cccccc"}
                   borderColor="#cccccc"
                   borderRadius={4}
                   containerStyle={{
                     marginTop: 20,
-                    // marginBottom: 10,
+                    marginBottom: 10,
                     borderColor: "#ccc",
                     borderWidth: 1
                   }}
@@ -399,13 +433,45 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             ) : null}
           </View>
 
-          <View style={{ flexDirection: "row" }}>
+          {/* <View style={{ flexDirection: "row" }}>
             {stateWho?.move_type ? (
-              <View style={styles.contentInput}>
-                <Label style={styles.labelSubSource}>
+              <View style={styles.contentInput}> */}
+          {/* <Label style={styles.labelSubSource}>
                   {moveType ? "MOVE TYPE" : null}
-                </Label>
-                <OutlinedTextField
+                </Label> */}
+          {/* <CustomInput
+                  activeLineWidth={0}
+                  baseColor={moveType ? "#666666" : "#cccccc"}
+                  borderColor="#cccccc"
+                  borderRadius={4}
+                  containerStyle={{
+                    marginTop: 20,
+                    marginBottom: 10,
+                    borderColor: "#ccc",
+                    borderWidth: 1
+                  }}
+                  focusColorLabel="#666666"
+                  fontSizeLabel={12}
+                  fontSizeInput={14}
+                  inputContainerStyle={styles.inputContainerStyle}
+                  label="MOVE TYPE"
+                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                  labelTextStyle={{
+                    fontWeight: "600",
+                    fontFamily: "OpenSans-bold"
+                  }}
+                  lineWidth={0}
+                  onChangeText={text => onChangeMoveType(text)}
+                  // onBlur={() => {
+                  //   setStateCitiesStop([]);
+                  //   setStateStopIndex(-1);
+                  // }}
+                  inputStyle={{ height: 54 }}
+                  textColor="#444444"
+                  styleContainer={{ height: 54 }}
+                  value={moveType}
+                /> */}
+          {/* <OutlinedTextField
                   tintColor="#666666"
                   baseColor={moveType ? "#666666" : "#cccccc"}
                   fontSize={14}
@@ -425,10 +491,10 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   placeholder="Move Type"
                   value={moveType}
                   onChangeText={text => onChangeMoveType(text)}
-                />
-              </View>
+                /> */}
+          {/* </View>
             ) : null}
-          </View>
+          </View> */}
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1, marginRight: 5 }}>
@@ -697,10 +763,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 }}
                 lineWidth={0}
                 onChangeText={text => onChangeNotes(text)}
-                // onBlur={() => {
-                //   setStateCitiesStop([]);
-                //   setStateStopIndex(-1);
-                // }}
                 inputStyle={{ height: 100, paddingTop: 10 }}
                 textColor="#444444"
                 styleContainer={{ height: 100 }}

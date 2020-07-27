@@ -6,9 +6,11 @@ import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { Form, Item, Label, Text } from "native-base";
 import { KeyboardAvoidingView, View } from "react-native";
-import { OutlinedTextField } from "react-native-material-textfield";
+// import { OutlinedTextField } from "react-native-material-textfield";
 
 import { getFormattedDateWhenTime } from "../../utils/helperFunction";
+
+import CustomInput from "../CustomInput";
 
 import styles from "./stylesNatives";
 import { ContainerWhenSection } from "./styles";
@@ -319,7 +321,7 @@ export default function WhenSection({ editShowSave, when }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1, marginRight: 5 }}>
-              <Label numberOfLines={1} style={styles.labelsWhen}>
+              {/* <Label numberOfLines={1} style={styles.labelsWhen}>
                 {moveTypeAlert ? "WHEN ALERT" : null}
               </Label>
               <OutlinedTextField
@@ -341,6 +343,33 @@ export default function WhenSection({ editShowSave, when }) {
                 style={{ height: 25 }}
                 placeholder="When Alert"
                 onChangeText={text => onChangeAlert(text)}
+                value={moveTypeAlert}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={styles.inputContainerStyle}
+                label="TRUCK"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeAlert(text)}
+                inputStyle={{ height: 54, paddingRight: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 54 }}
                 value={moveTypeAlert}
               />
             </View>
@@ -399,7 +428,7 @@ export default function WhenSection({ editShowSave, when }) {
 
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
-              <Label numberOfLines={1} style={styles.labelsWhen}>
+              {/* <Label numberOfLines={1} style={styles.labelsWhen}>
                 {notes ? "WHEN NOTES" : null}
               </Label>
               <OutlinedTextField
@@ -416,6 +445,35 @@ export default function WhenSection({ editShowSave, when }) {
                 placeholder="When Notes"
                 onChangeText={text => onChangeNotes(text)}
                 value={notes}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={notes ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={styles.inputContainerStyle}
+                label="WHEN NOTES"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeNotes(text)}
+                inputStyle={{ height: 100, paddingTop: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 100 }}
+                value={notes}
+                multiline
+                textAlignVertical="top"
               />
             </View>
           </View>

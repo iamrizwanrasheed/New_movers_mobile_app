@@ -7,7 +7,9 @@ import { Dropdown } from "react-native-material-dropdown";
 
 import { Form, Label } from "native-base";
 import { Image, KeyboardAvoidingView, Text, View } from "react-native";
-import { OutlinedTextField } from "react-native-material-textfield";
+// import { OutlinedTextField } from "react-native-material-textfield";
+
+import CustomInput from "../CustomInput";
 
 import ContainerHowSection from "./styles";
 import CrewList from "./crewLIst";
@@ -307,7 +309,7 @@ export default function HowSection({
                 alignItems: "center"
               }}
             >
-              <Label
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   marginBottom: 3,
@@ -340,6 +342,33 @@ export default function HowSection({
                 style={{ height: 25 }}
                 placeholder="Truck"
                 onChangeText={text => onChangeTruck(text)}
+                value={truck}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={truck ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={styles.inputContainerStyle}
+                label="TRUCK"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeTruck(text)}
+                inputStyle={{ height: 54, paddingRight: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 54 }}
                 value={truck}
               />
             </View>
@@ -447,7 +476,7 @@ export default function HowSection({
                 alignItems: "center"
               }}
             >
-              <Label
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   marginBottom: 3,
@@ -480,6 +509,33 @@ export default function HowSection({
                 style={{ height: 25 }}
                 placeholder="How Alert"
                 onChangeText={text => onChangeAlert(text)}
+                value={moveType}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={moveType ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={styles.inputContainerStyle}
+                label="HOW ALERT"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeAlert(text)}
+                inputStyle={{ height: 54, paddingRight: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 54 }}
                 value={moveType}
               />
             </View>
@@ -548,7 +604,7 @@ export default function HowSection({
           </View>
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 2, marginRight: 5 }}>
-              <Label
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   marginBottom: 3,
@@ -583,6 +639,35 @@ export default function HowSection({
                 placeholder="Notes"
                 onChangeText={text => onChangeNotes(text)}
                 value={notes}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={notes ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={styles.inputContainerStyle}
+                label="NOTES"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeNotes(text)}
+                inputStyle={{ height: 100, paddingTop: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 100 }}
+                value={notes}
+                multiline
+                textAlignVertical="top"
               />
             </View>
           </View>

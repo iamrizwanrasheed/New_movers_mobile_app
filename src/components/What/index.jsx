@@ -4,8 +4,8 @@ import React, { useEffect, useState } from "react";
 import { KeyboardAvoidingView, View } from "react-native";
 
 import { Form, Label, Button } from "native-base";
-import { OutlinedTextField } from "react-native-material-textfield";
 import { Dropdown } from "react-native-material-dropdown";
+import { FontAwesome5 } from "@expo/vector-icons";
 
 import AddRoomDetails from "./AddRoom";
 import CustomInput from "../CustomInput";
@@ -25,6 +25,7 @@ import {
 export default function WhatSection({
   // money,
   what,
+  who,
   whatRoomslist,
   allRoomsList,
   updateRoom,
@@ -47,7 +48,7 @@ export default function WhatSection({
   const [showCamera, setShowCamera] = useState(false);
   const [moveTypeAlert, setMoveTypeAlert] = useState(what.cargo_alert_id);
   const [moveTypeInfo, setMoveTypeInfo] = useState(what.cargo_alert_importance);
-  const [moveType, setMoveType] = useState(what.cargo_type);
+  const [moveType, setMoveType] = useState(who.move_type); // what.cargo_type
   const [moveSize, setMoveSize] = useState(what.descriptor);
   const [moveVolume, setMoveVolume] = useState(what.cargo_cubic);
   const [moveWeight, setMoveWeight] = useState(what.cargo_weight);
@@ -81,8 +82,19 @@ export default function WhatSection({
     setMoveVolume(cargo_cubic);
     setMoveWeight(cargo_weight);
     setWhatNotes(cargo_note);
+
+    setMoveTypeAlert(what.cargo_alert_id);
+    setMoveTypeInfo(what.cargo_alert_importance);
+    setMoveType(who.move_type); // what.cargo_type
+    setMoveSize(what.descriptor);
+    setMoveVolume(what.cargo_cubic);
+    setMoveWeight(what.cargo_weight);
+    //  setSpecialCargo("");
+    setWhatNotes(what.cargo_note);
+
+    console.log("entre");
     // setrooms();
-  }, [what, whatRoomslist]);
+  }, [what, who, whatRoomslist]);
 
   const items = [
     { id: "piano", value: "piano" },
@@ -278,63 +290,63 @@ export default function WhatSection({
                 textColor="#444444"
                 data={[
                   {
-                    value: "1",
+                    value: "Local Residential", // 1
                     label: "Local Residential"
                   },
                   {
-                    value: "2",
+                    value: "Long Distance", // 2
                     label: "Long Distance"
                   },
                   {
-                    value: "3",
+                    value: "Corporate", // 3
                     label: "Corporate"
                   },
                   {
-                    value: "4",
+                    value: "Onsite Estimate", // 4
                     label: "Onsite Estimate"
                   },
                   {
-                    value: "5",
+                    value: "Delivery", // 5
                     label: "Delivery"
                   },
                   {
-                    value: "6",
+                    value: "Office", // 6
                     label: "Office"
                   },
                   {
-                    value: "7",
+                    value: "Commercial", // 7
                     label: "Commercial"
                   },
                   {
-                    value: "161",
+                    value: "Student Moves", // 161
                     label: "Student Moves"
                   },
                   {
-                    value: "162",
+                    value: "Industrial", // 162
                     label: "Industrial"
                   },
                   {
-                    value: "163",
+                    value: "Institutional", // 163
                     label: "Institutional"
                   },
                   {
-                    value: "164",
+                    value: "Film Industry", // 164
                     label: "Film Industry"
                   },
                   {
-                    value: "165",
+                    value: "Stagers", // 165
                     label: "Stagers"
                   },
                   {
-                    value: "166",
+                    value: "Senior Moves", // 166
                     label: "Senior Moves"
                   },
                   {
-                    value: "167",
+                    value: "Social Service", // 167
                     label: "Social Service"
                   },
                   {
-                    value: "168",
+                    value: "Internal Moves", // 168
                     label: "Internal Moves"
                   }
                 ]}
@@ -456,7 +468,7 @@ export default function WhatSection({
                 }}
                 lineWidth={0}
                 onChangeText={text => onChangeMoveWeight(text)}
-                inputStyle={{ height: 25 }}
+                inputStyle={{ height: 54 }}
                 textColor="#444444"
                 styleContainer={{ height: 54 }}
                 value={`${moveWeight}`}
@@ -471,10 +483,45 @@ export default function WhatSection({
                 alignItems: "center"
               }}
             >
-              <Label numberOfLines={1} style={styles.lablenew}>
+              {/* <Label numberOfLines={1} style={styles.lablenew}>
                 {moveVolume || moveWeight ? "VOLUME" : null}
-              </Label>
-              <OutlinedTextField
+              </Label> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={moveVolume ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  marginBottom: 10,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={{
+                  width: "100%",
+                  height: 56.2,
+                  backgroundColor: "white",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                  borderColor: "#cccccc"
+                }}
+                label="VOLUME"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangemoveVolume(text)}
+                inputStyle={{ height: 54 }}
+                textColor="#444444"
+                styleContainer={{ height: 54 }}
+                value={`${moveVolume}`}
+              />
+              {/* <OutlinedTextField
                 tintColor="#666666"
                 baseColor={moveVolume ? "#666666" : "#cccccc"}
                 fontSize={14}
@@ -494,7 +541,7 @@ export default function WhatSection({
                 placeholder="Volume"
                 onChangeText={text => onChangemoveVolume(text)}
                 value={moveVolume}
-              />
+              /> */}
             </View>
           </View>
           {/* <View style={{flexDirection:'row',zIndex:9999}}>
@@ -571,7 +618,7 @@ export default function WhatSection({
                 alignItems: "center"
               }}
             >
-              <Label numberOfLines={1} style={styles.lablenew}>
+              {/* <Label numberOfLines={1} style={styles.lablenew}>
                 {moveTypeAlert ? "WHAT ALERT" : null}
               </Label>
               <OutlinedTextField
@@ -594,6 +641,41 @@ export default function WhatSection({
                 placeholder="What Alert"
                 onChangeText={text => onChangeWhatAlert(text)}
                 value={moveTypeAlert}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={moveVolume ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  marginBottom: 10,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={{
+                  width: "100%",
+                  height: 56.2,
+                  backgroundColor: "white",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                  borderColor: "#cccccc"
+                }}
+                label="WHAT ALERT"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeWhatAlert(text)}
+                inputStyle={{ height: 54 }}
+                textColor="#444444"
+                styleContainer={{ height: 54 }}
+                value={`${moveTypeAlert}`}
               />
             </View>
 
@@ -651,7 +733,7 @@ export default function WhatSection({
 
           <View style={{ flexDirection: "row", marginBottom: 5 }}>
             <View style={{ flex: 1 }}>
-              <Label numberOfLines={1} style={styles.lablenew}>
+              {/* <Label numberOfLines={1} style={styles.lablenew}>
                 {whatNotes ? "NOTES" : null}
               </Label>
               <OutlinedTextField
@@ -675,6 +757,35 @@ export default function WhatSection({
                 placeholder="Notes"
                 onChangeText={text => onChangewhatNotes(text)}
                 value={whatNotes}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={whatNotes ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                inputContainerStyle={styles.inputContainerStyle}
+                label="NOTES"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangewhatNotes(text)}
+                inputStyle={{ height: 100, paddingTop: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 100 }}
+                value={whatNotes}
+                multiline
+                textAlignVertical="top"
               />
             </View>
           </View>
@@ -697,7 +808,8 @@ export default function WhatSection({
             }}
             style={[styles.modalBtn, styles.modalBtnSecondary]}
           >
-            <TextAddress> + Rooms </TextAddress>
+            <FontAwesome5 name="plus" size={14} color="#444" />
+            <TextAddress>Rooms</TextAddress>
           </Button>
         </View>
 
@@ -708,6 +820,7 @@ export default function WhatSection({
             }}
             style={[styles.modalBtn, styles.modalBtnSecondary]}
           >
+            <FontAwesome5 name="image" size={14} color="#444" />
             <TextAddress>Photos</TextAddress>
           </Button>
         </View>

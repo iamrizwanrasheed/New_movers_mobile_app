@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   },
   modalBtn: {
     height: 45,
-    width: "49%",
+    width: "60%",
     maxWidth: 120,
     justifyContent: "center",
     borderRadius: 200,

@@ -811,6 +811,7 @@ function MoveDetailScreen(props) {
                   <WhatSection
                     money={stateData.money}
                     what={stateData.what}
+                    who={stateData.who}
                     whatRoomslist={whatRooms}
                     allRoomsList={whatRoomsList}
                     updateRoom={updateRooms}
