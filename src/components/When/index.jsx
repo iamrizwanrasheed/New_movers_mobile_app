@@ -276,7 +276,7 @@ export default function WhenSection({ editShowSave, when }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="Time Of Day"
+                placeholder="TIME OF DAY"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -358,7 +358,6 @@ export default function WhenSection({ editShowSave, when }) {
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
                 fontSizeInput={14}
-                inputContainerStyle={styles.inputContainerStyle}
                 label="TRUCK"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{
@@ -383,7 +382,7 @@ export default function WhenSection({ editShowSave, when }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="Alert Status"
+                placeholder="ALERT STATUS"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -459,7 +458,6 @@ export default function WhenSection({ editShowSave, when }) {
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
                 fontSizeInput={14}
-                inputContainerStyle={styles.inputContainerStyle}
                 label="WHEN NOTES"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{

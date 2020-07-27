@@ -92,7 +92,6 @@ export default function WhatSection({
     //  setSpecialCargo("");
     setWhatNotes(what.cargo_note);
 
-    console.log("entre");
     // setrooms();
   }, [what, who, whatRoomslist]);
 

@@ -2,8 +2,11 @@ import React, { useState } from "react";
 import { Dropdown } from "react-native-material-dropdown";
 import { KeyboardAvoidingView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { OutlinedTextField } from "react-native-material-textfield";
+// import { OutlinedTextField } from "react-native-material-textfield";
 import { Form, Label } from "native-base";
+
+import CustomInput from "../CustomInput";
+
 import ContainerReviewSection from "./styles";
 
 export default function ReviewComponent({ Review, editShowSave }) {
@@ -56,7 +59,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
         <Form>
           <View style={{ flexDirection: "row" }}>
             <View style={{ flex: 1 }}>
-              <Label
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   marginBottom: 3,
@@ -91,6 +94,34 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 placeholder="Notes"
                 value={notes}
                 onChangeText={text => onChangenotes(text)}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={notes ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                label="NOTES"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangenotes(text)}
+                inputStyle={{ height: 100, paddingTop: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 100 }}
+                value={notes}
+                multiline
+                textAlignVertical="top"
               />
             </View>
           </View>
@@ -144,7 +175,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="Status"
+                placeholder="STATUS"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -214,7 +245,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="Rating"
+                placeholder="RATING"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -312,7 +343,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 marginRight: 4
               }}
             >
-              <Label
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   marginBottom: 3,
@@ -346,6 +377,32 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 placeholder="Review"
                 value={review}
                 onChangeText={text => onChangeReview(text)}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={review ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                label="REVIEW"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeReview(text)}
+                inputStyle={{ height: 54, paddingRight: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 54 }}
+                value={review}
               />
             </View>
 
@@ -355,7 +412,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 marginLeft: 4
               }}
             >
-              <Label
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   marginBottom: 3,
@@ -389,6 +446,32 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 placeholder="Review Link"
                 value={reviewLink}
                 onChangeText={text => onChangeReviewLink(text)}
+              /> */}
+              <CustomInput
+                activeLineWidth={0}
+                baseColor={reviewLink ? "#666666" : "#cccccc"}
+                borderColor="#cccccc"
+                borderRadius={4}
+                containerStyle={{
+                  marginTop: 20,
+                  borderColor: "#ccc",
+                  borderWidth: 1
+                }}
+                focusColorLabel="#666666"
+                fontSizeLabel={12}
+                fontSizeInput={14}
+                label="REVIEW LINK"
+                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                labelTextStyle={{
+                  fontWeight: "600",
+                  fontFamily: "OpenSans-bold"
+                }}
+                lineWidth={0}
+                onChangeText={text => onChangeReviewLink(text)}
+                inputStyle={{ height: 54, paddingRight: 10 }}
+                textColor="#444444"
+                styleContainer={{ height: 54 }}
+                value={reviewLink}
               />
             </View>
           </View>

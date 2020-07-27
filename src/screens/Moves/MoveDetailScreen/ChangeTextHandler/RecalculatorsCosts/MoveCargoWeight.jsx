@@ -10,7 +10,6 @@ function MoveCargoWeight(value, data, updateMoveCargoWeight) {
   const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
   // console.log("data.money.move_cost.cost_type", data.money.move_cost.cost_type);
-  console.log(data.what.cargo_weight);
 
   const allCost = recalculateAllCosts(
     data.money.move_cost.cost_type,

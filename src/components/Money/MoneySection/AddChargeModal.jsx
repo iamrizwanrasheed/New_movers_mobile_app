@@ -29,6 +29,7 @@ function AddChargeModal({
   updateCostsSelected,
   money,
   move,
+  what,
   where,
   when,
   provinceTaxes
@@ -55,6 +56,7 @@ function AddChargeModal({
       //
       money,
       move,
+      what,
       where,
       when,
       provinceTaxes

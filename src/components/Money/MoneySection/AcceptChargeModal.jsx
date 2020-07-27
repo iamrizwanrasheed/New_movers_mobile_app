@@ -22,6 +22,7 @@ export default function AcceptChargeModal(
   //
   money,
   move,
+  what,
   where,
   when,
   provinceTaxes
@@ -187,6 +188,7 @@ export default function AcceptChargeModal(
     when.details.estimation_time,
     money.move_cost.minimum_time,
     money.move_cost.hourly_rate,
+    what.cargo_weight,
 
     discount1Selected,
     discount1Amount,

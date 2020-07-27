@@ -544,6 +544,7 @@ function MoneySection(props) {
           updateCostsSelected={updateCostsSelected}
           money={money}
           move={move}
+          what={what}
           where={where}
           when={when}
           provinceTaxes={provinceTaxes}

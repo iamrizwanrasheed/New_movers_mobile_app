@@ -12,6 +12,9 @@ import {
 import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { OutlinedTextField } from "react-native-material-textfield";
+
+import CustomInput from "../../CustomInput";
+
 import styles from "./stylesNative";
 
 // Loader component
@@ -393,7 +396,7 @@ export default function LoadingDeatils({
                     />
                   </View>
                   <View style={{ flex: 1, marginLeft: 5 }}>
-                    <OutlinedTextField
+                    {/* <OutlinedTextField
                       containerStyle={{ marginTop: 20 }}
                       labelTextStyle={{
                         fontWeight: "600",
@@ -421,6 +424,34 @@ export default function LoadingDeatils({
                       label="ACCESS CODE"
                       onChangeText={text => onChangeAccessCode(text)}
                       value={loadingDetails.access_code}
+                    /> */}
+                    <CustomInput
+                      activeLineWidth={0}
+                      baseColor={
+                        loadingDetails.access_code ? "#666666" : "#cccccc"
+                      }
+                      borderColor="#cccccc"
+                      borderRadius={4}
+                      containerStyle={{
+                        marginTop: 20,
+                        borderColor: "#ccc",
+                        borderWidth: 1
+                      }}
+                      focusColorLabel="#666666"
+                      fontSizeLabel={12}
+                      fontSizeInput={14}
+                      label="ACCESS CODE"
+                      labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                      labelTextStyle={{
+                        fontWeight: "600",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      lineWidth={0}
+                      onChangeText={text => onChangeAccessCode(text)}
+                      inputStyle={{ height: 54, paddingRight: 10 }}
+                      textColor="#444444"
+                      styleContainer={{ height: 54 }}
+                      value={loadingDetails.access_code}
                     />
                   </View>
                 </View>
@@ -437,7 +468,7 @@ export default function LoadingDeatils({
                 </View>
                 <View style={{ flexDirection: "row" }}>
                   <View style={{ flex: 1, marginRight: 5 }}>
-                    <OutlinedTextField
+                    {/* <OutlinedTextField
                       containerStyle={{ marginTop: 20 }}
                       labelTextStyle={{
                         fontWeight: "600",
@@ -465,10 +496,38 @@ export default function LoadingDeatils({
                       label="STAIRS"
                       onChangeText={text => onChangeStairsInside(text)}
                       value={loadingDetails.stairs_inside}
+                    /> */}
+                    <CustomInput
+                      activeLineWidth={0}
+                      baseColor={
+                        loadingDetails.stairs_inside ? "#666666" : "#cccccc"
+                      }
+                      borderColor="#cccccc"
+                      borderRadius={4}
+                      containerStyle={{
+                        marginTop: 20,
+                        borderColor: "#ccc",
+                        borderWidth: 1
+                      }}
+                      focusColorLabel="#666666"
+                      fontSizeLabel={12}
+                      fontSizeInput={14}
+                      label="STAIRS"
+                      labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                      labelTextStyle={{
+                        fontWeight: "600",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      lineWidth={0}
+                      onChangeText={text => onChangeStairsInside(text)}
+                      inputStyle={{ height: 54, paddingRight: 10 }}
+                      textColor="#444444"
+                      styleContainer={{ height: 54 }}
+                      value={loadingDetails.stairs_inside}
                     />
                   </View>
                   <View style={{ flex: 1, marginLeft: 5 }}>
-                    <OutlinedTextField
+                    {/* <OutlinedTextField
                       containerStyle={{ marginTop: 20 }}
                       labelTextStyle={{
                         fontWeight: "600",
@@ -495,6 +554,34 @@ export default function LoadingDeatils({
                       style={{ height: 25 }}
                       label="PACES"
                       onChangeText={text => onChangeStairsOutside(text)}
+                      value={loadingDetails.stairs_outside}
+                    /> */}
+                    <CustomInput
+                      activeLineWidth={0}
+                      baseColor={
+                        loadingDetails.stairs_outside ? "#666666" : "#cccccc"
+                      }
+                      borderColor="#cccccc"
+                      borderRadius={4}
+                      containerStyle={{
+                        marginTop: 20,
+                        borderColor: "#ccc",
+                        borderWidth: 1
+                      }}
+                      focusColorLabel="#666666"
+                      fontSizeLabel={12}
+                      fontSizeInput={14}
+                      label="PACES"
+                      labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                      labelTextStyle={{
+                        fontWeight: "600",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      lineWidth={0}
+                      onChangeText={text => onChangeStairsOutside(text)}
+                      inputStyle={{ height: 54, paddingRight: 10 }}
+                      textColor="#444444"
+                      styleContainer={{ height: 54 }}
                       value={loadingDetails.stairs_outside}
                     />
                   </View>
@@ -525,7 +612,7 @@ export default function LoadingDeatils({
                 </View>
                 <View style={{ flexDirection: "row" }}>
                   <View style={{ flex: 1, marginRight: 5 }}>
-                    <OutlinedTextField
+                    {/* <OutlinedTextField
                       containerStyle={{ marginTop: 20 }}
                       labelTextStyle={{
                         fontWeight: "600",
@@ -553,10 +640,38 @@ export default function LoadingDeatils({
                       label="STAIRS"
                       onChangeText={text => onChangePacesInside(text)}
                       value={loadingDetails.paces_inside}
+                    /> */}
+                    <CustomInput
+                      activeLineWidth={0}
+                      baseColor={
+                        loadingDetails.paces_inside ? "#666666" : "#cccccc"
+                      }
+                      borderColor="#cccccc"
+                      borderRadius={4}
+                      containerStyle={{
+                        marginTop: 20,
+                        borderColor: "#ccc",
+                        borderWidth: 1
+                      }}
+                      focusColorLabel="#666666"
+                      fontSizeLabel={12}
+                      fontSizeInput={14}
+                      label="STAIRS"
+                      labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                      labelTextStyle={{
+                        fontWeight: "600",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      lineWidth={0}
+                      onChangeText={text => onChangePacesInside(text)}
+                      inputStyle={{ height: 54, paddingRight: 10 }}
+                      textColor="#444444"
+                      styleContainer={{ height: 54 }}
+                      value={loadingDetails.paces_inside}
                     />
                   </View>
                   <View style={{ flex: 1, marginLeft: 5 }}>
-                    <OutlinedTextField
+                    {/* <OutlinedTextField
                       containerStyle={{ marginTop: 20 }}
                       labelTextStyle={{
                         fontWeight: "600",
@@ -583,6 +698,35 @@ export default function LoadingDeatils({
                       style={{ height: 25 }}
                       label="PACES"
                       onChangeText={text => onChangePacesOutside(text)}
+                      value={loadingDetails.paces_outside}
+                    /> */}
+                    <CustomInput
+                      activeLineWidth={0}
+                      baseColor={
+                        loadingDetails.paces_outside ? "#666666" : "#cccccc"
+                      }
+                      borderColor="#cccccc"
+                      borderRadius={4}
+                      containerStyle={{
+                        marginTop: 20,
+                        marginBottom: 10,
+                        borderColor: "#ccc",
+                        borderWidth: 1
+                      }}
+                      focusColorLabel="#666666"
+                      fontSizeLabel={12}
+                      fontSizeInput={14}
+                      label="PACES"
+                      labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
+                      labelTextStyle={{
+                        fontWeight: "600",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      lineWidth={0}
+                      onChangeText={text => onChangePacesOutside(text)}
+                      inputStyle={{ height: 54, paddingRight: 10 }}
+                      textColor="#444444"
+                      styleContainer={{ height: 54 }}
                       value={loadingDetails.paces_outside}
                     />
                   </View>

@@ -695,7 +695,7 @@ export default function WhereSection({
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
-            placeholder="Alert Status"
+            placeholder="ALERT STATUS"
             placeholderStyle={{
               color: "#cccccc",
               fontFamily: "OpenSans-bold",
