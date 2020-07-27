@@ -60,7 +60,7 @@ const LeadFilter = () => {
           ESTIMATOR
         </Label>
         <Dropdown
-          value={estimator}
+          value={estimator || ""}
           fontSize={14}
           activeLineWidth={0}
           lineWidth={0}

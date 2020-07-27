@@ -56,7 +56,7 @@ const BookedFilter = () => {
           </Label>
 
           <Dropdown
-            value={crewMember}
+            value={crewMember || ""}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
@@ -167,7 +167,7 @@ const BookedFilter = () => {
             UNCONFIRMED BY
           </Label>
           <Dropdown
-            value={unconfirmeBy}
+            value={unconfirmeBy || ""}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
@@ -210,7 +210,7 @@ const BookedFilter = () => {
             TRUCK
           </Label>
           <Dropdown
-            value={truckBooked}
+            value={truckBooked || ""}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}

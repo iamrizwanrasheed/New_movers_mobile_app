@@ -171,7 +171,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
               </Label>
 
               <Dropdown
-                value={status}
+                value={status || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -241,7 +241,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
               </Label>
 
               <Dropdown
-                value={rating}
+                value={rating || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}

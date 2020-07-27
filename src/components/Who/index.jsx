@@ -503,7 +503,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               </Label>
 
               <Dropdown
-                value={source}
+                value={source || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -575,7 +575,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               </Label>
 
               <Dropdown
-                value={subSource}
+                value={subSource || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -674,7 +674,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               )}
 
               <Dropdown
-                value={moveTypeAlertImportance}
+                value={moveTypeAlertImportance || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}

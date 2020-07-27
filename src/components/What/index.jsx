@@ -276,7 +276,7 @@ export default function WhatSection({
                 {moveType ? "MOVE TYPE" : null}
               </Label>
               <Dropdown
-                value={moveType}
+                value={moveType || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -375,7 +375,7 @@ export default function WhatSection({
                 {moveSize ? "MOVE SIZE" : null}
               </Label>
               <Dropdown
-                value={moveSize}
+                value={moveSize || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -683,7 +683,7 @@ export default function WhatSection({
                 {moveTypeInfo ? "ALERT STATUS" : null}
               </Label>
               <Dropdown
-                value={moveTypeInfo}
+                value={moveTypeInfo || ""}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}

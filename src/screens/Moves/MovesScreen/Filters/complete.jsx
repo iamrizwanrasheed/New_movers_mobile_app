@@ -46,7 +46,7 @@ const CompleteFilter = () => {
             REVIEW STATUS
           </Label>
           <Dropdown
-            value={review}
+            value={review || ""}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
