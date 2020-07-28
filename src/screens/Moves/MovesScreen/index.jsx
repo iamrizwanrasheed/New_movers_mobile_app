@@ -55,7 +55,7 @@ function MovesScreen({
   useEffect(() => {
     const unsubscribe = navigation.addListener("focus", () => {
       if (headerType === "") {
-        return fetchMyMoves(navigate);
+        fetchMyMoves(navigate);
       }
     });
 
