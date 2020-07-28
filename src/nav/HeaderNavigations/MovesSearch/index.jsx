@@ -41,7 +41,7 @@ function MovesSearchHeader({ navigation }) {
     salesFlag,
     supportflag,
     truck,
-    unconfirmeBy,
+    unconfirmedBy,
     unpaid
   } = useSelector(state => state.headerReducer);
 
@@ -74,7 +74,7 @@ function MovesSearchHeader({ navigation }) {
           booked,
           booker,
           crewMember,
-          unconfirmeBy,
+          unconfirmedBy,
           truck,
           cancelledMoves,
           operationsFlag

@@ -32,7 +32,7 @@ const initialState = {
   crewMember: "",
   loadingBooked: false,
   isBooked: false,
-  unconfirmeBy: "",
+  unconfirmedBy: "",
   truck: "",
   cancelledMoves: false,
   operationsFlag: false,
@@ -111,7 +111,7 @@ export default function headerReducer(state = initialState, action) {
           booked: "",
           isBooked: false,
           crewMember: "",
-          unconfirmeBy: "",
+          unconfirmedBy: "",
           truck: "",
           cancelledMoves: false,
           operationsFlag: false
