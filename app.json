@@ -7,7 +7,7 @@
     "name": "bookamove",
     "icon": "./src/images/icon.png",
     "android": {
-      "versionCode": 15,
+      "versionCode": 16,
       "icon": "./src/images/icon_android.png",
       "adaptiveIcon": {
         "foregroundImage": "./src/images/icon_adaptive.png",
@@ -21,7 +21,7 @@
     },
     "ios": {
       "bundleIdentifier": "com.bookamove",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "icon": "./src/images/icon_ios.png"
     },
     "version": "1.7.0",
