@@ -46,23 +46,27 @@ function MovesScreen({
   useEffect(() => {
     loadFont();
     // Fetch moves from action, dispatching Actions
-    fetchMyMoves(navigate);
+    if (headerType === "") {
+      fetchMyMoves(navigate);
+    }
     dispatch(scheduleAvailableAction());
   }, []);
 
   useEffect(() => {
-    const unsubscribe = navigation.addListener("focus", () =>
-      fetchMyMoves(navigate)
-    );
-    // if (isFocused) {
-    //   fetchMyMoves(navigate);
-    // }
+    const unsubscribe = navigation.addListener("focus", () => {
+      if (headerType === "") {
+        return fetchMyMoves(navigate);
+      }
+    });
+
     return unsubscribe;
   }, [navigation]);
 
   useEffect(() => {
     if (isFocused) {
-      fetchMyMoves(navigate);
+      if (headerType === "") {
+        fetchMyMoves(navigate);
+      }
     }
   }, [isFocused]);
 
@@ -84,8 +88,10 @@ function MovesScreen({
     );
   }
 
-  function handleLoadMore() {
-    fetchMyMovesForScroll(navigate, moves.pageNumber + 1, [...moves.data]);
+  function handleLoadMore(headerTypeLocale) {
+    if (headerTypeLocale === "") {
+      fetchMyMovesForScroll(navigate, moves.pageNumber + 1, [...moves.data]);
+    }
   }
 
   function returnHeader(headerTypeLocal) {
@@ -143,7 +149,7 @@ function MovesScreen({
                 />
               </View>
             )}
-            onEndReached={handleLoadMore}
+            onEndReached={() => handleLoadMore(headerType)}
             onEndReachedThreshold={0.5}
             initialNumToRender={20}
           />
@@ -163,7 +169,7 @@ function MovesScreen({
                 />
               </View>
             )}
-            onEndReached={handleLoadMore}
+            onEndReached={() => handleLoadMore(headerType)}
             onEndReachedThreshold={0.5}
             initialNumToRender={20}
           />
