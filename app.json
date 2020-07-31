@@ -21,10 +21,10 @@
     },
     "ios": {
       "bundleIdentifier": "com.bookamove",
-      "buildNumber": "2",
+      "buildNumber": "1",
       "icon": "./src/images/icon_ios.png"
     },
-    "version": "1.7.0",
+    "version": "1.7.1",
     "description": "",
     "platforms": [
       "android",
