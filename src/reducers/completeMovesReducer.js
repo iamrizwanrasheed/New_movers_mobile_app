@@ -4,12 +4,18 @@ const initialState = {
   data: [],
   isFetching: false,
   error: false,
-  pageNumber: 1
+  pageNumber: 1,
+  notCall: false
 };
 
 export default function completeMovesReducer(state = initialState, action) {
   if (action.item === COMPLETE_MOVES) {
     switch (action.type) {
+      case "NOT_CALL":
+        return {
+          ...state,
+          notCall: true
+        };
       case "FETCHING_DATA":
         return {
           ...state,

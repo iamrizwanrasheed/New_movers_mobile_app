@@ -48,3 +48,8 @@ export const getDataFailure = item => ({
   type: FETCHING_DATA_FAILURE,
   item
 });
+
+export const notCallAction = (item, type) => ({
+  type,
+  item
+});

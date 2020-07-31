@@ -89,7 +89,7 @@ function MovesScreen({
   }
 
   function handleLoadMore(headerTypeLocale) {
-    if (headerTypeLocale === "") {
+    if (headerTypeLocale === "" && !moves.notCall) {
       fetchMyMovesForScroll(navigate, moves.pageNumber + 1, [...moves.data]);
     }
   }
@@ -152,6 +152,9 @@ function MovesScreen({
             onEndReached={() => handleLoadMore(headerType)}
             onEndReachedThreshold={0.5}
             initialNumToRender={20}
+            keyExtractor={(item, index) => {
+              return `${item.id}-${index}-${route?.name}`;
+            }}
           />
         ) : (
           <FlatList
@@ -172,6 +175,9 @@ function MovesScreen({
             onEndReached={() => handleLoadMore(headerType)}
             onEndReachedThreshold={0.5}
             initialNumToRender={20}
+            keyExtractor={(item, index) => {
+              return `${item.id}-${index}-${route?.name}`;
+            }}
           />
         )}
       </Content>
