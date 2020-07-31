@@ -134,7 +134,7 @@ const searchLead = ({
 const searchBooked = ({
   booked,
   crewMember,
-  unconfirmeBy,
+  unconfirmedBy,
   truck,
   cancelledMoves,
   operationsFlag
@@ -155,7 +155,7 @@ const searchBooked = ({
       company,
       booked,
       crewMember,
-      unconfirmeBy,
+      unconfirmedBy,
       truck,
       cancelledMoves,
       operationsFlag

@@ -1,7 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { completeMovesAction } from "../../actions/Moves/movesAction";
+// import { headerMovesAction } from "../../actions/Moves/movesAction";
 import MovesScreen from "../../screens/Moves/MovesScreen";
 
 const mapStateToProps = state => ({
@@ -16,7 +16,8 @@ const mapStateToProps = state => ({
   headerOpen: true
 });
 const mapDispatchToProps = dispatch => ({
-  fetchMyMoves: bindActionCreators(completeMovesAction, dispatch)
+  fetchMyMoves: bindActionCreators(() => {}, dispatch),
+  fetchMyMovesForScroll: bindActionCreators(() => {}, dispatch)
 });
 
 const SearchMovesContainer = connect(

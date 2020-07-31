@@ -210,3 +210,33 @@ export const completeMovesActionForScroll = (
     // dispatch(getDataFailure("MOVES"));
   }
 };
+
+// export const headerMovesAction = navigate => async dispatch => {
+//   dispatch(getData(COMPLETE_MOVES));
+
+//   try {
+//     const token = await AsyncStorage.getItem("access_token");
+//     const company = await AsyncStorage.getItem("company");
+
+// const response = await completeMoves({ token, company });
+
+// if (response.status === "ok") {
+// console.log(token, company);
+// const firstTodayIndex = response.move_records.findIndex(
+//   getFirstTodayIndex
+// );
+// dispatch(
+//   getDataSuccess(COMPLETE_MOVES, response.move_records, firstTodayIndex)
+// );
+// dispatch(estimatorIdsActions(response.estimators));
+// dispatch(staffAndMembersActions(response.staff_and_movers));
+// } else {
+//   dispatch(getDataError(COMPLETE_MOVES, response.error));
+//   AsyncStorage.removeItem("access_token", () => {
+//     navigate("LoginStack", { screen: "Login" });
+//   });
+// }
+//   } catch (err) {
+//     dispatch(getDataFailure(COMPLETE_MOVES));
+//   }
+// };

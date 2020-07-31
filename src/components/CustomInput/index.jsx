@@ -74,7 +74,6 @@ function CustomInput({
   };
 
   useEffect(() => {
-    setValueState(value);
     if (value !== "") {
       setColorLabelFont(focusColorLabel);
       setMarginLeftLabel(false);
@@ -94,6 +93,7 @@ function CustomInput({
         duration: 250
       }).start();
     }
+    setValueState(value);
   }, []);
 
   useEffect(() => {
@@ -144,7 +144,6 @@ function CustomInput({
           blurOnSubmit={blurOnSubmit}
           onChangeText={onChangeTextLocal}
           multiline={!!multiline}
-          // textAlignVertical={!!multiline ? "top" : ""}
           textAlignVertical={textAlignVertical}
         />
       </View>

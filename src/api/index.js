@@ -492,7 +492,7 @@ export const bookedMoves = async ({
   company,
   booked,
   crewMember,
-  unconfirmeBy,
+  unconfirmedBy,
   truck,
   cancelledMoves,
   operationsFlag
@@ -507,12 +507,12 @@ export const bookedMoves = async ({
     urlFilters = `${urlFilters}&staff_member=${crewMember}`;
   }
 
-  if (unconfirmeBy) {
-    if (unconfirmeBy === "customer") {
+  if (unconfirmedBy) {
+    if (unconfirmedBy === "customer") {
       urlFilters = `${urlFilters}&customer=true`;
-    } else if (unconfirmeBy === "crew") {
+    } else if (unconfirmedBy === "crew") {
       urlFilters = `${urlFilters}&crew=true`;
-    } else if (unconfirmeBy === "company") {
+    } else if (unconfirmedBy === "company") {
       urlFilters = `${urlFilters}&company_checked=true`;
     } else {
       urlFilters = `${urlFilters}&page_type=unconfirmed`;

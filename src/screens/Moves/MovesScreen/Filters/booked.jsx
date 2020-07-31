@@ -17,7 +17,7 @@ const BookedFilter = () => {
     booked, // this is the input text
     booker,
     crewMember,
-    unconfirmeBy,
+    unconfirmedBy,
     truck,
     cancelledMoves,
     operationsFlag,
@@ -34,7 +34,7 @@ const BookedFilter = () => {
         booked, // this is the input text
         booker: name === "booker" ? value : booker,
         crewMember: name === "crewMember" ? value : crewMember,
-        unconfirmeBy: name === "unconfirmeBy" ? value : unconfirmeBy,
+        unconfirmedBy: name === "unconfirmedBy" ? value : unconfirmedBy,
         truck: name === "truck" ? value : truck,
         cancelledMoves: name === "cancelledMoves" ? value : cancelledMoves,
         operationsFlag: name === "operationsFlag" ? value : operationsFlag
@@ -167,7 +167,7 @@ const BookedFilter = () => {
             UNCONFIRMED BY
           </Label>
           <Dropdown
-            value={unconfirmeBy || ""}
+            value={unconfirmedBy || ""}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
@@ -201,7 +201,7 @@ const BookedFilter = () => {
             }}
             dropdownOffset={{ top: 0, left: 20 }}
             containerStyle={styles.containerStyleDropDown}
-            onChangeText={text => onChange("unconfirmeBy", text)}
+            onChangeText={text => onChange("unconfirmedBy", text)}
           />
         </View>
 
@@ -210,7 +210,7 @@ const BookedFilter = () => {
             TRUCK
           </Label>
           <Dropdown
-            value={truckBooked || ""}
+            value={truck || ""}
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
