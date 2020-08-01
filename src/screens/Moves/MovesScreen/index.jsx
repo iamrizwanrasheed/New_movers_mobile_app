@@ -109,6 +109,55 @@ function MovesScreen({
     return null;
   }
 
+  function FlatListRender(routeName) {
+    if (routeName === "BOOKED") {
+      return (
+        <FlatList
+          data={moves.data.sort(
+            (a, b) => new Date(b.move_time) - new Date(a.move_time)
+          )}
+          renderItem={({ item }, index) => (
+            <View key={`${item.id}-${index + Math.random()}`}>
+              <Cards
+                move={item}
+                navigation={navigation}
+                navigate={navigate}
+                route={route}
+                headerType={headerType}
+                headerOpen={headerOpen}
+              />
+            </View>
+          )}
+          onEndReached={() => handleLoadMore(headerType)}
+          onEndReachedThreshold={0.5}
+          initialNumToRender={20}
+        />
+      );
+    }
+
+    return (
+      <FlatList
+        data={moves.data}
+        renderItem={({ item }, index) => (
+          <View key={`${item.id}-${index + Math.random()}`}>
+            <Cards
+              move={item}
+              navigation={navigation}
+              navigate={navigate}
+              route={route}
+              headerType={headerType}
+              headerOpen={headerOpen}
+            />
+          </View>
+        )}
+        onEndReached={() => handleLoadMore(headerType)}
+        onEndReachedThreshold={0.5}
+        initialNumToRender={20}
+      />
+    );
+  }
+
+  // console.log("opa");
   return (
     <Container style={{ backgroundColor: "#fff" }}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
@@ -127,53 +176,9 @@ function MovesScreen({
           <NoMoves />
         )}
 
-        {moves.data &&
-        !moves.isFetching &&
-        moves.data.length > 0 &&
-        fontLoaded &&
-        route?.name === "BOOKED" &&
-        moves?.data ? (
-          <FlatList
-            data={moves.data.sort(
-              (a, b) => new Date(b.move_time) - new Date(a.move_time)
-            )}
-            renderItem={({ item }) => (
-              <View key={`${item.id}-${new Date(item.move_time)}`}>
-                <Cards
-                  move={item}
-                  navigation={navigation}
-                  navigate={navigate}
-                  route={route}
-                  headerType={headerType}
-                  headerOpen={headerOpen}
-                />
-              </View>
-            )}
-            onEndReached={() => handleLoadMore(headerType)}
-            onEndReachedThreshold={0.5}
-            initialNumToRender={20}
-          />
-        ) : (
-          <FlatList
-            data={moves.data}
-            renderItem={({ item }) => (
-              <View key={`${item.id}-`}>
-                <Cards
-                  key={item.id}
-                  move={item}
-                  navigation={navigation}
-                  navigate={navigate}
-                  route={route}
-                  headerType={headerType}
-                  headerOpen={headerOpen}
-                />
-              </View>
-            )}
-            onEndReached={() => handleLoadMore(headerType)}
-            onEndReachedThreshold={0.5}
-            initialNumToRender={20}
-          />
-        )}
+        {!moves.isFetching && moves.data.length > 0 && fontLoaded && moves?.data
+          ? FlatListRender(route?.name)
+          : null}
       </Content>
     </Container>
   );
