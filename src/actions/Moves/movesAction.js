@@ -148,6 +148,7 @@ export const bookedMovesActionForScroll = (
     const response = await bookedMovesForScroll(token, company, pageNumber);
 
     if (response.status === "ok") {
+      // console.log(response.move_records.length);
       if (response.move_records.length > 0) {
         dispatch(getDataSuccessScroll(BOOKED_MOVES, response.move_records));
       }
