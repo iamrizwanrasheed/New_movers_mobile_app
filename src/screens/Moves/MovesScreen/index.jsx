@@ -4,12 +4,7 @@ import React, { useEffect, useState } from "react";
 import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
-import {
-  VirtualizedList,
-  FlatList,
-  RefreshControl,
-  StatusBar
-} from "react-native";
+import { FlatList, RefreshControl, StatusBar } from "react-native";
 import { v4 as uuidv4 } from "uuid";
 
 import BookedFilter from "./Filters/booked";

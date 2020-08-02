@@ -459,6 +459,7 @@ export const leadsMoves = async ({
 export const leadsMovesForScroll = async (token, company, pageNumber) => {
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const url = `${customUrl}get_move_records?stage=leads&page=${pageNumber}`;
+  // console.log(url);
 
   if (company === "oomovers") {
     return fetch(url, {
@@ -561,6 +562,7 @@ export const bookedMoves = async ({
 export const bookedMovesForScroll = async (token, company, pageNumber) => {
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const url = `${customUrl}get_move_records?stage=booked&page=${pageNumber}`;
+  // console.log(url);
 
   if (company === "oomovers") {
     return fetch(url, {
@@ -804,14 +806,6 @@ export const updateMoveDetails = async (
     formData.append(obj.fieldId, obj.value);
   });
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-
-  // console.log(formData);
-  // console.log("params_func", params_func);
-  // console.log(moveId);
-  // console.log(
-  //   "url",
-  //   `${customUrl}update_move_details/${moveId}?${params_func}`
-  // );
 
   if (company === "oomovers") {
     return fetch(`${customUrl}update_move_details/${moveId}?${params_func}`, {
