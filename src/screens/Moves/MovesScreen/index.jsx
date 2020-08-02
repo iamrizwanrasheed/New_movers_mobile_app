@@ -4,7 +4,13 @@ import React, { useEffect, useState } from "react";
 import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
-import { FlatList, RefreshControl, StatusBar } from "react-native";
+import {
+  VirtualizedList,
+  FlatList,
+  RefreshControl,
+  StatusBar
+} from "react-native";
+import { v4 as uuidv4 } from "uuid";
 
 import BookedFilter from "./Filters/booked";
 import CompleteFilter from "./Filters/complete";
@@ -89,7 +95,7 @@ function MovesScreen({
   }
 
   function handleLoadMore(headerTypeLocale) {
-    if (headerTypeLocale === "") {
+    if (headerTypeLocale === "" && !moves.notCall) {
       fetchMyMovesForScroll(navigate, moves.pageNumber + 1, [...moves.data]);
     }
   }
@@ -116,8 +122,8 @@ function MovesScreen({
           data={moves.data.sort(
             (a, b) => new Date(b.move_time) - new Date(a.move_time)
           )}
-          renderItem={({ item }, index) => (
-            <View key={`${item.id}-${index + Math.random()}`}>
+          renderItem={({ item }) => (
+            <View key={`${uuidv4()}`}>
               <Cards
                 move={item}
                 navigation={navigation}
@@ -131,6 +137,7 @@ function MovesScreen({
           onEndReached={() => handleLoadMore(headerType)}
           onEndReachedThreshold={0.5}
           initialNumToRender={20}
+          keyExtractor={() => uuidv4()}
         />
       );
     }
@@ -138,8 +145,8 @@ function MovesScreen({
     return (
       <FlatList
         data={moves.data}
-        renderItem={({ item }, index) => (
-          <View key={`${item.id}-${index + Math.random()}`}>
+        renderItem={({ item }) => (
+          <View key={`${uuidv4()}`}>
             <Cards
               move={item}
               navigation={navigation}
@@ -153,6 +160,7 @@ function MovesScreen({
         onEndReached={() => handleLoadMore(headerType)}
         onEndReachedThreshold={0.5}
         initialNumToRender={20}
+        keyExtractor={() => uuidv4()}
       />
     );
   }

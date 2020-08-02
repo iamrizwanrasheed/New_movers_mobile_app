@@ -1,3 +1,5 @@
+/* eslint-disable radix */
+/* eslint-disable no-nested-ternary */
 import React from "react";
 import { Text, View } from "native-base";
 import { FontAwesome } from "@expo/vector-icons";
@@ -159,15 +161,28 @@ function Cards({ move, navigation, navigate, route }) {
 
             <View>
               <Text
-                style={{
-                  color: "#444"
-                }}
+                style={
+                  route?.name === "COMPLETE" && parseInt(move.balance_due) !== 0
+                    ? {
+                        color: "#444",
+                        fontWeight: "bold"
+                      }
+                    : {
+                        color: "#444"
+                      }
+                }
               >
                 {route?.name === "LEADS"
                   ? showTextRight(route?.name, move.move_time)
                   : route?.name === "BOOKED"
                   ? showTextRight(route?.name, move.truck_name)
-                  : showTextRight(route?.name, move.total_cost)}
+                  : showTextRight(
+                      route?.name,
+                      move.total_cost
+                      // parseInt(move.balance_due) === 0
+                      //   ? move.total_cost
+                      //   : move.balance_due
+                    )}
               </Text>
             </View>
           </View>
@@ -251,7 +266,7 @@ function Cards({ move, navigation, navigate, route }) {
                   <View
                     style={{
                       ...styles.contentAlert,
-                      // backgroundColor: ,
+                      // backgroundColor: colorMoveTypeAlert,
                       borderColor: colorMoveTypeAlert,
                       borderWidth: 1
                     }}
@@ -267,8 +282,7 @@ function Cards({ move, navigation, navigate, route }) {
                     style={{
                       ...styles.contentAlert,
                       // backgroundColor: colorMoveSourceAlert
-                      borderColor: colorMoveTypeAlert,
-
+                      borderColor: colorMoveSourceAlert,
                       borderWidth: 1
                     }}
                   >
@@ -282,8 +296,7 @@ function Cards({ move, navigation, navigate, route }) {
                     style={{
                       ...styles.contentAlert,
                       // backgroundColor: colorCargoAlert
-                      borderColor: colorMoveTypeAlert,
-
+                      borderColor: colorCargoAlert,
                       borderWidth: 1
                     }}
                   >
@@ -296,8 +309,7 @@ function Cards({ move, navigation, navigate, route }) {
                     style={{
                       ...styles.contentAlert,
                       // backgroundColor: colorContractStageAlert
-                      borderColor: colorMoveTypeAlert,
-
+                      borderColor: colorContractStageAlert,
                       borderWidth: 1
                     }}
                   >
@@ -312,8 +324,7 @@ function Cards({ move, navigation, navigate, route }) {
                     style={{
                       ...styles.contentAlert,
                       // backgroundColor: colorStartAccessAlert
-                      borderColor: colorMoveTypeAlert,
-
+                      borderColor: colorStartAccessAlert,
                       borderWidth: 1
                     }}
                   >
@@ -328,8 +339,7 @@ function Cards({ move, navigation, navigate, route }) {
                     style={{
                       ...styles.contentAlert,
                       // backgroundColor: colorEquipmentAlert
-                      borderColor: colorMoveTypeAlert,
-
+                      borderColor: colorEquipmentAlert,
                       borderWidth: 1
                     }}
                   >
@@ -344,8 +354,7 @@ function Cards({ move, navigation, navigate, route }) {
                     style={{
                       ...styles.contentAlert,
                       // backgroundColor: colorTimeAlert
-                      borderColor: colorMoveTypeAlert,
-
+                      borderColor: colorTimeAlert,
                       borderWidth: 1
                     }}
                   >
@@ -358,8 +367,7 @@ function Cards({ move, navigation, navigate, route }) {
                     style={{
                       ...styles.contentAlert,
                       // backgroundColor: colorPaymentAlert
-                      borderColor: colorMoveTypeAlert,
-
+                      borderColor: colorPaymentAlert,
                       borderWidth: 1
                     }}
                   >

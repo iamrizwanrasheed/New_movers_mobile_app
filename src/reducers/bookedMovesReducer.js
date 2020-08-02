@@ -4,17 +4,25 @@ const initialState = {
   data: [],
   isFetching: false,
   error: false,
-  pageNumber: 1
+  pageNumber: 1,
+  notCall: false
 };
 
 export default function bookedMovesReducer(state = initialState, action) {
   if (action.item === BOOKED_MOVES) {
     switch (action.type) {
+      case "NOT_CALL":
+        return {
+          ...state,
+          notCall: true
+        };
       case "FETCHING_DATA":
         return {
           ...state,
           data: [],
-          isFetching: true
+          isFetching: true,
+          pageNumber: 1,
+          notCall: false
         };
       case "FETCHING_DATA_SUCCESS":
         return {
