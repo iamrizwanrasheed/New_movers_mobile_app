@@ -24,7 +24,8 @@ import {
   getDataError,
   getDataFailure,
   staffAndMembersActions,
-  truckBookedActions
+  truckBookedActions,
+  notCallAction
 } from "./commonHeaderAndMoves";
 import { estimatorIdsActions } from "./headerAction";
 
@@ -54,6 +55,10 @@ export const leadsMovesAction = navigate => async dispatch => {
       );
       dispatch(estimatorIdsActions(response.estimators));
       dispatch(staffAndMembersActions(response.staff_and_movers));
+
+      if (response.move_records.length < 20) {
+        dispatch(notCallAction(LEADS_MOVES, "NOT_CALL"));
+      }
     } else {
       dispatch(getDataError(LEADS_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
@@ -80,6 +85,10 @@ export const leadsMovesActionForScroll = (
     if (response.status === "ok") {
       if (response.move_records.length > 0) {
         dispatch(getDataSuccessScroll(LEADS_MOVES, response.move_records));
+      }
+
+      if (response.move_records.length < 20) {
+        dispatch(notCallAction(LEADS_MOVES, "NOT_CALL"));
       }
     } else {
       dispatch(getDataError(LEADS_MOVES, response.error));
@@ -120,6 +129,10 @@ export const bookedMovesAction = navigate => async dispatch => {
       dispatch(estimatorIdsActions(response.estimators));
       dispatch(staffAndMembersActions(response.staff_and_movers));
 
+      if (response.move_records.length < 20) {
+        dispatch(notCallAction(BOOKED_MOVES, "NOT_CALL"));
+      }
+
       // dispatch(getDataSuccess("MOVES", response.move_records, firstTodayIndex));
     } else {
       dispatch(getDataError(BOOKED_MOVES, response.error));
@@ -145,6 +158,10 @@ export const bookedMovesActionForScroll = (
     if (response.status === "ok") {
       if (response.move_records.length > 0) {
         dispatch(getDataSuccessScroll(BOOKED_MOVES, response.move_records));
+      }
+
+      if (response.move_records.length < 20) {
+        dispatch(notCallAction(BOOKED_MOVES, "NOT_CALL"));
       }
     } else {
       dispatch(getDataError(BOOKED_MOVES, response.error));
@@ -175,6 +192,10 @@ export const completeMovesAction = navigate => async dispatch => {
       );
       dispatch(estimatorIdsActions(response.estimators));
       dispatch(staffAndMembersActions(response.staff_and_movers));
+
+      if (response.move_records.length < 20) {
+        dispatch(notCallAction(COMPLETE_MOVES, "NOT_CALL"));
+      }
     } else {
       dispatch(getDataError(COMPLETE_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
@@ -199,6 +220,10 @@ export const completeMovesActionForScroll = (
     if (response.status === "ok") {
       if (response.move_records.length > 0) {
         dispatch(getDataSuccessScroll(COMPLETE_MOVES, response.move_records));
+      }
+
+      if (response.move_records.length < 20) {
+        dispatch(notCallAction(COMPLETE_MOVES, "NOT_CALL"));
       }
     } else {
       dispatch(getDataError(COMPLETE_MOVES, response.error));
