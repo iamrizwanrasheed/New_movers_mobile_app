@@ -25,7 +25,6 @@ export default function bookedMovesReducer(state = initialState, action) {
           estimatorIds: action.estimatorIds
         };
       case STAFF_AND_MEMBERS:
-        console.log("entre");
         return {
           ...state,
           staffAndMovers: action.staffAndMembers
