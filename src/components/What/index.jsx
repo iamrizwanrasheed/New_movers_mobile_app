@@ -95,6 +95,12 @@ export default function WhatSection({
     // setrooms();
   }, [what, who, whatRoomslist]);
 
+  const all_cargo_descriptors = [];
+
+  stateData.cargo_descriptors.forEach(element => {
+    all_cargo_descriptors.push({ value: element.description, label: element.description })
+  });
+
   const items = [
     { id: "piano", value: "piano" },
     { id: "Grand Piano ", value: "Grand Piano " },
@@ -155,7 +161,7 @@ export default function WhatSection({
   function selectMovesize(val) {
     setMoveSize(val);
     setStateWhat({ ...stateWhat, descriptor: val });
-    // what.descriptor = val;
+    what.descriptor = val;
     editWhat(stateWhat);
   }
 
@@ -386,24 +392,7 @@ export default function WhatSection({
                   fontSize: 14
                 }}
                 textColor="#444444"
-                data={[
-                  {
-                    value: "Piano",
-                    label: "Piano"
-                  },
-                  {
-                    value: "Large Move",
-                    label: "Large Move"
-                  },
-                  {
-                    value: "Few Items",
-                    label: "Few Items"
-                  },
-                  {
-                    value: "Small Apartment",
-                    label: "Small Apartment"
-                  }
-                ]}
+                data={all_cargo_descriptors}
                 inputContainerStyle={{ paddingLeft: 7 }}
                 labelHeight={15}
                 pickerStyle={{
