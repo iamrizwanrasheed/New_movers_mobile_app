@@ -99,7 +99,8 @@
     "redux-thunk": "^2.3.0",
     "reduxsauce": "^1.1.2",
     "styled-components": "^5.0.0",
-    "url": "^0.11.0"
+    "url": "^0.11.0",
+    "uuid": "^8.3.0"
   },
   "devDependencies": {
     "babel-eslint": "^10.0.3",
