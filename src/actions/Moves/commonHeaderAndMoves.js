@@ -1,4 +1,8 @@
-import { STAFF_AND_MEMBERS, TRUCK_BOOKED } from "../../constants/headersInput";
+import {
+  ESTIMATORS_IDS,
+  STAFF_AND_MEMBERS,
+  TRUCK_BOOKED
+} from "../../constants/moves";
 
 import {
   FETCHING_DATA,
@@ -17,18 +21,6 @@ export const getDataSuccessScroll = (item, data = null) => ({
   type: FETCHING_DATA_SCROLL_SUCCESS,
   item,
   data
-});
-
-export const staffAndMembersActions = staffAndMembers => ({
-  type: STAFF_AND_MEMBERS,
-  item: "HEADER",
-  staffAndMembers
-});
-
-export const truckBookedActions = truckBooked => ({
-  type: TRUCK_BOOKED,
-  item: "HEADER",
-  truckBooked
 });
 
 export const getDataSuccess = (item, data = null, firstTodayIndex) => ({
@@ -52,4 +44,22 @@ export const getDataFailure = item => ({
 export const notCallAction = (item, type) => ({
   type,
   item
+});
+
+export const estimatorIdsActions = (item, estimatorIds) => ({
+  type: ESTIMATORS_IDS,
+  item,
+  estimatorIds
+});
+
+export const staffAndMembersActions = (item, staffAndMembers) => ({
+  type: STAFF_AND_MEMBERS,
+  item,
+  staffAndMembers
+});
+
+export const truckBookedActions = (item, truckBooked) => ({
+  type: TRUCK_BOOKED,
+  item,
+  truckBooked
 });

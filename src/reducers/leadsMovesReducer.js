@@ -1,16 +1,39 @@
-import { LEADS_MOVES } from "../constants/moves";
+import {
+  ESTIMATORS_IDS,
+  STAFF_AND_MEMBERS,
+  TRUCK_BOOKED,
+  LEADS_MOVES
+} from "../constants/moves";
 
 const initialState = {
   data: [],
   isFetching: false,
   error: false,
   pageNumber: 1,
-  notCall: false
+  notCall: false,
+  staffAndMovers: [],
+  estimatorIds: [],
+  truckBooked: []
 };
 
 export default function leadsMovesReducer(state = initialState, action) {
   if (action.item === LEADS_MOVES) {
     switch (action.type) {
+      case ESTIMATORS_IDS:
+        return {
+          ...state,
+          estimatorIds: action.estimatorIds
+        };
+      case STAFF_AND_MEMBERS:
+        return {
+          ...state,
+          staffAndMovers: action.staffAndMembers
+        };
+      case TRUCK_BOOKED:
+        return {
+          ...state,
+          truckBooked: action.truckBooked
+        };
       case "NOT_CALL":
         return {
           ...state,

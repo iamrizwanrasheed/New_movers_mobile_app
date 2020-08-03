@@ -23,12 +23,11 @@ import {
   getDataSuccess,
   getDataError,
   getDataFailure,
+  estimatorIdsActions,
   staffAndMembersActions,
   truckBookedActions,
   notCallAction
 } from "./commonHeaderAndMoves";
-
-import { estimatorIdsActions } from "./headerAction";
 
 export const leadsMovesAction = navigate => async dispatch => {
   dispatch(getData(LEADS_MOVES));
@@ -46,8 +45,8 @@ export const leadsMovesAction = navigate => async dispatch => {
       dispatch(
         getDataSuccess(LEADS_MOVES, response.move_records, firstTodayIndex)
       );
-      dispatch(estimatorIdsActions(response.estimators));
-      dispatch(staffAndMembersActions(response.staff_and_movers));
+      dispatch(estimatorIdsActions(LEADS_MOVES, response.estimators));
+      dispatch(staffAndMembersActions(LEADS_MOVES, response.staff_and_movers));
 
       if (response.move_records.length < 20) {
         dispatch(notCallAction(LEADS_MOVES, "NOT_CALL"));
@@ -113,14 +112,15 @@ export const bookedMovesAction = navigate => async dispatch => {
       );
       dispatch(
         truckBookedActions(
+          BOOKED_MOVES,
           response.move_records.map(mover => ({
             label: mover.truck_name,
             value: mover.truck_id
           }))
         )
       );
-      dispatch(estimatorIdsActions(response.estimators));
-      dispatch(staffAndMembersActions(response.staff_and_movers));
+      dispatch(estimatorIdsActions(BOOKED_MOVES, response.estimators));
+      dispatch(staffAndMembersActions(BOOKED_MOVES, response.staff_and_movers));
 
       if (response.move_records.length < 20) {
         dispatch(notCallAction(BOOKED_MOVES, "NOT_CALL"));
@@ -183,8 +183,10 @@ export const completeMovesAction = navigate => async dispatch => {
       dispatch(
         getDataSuccess(COMPLETE_MOVES, response.move_records, firstTodayIndex)
       );
-      dispatch(estimatorIdsActions(response.estimators));
-      dispatch(staffAndMembersActions(response.staff_and_movers));
+      dispatch(estimatorIdsActions(COMPLETE_MOVES, response.estimators));
+      dispatch(
+        staffAndMembersActions(COMPLETE_MOVES, response.staff_and_movers)
+      );
 
       if (response.move_records.length < 20) {
         dispatch(notCallAction(COMPLETE_MOVES, "NOT_CALL"));

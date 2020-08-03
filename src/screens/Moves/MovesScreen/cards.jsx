@@ -12,7 +12,7 @@ import {
   getFormattedClientName
 } from "../../../utils/helperFunction";
 
-function Cards({ move, navigation, navigate, route }) {
+function Cards({ move, navigation, navigate, route, staffAndMovers }) {
   let colorMoveTypeAlert = "#aaaaaa";
   let colorMoveSourceAlert = "#aaaaaa";
   let colorCargoAlert = "#aaaaaa";
@@ -104,6 +104,18 @@ function Cards({ move, navigation, navigate, route }) {
     return `$${valueForShow}`;
   }
 
+  let membersForBooked = "";
+
+  if (route?.name === "BOOKED") {
+    staffAndMovers.forEach((member, index) => {
+      if (index === 0) {
+        [membersForBooked] = member;
+      } else {
+        membersForBooked = `${membersForBooked}, ${member[0]}`;
+      }
+    });
+  }
+
   return (
     <View
       style={{
@@ -175,13 +187,12 @@ function Cards({ move, navigation, navigate, route }) {
                 {route?.name === "LEADS"
                   ? showTextRight(route?.name, move.move_time)
                   : route?.name === "BOOKED"
-                  ? showTextRight(route?.name, move.truck_name)
+                  ? showTextRight(route?.name, membersForBooked)
                   : showTextRight(
                       route?.name,
-                      move.total_cost
-                      // parseInt(move.balance_due) === 0
-                      //   ? move.total_cost
-                      //   : move.balance_due
+                      parseInt(move.balance_due) === 0
+                        ? move.total_cost
+                        : move.balance_due
                     )}
               </Text>
             </View>

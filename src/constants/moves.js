@@ -1,3 +1,7 @@
 export const BOOKED_MOVES = "BOOKED_MOVES";
 export const COMPLETE_MOVES = "COMPLETE_MOVES";
 export const LEADS_MOVES = "LEADS_MOVES";
+
+export const ESTIMATORS_IDS = "ESTIMATORS_IDS";
+export const STAFF_AND_MEMBERS = "STAFF_AND_MEMBERS";
+export const TRUCK_BOOKED = "TRUCK_BOOKED";
