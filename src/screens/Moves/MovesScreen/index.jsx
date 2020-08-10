@@ -5,6 +5,7 @@ import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
 import { FlatList, RefreshControl, StatusBar } from "react-native";
+import { v4 as uuidv4 } from "uuid";
 
 import BookedFilter from "./Filters/booked";
 import CompleteFilter from "./Filters/complete";
@@ -109,6 +110,56 @@ function MovesScreen({
     return null;
   }
 
+  function FlatListRender(routeName) {
+    if (routeName === "BOOKED") {
+      return (
+        <FlatList
+          data={moves.data.sort(
+            (a, b) => new Date(b.move_time) - new Date(a.move_time)
+          )}
+          renderItem={({ item }) => (
+            <View key={`${uuidv4()}`}>
+              <Cards
+                move={item}
+                navigation={navigation}
+                navigate={navigate}
+                route={route}
+                headerType={headerType}
+                headerOpen={headerOpen}
+              />
+            </View>
+          )}
+          onEndReached={() => handleLoadMore(headerType)}
+          onEndReachedThreshold={0.5}
+          initialNumToRender={20}
+          keyExtractor={() => uuidv4()}
+        />
+      );
+    }
+
+    return (
+      <FlatList
+        data={moves.data}
+        renderItem={({ item }) => (
+          <View key={`${uuidv4()}`}>
+            <Cards
+              move={item}
+              navigation={navigation}
+              navigate={navigate}
+              route={route}
+              headerType={headerType}
+              headerOpen={headerOpen}
+            />
+          </View>
+        )}
+        onEndReached={() => handleLoadMore(headerType)}
+        onEndReachedThreshold={0.5}
+        initialNumToRender={20}
+        keyExtractor={() => uuidv4()}
+      />
+    );
+  }
+
   return (
     <Container style={{ backgroundColor: "#fff" }}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
@@ -127,59 +178,9 @@ function MovesScreen({
           <NoMoves />
         )}
 
-        {moves.data &&
-        !moves.isFetching &&
-        moves.data.length > 0 &&
-        fontLoaded &&
-        route?.name === "BOOKED" &&
-        moves?.data ? (
-          <FlatList
-            data={moves.data.sort(
-              (a, b) => new Date(b.move_time) - new Date(a.move_time)
-            )}
-            renderItem={({ item }) => (
-              <View key={`${item.id}-${new Date(item.move_time)}`}>
-                <Cards
-                  move={item}
-                  navigation={navigation}
-                  navigate={navigate}
-                  route={route}
-                  headerType={headerType}
-                  headerOpen={headerOpen}
-                />
-              </View>
-            )}
-            onEndReached={() => handleLoadMore(headerType)}
-            onEndReachedThreshold={0.5}
-            initialNumToRender={20}
-            keyExtractor={(item, index) => {
-              return `${item.id}-${index}-${route?.name}`;
-            }}
-          />
-        ) : (
-          <FlatList
-            data={moves.data}
-            renderItem={({ item }) => (
-              <View key={`${item.id}-`}>
-                <Cards
-                  key={item.id}
-                  move={item}
-                  navigation={navigation}
-                  navigate={navigate}
-                  route={route}
-                  headerType={headerType}
-                  headerOpen={headerOpen}
-                />
-              </View>
-            )}
-            onEndReached={() => handleLoadMore(headerType)}
-            onEndReachedThreshold={0.5}
-            initialNumToRender={20}
-            keyExtractor={(item, index) => {
-              return `${item.id}-${index}-${route?.name}`;
-            }}
-          />
-        )}
+        {!moves.isFetching && moves.data.length > 0 && fontLoaded && moves?.data
+          ? FlatListRender(route?.name)
+          : null}
       </Content>
     </Container>
   );
