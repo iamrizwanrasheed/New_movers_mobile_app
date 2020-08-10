@@ -227,7 +227,6 @@ function MoveCost({
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 8 }}>
           <Text style={styles.label}>START</Text>
-          {console.log(actionName)}
           <ButtonTimePicker
             title="Start"
             type="start"
