@@ -142,7 +142,7 @@ function MoveCost({
                 !!(
                   (actionName === "start" ||
                     actionName === "stop" ||
-                    actionName === "sendInvoice" ||
+                    actionName === "Send Invoice" ||
                     actionName === "submit") &&
                   permissions.can_edit_my_moves
                 )
@@ -167,7 +167,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves
               )
@@ -187,7 +187,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves
               )
@@ -227,6 +227,7 @@ function MoveCost({
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 8 }}>
           <Text style={styles.label}>START</Text>
+          {console.log(actionName)}
           <ButtonTimePicker
             title="Start"
             type="start"
@@ -234,7 +235,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves
               )
@@ -254,7 +255,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves &&
                 money.start_time
@@ -289,7 +290,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves
               )
