@@ -90,8 +90,8 @@ function RenderCompleteMoveModal({
         )}
 
         {/* Gray line */}
-        <View style={styles.grayLine} />
-        <View style={styles.grayLine} />
+        {/* <View style={styles.grayLine} />
+        <View style={styles.grayLine} /> */}
 
         <Text style={styles.title}>Balance Due</Text>
 
@@ -106,7 +106,7 @@ function RenderCompleteMoveModal({
           </Text>
         )}
 
-        <Text style={styles.title}>Received By</Text>
+        {/* <Text style={styles.title}>Received By</Text>
         <ListItem onPress={() => setStateReceiverSelected("Truck")}>
           <Left>
             <Text>Truck</Text>
@@ -134,9 +134,9 @@ function RenderCompleteMoveModal({
               )}
             </TouchableOpacity>
           </Right>
-        </ListItem>
+        </ListItem> */}
 
-        <Text style={styles.title}>Payment Type</Text>
+        {/* <Text style={styles.title}>Payment Type</Text>
         <ListItem onPress={() => setStatePaymentTypeSelected("Cash")}>
           <Left>
             <Text>Cash</Text>
@@ -192,7 +192,7 @@ function RenderCompleteMoveModal({
               )}
             </TouchableOpacity>
           </Right>
-        </ListItem>
+        </ListItem> */}
       </ScrollView>
 
       {!isFetching && data && data.move && (
