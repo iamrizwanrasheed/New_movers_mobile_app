@@ -117,10 +117,10 @@ function MoveDetailScreen(props) {
   );
   // const [stateIsStartmove, setStateIsStartmove] = useState(false);
   const [statePaymentTypeSelected, setStatePaymentTypeSelected] = useState(
-    null
+    "Cash"
   );
   const [statePaymentAmount, setStatePaymentAmount] = useState(0);
-  const [stateReceiverSelected, setStateReceiverSelected] = useState(null);
+  const [stateReceiverSelected, setStateReceiverSelected] = useState("Company");
 
   const [showContentHow, setShowContentHow] = useState("");
   const [showContentMoney, setShowContentMoney] = useState("");
@@ -329,7 +329,7 @@ function MoveDetailScreen(props) {
       onPressOk("complete", undefined, stateData, props, {
         paymentAmount: statePaymentAmount,
         receiverSelected: stateReceiverSelected,
-        paymentTypeSelected: statePaymentAmount
+        paymentTypeSelected: statePaymentTypeSelected
       });
       toggleCompleteModal();
     }, 1500);
