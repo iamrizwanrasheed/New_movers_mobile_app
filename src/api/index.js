@@ -429,7 +429,7 @@ export const leadsMoves = async ({
   if (company === "oomovers") {
     const customUrl = API_OOMOVERS_CUSTOM_URL(company);
 
-    return fetch(`${customUrl}${urlFilters}`, {
+    return fetch(`${customUrl}${urlFilters}&page=1`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -442,7 +442,7 @@ export const leadsMoves = async ({
 
     try {
       const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-      return fetch(`${customUrl}${urlFilters}`, {
+      return fetch(`${customUrl}${urlFilters}&page=1`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
@@ -534,7 +534,7 @@ export const bookedMoves = async ({
 
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${customUrl}${urlFilters}`, {
+    return fetch(`${customUrl}${urlFilters}&page=1`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -546,7 +546,7 @@ export const bookedMoves = async ({
     );
 
     try {
-      return fetch(`${customUrl}${urlFilters}`, {
+      return fetch(`${customUrl}${urlFilters}&page=1`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
@@ -635,7 +635,7 @@ export const completeMoves = async ({
 
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${customUrl}${urlFilters}`, {
+    return fetch(`${customUrl}${urlFilters}&page=1`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -647,7 +647,7 @@ export const completeMoves = async ({
     );
 
     try {
-      return fetch(`${customUrl}${urlFilters}`, {
+      return fetch(`${customUrl}${urlFilters}&page=1`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());

@@ -162,7 +162,6 @@ function MovesScreen({
     );
   }
 
-  // console.log("opa");
   return (
     <Container style={{ backgroundColor: "#fff" }}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />

@@ -106,7 +106,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
 
   let membersForBooked = "";
 
-  if (route?.name === "BOOKED") {
+  if (route?.name === "BOOKED" && staffAndMovers) {
     staffAndMovers.forEach((member, index) => {
       if (index === 0) {
         [membersForBooked] = member;
@@ -171,6 +171,12 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
               </Text>
             </View>
 
+            {route?.name === "LEADS" && (
+              <View>
+                <Text>{move.move_subsource_id}</Text>
+              </View>
+            )}
+
             <View>
               <Text
                 style={
@@ -185,7 +191,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                 }
               >
                 {route?.name === "LEADS"
-                  ? showTextRight(route?.name, move.move_time)
+                  ? showTextRight(route?.name, move.created_at)
                   : route?.name === "BOOKED"
                   ? showTextRight(route?.name, membersForBooked)
                   : showTextRight(

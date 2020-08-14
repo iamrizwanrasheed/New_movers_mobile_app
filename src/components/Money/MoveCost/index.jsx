@@ -142,7 +142,7 @@ function MoveCost({
                 !!(
                   (actionName === "start" ||
                     actionName === "stop" ||
-                    actionName === "sendInvoice" ||
+                    actionName === "Send Invoice" ||
                     actionName === "submit") &&
                   permissions.can_edit_my_moves
                 )
@@ -167,7 +167,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves
               )
@@ -187,7 +187,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves
               )
@@ -234,7 +234,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves
               )
@@ -254,7 +254,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves &&
                 money.start_time
@@ -289,7 +289,7 @@ function MoveCost({
               !!(
                 (actionName === "start" ||
                   actionName === "stop" ||
-                  actionName === "sendInvoice" ||
+                  actionName === "Send Invoice" ||
                   actionName === "submit") &&
                 permissions.can_edit_my_moves
               )
