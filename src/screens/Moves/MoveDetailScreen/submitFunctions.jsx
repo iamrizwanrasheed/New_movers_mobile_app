@@ -164,7 +164,7 @@ async function submitWhat(
     },
     {
       fieldId: "move_record[cargo_type_id]",
-      value: Number(item.cargo_type)
+      value: item.cargo_type
     },
     {
       fieldId: "move_record[what_note]",
