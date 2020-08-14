@@ -1,16 +1,16 @@
 import React from "react";
 
-import { ScrollView, TouchableOpacity } from "react-native";
+import { ScrollView } from "react-native"; // TouchableOpacity
 
 import {
   Text,
   View,
   Button,
   Input,
-  Item,
-  ListItem,
-  Left,
-  Right
+  Item
+  // ListItem,
+  // Left,
+  // Right
 } from "native-base";
 
 import { round } from "../../../../utils/helperFunction";
@@ -45,8 +45,8 @@ function RenderCompleteMoveModal({
   data,
   receiverSelected,
   paymentTypeSelected,
-  setStateReceiverSelected,
-  setStatePaymentTypeSelected,
+  // setStateReceiverSelected,
+  // setStatePaymentTypeSelected,
   setStatePaymentAmount,
   toggleCompleteModal,
   acceptCompleteModal,

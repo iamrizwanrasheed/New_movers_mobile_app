@@ -98,7 +98,10 @@ export default function WhatSection({
   const all_cargo_descriptors = [];
 
   stateData.cargo_descriptors.forEach(element => {
-    all_cargo_descriptors.push({ value: element.description, label: element.description })
+    all_cargo_descriptors.push({
+      value: element.description,
+      label: element.description
+    });
   });
 
   const items = [
@@ -152,17 +155,19 @@ export default function WhatSection({
   // }
 
   function selectMoveType(val) {
+    const newWhat = { ...stateWhat, cargo_type: val };
     setMoveType(val);
-    setStateWhat({ ...stateWhat, cargo_type: val });
+    setStateWhat(newWhat);
     // what.cargo_type = val;
-    editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function selectMovesize(val) {
+    const newWhat = { ...stateWhat, descriptor: val };
     setMoveSize(val);
-    setStateWhat({ ...stateWhat, descriptor: val });
-    what.descriptor = val;
-    editWhat(stateWhat);
+    setStateWhat(newWhat);
+    // what.descriptor = val;
+    editWhat(newWhat);
   }
 
   function onChangeMoveWeight(val) {
@@ -181,10 +186,12 @@ export default function WhatSection({
   }
 
   function onChangemoveVolume(val) {
+    const newWhat = { ...stateWhat, cargo_cubic: val };
+
     setMoveVolume(val);
-    setStateWhat({ ...stateWhat, cargo_cubic: val });
+    setStateWhat(newWhat);
     // what.cargo_cubic = val;
-    editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function onChangeWhatAlert(val) {
@@ -195,15 +202,18 @@ export default function WhatSection({
   }
 
   function onChangeInfoAlert(val) {
+    const newWhat = { ...stateWhat, cargo_alert_importance: val };
     setMoveTypeInfo(val);
-    setStateWhat({ ...stateWhat, cargo_alert_importance: val });
+    setStateWhat(newWhat);
     // what.cargo_alert_importance = val;
-    editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function onChangewhatNotes(val) {
+    const newWhat = { ...stateWhat, cargo_note: val };
+
     setWhatNotes(val);
-    setStateWhat({ ...stateWhat, cargo_note: val });
+    setStateWhat(newWhat);
     // what.cargo_note = val;
     editWhat(stateWhat);
   }
