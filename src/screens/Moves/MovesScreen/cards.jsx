@@ -1,3 +1,5 @@
+/* eslint-disable radix */
+/* eslint-disable no-nested-ternary */
 import React from "react";
 import { Text, View } from "native-base";
 import { FontAwesome } from "@expo/vector-icons";
@@ -10,7 +12,7 @@ import {
   getFormattedClientName
 } from "../../../utils/helperFunction";
 
-function Cards({ move, navigation, navigate, route }) {
+function Cards({ move, navigation, navigate, route, staffAndMovers }) {
   let colorMoveTypeAlert = "#aaaaaa";
   let colorMoveSourceAlert = "#aaaaaa";
   let colorCargoAlert = "#aaaaaa";
@@ -84,11 +86,41 @@ function Cards({ move, navigation, navigate, route }) {
     colorPaymentAlert = "#e74c3c";
   }
 
+  function showTextRight(routeName, valueForShow) {
+    // in LEADS move.move_time
+    if (routeName === "LEADS") {
+      return getFormattedDateMoves(valueForShow);
+    }
+
+    // in BOOKED  move.truck_name
+    if (routeName === "BOOKED") {
+      if (valueForShow.length > 17) {
+        return `${valueForShow.slice(0, 17)}...`;
+      }
+      return valueForShow;
+    }
+
+    // in COMPLETE is move.total_cost
+    return `$${valueForShow}`;
+  }
+
+  let membersForBooked = "";
+
+  if (route?.name === "BOOKED" && staffAndMovers) {
+    staffAndMovers.forEach((member, index) => {
+      if (index === 0) {
+        [membersForBooked] = member;
+      } else {
+        membersForBooked = `${membersForBooked}, ${member[0]}`;
+      }
+    });
+  }
+
   return (
     <View
       style={{
-        paddingTop: route?.name === "PastMoves" ? 20 : 20,
-        paddingBottom: route?.name === "PastMoves" ? 20 : 15,
+        paddingTop: route?.name === "BOOKED" ? 20 : 20,
+        paddingBottom: route?.name === "BOOKED" ? 20 : 15,
         borderBottomColor: "#eeeeee",
         borderBottomWidth: 1,
         minHeight: 64,
@@ -116,190 +148,256 @@ function Cards({ move, navigation, navigate, route }) {
           })
         }
       >
-        <View style={{ flex: 1.2 }}>
-          <Text style={styles.cardTextTime}>
-            {`${getFormattedDateMoves(move.move_time)}`}
-          </Text>
-        </View>
-
         <View style={{ flex: 1 }}>
-          <Text style={styles.cardTextName}>
-            {move.confirmed === 0 && route?.name !== "PastMoves" ? (
-              <FontAwesome
-                name="exclamation-triangle"
-                size={16}
-                style={{ color: "#e74c3c" }}
-              />
-            ) : null}
-            {`${getFormattedClientName(move.client_name || "")}`}
-          </Text>
-        </View>
-
-        <View
-          style={{
-            flex: 1,
-            justifyContent: "center",
-            alignItems: "center"
-          }}
-        >
-          {route?.name === "BOOKED" ? null : (
-            <View style={{ width: 100, marginTop: -5 }}>
-              {move.unconfirmed ? (
-                <View
-                  style={{
-                    borderWidth: 2,
-                    borderColor: "#e74c3c",
-                    borderRadius: 50,
-                    height: 24,
-                    alignItems: "center",
-                    justifyContent: "center"
-                  }}
-                >
-                  <Text
-                    style={{
-                      textAlign: "center",
-                      fontFamily: "OpenSans-bold",
-                      fontSize: 12,
-                      fontWeight: "600",
-                      color: "#666666"
-                    }}
-                  >
-                    <FontAwesome
-                      name="exclamation-triangle"
-                      size={14}
-                      style={{ color: "#e74c3c" }}
-                    />
-                    CONFIRM
-                  </Text>
-                </View>
-              ) : null}
-            </View>
-          )}
-        </View>
-      </TouchableOpacity>
-
-      {route?.name === "BOOKED" ? null : (
-        <TouchableOpacity
-          style={{
-            marginLeft: 10,
-            marginRight: 10,
-            marginTop: 5,
-            flex: 1,
-            flexDirection: "row",
-            flexWrap: "wrap"
-          }}
-          onPress={() =>
-            navigation.navigate("Home", {
-              screen: "MoveDetail",
-              params: {
-                id: move.id,
-                contractName: move.contract_name,
-                color: move.color,
-                clientName: move.client_name,
-                unconfirmed: move.unconfirmed,
-                moveTime: move.move_time,
-                received: move.received,
-                stage: move.stage,
-                subStage: move.sub_stage,
-                isStart: move.is_start_app,
-                isStop: move.is_stop_app,
-                invoiceSent: move.invoice_sent,
-                invoiceAccepted: move.invoice_accepted,
-                payment: move.payment
-              }
-            })
-          }
-        >
-          {move.move_type_alert_id ? (
-            <View
-              style={{
-                ...styles.contentAlert,
-                backgroundColor: colorMoveTypeAlert
-              }}
-            >
-              <Text style={styles.textAlert}>{move.move_type_alert_id}</Text>
-            </View>
-          ) : null}
-
-          {move.move_source_alert_id ? (
-            <View
-              style={{
-                ...styles.contentAlert,
-                backgroundColor: colorMoveSourceAlert
-              }}
-            >
-              <Text style={styles.textAlert}>{move.move_source_alert_id}</Text>
-            </View>
-          ) : null}
-          {move.cargo_alert_id ? (
-            <View
-              style={{
-                ...styles.contentAlert,
-                backgroundColor: colorCargoAlert
-              }}
-            >
-              <Text style={styles.textAlert}>{move.cargo_alert_id}</Text>
-            </View>
-          ) : null}
-
-          {move.contract_stage_alert_id ? (
-            <View
-              style={{
-                ...styles.contentAlert,
-                backgroundColor: colorContractStageAlert
-              }}
-            >
-              <Text style={styles.textAlert}>
-                {move.contract_stage_alert_id}
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between"
+            }}
+          >
+            <View>
+              <Text style={styles.cardTextName}>
+                {move.confirmed === 0 && route?.name !== "BOOKED" ? (
+                  <FontAwesome
+                    name="exclamation-triangle"
+                    size={16}
+                    style={{ color: "#e74c3c" }}
+                  />
+                ) : null}
+                {`${getFormattedClientName(move.client_name || "")}`}
+              </Text>
+              <Text style={styles.cardTextTime}>
+                {`${getFormattedDateMoves(move.move_time)}`}
               </Text>
             </View>
-          ) : null}
 
-          {move.start_access_alert_id ? (
-            <View
-              style={{
-                ...styles.contentAlert,
-                backgroundColor: colorStartAccessAlert
-              }}
-            >
-              <Text style={styles.textAlert}>{move.start_access_alert_id}</Text>
-            </View>
-          ) : null}
+            {route?.name === "LEADS" && (
+              <View>
+                <Text>{move.move_subsource_id}</Text>
+              </View>
+            )}
 
-          {move.equipment_alert_id ? (
-            <View
-              style={{
-                ...styles.contentAlert,
-                backgroundColor: colorEquipmentAlert
-              }}
-            >
-              <Text style={styles.textAlert}>{move.equipment_alert_id}</Text>
+            <View>
+              <Text
+                style={
+                  route?.name === "COMPLETE" && parseInt(move.balance_due) !== 0
+                    ? {
+                        color: "#444",
+                        fontWeight: "bold"
+                      }
+                    : {
+                        color: "#444"
+                      }
+                }
+              >
+                {route?.name === "LEADS"
+                  ? showTextRight(route?.name, move.created_at)
+                  : route?.name === "BOOKED"
+                  ? showTextRight(route?.name, membersForBooked)
+                  : showTextRight(
+                      route?.name,
+                      parseInt(move.balance_due) === 0
+                        ? move.total_cost
+                        : move.balance_due
+                    )}
+              </Text>
             </View>
-          ) : null}
+          </View>
 
-          {move.time_alert_id ? (
-            <View
-              style={{
-                ...styles.contentAlert,
-                backgroundColor: colorTimeAlert
-              }}
-            >
-              <Text style={styles.textAlert}>{move.time_alert_id}</Text>
-            </View>
-          ) : null}
+          <View
+            style={{
+              flex: 1,
+              alignItems: "center",
+              flexDirection: "row",
+              flexWrap: "wrap",
+              marginTop: 5
+            }}
+          >
+            {route?.name === "BOOKED" ? null : (
+              <View style={{ width: 100 }}>
+                {move.unconfirmed ? (
+                  <View
+                    style={{
+                      borderWidth: 2,
+                      borderColor: "#e74c3c",
+                      backgroundColor: "#e74c3c",
+                      borderRadius: 50,
+                      height: 24,
+                      alignItems: "center",
+                      justifyContent: "center"
+                    }}
+                  >
+                    <Text
+                      style={{
+                        textAlign: "center",
+                        fontFamily: "OpenSans-bold",
+                        fontSize: 12,
+                        fontWeight: "600",
+                        color: "#fff"
+                      }}
+                    >
+                      <FontAwesome
+                        name="exclamation-triangle"
+                        size={14}
+                        style={{ color: "#fff", marginRight: 5 }}
+                      />
+                      CONFIRM
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+            )}
+            {route?.name === "BOOKED" ? null : (
+              <TouchableOpacity
+                style={{
+                  marginLeft: 10,
+                  marginRight: 10,
+                  marginTop: 5,
+                  // flex: 1,
+                  flexDirection: "row",
+                  flexWrap: "wrap"
+                }}
+                onPress={() =>
+                  navigation.navigate("Home", {
+                    screen: "MoveDetail",
+                    params: {
+                      id: move.id,
+                      contractName: move.contract_name,
+                      color: move.color,
+                      clientName: move.client_name,
+                      unconfirmed: move.unconfirmed,
+                      moveTime: move.move_time,
+                      received: move.received,
+                      stage: move.stage,
+                      subStage: move.sub_stage,
+                      isStart: move.is_start_app,
+                      isStop: move.is_stop_app,
+                      invoiceSent: move.invoice_sent,
+                      invoiceAccepted: move.invoice_accepted,
+                      payment: move.payment
+                    }
+                  })
+                }
+              >
+                {move.move_type_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorMoveTypeAlert,
+                      borderColor: colorMoveTypeAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.move_type_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
 
-          {move.payment_alert_id ? (
-            <View
-              style={{
-                ...styles.contentAlert,
-                backgroundColor: colorPaymentAlert
-              }}
-            >
-              <Text style={styles.textAlert}>{move.payment_alert_id}</Text>
-            </View>
-          ) : null}
-        </TouchableOpacity>
-      )}
+                {move.move_source_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorMoveSourceAlert
+                      borderColor: colorMoveSourceAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.move_source_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+                {move.cargo_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorCargoAlert
+                      borderColor: colorCargoAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>{move.cargo_alert_id}</Text>
+                  </View>
+                ) : null}
+
+                {move.contract_stage_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorContractStageAlert
+                      borderColor: colorContractStageAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.contract_stage_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+
+                {move.start_access_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorStartAccessAlert
+                      borderColor: colorStartAccessAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.start_access_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+
+                {move.equipment_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorEquipmentAlert
+                      borderColor: colorEquipmentAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.equipment_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+
+                {move.time_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorTimeAlert
+                      borderColor: colorTimeAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>{move.time_alert_id}</Text>
+                  </View>
+                ) : null}
+
+                {move.payment_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorPaymentAlert
+                      borderColor: colorPaymentAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.payment_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+              </TouchableOpacity>
+            )}
+          </View>
+        </View>
+      </TouchableOpacity>
     </View>
   );
 }

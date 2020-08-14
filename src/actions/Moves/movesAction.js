@@ -23,19 +23,11 @@ import {
   getDataSuccess,
   getDataError,
   getDataFailure,
+  estimatorIdsActions,
   staffAndMembersActions,
   truckBookedActions,
   notCallAction
 } from "./commonHeaderAndMoves";
-import { estimatorIdsActions } from "./headerAction";
-
-// import {
-//   FETCHING_DATA,
-//   FETCHING_DATA_SUCCESS,
-//   FETCHING_DATA_ERROR,
-//   FETCHING_DATA_FAILURE,
-//   FETCHING_DATA_SCROLL_SUCCESS
-// } from "../../constants/ActionType";
 
 export const leadsMovesAction = navigate => async dispatch => {
   dispatch(getData(LEADS_MOVES));
@@ -53,8 +45,8 @@ export const leadsMovesAction = navigate => async dispatch => {
       dispatch(
         getDataSuccess(LEADS_MOVES, response.move_records, firstTodayIndex)
       );
-      dispatch(estimatorIdsActions(response.estimators));
-      dispatch(staffAndMembersActions(response.staff_and_movers));
+      dispatch(estimatorIdsActions(LEADS_MOVES, response.estimators));
+      dispatch(staffAndMembersActions(LEADS_MOVES, response.staff_and_movers));
 
       if (response.move_records.length < 20) {
         dispatch(notCallAction(LEADS_MOVES, "NOT_CALL"));
@@ -120,14 +112,15 @@ export const bookedMovesAction = navigate => async dispatch => {
       );
       dispatch(
         truckBookedActions(
+          BOOKED_MOVES,
           response.move_records.map(mover => ({
             label: mover.truck_name,
             value: mover.truck_id
           }))
         )
       );
-      dispatch(estimatorIdsActions(response.estimators));
-      dispatch(staffAndMembersActions(response.staff_and_movers));
+      dispatch(estimatorIdsActions(BOOKED_MOVES, response.estimators));
+      dispatch(staffAndMembersActions(BOOKED_MOVES, response.staff_and_movers));
 
       if (response.move_records.length < 20) {
         dispatch(notCallAction(BOOKED_MOVES, "NOT_CALL"));
@@ -190,8 +183,10 @@ export const completeMovesAction = navigate => async dispatch => {
       dispatch(
         getDataSuccess(COMPLETE_MOVES, response.move_records, firstTodayIndex)
       );
-      dispatch(estimatorIdsActions(response.estimators));
-      dispatch(staffAndMembersActions(response.staff_and_movers));
+      dispatch(estimatorIdsActions(COMPLETE_MOVES, response.estimators));
+      dispatch(
+        staffAndMembersActions(COMPLETE_MOVES, response.staff_and_movers)
+      );
 
       if (response.move_records.length < 20) {
         dispatch(notCallAction(COMPLETE_MOVES, "NOT_CALL"));
@@ -235,33 +230,3 @@ export const completeMovesActionForScroll = (
     // dispatch(getDataFailure("MOVES"));
   }
 };
-
-// export const headerMovesAction = navigate => async dispatch => {
-//   dispatch(getData(COMPLETE_MOVES));
-
-//   try {
-//     const token = await AsyncStorage.getItem("access_token");
-//     const company = await AsyncStorage.getItem("company");
-
-// const response = await completeMoves({ token, company });
-
-// if (response.status === "ok") {
-// console.log(token, company);
-// const firstTodayIndex = response.move_records.findIndex(
-//   getFirstTodayIndex
-// );
-// dispatch(
-//   getDataSuccess(COMPLETE_MOVES, response.move_records, firstTodayIndex)
-// );
-// dispatch(estimatorIdsActions(response.estimators));
-// dispatch(staffAndMembersActions(response.staff_and_movers));
-// } else {
-//   dispatch(getDataError(COMPLETE_MOVES, response.error));
-//   AsyncStorage.removeItem("access_token", () => {
-//     navigate("LoginStack", { screen: "Login" });
-//   });
-// }
-//   } catch (err) {
-//     dispatch(getDataFailure(COMPLETE_MOVES));
-//   }
-// };

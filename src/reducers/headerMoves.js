@@ -9,10 +9,7 @@ import {
   FILTERS_COMPLETE,
   LOADING_STATUS_SEARCH_IN_HEADER,
   TYPE_SEARCH,
-  SEARCH_INPUT,
-  ESTIMATORS_IDS,
-  STAFF_AND_MEMBERS,
-  TRUCK_BOOKED
+  SEARCH_INPUT
 } from "../constants/headersInput";
 
 const initialState = {
@@ -49,21 +46,6 @@ const initialState = {
 export default function headerReducer(state = initialState, action) {
   if (action.item === "HEADER") {
     switch (action.type) {
-      case ESTIMATORS_IDS:
-        return {
-          ...state,
-          estimatorIds: action.estimatorIds
-        };
-      case STAFF_AND_MEMBERS:
-        return {
-          ...state,
-          staffAndMovers: action.staffAndMembers
-        };
-      case TRUCK_BOOKED:
-        return {
-          ...state,
-          truckBooked: action.truckBooked
-        };
       case SEARCH_INPUT:
         let { inputForSearch } = action.payload;
 

@@ -126,6 +126,7 @@ function MovesScreen({
                 route={route}
                 headerType={headerType}
                 headerOpen={headerOpen}
+                staffAndMovers={moves.staffAndMovers}
               />
             </View>
           )}
@@ -149,6 +150,7 @@ function MovesScreen({
               route={route}
               headerType={headerType}
               headerOpen={headerOpen}
+              staffAndMovers={moves.staffAndMovers}
             />
           </View>
         )}

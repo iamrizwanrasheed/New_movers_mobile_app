@@ -2,12 +2,14 @@ import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
   cardTextTime: {
-    color: "#444444",
+    // color: "#444444",
     fontFamily: "OpenSans-bold",
     fontSize: 14,
     textAlign: "left",
-    paddingLeft: 10,
-    fontWeight: "400"
+    // paddingLeft: 10,
+    fontWeight: "600",
+    color: "#666",
+    textTransform: "uppercase"
   },
   cardTextName: {
     color: "#444444",
@@ -65,12 +67,12 @@ const styles = StyleSheet.create({
     margin: 5
   },
   textAlert: {
-    color: "white",
     textAlign: "center",
     fontFamily: "OpenSans-bold",
     fontSize: 12,
     fontWeight: "600",
-    textTransform: "uppercase"
+    textTransform: "uppercase",
+    color: "#666"
   }
 });
 
