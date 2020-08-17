@@ -1,16 +1,16 @@
 import React from "react";
 
-import { ScrollView } from "react-native"; // TouchableOpacity
+import { ScrollView, TouchableOpacity } from "react-native";
 
 import {
   Text,
   View,
   Button,
   Input,
-  Item
-  // ListItem,
-  // Left,
-  // Right
+  Item,
+  ListItem,
+  Left,
+  Right
 } from "native-base";
 
 import { round } from "../../../../utils/helperFunction";
@@ -45,8 +45,8 @@ function RenderCompleteMoveModal({
   data,
   receiverSelected,
   paymentTypeSelected,
-  // setStateReceiverSelected,
-  // setStatePaymentTypeSelected,
+  setStateReceiverSelected,
+  setStatePaymentTypeSelected,
   setStatePaymentAmount,
   toggleCompleteModal,
   acceptCompleteModal,
@@ -121,6 +121,7 @@ function RenderCompleteMoveModal({
             </TouchableOpacity>
           </Right>
         </ListItem>
+        */}
         <ListItem onPress={() => setStateReceiverSelected("Company")}>
           <Left>
             <Text>Company</Text>
@@ -134,9 +135,9 @@ function RenderCompleteMoveModal({
               )}
             </TouchableOpacity>
           </Right>
-        </ListItem> */}
+        </ListItem>
 
-        {/* <Text style={styles.title}>Payment Type</Text>
+        <Text style={styles.title}>Payment Type</Text>
         <ListItem onPress={() => setStatePaymentTypeSelected("Cash")}>
           <Left>
             <Text>Cash</Text>
@@ -151,6 +152,7 @@ function RenderCompleteMoveModal({
             </TouchableOpacity>
           </Right>
         </ListItem>
+        {/*
         <ListItem onPress={() => setStatePaymentTypeSelected("Online")}>
           <Left>
             <Text>Online</Text>
