@@ -159,23 +159,23 @@ export default function AcceptChargeModal(
 
   /** end 5% Discount */
 
-  /** init 10% Discount */
+  /** init 10 per hour Discount */
 
   const amountPMidMonthDiscount =
     move.ten_p_mid_month_discount_selected !== tenPMidMonthDiscountSelected
-      ? "10%"
-      : money.discount.amountten_p_mid_month_discount || "10%";
+      ? "$10 Per Hour"
+      : money.discount.amountten_p_mid_month_discount || "$10 Per Hour";
 
   const notesPMidMonthDiscount =
     move.ten_p_mid_month_discount_selected !== tenPMidMonthDiscountSelected
-      ? "10% Mid Month 3-25 Discount"
+      ? "$10 Mid Month 3-25 Discount"
       : money.discount.notesten_p_mid_month_discount ||
-        "10% Mid Month 3-25 Discount";
+        "$10 Mid Month 3-25 Discount";
 
   const discountTypeTenPMidMonthDiscount =
     move.ten_p_mid_month_discount_selected !== tenPMidMonthDiscountSelected
-      ? "Percent"
-      : money.discount.discount_typeten_p_mid_month_discount || "Percent";
+      ? "Hourly"
+      : money.discount.discount_typeten_p_mid_month_discount || "Hourly";
 
   /** end 10% Discount */
 

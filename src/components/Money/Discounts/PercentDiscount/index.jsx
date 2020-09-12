@@ -42,8 +42,8 @@ const CashDiscount = ({
             style={styles.input}
           >
             <Item label="Percent" value="Percent" />
-            {/* <Item label="Hourly" value="Hourly" />
-              <Item label="Flat" value="Flat" /> */}
+            <Item label="Hourly" value="Hourly" />
+            <Item label="Flat" value="Flat" />
           </Picker>
         </View>
       </View>
