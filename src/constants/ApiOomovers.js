@@ -1,11 +1,8 @@
 // production
-// export const DOMAIN = "bookamove.com";
-<<<<<<< HEAD
+export const DOMAIN = "bookamove.com";
 
-=======
->>>>>>> bugfix/mid-month-disccount
 // dev
-export const DOMAIN = "mymoveonline.com";
+// export const DOMAIN = "mymoveonline.com";
 
 // export const API_URL = 'http://oomovers.local.loc:3000/api/v1/';
 export const API_OOMOVERS_KEY = "ib9_zpmr_u5lDX8OjFrRXQ";
