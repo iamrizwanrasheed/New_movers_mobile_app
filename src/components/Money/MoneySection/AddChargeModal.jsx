@@ -84,7 +84,7 @@ function AddChargeModal({
         <ListItem onPress={() => onChargeCheck("tenPMidMonthDiscountSelected")}>
           <CheckBox checked={tenPMidMonthDiscountSelected} />
           <Body>
-            <Text>10% Mid Month 3-25 Discount</Text>
+            <Text>$10 Mid Month 3-25 Discount</Text>
           </Body>
         </ListItem>
 

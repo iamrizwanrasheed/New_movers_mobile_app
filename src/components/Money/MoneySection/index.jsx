@@ -261,7 +261,7 @@ function MoneySection(props) {
       {/** 10% Discount */}
       {money && move?.ten_p_mid_month_discount_selected ? (
         <PercentDiscount
-          title="10% Mid Month 3-25 Discount"
+          title="$10 Mid Month 3-25 Discount"
           amount={money.discount.amountten_p_mid_month_discount}
           discount={money.discount.discountten_p_mid_month_discount}
           discountType={money.discount.discount_typeten_p_mid_month_discount}

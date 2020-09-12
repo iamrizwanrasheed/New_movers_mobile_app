@@ -1,6 +1,9 @@
 // production
 // export const DOMAIN = "bookamove.com";
+<<<<<<< HEAD
 
+=======
+>>>>>>> bugfix/mid-month-disccount
 // dev
 export const DOMAIN = "mymoveonline.com";
 

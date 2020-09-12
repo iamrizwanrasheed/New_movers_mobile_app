@@ -345,8 +345,8 @@ export const calculateDiscountFiveSeniorsPercent = moveCost =>
  * Return mount cost discount of 10 percent
  * @param {*} moveTime
  */
-export const calculateDiscountTenMidMonthPercent = moveCost =>
-  Math.floor(moveCost * 10) / 100;
+export const calculateDiscountTenMidMonthPercent = (moveCost, totalHours) =>
+  parseInt(totalHours) * 10;
 
 /**
  * Recalculate all costs and return =>
@@ -545,7 +545,8 @@ export const recalculateAllCosts = (
   );
 
   const totalCostCalculateTenMidMonthPercent = calculateDiscountTenMidMonthPercent(
-    moveCost
+    moveCost,
+    totalHours
   );
 
   let totalCost =
