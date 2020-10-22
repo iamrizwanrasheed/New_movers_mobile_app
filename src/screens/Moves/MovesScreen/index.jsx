@@ -5,7 +5,6 @@ import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
 import { FlatList, RefreshControl, StatusBar } from "react-native";
-import { v4 as uuidv4 } from "uuid";
 
 import BookedFilter from "./Filters/booked";
 import CompleteFilter from "./Filters/complete";
@@ -118,7 +117,7 @@ function MovesScreen({
             (a, b) => new Date(b.move_time) - new Date(a.move_time)
           )}
           renderItem={({ item }) => (
-            <View key={`${uuidv4()}`}>
+            <View>
               <Cards
                 move={item}
                 navigation={navigation}
@@ -132,7 +131,7 @@ function MovesScreen({
           onEndReached={() => handleLoadMore(headerType)}
           onEndReachedThreshold={0.5}
           initialNumToRender={20}
-          keyExtractor={() => uuidv4()}
+          keyExtractor={item => String(item?.move_id || "")}
         />
       );
     }
@@ -141,7 +140,7 @@ function MovesScreen({
       <FlatList
         data={moves.data}
         renderItem={({ item }) => (
-          <View key={`${uuidv4()}`}>
+          <View>
             <Cards
               move={item}
               navigation={navigation}
@@ -155,7 +154,7 @@ function MovesScreen({
         onEndReached={() => handleLoadMore(headerType)}
         onEndReachedThreshold={0.5}
         initialNumToRender={20}
-        keyExtractor={() => uuidv4()}
+        keyExtractor={item => String(item?.move_id || "")}
       />
     );
   }
