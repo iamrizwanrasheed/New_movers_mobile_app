@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
-import FormData from "form-data";
 import { AsyncStorage } from "react-native";
+import FormData from "form-data";
 
 import {
   API_OOMOVERS_KEY,
@@ -141,16 +141,15 @@ export const companyValidation = async company => {
     return Promise.resolve(true);
   }
 
+  const url = `${
+    DOMAIN === "bookamove.com" ? "https" : "http"
+  }://oomovers.${DOMAIN}/api/v1/get_api_keys?account_subdomain=${company}`;
+
   try {
-    const companyResponse = await fetch(
-      `${
-        DOMAIN === "bookamove.com" ? "https" : "http"
-      }://oomovers.${DOMAIN}/api/v1/get_api_keys?account_subdomain=${company}`,
-      {
-        method: "GET",
-        headers: getHeaders(undefined, API_OOMOVERS_KEY)
-      }
-    );
+    const companyResponse = await fetch(url, {
+      method: "GET",
+      headers: getHeaders("", API_OOMOVERS_KEY)
+    });
 
     if (companyResponse.status === 200 && companyResponse.ok) {
       const credentials = await companyResponse.json();
@@ -161,6 +160,7 @@ export const companyValidation = async company => {
 
     return Promise.reject(new Error("Invalid company"));
   } catch (err) {
+    console.log(err);
     return Promise.reject(new Error("An unexpected error has occurred"));
   }
 };

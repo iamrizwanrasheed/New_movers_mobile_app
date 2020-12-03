@@ -53,6 +53,7 @@
     "@react-navigation/material-top-tabs": "^5.2.9",
     "@react-navigation/native": "^5.5.1",
     "@react-navigation/stack": "^5.4.1",
+    "axios": "^0.21.0",
     "date-fns": "^2.11.1",
     "enzyme-to-json": "^3.4.2",
     "expo": "^37.0.12",
@@ -121,7 +122,6 @@
     "react-test-renderer": "16.3.1",
     "schedule": "0.4.0",
     "stylelint": "^13.0.0",
-    "stylelint-react-native": "^2.1.1",
-    "whatwg-fetch": "^2.0.4"
+    "stylelint-react-native": "^2.1.1"
   }
 }
