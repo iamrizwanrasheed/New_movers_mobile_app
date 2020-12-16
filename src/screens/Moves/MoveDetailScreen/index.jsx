@@ -5,7 +5,6 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState, useLayoutEffect } from "react";
 import * as Font from "expo-font";
-import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
 import SegmentedControlTab from "react-native-segmented-control-tab";
 import Spinner from "react-native-loading-spinner-overlay";
@@ -29,7 +28,6 @@ import {
 } from "native-base";
 
 import { FontAwesome5 } from "@expo/vector-icons";
-import { GiftedChat } from "react-native-gifted-chat";
 
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
@@ -57,7 +55,6 @@ import RenderCompleteMoveModal from "./CompleteMoveModal";
 import styles from "./stylesNative";
 
 import {
-  onSend,
   showCardExpand,
   submitWho,
   submitReview,
@@ -68,6 +65,7 @@ import {
   submitLoadingDetails,
   updateRooms
 } from "./submitFunctions";
+import ChatScreen from "../ChatScreen";
 
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
@@ -90,18 +88,6 @@ function MoveDetailScreen(props) {
   const [cardType, setCardType] = useState("");
   const [companyName, setStateCompanyName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages] = useState([
-    {
-      _id: 1,
-      text: "Hello developer",
-      createdAt: new Date(),
-      user: {
-        _id: 2,
-        name: "React Native",
-        avatar: "https://placeimg.com/140/140/any"
-      }
-    }
-  ]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [showSave, setShowSave] = useState(false);
   // Message to show on app
@@ -1201,14 +1187,7 @@ function MoveDetailScreen(props) {
           </Container>
         ) : (
           <View style={{ flex: 1 }}>
-            <GiftedChat
-              messages={messages}
-              onSend={messagesSend => onSend(messagesSend)}
-              user={{
-                _id: 1
-              }}
-            />
-            {Platform.OS === "android" ? <KeyboardSpacer /> : null}
+            <ChatScreen chatroomId={stateData.chatroom_id}></ChatScreen>
           </View>
         )}
 

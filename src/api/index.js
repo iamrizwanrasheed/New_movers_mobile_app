@@ -1,6 +1,7 @@
 /* eslint-disable camelcase */
 import { AsyncStorage } from "react-native";
 import FormData from "form-data";
+import axios from 'axios';
 
 import {
   API_OOMOVERS_KEY,
@@ -762,7 +763,7 @@ export const movedetails = async (token, company, id) => {
 
 // API for driver to save CONFIRM STATUS in database
 export const setConfirmAPI = async (token, company, id) => {
-  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company); 
   if (company === "oomovers") {
     return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
       method: "GET",
@@ -950,4 +951,30 @@ export const RoomDetails = async token => {
     method: "GET",
     headers: getHeaders(token, API_OOMOVERS_KEY)
   }).then(response => response.json());
+};
+
+export const getChatroomMessages = async (token, chatroomId)  => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
+  return fetch(`${customUrl}messages?id=${chatroomId}`, {
+    method: "GET",
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  }).then(response => response.json());
+};
+
+export const createChatroomMessages = async (token, data)  => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+
+  return axios({
+    method: 'post',
+    url: `${customUrl}messages`,
+    data: {
+      chatroom_id: data.chatroom_id,
+      chatroom_name: 'crew',
+      body: data.body
+    },
+    headers: getHeaders(token, API_OOMOVERS_KEY)
+  });
 };

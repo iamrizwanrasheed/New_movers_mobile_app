@@ -1,35 +1,35 @@
-import React, { useEffect, useState } from "react";
-import { View } from "native-base";
+import React, { useEffect, useLayoutEffect } from "react";
+import { connect } from "react-redux";
+import { bindActionCreators } from "redux";
+import { getChatroomMessagesAction, sendChatroomMessageAction } from "../../actions/Moves/ChatAction";
+import { View, Text } from "native-base";
 import { Platform } from "react-native";
 import KeyboardSpacer from "react-native-keyboard-spacer";
 import { GiftedChat } from "react-native-gifted-chat";
 
-export default function ChatScreen() {
-  const [messages, setMessages] = useState([]);
+function ChatScreen(props) {
 
-  useEffect(() => {
-    setMessages([
-      {
-        _id: 1,
-        text: "Hello developer",
-        createdAt: new Date(),
-        user: {
-          _id: 2,
-          name: "React Native",
-          avatar: "https://placeimg.com/140/140/any"
-        }
-      }
-    ]);
+  useLayoutEffect(() => {
+    props.getMessages(props.chatroomId)
   }, []);
 
-  function onSend(messagesLocal = []) {
-    setMessages(GiftedChat.append(messages, messagesLocal));
+  useEffect(() => {
+    props.getMessages(props.chatroomId)
+  }, []);
+
+  function onSend(messagesLocal) {
+    let data = {
+      chatroom_id: props.chatroomId,
+      body: messagesLocal[0]["text"]
+    }
+    props.sendMessage(data)
   }
 
   return (
     <View style={{ flex: 1 }}>
+      <Text>{props.messages.count}</Text>
       <GiftedChat
-        messages={messages}
+        messages={props.messages}
         onSend={messagesLocal => onSend(messagesLocal)}
         user={{
           _id: 1
@@ -40,10 +40,12 @@ export default function ChatScreen() {
   );
 }
 
-ChatScreen.navigationOptions = ({ navigation }) => ({
-  title: "Chat",
-  headerTintColor: "#fff",
-  headerStyle: {
-    backgroundColor: navigation.getParam("color")
-  }
+const mapStateToProps = state => ({ messages: state.chatMessages });
+const mapDispatchToProps = dispatch => ({
+  getMessages: bindActionCreators(getChatroomMessagesAction, dispatch),
+  sendMessage: bindActionCreators(sendChatroomMessageAction, dispatch)
 });
+
+const ChatContainer = connect(mapStateToProps, mapDispatchToProps)(ChatScreen);
+
+export default ChatContainer;

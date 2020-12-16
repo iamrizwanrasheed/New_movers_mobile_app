@@ -53,3 +53,13 @@ export const notCallAction = (item, type) => ({
   type,
   item
 });
+
+export const fetchChatroomMessages = (data, type) => ({
+  type,
+  data
+});
+
+export const sendChatroomMessages = (data, type) => ({
+  type,
+  data
+})
