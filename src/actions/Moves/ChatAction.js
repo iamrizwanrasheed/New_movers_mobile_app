@@ -7,10 +7,11 @@ import {
 
 import {
   GET_CHATROOM_MESSAGES,
-  SEND_CHATROOM_MESSAGES
+  SEND_CHATROOM_MESSAGES,
+  RECEIVED_CHATROOM_MESSAGES
 } from "../../constants/chat";
 
-import { fetchChatroomMessages, sendChatroomMessages } from './commonHeaderAndMoves';
+import { fetchChatroomMessages, sendChatroomMessages, receivedChatroomMessages } from './commonHeaderAndMoves';
 
 export const getChatroomMessagesAction = chatroomId => async dispatch => {
   const token = await AsyncStorage.getItem("access_token");
@@ -29,3 +30,7 @@ export const sendChatroomMessageAction = (data) => async dispatch => {
     console.log(err)
   }
 };
+
+export const  receivedChatroomMessageAction = (data) => async dispatch => {
+  dispatch(receivedChatroomMessages(data, RECEIVED_CHATROOM_MESSAGES))
+}

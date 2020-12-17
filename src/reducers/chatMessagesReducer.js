@@ -1,4 +1,4 @@
-import { GET_CHATROOM_MESSAGES, SEND_CHATROOM_MESSAGES } from "../constants/chat";
+import { GET_CHATROOM_MESSAGES, SEND_CHATROOM_MESSAGES, RECEIVED_CHATROOM_MESSAGES } from "../constants/chat";
 
 const initialState = []
 
@@ -13,6 +13,15 @@ export default function chatMessagesReducer(state = initialState, action) {
         action.data,
         ...state
       ];
+    case RECEIVED_CHATROOM_MESSAGES:
+      if(state.find(x => x._id == action.data._id)){
+        return state;
+      }else{
+        return [
+          action.data,
+          ...state
+        ];
+      }
     default:
       return state;
   }

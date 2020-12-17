@@ -63,3 +63,8 @@ export const sendChatroomMessages = (data, type) => ({
   type,
   data
 })
+
+export const receivedChatroomMessages = (data, type) => ({
+  type,
+  data
+})
