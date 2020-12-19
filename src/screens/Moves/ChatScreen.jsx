@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { getChatroomMessagesAction, sendChatroomMessageAction, receivedChatroomMessageAction } from "../../actions/Moves/ChatAction";
 import { View, Text } from "native-base";
-import { Platform } from "react-native";
+import { Platform, AsyncStorage } from "react-native";
 import KeyboardSpacer from "react-native-keyboard-spacer";
 import { GiftedChat } from "react-native-gifted-chat";
 import { createConsumer } from '@rails/actioncable';
@@ -13,15 +13,31 @@ global.addEventListener = () => {};
 const consumer = createConsumer(`ws://${DOMAIN}/cable?api_only=true`);
 
 function ChatScreen(props) {
-  const [user_id] = useState(props.user.user.id)
+  const [userId, setUserId] = useState(null);
 
   useLayoutEffect(() => {
     props.getMessages(props.chatroomId)
+    handleCurrentUser()
   }, []);
 
   useEffect(() => {
     props.getMessages(props.chatroomId)
+    handleCurrentUser()
   }, []);
+
+  const handleCurrentUser = async () => {
+    if (props.user.user == null) {
+      await loadUser();
+    }else if(userId == null){
+      setUserId(props.user.user.id)
+    }
+  }
+
+  const loadUser = async () => {
+    const userStorage = await AsyncStorage.getItem("user");
+    let currentUser = JSON.parse(userStorage)
+    setUserId(currentUser.id);
+  }
 
   const chatChannel = useMemo(() => {
     return consumer.subscriptions.create({ channel: 'MoveRecordChannel', room: 'chat' }, {
@@ -58,7 +74,7 @@ function ChatScreen(props) {
         messages={props.messages}
         onSend={messagesLocal => onSend(messagesLocal)}
         user={{
-          _id: user_id
+          _id: userId
         }}
       />
       {Platform.OS === "android" ? <KeyboardSpacer /> : null}

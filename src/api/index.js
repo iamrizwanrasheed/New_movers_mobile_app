@@ -956,16 +956,18 @@ export const RoomDetails = async token => {
 export const getChatroomMessages = async (token, chatroomId)  => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const companyKey = await getApiKey(company);
 
   return fetch(`${customUrl}messages?id=${chatroomId}`, {
     method: "GET",
-    headers: getHeaders(token, API_OOMOVERS_KEY)
+    headers: getHeaders(token, companyKey)
   }).then(response => response.json());
 };
 
 export const createChatroomMessages = async (token, data)  => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const companyKey = await getApiKey(company);
 
   return axios({
     method: 'post',
@@ -975,6 +977,14 @@ export const createChatroomMessages = async (token, data)  => {
       chatroom_name: 'crew',
       body: data.body
     },
-    headers: getHeaders(token, API_OOMOVERS_KEY)
+    headers: getHeaders(token, companyKey)
   });
 };
+
+const getApiKey = async company => {
+  var company_key = API_OOMOVERS_KEY;
+  if (company !== "oomovers") {
+    company_key = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
+  }
+  return company_key;
+}
