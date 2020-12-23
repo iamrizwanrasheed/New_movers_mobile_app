@@ -3,11 +3,11 @@ import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { getChatroomMessagesAction, sendChatroomMessageAction, receivedChatroomMessageAction } from "../../actions/Moves/ChatAction";
 import { View, Text } from "native-base";
-import { Platform, AsyncStorage } from "react-native";
-import KeyboardSpacer from "react-native-keyboard-spacer";
-import { GiftedChat } from "react-native-gifted-chat";
+import { AsyncStorage } from "react-native";
+import { GiftedChat, Send, InputToolbar , Bubble} from "react-native-gifted-chat";
 import { createConsumer } from '@rails/actioncable';
 import { DOMAIN } from '../../constants/ApiOomovers';
+import { Entypo } from '@expo/vector-icons'; 
 
 global.addEventListener = () => {};
 const consumer = createConsumer(`ws://${DOMAIN}/cable?api_only=true`);
@@ -50,7 +50,7 @@ function ChatScreen(props) {
             user: {
               _id: data.user_id,
               name: data.username,
-              avatar: data.avatar
+              avatar: data.avatar 
             }
           }
           props.receivedMessage(messageData)
@@ -67,17 +67,76 @@ function ChatScreen(props) {
     props.sendMessage(data)
   }
 
+  function renderSend(props) {
+    return (
+        <Send
+            {...props}
+            containerStyle={{ borderWidth: 0}}
+        >
+            <View style={{marginRight: 8, marginBottom: 5, width: 35, height: 35, backgroundColor: "#4285f4", borderRadius: 50}}>
+                <Entypo name="paper-plane" size={20} color="white" style={{marginLeft: 6, marginTop: 6}}/>
+            </View>
+        </Send>
+    );
+  }
+
+  const renderInputToolbar = (props) => {
+    return ( 
+            <InputToolbar 
+                {...props}
+                placeholder="New message..."
+                containerStyle={{
+                  marginLeft: 5,
+                  marginRight: 5,
+                  borderWidth: .5,
+                  borderColor: '#aaa',
+                  borderRadius: 50
+                }}
+            />
+    );
+  }
+
+  const renderBubble = (props) => {
+    return (
+      <Bubble
+        {...props}
+        wrapperStyle={{
+            left: {
+                backgroundColor: 'white',
+                borderColor: '#eeeeee',
+                borderWidth: 1
+            },
+            right: {
+                backgroundColor: '#eeeeee',
+            }
+        }}
+        textStyle={{
+            right: {
+                color: '#555',
+            },
+            left: {
+                color: '#555',
+            }
+        }}
+      />
+    );
+  }
+
   return (
     <View style={{ flex: 1 }}>
       <Text>{props.messages.count}</Text>
       <GiftedChat
+        renderUsernameOnMessage={true}
+        renderInputToolbar={renderInputToolbar}
+        alwaysShowSend={true}
+        renderSend={renderSend}
+        renderBubble={renderBubble}
         messages={props.messages}
         onSend={messagesLocal => onSend(messagesLocal)}
         user={{
           _id: userId
         }}
       />
-      {Platform.OS === "android" ? <KeyboardSpacer /> : null}
     </View>
   );
 }

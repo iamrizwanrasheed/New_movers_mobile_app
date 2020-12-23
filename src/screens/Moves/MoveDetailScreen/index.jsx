@@ -3,7 +3,7 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
-import React, { useEffect, useState, useLayoutEffect } from "react";
+import React, { useEffect, useState, useLayoutEffect, Fragment } from "react";
 import * as Font from "expo-font";
 import Modal from "react-native-modal";
 import SegmentedControlTab from "react-native-segmented-control-tab";
@@ -1191,111 +1191,115 @@ function MoveDetailScreen(props) {
           </View>
         )}
 
-        {!move.isFetching &&
-          stateData.permissions &&
-          stateData.permissions.can_edit_my_moves &&
-          (stateActionName === "start" || stateActionName === "stop") && (
-            <FabTimePicker
-              type={stateActionName}
-              backgroundColor={stateActionColor}
-              icon={stateActionIcon}
-              handleActionButton={handleActionButton}
-              ActionName={stateActionName}
-            />
-          )}
-
-        {/** @type {stateData?.unconfirmed &&
-          typeof stateData?.unconfirmed === "string" &&
-          stateData?.unconfirmed?.toLowerCase().indexOf("company")}
-        */}
-
-        {route?.params?.unconfirmed &&
-        route?.params?.unconfirmed.toLowerCase().indexOf("company") >= 0 ? (
-          <View>
-            <Fab
-              active
-              direction="up"
-              containerStyle={{
-                width: "100%",
-                flexDirection: "row",
-                justifyContent: "flex-end"
-              }}
-              style={{ minWidth: 200, backgroundColor: "#4285f4" }}
-              position="bottomRight"
-              onPress={() => confirmLocale(stateData.move.id)}
-            >
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  backgroundColor: "#4285f4"
-                }}
-              >
-                <FontAwesome5 color="white" name="check" size={15} />
-                <Text
-                  style={{
-                    marginLeft: 10,
-                    color: "white",
-                    fontSize: 15,
-                    fontWeight: "700",
-                    textTransform: "capitalize"
-                  }}
-                >
-                  Confirm Company
-                </Text>
-              </View>
-            </Fab>
-          </View>
-        ) : !move.isFetching &&
-          !isComplete &&
-          (stateActionName === "confirm" ||
-            (stateData?.permissions?.can_edit_my_moves &&
-              stateData.sub_stage !== "Payment" &&
-              stateData.sub_stage !== "Post" &&
-              stateActionName &&
-              stateActionName !== "start" &&
-              stateActionName !== "stop")) ? (
-          <View>
-            <Fab
-              active={false}
-              direction="up"
-              containerStyle={{
-                width: "100%",
-                flexDirection: "row",
-                justifyContent: "flex-end"
-              }}
-              style={{ minWidth: 150, backgroundColor: stateActionColor }}
-              position="bottomRight"
-              onPress={() => handleActionButton(stateActionName)}
-            >
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center"
-                }}
-              >
-                <FontAwesome5
-                  color="white"
-                  name={stateActionIcon || "spinner"}
-                  size={15}
+        {selectedIndex === 0 ? (
+          <Fragment>
+            {!move.isFetching &&
+              stateData.permissions &&
+              stateData.permissions.can_edit_my_moves &&
+              (stateActionName === "start" || stateActionName === "stop") && (
+                <FabTimePicker
+                  type={stateActionName}
+                  backgroundColor={stateActionColor}
+                  icon={stateActionIcon}
+                  handleActionButton={handleActionButton}
+                  ActionName={stateActionName}
                 />
-                <Text
-                  style={{
-                    marginLeft: 10,
-                    color: "white",
-                    fontSize: 15,
-                    fontWeight: "700",
-                    textTransform: "capitalize"
+              )}
+
+            {/** @type {stateData?.unconfirmed &&
+              typeof stateData?.unconfirmed === "string" &&
+              stateData?.unconfirmed?.toLowerCase().indexOf("company")}
+            */}
+
+            {route?.params?.unconfirmed &&
+            route?.params?.unconfirmed.toLowerCase().indexOf("company") >= 0 ? (
+              <View>
+                <Fab
+                  active
+                  direction="up"
+                  containerStyle={{
+                    width: "100%",
+                    flexDirection: "row",
+                    justifyContent: "flex-end"
                   }}
+                  style={{ minWidth: 200, backgroundColor: "#4285f4" }}
+                  position="bottomRight"
+                  onPress={() => confirmLocale(stateData.move.id)}
                 >
-                  {stateActionName}
-                </Text>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      backgroundColor: "#4285f4"
+                    }}
+                  >
+                    <FontAwesome5 color="white" name="check" size={15} />
+                    <Text
+                      style={{
+                        marginLeft: 10,
+                        color: "white",
+                        fontSize: 15,
+                        fontWeight: "700",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      Confirm Company
+                    </Text>
+                  </View>
+                </Fab>
               </View>
-            </Fab>
-          </View>
-        ) : null}
+            ) : !move.isFetching &&
+              !isComplete &&
+              (stateActionName === "confirm" ||
+                (stateData?.permissions?.can_edit_my_moves &&
+                  stateData.sub_stage !== "Payment" &&
+                  stateData.sub_stage !== "Post" &&
+                  stateActionName &&
+                  stateActionName !== "start" &&
+                  stateActionName !== "stop")) ? (
+              <View>
+                <Fab
+                  active={false}
+                  direction="up"
+                  containerStyle={{
+                    width: "100%",
+                    flexDirection: "row",
+                    justifyContent: "flex-end"
+                  }}
+                  style={{ minWidth: 150, backgroundColor: stateActionColor }}
+                  position="bottomRight"
+                  onPress={() => handleActionButton(stateActionName)}
+                >
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "center",
+                      alignItems: "center"
+                    }}
+                  >
+                    <FontAwesome5
+                      color="white"
+                      name={stateActionIcon || "spinner"}
+                      size={15}
+                    />
+                    <Text
+                      style={{
+                        marginLeft: 10,
+                        color: "white",
+                        fontSize: 15,
+                        fontWeight: "700",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      {stateActionName}
+                    </Text>
+                  </View>
+                </Fab>
+              </View>
+            ) : null}
+          </Fragment>
+        ) : null }
 
         {/* {!move.isFetching &&
         !isComplete &&
