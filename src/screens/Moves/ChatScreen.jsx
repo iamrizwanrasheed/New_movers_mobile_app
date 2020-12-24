@@ -73,7 +73,7 @@ function ChatScreen(props) {
             {...props}
             containerStyle={{ borderWidth: 0}}
         >
-            <View style={{marginRight: 8, marginBottom: 5, width: 35, height: 35, backgroundColor: "#4285f4", borderRadius: 50}}>
+            <View style={{marginRight: 8, marginBottom: 6, width: 35, height: 35, backgroundColor: "#4285f4", borderRadius: 50}}>
                 <Entypo name="paper-plane" size={20} color="white" style={{marginLeft: 6, marginTop: 6}}/>
             </View>
         </Send>
@@ -89,8 +89,13 @@ function ChatScreen(props) {
                   marginLeft: 5,
                   marginRight: 5,
                   borderWidth: .5,
-                  borderColor: '#aaa',
-                  borderRadius: 50
+                  borderColor: '#cccccc',
+                  borderRadius: 50,
+                  marginBottom: 8,
+                  borderWidth: 1,
+                  borderTopWidth: 1,
+                  borderTopColor: "#cccccc",
+                  paddingTop: 3
                 }}
             />
     );
@@ -118,6 +123,10 @@ function ChatScreen(props) {
                 color: '#555',
             }
         }}
+        timeTextStyle={{
+          right: { color: '#444444' }
+        }}
+        usernameStyle={{ fontSize: 10, textTransform: 'uppercase', marginTop: 3 }}
       />
     );
   }
