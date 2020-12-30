@@ -83,20 +83,20 @@ function ChatScreen(props) {
   const renderInputToolbar = (props) => {
     return ( 
             <InputToolbar 
-                {...props}
-                placeholder="New message..."
-                containerStyle={{
-                  marginLeft: 5,
-                  marginRight: 5,
-                  borderWidth: .5,
-                  borderColor: '#cccccc',
-                  borderRadius: 50,
-                  marginBottom: 8,
-                  borderWidth: 1,
-                  borderTopWidth: 1,
-                  borderTopColor: "#cccccc",
-                  paddingTop: 3
-                }}
+              {...props}
+              placeholder="New message..."
+              containerStyle={{
+                marginLeft: 5,
+                marginRight: 5,
+                borderWidth: .5,
+                borderColor: '#cccccc',
+                borderRadius: 50,
+                marginBottom: 16,
+                borderWidth: 1,
+                borderTopWidth: 1,
+                borderTopColor: "#cccccc",
+                paddingTop: 3
+              }}
             />
     );
   }
@@ -144,6 +144,12 @@ function ChatScreen(props) {
         onSend={messagesLocal => onSend(messagesLocal)}
         user={{
           _id: userId
+        }}
+
+        listViewProps={{
+          style: {
+            marginBottom: 26
+          },
         }}
       />
     </View>
