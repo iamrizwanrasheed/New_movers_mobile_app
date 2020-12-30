@@ -8,8 +8,7 @@ import {
   FILTERS_COMPLETE,
   LOADING_STATUS_SEARCH_IN_HEADER,
   SEARCH_INPUT,
-  TYPE_SEARCH,
-  ESTIMATORS_IDS
+  TYPE_SEARCH
 } from "../../constants/headersInput";
 
 import { leadsMoves, bookedMoves, completeMoves } from "../../api";
@@ -27,12 +26,6 @@ import {
 } from "./commonHeaderAndMoves";
 
 const item = "HEADER";
-
-const estimatorIdsActions = estimatorIds => ({
-  type: ESTIMATORS_IDS,
-  item,
-  estimatorIds
-});
 
 const searchInput = (inputForSearch, type) => ({
   type: SEARCH_INPUT,
@@ -224,7 +217,6 @@ const searchComplete = ({
 };
 
 export {
-  estimatorIdsActions,
   searchInput,
   cleanLead,
   filterLead,

@@ -12,6 +12,7 @@ const mapStateToProps = state => ({
   headerSearchStatus: false,
   headerOpen: false
 });
+
 const mapDispatchToProps = dispatch => ({
   fetchMyMoves: bindActionCreators(bookedMovesAction, dispatch),
   fetchMyMovesForScroll: bindActionCreators(
