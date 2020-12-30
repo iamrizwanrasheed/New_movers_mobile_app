@@ -20,6 +20,10 @@ const robotoBold = require("./src/assets/fonts/Roboto-Bold.ttf");
 const openSansRegular = require("./src/assets/fonts/OpenSans-Regular.ttf");
 const openSansSemiBold = require("./src/assets/fonts/OpenSans-SemiBold.ttf");
 
+console.disableYellowBox = true;
+console.error = (error) => error.apply;
+
+
 export default function App() {
   const [is_ready, set_is_ready] = useState(false);
 

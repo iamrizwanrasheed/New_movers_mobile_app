@@ -1,6 +1,7 @@
 /* eslint-disable camelcase */
-import FormData from "form-data";
 import { AsyncStorage } from "react-native";
+import FormData from "form-data";
+import axios from 'axios';
 
 import {
   API_OOMOVERS_KEY,
@@ -141,16 +142,15 @@ export const companyValidation = async company => {
     return Promise.resolve(true);
   }
 
+  const url = `${
+    DOMAIN === "bookamove.com" ? "https" : "http"
+  }://oomovers.${DOMAIN}/api/v1/get_api_keys?account_subdomain=${company}`;
+
   try {
-    const companyResponse = await fetch(
-      `${
-        DOMAIN === "bookamove.com" ? "https" : "http"
-      }://oomovers.${DOMAIN}/api/v1/get_api_keys?account_subdomain=${company}`,
-      {
-        method: "GET",
-        headers: getHeaders(undefined, API_OOMOVERS_KEY)
-      }
-    );
+    const companyResponse = await fetch(url, {
+      method: "GET",
+      headers: getHeaders("", API_OOMOVERS_KEY)
+    });
 
     if (companyResponse.status === 200 && companyResponse.ok) {
       const credentials = await companyResponse.json();
@@ -161,6 +161,7 @@ export const companyValidation = async company => {
 
     return Promise.reject(new Error("Invalid company"));
   } catch (err) {
+    console.log(err);
     return Promise.reject(new Error("An unexpected error has occurred"));
   }
 };
@@ -762,7 +763,7 @@ export const movedetails = async (token, company, id) => {
 
 // API for driver to save CONFIRM STATUS in database
 export const setConfirmAPI = async (token, company, id) => {
-  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company); 
   if (company === "oomovers") {
     return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
       method: "GET",
@@ -951,3 +952,39 @@ export const RoomDetails = async token => {
     headers: getHeaders(token, API_OOMOVERS_KEY)
   }).then(response => response.json());
 };
+
+export const getChatroomMessages = async (token, chatroomId)  => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const companyKey = await getApiKey(company);
+
+  return fetch(`${customUrl}messages?id=${chatroomId}`, {
+    method: "GET",
+    headers: getHeaders(token, companyKey)
+  }).then(response => response.json());
+};
+
+export const createChatroomMessages = async (token, data)  => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const companyKey = await getApiKey(company);
+
+  return axios({
+    method: 'post',
+    url: `${customUrl}messages`,
+    data: {
+      chatroom_id: data.chatroom_id,
+      chatroom_name: 'crew',
+      body: data.body
+    },
+    headers: getHeaders(token, companyKey)
+  });
+};
+
+const getApiKey = async company => {
+  var company_key = API_OOMOVERS_KEY;
+  if (company !== "oomovers") {
+    company_key = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
+  }
+  return company_key;
+}

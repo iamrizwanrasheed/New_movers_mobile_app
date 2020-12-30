@@ -3,9 +3,8 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
-import React, { useEffect, useState, useLayoutEffect } from "react";
+import React, { useEffect, useState, useLayoutEffect, Fragment } from "react";
 import * as Font from "expo-font";
-import KeyboardSpacer from "react-native-keyboard-spacer";
 import Modal from "react-native-modal";
 import SegmentedControlTab from "react-native-segmented-control-tab";
 import Spinner from "react-native-loading-spinner-overlay";
@@ -29,7 +28,6 @@ import {
 } from "native-base";
 
 import { FontAwesome5 } from "@expo/vector-icons";
-import { GiftedChat } from "react-native-gifted-chat";
 
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
@@ -57,7 +55,6 @@ import RenderCompleteMoveModal from "./CompleteMoveModal";
 import styles from "./stylesNative";
 
 import {
-  onSend,
   showCardExpand,
   submitWho,
   submitReview,
@@ -68,6 +65,7 @@ import {
   submitLoadingDetails,
   updateRooms
 } from "./submitFunctions";
+import ChatScreen from "../ChatScreen";
 
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
@@ -90,18 +88,6 @@ function MoveDetailScreen(props) {
   const [cardType, setCardType] = useState("");
   const [companyName, setStateCompanyName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages] = useState([
-    {
-      _id: 1,
-      text: "Hello developer",
-      createdAt: new Date(),
-      user: {
-        _id: 2,
-        name: "React Native",
-        avatar: "https://placeimg.com/140/140/any"
-      }
-    }
-  ]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [showSave, setShowSave] = useState(false);
   // Message to show on app
@@ -1201,122 +1187,119 @@ function MoveDetailScreen(props) {
           </Container>
         ) : (
           <View style={{ flex: 1 }}>
-            <GiftedChat
-              messages={messages}
-              onSend={messagesSend => onSend(messagesSend)}
-              user={{
-                _id: 1
-              }}
-            />
-            {Platform.OS === "android" ? <KeyboardSpacer /> : null}
+            <ChatScreen chatroomId={stateData.chatroom_id}></ChatScreen>
           </View>
         )}
 
-        {!move.isFetching &&
-          stateData.permissions &&
-          stateData.permissions.can_edit_my_moves &&
-          (stateActionName === "start" || stateActionName === "stop") && (
-            <FabTimePicker
-              type={stateActionName}
-              backgroundColor={stateActionColor}
-              icon={stateActionIcon}
-              handleActionButton={handleActionButton}
-              ActionName={stateActionName}
-            />
-          )}
-
-        {/** @type {stateData?.unconfirmed &&
-          typeof stateData?.unconfirmed === "string" &&
-          stateData?.unconfirmed?.toLowerCase().indexOf("company")}
-        */}
-
-        {route?.params?.unconfirmed &&
-        route?.params?.unconfirmed.toLowerCase().indexOf("company") >= 0 ? (
-          <View>
-            <Fab
-              active
-              direction="up"
-              containerStyle={{
-                width: "100%",
-                flexDirection: "row",
-                justifyContent: "flex-end"
-              }}
-              style={{ minWidth: 200, backgroundColor: "#4285f4" }}
-              position="bottomRight"
-              onPress={() => confirmLocale(stateData.move.id)}
-            >
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  backgroundColor: "#4285f4"
-                }}
-              >
-                <FontAwesome5 color="white" name="check" size={15} />
-                <Text
-                  style={{
-                    marginLeft: 10,
-                    color: "white",
-                    fontSize: 15,
-                    fontWeight: "700",
-                    textTransform: "capitalize"
-                  }}
-                >
-                  Confirm Company
-                </Text>
-              </View>
-            </Fab>
-          </View>
-        ) : !move.isFetching &&
-          !isComplete &&
-          (stateActionName === "confirm" ||
-            (stateData?.permissions?.can_edit_my_moves &&
-              stateData.sub_stage !== "Payment" &&
-              stateData.sub_stage !== "Post" &&
-              stateActionName &&
-              stateActionName !== "start" &&
-              stateActionName !== "stop")) ? (
-          <View>
-            <Fab
-              active={false}
-              direction="up"
-              containerStyle={{
-                width: "100%",
-                flexDirection: "row",
-                justifyContent: "flex-end"
-              }}
-              style={{ minWidth: 150, backgroundColor: stateActionColor }}
-              position="bottomRight"
-              onPress={() => handleActionButton(stateActionName)}
-            >
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center"
-                }}
-              >
-                <FontAwesome5
-                  color="white"
-                  name={stateActionIcon || "spinner"}
-                  size={15}
+        {selectedIndex === 0 ? (
+          <Fragment>
+            {!move.isFetching &&
+              stateData.permissions &&
+              stateData.permissions.can_edit_my_moves &&
+              (stateActionName === "start" || stateActionName === "stop") && (
+                <FabTimePicker
+                  type={stateActionName}
+                  backgroundColor={stateActionColor}
+                  icon={stateActionIcon}
+                  handleActionButton={handleActionButton}
+                  ActionName={stateActionName}
                 />
-                <Text
-                  style={{
-                    marginLeft: 10,
-                    color: "white",
-                    fontSize: 15,
-                    fontWeight: "700",
-                    textTransform: "capitalize"
+              )}
+
+            {/** @type {stateData?.unconfirmed &&
+              typeof stateData?.unconfirmed === "string" &&
+              stateData?.unconfirmed?.toLowerCase().indexOf("company")}
+            */}
+
+            {route?.params?.unconfirmed &&
+            route?.params?.unconfirmed.toLowerCase().indexOf("company") >= 0 ? (
+              <View>
+                <Fab
+                  active
+                  direction="up"
+                  containerStyle={{
+                    width: "100%",
+                    flexDirection: "row",
+                    justifyContent: "flex-end"
                   }}
+                  style={{ minWidth: 200, backgroundColor: "#4285f4" }}
+                  position="bottomRight"
+                  onPress={() => confirmLocale(stateData.move.id)}
                 >
-                  {stateActionName}
-                </Text>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      backgroundColor: "#4285f4"
+                    }}
+                  >
+                    <FontAwesome5 color="white" name="check" size={15} />
+                    <Text
+                      style={{
+                        marginLeft: 10,
+                        color: "white",
+                        fontSize: 15,
+                        fontWeight: "700",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      Confirm Company
+                    </Text>
+                  </View>
+                </Fab>
               </View>
-            </Fab>
-          </View>
-        ) : null}
+            ) : !move.isFetching &&
+              !isComplete &&
+              (stateActionName === "confirm" ||
+                (stateData?.permissions?.can_edit_my_moves &&
+                  stateData.sub_stage !== "Payment" &&
+                  stateData.sub_stage !== "Post" &&
+                  stateActionName &&
+                  stateActionName !== "start" &&
+                  stateActionName !== "stop")) ? (
+              <View>
+                <Fab
+                  active={false}
+                  direction="up"
+                  containerStyle={{
+                    width: "100%",
+                    flexDirection: "row",
+                    justifyContent: "flex-end"
+                  }}
+                  style={{ minWidth: 150, backgroundColor: stateActionColor }}
+                  position="bottomRight"
+                  onPress={() => handleActionButton(stateActionName)}
+                >
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "center",
+                      alignItems: "center"
+                    }}
+                  >
+                    <FontAwesome5
+                      color="white"
+                      name={stateActionIcon || "spinner"}
+                      size={15}
+                    />
+                    <Text
+                      style={{
+                        marginLeft: 10,
+                        color: "white",
+                        fontSize: 15,
+                        fontWeight: "700",
+                        textTransform: "capitalize"
+                      }}
+                    >
+                      {stateActionName}
+                    </Text>
+                  </View>
+                </Fab>
+              </View>
+            ) : null}
+          </Fragment>
+        ) : null }
 
         {/* {!move.isFetching &&
         !isComplete &&

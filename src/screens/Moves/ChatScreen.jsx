@@ -1,49 +1,170 @@
-import React, { useEffect, useState } from "react";
-import { View } from "native-base";
-import { Platform } from "react-native";
-import KeyboardSpacer from "react-native-keyboard-spacer";
-import { GiftedChat } from "react-native-gifted-chat";
+import React, { useEffect, useState, useLayoutEffect, useMemo } from "react";
+import { connect } from "react-redux";
+import { bindActionCreators } from "redux";
+import { getChatroomMessagesAction, sendChatroomMessageAction, receivedChatroomMessageAction } from "../../actions/Moves/ChatAction";
+import { View, Text } from "native-base";
+import { AsyncStorage } from "react-native";
+import { GiftedChat, Send, InputToolbar , Bubble} from "react-native-gifted-chat";
+import { createConsumer } from '@rails/actioncable';
+import { DOMAIN } from '../../constants/ApiOomovers';
+import { Entypo } from '@expo/vector-icons'; 
 
-export default function ChatScreen() {
-  const [messages, setMessages] = useState([]);
+global.addEventListener = () => {};
+const consumer = createConsumer(`ws://${DOMAIN}/cable?api_only=true`);
 
-  useEffect(() => {
-    setMessages([
-      {
-        _id: 1,
-        text: "Hello developer",
-        createdAt: new Date(),
-        user: {
-          _id: 2,
-          name: "React Native",
-          avatar: "https://placeimg.com/140/140/any"
-        }
-      }
-    ]);
+function ChatScreen(props) {
+  const [userId, setUserId] = useState(null);
+
+  useLayoutEffect(() => {
+    props.getMessages(props.chatroomId)
+    handleCurrentUser()
   }, []);
 
-  function onSend(messagesLocal = []) {
-    setMessages(GiftedChat.append(messages, messagesLocal));
+  useEffect(() => {
+    props.getMessages(props.chatroomId)
+    handleCurrentUser()
+  }, []);
+
+  const handleCurrentUser = async () => {
+    if (props.user.user == null) {
+      await loadUser();
+    }else if(userId == null){
+      setUserId(props.user.user.id)
+    }
+  }
+
+  const loadUser = async () => {
+    const userStorage = await AsyncStorage.getItem("user");
+    let currentUser = JSON.parse(userStorage)
+    setUserId(currentUser.id);
+  }
+
+  const chatChannel = useMemo(() => {
+    return consumer.subscriptions.create({ channel: 'MoveRecordChannel', room: 'chat' }, {
+      received(data) {
+        if(data.chatroom_id == props.chatroomId) {
+          let messageData = {
+            _id: data.id,
+            text: data.body,
+            createdAt: data.created_at,
+            user: {
+              _id: data.user_id,
+              name: data.username,
+              avatar: data.avatar 
+            }
+          }
+          props.receivedMessage(messageData)
+        }
+      },
+    });
+  }, []);
+
+  function onSend(messagesLocal) {
+    let data = {
+      chatroom_id: props.chatroomId,
+      body: messagesLocal[0]["text"]
+    }
+    props.sendMessage(data)
+  }
+
+  function renderSend(props) {
+    return (
+        <Send
+            {...props}
+            containerStyle={{ borderWidth: 0}}
+        >
+            <View style={{marginRight: 8, marginBottom: 6, width: 35, height: 35, backgroundColor: "#4285f4", borderRadius: 50}}>
+                <Entypo name="paper-plane" size={20} color="white" style={{marginLeft: 6, marginTop: 6}}/>
+            </View>
+        </Send>
+    );
+  }
+
+  const renderInputToolbar = (props) => {
+    return ( 
+            <InputToolbar 
+              {...props}
+              placeholder="New message..."
+              containerStyle={{
+                marginLeft: 5,
+                marginRight: 5,
+                borderWidth: .5,
+                borderColor: '#cccccc',
+                borderRadius: 50,
+                marginBottom: 16,
+                borderWidth: 1,
+                borderTopWidth: 1,
+                borderTopColor: "#cccccc",
+                paddingTop: 3
+              }}
+            />
+    );
+  }
+
+  const renderBubble = (props) => {
+    return (
+      <Bubble
+        {...props}
+        wrapperStyle={{
+            left: {
+                backgroundColor: 'white',
+                borderColor: '#eeeeee',
+                borderWidth: 1
+            },
+            right: {
+                backgroundColor: '#eeeeee',
+            }
+        }}
+        textStyle={{
+            right: {
+                color: '#555',
+            },
+            left: {
+                color: '#555',
+            }
+        }}
+        timeTextStyle={{
+          right: { color: '#444444' }
+        }}
+        usernameStyle={{ fontSize: 10, textTransform: 'uppercase', marginTop: 3 }}
+      />
+    );
   }
 
   return (
     <View style={{ flex: 1 }}>
+      <Text>{props.messages.count}</Text>
       <GiftedChat
-        messages={messages}
+        renderUsernameOnMessage={true}
+        renderInputToolbar={renderInputToolbar}
+        alwaysShowSend={true}
+        renderSend={renderSend}
+        renderBubble={renderBubble}
+        messages={props.messages}
         onSend={messagesLocal => onSend(messagesLocal)}
         user={{
-          _id: 1
+          _id: userId
+        }}
+
+        listViewProps={{
+          style: {
+            marginBottom: 26
+          },
         }}
       />
-      {Platform.OS === "android" ? <KeyboardSpacer /> : null}
     </View>
   );
 }
 
-ChatScreen.navigationOptions = ({ navigation }) => ({
-  title: "Chat",
-  headerTintColor: "#fff",
-  headerStyle: {
-    backgroundColor: navigation.getParam("color")
-  }
+const mapStateToProps = state => ({ messages: state.chatMessages,
+  user: state.user
 });
+const mapDispatchToProps = dispatch => ({
+  getMessages: bindActionCreators(getChatroomMessagesAction, dispatch),
+  sendMessage: bindActionCreators(sendChatroomMessageAction, dispatch),
+  receivedMessage: bindActionCreators(receivedChatroomMessageAction, dispatch)
+});
+
+const ChatContainer = connect(mapStateToProps, mapDispatchToProps)(ChatScreen);
+
+export default ChatContainer;
