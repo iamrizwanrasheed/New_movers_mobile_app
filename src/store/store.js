@@ -15,6 +15,7 @@ import scheduleReducer from "../reducers/scheduleReducer";
 import userReducer from "../reducers/userReducer";
 import profileReducer from "../reducers/profileReducer";
 import chatMessagesReducer from '../reducers/chatMessagesReducer';
+import notificationsReducer from '../reducers/notificationsReducer';
 
 // Middleware
 const middleware = () => applyMiddleware(thunk); // logger
@@ -32,7 +33,8 @@ export default createStore(
     schedule: scheduleReducer,
     user: userReducer,
     profile: profileReducer,
-    chatMessages: chatMessagesReducer
+    chatMessages: chatMessagesReducer,
+    notifications: notificationsReducer
   }),
   middleware()
 );

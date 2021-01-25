@@ -19,6 +19,8 @@ import SearchMovesContainer from "../containers/Moves/MoveSearch";
 import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
 import StatementContainer from "../containers/Statement/StatementContainer";
+import NotificationContainer from "../containers/Notifications";
+
 
 /**
  * auth import
@@ -43,6 +45,8 @@ import AdminScheduleHeader from "./HeaderNavigations/Schedule/AdminScheduleHeade
 
 import StatementHeaderTitle from "./HeaderNavigations/Statement";
 import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
+import { NotificationsHeaderTitle } from "./HeaderNavigations/Notifications";
+
 
 // import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
@@ -175,6 +179,23 @@ function TabNavigatorBottom() {
         }}
       />
       <TabBottom.Screen
+        name="Notifications"
+        component={NotificationContainer}
+        options={{
+          tabBarIcon: ({ color }) => {
+            const iconName = `bell`;
+            return (
+              <FontAwesome
+                name={iconName}
+                size={20}
+                color={color}
+                style={{ top: 1 }}
+              />
+            );
+          }
+        }}
+      />
+      <TabBottom.Screen
         name="Profile"
         component={ProfileContainer}
         options={{
@@ -282,6 +303,10 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 3) {
+            return <NotificationsHeaderTitle />;
+          }
+
+          if (route?.state?.index === 4) {
             if (userState?.role?.role_level >= 85) {
               return <AdminProfileHeader navigation={navigation} />;
             }

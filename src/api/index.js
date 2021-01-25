@@ -988,3 +988,25 @@ const getApiKey = async company => {
   }
   return company_key;
 }
+
+export const getNotifications = async (token)  => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const companyKey = await getApiKey(company);
+
+  return fetch(`${customUrl}notifications`, {
+    method: "GET",
+    headers: getHeaders(token, companyKey)
+  }).then(response => response.json());
+};
+
+export const deleteNotification = async (token, id)  => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  const companyKey = await getApiKey(company);
+
+  return fetch(`${customUrl}notifications/${id}`, {
+    method: "DELETE",
+    headers: getHeaders(token, companyKey)
+  }).then(response => response.json());
+};

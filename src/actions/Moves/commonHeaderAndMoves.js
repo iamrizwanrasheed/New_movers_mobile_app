@@ -68,3 +68,13 @@ export const receivedChatroomMessages = (data, type) => ({
   type,
   data
 })
+
+export const fetchNotifications = (data, type) => ({
+  type,
+  data
+});
+
+export const removeNotification = (data, type) => ({
+  type,
+  data
+});
