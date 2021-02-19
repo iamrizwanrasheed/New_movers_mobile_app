@@ -210,11 +210,11 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
               alignItems: "center",
               flexDirection: "row",
               flexWrap: "wrap",
-              marginTop: 5
+              // marginTop: 5
             }}
           >
             {route?.name === "BOOKED" ? null : (
-              <View style={{ width: 100 }}>
+              <View style={{ width: move.unconfirmed ? 100 : 0 }}>
                 {move.unconfirmed ? (
                   <View
                     style={{
@@ -250,9 +250,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
             {route?.name === "BOOKED" ? null : (
               <TouchableOpacity
                 style={{
-                  marginLeft: 10,
                   marginRight: 10,
-                  marginTop: 5,
+                  // marginTop: 5,
                   // flex: 1,
                   flexDirection: "row",
                   flexWrap: "wrap"
