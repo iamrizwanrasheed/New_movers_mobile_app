@@ -164,7 +164,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     style={{ color: "#e74c3c" }}
                   />
                 ) : null}
-                {`${getFormattedClientName(move.client_name || "")}`}
+                {`${getFormattedClientName((route?.name === "COMPLETE" ? move.name : move.client_name )|| "")}`}
               </Text>
               <Text style={styles.cardTextTime}>
                 {`${getFormattedDateMoves(move.move_time)}`}
@@ -176,17 +176,16 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                 <Text>{move.move_subsource_id}</Text>
               </View>
             )}
-
             <View>
               <Text
                 style={
                   route?.name === "COMPLETE" && parseInt(move.balance_due) !== 0
                     ? {
-                        color: "#444",
+                        color: "red",
                         fontWeight: "bold"
                       }
                     : {
-                        color: "#444"
+                        color: "#444",
                       }
                 }
               >
@@ -198,7 +197,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       route?.name,
                       parseInt(move.balance_due) === 0
                         ? move.total_cost
-                        : move.balance_due
+                        : `Due: ${move.balance_due}`
                     )}
               </Text>
             </View>
