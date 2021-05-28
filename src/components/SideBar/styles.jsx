@@ -2,8 +2,11 @@ import styled from "styled-components";
 
 const ContentDarkLogo = styled.View`
   flex: 1;
+  flex-direction: row;
+  align-items: center;
   height: 100px;
   padding-top: 20px;
+  padding-left: 14px;
   margin-top: 24px;
 `;
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { ImageBackground, AsyncStorage } from "react-native";
+import { Image, AsyncStorage } from "react-native";
 import {
   Ionicons,
   FontAwesome,
@@ -42,12 +42,19 @@ export default function SideBar({ navigation }) {
     <Container>
       <Content>
         <ContentDarkLogo>
-          <ImageBackground
+          <Image
+            style={{ width: "90%", height: "50%" }}
             source={DarkLogo}
-            style={{borderWidth:0,borderColor:'red',alignSelf:'center',
-            flex:1,marginLeft:30,marginRight:30,width:150
+            style={{
+              borderWidth: 0,
+              borderColor: "red",
+              alignSelf: "center",
+              flex: 1,
+              marginLeft: 30,
+              marginRight: 30,
+              width: 150
             }}
-            imageStyle={{resizeMode:'contain' ,padding:30}}
+            imageStyle={{ resizeMode: "contain", padding: 30 }}
           />
         </ContentDarkLogo>
 
