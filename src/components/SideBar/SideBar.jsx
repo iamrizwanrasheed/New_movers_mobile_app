@@ -1,5 +1,5 @@
 import React from "react";
-import { ImageBackground, AsyncStorage } from "react-native";
+import { Image, AsyncStorage } from "react-native";
 import {
   Ionicons,
   FontAwesome,
@@ -11,7 +11,7 @@ import { Container, Content, List, ListItem } from "native-base";
 import { ContentDarkLogo, TextVersionApp, ContentList, Title } from "./styles";
 
 const app = require("../../../app.json");
-const DarkLogo = require("../../images/logo_dark.png");
+const DarkLogo = require("../../images/drawer-logo.png");
 
 const routes = [
   {
@@ -42,12 +42,10 @@ export default function SideBar({ navigation }) {
     <Container>
       <Content>
         <ContentDarkLogo>
-          <ImageBackground
+          <Image
+            style={{ width: "90%", height: "50%" }}
             source={DarkLogo}
-            style={{
-              height: "100%"
-            }}
-          />
+           />
         </ContentDarkLogo>
 
         <ContentList>
