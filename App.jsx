@@ -1,8 +1,9 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { Provider } from "react-redux";
-import * as Expo from "expo";
 import * as Font from "expo-font";
+import { LogBox } from "react-native";  
+import AppLoading from 'expo-app-loading';
 // import { Font } from "expo";
 import { Ionicons } from "@expo/vector-icons";
 import "react-native-gesture-handler";
@@ -20,9 +21,8 @@ const robotoBold = require("./src/assets/fonts/Roboto-Bold.ttf");
 const openSansRegular = require("./src/assets/fonts/OpenSans-Regular.ttf");
 const openSansSemiBold = require("./src/assets/fonts/OpenSans-SemiBold.ttf");
 
-console.disableYellowBox = true;
+LogBox.ignoreAllLogs(true);
 console.error = (error) => error.apply;
-
 
 export default function App() {
   const [is_ready, set_is_ready] = useState(false);
@@ -45,7 +45,7 @@ export default function App() {
   }, []);
 
   if (!is_ready) {
-    return <Expo.AppLoading />;
+    return <AppLoading />;
   }
 
   return (
