@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { KeyboardAvoidingView, View } from "react-native";
 
 import { Form, Label, Button } from "native-base";
-import { Dropdown } from "react-native-material-dropdown";
+import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import AddRoomDetails from "./AddRoom";
