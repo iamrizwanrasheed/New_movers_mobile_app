@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
-import { Dropdown } from "react-native-material-dropdown";
+import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { OutlinedTextField } from "rn-material-ui-textfield";
 
