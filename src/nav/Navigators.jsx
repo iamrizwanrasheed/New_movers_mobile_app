@@ -303,7 +303,7 @@ function AppNavigator() {
           }
 
           if (route?.state?.index === 3) {
-            return <NotificationsHeaderTitle />;
+            return <NotificationsHeaderTitle navigation={navigation} />;
           }
 
           if (route?.state?.index === 4) {
