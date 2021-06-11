@@ -2,11 +2,11 @@
 import React, { useState } from "react";
 import DatePicker from "react-native-datepicker";
 
-import { Dropdown } from "react-native-material-dropdown";
+import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { Form, Item, Label, Text } from "native-base";
 import { KeyboardAvoidingView, View } from "react-native";
-// import { OutlinedTextField } from "react-native-material-textfield";
+// import { OutlinedTextField } from "@anasmasood94/react-native-material-textfield";
 
 import { getFormattedDateWhenTime } from "../../utils/helperFunction";
 
