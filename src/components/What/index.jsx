@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { KeyboardAvoidingView, View } from "react-native";
 
 import { Form, Label, Button } from "native-base";
-import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
+import { Dropdown } from "react-native-material-dropdown-multiple";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import AddRoomDetails from "./AddRoom";
@@ -38,7 +38,8 @@ export default function WhatSection({
   onChangeTextHandler,
   actionsProps,
   timeout,
-  set_timeout
+  set_timeout,
+  specialCargosList,
 }) {
   // console.log(what,'what');
   const [stateWhat, setStateWhat] = useState({});
@@ -52,7 +53,7 @@ export default function WhatSection({
   const [moveSize, setMoveSize] = useState(what.descriptor);
   const [moveVolume, setMoveVolume] = useState(what.cargo_cubic);
   const [moveWeight, setMoveWeight] = useState(what.cargo_weight);
-  // const [specialCargo, setSpecialCargo] = useState("");
+  const [specialCargo, setSpecialCargo] = useState([]);
   const [whatNotes, setWhatNotes] = useState(what.cargo_note);
   // const [disableInput, setDisableInput] = useState(false);
   const [roomList] = useState(
@@ -62,7 +63,9 @@ export default function WhatSection({
   // const [selectedRoomList, setSelectedRoomList] = useState(
   //   whatRoomslist.length > 0 ? whatRoomslist : []
   // );
+
   const [specialCargoSelected, setSpecialCargoSelected] = useState([]);
+
   useEffect(() => {
     const {
       cargo_alert_id,
@@ -94,6 +97,29 @@ export default function WhatSection({
 
     // setrooms();
   }, [what, who, whatRoomslist]);
+
+  useEffect(() => {
+    const { special_cargo } = what;
+    const selectedSpecialCargo = [];
+    let special_cargo_list = special_cargo;
+
+    try {
+      if ( typeof special_cargo === 'string' && special_cargo.includes("[")) {
+        special_cargo_list = JSON.parse(JSON.parse(special_cargo));
+      }
+    }
+    catch (err) {
+    }
+
+    if ( typeof special_cargo_list === 'object') {
+      special_cargo_list.forEach(cargo => {
+        const item = specialCargosList.find(item => item.label === cargo);
+        if (item) selectedSpecialCargo.push(item);
+      });
+    }
+
+    setSpecialCargo(selectedSpecialCargo);
+  }, [what, specialCargosList])
 
   const all_cargo_descriptors = [];
 
@@ -183,6 +209,15 @@ export default function WhatSection({
     );
     // what.cargo_weight = val;
     // editWhat(stateWhat);
+  }
+
+  function onChangeSpecialCargo(values) {
+    const specialCargoValues = values.map((value) => value.label);
+    const newWhat = { ...stateWhat, special_cargo: specialCargoValues };
+
+    setSpecialCargo(values);
+    setStateWhat(newWhat);
+    editWhat(newWhat);
   }
 
   function onChangemoveVolume(val) {
@@ -607,6 +642,54 @@ export default function WhatSection({
                   />
               </View>
            </View> */}
+
+          <View
+            style={{
+              flexDirection: "row",
+              marginBottom: 5,
+              justifyContent: "center",
+              alignItems: "center"
+            }}
+          >
+            <View style={{ flex: 1, marginRight: 5 }}>
+              <Label numberOfLines={1} style={styles.lablenew}>
+                Special Cargo
+              </Label>
+              <Dropdown
+                value={specialCargo}
+                fontSize={14}
+                activeLineWidth={0}
+                lineWidth={0}
+                placeholder="Special Cargo"
+                multiple={true}
+                placeholderStyle={{
+                  color: "#cccccc",
+                  fontFamily: "OpenSans-bold",
+                  fontSize: 14
+                }}
+                textColor="#444444"
+                data={specialCargosList}
+                labelHeight={15}
+                pickerStyle={{
+                  borderBottomColor: "transparent",
+                  paddingLeft: 8,
+                  borderWidth: 0
+                }}
+                dropdownOffset={{ top: 0, left: 20 }}
+                containerStyle={{
+                  width: "100%",
+                  paddingLeft: 5,
+                  height: 56.2,
+                  backgroundColor: "white",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                  borderColor: "#cccccc"
+                }}
+                onChangeText={onChangeSpecialCargo}
+              />
+            </View>
+          </View>
+
           <View style={{ flexDirection: "row" }}>
             <View
               style={{
