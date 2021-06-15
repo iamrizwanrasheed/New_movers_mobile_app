@@ -129,6 +129,7 @@ function MoveDetailScreen(props) {
 
   const [whatRooms, setWhatRooms] = useState([]);
   const [whatRoomsList, setWhatRoomsList] = useState([]);
+  const [specialCargosList, setspecialCargosList] = useState([]);
   // const [whatSectionOnly, setWhatSectionOnly] = useState(false);
   const [specialCargosList, setspecialCargosList] = useState([]);
   async function company() {
@@ -818,6 +819,7 @@ function MoveDetailScreen(props) {
                     loadingDetailsFunction={submitLoadingDetails}
                     stateData={stateData}
                     setLoadingfun={setLoadingfun}
+                    specialCargosList={specialCargosList}
                     editShowSave={editShowSave}
                     setStateDatafun={setStateDatafun}
                     whatRoomsDetails={whatRoomsDetails}
