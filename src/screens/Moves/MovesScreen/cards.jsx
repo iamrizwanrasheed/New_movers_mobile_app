@@ -86,7 +86,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     colorPaymentAlert = "#e74c3c";
   }
 
-  function showTextRight(routeName, valueForShow) {
+  function showTextRight(routeName, valueForShow, isDue=false) {
     // in LEADS move.move_time
     if (routeName === "LEADS") {
       return getFormattedDateMoves(valueForShow);
@@ -101,7 +101,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     }
 
     // in COMPLETE is move.total_cost
-    return `$${valueForShow}`;
+    return `${isDue ? 'Due: ': ''}$${valueForShow}`;
   }
 
   let membersForBooked = "";
@@ -197,7 +197,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       route?.name,
                       parseInt(move.balance_due) === 0
                         ? move.total_cost
-                        : `Due: ${move.balance_due}`
+                        : move.balance_due,
+                      parseInt(move.balance_due) !== 0
                     )}
               </Text>
             </View>
