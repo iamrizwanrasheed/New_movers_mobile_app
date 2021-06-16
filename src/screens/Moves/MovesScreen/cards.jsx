@@ -116,6 +116,25 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     });
   }
 
+  const userNameDisplay = (name) => {
+    if(!name) return "" 
+    let names = name.split(' ')
+    return [names[0], names[names.length -1][0]].join(' ')
+  }
+
+  const showCrewNames = () => {
+    const crewNamesList = [move.lead_name, move.mover_2_name, move.mover_3_name, move.mover_4_name, move.mover_5_name, move.mover_6_name]
+    let crewNames = ""
+    
+    crewNamesList.map((name) => {
+      if (crewNames != "" && name) 
+        crewNames += ", "
+      crewNames += userNameDisplay(name)
+    })
+    
+    return crewNames
+  }
+
   return (
     <View
       style={{
@@ -156,19 +175,46 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
             }}
           >
             <View>
-              <Text style={styles.cardTextName}>
-                {move.confirmed === 0 && route?.name !== "BOOKED" ? (
-                  <FontAwesome
-                    name="exclamation-triangle"
-                    size={16}
-                    style={{ color: "#e74c3c" }}
-                  />
-                ) : null}
-                {`${getFormattedClientName((route?.name === "COMPLETE" ? move.name : move.client_name )|| "")}`}
-              </Text>
-              <Text style={styles.cardTextTime}>
-                {`${getFormattedDateMoves(move.move_time)}`}
-              </Text>
+              <View style={styles.cardNameContainer}>
+                <View>
+                  <Text style={styles.cardTextName}>
+                    {move.confirmed === 0 && route?.name !== "BOOKED" ? (
+                      <FontAwesome
+                        name="exclamation-triangle"
+                        size={16}
+                        style={{ color: "#e74c3c" }}
+                      />
+                    ) : null}
+                    {`${getFormattedClientName((route?.name === "COMPLETE" ? move.name : move.client_name )|| "")}`}
+                  </Text>
+                  <Text style={styles.cardTextTime}>
+                    {`${getFormattedDateMoves(move.move_time)}`}
+                  </Text>
+                </View>
+
+                <Text style={styles.crewNames} numberOfLines={1} ellipsizeMode='end'>{showCrewNames()}</Text>
+              </View>
+
+              <View style={{flexDirection: "row", marginTop: 10}}>
+                { move.unconfirmed && move.unconfirmed !== "" ? (
+                    <View style={styles.confirmContainer}>
+                      <FontAwesome
+                        name="exclamation-triangle"
+                        size={16}
+                        style={{ color: "#fff",marginLeft: 10, marginRight:10,justifyContent:'center' ,position:"absolute"}}
+                      />
+                      <Text style={{color:"white",fontSize:16}}>CONFIRM</Text>
+                    </View>
+                  )
+                    : null}
+                
+                {move.move_type_alert_id ? (
+                    <View style={[{borderColor: colorMoveTypeAlert}, styles.alertContainer]}>
+                      <Text style={{fontSize:14}}>{move.move_type_alert_id}</Text>
+                    </View>
+                  )
+                  : null}
+              </View>
             </View>
 
             {route?.name === "LEADS" && (

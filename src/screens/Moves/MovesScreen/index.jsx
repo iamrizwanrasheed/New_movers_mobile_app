@@ -114,7 +114,7 @@ function MovesScreen({
       return (
         <FlatList
           data={moves.data.sort(
-            (a, b) => new Date(b.move_time) - new Date(a.move_time)
+            (a, b) => new Date(a.move_time) - new Date(b.move_time)
           )}
           renderItem={({ item }) => (
             <View>
