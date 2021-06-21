@@ -125,6 +125,12 @@ function MoveDetailScreen(props) {
   const [showExpandWho, setShowExpandWho] = useState(true);
   const [showExpandReview, setShowExpandReview] = useState(true);
 
+  const [pianoSurchargeAmountList, setPianoSurchargeAmountList] = useState([]);
+  const [
+    pianoSurchargeDescriptionList,
+    setPianoSurchargeDescriptionList
+  ] = useState([]);
+
   const [timeout, set_timeout] = useState(0);
 
   const [whatRooms, setWhatRooms] = useState([]);
@@ -186,7 +192,6 @@ function MoveDetailScreen(props) {
         }
       });
     }
-
     // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
 
     //   RoomDetails(token).then(response => {
@@ -318,6 +323,8 @@ function MoveDetailScreen(props) {
 
   useEffect(() => {
     moveRecordDetails();
+    loadPianoSurchargeAmount();
+    loadPianoSurchargeDescription();
   }, [move]);
 
   function toggleCompleteModal() {
@@ -1124,6 +1131,10 @@ function MoveDetailScreen(props) {
                     timeout={timeout}
                     set_timeout={set_timeout}
                     updateCostsSelected={updateCostsSelected}
+                    pianoSurchargeAmountList={pianoSurchargeAmountList}
+                    pianoSurchargeDescriptionList={
+                      pianoSurchargeDescriptionList
+                    }
                   />
                 </ExpandableCard>
               )}
