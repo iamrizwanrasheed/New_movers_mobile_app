@@ -44,7 +44,9 @@ import {
   // updateMoveDetails,
   WhatRooms,
   movedetails,
-  RoomDetails
+  RoomDetails,
+  pianoSurchargeAmount,
+  pianoSurchargeDescription
 } from "../../../api";
 
 import onChangeTextHandler from "./ChangeTextHandler";
@@ -123,6 +125,9 @@ function MoveDetailScreen(props) {
   const [showExpandWho, setShowExpandWho] = useState(true);
   const [showExpandReview, setShowExpandReview] = useState(true);
 
+  const [pianoSurchargeAmountList, setPianoSurchargeAmountList] = useState([]);
+  const [pianoSurchargeDescriptionList, setPianoSurchargeDescriptionList] = useState([]);
+
   const [timeout, set_timeout] = useState(0);
 
   const [whatRooms, setWhatRooms] = useState([]);
@@ -183,7 +188,6 @@ function MoveDetailScreen(props) {
         }
       });
     }
-
     // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
 
     //   RoomDetails(token).then(response => {
@@ -215,6 +219,37 @@ function MoveDetailScreen(props) {
     //   });
     // });
   }
+
+  async function loadPianoSurchargeAmount() {
+    const token = await AsyncStorage.getItem("access_token");
+    const { data: pianoSurcharge } = await pianoSurchargeAmount(token);
+
+    if (pianoSurcharge && pianoSurcharge.length > 0) {
+      const pianoSurchargeAmountData = pianoSurcharge.map(cargo => (
+          {
+            value: cargo.description,
+            label: cargo.description
+          }
+        ));
+      setPianoSurchargeAmountList(pianoSurchargeAmountData);
+    }
+  }
+
+  async function loadPianoSurchargeDescription() {
+    const token = await AsyncStorage.getItem("access_token");
+    const { data: pianoSurcharge} = await pianoSurchargeDescription(token);
+
+    if (pianoSurcharge && pianoSurcharge.length > 0) {
+      const pianoSurchargeDescriptionData = pianoSurcharge.map(cargo => (
+          {
+            value: cargo.description,
+            label: cargo.description
+          }
+        ));
+      setPianoSurchargeDescriptionList(pianoSurchargeDescriptionData);
+    }
+  }
+
 
   async function moveRecordDetails() {
     setLoading(true);
@@ -300,10 +335,14 @@ function MoveDetailScreen(props) {
     loadFont();
     company();
     moveRecordDetails();
+    loadPianoSurchargeAmount();
+    loadPianoSurchargeDescription();
   }, []);
 
   useEffect(() => {
     moveRecordDetails();
+    loadPianoSurchargeAmount();
+    loadPianoSurchargeDescription();
   }, [move]);
 
   function toggleCompleteModal() {
@@ -1097,6 +1136,8 @@ function MoveDetailScreen(props) {
                     timeout={timeout}
                     set_timeout={set_timeout}
                     updateCostsSelected={updateCostsSelected}
+                    pianoSurchargeAmountList={pianoSurchargeAmountList}
+                    pianoSurchargeDescriptionList={pianoSurchargeDescriptionList}
                   />
                 </ExpandableCard>
               )}
