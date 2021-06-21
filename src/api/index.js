@@ -998,6 +998,40 @@ export const createChatroomMessages = async (token, data)  => {
   });
 };
 
+export const pianoSurchargeAmount = async (token) => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  let apiKey = API_OOMOVERS_KEY;
+
+  if (company !== "oomovers") {
+    apiKey = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+  }
+
+  return fetch(`${customUrl}piano_surcharge/piano_surcharge_amount`, {
+    method: "GET",
+    headers: getHeaders(token, apiKey)
+  }).then(response => response.json());
+}
+
+export const pianoSurchargeDescription = async (token) => {
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  let apiKey = API_OOMOVERS_KEY;
+
+  if (company !== "oomovers") {
+    apiKey = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+  }
+
+  return fetch(`${customUrl}piano_surcharge/piano_surcharge_description`, {
+    method: "GET",
+    headers: getHeaders(token, apiKey)
+  }).then(response => response.json());
+}
+
 const getApiKey = async company => {
   var company_key = API_OOMOVERS_KEY;
   if (company !== "oomovers") {
