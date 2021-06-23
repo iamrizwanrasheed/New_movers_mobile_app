@@ -1,4 +1,6 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Dimensions } from "react-native";
+
+const windowWidth = Dimensions.get('window').width;
 
 const styles = StyleSheet.create({
   cardTextTime: {
@@ -7,6 +9,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: "left",
     // paddingLeft: 10,
+    marginLeft: -2,
     fontWeight: "600",
     color: "#666",
     textTransform: "uppercase"
@@ -73,6 +76,44 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textTransform: "uppercase",
     color: "#666"
+  },
+  confirmContainer: {
+    backgroundColor: "red",
+    borderRadius: 50,
+    width: 120,
+    height: 30,
+    justifyContent: 'center',
+    textAlign: 'center',
+    paddingLeft: 30,
+    marginRight: 10
+  },
+  alertContainer: {
+    borderRadius: 14,
+    backgroundColor: "white",
+    borderWidth: 2,
+    height: 30,
+    paddingLeft: 12,
+    paddingRight: 12,
+    textAlign: 'center',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  cardNameContainer: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    color: "#444444",
+    fontFamily: "OpenSans-bold",
+    fontSize: 16,
+    width: windowWidth - 20
+  },
+  crewNames: {
+    display: "flex",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginLeft: 40,
+    width: "50%"
   }
 });
 
