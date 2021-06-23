@@ -192,7 +192,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </Text>
                 </View>
 
-                <Text style={styles.crewNames} numberOfLines={1} ellipsizeMode='end'>{showCrewNames()}</Text>
+                <Text style={styles.crewNames} numberOfLines={1} ellipsizeMode='tail'>{showCrewNames()}</Text>
               </View>
 
               <View style={{flexDirection: "row", marginTop: 10}}>
