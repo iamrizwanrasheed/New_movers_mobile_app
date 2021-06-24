@@ -147,7 +147,7 @@ function MoveCost({
                   permissions.can_edit_my_moves
                 )
               }
-              is24Hour
+              is24Hour={false}
               value={money.move_cost.minimum_time}
               handleActionButton={handleActionButton}
             />
@@ -172,7 +172,7 @@ function MoveCost({
                 permissions.can_edit_my_moves
               )
             }
-            is24Hour
+            is24Hour={false}
             value={money.move_cost.travel}
             handleActionButton={handleActionButton}
           />
@@ -192,7 +192,7 @@ function MoveCost({
                 permissions.can_edit_my_moves
               )
             }
-            is24Hour
+            is24Hour={false}
             value={money.move_cost.breaks}
             handleActionButton={handleActionButton}
           />
