@@ -98,6 +98,10 @@ function MoneySection(props) {
       set_surchargeSelected(!surchargeSelected);
     }
 
+    if (charge === "pianoSurchargeSelected") {
+      set_pianoSurchargeSelected(!pianoSurchargeSelected);
+    }
+
     if (charge === "tipSelected") {
       set_tipSelected(!tipSelected);
     }
@@ -553,6 +557,7 @@ function MoneySection(props) {
           packingSelected={packingSelected}
           otherCostSelected={otherCostSelected}
           surchargeSelected={surchargeSelected}
+          pianoSurchargeSelected={pianoSurchargeSelected}
           tipSelected={tipSelected}
           ferriesSelected={ferriesSelected}
           fuelSelected={fuelSelected}

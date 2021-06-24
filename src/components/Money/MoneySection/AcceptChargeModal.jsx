@@ -5,6 +5,7 @@ export default function AcceptChargeModal(
   packingSelected,
   otherCostSelected,
   surchargeSelected,
+  pianoSurchargeSelected,
   tipSelected,
   fuelSelected,
   ferriesSelected,
@@ -47,6 +48,11 @@ export default function AcceptChargeModal(
     move.surchage_selected !== surchargeSelected
       ? 0
       : money.surcharge.surcharge || 0;
+
+  const pianoSurchargeAmount =
+    move.piano_surcharge_selected !== pianoSurchargeSelected
+      ? 0
+      : money.piano_surcharge.amount || 0;
 
   const tipAmount =
     move.tip_selected !== tipSelected ? 0 : money.tip.tip_cost || 0;
@@ -221,6 +227,9 @@ export default function AcceptChargeModal(
     surchargeSelected,
     surchargeAmount,
 
+    pianoSurchargeSelected,
+    pianoSurchargeAmount,
+
     ferriesSelected,
     ferriesAmount,
 
@@ -259,6 +268,11 @@ export default function AcceptChargeModal(
     {
       fieldId: "move_record[surchage_selected]",
       value: surchargeSelected || false
+    },
+    ,
+    {
+      fieldId: "move_record[piano_surcharge_selected]",
+      value: pianoSurchargeSelected || false
     },
     {
       fieldId: "move_record[tip_selected]",
@@ -393,6 +407,10 @@ export default function AcceptChargeModal(
       value: surchargeAmount
     },
     {
+      fieldId: `piano_surcharge[${money.piano_surcharge.id}][amount]`,
+      value: pianoSurchargeAmount
+    },
+    {
       fieldId: `tip[${money.tip.id}][amount]`,
       value: tipAmount
     },
@@ -525,6 +543,8 @@ export default function AcceptChargeModal(
     otherCostAmount,
     surchargeSelected,
     surchargeAmount,
+    pianoSurchargeSelected,
+    pianoSurchargeAmount,
     tipSelected,
     tipAmount,
     ferriesSelected,
