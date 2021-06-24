@@ -7,7 +7,8 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     borderRadius: 5,
     overflow: "hidden",
-    fontSize: 16
+    fontSize: 16,
+    width: "100%"
   },
   textPicker: { fontSize: 16, marginLeft: 5 }
 });
