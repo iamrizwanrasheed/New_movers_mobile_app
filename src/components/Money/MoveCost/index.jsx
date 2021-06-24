@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React,{useState} from "react";
+import React, { useState } from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import {
@@ -13,7 +13,7 @@ import {
   getTotalHoursForShow
 } from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";
-import { Button } from 'react-native'
+import { Button } from "react-native";
 //import DatePicker from 'react-native-date-picker'
 import styles from "./stylesNatives";
 
@@ -33,9 +33,8 @@ function MoveCost({
   timeout,
   set_timeout
 }) {
-
-  const [date, setDate] = useState(new Date())
-  const [open, setOpen] = useState(false)
+  const [date, setDate] = useState(new Date());
+  const [open, setOpen] = useState(false);
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -139,25 +138,25 @@ function MoveCost({
             </Item>
           ) : (
             <>
-      <Button title="Open" onPress={() => setOpen(true)} />
-      <ButtonTimePicker
-      style={styles.input}
-      title="Min Total Time"
-      type="min_total_time"
-      isEditable={
-        !!(
-          (actionName === "start" ||
-            actionName === "stop" ||
-            actionName === "Send Invoice" ||
-            actionName === "submit") &&
-          permissions.can_edit_my_moves
-        )
-      }
-      is24Hour={false}
-      value={money.move_cost.minimum_time}
-      handleActionButton={handleActionButton}
-    />
-    </>
+              <Button title="Open" onPress={() => setOpen(true)} />
+              <ButtonTimePicker
+                style={styles.input}
+                title="Min Total Time"
+                type="min_total_time"
+                isEditable={
+                  !!(
+                    (actionName === "start" ||
+                      actionName === "stop" ||
+                      actionName === "Send Invoice" ||
+                      actionName === "submit") &&
+                    permissions.can_edit_my_moves
+                  )
+                }
+                is24Hour={false}
+                value={money.move_cost.minimum_time}
+                handleActionButton={handleActionButton}
+              />
+            </>
           )}
         </View>
       </View>

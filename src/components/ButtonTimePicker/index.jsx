@@ -36,8 +36,8 @@ function ButtonTimePicker({
   }
 
   function _handleDatePicked(typeParam, date) {
-    handleActionButton(typeParam, date);
     _hideDateTimePicker();
+    handleActionButton(typeParam, date);
   }
 
   useEffect(() => {
