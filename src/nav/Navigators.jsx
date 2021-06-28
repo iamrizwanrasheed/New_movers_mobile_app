@@ -145,23 +145,6 @@ function TabNavigatorBottom() {
         }}
       />
       <TabBottom.Screen
-        name="Moves"
-        component={MovesTop}
-        options={{
-          tabBarIcon: ({ color }) => {
-            const iconName = `truck`;
-            return (
-              <FontAwesome
-                name={iconName}
-                size={22}
-                color={color}
-                style={{ top: 1 }}
-              />
-            );
-          }
-        }}
-      />
-      <TabBottom.Screen
         name="Schedule"
         component={ScheduleContainer}
         options={{
@@ -178,6 +161,23 @@ function TabNavigatorBottom() {
           }
         }}
       />
+        <TabBottom.Screen
+            name="Moves"
+            component={MovesTop}
+            options={{
+                tabBarIcon: ({ color }) => {
+                    const iconName = `truck`;
+                    return (
+                        <FontAwesome
+                            name={iconName}
+                            size={22}
+                            color={color}
+                            style={{ top: 1 }}
+                        />
+                    );
+                }
+            }}
+        />
       <TabBottom.Screen
         name="Notifications"
         component={NotificationContainer}
