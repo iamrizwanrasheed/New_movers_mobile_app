@@ -234,7 +234,6 @@ function MoveDetailScreen(props) {
   }
 
   async function moveRecordDetails() {
-    setLoading(true);
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
@@ -355,15 +354,19 @@ function MoveDetailScreen(props) {
   /**
    * Generic move handleclick,
    */
-  function moveHandleClick(date, type, title, content) {
-    setTimeout(() => {
-      showAlert(
-        () => onPressOk(type, date, stateData, props),
-        undefined,
-        title,
-        content
-      );
-    }, 1000);
+  function moveHandleClick(date, type, title, content, hideConfirm = false) {
+    if (hideConfirm) {
+      onPressOk(type, date, stateData, props);
+    } else {
+      setTimeout(() => {
+        showAlert(
+          () => onPressOk(type, date, stateData, props),
+          undefined,
+          title,
+          content
+        );
+      }, 1000);
+    }
   }
 
   /**
@@ -388,39 +391,46 @@ function MoveDetailScreen(props) {
   async function handleActionButton(actionName, time) {
     let alertTitle;
     let alertContent;
+    const hide = true;
 
     switch (actionName) {
       case "min_total_time":
         alertTitle = "Update Minimum time for this move?";
         alertContent =
           "The value of the minimum time is used to estimate the cost of the move";
-        moveHandleClick(time, "min_total_time", alertTitle, alertContent);
+        moveHandleClick(time, "min_total_time", alertTitle, alertContent, hide);
         break;
       case "estimated_work_time":
         alertTitle = "Update Estimated Work time for this move?";
         alertContent =
           "The value of the estimation time is used to estimate the cost of the move";
-        moveHandleClick(time, "estimated_work_time", alertTitle, alertContent);
+        moveHandleClick(
+          time,
+          "estimated_work_time",
+          alertTitle,
+          alertContent,
+          hide
+        );
         break;
       case "start":
         alertTitle = "Start this move?";
         alertContent = "A start time will be recorded on the move contract.";
-        moveHandleClick(time, "start", alertTitle, alertContent);
+        moveHandleClick(time, "start", alertTitle, alertContent, hide);
         break;
       case "stop":
         alertTitle = "Stop this move?";
         alertContent = "A stop time will be recorded on the move contract.";
-        moveHandleClick(time, "stop", alertTitle, alertContent);
+        moveHandleClick(time, "stop", alertTitle, alertContent, hide);
         break;
       case "break":
         alertTitle = "Update break time for this move?";
         alertContent = "A break time will be recorded on the move contract.";
-        moveHandleClick(time, "break", alertTitle, alertContent);
+        moveHandleClick(time, "break", alertTitle, alertContent, hide);
         break;
       case "travel":
         alertTitle = "Update travel time for this move?";
         alertContent = "A Travel time will be recorded on the move contract.";
-        moveHandleClick(time, "travel", alertTitle, alertContent);
+        moveHandleClick(time, "travel", alertTitle, alertContent, hide);
         break;
       case "Send Invoice":
         alertTitle = "Send Invoice";
@@ -1206,7 +1216,7 @@ function MoveDetailScreen(props) {
           </Container>
         ) : (
           <View style={{ flex: 1 }}>
-            <ChatScreen chatroomId={stateData.chatroom_id}></ChatScreen>
+            <ChatScreen chatroomId={stateData.chatroom_id} />
           </View>
         )}
 
@@ -1318,7 +1328,7 @@ function MoveDetailScreen(props) {
               </View>
             ) : null}
           </Fragment>
-        ) : null }
+        ) : null}
 
         {/* {!move.isFetching &&
         !isComplete &&
