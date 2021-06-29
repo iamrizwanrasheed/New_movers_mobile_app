@@ -23,6 +23,7 @@ import {
   SET_PACKING_AMOUNT_DATA_SUCCESS,
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
+  SET_PIANO_SURCHARGE_DATA_SUCCESS,
   SET_TIP_AMOUNT_DATA_SUCCESS,
   SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
@@ -1176,6 +1177,21 @@ export const setSurchargeCostAmountDataSuccess = (
   hstTax
 });
 
+export const setPianoSurchargeDataSuccess = (
+  item,
+  newPianoSurchargeCost,
+  totalCostWithTaxes,
+  newBalanceDue,
+  hstTax
+) => ({
+  type: SET_PIANO_SURCHARGE_DATA_SUCCESS,
+  item,
+  newPianoSurchargeCost,
+  totalCostWithTaxes,
+  newBalanceDue,
+  hstTax
+});
+
 export const setTipAmountDataSuccess = (
   item,
   tipAmount,
@@ -1273,6 +1289,8 @@ export const updateCostsSelected = (
   otherCostAmount,
   surchargeSelected,
   surchargeAmount,
+  pianoSurchargeSelected,
+  pianoSurchargeAmount,
   tipSelected,
   tipAmount,
   ferriesSelected,
@@ -1356,6 +1374,8 @@ export const updateCostsSelected = (
           otherCostAmount,
           surchargeSelected,
           surchargeAmount,
+          pianoSurchargeSelected,
+          pianoSurchargeAmount,
           tipSelected,
           tipAmount,
           ferriesSelected,
@@ -2626,6 +2646,44 @@ export const updateSurchargeCostAmount = (
           totalCostWithTaxes,
           newBalanceDue,
           // pstTax,
+          hstTax
+        )
+      );
+    } else {
+      dispatch(updateDataError("MOVEDETAIL", response.error));
+    }
+  } catch (err) {
+    dispatch(updateDataFailure("MOVEDETAIL"));
+  }
+};
+
+export const updatePianoSurchargeCostAmount = (
+  moveId,
+  fieldsToUpdate,
+  newPianoSurchargeCost,
+  totalCostWithTaxes,
+  newBalanceDue,
+  hstTax
+) => async dispatch => {
+  dispatch(updateData("MOVEDETAIL"));
+  try {
+    const token = await AsyncStorage.getItem("access_token");
+    const company = await AsyncStorage.getItem("company");
+    const response = await updateMoveDetails(
+      token,
+      company,
+      moveId,
+      fieldsToUpdate,
+      []
+    );
+
+    if (response.status === "ok") {
+      dispatch(
+        setPianoSurchargeDataSuccess(
+          "MOVEDETAIL",
+          newPianoSurchargeCost,
+          totalCostWithTaxes,
+          newBalanceDue,
           hstTax
         )
       );

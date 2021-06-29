@@ -21,6 +21,7 @@ import Total from "../Total";
 import Packing from "../Packing";
 import OtherCost from "../OtherCost";
 import Surcharge from "../Surcharge";
+import PianoSurcharge from "../PianoSurcharge";
 import Fuel from "../Fuel";
 import StairCharge from "../StairCharge";
 
@@ -33,6 +34,7 @@ function MoneySection(props) {
   const [packingSelected, set_packingSelected] = useState(false);
   const [otherCostSelected, set_otherCostSelected] = useState(false);
   const [surchargeSelected, set_surchargeSelected] = useState(false);
+  const [pianoSurchargeSelected, set_pianoSurchargeSelected] = useState(false);
   const [tipSelected, set_tipSelected] = useState(false);
   const [ferriesSelected, set_ferriesSelected] = useState(false);
   const [fuelSelected, set_fuelSelected] = useState(false);
@@ -60,6 +62,7 @@ function MoneySection(props) {
     set_packingSelected(props.move.packing_selected || false);
     set_otherCostSelected(props.move.other_cost_selected || false);
     set_surchargeSelected(props.move.surchage_selected || false);
+    set_pianoSurchargeSelected(props.move.piano_surcharge_selected || false);
     set_tipSelected(props.move.tip_selected || false);
     set_ferriesSelected(props.move.ferries_selected || false);
     set_fuelSelected(props.move.fuel_cost_selected || false);
@@ -93,6 +96,10 @@ function MoneySection(props) {
 
     if (charge === "surchargeSelected") {
       set_surchargeSelected(!surchargeSelected);
+    }
+
+    if (charge === "pianoSurchargeSelected") {
+      set_pianoSurchargeSelected(!pianoSurchargeSelected);
     }
 
     if (charge === "tipSelected") {
@@ -157,6 +164,7 @@ function MoneySection(props) {
       packing_selected,
       other_cost_selected,
       surchage_selected,
+      piano_surcharge_selected,
       tip_selected,
       ferries_selected,
       fuel_cost_selected,
@@ -174,6 +182,7 @@ function MoneySection(props) {
     set_packingSelected(packing_selected || false);
     set_otherCostSelected(other_cost_selected || false);
     set_surchargeSelected(surchage_selected || false);
+    set_pianoSurchargeSelected(piano_surcharge_selected || false);
     set_tipSelected(tip_selected || false);
     set_ferriesSelected(ferries_selected || false);
     set_fuelSelected(fuel_cost_selected || false);
@@ -210,7 +219,9 @@ function MoneySection(props) {
     set_timeout,
     handleActionButton,
     updateCostsSelected,
-    provinceTaxes
+    provinceTaxes,
+    pianoSurchargeAmountList,
+    pianoSurchargeDescriptionList
   } = props;
 
   return (
@@ -384,6 +395,22 @@ function MoneySection(props) {
         />
       ) : null}
 
+      {money && move?.piano_surcharge_selected ? (
+        <PianoSurcharge
+          money={money}
+          permissions={permissions}
+          isComplete={isComplete}
+          onChangeTextHandler={onChangeTextHandler}
+          updatePianoSurchargeCostAmount={actionsProps.updatePianoSurchargeCostAmount}
+          updateCharges={actionsProps.updateCharges}
+          stateData={stateData}
+          timeout={timeout}
+          set_timeout={set_timeout}
+          pianoSurchargeAmountList={pianoSurchargeAmountList}
+          pianoSurchargeDescriptionList={pianoSurchargeDescriptionList}
+        />
+      ) : null}
+
       {/* Fuel section */}
       {money && move?.fuel_cost_selected ? (
         <Fuel
@@ -530,6 +557,7 @@ function MoneySection(props) {
           packingSelected={packingSelected}
           otherCostSelected={otherCostSelected}
           surchargeSelected={surchargeSelected}
+          pianoSurchargeSelected={pianoSurchargeSelected}
           tipSelected={tipSelected}
           ferriesSelected={ferriesSelected}
           fuelSelected={fuelSelected}
