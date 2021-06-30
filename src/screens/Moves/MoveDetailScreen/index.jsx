@@ -45,7 +45,7 @@ import {
   WhatRooms,
   movedetails,
   RoomDetails,
-  specialCargoDetails
+  specialCargoDetails,
   pianoSurchargeAmount,
   pianoSurchargeDescription
 } from "../../../api";
@@ -222,7 +222,6 @@ function MoveDetailScreen(props) {
     // });
   }
 
-<<<<<<< HEAD
   async function loadSpecialCargoDetails() {
     const token = await AsyncStorage.getItem("access_token");
     const { data: specialCargo} = await specialCargoDetails(token);
@@ -238,7 +237,6 @@ function MoveDetailScreen(props) {
     }
   }
 
-=======
   async function loadPianoSurchargeAmount() {
     const token = await AsyncStorage.getItem("access_token");
     const { data: pianoSurcharge } = await pianoSurchargeAmount(token);
@@ -269,8 +267,6 @@ function MoveDetailScreen(props) {
     }
   }
 
-
->>>>>>> origin/172-piano-surcharge
   async function moveRecordDetails() {
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
@@ -354,12 +350,9 @@ function MoveDetailScreen(props) {
     loadFont();
     company();
     moveRecordDetails();
-<<<<<<< HEAD
     loadSpecialCargoDetails();
-=======
     loadPianoSurchargeAmount();
     loadPianoSurchargeDescription();
->>>>>>> origin/172-piano-surcharge
   }, []);
 
   useEffect(() => {
