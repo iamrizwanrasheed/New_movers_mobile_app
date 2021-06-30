@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
+import { Dropdown } from "react-native-material-dropdown";
 import { KeyboardAvoidingView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 // import { OutlinedTextField } from "@anasmasood94/react-native-material-textfield";
