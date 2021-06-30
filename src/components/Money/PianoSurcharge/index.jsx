@@ -6,7 +6,7 @@ import { View, Text, Label } from "native-base";
 
 import { round } from "../../../utils/helperFunction";
 import styles from "./stylesNative";
-import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
+import { Dropdown } from "react-native-material-dropdown";
 
 const PianoSurcharge = ({
   isComplete,
