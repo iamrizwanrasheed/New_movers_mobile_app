@@ -227,9 +227,6 @@ export default function AcceptChargeModal(
     surchargeSelected,
     surchargeAmount,
 
-    pianoSurchargeSelected,
-    pianoSurchargeAmount,
-
     ferriesSelected,
     ferriesAmount,
 
@@ -253,7 +250,9 @@ export default function AcceptChargeModal(
 
     threePCashDiscountSelected,
     fivePSeniorsDiscountSelected,
-    tenPMidMonthDiscountSelected
+    tenPMidMonthDiscountSelected,
+    pianoSurchargeSelected,
+    pianoSurchargeAmount
   );
 
   const fieldsToUpdate = [

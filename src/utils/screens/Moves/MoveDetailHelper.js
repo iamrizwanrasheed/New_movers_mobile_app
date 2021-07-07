@@ -409,8 +409,6 @@ export const recalculateAllCosts = (
   otherCostAmount,
   surchargeSelected,
   surchargeAmount,
-  pianoSurchargeSelected,
-  pianoSurchargeAmount,
   ferriesSelected,
   ferriesAmount,
   settlementSelected,
@@ -431,7 +429,9 @@ export const recalculateAllCosts = (
   // 5% Discount
   fivePSeniorsDiscountSelected,
   // 10% Discount
-  tenPMidMonthDiscountSelected
+  tenPMidMonthDiscountSelected,
+  pianoSurchargeSelected,
+  pianoSurchargeAmount
 ) => {
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   const totalHours = getTotalHours(
