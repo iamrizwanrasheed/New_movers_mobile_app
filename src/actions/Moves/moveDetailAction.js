@@ -2890,7 +2890,8 @@ export const setCostHourlyStartAction = (
   newBalanceDue,
   timeStart,
   subStage,
-  timeDiff
+  timeDiff,
+  moveDiscountId
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
 
@@ -2907,15 +2908,15 @@ export const setCostHourlyStartAction = (
         value: newMoveCost
       },
       {
-        fieldId: `discount[${moveCostId}][discount]`,
+        fieldId: `discount[${moveDiscountId}][discount]`,
         value: newDiscount1Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount2]`,
+        fieldId: `discount[${moveDiscountId}][discount2]`,
         value: newDiscount2Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount3]`,
+        fieldId: `discount[${moveDiscountId}][discount3]`,
         value: newDiscount3Cost
       },
       {
@@ -2927,15 +2928,15 @@ export const setCostHourlyStartAction = (
         value: newInsuranceCost
       },
       {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        fieldId: `discount[${moveDiscountId}][discountthree_p_cash_discount]`,
         value: newTotalCostCalculateThreePercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        fieldId: `discount[${moveDiscountId}][discountfive_p_seniors_discount]`,
         value: newTotalCostCalculateFiveSeniorsPercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        fieldId: `discount[${moveDiscountId}][discountten_p_mid_month_discount]`,
         value: newTotalCostCalculateTenMidMonthPercent
       },
       {
@@ -3018,7 +3019,8 @@ export const setCostHourlyStopAction = (
   // pstTax,
   balanceDue,
   timeStop,
-  timeDiff
+  timeDiff,
+  moveDiscountId
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
   try {
@@ -3035,15 +3037,15 @@ export const setCostHourlyStopAction = (
         value: newMoveCost
       },
       {
-        fieldId: `discount[${moveCostId}][discount]`,
+        fieldId: `discount[${moveDiscountId}][discount]`,
         value: newDiscount1Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount2]`,
+        fieldId: `discount[${moveDiscountId}][discount2]`,
         value: newDiscount2Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount3]`,
+        fieldId: `discount[${moveDiscountId}][discount3]`,
         value: newDiscount3Cost
       },
       {
@@ -3055,15 +3057,15 @@ export const setCostHourlyStopAction = (
         value: newInsuranceCost
       },
       {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        fieldId: `discount[${moveDiscountId}][discountthree_p_cash_discount]`,
         value: newTotalCostCalculateThreePercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        fieldId: `discount[${moveDiscountId}][discountfive_p_seniors_discount]`,
         value: newTotalCostCalculateFiveSeniorsPercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        fieldId: `discount[${moveDiscountId}][discountten_p_mid_month_discount]`,
         value: newTotalCostCalculateTenMidMonthPercent
       },
       {
