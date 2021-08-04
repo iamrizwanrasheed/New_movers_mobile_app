@@ -45,6 +45,23 @@ const styles = StyleSheet.create({
   goButtonText: {
     color: "white",
     fontSize: 20
+  },
+  customLinks: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderBottomWidth: 0,
+    paddingTop: 50
+  },
+  customLeftLink: {
+    display: 'flex',
+    flexDirection: 'column',
+    color: 'blue'
+  },
+  customRightLink: {
+    display: 'flex',
+    flexDirection: 'column',
+    color: 'blue'
   }
 });
 
