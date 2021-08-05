@@ -320,7 +320,7 @@ function MoveDetailScreen(props) {
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
       if (data.unconfirmed) {
-        message = ` Unconfirmed by ${data.unconfirmed}`;
+        message = ` Unconfirmed by ${data.who.name} , ${data.how.truck.user.name}, ${data.how.truck.mover3.name}`;
       }
       // Check for substage Payment and Post and overwrite all message built with the following
       if (sub_stage === "Payment") {
