@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   },
   goButtonText: {
     color: "white",
-    fontSize: 15
+    fontSize: 20
   },
   customLeftLink: {
     paddingLeft: 20,
