@@ -49,19 +49,17 @@ const styles = StyleSheet.create({
   customLinks: {
     display: 'flex',
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    paddingTop: 16,
+    marginLeft: 32,
+    marginRight: 32,
     borderBottomWidth: 0,
-    paddingTop: 50
-  },
-  customLeftLink: {
-    display: 'flex',
-    flexDirection: 'column',
-    color: 'blue'
   },
   customRightLink: {
-    display: 'flex',
-    flexDirection: 'column',
-    color: 'blue'
+    display: "flex",
+    marginLeft: "auto",
+    color: '#4285f4',
+    fontFamily: 'Open Sans',
+    fontWeight: "bold"
   }
 });
 

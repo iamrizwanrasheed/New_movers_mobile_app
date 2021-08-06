@@ -82,7 +82,7 @@ function ForgotPasswordScreen({
             <Input
               autoCapitalize="none"
               autoCorrect={false}
-              placeholder="Account Sub Domain"
+              placeholder="Company Name"
               style={styles.textInput}
               onChangeText={text => onChangeSubDomain(text)}
               value={subDomain}
@@ -98,12 +98,6 @@ function ForgotPasswordScreen({
               Send Email
             </Text>
           </Button>
-
-          <Text style={styles.customLeftLink}
-              onPress={()=> navigate("LoginStack", { screen: "Login" })}>
-            {"<"} Return to Previous Page
-          </Text>
-
         </Form>
       </Content>
     </KeyboardAvoidingView>
