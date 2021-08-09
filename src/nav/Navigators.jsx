@@ -343,7 +343,7 @@ function LoginStack() {
         component={LoginCompanyContainer}
         options={{ headerShown: false }}
       />
-      <Stack.Screen name="ForgotPassword" component = {ForgotPasswordContainer}/>
+      <Stack.Screen name="Forgot Password" component = {ForgotPasswordContainer}/>
     </Stack.Navigator>
   );
 }

@@ -83,6 +83,13 @@ function LoginScreen({
             />
           </Item>
 
+          <Item style={styles.customLinks}>
+            <Text style={styles.customRightLink}
+                onPress={() => navigate("LoginStack", { screen: "Forgot Password"})}>
+              Forgot Password?
+            </Text>
+          </Item>
+
           <Item style={styles.formItem}>
             <Input
               autoCapitalize="none"
@@ -114,18 +121,6 @@ function LoginScreen({
               <ActivityIndicator animating color="#ffff" size="small" />
             )}
           </Button>
-
-          <Item style={styles.customLinks}>
-            <Text style={styles.customLeftLink}
-                onPress={()=> navigate("LoginStack", { screen: "LoginCompany" })}>
-              {"<"} Return to {"\n"}
-              Previous Page
-            </Text>
-            <Text style={styles.customRightLink}
-                onPress={() => navigate("LoginStack", { screen: "ForgotPassword"})}>
-              Forgot Password?
-            </Text>
-          </Item>
         </Form>
       </Content>
     </KeyboardAvoidingView>
