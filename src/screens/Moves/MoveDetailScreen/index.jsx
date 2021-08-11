@@ -319,8 +319,19 @@ function MoveDetailScreen(props) {
         actionIcon = "cash-register";
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
+      unconfirmed_list = []
+      if (data.who.name){
+        unconfirmed_list[0] = data.who.name;
+      }
+      if (data?.how?.truck?.user){
+        unconfirmed_list[1] = data.how.truck.user.name;
+      }
+      if (data?.how?.truck?.mover3){
+        unconfirmed_list[2] = data.how.truck.mover3.name;
+      }
+
       if (data.unconfirmed) {
-        message = ` Unconfirmed by ${data.who.name} , ${data.how.truck.user.name}, ${data.how.truck.mover3.name}`;
+        message = ` Unconfirmed by ${unconfirmed_list}`;
       }
       // Check for substage Payment and Post and overwrite all message built with the following
       if (sub_stage === "Payment") {
