@@ -320,14 +320,26 @@ function MoveDetailScreen(props) {
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
       unconfirmed_list = []
-      if (data.who.name){
-        unconfirmed_list[0] = data.who.name;
+      if (data?.who?.name){
+        unconfirmed_list.push("Customer");
       }
       if (data?.how?.truck?.user){
-        unconfirmed_list[1] = data.how.truck.user.name;
+        unconfirmed_list.push(data.how.truck.user.name);
+      }
+      if (data?.how?.truck?.mover2){
+        unconfirmed_list.push(data.how.truck.mover2.name);
       }
       if (data?.how?.truck?.mover3){
-        unconfirmed_list[2] = data.how.truck.mover3.name;
+        unconfirmed_list.push(data.how.truck.mover3.name);
+      }
+      if (data?.how?.truck?.mover4){
+        unconfirmed_list.push(data.how.truck.mover4.name);
+      }
+      if (data?.how?.truck?.mover5){
+        unconfirmed_list.push(data.how.truck.mover5.name);
+      }
+      if (data?.how?.truck?.mover6){
+        unconfirmed_list.push(data.how.truck.mover6.name);
       }
 
       if (data.unconfirmed) {
@@ -683,7 +695,7 @@ function MoveDetailScreen(props) {
 
             <Content padder refreshControl={refreshControl()}>
               {stateAlert ? (
-                <Text style={styles.cardConfirmationText}>
+                <Text numberOfLines = { 1 } style={styles.cardConfirmationText}>
                   <FontAwesome5
                     name="exclamation-triangle"
                     size={12}
