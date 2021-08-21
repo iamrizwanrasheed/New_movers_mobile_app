@@ -1261,11 +1261,11 @@ export const getPaymentStateDataSuccess = (item, data = null) => ({
   data
 });
 
-export const setConfirmAction = moveRecordId => async dispatch => {
+export const setConfirmAction = (moveRecordId, moveRecordPending ) => async dispatch => {
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
-    await setConfirmAPI(token, company, moveRecordId);
+    await setConfirmAPI(token, company, moveRecordId, moveRecordPending);
 
     // if (response.status === "ok") {
     dispatch(setConfirmDataSuccess("MOVEDETAIL"));
