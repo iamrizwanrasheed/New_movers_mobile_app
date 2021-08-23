@@ -271,11 +271,12 @@ function MoveDetailScreen(props) {
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
+    const current_user_email = await AsyncStorage.getItem("current_email");
 
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
-      const { stage, sub_stage } = data; // , color
+      const { stage, sub_stage, unconfirmed_by, confirmed_by_customer, confirmed_by_truck, confirmed_by_helper1, confirmed_by_helper2,confirmed_by_helper3, confirmed_by_helper4, confirmed_by_helper5 } = data; // , color
       const { received } = data.move;
 
       let message;
@@ -297,16 +298,54 @@ function MoveDetailScreen(props) {
         // <i class="fas fa-file-invoice-dollar"></i>
       } else if (
         (stage === "Book" || stage === null) &&
-        !received &&
+        (unconfirmed_by !== "" && unconfirmed_by !== null) &&
         sub_stage !== "Invoice"
       ) {
-        // Move is Booked and need Confirm
-        actionColor = "#4285f4";
-        actionName = "confirm";
-        actionIcon = "check";
+        if (data?.how?.truck?.user?.email === current_user_email && !confirmed_by_truck){
+          // Move is Booked and need Confirm
+          actionColor = "#4285f4";
+          actionName = "confirm";
+          actionIcon = "check";
+        }
+        else if (data?.how?.truck?.mover2?.email === current_user_email && !confirmed_by_helper1){
+          // Move is Booked and need Confirm
+          actionColor = "#4285f4";
+          actionName = "confirm";
+          actionIcon = "check";
+        }
+        else if (data?.how?.truck?.mover3?.email === current_user_email && !confirmed_by_helper2){
+          // Move is Booked and need Confirm
+          actionColor = "#4285f4";
+          actionName = "confirm";
+          actionIcon = "check";
+        }
+        else if (data?.how?.truck?.mover4?.email === current_user_email && !confirmed_by_helper3){
+          // Move is Booked and need Confirm
+          actionColor = "#4285f4";
+          actionName = "confirm";
+          actionIcon = "check";
+        }
+        else if (data?.how?.truck?.mover5?.email === current_user_email && !confirmed_by_helper4){
+          // Move is Booked and need Confirm
+          actionColor = "#4285f4";
+          actionName = "confirm";
+          actionIcon = "check";
+        }
+        else if (data?.how?.truck?.mover6?.email === current_user_email && !confirmed_by_helper5){
+          // Move is Booked and need Confirm
+          actionColor = "#4285f4";
+          actionName = "confirm";
+          actionIcon = "check";
+        }
+        else if(!confirmed_by_customer){
+          // Move is Booked and need Confirm
+          actionColor = "#4285f4";
+          actionName = "confirm";
+          actionIcon = "check";
+        }
       } else if (
         (stage === "Book" || stage === null) &&
-        received &&
+        (unconfirmed_by === "" || unconfirmed_by === null) &&
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and is confirmed
