@@ -3022,7 +3022,9 @@ export const setCostHourlyStopAction = (
   balanceDue,
   timeStop,
   timeDiff,
-  moveDiscountId
+  moveDiscountId,
+  moveFuelId,
+  moveInsuranceId
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
   try {
@@ -3051,11 +3053,11 @@ export const setCostHourlyStopAction = (
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        fieldId: `fuel_cost[${moveFuelId}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        fieldId: `insurance[${moveInsuranceId}][insurance_cost]`,
         value: newInsuranceCost
       },
       {
