@@ -28,6 +28,7 @@ import NotificationContainer from "../containers/Notifications";
 
 import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
+import ForgotPasswordContainer from "../containers/Auth/ForgotPasswordContainer";
 
 import {
   HeaderLeftMoveDetails,
@@ -342,6 +343,7 @@ function LoginStack() {
         component={LoginCompanyContainer}
         options={{ headerShown: false }}
       />
+      <Stack.Screen name="Forgot Password" component = {ForgotPasswordContainer}/>
     </Stack.Navigator>
   );
 }

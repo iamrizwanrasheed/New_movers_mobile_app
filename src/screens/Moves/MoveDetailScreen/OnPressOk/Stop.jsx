@@ -100,7 +100,9 @@ function Stop(data, date, setCostHourlyStopAction) {
     allCost.newBalanceDue,
     timeStop,
     timeDiffFormatted,
-    data.money.discount.id
+    data.money.discount.id,
+    data.money.fuel.id,
+    data.money.insurance.id
   );
 }
 

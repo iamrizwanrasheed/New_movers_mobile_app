@@ -31,6 +31,60 @@ const getHeadersForm = (token, API_KEY) => ({
   Expires: 0
 });
 
+//API for forgot password
+export const send_password_email = async (data) => {
+  function testResult(result) {
+    if (result.error && result.status && result.status === "fail") {
+      if (result.error === "Invalid email or password") {
+        return Promise.reject(new Error(result.error));
+      }
+      return Promise.reject(new Error(`An unexpected error has occurred`));
+    }
+    if (Array.isArray(result.errors) && result.errors.length === 1) {
+      return Promise.reject(new Error(`${result.errors[0].detail}`));
+    }
+    return Promise.resolve(result);
+  }
+
+  let company = await AsyncStorage.getItem("company");
+  company = company.trim();
+
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  if (company === "oomovers") {
+    try {
+      const resetPasswordResponse = await fetch(`${customUrl}send_password_email`, {
+        method: "POST",
+        headers: getHeaders(undefined, API_OOMOVERS_KEY),
+        body: JSON.stringify(data)
+      });
+
+      const resetPasswordResponseJson = await resetPasswordResponse.json();
+
+      return testResult(resetPasswordResponseJson);
+    } catch (err) {
+      return Promise.reject(new Error(`An unexpected error has occurred`));
+    }
+  } else {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const resetPasswordResponse = await fetch(`${customUrl}send_password_email`, {
+        method: "POST",
+        headers: getHeaders(undefined, other_company_key),
+        body: JSON.stringify(data)
+      });
+
+      const resetPasswordResponseJson = await resetPasswordResponse.json();
+
+      return testResult(resetPasswordResponseJson);
+    } catch (err) {
+      return Promise.reject(new Error(`An unexpected error has occurred`));
+    }
+  }
+}
+
 // API for signin
 export const login = async (data, company) => {
   function testResult(result) {
@@ -762,10 +816,10 @@ export const movedetails = async (token, company, id) => {
 };
 
 // API for driver to save CONFIRM STATUS in database
-export const setConfirmAPI = async (token, company, id) => {
+export const setConfirmAPI = async (token, company, id, pending) => {
   const customUrl = API_OOMOVERS_CUSTOM_URL(company); 
   if (company === "oomovers") {
-    return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
+    return fetch(`${customUrl}set_confirm_move/${id}/${pending}`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -777,7 +831,7 @@ export const setConfirmAPI = async (token, company, id) => {
     );
 
     try {
-      return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
+      return fetch(`${customUrl}set_confirm_move/${id}/${pending}`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());
