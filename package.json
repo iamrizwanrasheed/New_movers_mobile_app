@@ -58,6 +58,7 @@
     "date-fns": "^2.11.1",
     "enzyme-to-json": "^3.4.2",
     "expo": "^37.0.12",
+    "expo-app-loading": "^1.1.2",
     "expo-font": "~8.1.1",
     "expo-react-native-adapter": "^3.0.1",
     "form-data": "^3.0.0",

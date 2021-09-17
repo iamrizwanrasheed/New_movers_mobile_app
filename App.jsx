@@ -6,12 +6,13 @@ import * as Font from "expo-font";
 // import { Font } from "expo";
 import { Ionicons } from "@expo/vector-icons";
 import "react-native-gesture-handler";
-// import "./src/config/ReactotronConfig";
+ import "./src/config/ReactotronConfig";
+ import AppLoading from 'expo-app-loading';
 
 import store from "./src/store/store";
 // import store from "./src/store/store.saga";
 import AppNavigator from "./src/nav/AppNavigator";
-
+import {Text} from 'native-base'
 // const Ionicons = require("native-base/Fonts/Ionicons.ttf");
 const Roboto = require("native-base/Fonts/Roboto.ttf");
 const Roboto_medium = require("native-base/Fonts/Roboto_medium.ttf");
@@ -45,7 +46,7 @@ export default function App() {
   }, []);
 
   if (!is_ready) {
-    return <Expo.AppLoading />;
+    return <AppLoading />;
   }
 
   return (
