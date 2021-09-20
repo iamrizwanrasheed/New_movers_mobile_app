@@ -1,6 +1,6 @@
 import React from "react";
 import { Label } from "native-base";
-import { Dropdown } from "react-native-material-dropdown";
+import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { TouchableOpacity, View } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";

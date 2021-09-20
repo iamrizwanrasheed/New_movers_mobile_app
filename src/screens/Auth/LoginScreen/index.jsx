@@ -40,6 +40,7 @@ function LoginScreen({
   }
 
   useEffect(() => {
+    console.log('in login scren');
     getCredentials();
   }, []);
 
