@@ -45,7 +45,17 @@ export default function SideBar({ navigation }) {
           <Image
             style={{ width: "90%", height: "50%" }}
             source={DarkLogo}
-           />
+            style={{
+              borderWidth: 0,
+              borderColor: "red",
+              alignSelf: "center",
+              flex: 1,
+              marginLeft: 30,
+              marginRight: 30,
+              width: 150
+            }}
+            imageStyle={{ resizeMode: "contain", padding: 30 }}
+          />
         </ContentDarkLogo>
 
         <ContentList>
