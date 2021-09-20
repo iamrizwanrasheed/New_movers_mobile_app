@@ -11,7 +11,7 @@ import { Container, Content, List, ListItem } from "native-base";
 import { ContentDarkLogo, TextVersionApp, ContentList, Title } from "./styles";
 
 const app = require("../../../app.json");
-const DarkLogo = require("../../images/logo_dark.png");
+const DarkLogo = require("../../images/drawer-logo.png");
 
 const routes = [
   {
@@ -44,9 +44,10 @@ export default function SideBar({ navigation }) {
         <ContentDarkLogo>
           <ImageBackground
             source={DarkLogo}
-            style={{
-              height: "100%"
+            style={{borderWidth:0,borderColor:'red',alignSelf:'center',
+            flex:1,marginLeft:30,marginRight:30,width:150
             }}
+            imageStyle={{resizeMode:'contain' ,padding:30}}
           />
         </ContentDarkLogo>
 
