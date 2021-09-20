@@ -361,6 +361,7 @@ function LoggedInRouter() {
 }
 
 function LoggedOutRouter() {
+ 
   return (
     <Stack.Navigator
       screenOptions={{ headerShown: false }}
@@ -373,6 +374,7 @@ function LoggedOutRouter() {
 }
 
 function RootLoggedOutRouter() {
+  
   return (
     <NavigationContainer>
       <LoggedOutRouter />

@@ -2,12 +2,12 @@
 import React, { useEffect, useState } from "react";
 
 // import { Chip, Selectize } from "react-native-material-selectize";
-import { Dropdown } from "react-native-material-dropdown";
+import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
 // import { FontAwesome5, Ionicons } from "@expo/vector-icons";
 
 import { Form, Label } from "native-base";
 import { Image, KeyboardAvoidingView, Text, View } from "react-native";
-// import { OutlinedTextField } from "@anasmasood94/react-native-material-textfield";
+// import { OutlinedTextField } from "rn-material-ui-textfield";
 
 import CustomInput from "../CustomInput";
 
