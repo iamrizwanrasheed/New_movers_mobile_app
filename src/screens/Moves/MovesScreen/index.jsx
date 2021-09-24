@@ -153,7 +153,7 @@ function MovesScreen({
             />
           </View>
         )}
-        onEndReached={() => handleLoadMore(headerType)}
+        onEndReached={() => moves.isFetching?Electron.log('*************already fetching**********'): handleLoadMore(headerType)}
         onEndReachedThreshold={0.5}
         initialNumToRender={20}
         keyExtractor={item => String(item?.move_id || "")}
@@ -178,10 +178,10 @@ function MovesScreen({
         {moves.data && !moves.isFetching && moves.data.length === 0 && (
           <NoMoves />
         )}
-
+<View>
         {!moves.isFetching && moves.data.length > 0 && fontLoaded && moves?.data
           ? FlatListRender(route?.name)
-          : null}
+          : null}</View>
       </Content>
     </Container>
   );

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { KeyboardAvoidingView, View } from "react-native";
 
 import { Form, Label, Button } from "native-base";
-import { Dropdown } from "@anasmasood94/react-native-material-dropdown";
+import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import AddRoomDetails from "./AddRoom";
@@ -97,6 +97,28 @@ export default function WhatSection({
 
     // setrooms();
   }, [what, who, whatRoomslist]);
+  useEffect(() => {
+    const { special_cargo } = what;
+    const selectedSpecialCargo = [];
+    let special_cargo_list = special_cargo;
+
+    try {
+      if ( typeof special_cargo === 'string' && special_cargo.includes("[")) {
+        special_cargo_list = JSON.parse(JSON.parse(special_cargo));
+      }
+    }
+    catch (err) {
+    }
+
+    if ( typeof special_cargo_list === 'object') {
+      special_cargo_list.forEach(cargo => {
+        const item = specialCargosList.find(item => item.label === cargo);
+        if (item) selectedSpecialCargo.push(item);
+      });
+    }
+
+    setSpecialCargo(selectedSpecialCargo);
+  }, [what, specialCargosList])
 
   useEffect(() => {
     const { special_cargo } = what;
@@ -228,7 +250,14 @@ export default function WhatSection({
     // what.cargo_cubic = val;
     editWhat(newWhat);
   }
+ function onChangeSpecialCargo(values) {
+    const specialCargoValues = values.map((value) => value.label);
+    const newWhat = { ...stateWhat, special_cargo: specialCargoValues };
 
+    setSpecialCargo(values);
+    setStateWhat(newWhat);
+    editWhat(newWhat);
+  }
   function onChangeWhatAlert(val) {
     setMoveTypeAlert(val);
     setStateWhat({ ...stateWhat, cargo_alert_id: val });
@@ -689,7 +718,6 @@ export default function WhatSection({
               />
             </View>
           </View>
-
           <View style={{ flexDirection: "row" }}>
             <View
               style={{
