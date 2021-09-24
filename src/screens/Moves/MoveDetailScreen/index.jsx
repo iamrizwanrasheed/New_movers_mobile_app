@@ -44,7 +44,8 @@ import {
   // updateMoveDetails,
   WhatRooms,
   movedetails,
-  RoomDetails
+  RoomDetails,
+  specialCargoDetails
 } from "../../../api";
 
 import onChangeTextHandler from "./ChangeTextHandler";
@@ -128,7 +129,7 @@ function MoveDetailScreen(props) {
   const [whatRooms, setWhatRooms] = useState([]);
   const [whatRoomsList, setWhatRoomsList] = useState([]);
   // const [whatSectionOnly, setWhatSectionOnly] = useState(false);
-
+  const [specialCargosList, setspecialCargosList] = useState([]);
   async function company() {
     const companyNameLocal = await AsyncStorage.getItem("company");
     setStateCompanyName(companyNameLocal);
@@ -215,7 +216,20 @@ function MoveDetailScreen(props) {
     //   });
     // });
   }
+  async function loadSpecialCargoDetails() {
+    const token = await AsyncStorage.getItem("access_token");
+    const { data: specialCargo} = await specialCargoDetails(token);
 
+    if (specialCargo && specialCargo.length > 0) {
+      const specialCargoData = specialCargo.map(cargo => (
+          {
+            value: cargo.id,
+            label: cargo.description
+          }
+        ));
+      setspecialCargosList(specialCargoData);
+    }
+  }
   async function moveRecordDetails() {
     setLoading(true);
     const moveRecordId = route?.params?.id;
@@ -300,6 +314,7 @@ function MoveDetailScreen(props) {
     loadFont();
     company();
     moveRecordDetails();
+    loadSpecialCargoDetails();
   }, []);
 
   useEffect(() => {
@@ -811,6 +826,7 @@ function MoveDetailScreen(props) {
                     actionsProps={props}
                     timeout={timeout}
                     set_timeout={set_timeout}
+                    specialCargosList={specialCargosList}
                     // roomsopenCloseexpancard={roomsopenCloseexpancard}
                   />
                   {renderAlerts(

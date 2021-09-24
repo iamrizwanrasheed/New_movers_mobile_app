@@ -177,7 +177,10 @@ async function submitWhat(
     {
       fieldId: "move_record[cargo_alert_importance]",
       value: item.cargo_alert_importance
-    }
+    },
+    {
+      fieldId: "move_record[special_cargo]",
+      value: item.special_cargo ? JSON.stringify(item.special_cargo) : ""}
   );
 
   const { data } = await updateMoveDetails(
