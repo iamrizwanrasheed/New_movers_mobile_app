@@ -101,7 +101,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     }
 
     // in COMPLETE is move.total_cost
-    return `$${valueForShow}`;
+    return `${valueForShow}`;
   }
 
   let membersForBooked = "";
@@ -196,8 +196,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   : showTextRight(
                       route?.name,
                       parseInt(move.balance_due) === 0
-                        ? move.total_cost
-                        : `Due: ${move.balance_due}`
+                        ? '$'+move.total_cost
+                        : `Due: $${move.balance_due}`
                     )}
               </Text>
             </View>
