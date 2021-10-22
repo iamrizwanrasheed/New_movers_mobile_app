@@ -10,7 +10,8 @@ const mapStateToProps = state => ({
   moves: state.completeMoves,
   headerType: "",
   headerSearchStatus: false,
-  headerOpen: false
+  headerOpen: false,
+  screen:"completed"
 });
 const mapDispatchToProps = dispatch => ({
   fetchMyMoves: bindActionCreators(completeMovesAction, dispatch),
