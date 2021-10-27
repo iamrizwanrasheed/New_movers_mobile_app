@@ -67,6 +67,7 @@ import {
   updateRooms
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
+import reactotron from "reactotron-react-native";
 
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
@@ -313,7 +314,7 @@ function MoveDetailScreen(props) {
     whatRoomsDetails();
     loadFont();
     company();
-    moveRecordDetails();
+  //  moveRecordDetails();
     loadSpecialCargoDetails();
   }, []);
 
@@ -522,7 +523,7 @@ function MoveDetailScreen(props) {
   }
 
   const isComplete = !!(stateData && stateData.stage === "Complete");
-
+reactotron.log('re renders');
   return (
     <>
       <View
@@ -603,7 +604,7 @@ function MoveDetailScreen(props) {
       >
         {selectedIndex === 0 ? (
           <Container style={{ marginTop: 30 }}>
-            {loading === true ? (
+            {!move.updating && loading === true ? (
               <ActivityIndicator
                 animating
                 color="#000"
@@ -1175,6 +1176,7 @@ function MoveDetailScreen(props) {
                 visible={move.updating}
                 textContent="Updating costs..."
                 textStyle={styles.spinnerTextStyle}
+              
               />
 
               {!move.isFetching && (
