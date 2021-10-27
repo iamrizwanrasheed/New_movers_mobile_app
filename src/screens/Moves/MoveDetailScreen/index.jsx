@@ -69,6 +69,7 @@ import {
   updateRooms
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
+import reactotron from "reactotron-react-native";
 
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
@@ -341,6 +342,13 @@ function MoveDetailScreen(props) {
       }
       setLoading(false);
     }
+    useLayoutEffect(() => {
+      whatRoomsDetails();
+      loadFont();
+      company();
+      //  moveRecordDetails();
+      loadSpecialCargoDetails();
+    }, []);
 
     function confirmLocale(moveID) {
       confirmAction(moveID);
