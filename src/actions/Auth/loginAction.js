@@ -6,7 +6,8 @@ import {
   FETCHING_DATA_ERROR_LOGIN,
   FETCHING_DATA_FAILURE_LOGIN,
   USER_LOAD,
-  USER_LOGOUT
+  USER_LOGOUT,
+  SET_EXPO_TOKEN
 } from "../../constants/ActionType";
 
 export const getData = item => ({
@@ -27,6 +28,11 @@ export const getDataSuccess = (item, data = null) => ({
 
 export const userSuccess = (item, data = null) => ({
   type: USER_LOAD,
+  item,
+  data
+});
+export const tokenSuccess = (item, data = null) => ({
+  type: SET_EXPO_TOKEN,
   item,
   data
 });

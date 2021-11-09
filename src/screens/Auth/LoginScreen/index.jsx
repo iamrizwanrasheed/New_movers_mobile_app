@@ -8,6 +8,7 @@ import {
   StatusBar
 } from "react-native";
 import { Content, Form, Item, Input, Button, Text } from "native-base";
+import { useSelector } from "react-redux";
 
 import styles from "./stylesNative";
 
@@ -20,6 +21,7 @@ function LoginScreen({
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const userState = useSelector(state => state.user);
 
   let passwordRef = useRef();
 
@@ -40,7 +42,7 @@ function LoginScreen({
   }
 
   useEffect(() => {
-    console.log('in login scren');
+    console.log("in login screen");
     getCredentials();
   }, []);
 
@@ -51,12 +53,12 @@ function LoginScreen({
     try {
       let company = await AsyncStorage.getItem("company");
       company = company.trim();
-
+      const { token } = userState;
       const credentials = {
         email,
-        password
+        password,
+        notification_token: token
       };
-
       signIn(credentials, company, navigate);
     } catch (err) {
       console.log(err);

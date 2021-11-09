@@ -1,7 +1,7 @@
 /* eslint-disable camelcase */
 import { AsyncStorage } from "react-native";
 import FormData from "form-data";
-import axios from 'axios';
+import axios from "axios";
 
 import {
   API_OOMOVERS_KEY,
@@ -763,7 +763,7 @@ export const movedetails = async (token, company, id) => {
 
 // API for driver to save CONFIRM STATUS in database
 export const setConfirmAPI = async (token, company, id) => {
-  const customUrl = API_OOMOVERS_CUSTOM_URL(company); 
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
       method: "GET",
@@ -942,22 +942,20 @@ export const WhatRooms = async (token, company_key, id) => {
     headers: getHeaders(token, API_OOMOVERS_KEY)
   }).then(response => response.json());
 };
-export const specialCargoDetails = async (token) => {
+export const specialCargoDetails = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   let apiKey = API_OOMOVERS_KEY;
 
   if (company !== "oomovers") {
-    apiKey = await AsyncStorage.getItem(
-      "API_OTHER_COMPANY_KEY"
-    );
+    apiKey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
   }
 
   return fetch(`${customUrl}special_cargos`, {
     method: "GET",
     headers: getHeaders(token, apiKey)
-  }).then(response => response.json());  
-}
+  }).then(response => response.json());
+};
 
 export const RoomDetails = async token => {
   const company = await AsyncStorage.getItem("company");
@@ -969,7 +967,7 @@ export const RoomDetails = async token => {
   }).then(response => response.json());
 };
 
-export const getChatroomMessages = async (token, chatroomId)  => {
+export const getChatroomMessages = async (token, chatroomId) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const companyKey = await getApiKey(company);
@@ -980,17 +978,17 @@ export const getChatroomMessages = async (token, chatroomId)  => {
   }).then(response => response.json());
 };
 
-export const createChatroomMessages = async (token, data)  => {
+export const createChatroomMessages = async (token, data) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const companyKey = await getApiKey(company);
 
   return axios({
-    method: 'post',
+    method: "post",
     url: `${customUrl}messages`,
     data: {
       chatroom_id: data.chatroom_id,
-      chatroom_name: 'crew',
+      chatroom_name: "crew",
       body: data.body
     },
     headers: getHeaders(token, companyKey)
@@ -1003,9 +1001,9 @@ const getApiKey = async company => {
     company_key = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
   }
   return company_key;
-}
+};
 
-export const getNotifications = async (token)  => {
+export const getNotifications = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const companyKey = await getApiKey(company);
@@ -1016,7 +1014,7 @@ export const getNotifications = async (token)  => {
   }).then(response => response.json());
 };
 
-export const deleteNotification = async (token, id)  => {
+export const deleteNotification = async (token, id) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const companyKey = await getApiKey(company);
