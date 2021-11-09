@@ -12,7 +12,8 @@ import "./src/config/ReactotronConfig";
 import store from "./src/store/store";
 // import store from "./src/store/store.saga";
 import AppNavigator from "./src/nav/AppNavigator";
-import { Text } from "native-base";
+import NotificatoinHandler from "./src/utils/notificationHandler";
+
 // const Ionicons = require("native-base/Fonts/Ionicons.ttf");
 const Roboto = require("native-base/Fonts/Roboto.ttf");
 const Roboto_medium = require("native-base/Fonts/Roboto_medium.ttf");
@@ -41,7 +42,6 @@ export default function App() {
   }
 
   useEffect(() => {
-   
     loadFont();
   }, []);
 
@@ -51,6 +51,7 @@ export default function App() {
 
   return (
     <Provider store={store}>
+      <NotificatoinHandler />
       <AppNavigator />
     </Provider>
   );
