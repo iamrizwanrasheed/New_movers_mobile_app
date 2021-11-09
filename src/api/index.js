@@ -1002,7 +1002,6 @@ export const WhatRooms = async (token, company_key, id) => {
     headers: getHeaders(token, API_OOMOVERS_KEY)
   }).then(response => response.json());
 };
-
 export const specialCargoDetails = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
