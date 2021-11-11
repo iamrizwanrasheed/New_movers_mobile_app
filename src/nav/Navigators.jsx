@@ -20,7 +20,7 @@ import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
 import StatementContainer from "../containers/Statement/StatementContainer";
 import NotificationContainer from "../containers/Notifications";
-
+import { navigationRef } from "./RootNavigation";
 
 /**
  * auth import
@@ -48,7 +48,6 @@ import StatementHeaderTitle from "./HeaderNavigations/Statement";
 import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
 import { NotificationsHeaderTitle } from "./HeaderNavigations/Notifications";
 
-
 // import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
 // import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
@@ -71,7 +70,7 @@ function MovesTop() {
 
   return (
     <Tab.Navigator
-    lazy={true}
+      lazy={true}
       screenOptions={{}}
       tabBarOptions={{
         activeTintColor: "#666666",
@@ -362,7 +361,6 @@ function LoggedInRouter() {
 }
 
 function LoggedOutRouter() {
- 
   return (
     <Stack.Navigator
       screenOptions={{ headerShown: false }}
@@ -375,9 +373,8 @@ function LoggedOutRouter() {
 }
 
 function RootLoggedOutRouter() {
-  
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef}>
       <LoggedOutRouter />
     </NavigationContainer>
   );
@@ -385,7 +382,7 @@ function RootLoggedOutRouter() {
 
 function DriverRoute() {
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef}>
       <LoggedInRouter />
     </NavigationContainer>
   );
