@@ -38,8 +38,8 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
     // here validation if company exist
 
     try {
-      await AsyncStorage.setItem("company", state_company);
-      validationCompany(state_company, navigate);
+      await AsyncStorage.setItem("company", state_company.replace(/\s/g, ""));
+      validationCompany(state_company.replace(/\s/g, ""), navigate);
     } catch (err) {
       // console.log(err);
     }

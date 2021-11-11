@@ -219,15 +219,13 @@ function MoveDetailScreen(props) {
   }
   async function loadSpecialCargoDetails() {
     const token = await AsyncStorage.getItem("access_token");
-    const { data: specialCargo} = await specialCargoDetails(token);
+    const { data: specialCargo } = await specialCargoDetails(token);
 
     if (specialCargo && specialCargo.length > 0) {
-      const specialCargoData = specialCargo.map(cargo => (
-          {
-            value: cargo.id,
-            label: cargo.description
-          }
-        ));
+      const specialCargoData = specialCargo.map(cargo => ({
+        value: cargo.id,
+        label: cargo.description
+      }));
       setspecialCargosList(specialCargoData);
     }
   }
@@ -314,7 +312,7 @@ function MoveDetailScreen(props) {
     whatRoomsDetails();
     loadFont();
     company();
-  //  moveRecordDetails();
+    //  moveRecordDetails();
     loadSpecialCargoDetails();
   }, []);
 
@@ -523,7 +521,7 @@ function MoveDetailScreen(props) {
   }
 
   const isComplete = !!(stateData && stateData.stage === "Complete");
-reactotron.log('re renders');
+  reactotron.log("re renders");
   return (
     <>
       <View
@@ -1176,7 +1174,6 @@ reactotron.log('re renders');
                 visible={move.updating}
                 textContent="Updating costs..."
                 textStyle={styles.spinnerTextStyle}
-              
               />
 
               {!move.isFetching && (
@@ -1317,7 +1314,7 @@ reactotron.log('re renders');
               </View>
             ) : null}
           </Fragment>
-        ) : null }
+        ) : null}
 
         {/* {!move.isFetching &&
         !isComplete &&

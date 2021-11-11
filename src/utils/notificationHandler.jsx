@@ -3,7 +3,8 @@ import { View, Platform } from "react-native";
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { tokenSuccess } from "../actions/Auth/loginAction";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { handleNotificationPress } from "../utils/navigation";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -52,7 +53,6 @@ export default function NotificationHandler() {
   const dispatch = useDispatch();
 
   const sendTestNotification = async token => {
-    console.log("useEffect token  ", token);
     const message = {
       to: token,
       sound: "default",
@@ -75,31 +75,30 @@ export default function NotificationHandler() {
   };
 
   useEffect(() => {
-    console.log("useEffect work");
-    sendTestNotification(expoPushToken);
+    sendTestNotification("ExponentPushToken[cOlubhKPE8pAXZsKQUnVl7]");
   }, [expoPushToken]);
 
   useEffect(() => {
     registerForPushNotificationsAsync()
       .then(token => {
         dispatch(tokenSuccess("USER", token));
-
         setExpoPushToken(token);
       })
       .catch(e => {
         console.log(e);
       });
 
-    // background
+    // foreground
     notificationListener.current = Notifications.addNotificationReceivedListener(
       notification => {
-        console.log("Background notification=>", notification);
+        console.log("Notification Recevied =>", notification);
       }
     );
-    // foreground
+
+    // background
     responseListener.current = Notifications.addNotificationResponseReceivedListener(
       response => {
-        console.log("foreground response=>", response);
+        handleNotificationPress(response);
       }
     );
 

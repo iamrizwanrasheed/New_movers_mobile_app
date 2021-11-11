@@ -164,7 +164,10 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     style={{ color: "#e74c3c" }}
                   />
                 ) : null}
-                {`${getFormattedClientName((route?.name === "COMPLETE" ? move.name : move.client_name )|| "")}`}
+                {`${getFormattedClientName(
+                  (route?.name === "COMPLETE" ? move.name : move.client_name) ||
+                    ""
+                )}`}
               </Text>
               <Text style={styles.cardTextTime}>
                 {`${getFormattedDateMoves(move.move_time)}`}
@@ -185,7 +188,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                         fontWeight: "bold"
                       }
                     : {
-                        color: "#444",
+                        color: "#444"
                       }
                 }
               >
@@ -196,7 +199,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   : showTextRight(
                       route?.name,
                       parseInt(move.balance_due) === 0
-                        ? '$'+move.total_cost
+                        ? "$" + move.total_cost
                         : `Due: $${move.balance_due}`
                     )}
               </Text>
@@ -208,7 +211,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
               flex: 1,
               alignItems: "center",
               flexDirection: "row",
-              flexWrap: "wrap",
+              flexWrap: "wrap"
               // marginTop: 5
             }}
           >

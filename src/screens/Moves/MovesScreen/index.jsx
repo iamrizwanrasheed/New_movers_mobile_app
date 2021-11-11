@@ -11,7 +11,7 @@ import CompleteFilter from "./Filters/complete";
 import LeadFilter from "./Filters/lead";
 
 import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActions";
- 
+
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
 import reactotron from "reactotron-react-native";
@@ -32,9 +32,9 @@ function MovesScreen({
 }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
-reactotron.log('isFetchingStatus',moves.isFetching);
+  reactotron.log("isFetchingStatus", moves.isFetching);
   const dispatch = useDispatch();
-let onEndReachedCalledDuringMomentum = true;
+  let onEndReachedCalledDuringMomentum = true;
   async function loadFont() {
     await Font.loadAsync({
       "roboto-regular": robotoRegular,
@@ -91,7 +91,9 @@ let onEndReachedCalledDuringMomentum = true;
 
   function handleLoadMore(headerTypeLocale) {
     if (headerTypeLocale === "" && !moves.notCall) {
-      reactotron.log('ftch more in '+screen+' tab called:'+headerTypeLocale);
+      reactotron.log(
+        "ftch more in " + screen + " tab called:" + headerTypeLocale
+      );
       fetchMyMovesForScroll(navigate, moves.pageNumber + 1, [...moves.data]);
     }
   }
@@ -136,14 +138,20 @@ let onEndReachedCalledDuringMomentum = true;
               ? refreshControl(headerSearchStatus, "headerRefresh")
               : refreshControl(moves.isFetching, "movesRefresh")
           }
-          onMomentumScrollBegin = {() => {onEndReachedCalledDuringMomentum = false;}}
-          onEndReached={() => 
-            {   if (!onEndReachedCalledDuringMomentum) {
-                   {moves.isFetching?reactotron.log('*************already fetching**********'): 
-               handleLoadMore(headerType)
-               onEndReachedCalledDuringMomentum = true;}
+          onMomentumScrollBegin={() => {
+            onEndReachedCalledDuringMomentum = false;
+          }}
+          onEndReached={() => {
+            if (!onEndReachedCalledDuringMomentum) {
+              {
+                moves.isFetching
+                  ? reactotron.log("*************already fetching**********")
+                  : handleLoadMore(headerType);
+                onEndReachedCalledDuringMomentum = true;
+              }
             }
-           }}  onEndReachedThreshold={0.5}
+          }}
+          onEndReachedThreshold={0.5}
           initialNumToRender={20}
           keyExtractor={item => String(item?.move_id || "")}
         />
@@ -172,14 +180,19 @@ let onEndReachedCalledDuringMomentum = true;
             />
           </View>
         )}
-        onMomentumScrollBegin = {() => {onEndReachedCalledDuringMomentum = false;}}
-        onEndReached={() => 
-       {   if (!onEndReachedCalledDuringMomentum) {
-              {moves.isFetching?reactotron.log('*************already fetching**********'): 
-          handleLoadMore(headerType)
-          onEndReachedCalledDuringMomentum = true;}
-       }
-      }}
+        onMomentumScrollBegin={() => {
+          onEndReachedCalledDuringMomentum = false;
+        }}
+        onEndReached={() => {
+          if (!onEndReachedCalledDuringMomentum) {
+            {
+              moves.isFetching
+                ? reactotron.log("*************already fetching**********")
+                : handleLoadMore(headerType);
+              onEndReachedCalledDuringMomentum = true;
+            }
+          }
+        }}
         onEndReachedThreshold={0.5}
         initialNumToRender={20}
         keyExtractor={item => String(item?.move_id || "")}
@@ -201,13 +214,12 @@ let onEndReachedCalledDuringMomentum = true;
             : refreshControl(moves.isFetching, "movesRefresh")
         }
       > */}
-        {moves.data && !moves.isFetching && moves.data.length === 0 && (
-          <NoMoves />
-        )}
-<View style={{padding:5,flex:1}}>
-        {  fontLoaded && moves?.data
-          ? FlatListRender(route?.name)
-          : null}</View>
+      {moves.data && !moves.isFetching && moves.data.length === 0 && (
+        <NoMoves />
+      )}
+      <View style={{ padding: 5, flex: 1 }}>
+        {fontLoaded && moves?.data ? FlatListRender(route?.name) : null}
+      </View>
       {/* </Content> */}
     </Container>
   );
