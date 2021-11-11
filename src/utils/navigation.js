@@ -27,7 +27,7 @@ export async function handleNotificationPress(notification) {
   const notificationType = "displayMoveDetails";
   if (notificationType === "displayMoveDetails") {
     try {
-      bookDetails("alitestmoving", 21290)
+      bookDetails(21290)
         .then(resp => {
           if (resp.status === "ok") {
             const { data } = resp;
