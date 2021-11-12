@@ -1026,12 +1026,12 @@ export const deleteNotification = async (token, id) => {
 };
 
 // get book details when booked notification recevied & user tap on them
-export const bookDetails = async bookedId => {
+export const getMoveDetail = async moveId => {
   const token = await AsyncStorage.getItem("access_token");
   const other_company_key = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-  return fetch(`${customUrl}/get_move?id=${bookedId}`, {
+  return fetch(`${customUrl}/get_move?id=${moveId}`, {
     method: "GET",
     headers: getHeaders(token, other_company_key)
   }).then(response => response.json());

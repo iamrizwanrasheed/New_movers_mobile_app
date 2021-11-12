@@ -52,33 +52,8 @@ export default function NotificationHandler() {
   const responseListener = useRef();
   const dispatch = useDispatch();
 
-  const sendTestNotification = async token => {
-    const message = {
-      to: token,
-      sound: "default",
-      title: "Original Title",
-      body: "And here is the body!",
-      data: { someData: "goes here" }
-    };
-
-    await fetch("https://exp.host/--/api/v2/push/send", {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Accept-encoding": "gzip, deflate",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(message)
-    })
-      .then(res => console.log("response==>", res))
-      .catch(err => console.log("error==>", err));
-  };
-
   useEffect(() => {
-    sendTestNotification("ExponentPushToken[cOlubhKPE8pAXZsKQUnVl7]");
-  }, [expoPushToken]);
-
-  useEffect(() => {
+    console.log(expoPushToken);
     registerForPushNotificationsAsync()
       .then(token => {
         dispatch(tokenSuccess("USER", token));
@@ -91,14 +66,16 @@ export default function NotificationHandler() {
     // foreground
     notificationListener.current = Notifications.addNotificationReceivedListener(
       notification => {
-        console.log("Notification Recevied =>", notification);
+        console.log("Notification Recevied foreground =>", notification);
       }
     );
 
     // background
     responseListener.current = Notifications.addNotificationResponseReceivedListener(
       response => {
-        handleNotificationPress(response);
+        console.log("Notification Recevied background =>");
+        let { move_record_id } = response.notification.request.content.data;
+        handleNotificationPress(move_record_id);
       }
     );
 
