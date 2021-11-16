@@ -103,8 +103,7 @@ function Start(data, date, setCostHourlyStartAction) {
     timeStart,
     // If time stop already set, then the substage will be the same
     timeStop ? "Stop" : "Start",
-    timeDiffFormatted,
-    data.money.discount.id
+    timeDiffFormatted
   );
 }
 
