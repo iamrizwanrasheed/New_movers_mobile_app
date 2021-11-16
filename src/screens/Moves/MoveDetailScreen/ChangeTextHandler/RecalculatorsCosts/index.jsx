@@ -32,6 +32,8 @@ import TaxPstChecked from "./TaxPstChecked";
 import StairChargeAmount from "./StairChargeAmount";
 import StairChargeStairs from "./StairChargeStairs";
 import StairChargeType from "./StairChargeType";
+import PianoSurchargeAmount from "./PianoSurchargeAmount";
+import PianoSurchargeDescription from "./PianoSurchargeDescription";
 
 export {
   MoveCostType,
@@ -66,5 +68,7 @@ export {
   TaxPstChecked,
   StairChargeAmount,
   StairChargeStairs,
-  StairChargeType
+  StairChargeType,
+  PianoSurchargeAmount,
+  PianoSurchargeDescription
 };

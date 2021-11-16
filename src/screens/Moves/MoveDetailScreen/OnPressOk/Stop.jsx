@@ -99,7 +99,8 @@ function Stop(data, date, setCostHourlyStopAction) {
     // allCost.pstTax,
     allCost.newBalanceDue,
     timeStop,
-    timeDiffFormatted
+    timeDiffFormatted,
+    data.money.discount.id
   );
 }
 
