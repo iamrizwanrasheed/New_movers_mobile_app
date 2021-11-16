@@ -80,7 +80,6 @@
     "react-native-keyboard-spacer": "^0.4.1",
     "react-native-loading-spinner-overlay": "^1.0.1",
     "react-native-material-dropdown": "https://github.com/minimove/react-native-material-dropdown",
-    "react-native-material-dropdown-multiple": "^0.11.2",
     "react-native-material-selectize": "^1.18.0",
     "react-native-material-textfield": "https://github.com/minimove/react-native-material-textfield",
     "react-native-modal": "^11.5.3",

@@ -15,7 +15,6 @@ function AddChargeModal({
   packingSelected,
   otherCostSelected,
   surchargeSelected,
-  pianoSurchargeSelected,
   tipSelected,
   ferriesSelected,
   fuelSelected,
@@ -40,7 +39,6 @@ function AddChargeModal({
       packingSelected,
       otherCostSelected,
       surchargeSelected,
-      pianoSurchargeSelected,
       tipSelected,
       fuelSelected,
       ferriesSelected,
@@ -124,12 +122,6 @@ function AddChargeModal({
           <CheckBox checked={surchargeSelected} />
           <Body>
             <Text>Surchage</Text>
-          </Body>
-        </ListItem>
-        <ListItem onPress={() => onChargeCheck("pianoSurchargeSelected")}>
-          <CheckBox checked={pianoSurchargeSelected} />
-          <Body>
-            <Text>Piano Surchage</Text>
           </Body>
         </ListItem>
         <ListItem onPress={() => onChargeCheck("tipSelected")}>

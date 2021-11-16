@@ -24,8 +24,8 @@ function FabTimePicker({
   }
 
   function handleDatePicked(date) {
-    hideDateTimePicker();
     handleActionButton(state_type, date);
+    hideDateTimePicker();
   }
 
   useEffect(() => {

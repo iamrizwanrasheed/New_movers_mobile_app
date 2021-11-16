@@ -32,8 +32,6 @@ import {
   TaxGstChecked,
   TaxPstChecked,
   StairChargeAmount,
-  PianoSurchargeDescription,
-  PianoSurchargeAmount,
   StairChargeStairs,
   StairChargeType
 } from "./RecalculatorsCosts";
@@ -142,14 +140,6 @@ function onChangeTextHandler(
       if (type === "surcharge_amount") {
         // SurchargeAmount(value, data, updateSurchargeCostAmount);
         SurchargeAmount(value, data, actionForChange);
-      }
-
-      if (type === "piano_surcharge_description") {
-        PianoSurchargeDescription(value, data, actionForChange);
-      }
-
-      if (type === "piano_surcharge_amount") {
-        PianoSurchargeAmount(value, data, actionForChange);
       }
 
       /** Fuel type */

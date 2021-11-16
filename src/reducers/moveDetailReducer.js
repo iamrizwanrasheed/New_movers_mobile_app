@@ -12,7 +12,6 @@ import {
   SET_PACKING_AMOUNT_DATA_SUCCESS,
   SET_OTHER_COST_AMOUNT_DATA_SUCCESS,
   SET_SURCHARGE_AMOUNT_DATA_SUCCESS,
-  SET_PIANO_SURCHARGE_DATA_SUCCESS,
   SET_TIP_AMOUNT_DATA_SUCCESS,
   SET_SETTLEMENT_AMOUNT_DATA_SUCCESS,
   SET_COSTS_SELECTED_SUCCESS,
@@ -1479,27 +1478,6 @@ export default function moveDetailsReducer(state = initialState, action) {
               ...state.data.money.surcharge,
               surcharge: action.newSurchargeCost
             }
-          },
-          move: {
-            ...state.data.move,
-            total_cost: action.totalCostWithTaxes,
-            balance_due: action.newBalanceDue,
-            gst_hst: action.hstTax,
-            pst: action.pstTax
-          }
-        };
-        return {
-          ...state,
-          data,
-          updating: false
-        };
-
-      case SET_PIANO_SURCHARGE_DATA_SUCCESS:
-        data = {
-          ...state.data,
-          money: {
-            ...state.data.money,
-            piano_surcharge: action.data.newPianoSurchargeCost
           },
           move: {
             ...state.data.move,
