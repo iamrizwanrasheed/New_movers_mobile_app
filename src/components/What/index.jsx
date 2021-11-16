@@ -39,7 +39,7 @@ export default function WhatSection({
   actionsProps,
   timeout,
   set_timeout,
-  specialCargosList,
+  specialCargosList
 }) {
   // console.log(what,'what');
   const [stateWhat, setStateWhat] = useState({});
@@ -102,14 +102,12 @@ export default function WhatSection({
     let special_cargo_list = special_cargo;
 
     try {
-      if ( typeof special_cargo === 'string' && special_cargo.includes("[")) {
+      if (typeof special_cargo === "string" && special_cargo.includes("[")) {
         special_cargo_list = JSON.parse(JSON.parse(special_cargo));
       }
-    }
-    catch (err) {
-    }
+    } catch (err) {}
 
-    if ( typeof special_cargo_list === 'object') {
+    if (typeof special_cargo_list === "object") {
       special_cargo_list.forEach(cargo => {
         const item = specialCargosList.find(item => item.label === cargo);
         if (item) selectedSpecialCargo.push(item);
@@ -117,7 +115,7 @@ export default function WhatSection({
     }
 
     setSpecialCargo(selectedSpecialCargo);
-  }, [what, specialCargosList])
+  }, [what, specialCargosList]);
 
   const all_cargo_descriptors = [];
 
@@ -217,8 +215,8 @@ export default function WhatSection({
     // what.cargo_cubic = val;
     editWhat(newWhat);
   }
- function onChangeSpecialCargo(values) {
-    const specialCargoValues = values.map((value) => value.label);
+  function onChangeSpecialCargo(values) {
+    const specialCargoValues = values.map(value => value.label);
     const newWhat = { ...stateWhat, special_cargo: specialCargoValues };
 
     setSpecialCargo(values);
@@ -638,7 +636,7 @@ export default function WhatSection({
                   />
               </View>
            </View> */}
-             <View
+          <View
             style={{
               flexDirection: "row",
               marginBottom: 5,

@@ -1,13 +1,13 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import { Provider } from "react-redux";
-import * as Expo from "expo";
 import * as Font from "expo-font";
+import { LogBox } from "react-native";
+import AppLoading from "expo-app-loading";
 // import { Font } from "expo";
 import { Ionicons } from "@expo/vector-icons";
 import "react-native-gesture-handler";
 import "./src/config/ReactotronConfig";
-import AppLoading from "expo-app-loading";
 
 import store from "./src/store/store";
 // import store from "./src/store/store.saga";
@@ -22,6 +22,7 @@ const robotoBold = require("./src/assets/fonts/Roboto-Bold.ttf");
 const openSansRegular = require("./src/assets/fonts/OpenSans-Regular.ttf");
 const openSansSemiBold = require("./src/assets/fonts/OpenSans-SemiBold.ttf");
 
+LogBox.ignoreAllLogs(true);
 console.error = error => error.apply;
 
 export default function App() {
