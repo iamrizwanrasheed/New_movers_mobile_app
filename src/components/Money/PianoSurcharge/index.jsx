@@ -22,7 +22,9 @@ const PianoSurcharge = ({
   pianoSurchargeDescriptionList
 }) => {
   const [amount, setAmount] = useState(money.piano_surcharge?.amount);
-  const [description, setDescription] = useState(money.piano_surcharge?.description);
+  const [description, setDescription] = useState(
+    money.piano_surcharge?.description
+  );
 
   useEffect(() => {
     setAmount(money.piano_surcharge?.amount);
@@ -30,7 +32,7 @@ const PianoSurcharge = ({
   }, [money.piano_surcharge]);
 
   function onChangeAmount(value) {
-    setAmount(value)
+    setAmount(value);
     onChangeTextHandler(
       timeout,
       set_timeout,
@@ -42,7 +44,7 @@ const PianoSurcharge = ({
   }
 
   function onChangeDescription(value) {
-    setDescription(value)
+    setDescription(value);
     onChangeTextHandler(
       timeout,
       set_timeout,
@@ -73,7 +75,7 @@ const PianoSurcharge = ({
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 5 }}>
           <Label numberOfLines={1} style={styles.lablenew}>
-            { amount ? "AMOUNT" : null }
+            {amount ? "AMOUNT" : null}
           </Label>
           <Dropdown
             value={amount || ""}
@@ -111,7 +113,7 @@ const PianoSurcharge = ({
 
         <View style={{ flex: 1, marginRight: 5 }}>
           <Label numberOfLines={1} style={styles.lablenew}>
-            { description ? "DESCRIPTION" : null}
+            {description ? "DESCRIPTION" : null}
           </Label>
           <Dropdown
             value={description || ""}
