@@ -28,6 +28,7 @@ import { navigationRef } from "./RootNavigation";
 
 import LoginCompanyContainer from "../containers/Auth/CompanyContainer";
 import LoginContainer from "../containers/Auth/LoginContainer";
+import ForgotPasswordContainer from "../containers/Auth/ForgotPasswordContainer";
 
 import {
   HeaderLeftMoveDetails,
@@ -145,23 +146,6 @@ function TabNavigatorBottom() {
         }}
       />
       <TabBottom.Screen
-        name="Moves"
-        component={MovesTop}
-        options={{
-          tabBarIcon: ({ color }) => {
-            const iconName = `truck`;
-            return (
-              <FontAwesome
-                name={iconName}
-                size={22}
-                color={color}
-                style={{ top: 1 }}
-              />
-            );
-          }
-        }}
-      />
-      <TabBottom.Screen
         name="Schedule"
         component={ScheduleContainer}
         options={{
@@ -178,6 +162,23 @@ function TabNavigatorBottom() {
           }
         }}
       />
+        <TabBottom.Screen
+            name="Moves"
+            component={MovesTop}
+            options={{
+                tabBarIcon: ({ color }) => {
+                    const iconName = `truck`;
+                    return (
+                        <FontAwesome
+                            name={iconName}
+                            size={22}
+                            color={color}
+                            style={{ top: 1 }}
+                        />
+                    );
+                }
+            }}
+        />
       <TabBottom.Screen
         name="Notifications"
         component={NotificationContainer}
@@ -342,6 +343,7 @@ function LoginStack() {
         component={LoginCompanyContainer}
         options={{ headerShown: false }}
       />
+      <Stack.Screen name="Forgot Password" component = {ForgotPasswordContainer}/>
     </Stack.Navigator>
   );
 }

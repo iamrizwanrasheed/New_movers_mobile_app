@@ -429,7 +429,9 @@ export const recalculateAllCosts = (
   // 5% Discount
   fivePSeniorsDiscountSelected,
   // 10% Discount
-  tenPMidMonthDiscountSelected
+  tenPMidMonthDiscountSelected,
+  pianoSurchargeSelected,
+  pianoSurchargeAmount
 ) => {
   // Get total hours considering timeBreak, travel and to calculate discount if discount type is percent
   const totalHours = getTotalHours(
@@ -521,6 +523,10 @@ export const recalculateAllCosts = (
   const surchargeCost = surchargeSelected
     ? parseFloat(surchargeAmount || 0.0)
     : 0.0;
+
+  const pianoSurchargeCost = pianoSurchargeSelected
+    ? parseFloat(pianoSurchargeAmount || 0.0)
+    : 0.0;
   // console.log(`Surcharge cost: ${surchargeCost}`);
 
   const ferriesCost = ferriesSelected ? parseFloat(ferriesAmount || 0.0) : 0.0;
@@ -560,6 +566,7 @@ export const recalculateAllCosts = (
     parseFloat(packingSuppliesCost || 0.0) +
     parseFloat(otherCostCost || 0.0) +
     parseFloat(surchargeCost || 0.0) +
+    parseFloat(pianoSurchargeCost || 0.0) +
     parseFloat(ferriesCost || 0.0) +
     parseFloat(tipCost || 0.0) +
     parseFloat(stairChargeCost || 0.0);

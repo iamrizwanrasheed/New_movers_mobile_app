@@ -53,7 +53,6 @@ export default function WhatSection({
   const [moveSize, setMoveSize] = useState(what.descriptor);
   const [moveVolume, setMoveVolume] = useState(what.cargo_cubic);
   const [moveWeight, setMoveWeight] = useState(what.cargo_weight);
-  // const [specialCargo, setSpecialCargo] = useState("");
   const [specialCargo, setSpecialCargo] = useState([]);
   const [whatNotes, setWhatNotes] = useState(what.cargo_note);
   // const [disableInput, setDisableInput] = useState(false);
@@ -64,7 +63,9 @@ export default function WhatSection({
   // const [selectedRoomList, setSelectedRoomList] = useState(
   //   whatRoomslist.length > 0 ? whatRoomslist : []
   // );
+
   const [specialCargoSelected, setSpecialCargoSelected] = useState([]);
+
   useEffect(() => {
     const {
       cargo_alert_id,
@@ -96,6 +97,27 @@ export default function WhatSection({
 
     // setrooms();
   }, [what, who, whatRoomslist]);
+  useEffect(() => {
+    const { special_cargo } = what;
+    const selectedSpecialCargo = [];
+    let special_cargo_list = special_cargo;
+
+    try {
+      if (typeof special_cargo === "string" && special_cargo.includes("[")) {
+        special_cargo_list = JSON.parse(JSON.parse(special_cargo));
+      }
+    } catch (err) {}
+
+    if (typeof special_cargo_list === "object") {
+      special_cargo_list.forEach(cargo => {
+        const item = specialCargosList.find(item => item.label === cargo);
+        if (item) selectedSpecialCargo.push(item);
+      });
+    }
+
+    setSpecialCargo(selectedSpecialCargo);
+  }, [what, specialCargosList]);
+
   useEffect(() => {
     const { special_cargo } = what;
     const selectedSpecialCargo = [];
@@ -205,6 +227,15 @@ export default function WhatSection({
     );
     // what.cargo_weight = val;
     // editWhat(stateWhat);
+  }
+
+  function onChangeSpecialCargo(values) {
+    const specialCargoValues = values.map(value => value.label);
+    const newWhat = { ...stateWhat, special_cargo: specialCargoValues };
+
+    setSpecialCargo(values);
+    setStateWhat(newWhat);
+    editWhat(newWhat);
   }
 
   function onChangemoveVolume(val) {
