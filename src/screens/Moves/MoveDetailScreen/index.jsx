@@ -581,7 +581,7 @@ function MoveDetailScreen(props) {
   }
 
   const isComplete = !!(stateData && stateData.stage === "Complete");
-
+  reactotron.log("re renders");
   return (
     <>
       <View
@@ -662,7 +662,7 @@ function MoveDetailScreen(props) {
       >
         {selectedIndex === 0 ? (
           <Container style={{ marginTop: 30 }}>
-            {loading === true ? (
+            {!move.updating && loading === true ? (
               <ActivityIndicator
                 animating
                 color="#000"
