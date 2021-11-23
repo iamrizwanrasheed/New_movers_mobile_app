@@ -39,8 +39,14 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
 
     if (state_company !== "" && state_company !== null) {
       try {
-        await AsyncStorage.setItem("company", state_company.replace(/\s/g, ""));
-        validationCompany(state_company.replace(/\s/g, ""), navigate);
+        await AsyncStorage.setItem(
+          "company",
+          state_company.replace(/\s/g, "").toLocaleLowerCase()
+        );
+        validationCompany(
+          state_company.replace(/\s/g, "").toLocaleLowerCase(),
+          navigate
+        );
       } catch (err) {
         // console.log(err);
       }

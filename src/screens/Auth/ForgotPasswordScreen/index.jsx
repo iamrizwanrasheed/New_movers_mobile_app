@@ -40,8 +40,11 @@ function ForgotPasswordScreen({ navigation: { navigate }, passwordRecovery }) {
   async function reset_password() {
     if (subDomain !== "" && subDomain !== null) {
       AsyncStorage.setItem("current_email", email);
-      AsyncStorage.setItem("current_subDomain", subDomain.replace(/\s/g, ""));
-      const subDom = subDomain.replace(/\s/g, "");
+      AsyncStorage.setItem(
+        "current_subDomain",
+        subDomain.replace(/\s/g, "").toLocaleLowerCase()
+      );
+      const subDom = subDomain.replace(/\s/g, "").toLocaleLowerCase();
       try {
         const credentials = {
           email,
