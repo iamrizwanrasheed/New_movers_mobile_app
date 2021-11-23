@@ -162,23 +162,23 @@ function TabNavigatorBottom() {
           }
         }}
       />
-        <TabBottom.Screen
-            name="Moves"
-            component={MovesTop}
-            options={{
-                tabBarIcon: ({ color }) => {
-                    const iconName = `truck`;
-                    return (
-                        <FontAwesome
-                            name={iconName}
-                            size={22}
-                            color={color}
-                            style={{ top: 1 }}
-                        />
-                    );
-                }
-            }}
-        />
+      <TabBottom.Screen
+        name="Moves"
+        component={MovesTop}
+        options={{
+          tabBarIcon: ({ color }) => {
+            const iconName = `truck`;
+            return (
+              <FontAwesome
+                name={iconName}
+                size={22}
+                color={color}
+                style={{ top: 1 }}
+              />
+            );
+          }
+        }}
+      />
       <TabBottom.Screen
         name="Notifications"
         component={NotificationContainer}
@@ -267,9 +267,9 @@ function AppNavigator() {
           color: "#aaa"
         },
         headerLeft: () => {
-          if (route?.name === "MoveDetail") {
-            return <HeaderLeftMoveDetails navigation={navigation} />;
-          }
+          // if (route?.name === "MoveDetail") {
+          //   return <HeaderLeftMoveDetails navigation={navigation} />;
+          // }
 
           return;
         },
@@ -343,7 +343,10 @@ function LoginStack() {
         component={LoginCompanyContainer}
         options={{ headerShown: false }}
       />
-      <Stack.Screen name="Forgot Password" component = {ForgotPasswordContainer}/>
+      <Stack.Screen
+        name="Forgot Password"
+        component={ForgotPasswordContainer}
+      />
     </Stack.Navigator>
   );
 }

@@ -10,7 +10,7 @@ import { Dimensions } from "react-native";
 import { getFormattedClientName } from "../../../utils/helperFunction";
 import debounce from "./debounce";
 
-function MovesDetailsHeaderTitle({ route }) {
+function MovesDetailsHeaderTitle({ route, navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
   return (
     <View
@@ -29,24 +29,26 @@ function MovesDetailsHeaderTitle({ route }) {
           alignItems: "center"
         }}
       >
-        {/* <Button transparent onPress={() => console.log("op")}> */}
-        {/** navigation.navigate("Moves") */}
-        {/* <Text style={{ marginLeft: 10 }}>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <Button transparent onPress={() => navigation.goBack()}>
+            <Text style={{ marginLeft: 10 }}>
               <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
-            </Text> */}
-        <Text
-          style={{
-            marginLeft: -6,
-            color: "#666666",
-            fontWeight: "600",
-            fontSize: 20,
-            fontFamily: "OpenSans-bold",
-            textTransform: "capitalize"
-          }}
-        >
-          {`${getFormattedClientName(route?.params?.clientName)}`}
-        </Text>
-        {/* </Button> */}
+            </Text>
+          </Button>
+
+          <Text
+            style={{
+              marginLeft: 6,
+              color: "#666666",
+              fontWeight: "600",
+              fontSize: 20,
+              fontFamily: "OpenSans-bold",
+              textTransform: "capitalize"
+            }}
+          >
+            {`${getFormattedClientName(route?.params?.clientName)}`}
+          </Text>
+        </View>
       </View>
 
       <View style={{ flex: 3, justifyContent: "center", alignItems: "center" }}>
@@ -72,8 +74,8 @@ function HeaderLeftMoveDetails({ navigation }) {
   }, 1500);
 
   return (
-    <Button transparent onPress={debouncer}>
-      <Text style={{ marginLeft: 10 }}>
+    <Button transparent onPress={() => alert("yes")}>
+      <Text style={{ marginLeft: 10, zIndex: 15 }}>
         <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
       </Text>
     </Button>

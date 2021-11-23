@@ -83,6 +83,7 @@ function MoveDetailScreen(props) {
     confirmAction,
     route,
     getMoveDetails,
+    getDataSuccess,
     updateCostsSelected,
     isFetching
   } = props;
@@ -276,6 +277,7 @@ function MoveDetailScreen(props) {
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
+      getDataSuccess("MOVEDETAIL", data);
       const { stage, sub_stage } = data; // , color
       const { received } = data.move;
 
@@ -358,15 +360,15 @@ function MoveDetailScreen(props) {
     loadFont();
     company();
     moveRecordDetails();
-    loadSpecialCargoDetails();
-    loadPianoSurchargeAmount();
-    loadPianoSurchargeDescription();
+    //  loadPianoSurchargeAmount();
+    //  loadPianoSurchargeDescription();
   }, []);
 
   useEffect(() => {
-    moveRecordDetails();
-    loadPianoSurchargeAmount();
-    loadPianoSurchargeDescription();
+    //moveRecordDetails();
+    //console.log("move updated==============================>");
+    //  loadPianoSurchargeAmount();
+    // loadPianoSurchargeDescription();
   }, [move]);
 
   function toggleCompleteModal() {
@@ -581,7 +583,6 @@ function MoveDetailScreen(props) {
   }
 
   const isComplete = !!(stateData && stateData.stage === "Complete");
-  reactotron.log("re renders");
   return (
     <>
       <View
@@ -1156,8 +1157,8 @@ function MoveDetailScreen(props) {
                   title="Money"
                 >
                   <MoneySection
-                    money={stateData.money}
-                    move={stateData.move}
+                    money={move.data.money || stateData.money}
+                    move={move.data.move || stateData.move}
                     what={stateData.what}
                     when={stateData.when}
                     where={stateData.where}
@@ -1235,11 +1236,11 @@ function MoveDetailScreen(props) {
 
               {/* Empty space to prevent overlap FAB button with the last card */}
               <View style={{ height: 100 }} />
-              <Spinner
+              {/* <Spinner
                 visible={move.updating}
                 textContent="Updating costs..."
                 textStyle={styles.spinnerTextStyle}
-              />
+              /> */}
 
               {!move.isFetching && (
                 <Modal

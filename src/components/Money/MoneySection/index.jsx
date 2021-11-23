@@ -401,7 +401,9 @@ function MoneySection(props) {
           permissions={permissions}
           isComplete={isComplete}
           onChangeTextHandler={onChangeTextHandler}
-          updatePianoSurchargeCostAmount={actionsProps.updatePianoSurchargeCostAmount}
+          updatePianoSurchargeCostAmount={
+            actionsProps.updatePianoSurchargeCostAmount
+          }
           updateCharges={actionsProps.updateCharges}
           stateData={stateData}
           timeout={timeout}

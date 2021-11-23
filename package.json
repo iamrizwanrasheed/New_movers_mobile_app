@@ -44,6 +44,8 @@
     }
   },
   "dependencies": {
+    "@anasmasood94/react-native-material-dropdown": "^0.11.2",
+    "@anasmasood94/react-native-material-textfield": "^0.16.1",
     "@expo/vector-icons": "^12.0.0",
     "@rails/actioncable": "^6.1.0",
     "@react-native-community/checkbox": "^0.4.2",
@@ -79,10 +81,7 @@
     "react-native-google-maps-directions": "^2.1.1",
     "react-native-keyboard-spacer": "^0.4.1",
     "react-native-loading-spinner-overlay": "^1.0.1",
-    "react-native-material-dropdown": "https://github.com/minimove/react-native-material-dropdown",
-    "react-native-material-dropdown-multiple": "^0.11.2",
     "react-native-material-selectize": "^1.18.0",
-    "react-native-material-textfield": "https://github.com/minimove/react-native-material-textfield",
     "react-native-modal": "^11.5.3",
     "react-native-modal-datetime-picker": "^8.5.3",
     "react-native-open-maps": "^0.3.4",
