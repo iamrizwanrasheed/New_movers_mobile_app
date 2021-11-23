@@ -87,8 +87,12 @@ function LoginScreen({
           </Item>
 
           <Item style={styles.customLinks}>
-            <Text style={styles.customRightLink}
-                onPress={() => navigate("LoginStack", { screen: "Forgot Password"})}>
+            <Text
+              style={styles.customRightLink}
+              onPress={() =>
+                navigate("LoginStack", { screen: "Forgot Password" })
+              }
+            >
               Forgot Password?
             </Text>
           </Item>
