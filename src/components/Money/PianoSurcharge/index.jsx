@@ -7,7 +7,7 @@ import { View, Text, Item, Input } from "native-base";
 import { round } from "../../../utils/helperFunction";
 import styles from "./stylesNative";
 
-const Surcharge = ({
+const pianoSurcharge = ({
   isComplete,
   money,
   onChangeTextHandler,
@@ -28,10 +28,6 @@ const Surcharge = ({
       round(parseFloat(money.piano_surcharge?.amount || 0), 2)
     );
   }, [money.piano_surcharge?.amount]);
-
-  useEffect(() => {
-    console.log(pianoSurchargeAmountList, pianoSurchargeDescriptionList);
-  }, []);
 
   function onChangeSurcharge(value) {
     set_state_surcharge(value.substring(1));
@@ -109,4 +105,4 @@ const Surcharge = ({
   );
 };
 
-export default Surcharge;
+export default pianoSurcharge;

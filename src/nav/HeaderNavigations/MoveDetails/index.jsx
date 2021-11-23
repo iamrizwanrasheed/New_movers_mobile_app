@@ -74,8 +74,8 @@ function HeaderLeftMoveDetails({ navigation }) {
   }, 1500);
 
   return (
-    <Button transparent onPress={() => alert("yes")}>
-      <Text style={{ marginLeft: 10, zIndex: 15 }}>
+    <Button transparent onPress={debouncer}>
+      <Text style={{ marginLeft: 10 }}>
         <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
       </Text>
     </Button>
