@@ -16,54 +16,48 @@ function MovesDetailsHeaderTitle({ route, navigation }) {
     <View
       style={{
         height: 30,
-        marginLeft: -16,
         width: screenWidth,
         flexWrap: "nowrap",
-        flexDirection: "row"
+        flexDirection: "row",
+        alignItems: "center"
       }}
     >
       <View
         style={{
-          flex: 2,
-          justifyContent: "center",
-          alignItems: "center"
+          flexDirection: "row",
+          alignItems: "center",
+          marginLeft: 10
         }}
       >
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Button transparent onPress={() => navigation.goBack()}>
-            <Text style={{ marginLeft: 10 }}>
-              <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
-            </Text>
-          </Button>
+        <Button transparent onPress={() => navigation.goBack()}>
+          <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
+        </Button>
 
-          <Text
-            style={{
-              marginLeft: 6,
-              color: "#666666",
-              fontWeight: "600",
-              fontSize: 20,
-              fontFamily: "OpenSans-bold",
-              textTransform: "capitalize"
-            }}
-          >
-            {`${getFormattedClientName(route?.params?.clientName)}`}
-          </Text>
-        </View>
-      </View>
-
-      <View style={{ flex: 3, justifyContent: "center", alignItems: "center" }}>
         <Text
           style={{
-            color: "#888888",
+            marginLeft: 6,
+            color: "#666666",
             fontWeight: "600",
-            marginRight: 10,
-            fontSize: 14,
-            fontFamily: "OpenSans-bold"
+            fontSize: 20,
+            fontFamily: "OpenSans-bold",
+            textTransform: "capitalize"
           }}
         >
-          {moment.utc(route?.params?.moveTime).format("MMM D h:mma")}
+          {`${getFormattedClientName(route?.params?.clientName)}`}
         </Text>
       </View>
+
+      <Text
+        style={{
+          color: "#888888",
+          fontWeight: "600",
+          marginLeft: 20,
+          fontSize: 14,
+          fontFamily: "OpenSans-bold"
+        }}
+      >
+        {moment.utc(route?.params?.moveTime).format("MMM D h:mma")}
+      </Text>
     </View>
   );
 }

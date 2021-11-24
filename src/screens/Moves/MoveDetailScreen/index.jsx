@@ -270,6 +270,7 @@ function MoveDetailScreen(props) {
   }
 
   async function moveRecordDetails() {
+    setLoading(true);
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
