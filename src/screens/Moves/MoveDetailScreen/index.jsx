@@ -225,14 +225,12 @@ function MoveDetailScreen(props) {
     //   });
     // });
   }
+
   async function loadSpecialCargoDetails() {
     const token = await AsyncStorage.getItem("access_token");
-    const { data: specialCargo } = await specialCargoDetails(token);
-
-    async function loadSpecialCargoDetails() {
-      const token = await AsyncStorage.getItem("access_token");
-      const { data: specialCargo } = await specialCargoDetails(token);
-
+    const res = await specialCargoDetails(token);
+    if (res.status === "ok") {
+      let specialCargo = res.data;
       if (specialCargo && specialCargo.length > 0) {
         const specialCargoData = specialCargo.map(cargo => ({
           value: cargo.id,
@@ -348,7 +346,6 @@ function MoveDetailScreen(props) {
     loadFont();
     company();
     //  moveRecordDetails();
-    loadSpecialCargoDetails();
   }, []);
 
   function confirmLocale(moveID) {
@@ -361,6 +358,7 @@ function MoveDetailScreen(props) {
     loadFont();
     company();
     moveRecordDetails();
+    loadSpecialCargoDetails();
     //  loadPianoSurchargeAmount();
     //  loadPianoSurchargeDescription();
   }, []);
@@ -525,6 +523,7 @@ function MoveDetailScreen(props) {
   function editShowSave(card, show, item) {
     setCardType(card);
     setShowSave(show);
+    console.log("item=>", item);
     if (card === "who") {
       setStateData({ ...stateData, who: item });
     }
@@ -888,7 +887,6 @@ function MoveDetailScreen(props) {
                     actionsProps={props}
                     timeout={timeout}
                     set_timeout={set_timeout}
-                    specialCargosList={specialCargosList}
                     // roomsopenCloseexpancard={roomsopenCloseexpancard}
                   />
                   {renderAlerts(

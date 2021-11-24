@@ -104,41 +104,17 @@ export default function WhatSection({
 
     try {
       if (typeof special_cargo === "string" && special_cargo.includes("[")) {
-        special_cargo_list = JSON.parse(JSON.parse(special_cargo));
+        special_cargo_list = JSON.parse(special_cargo);
       }
     } catch (err) {}
-
     if (typeof special_cargo_list === "object") {
       special_cargo_list.forEach(cargo => {
         const item = specialCargosList.find(item => item.label === cargo);
         if (item) selectedSpecialCargo.push(item);
       });
     }
-
     setSpecialCargo(selectedSpecialCargo);
   }, [what, specialCargosList]);
-
-  useEffect(() => {
-    const { special_cargo } = what;
-    const selectedSpecialCargo = [];
-    let special_cargo_list = special_cargo;
-
-    try {
-      if (typeof special_cargo === "string" && special_cargo.includes("[")) {
-        special_cargo_list = JSON.parse(JSON.parse(special_cargo));
-      }
-    } catch (err) {}
-
-    if (typeof special_cargo_list === "object") {
-      special_cargo_list.forEach(cargo => {
-        const item = specialCargosList.find(item => item.label === cargo);
-        if (item) selectedSpecialCargo.push(item);
-      });
-    }
-
-    setSpecialCargo(selectedSpecialCargo);
-  }, [what, specialCargosList]);
-
   const all_cargo_descriptors = [];
 
   stateData.cargo_descriptors.forEach(element => {
@@ -232,7 +208,6 @@ export default function WhatSection({
   function onChangeSpecialCargo(values) {
     const specialCargoValues = values.map(value => value.label);
     const newWhat = { ...stateWhat, special_cargo: specialCargoValues };
-
     setSpecialCargo(values);
     setStateWhat(newWhat);
     editWhat(newWhat);
@@ -244,14 +219,6 @@ export default function WhatSection({
     setMoveVolume(val);
     setStateWhat(newWhat);
     // what.cargo_cubic = val;
-    editWhat(newWhat);
-  }
-  function onChangeSpecialCargo(values) {
-    const specialCargoValues = values.map(value => value.label);
-    const newWhat = { ...stateWhat, special_cargo: specialCargoValues };
-
-    setSpecialCargo(values);
-    setStateWhat(newWhat);
     editWhat(newWhat);
   }
   function onChangeWhatAlert(val) {
@@ -681,6 +648,8 @@ export default function WhatSection({
               </Label>
               <Dropdown
                 value={specialCargo}
+                data={specialCargosList}
+                onChangeText={onChangeSpecialCargo}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -692,12 +661,12 @@ export default function WhatSection({
                   fontSize: 14
                 }}
                 textColor="#444444"
-                data={specialCargosList}
                 labelHeight={15}
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
-                  borderWidth: 0
+                  borderWidth: 0,
+                  width: "80%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
@@ -709,7 +678,6 @@ export default function WhatSection({
                   borderRadius: 4,
                   borderColor: "#cccccc"
                 }}
-                onChangeText={onChangeSpecialCargo}
               />
             </View>
           </View>
