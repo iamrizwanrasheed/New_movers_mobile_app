@@ -145,6 +145,91 @@ async function submitWhat(
       ? item.special_cargo
       : JSON.stringify(item.special_cargo);
 
+  let moveTypes = [
+    {
+      value: "Local Residential", // 1
+      label: "Local Residential",
+      id: 1
+    },
+    {
+      value: "Long Distance", // 2
+      label: "Long Distance",
+      id: 2
+    },
+    {
+      value: "Corporate", // 3
+      label: "Corporate",
+      id: 3
+    },
+    {
+      value: "Onsite Estimate", // 4
+      label: "Onsite Estimate",
+      id: 4
+    },
+    {
+      value: "Delivery", // 5
+      label: "Delivery",
+      id: 5
+    },
+    {
+      value: "Office", // 6
+      label: "Office",
+      id: 6
+    },
+    {
+      value: "Commercial", // 7
+      label: "Commercial",
+      id: 7
+    },
+    {
+      value: "Student Moves", // 161
+      label: "Student Moves",
+      id: 161
+    },
+    {
+      value: "Industrial", // 162
+      label: "Industrial",
+      id: 162
+    },
+    {
+      value: "Institutional", // 163
+      label: "Institutional",
+      id: 163
+    },
+    {
+      value: "Film Industry", // 164
+      label: "Film Industry",
+      id: 164
+    },
+    {
+      value: "Stagers", // 165
+      label: "Stagers",
+      id: 165
+    },
+    {
+      value: "Senior Moves", // 166
+      label: "Senior Moves",
+      id: 166
+    },
+    {
+      value: "Social Service", // 167
+      label: "Social Service",
+      id: 167
+    },
+    {
+      value: "Internal Moves", // 168
+      label: "Internal Moves",
+      id: 168
+    }
+  ];
+  const moveTypeId = moveTypes.find(move => {
+    if (move.label === item.cargo_type) return move.id;
+  });
+  if (item.cargo_type)
+    dataRequest.push({
+      fieldId: "move_record[move_type_id]",
+      value: moveTypeId.id
+    });
   dataRequest.push(
     {
       fieldId: "move_record[cargo_descriptor]",
