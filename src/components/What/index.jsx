@@ -191,18 +191,19 @@ export default function WhatSection({
   }
 
   function onChangeMoveWeight(val) {
+    const newWhat = { ...stateWhat, cargo_weight: val };
     setMoveWeight(val);
-    // setStateWhat({ ...stateWhat, cargo_weight: val });
-    onChangeTextHandler(
-      timeout,
-      set_timeout,
-      val,
-      "cargo_weight",
-      stateData,
-      actionsProps.updateMoveCargoWeight
-    );
+    setStateWhat(newWhat);
+    // onChangeTextHandler(
+    //   timeout,
+    //   set_timeout,
+    //   val,
+    //   "cargo_weight",
+    //   stateData,
+    //   actionsProps.updateMoveCargoWeight
+    // );
     // what.cargo_weight = val;
-    // editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function onChangeSpecialCargo(values) {
@@ -222,10 +223,11 @@ export default function WhatSection({
     editWhat(newWhat);
   }
   function onChangeWhatAlert(val) {
+    const newWhat = { ...stateWhat, cargo_alert_id: val };
     setMoveTypeAlert(val);
-    setStateWhat({ ...stateWhat, cargo_alert_id: val });
+    setStateWhat(newWhat);
     // what.cargo_alert_id = val;
-    editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function onChangeInfoAlert(val) {
@@ -242,7 +244,7 @@ export default function WhatSection({
     setWhatNotes(val);
     setStateWhat(newWhat);
     // what.cargo_note = val;
-    editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function openCam() {
@@ -397,7 +399,8 @@ export default function WhatSection({
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
-                  borderWidth: 0
+                  borderWidth: 0,
+                  width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
@@ -435,7 +438,8 @@ export default function WhatSection({
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
-                  borderWidth: 0
+                  borderWidth: 0,
+                  width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
@@ -716,7 +720,7 @@ export default function WhatSection({
               /> */}
               <CustomInput
                 activeLineWidth={0}
-                baseColor={moveVolume ? "#666666" : "#cccccc"}
+                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
                 borderColor="#cccccc"
                 borderRadius={4}
                 containerStyle={{
@@ -786,7 +790,8 @@ export default function WhatSection({
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
-                  borderWidth: 0
+                  borderWidth: 0,
+                  width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{

@@ -139,15 +139,11 @@ async function submitWhat(
   const moveId = stateData.move.id;
 
   const dataRequest = [];
-  // console.log(item.special_cargo);
-  if (item.special_cargo && item.special_cargo.length > 0) {
-    item.special_cargo.forEach(element => {
-      dataRequest.push({
-        fieldId: "move_record[special_cargo]",
-        value: element.value
-      });
-    });
-  }
+  console.log(typeof item.special_cargo === "string");
+  let specialCargo =
+    typeof item.special_cargo === "string"
+      ? item.special_cargo
+      : JSON.stringify(item.special_cargo);
 
   dataRequest.push(
     {
@@ -180,7 +176,7 @@ async function submitWhat(
     },
     {
       fieldId: "move_record[special_cargo]",
-      value: item.special_cargo ? JSON.stringify(item.special_cargo) : ""
+      value: specialCargo
     }
   );
 

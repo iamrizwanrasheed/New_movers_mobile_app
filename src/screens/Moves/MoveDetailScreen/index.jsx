@@ -276,7 +276,7 @@ function MoveDetailScreen(props) {
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
-      getDataSuccess("MOVEDETAIL", data);
+      //getDataSuccess("MOVEDETAIL", data);
       const { stage, sub_stage } = data; // , color
       const { received } = data.move;
 
@@ -342,7 +342,7 @@ function MoveDetailScreen(props) {
     setLoading(false);
   }
   useLayoutEffect(() => {
-    whatRoomsDetails();
+    // whatRoomsDetails();
     loadFont();
     company();
     //  moveRecordDetails();
@@ -364,7 +364,7 @@ function MoveDetailScreen(props) {
   }, []);
 
   useEffect(() => {
-    //moveRecordDetails();
+    moveRecordDetails();
     //console.log("move updated==============================>");
     //  loadPianoSurchargeAmount();
     // loadPianoSurchargeDescription();
