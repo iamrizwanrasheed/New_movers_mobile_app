@@ -225,14 +225,12 @@ function MoveDetailScreen(props) {
     //   });
     // });
   }
+
   async function loadSpecialCargoDetails() {
     const token = await AsyncStorage.getItem("access_token");
-    const { data: specialCargo } = await specialCargoDetails(token);
-
-    async function loadSpecialCargoDetails() {
-      const token = await AsyncStorage.getItem("access_token");
-      const { data: specialCargo } = await specialCargoDetails(token);
-
+    const res = await specialCargoDetails(token);
+    if (res.status === "ok") {
+      let specialCargo = res.data;
       if (specialCargo && specialCargo.length > 0) {
         const specialCargoData = specialCargo.map(cargo => ({
           value: cargo.id,
@@ -278,7 +276,7 @@ function MoveDetailScreen(props) {
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
-      getDataSuccess("MOVEDETAIL", data);
+      //getDataSuccess("MOVEDETAIL", data);
       const { stage, sub_stage } = data; // , color
       const { received } = data.move;
 
@@ -344,11 +342,10 @@ function MoveDetailScreen(props) {
     setLoading(false);
   }
   useLayoutEffect(() => {
-    whatRoomsDetails();
+    // whatRoomsDetails();
     loadFont();
     company();
     //  moveRecordDetails();
-    loadSpecialCargoDetails();
   }, []);
 
   function confirmLocale(moveID) {
@@ -361,12 +358,13 @@ function MoveDetailScreen(props) {
     loadFont();
     company();
     moveRecordDetails();
+    loadSpecialCargoDetails();
     //  loadPianoSurchargeAmount();
     //  loadPianoSurchargeDescription();
   }, []);
 
   useEffect(() => {
-    //moveRecordDetails();
+    moveRecordDetails();
     //console.log("move updated==============================>");
     //  loadPianoSurchargeAmount();
     // loadPianoSurchargeDescription();
@@ -888,7 +886,6 @@ function MoveDetailScreen(props) {
                     actionsProps={props}
                     timeout={timeout}
                     set_timeout={set_timeout}
-                    specialCargosList={specialCargosList}
                     // roomsopenCloseexpancard={roomsopenCloseexpancard}
                   />
                   {renderAlerts(
