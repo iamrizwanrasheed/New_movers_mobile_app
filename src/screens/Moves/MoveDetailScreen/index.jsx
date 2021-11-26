@@ -523,7 +523,6 @@ function MoveDetailScreen(props) {
   function editShowSave(card, show, item) {
     setCardType(card);
     setShowSave(show);
-    console.log("item=>", item);
     if (card === "who") {
       setStateData({ ...stateData, who: item });
     }
