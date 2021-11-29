@@ -1,9 +1,11 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
 import {
+  Alert,
   AsyncStorage,
   Image,
   KeyboardAvoidingView,
+  Linking,
   StatusBar
 } from "react-native";
 import { useSelector } from "react-redux";
@@ -53,6 +55,17 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
     }
   }
 
+  const url=`https://bookamove.com/join-us/moving-company`
+
+  async function goToCreateAccount(){
+    try {
+        await Linking.openURL(url);
+    } catch (error) {
+      // Alert.alert(`network error`, error)
+    }
+  }
+
+
   return (
     <KeyboardAvoidingView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
@@ -73,6 +86,14 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
             {errorCompany && errorCompany.message && (
               <Text style={styles.textError}>{errorCompany.message}</Text>
             )}
+          </Item>
+          <Item style={styles.customLinks}>
+            <Text
+              style={styles.customRightLink}
+              onPress={goToCreateAccount}
+            >
+              Create Account
+            </Text>
           </Item>
 
           <Button onPress={gotToNextStep} style={styles.goButton}>
