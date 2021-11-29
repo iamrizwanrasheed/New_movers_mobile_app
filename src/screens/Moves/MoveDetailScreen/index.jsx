@@ -1234,11 +1234,11 @@ function MoveDetailScreen(props) {
 
               {/* Empty space to prevent overlap FAB button with the last card */}
               <View style={{ height: 100 }} />
-              {/* <Spinner
+              <Spinner
                 visible={move.updating}
                 textContent="Updating costs..."
                 textStyle={styles.spinnerTextStyle}
-              /> */}
+              />
 
               {!move.isFetching && (
                 <Modal

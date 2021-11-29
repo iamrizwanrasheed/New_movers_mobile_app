@@ -337,12 +337,12 @@ function AppNavigator() {
 function LoginStack() {
   return (
     <Stack.Navigator initialRouteName="LoginCompany">
-      <Stack.Screen name="Login" component={LoginContainer} />
       <Stack.Screen
         name="LoginCompany"
         component={LoginCompanyContainer}
         options={{ headerShown: false }}
       />
+      <Stack.Screen name="Login" component={LoginContainer} />
       <Stack.Screen
         name="Forgot Password"
         component={ForgotPasswordContainer}
