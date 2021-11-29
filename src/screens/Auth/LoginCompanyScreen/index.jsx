@@ -10,6 +10,8 @@ import { useSelector } from "react-redux";
 
 import { Button, Content, Form, Item, Input, Text } from "native-base";
 import styles from "./stylesNative";
+import { goToCreateAccount } from "../../../utils/helperFunction";
+import { CREATE_ACCOUNT_KEY } from "../../../constants/ApiOomovers";
 
 const LogoIcon = require("../../../images/logo.png");
 
@@ -53,6 +55,10 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
     }
   }
 
+  const createAccountLink=()=>{
+    goToCreateAccount(CREATE_ACCOUNT_KEY)
+  }
+
   return (
     <KeyboardAvoidingView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
@@ -73,6 +79,14 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
             {errorCompany && errorCompany.message && (
               <Text style={styles.textError}>{errorCompany.message}</Text>
             )}
+          </Item>
+          <Item style={styles.customLinks}>
+            <Text
+              style={styles.customRightLink}
+              onPress={createAccountLink}
+            >
+              Create Account
+            </Text>
           </Item>
 
           <Button onPress={gotToNextStep} style={styles.goButton}>

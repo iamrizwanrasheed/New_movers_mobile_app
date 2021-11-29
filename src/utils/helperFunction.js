@@ -1,7 +1,7 @@
 /* eslint-disable operator-assignment */
 /* eslint-disable camelcase */
 /* eslint-disable one-var */
-import { Alert } from "react-native";
+import { Alert, Linking } from "react-native";
 import addHours from "date-fns/addHours";
 import addMinutes from "date-fns/addMinutes";
 // import getMinutes from "date-fns/getMinutes";
@@ -474,3 +474,11 @@ export const getFormattedClientName = name => {
   // console.log(initials);
   return initials;
 };
+
+export async function goToCreateAccount(url) {
+  try {
+    await Linking.openURL(url);
+  } catch (error) {
+    // Alert.alert(`network error`, error)
+  }
+}
