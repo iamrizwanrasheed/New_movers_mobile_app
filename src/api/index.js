@@ -53,7 +53,7 @@ export const send_password_email = async data => {
   if (company === "oomovers") {
     try {
       const resetPasswordResponse = await fetch(
-        `${customUrl}send_password_email`,
+        `${customUrl}send_forgot_password_email`,
         {
           method: "POST",
           headers: getHeaders(undefined, API_OOMOVERS_KEY),
@@ -71,10 +71,9 @@ export const send_password_email = async data => {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
-
     try {
       const resetPasswordResponse = await fetch(
-        `${customUrl}send_password_email`,
+        `${customUrl}send_forgot_password_email`,
         {
           method: "POST",
           headers: getHeaders(undefined, other_company_key),
@@ -83,8 +82,9 @@ export const send_password_email = async data => {
       );
 
       const resetPasswordResponseJson = await resetPasswordResponse.json();
-
-      return testResult(resetPasswordResponseJson);
+      if (resetPasswordResponseJson.status === "ok")
+        alert(resetPasswordResponseJson.message);
+      else return testResult(resetPasswordResponseJson);
     } catch (err) {
       return Promise.reject(new Error(`An unexpected error has occurred`));
     }

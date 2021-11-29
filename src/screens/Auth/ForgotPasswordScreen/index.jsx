@@ -48,7 +48,7 @@ function ForgotPasswordScreen({ navigation: { navigate }, passwordRecovery }) {
       try {
         const credentials = {
           email,
-          subDomain: subDom
+          account: subDom
         };
 
         passwordRecovery(credentials, navigate);
