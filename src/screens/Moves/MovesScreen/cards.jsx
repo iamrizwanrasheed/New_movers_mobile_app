@@ -21,6 +21,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
   let colorEquipmentAlert = "#aaaaaa";
   let colorTimeAlert = "#aaaaaa";
   let colorPaymentAlert = "#aaaaaa";
+  let colorStartCityAccessAlert = "#aaaaaa";
 
   if (move.move_type_alert_importance === "text_success") {
     colorMoveTypeAlert = "#27ae60";
@@ -30,59 +31,66 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     colorMoveTypeAlert = "#e74c3c";
   }
 
-  if (move.move_source_alert_id === "text_success") {
+  if (move.move_source_alert_importance === "text_success") {
     colorMoveSourceAlert = "#27ae60";
-  } else if (move.move_source_alert_id === "text_warning") {
+  } else if (move.move_source_alert_importance === "text_warning") {
     colorMoveSourceAlert = "#f1c40f";
-  } else if (move.move_source_alert_id === "text_danger") {
+  } else if (move.move_source_alert_importance === "text_danger") {
     colorMoveSourceAlert = "#e74c3c";
   }
 
-  if (move.cargo_alert_id === "text_success") {
+  if (move.cargo_alert_importance === "text_success") {
     colorCargoAlert = "#27ae60";
-  } else if (move.cargo_alert_id === "text_warning") {
+  } else if (move.cargo_alert_importance === "text_warning") {
     colorCargoAlert = "#f1c40f";
-  } else if (move.cargo_alert_id === "text_danger") {
+  } else if (move.cargo_alert_importance === "text_danger") {
     colorCargoAlert = "#e74c3c";
   }
 
-  if (move.contract_stage_alert_id === "text_success") {
+  if (move.contract_stage_alert_importance === "text_success") {
     colorContractStageAlert = "#27ae60";
-  } else if (move.contract_stage_alert_id === "text_warning") {
+  } else if (move.contract_stage_alert_importance === "text_warning") {
     colorContractStageAlert = "#f1c40f";
-  } else if (move.contract_stage_alert_id === "text_danger") {
+  } else if (move.contract_stage_alert_importance === "text_danger") {
     colorContractStageAlert = "#e74c3c";
   }
 
-  if (move.start_access_alert_id === "text_success") {
+  if (move.start_access_alert_importance === "text_success") {
     colorStartAccessAlert = "#27ae60";
-  } else if (move.start_access_alert_id === "text_warning") {
+  } else if (move.start_access_alert_importance === "text_warning") {
     colorStartAccessAlert = "#f1c40f";
-  } else if (move.start_access_alert_id === "text_danger") {
+  } else if (move.start_access_alert_importance === "text_danger") {
     colorStartAccessAlert = "#e74c3c";
   }
+  if (move.start_city_access_alert_importance === "text_success") {
+    colorStartCityAccessAlert = "#27ae60";
+  } else if (move.start_city_access_alert_importance === "text_warning") {
+    colorStartCityAccessAlert = "#f1c40f";
+  } else if (move.start_city_access_alert_importance === "text_danger") {
+    colorStartCityAccessAlert = "#e74c3c";
+  }
 
-  if (move.equipment_alert_id === "text_success") {
+  if (move.equipment_alert_importance === "text_success") {
     colorEquipmentAlert = "#27ae60";
-  } else if (move.equipment_alert_id === "text_warning") {
+  } else if (move.equipment_alert_importance === "text_warning") {
     colorEquipmentAlert = "#f1c40f";
-  } else if (move.equipment_alert_id === "text_danger") {
+  } else if (move.equipment_alert_importance === "text_danger") {
     colorEquipmentAlert = "#e74c3c";
   }
 
-  if (move.time_alert_id === "text_success") {
+  if (move.time_alert_importance === "text_success") {
     colorTimeAlert = "#27ae60";
-  } else if (move.time_alert_id === "text_warning") {
+  } else if (move.time_alert_importance === "text_warning") {
     colorTimeAlert = "#f1c40f";
-  } else if (move.time_alert_id === "text_danger") {
+  } else if (move.time_alert_importance === "text_danger") {
     colorTimeAlert = "#e74c3c";
   }
 
-  if (move.payment_alert_id === "text_success") {
+  if (move.payment_alert_importance === "text_success") {
     colorPaymentAlert = "#27ae60";
-  } else if (move.payment_alert_id === "text_warning") {
+  } else if (move.payment_alert_importance === "text_warning") {
     colorPaymentAlert = "#f1c40f";
-  } else if (move.payment_alert_id === "text_danger") {
+  } else if (move.payment_alert_importance === "text_danger") {
     colorPaymentAlert = "#e74c3c";
   }
 
@@ -211,7 +219,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                 </Text>
               </View>
 
-              <View style={{ flexDirection: "row", marginTop: 10 }}>
+              <View style={{ flexDirection: "row", marginTop: 10,flexWrap: "wrap"}}>
                 {move.unconfirmed && move.unconfirmed !== "" ? (
                   <View style={styles.confirmContainer}>
                     <FontAwesome
@@ -233,13 +241,127 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
 
                 {move.move_type_alert_id ? (
                   <View
-                    style={[
-                      { borderColor: colorMoveTypeAlert },
-                      styles.alertContainer
-                    ]}
+                    style={{
+                      ...styles.contentAlert,
+                      borderColor: colorMoveTypeAlert,
+                      borderWidth: 1
+                    }}
                   >
-                    <Text style={{ fontSize: 14 }}>
+                    <Text style={styles.textAlert}>
                       {move.move_type_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+
+                {move.move_source_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorMoveSourceAlert
+                      borderColor: colorMoveSourceAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.move_source_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+                {move.cargo_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorCargoAlert
+                      borderColor: colorCargoAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>{move.cargo_alert_id}</Text>
+                  </View>
+                ) : null}
+
+                {move.contract_stage_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorContractStageAlert
+                      borderColor: colorContractStageAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.contract_stage_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+
+                {move.start_access_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      borderColor: colorStartAccessAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.start_access_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+                {move.start_city_access_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      borderColor: colorStartCityAccessAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.start_city_access_alert_id}
+                    </Text>
+                  </View>
+                ) : null}
+
+
+                {move.time_alert_id ? (
+                  <View
+                  style={{
+                    ...styles.contentAlert,
+                    // backgroundColor: colorTimeAlert
+                    borderColor: colorTimeAlert,
+                    borderWidth: 1
+                  }}
+                  >
+                    <Text style={styles.textAlert}>{move.time_alert_id}</Text>
+                  </View>
+                ) : null}
+
+                {move.equipment_alert_id ? (
+                  <View
+                  style={{
+                    ...styles.contentAlert,
+                    // backgroundColor: colorEquipmentAlert
+                    borderColor: colorEquipmentAlert,
+                    borderWidth: 1
+                  }}
+                  >
+                   <Text style={styles.textAlert}>
+                       {move.equipment_alert_id}
+                    </Text>
+                    </View>
+                ) : null}
+
+                {move.payment_alert_id ? (
+                  <View
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorPaymentAlert
+                      borderColor: colorPaymentAlert,
+                      borderWidth: 1
+                    }}
+                  >
+                    <Text style={styles.textAlert}>
+                      {move.payment_alert_id}
                     </Text>
                   </View>
                 ) : null}
