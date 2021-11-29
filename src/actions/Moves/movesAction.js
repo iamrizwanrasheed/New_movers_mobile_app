@@ -55,7 +55,7 @@ export const leadsMovesAction = navigate => async dispatch => {
       dispatch(getDataError(LEADS_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
         navigate("LoginStack", {
-          screen: "Login"
+          screen: "LoginCompany"
         });
       });
     }
@@ -85,7 +85,7 @@ export const leadsMovesActionForScroll = (
     } else {
       dispatch(getDataError(LEADS_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("LoginStack", { screen: "Login" });
+        navigate("LoginStack", { screen: "LoginCompany" });
       });
     }
   } catch (err) {
@@ -130,7 +130,7 @@ export const bookedMovesAction = navigate => async dispatch => {
     } else {
       dispatch(getDataError(BOOKED_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("LoginStack", { screen: "Login" });
+        navigate("LoginStack", { screen: "LoginCompany" });
       });
     }
   } catch (err) {
@@ -159,7 +159,7 @@ export const bookedMovesActionForScroll = (
     } else {
       dispatch(getDataError(BOOKED_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("LoginStack", { screen: "Login" });
+        navigate("LoginStack", { screen: "LoginCompany" });
       });
     }
   } catch (err) {
@@ -194,7 +194,7 @@ export const completeMovesAction = navigate => async dispatch => {
     } else {
       dispatch(getDataError(COMPLETE_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("LoginStack", { screen: "Login" });
+        navigate("LoginStack", { screen: "LoginCompany" });
       });
     }
   } catch (err) {
@@ -223,7 +223,7 @@ export const completeMovesActionForScroll = (
     } else {
       dispatch(getDataError(COMPLETE_MOVES, response.error));
       AsyncStorage.removeItem("access_token", () => {
-        navigate("LoginStack", { screen: "Login" });
+        navigate("LoginStack", { screen: "LoginCompany" });
       });
     }
   } catch (err) {
