@@ -20,3 +20,6 @@ export const API_GLOBAL_OOMOVERS_CUSTOM_URL = customUrlOomovers =>
   `${
     DOMAIN === "bookamove.com" ? "https" : "http"
   }://${customUrlOomovers}.${DOMAIN}/api/v1/`;
+
+export const CREATE_ACCOUNT_KEY =
+  "https://bookamove.com/join-us/moving-company";
