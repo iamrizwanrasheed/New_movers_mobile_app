@@ -13,9 +13,7 @@ import {
   Body
 } from "native-base";
 import {
-  StyleSheet,
   View,
-  Modal,
   Text,
   TouchableOpacity,
   Image
@@ -69,14 +67,6 @@ class AddRoomDetails extends React.Component {
   };
   render() {
     return (
-      <Modal
-        transparent={true}
-        animationType={"none"}
-        visible={this.props.show}
-        onRequestClose={() => {
-          console.log("close modal");
-        }}
-      >
         <View style={styles.modalBackground}>
           <View
             style={{
@@ -301,7 +291,6 @@ class AddRoomDetails extends React.Component {
             })}
           </ScrollView>
         </View>
-      </Modal>
     );
   }
 }

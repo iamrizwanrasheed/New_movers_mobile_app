@@ -126,6 +126,16 @@ const styles = StyleSheet.create({
   },
   coveredContent: {
     zIndex: -1
+  },
+  modal: {
+    backgroundColor: "gray",
+    alignSelf: "center",
+    flex: 1,
+    width: 344,
+    borderRadius: 8
+  },
+  buttonAlign:{
+    alignSelf:'flex-end'
   }
 });
 

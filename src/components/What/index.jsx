@@ -1,7 +1,8 @@
 // /* eslint-disable camelcase */
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-import { KeyboardAvoidingView, View } from "react-native";
+import { KeyboardAvoidingView, Text, TouchableOpacity, View } from "react-native";
+import Modal from "react-native-modal";
 
 import { Form, Label, Button } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
@@ -21,6 +22,7 @@ import {
   TextAddress
   // TagValue
 } from "./styles";
+import AddPhoto from "./Photos";
 
 export default function WhatSection({
   // money,
@@ -892,9 +894,7 @@ export default function WhatSection({
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
           <Button
-            onPress={() => {
-              openCam();
-            }}
+            onPress={openCam}
             style={[styles.modalBtn, styles.modalBtnSecondary]}
           >
             <FontAwesome5 name="image" size={14} color="#444" />
@@ -902,6 +902,21 @@ export default function WhatSection({
           </Button>
         </View>
       </View>
+      <Modal isVisible={showCamera} style={styles.modal}>
+        <TouchableOpacity onPress={closeCam} style={[styles.modalBtn, styles.modalBtnSecondary,styles.buttonAlign]}>
+        <TextAddress>Close Modal</TextAddress>
+        </TouchableOpacity>
+        <AddPhoto/>
+      </Modal>
+        {roomList.length > 0 && showAddRooms ? (
+        <Modal isVisible={showAddRooms} style={styles.modal} >
+        <AddRoomDetails
+          back={back}
+          Done={done}
+          RoomList={roomList}
+        />
+          </Modal>
+      ) : null}
     </ContainerWhatSection>
   );
 }
