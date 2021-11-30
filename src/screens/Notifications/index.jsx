@@ -1,21 +1,38 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { FontAwesome } from "@expo/vector-icons";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { SafeAreaView, FlatList, Image } from "react-native";
 import { View, Text } from "native-base";
-
-import { getNotificationsAction, removeNotificationAction } from "../../actions/Moves/notificationAction";
+import { AsyncStorage } from "react-native";
+import { getNotifications, deleteNotification } from "../../api";
+import {
+  getNotificationsAction,
+  removeNotificationAction
+} from "../../actions/Moves/notificationAction";
 import styles from "./stylesNatives";
 
 function Notifications(props) {
-  useEffect(() => {
-    props.getNotifications()
-  }, []);
+  const [notification, setNotifications] = useState([]);
+  const GetNotification = async () => {
+    const token = await AsyncStorage.getItem("access_token");
+    const response = await getNotifications(token);
+    if (response.status === "ok") setNotifications(response.data);
+    props.setRefreshing(false);
+  };
 
-  const deleteItem = (item) => {
-    props.removeNotification(item.id);
-  }
+  useEffect(() => {
+    GetNotification();
+  }, []);
+  useEffect(() => {
+    GetNotification();
+  }, [props.refreshing]);
+
+  const deleteItem = async item => {
+    const token = await AsyncStorage.getItem("access_token");
+    const response = await deleteNotification(token, item.id);
+    if (response.status === "ok") GetNotification();
+  };
 
   const Item = ({ title, image, item }) => (
     <View style={styles.item}>
@@ -24,12 +41,12 @@ function Notifications(props) {
         <Text style={styles.title}>{item.time}</Text>
       </View>
       <View style={styles.contentView}>
-        <Image source={{uri: image}} style = {styles.image}/>
+        <Image source={{ uri: image }} style={styles.image} />
         <Text style={styles.message}>{item.message}</Text>
         <FontAwesome
-          name={'trash-o'}
+          name={"trash-o"}
           size={20}
-          color={'gray'}
+          color={"gray"}
           style={{ top: 3 }}
           onPress={() => deleteItem(item)}
         />
@@ -44,7 +61,7 @@ function Notifications(props) {
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
-        data={props.notifications}
+        data={notification}
         renderItem={renderItem}
         keyExtractor={item => item.id}
       />
@@ -52,14 +69,18 @@ function Notifications(props) {
   );
 }
 
-const mapStateToProps = state => ({ messages: state.chatMessages,
+const mapStateToProps = state => ({
+  messages: state.chatMessages,
   notifications: state.notifications
 });
 const mapDispatchToProps = dispatch => ({
   getNotifications: bindActionCreators(getNotificationsAction, dispatch),
-  removeNotification: bindActionCreators(removeNotificationAction, dispatch),
+  removeNotification: bindActionCreators(removeNotificationAction, dispatch)
 });
 
-const NotificationContainer = connect(mapStateToProps, mapDispatchToProps)(Notifications);
+const NotificationContainer = connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(Notifications);
 
 export default NotificationContainer;
