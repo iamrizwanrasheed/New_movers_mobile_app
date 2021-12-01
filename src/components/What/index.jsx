@@ -58,13 +58,13 @@ export default function WhatSection({
   const [specialCargo, setSpecialCargo] = useState([]);
   const [whatNotes, setWhatNotes] = useState(what.cargo_note);
   // const [disableInput, setDisableInput] = useState(false);
-  const [roomList] = useState(
+  const [roomList,setRoomList] = useState(
     // setRoomList
     allRoomsList.length > 0 ? allRoomsList : []
   );
-  // const [selectedRoomList, setSelectedRoomList] = useState(
-  //   whatRoomslist.length > 0 ? whatRoomslist : []
-  // );
+  const [selectedRoomList, setSelectedRoomList] = useState(
+    whatRoomslist.length > 0 ? whatRoomslist : []
+  );
 
   const [specialCargoSelected, setSpecialCargoSelected] = useState([]);
 
@@ -96,9 +96,10 @@ export default function WhatSection({
     setMoveWeight(what.cargo_weight);
     //  setSpecialCargo("");
     setWhatNotes(what.cargo_note);
-
+    setSelectedRoomList(whatRoomslist)
+    setRoomList(allRoomsList)
     // setrooms();
-  }, [what, who, whatRoomslist]);
+  }, [what, who, whatRoomslist,allRoomsList]);
   useEffect(() => {
     const { special_cargo } = what;
     const selectedSpecialCargo = [];
@@ -258,11 +259,11 @@ export default function WhatSection({
   }
 
   async function addItems() {
-    if (roomList.length > 0) {
+    // if (roomList.length > 0) {
       // console.log(roomList);
       // roomsopenCloseexpancard()
       setShowAddRooms(true);
-    }
+    // }
   }
 
   function back() {
@@ -299,7 +300,7 @@ export default function WhatSection({
 
   return (
     <ContainerWhatSection>
-      {roomList.length > 0 && showAddRooms ? (
+      {/* {roomList.length > 0 && showAddRooms ? (
         <AddRoomDetails
           show={showAddRooms}
           back={back}
@@ -307,7 +308,7 @@ export default function WhatSection({
           RoomList={roomList}
         />
       ) : null}
-      <OpenCamera show={showCamera} />
+      <OpenCamera show={showCamera} /> */}
       <KeyboardAvoidingView behavior="padding">
         <Form style={styles.form}>
           <View
@@ -871,9 +872,10 @@ export default function WhatSection({
         </Form>
       </KeyboardAvoidingView>
 
-      {whatRoomslist.length > 0 ? (
+      {selectedRoomList.length > 0 ? (
         <View>
-          {whatRoomslist.map((item, key) => {
+          <Text onPress={()=>console.log(whatRoomslist)}>salam</Text>
+          {selectedRoomList.map((item, key) => {
             return <RoomList key={key} ItemList={item} />;
           })}
         </View>
@@ -908,7 +910,7 @@ export default function WhatSection({
         </TouchableOpacity>
         <AddPhoto/>
       </Modal>
-        {roomList.length > 0 && showAddRooms ? (
+        {/* {roomList.length > 0 && showAddRooms ? ( */}
         <Modal isVisible={showAddRooms} style={styles.modal} >
         <AddRoomDetails
           back={back}
@@ -916,7 +918,7 @@ export default function WhatSection({
           RoomList={roomList}
         />
           </Modal>
-      ) : null}
+      {/* ) : null} */}
     </ContainerWhatSection>
   );
 }

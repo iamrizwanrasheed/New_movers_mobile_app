@@ -169,7 +169,7 @@ class AddRoomDetails extends React.Component {
                       <Image
                         style={{ width: 60, height: 60, margin: 10 }}
                         source={{
-                          uri: "https://oomovers.bookamove.com" + item.image
+                          uri:item.image
                         }}
                       />
                       <View

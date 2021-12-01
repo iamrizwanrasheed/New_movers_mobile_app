@@ -2,7 +2,7 @@ import React, { useEffect, useState }  from 'react';
 import {
     View,Text,Image
   } from "react-native";
-  import styles from '../styles';
+import styles from "../stylesNative";
 import { parseTwoDigitYear } from 'moment';
 export default function RoomList({ ItemList }) {
     const [RoomDetailes, SetRoomDetailes] = useState({});
