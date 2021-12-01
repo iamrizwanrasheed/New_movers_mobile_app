@@ -1,7 +1,12 @@
 // /* eslint-disable camelcase */
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Text, TouchableOpacity, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Text,
+  TouchableOpacity,
+  View
+} from "react-native";
 import Modal from "react-native-modal";
 
 import { Form, Label, Button } from "native-base";
@@ -58,7 +63,7 @@ export default function WhatSection({
   const [specialCargo, setSpecialCargo] = useState([]);
   const [whatNotes, setWhatNotes] = useState(what.cargo_note);
   // const [disableInput, setDisableInput] = useState(false);
-  const [roomList,setRoomList] = useState(
+  const [roomList, setRoomList] = useState(
     // setRoomList
     allRoomsList.length > 0 ? allRoomsList : []
   );
@@ -96,10 +101,10 @@ export default function WhatSection({
     setMoveWeight(what.cargo_weight);
     //  setSpecialCargo("");
     setWhatNotes(what.cargo_note);
-    setSelectedRoomList(whatRoomslist)
-    setRoomList(allRoomsList)
+    setSelectedRoomList(whatRoomslist);
+    setRoomList(allRoomsList);
     // setrooms();
-  }, [what, who, whatRoomslist,allRoomsList]);
+  }, [what, who, whatRoomslist, allRoomsList]);
   useEffect(() => {
     const { special_cargo } = what;
     const selectedSpecialCargo = [];
@@ -260,9 +265,9 @@ export default function WhatSection({
 
   async function addItems() {
     // if (roomList.length > 0) {
-      // console.log(roomList);
-      // roomsopenCloseexpancard()
-      setShowAddRooms(true);
+    // console.log(roomList);
+    // roomsopenCloseexpancard()
+    setShowAddRooms(true);
     // }
   }
 
@@ -874,10 +879,11 @@ export default function WhatSection({
 
       {selectedRoomList.length > 0 ? (
         <View>
-          <Text onPress={()=>console.log(whatRoomslist)}>salam</Text>
-          {selectedRoomList.map((item, key) => {
-            return <RoomList key={key} ItemList={item} />;
-          })}
+          <Text onPress={() => console.log(whatRoomslist)}>salam</Text>
+          {selectedRoomList.map(
+            (item, key) =>
+              item.quantity > 0 && <RoomList key={key} ItemList={item} />
+          )}
         </View>
       ) : null}
 
@@ -905,19 +911,22 @@ export default function WhatSection({
         </View>
       </View>
       <Modal isVisible={showCamera} style={styles.modal}>
-        <TouchableOpacity onPress={closeCam} style={[styles.modalBtn, styles.modalBtnSecondary,styles.buttonAlign]}>
-        <TextAddress>Close Modal</TextAddress>
+        <TouchableOpacity
+          onPress={closeCam}
+          style={[
+            styles.modalBtn,
+            styles.modalBtnSecondary,
+            styles.buttonAlign
+          ]}
+        >
+          <TextAddress>Close Modal</TextAddress>
         </TouchableOpacity>
-        <AddPhoto/>
+        <AddPhoto />
       </Modal>
-        {/* {roomList.length > 0 && showAddRooms ? ( */}
-        <Modal isVisible={showAddRooms} style={styles.modal} >
-        <AddRoomDetails
-          back={back}
-          Done={done}
-          RoomList={roomList}
-        />
-          </Modal>
+      {/* {roomList.length > 0 && showAddRooms ? ( */}
+      <Modal isVisible={showAddRooms} style={styles.modal}>
+        <AddRoomDetails back={back} Done={done} RoomList={roomList} />
+      </Modal>
       {/* ) : null} */}
     </ContainerWhatSection>
   );
