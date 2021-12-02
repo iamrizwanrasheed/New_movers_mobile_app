@@ -67,7 +67,22 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingLeft: 10,
     paddingRight: 10,
-    margin: 5
+    margin: 5,
+    marginLeft:0
+  },
+  confirmContainer: {
+    backgroundColor: "#e74c3c",
+    borderRadius: 50,
+    paddingLeft: 10,
+    paddingRight: 12,
+    height: 24,
+    borderWidth: 2,
+    borderColor:"#e74c3c",
+    justifyContent: 'center',
+    textAlign: 'center',
+    paddingLeft: 30,
+    margin:5,
+    marginLeft:0
   },
   textAlert: {
     textAlign: "center",
@@ -77,15 +92,11 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     color: "#666"
   },
-  confirmContainer: {
-    backgroundColor: "red",
-    borderRadius: 50,
-    width: 120,
-    height: 30,
-    justifyContent: 'center',
-    textAlign: 'center',
-    paddingLeft: 30,
-    marginRight: 10
+  confirmAlert:{
+    fontFamily: "OpenSans-bold",
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#fff"
   },
   alertContainer: {
     borderRadius: 14,
