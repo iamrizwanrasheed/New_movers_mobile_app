@@ -1155,8 +1155,8 @@ function MoveDetailScreen(props) {
                   title="Money"
                 >
                   <MoneySection
-                    money={move.data.money || stateData.money}
-                    move={move.data.move || stateData.move}
+                    money={stateData.money}
+                    move={stateData.move}
                     what={stateData.what}
                     when={stateData.when}
                     where={stateData.where}
