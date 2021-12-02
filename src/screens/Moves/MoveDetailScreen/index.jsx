@@ -1114,7 +1114,7 @@ function MoveDetailScreen(props) {
 
               {stateData.money && stateData?.permissions?.can_view_money && (
                 <ExpandableCard
-                  clearData={() => setShowContentMoney("")}
+                  clearData={() => setShowContentMoney("money")}
                   currentConteShow={showContentMoney}
                   icon="dollar-sign"
                   info={`Balance Due: $${round(
