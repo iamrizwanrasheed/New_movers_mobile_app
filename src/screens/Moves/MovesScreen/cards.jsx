@@ -224,7 +224,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   <View style={styles.confirmContainer}>
                     <FontAwesome
                       name="exclamation-triangle"
-                      size={16}
+                      size={14}
                       style={{
                         color: "#fff",
                         marginLeft: 10,
@@ -233,7 +233,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                         position: "absolute"
                       }}
                     />
-                    <Text style={{ color: "white", fontSize: 16 }}>
+                    <Text style={styles.confirmAlert}>
                       CONFIRM
                     </Text>
                   </View>
@@ -244,7 +244,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     style={{
                       ...styles.contentAlert,
                       borderColor: colorMoveTypeAlert,
-                      borderWidth: 1
+                      borderWidth: 2
                     }}
                   >
                     <Text style={styles.textAlert}>
@@ -259,7 +259,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       ...styles.contentAlert,
                       // backgroundColor: colorMoveSourceAlert
                       borderColor: colorMoveSourceAlert,
-                      borderWidth: 1
+                      borderWidth: 2
                     }}
                   >
                     <Text style={styles.textAlert}>
@@ -273,7 +273,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       ...styles.contentAlert,
                       // backgroundColor: colorCargoAlert
                       borderColor: colorCargoAlert,
-                      borderWidth: 1
+                      borderWidth: 2
                     }}
                   >
                     <Text style={styles.textAlert}>{move.cargo_alert_id}</Text>
@@ -286,7 +286,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       ...styles.contentAlert,
                       // backgroundColor: colorContractStageAlert
                       borderColor: colorContractStageAlert,
-                      borderWidth: 1
+                      borderWidth: 2
                     }}
                   >
                     <Text style={styles.textAlert}>
@@ -300,7 +300,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     style={{
                       ...styles.contentAlert,
                       borderColor: colorStartAccessAlert,
-                      borderWidth: 1
+                      borderWidth: 2
                     }}
                   >
                     <Text style={styles.textAlert}>
@@ -313,7 +313,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     style={{
                       ...styles.contentAlert,
                       borderColor: colorStartCityAccessAlert,
-                      borderWidth: 1
+                      borderWidth: 2
                     }}
                   >
                     <Text style={styles.textAlert}>
@@ -329,7 +329,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     ...styles.contentAlert,
                     // backgroundColor: colorTimeAlert
                     borderColor: colorTimeAlert,
-                    borderWidth: 1
+                    borderWidth: 2
                   }}
                   >
                     <Text style={styles.textAlert}>{move.time_alert_id}</Text>
@@ -342,7 +342,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     ...styles.contentAlert,
                     // backgroundColor: colorEquipmentAlert
                     borderColor: colorEquipmentAlert,
-                    borderWidth: 1
+                    borderWidth: 2
                   }}
                   >
                    <Text style={styles.textAlert}>
@@ -357,7 +357,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       ...styles.contentAlert,
                       // backgroundColor: colorPaymentAlert
                       borderColor: colorPaymentAlert,
-                      borderWidth: 1
+                      borderWidth: 2
                     }}
                   >
                     <Text style={styles.textAlert}>
