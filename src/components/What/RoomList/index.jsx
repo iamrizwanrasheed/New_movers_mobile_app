@@ -10,7 +10,6 @@ import BagQuantity from './bagQuantity';
 export default function RoomList({ ItemList,roomUpdateList }) {
     const [RoomDetailes, setRoomDetailes] = useState({});
     const [roomDetailModal,setRoomDetailModal]=useState(false);
-    const [imageUris,setImageUris]=useState([])
     let bagIcons=[];
 
     if(RoomDetailes.how_full==="lessly"){bagIcons=[1]}
@@ -25,7 +24,8 @@ export default function RoomList({ ItemList,roomUpdateList }) {
     }
     useEffect(() => {
         setRoomDetailes(ItemList);
-    }, [ItemList,imageUris]);
+    }, [ItemList]);
+
     useEffect(()=>{roomUpdateList(RoomDetailes)},[RoomDetailes])
 
     return (
@@ -33,10 +33,11 @@ export default function RoomList({ ItemList,roomUpdateList }) {
         <DetailRoom visible={roomDetailModal} hide={HideModal} RoomDetailes={RoomDetailes} updateData={setRoomDetailes}/>
       <View style={styles.item}>
         <View style={{flex:1,justifyContent:'center',alignItems:'center',flexDirection:"row"}}>
-        <Image  style={{width:50,height:50,}} source={{uri: 'https://oomovers.bookamove.com'+RoomDetailes.image,}} />
+        <Image  style={{width:50,height:50,}} source={{uri:RoomDetailes.image,}} />
+        {/* {Object.keys(RoomDetailes.all_images).length > 0 && Object.keys(RoomDetailes.all_images).length !== undefined ? 
         <Badge containerStyle={{alignSelf:"flex-start",alignItems:"flex-end"}} 
         badgeStyle={{backgroundColor:"#e74c3c"}} 
-        value={<Text>1</Text>} />
+        value={Object.keys(RoomDetailes.all_images).length} />:null} */}
         </View>
         <View style={{flex:2,justifyContent:'center',alignItems:'center'}}>
             <Text style={styles.title}>{RoomDetailes.room_icon_name}</Text>

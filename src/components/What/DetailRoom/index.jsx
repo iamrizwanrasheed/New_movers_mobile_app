@@ -23,7 +23,6 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
     }
 
     useEffect(()=>setRoomData(RoomDetailes),[RoomDetailes])
-    useEffect(()=>setText(roomData.note),[roomData])
     useEffect(()=> {updateData(roomData)},[roomData])
     useEffect(() => {
         requestPermission();
@@ -98,7 +97,8 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
       };
 
       const onChangeText=(text)=>{
-        setRoomData({...roomData,note:text})
+        setText(text);
+        setRoomData({...roomData,note:text});
       }
 
     return (
@@ -106,8 +106,8 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
         <Modal isVisible={visible} style={styles.modal}>
         <View style={{flex:1,justifyContent:"center",}}>
          <View style={styles.header}>
-            <Image  style={{width:100,height:100}} source={{uri: 'https://oomovers.bookamove.com'+roomData.image,}} />
-            <Text style={styles.title}>{roomData.room_icon_name}</Text>
+            <Image  style={{width:100,height:100}} source={{uri: roomData.image,}} />
+            <Text style={styles.titleModal}>{roomData.room_icon_name}</Text>
          </View>
          <View style={{backgroundColor:"#fff",paddingLeft:10}}>
            <Text style={styles.textList}>
@@ -135,7 +135,7 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
            </View>
          </View>
          <View style={{flexDirection:'row',backgroundColor:"#fff",paddingLeft:10,paddingRight:10}}>
-          <ScrollView
+         {imageUris !==undefined && <ScrollView
           ref={scrollView}
           horizontal
           onContentSizeChange={() => scrollView.current.scrollToEnd()}
@@ -147,7 +147,7 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
                 handleFilter={uri=>handleRemove(uri)}
               />
           )}
-          </ScrollView>
+          </ScrollView>}
          </View>
          <View style={{flexDirection:'row',justifyContent:'space-around',backgroundColor:"#fff",paddingBottom:20}}>
           <TouchableOpacity style={styles.Btn} onPress={PhotoModal}>

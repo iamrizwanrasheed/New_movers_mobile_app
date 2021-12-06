@@ -178,6 +178,7 @@ function MoveDetailScreen(props) {
           element.alreadySelected = true;
           element.count = whatRoomData[element.id][0].quantity;
           element.selectedId = whatRoomData[element.id][0].id;
+          whatRoomData[element.id][0].image=element.image;
           selectedRooms.push(whatRoomData[element.id][0]);
           // whatRooms.push(whatRoomData[element.id]);
           setWhatRooms(selectedRooms);

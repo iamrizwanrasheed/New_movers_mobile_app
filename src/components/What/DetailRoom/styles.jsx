@@ -17,7 +17,14 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     textAlign: "center",
-    padding:15,
+    fontFamily: "OpenSans-bold",
+    fontWeight: "600",
+    textTransform: "capitalize",
+  },
+  titleModal: {
+    fontSize: 20,
+    paddingLeft:15,   
+    textAlign: "center",
     fontFamily: "OpenSans-bold",
     fontWeight: "600",
     textTransform: "capitalize",
