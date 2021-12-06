@@ -81,7 +81,7 @@ function Deposit(value, data, updateDeposit) {
 
   const fieldsToUpdate = [
     {
-      fieldId: `move_record[deposit]`,
+      fieldId: `deposit[amount]`,
       value: valueIn
     },
     {
