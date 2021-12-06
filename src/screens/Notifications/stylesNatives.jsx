@@ -5,25 +5,26 @@ const styles = StyleSheet.create({
     flex: 1
   },
   item: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     padding: 10,
-    marginVertical: 0.7,
+    marginVertical: 0.7
   },
   title: {
-    fontSize: 12,
-    fontWeight: "500"
+    fontSize: 14,
+    color: "#888888",
+    fontWeight: "600"
   },
   header: {
-    flex:2,
-    flexDirection:"row",
-    justifyContent: 'space-between',
+    flex: 2,
+    flexDirection: "row",
+    justifyContent: "space-between"
   },
   contentView: {
-    flex:3,
-    flexDirection:"row",
-    justifyContent: 'space-between',
+    flex: 3,
+    flexDirection: "row",
+    //  justifyContent: "space-between",
     marginTop: 10,
-    width: '80%',
+    width: "80%"
   },
   image: {
     width: 40,
@@ -32,7 +33,7 @@ const styles = StyleSheet.create({
   },
   message: {
     fontSize: 12,
-    marginLeft: 8
+    color: "#888888"
   }
 });
 

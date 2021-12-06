@@ -17,7 +17,7 @@ function Notifications(props) {
   const GetNotification = async () => {
     const token = await AsyncStorage.getItem("access_token");
     const response = await getNotifications(token);
-    if (response.status === "ok") setNotifications(response.data);
+    if (response.status === "ok") setNotifications(response.data.reverse());
     props.setRefreshing(false);
   };
 
@@ -42,14 +42,27 @@ function Notifications(props) {
       </View>
       <View style={styles.contentView}>
         <Image source={{ uri: image }} style={styles.image} />
-        <Text style={styles.message}>{item.message}</Text>
-        <FontAwesome
-          name={"trash-o"}
-          size={20}
-          color={"gray"}
-          style={{ top: 3 }}
-          onPress={() => deleteItem(item)}
-        />
+        <View style={{ width: "100%", paddingLeft: 10 }}>
+          <Text style={styles.title}>{item.move_name}</Text>
+          <Text style={styles.message}>{item.message}</Text>
+        </View>
+        <View
+          style={{
+            width: 30,
+            height: 30,
+            borderRadius: 20,
+            backgroundColor: "#888888",
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <FontAwesome
+            name={"times"}
+            size={20}
+            color={"#fff"}
+            onPress={() => deleteItem(item)}
+          />
+        </View>
       </View>
     </View>
   );
