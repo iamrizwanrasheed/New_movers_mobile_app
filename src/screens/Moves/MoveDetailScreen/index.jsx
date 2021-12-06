@@ -1328,7 +1328,8 @@ function MoveDetailScreen(props) {
                   </View>
                 </Fab>
               </View>
-            ) : !move.isFetching &&
+            ) : stateData.current_user_assigned_to_move &&
+              !move.isFetching &&
               !isComplete &&
               (stateActionName === "confirm" ||
                 (stateData?.permissions?.can_edit_my_moves &&
