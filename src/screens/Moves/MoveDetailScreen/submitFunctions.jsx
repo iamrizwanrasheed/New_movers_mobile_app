@@ -533,6 +533,37 @@ async function updateRooms(setLoadingfun, stateData, items, whatRoomsDetails) {
   setLoadingfun(false);
 }
 
+
+async function updateRoomData(setLoadingfun, stateData, items, whatRoomsDetails) {
+  setLoadingfun(true);
+  // const token = await AsyncStorage.getItem("access_token");
+  // const company = await AsyncStorage.getItem("company");
+  // const moveId = stateData.move.id;
+  // items.forEach((element) => {
+  //     dataRequest.push(
+  //       {
+  //         fieldId: `move_record_room[new_how_full][room_id]`,
+  //         value: element.how_full
+  //       },
+  //       {
+  //         fieldId: `move_record_room[new_note][room_id]`,
+  //         value: element.note
+  //       }
+  //     ); 
+  // });
+  // const { data } = await updateMoveDetails(
+  //   token,
+  //   company,
+  //   moveId,
+  //   dataRequest,
+  //   []
+  // );
+  // if (data) {
+  //   whatRoomsDetails();
+  // }
+  setLoadingfun(false);
+}
+
 async function submitLoadingDetails(
   setLoadingfun,
   stateData,
@@ -895,5 +926,6 @@ export {
   submitHow,
   submitWhere,
   submitLoadingDetails,
-  updateRooms
+  updateRooms,
+  updateRoomData
 };

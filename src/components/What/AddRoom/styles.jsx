@@ -88,8 +88,18 @@ const styles = StyleSheet.create({
     // alignItems: 'center',
     // justifyContent: 'space-around',
     backgroundColor: 'white'
-},
-
+  },
+  header:{
+    flexDirection:'row', 
+    justifyContent:'space-between',
+    marginTop:15
+  },
+  back:{
+    width: 30,
+    height: 30, 
+    marginLeft: 15, 
+    justifyContent:'flex-end' 
+  },
   textInput: {
     height: 45,
     fontSize: 16,

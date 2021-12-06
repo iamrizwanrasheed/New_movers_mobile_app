@@ -55,11 +55,18 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderWidth: 1,
     borderRadius: 4,
-    borderColor: "#cccccc"
+    borderColor: "#cccccc",
+    padding:4
+  },
+  titletext:{
+    fontSize: 13,
   },
   title: {
-    fontSize: 16,
-    textAlign: "center"
+    fontSize: 15,
+    fontWeight: "900",
+    fontFamily: "OpenSans-bold",
+    textAlign: "center",
+    textTransform: "capitalize",
   },
   lablenew: {
     paddingLeft: 5,

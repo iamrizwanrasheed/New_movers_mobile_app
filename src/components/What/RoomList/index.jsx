@@ -1,30 +1,71 @@
 import React, { useEffect, useState }  from 'react';
 import {
-    View,Text,Image
+    View,Text,Image, TouchableOpacity
   } from "react-native";
 import styles from "../stylesNative";
-import { parseTwoDigitYear } from 'moment';
-export default function RoomList({ ItemList }) {
-    const [RoomDetailes, SetRoomDetailes] = useState({});
+import DetailRoom from '../DetailRoom';
+import { Badge } from 'react-native-elements'
+import BagQuantity from './bagQuantity';
 
+export default function RoomList({ ItemList,roomUpdateList }) {
+    const [RoomDetailes, setRoomDetailes] = useState({});
+    const [roomDetailModal,setRoomDetailModal]=useState(false);
+    const [imageUris,setImageUris]=useState([])
+    let bagIcons=[];
+
+    if(RoomDetailes.how_full==="lessly"){bagIcons=[1]}
+    if(RoomDetailes.how_full==="lightly"){bagIcons=[1,2]}
+    if(RoomDetailes.how_full==="moderately"){bagIcons=[1,2,3]}
+
+    const modalOpen=()=>{
+      setRoomDetailModal(true);
+    }
+    const HideModal=()=>{
+      setRoomDetailModal(false)
+    }
     useEffect(() => {
-        SetRoomDetailes(ItemList);
-    }, [ItemList]);
+        setRoomDetailes(ItemList);
+    }, [ItemList,imageUris]);
+    useEffect(()=>{roomUpdateList(RoomDetailes)},[RoomDetailes])
+
     return (
+      <TouchableOpacity onPress={modalOpen}>
+        <DetailRoom visible={roomDetailModal} hide={HideModal} RoomDetailes={RoomDetailes} updateData={setRoomDetailes}/>
       <View style={styles.item}>
-        <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-        <Image  style={{width:60,height:60,}} source={{uri: 'https://oomovers.bookamove.com'+RoomDetailes.image,}} />
+        <View style={{flex:1,justifyContent:'center',alignItems:'center',flexDirection:"row"}}>
+        <Image  style={{width:50,height:50,}} source={{uri: 'https://oomovers.bookamove.com'+RoomDetailes.image,}} />
+        <Badge containerStyle={{alignSelf:"flex-start",alignItems:"flex-end"}} 
+        badgeStyle={{backgroundColor:"#e74c3c"}} 
+        value={<Text>1</Text>} />
         </View>
         <View style={{flex:2,justifyContent:'center',alignItems:'center'}}>
             <Text style={styles.title}>{RoomDetailes.room_icon_name}</Text>
-            {/* <Text style={styles.title}>Queen bed,6boxes</Text> */}
+            {RoomDetailes.note !==null && RoomDetailes.note !=="" ?<Text numberOfLines={1} style={styles.titletext}>{RoomDetailes.note}</Text>:null}
         </View>
-        <View style={{flex:1,justifyContent:'center',alignItems:'center',}}>
-        <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
-          {/* <Image  style={{width:20,height:20 ,margin:5,}} source={require('../../images/bag.png')} />
-          <Image style={{ width:20,height:20,margin:5,}} source={require('../../images/bag.png')} /> */}
-        </View>
-        </View>
+        <View style={{flexDirection:"row-reverse",alignItems:"center",flex:1}}>
+        {RoomDetailes.how_full==="lessly" ? (
+          <View style={{flexDirection:"row-reverse",alignItems:"center"}}>
+          {bagIcons.map(
+            (item, key) => <BagQuantity key={key}/>
+            )}
+            </View>
+            ) : null}
+        {RoomDetailes.how_full==="lightly" ? (
+          <View style={{flexDirection:"row-reverse",alignItems:"center"}}>
+          {bagIcons.map(
+            (item, key) => <BagQuantity key={key}/>
+            )}
+            </View>
+            ) : null}
+        {RoomDetailes.how_full==="moderately" ? (
+          <View style={{flexDirection:"row-reverse",alignItems:"center"}}>
+          {bagIcons.map(
+            (item, key) => <BagQuantity key={key}/>
+            )}
+            </View>
+            ) : null}
+       </View>
       </View>
+      </TouchableOpacity>
     );
   };

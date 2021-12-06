@@ -36,6 +36,7 @@ export default function WhatSection({
   whatRoomslist,
   allRoomsList,
   updateRoom,
+  updateRoomData,
   // loadingDetailsFunction,
   stateData,
   setLoadingfun,
@@ -278,6 +279,10 @@ export default function WhatSection({
   function done(itemsLocale) {
     setShowAddRooms(false);
     updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
+  }
+
+  function roomUpdateList(itemsLocale) {
+    updateRoomData(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
   }
 
   function handleSubmitEditing(test) {
@@ -879,10 +884,9 @@ export default function WhatSection({
 
       {selectedRoomList.length > 0 ? (
         <View>
-          <Text onPress={() => console.log(whatRoomslist)}>salam</Text>
           {selectedRoomList.map(
             (item, key) =>
-              item.quantity > 0 && <RoomList key={key} ItemList={item} />
+              item.quantity > 0 && <RoomList key={key} roomUpdateList={roomUpdateList} ItemList={item} />
           )}
         </View>
       ) : null}
@@ -910,7 +914,7 @@ export default function WhatSection({
           </Button>
         </View>
       </View>
-      <Modal isVisible={showCamera} style={styles.modal}>
+      {/* <Modal isVisible={showCamera} style={styles.modal}>
         <TouchableOpacity
           onPress={closeCam}
           style={[
@@ -922,7 +926,7 @@ export default function WhatSection({
           <TextAddress>Close Modal</TextAddress>
         </TouchableOpacity>
         <AddPhoto />
-      </Modal>
+      </Modal> */}
       {/* {roomList.length > 0 && showAddRooms ? ( */}
       <Modal isVisible={showAddRooms} style={styles.modal}>
         <AddRoomDetails back={back} Done={done} RoomList={roomList} />

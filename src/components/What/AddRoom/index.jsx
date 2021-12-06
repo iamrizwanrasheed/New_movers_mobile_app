@@ -68,16 +68,9 @@ class AddRoomDetails extends React.Component {
   render() {
     return (
         <View style={styles.modalBackground}>
-          <View
-            style={{
-              flexDirection: "row",
-              height: 80,
-              backgroundColor: "white"
-            }}
-          >
-            <View style={{ flex: 1, justifyContent: "flex-end" }}>
+          <View style={styles.header}>
               <TouchableOpacity
-                style={{ width: 30, height: 30, marginLeft: 15 }}
+                style={styles.back}
                 onPress={() => {
                   this.props.back();
                 }}
@@ -86,14 +79,6 @@ class AddRoomDetails extends React.Component {
                   <FontAwesome5 name="arrow-left" size={20} color="#888888" />
                 </Text>
               </TouchableOpacity>
-            </View>
-            <View
-              style={{
-                flex: 2,
-                alignItems: "center",
-                justifyContent: "flex-end"
-              }}
-            >
               <Text
                 style={{
                   color: "#666666",
@@ -105,14 +90,6 @@ class AddRoomDetails extends React.Component {
               >
                 Add Rooms
               </Text>
-            </View>
-            <View
-              style={{
-                flex: 1,
-                alignItems: "center",
-                justifyContent: "flex-end"
-              }}
-            >
               <TouchableOpacity
                 style={{
                   marginRight: 10,
@@ -139,7 +116,6 @@ class AddRoomDetails extends React.Component {
                   Save
                 </Text>
               </TouchableOpacity>
-            </View>
           </View>
           <ScrollView
             showsVerticalScrollIndicator={false}
@@ -165,9 +141,9 @@ class AddRoomDetails extends React.Component {
                   }}
                 >
                   <View style={{ flex: 1 }}>
-                    <View style={{ flexDirection: "row", marginLeft: 10 }}>
+                    <View style={{ flexDirection: "row", marginLeft: 8 }}>
                       <Image
-                        style={{ width: 60, height: 60, margin: 10 }}
+                        style={{ width: 60, height: 60, margin: 8,marginLeft:0 }}
                         source={{
                           uri:item.image
                         }}
@@ -176,7 +152,7 @@ class AddRoomDetails extends React.Component {
                         style={{
                           flex: 1,
                           justifyContent: "space-around",
-                          marginLeft: 15
+                          marginLeft: 10
                         }}
                       >
                         <Text style={{ fontFamily: "OpenSans-bold" }}>
@@ -203,9 +179,9 @@ class AddRoomDetails extends React.Component {
                           <TouchableOpacity
                             style={{
                               backgroundColor: "#aaaaaa",
-                              height: 35,
-                              width: 35,
-                              borderRadius: 30,
+                              height: 30,
+                              width: 30,
+                              borderRadius: 20,
                               justifyContent: "space-around"
                             }}
                             onPress={() => {
@@ -214,7 +190,7 @@ class AddRoomDetails extends React.Component {
                           >
                             <Icon
                               style={{
-                                fontSize: 16,
+                                fontSize: 14,
                                 textAlign: "center",
                                 color: "white"
                               }}
@@ -234,9 +210,9 @@ class AddRoomDetails extends React.Component {
                       >
                         <View
                           style={{
-                            height: 50,
-                            width: 50,
-                            borderRadius: 50,
+                            height: 40,
+                            width: 40,
+                            borderRadius: 40,
                             borderColor: "#ccc",
                             borderWidth: 1,
                             justifyContent: "space-around"
@@ -263,9 +239,9 @@ class AddRoomDetails extends React.Component {
                           style={{
                             backgroundColor: "#4285f4",
                             textAlign: "center",
-                            height: 35,
-                            width: 35,
-                            borderRadius: 30,
+                            height: 30,
+                            width: 30,
+                            borderRadius: 20,
                             justifyContent: "center",
                             alignItems: "center"
                           }}
@@ -275,7 +251,7 @@ class AddRoomDetails extends React.Component {
                         >
                           <Icon
                             style={{
-                              fontSize: 16,
+                              fontSize: 14,
                               textAlign: "center",
                               color: "white"
                             }}
