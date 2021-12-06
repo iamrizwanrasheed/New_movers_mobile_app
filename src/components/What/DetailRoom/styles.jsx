@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
   modal: {
     alignSelf: "center",
     flex: 1,
-    width: "100%",
+    width: "85%",
   },
   photoModal: {
     alignSelf: "center",

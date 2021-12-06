@@ -8,7 +8,7 @@ import WeightIcon from './weightIcon';
 
 function DetailRoom({visible,hide,RoomDetailes,updateData}) {
     const[modal,setModal]=useState(false);
-    const [imageUris,setImageUris]=useState([])
+    const [images,setImages]=useState([])
     const [icon,setIcon]=useState([1,2,3]);
     const [roomData,setRoomData]=useState(RoomDetailes);
     const scrollView = useRef();
@@ -23,6 +23,7 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
     }
 
     useEffect(()=>setRoomData(RoomDetailes),[RoomDetailes])
+    useEffect(()=>setImages(RoomDetailes?.all_images),[RoomDetailes])
     useEffect(()=> {updateData(roomData)},[roomData])
     useEffect(() => {
         requestPermission();
@@ -51,7 +52,7 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
             quality: 1,
           });
           if (!result.cancelled) 
-          setImageUris([...imageUris,result.uri]);
+          setImages([...images, result.uri])
           setModal(false)
         } catch (error) {
           console.log("Error reading an image", error);
@@ -65,12 +66,12 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
           quality: 1,
         });
         if (!result.cancelled) 
-          setImageUris([...imageUris,result.uri]);
+          setImages([...images, result.uri])
           setModal(false)
       };
 
       const getIconColor=(i)=>{
-        if(i == 0 && (roomData.how_full==="lessly" ||roomData.how_full==="lightly"||roomData.how_full==="moderately")){
+        if(i == 0 && (roomData.how_full==="lessly" || roomData.how_full==="lightly"||roomData.how_full==="moderately")){
           return "#4285F4";
         }
         if(i == 1 && (roomData.how_full==="lightly" || roomData.how_full==="moderately")){
@@ -85,7 +86,7 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
       const updateIcon=(i)=>{
         switch(i){
         case 0: 
-        setRoomData({...roomData,how_full:'lessy'})
+        setRoomData({...roomData,how_full:'lessly'})
           break
         case 1:
           setRoomData({...roomData,how_full:'lightly'})
@@ -135,19 +136,19 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
            </View>
          </View>
          <View style={{flexDirection:'row',backgroundColor:"#fff",paddingLeft:10,paddingRight:10}}>
-         {imageUris !==undefined && <ScrollView
+           <ScrollView
           ref={scrollView}
           horizontal
           onContentSizeChange={() => scrollView.current.scrollToEnd()}
           >
-          {imageUris.map((uri) => 
-              <ImageInput
-                imageUri={uri}
-                key={uri}
-                handleFilter={uri=>handleRemove(uri)}
-              />
-          )}
-          </ScrollView>}
+          {images?.map(uri => (
+                <ImageInput
+                  imageUri={uri.image_url || uri}
+                  key={uri.id}
+                  handleFilter={uri => handleRemove(uri.image_url)}
+                />
+              ))}
+          </ScrollView>
          </View>
          <View style={{flexDirection:'row',justifyContent:'space-around',backgroundColor:"#fff",paddingBottom:20}}>
           <TouchableOpacity style={styles.Btn} onPress={PhotoModal}>
