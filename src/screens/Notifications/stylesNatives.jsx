@@ -14,6 +14,9 @@ const styles = StyleSheet.create({
     color: "#888888",
     fontWeight: "600"
   },
+  iconHeader:{
+    flexDirection:'row',
+  },
   header: {
     flex: 2,
     flexDirection: "row",
@@ -29,7 +32,8 @@ const styles = StyleSheet.create({
   image: {
     width: 40,
     height: 40,
-    borderRadius: 50
+    borderRadius: 50,
+    backgroundColor:"#888888"
   },
   message: {
     fontSize: 12,
