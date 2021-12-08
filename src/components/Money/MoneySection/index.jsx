@@ -18,6 +18,7 @@ import Insurance from "../Insurance";
 import Taxes from "../Taxes";
 import Payment from "../Payment";
 import Total from "../Total";
+import Deposit from "../Deposit";
 import Packing from "../Packing";
 import OtherCost from "../OtherCost";
 import Surcharge from "../Surcharge";
@@ -506,8 +507,7 @@ function MoneySection(props) {
       {/* Actions */}
       {/* Total section */}
       {move && money && (
-        <Total
-          move={move}
+        <Deposit
           money={money}
           permissions={permissions}
           isComplete={isComplete}
@@ -516,6 +516,13 @@ function MoneySection(props) {
           stateData={stateData}
           timeout={timeout}
           set_timeout={set_timeout}
+        />
+      )}
+
+      {move && money && (
+        <Total
+          move={move}
+          money={money}
         />
       )}
 

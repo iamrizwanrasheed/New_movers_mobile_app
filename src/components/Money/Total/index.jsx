@@ -8,57 +8,32 @@ import styles from "./styles";
 
 const Total = ({
   move,
-  money,
-  isComplete,
-  permissions,
-  onChangeTextHandler,
-  updateDeposit,
-  stateData,
-  timeout,
-  set_timeout
+  money
 }) => (
   <View>
-    {/* Gray line */}
-    <View style={styles.grayLine} />
-    <View style={styles.grayLine} />
-
-    {/** Type and Amount */}
-    <View style={styles.sectionContainer}>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.label}>DEPOSIT</Text>
-        <Item regular style={styles.input}>
-          <Input
-            placeholderTextColor="gray"
-            defaultValue={`$${round(parseFloat(money.desposit || 0), 2)}`}
-            editable={!isComplete && permissions.can_edit_my_moves}
-            onChange={event =>
-              onChangeTextHandler(
-                timeout,
-                set_timeout,
-                event.nativeEvent.text,
-                "deposit",
-                stateData,
-                updateDeposit
-              )
-            }
-            keyboardType="decimal-pad"
-          />
-        </Item>
-      </View>
-
-      <View style={{ flex: 1 }}>
-        <Text style={styles.label}>BALANCE DUE</Text>
-        <Text style={styles.total}>
-          ${round(parseFloat(move.balance_due || 0), 2)}
+      <View style={styles.sectionContainer}>
+        <Text style={styles.title}>Total Cost</Text>
+        <Text style={styles.amount}>
+        ${round(parseFloat(move.total_cost || 0), 2)}
         </Text>
-      </View>
-
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.label, { textAlign: "right" }]}>TOTAL COST</Text>
+     </View>
+     <View style={styles.grayLine} />
+     <View style={styles.grayLine} />
+    <View style={styles.BottomContainer}>
+      <View style={{ flex: 1}}>
+        <Text style={[styles.label,{fontWeight:'bold'}]}>Deposit</Text>
         <Text
-          style={[styles.total, { textAlign: "right", fontWeight: "bold" }]}
+          style={styles.total}
         >
-          ${round(parseFloat(move.total_cost || 0), 2)}
+        {`$${round(parseFloat(money.desposit || 0), 2)}`}
+        </Text>
+        </View>
+        <View style={{ flex: 1}}>
+        <Text style={[styles.label, { textAlign: "right" }]}>BALANCE DUE</Text>
+        <Text
+          style={[styles.total, { textAlign: "right" }]}
+        >
+         ${round(parseFloat(move.balance_due || 0), 2)}
         </Text>
       </View>
     </View>
