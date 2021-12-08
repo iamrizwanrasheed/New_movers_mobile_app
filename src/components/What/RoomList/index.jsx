@@ -44,13 +44,15 @@ export default function RoomList({ ItemList,roomUpdateList }) {
         </View>
         <View style={{flex:2,justifyContent:'center',alignItems:'center'}}>
             <Text style={styles.title}>{RoomDetailes.room_icon_name}</Text>
-            {RoomDetailes.note !==null && RoomDetailes.note !=="" ?<Text numberOfLines={1} style={styles.titletext}>{RoomDetailes.note}</Text>:null}
+            {RoomDetailes.note !==null && RoomDetailes.note !=="" ?
+            <Text numberOfLines={1} style={styles.titletext}>{RoomDetailes.note}</Text>:
+            <Text numberOfLines={1} style={styles.titletext}>Tap to add notes and photos</Text>}
         </View>
         <View style={{flexDirection:"row-reverse",alignItems:"center",flex:1}}>
         {RoomDetailes.how_full==="lessly" ? (
           <View style={{flexDirection:"row-reverse",alignItems:"center"}}>
           {bagIcons.map(
-            (item, key) => <BagQuantity key={key}/>
+            (key) => <BagQuantity key={key}/>
             )}
             </View>
             ) : null}

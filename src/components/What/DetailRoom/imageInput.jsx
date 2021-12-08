@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Image,
@@ -7,9 +7,11 @@ import {
 } from "react-native";
 import styles from "./styles";
 import { AntDesign } from "@expo/vector-icons";
+import ImageView from './imageView';
 
 
-function ImageInput({ imageUri, handleFilter }) {
+function ImageInput({ imageUri, handleFilter}) {
+  const [imageModal,setImageModal]=useState(false);
 
     const handleRemove=()=>{
         Alert.alert("Delete", "Are you sure you want to delete this image?", [
@@ -18,18 +20,23 @@ function ImageInput({ imageUri, handleFilter }) {
         ]);
     }
 
+    const hideImage=()=>{
+      setImageModal(false);
+    }
+
   return (
-    <View >
-      <TouchableOpacity style={{position:'absolute',zIndex: 1,alignSelf:'flex-end'}} onPress={handleRemove}>
+    <View>
+      <TouchableOpacity style={{position:'absolute',zIndex: 1,alignSelf:'flex-end',padding:10}} onPress={handleRemove}>
             <AntDesign
              color="#aaa"
              name="closecircle"
              size={20}
             />
       </TouchableOpacity>
-      <View style={styles.container}>
+      <TouchableOpacity style={styles.container} onPress={()=>setImageModal(true)}>
          <Image source={{ uri: imageUri }} style={styles.image} />
-      </View>
+      </TouchableOpacity>
+      <ImageView isVisible={imageModal} hide={hideImage} imageSrc={imageUri}/>
     </View>
   );
 }

@@ -80,17 +80,15 @@ const styles = StyleSheet.create({
   },
   modalBtn: {
     height: 45,
-    width: "60%",
+    width: "70%",
     maxWidth: 120,
     justifyContent: "center",
     borderRadius: 200,
     marginTop: 10,
+    backgroundColor: "#ccc",
 
     // backgroundColor: "#4285f4",
     elevation: 0
-  },
-  modalBtnSecondary: {
-    backgroundColor: "#ccc"
   },
   textBold: {
     fontWeight: "900"
@@ -143,6 +141,14 @@ const styles = StyleSheet.create({
   },
   buttonAlign:{
     alignSelf:'flex-end'
+  },
+  BtnText:{
+    color:"#4285f4",
+    fontWeight:"800",
+    fontSize:16,
+    fontFamily:"OpenSans-bold",
+    paddingLeft:2,
+    paddingRight:10
   }
 });
 

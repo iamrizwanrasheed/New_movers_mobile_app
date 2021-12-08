@@ -37,14 +37,14 @@ const styles = StyleSheet.create({
     backgroundColor:"#fff"
   },
   textList:{
-    fontWeight:'400', fontSize:15
+    fontWeight:'400',
+    fontSize:15,
   },
   listItem:{
-    borderColor:'white',
     backgroundColor:'#FFFFF7',
     borderRadius:10,
     borderBottomWidth:1,
-    height:50,
+    height:45,
     elevation:0.5,
     justifyContent:'center',
   },
@@ -72,13 +72,25 @@ const styles = StyleSheet.create({
   Btn:{
     alignSelf:'flex-end',
     height: 45,
-    width: "60%",
-    maxWidth: 120,
     justifyContent: "center",
     borderRadius: 200,
+    padding:15,
     marginTop: 10,
     backgroundColor: "#4285f4",
     elevation: 0.5
+  },
+  BtnView:{
+    flexDirection:'row',
+    justifyContent:'space-around',
+    backgroundColor:"#fff",
+    paddingBottom:20
+  },
+  inputView:{
+    borderColor:'gray',
+    borderWidth:1,
+    height:80,
+    marginRight:15,
+    padding:5
   }
 });
 

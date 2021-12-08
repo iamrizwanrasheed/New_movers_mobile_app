@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Text,View,Image, TouchableOpacity,Alert, ScrollView, TouchableWithoutFeedback, TextInput, } from 'react-native';
+import { Text,View,Image, TouchableOpacity, ScrollView, TouchableWithoutFeedback, TextInput, } from 'react-native';
 import * as ImagePicker from "expo-image-picker";
 import Modal from "react-native-modal";
 import styles from "./styles";
@@ -9,7 +9,7 @@ import WeightIcon from './weightIcon';
 function DetailRoom({visible,hide,RoomDetailes,updateData}) {
     const[modal,setModal]=useState(false);
     const [images,setImages]=useState([])
-    const [icon,setIcon]=useState([1,2,3]);
+    const [icon,setIcon]=useState(["Light","Average","Full"]);
     const [roomData,setRoomData]=useState(RoomDetailes);
     const scrollView = useRef();
     const [text,setText]=useState('');
@@ -22,7 +22,7 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
         setModal(false)
     }
 
-    useEffect(()=>setRoomData(RoomDetailes),[RoomDetailes])
+    useEffect(()=>{setRoomData(RoomDetailes),setText(RoomDetailes.note)},[RoomDetailes])
     useEffect(()=>setImages(RoomDetailes?.all_images),[RoomDetailes])
     useEffect(()=> {updateData(roomData)},[roomData])
     useEffect(() => {
@@ -45,18 +45,14 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
       };
 
       const handlePress = async () => {
-        try {
           const result = await ImagePicker.launchCameraAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             quality: 1,
           });
           if (!result.cancelled) 
-          setImages([...images, result.uri])
+          setImages([...images, {image_url:result.uri}])
           setModal(false)
-        } catch (error) {
-          console.log("Error reading an image", error);
-        }
       };   
       
       const pickImage = async () => {
@@ -64,9 +60,10 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
           mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: true,
           quality: 1,
+          allowsMultipleSelection:true
         });
         if (!result.cancelled) 
-          setImages([...images, result.uri])
+          setImages([...images, {image_url:result.uri}])
           setModal(false)
       };
 
@@ -100,7 +97,7 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
       const onChangeText=(text)=>{
         setText(text);
         setRoomData({...roomData,note:text});
-      }
+      };
 
     return (
       <>
@@ -130,12 +127,12 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
            </View>
            <View>
              <Text style={styles.textList}>WHAT'S IN THIS ROOM?</Text>
-             <ScrollView showsVerticalScrollIndicator style={{borderColor:'gray',borderWidth:1,height:80,marginRight:15,padding:5}}>
+             <ScrollView showsVerticalScrollIndicator style={styles.inputView}>
              <TextInput value={text} multiline={true} onChangeText={(t)=>onChangeText(t)}/>
              </ScrollView>
            </View>
          </View>
-         <View style={{flexDirection:'row',backgroundColor:"#fff",paddingLeft:10,paddingRight:10}}>
+         <View style={{flexDirection:'row',backgroundColor:"#fff",padding:10}}>
            <ScrollView
           ref={scrollView}
           horizontal
@@ -150,10 +147,10 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
               ))}
           </ScrollView>
          </View>
-         <View style={{flexDirection:'row',justifyContent:'space-around',backgroundColor:"#fff",paddingBottom:20}}>
+         <View style={styles.BtnView}>
           <TouchableOpacity style={styles.Btn} onPress={PhotoModal}>
              <Text style={styles.title}>
-                 Photos
+                 Add Photos
              </Text>
          </TouchableOpacity>
           <TouchableOpacity style={styles.Btn} onPress={hide}>

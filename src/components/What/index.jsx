@@ -11,14 +11,12 @@ import Modal from "react-native-modal";
 
 import { Form, Label, Button } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
-import { FontAwesome5 } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 
 import AddRoomDetails from "./AddRoom";
 import CustomInput from "../CustomInput";
-import OpenCamera from "../OpenCamera";
+// import OpenCamera from "../OpenCamera";
 import RoomList from "./RoomList";
-
-import { RoomDetails } from "../../api";
 
 import styles from "./stylesNative";
 import {
@@ -891,28 +889,22 @@ export default function WhatSection({
         </View>
       ) : null}
 
-      <View style={{ flexDirection: "row" }}>
-        <View style={{ flex: 1, alignItems: "flex-start" }}>
+      <View style={{ flexDirection: "row", justifyContent:"space-between",alignItems:"center" }}>
           <Button
             onPress={() => {
               addItems();
             }}
-            style={[styles.modalBtn, styles.modalBtnSecondary]}
+            style={styles.modalBtn}
           >
-            <FontAwesome5 name="plus" size={14} color="#444" />
-            <TextAddress>Rooms</TextAddress>
+            <TextAddress>Add Rooms</TextAddress>
           </Button>
-        </View>
-
-        <View style={{ flex: 1, alignItems: "flex-end" }}>
-          <Button
+          <TouchableOpacity
             onPress={openCam}
-            style={[styles.modalBtn, styles.modalBtnSecondary]}
+            style={{flexDirection:"row",alignItems:"center"}}
           >
-            <FontAwesome5 name="image" size={14} color="#444" />
-            <TextAddress>Photos</TextAddress>
-          </Button>
-        </View>
+            <MaterialIcons name="menu" size={19} color="#4285f4" />
+            <Text style={styles.BtnText}>Item List</Text>
+          </TouchableOpacity>
       </View>
       {/* <Modal isVisible={showCamera} style={styles.modal}>
         <TouchableOpacity
