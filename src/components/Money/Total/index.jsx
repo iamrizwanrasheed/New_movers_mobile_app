@@ -21,7 +21,7 @@ const Total = ({
      <View style={styles.grayLine} />
     <View style={styles.BottomContainer}>
       <View style={{ flex: 1}}>
-        <Text style={[styles.label,{fontWeight:'bold'}]}>Deposit</Text>
+        <Text style={styles.label}>Deposit</Text>
         <Text
           style={styles.total}
         >

@@ -506,7 +506,7 @@ function MoneySection(props) {
       ) : null}
       {/* Actions */}
       {/* Total section */}
-      {move && money && (
+      {/* {move && money && (
         <Deposit
           money={money}
           permissions={permissions}
@@ -517,7 +517,7 @@ function MoneySection(props) {
           timeout={timeout}
           set_timeout={set_timeout}
         />
-      )}
+      )} */}
 
       {move && money && (
         <Total
