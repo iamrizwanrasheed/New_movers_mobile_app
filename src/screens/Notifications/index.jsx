@@ -51,6 +51,11 @@ function Notifications(props) {
             style={{ paddingRight: 5 }}
           />
           <Text style={styles.title}>{item.move_name}</Text>
+          {item.is_oo_move ===true? 
+          <FontAwesome 
+           name="heart"
+           size={18} color="#e74c3c"/>:
+           null}
         </View>
         <Text style={styles.title}>{item.time}</Text>
       </View>

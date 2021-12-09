@@ -82,6 +82,7 @@ function ScheduleScreen({
         startDate: startTime,
         endDate: stopTime,
         color: move.color,
+        isOoMove:move.is_oo_move,
         move
       });
     });

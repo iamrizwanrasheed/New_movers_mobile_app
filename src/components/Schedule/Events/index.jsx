@@ -24,6 +24,7 @@ import ButtonTimePicker from "./ButtonTimePicker";
 import ModalOptions from "./ModalOptions";
 import Occupation from "./Occupation";
 import styles, { CONTENT_OFFSET } from "./stylesNative";
+import { FontAwesome } from "@expo/vector-icons";
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
 const TIME_LABELS_COUNT = 48;
@@ -356,9 +357,15 @@ const Events = ({
                                   }}
                                 >
                                   {hour === start ? (
+                                    <View>
                                     <Text style={styles.textDescription}>
                                       {item.data.description}
                                     </Text>
+                                      {item.data.isOoMove === true ?
+                                       <FontAwesome name="heart"
+                                        size={18}
+                                        color="#e74c3c" style={{marginLeft:5}}/>:null}
+                                    </View>
                                   ) : null}
                                 </TouchableOpacity>
                               );
