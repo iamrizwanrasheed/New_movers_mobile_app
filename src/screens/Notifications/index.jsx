@@ -2,7 +2,12 @@ import React, { useEffect, useState } from "react";
 import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { SafeAreaView, FlatList, Image, TouchableWithoutFeedback } from "react-native";
+import {
+  SafeAreaView,
+  FlatList,
+  Image,
+  TouchableWithoutFeedback
+} from "react-native";
 import { View, Text } from "native-base";
 import { AsyncStorage } from "react-native";
 import { getNotifications, deleteNotification } from "../../api";
@@ -18,7 +23,7 @@ function Notifications(props) {
   const GetNotification = async () => {
     const token = await AsyncStorage.getItem("access_token");
     const response = await getNotifications(token);
-    if (response.status === "ok") setNotifications(response.data.reverse());
+    if (response.status === "ok") setNotifications(response.data);
     props.setRefreshing(false);
   };
 
@@ -35,36 +40,38 @@ function Notifications(props) {
     if (response.status === "ok") GetNotification();
   };
 
-
   const Item = ({ image, item }) => (
     <View style={styles.item}>
       <View style={styles.header}>
         <View style={styles.iconHeader}>
-        <FontAwesome
+          <FontAwesome
             name="truck"
             size={20}
             color="#888888"
-            style={{paddingRight:5}}
+            style={{ paddingRight: 5 }}
           />
-        <Text style={styles.title} >{item.move_name}</Text>
+          <Text style={styles.title}>{item.move_name}</Text>
         </View>
         <Text style={styles.title}>{item.time}</Text>
       </View>
       <View style={styles.contentView}>
-         {!image && 
+        {!image && (
           <FontAwesome
             name="user-circle"
             size={40}
             color="#888888"
             style={styles.image}
-          /> }
-         {image && <Image source={{ uri: image }} style={styles.image} />}
-         <TouchableWithoutFeedback onPress={()=>handleNotificationPress(item.move_id)}>
-         <View style={{ width: "100%", paddingLeft: 10 }}>
-          <Text style={styles.titleName} >{item.user_name}</Text>
-          <Text style={styles.message}>{item.message}</Text>
-         </View>
-         </TouchableWithoutFeedback>
+          />
+        )}
+        {image && <Image source={{ uri: image }} style={styles.image} />}
+        <TouchableWithoutFeedback
+          onPress={() => handleNotificationPress(item.move_id)}
+        >
+          <View style={{ width: "100%", paddingLeft: 10 }}>
+            <Text style={styles.titleName}>{item.user_name}</Text>
+            <Text style={styles.message}>{item.message}</Text>
+          </View>
+        </TouchableWithoutFeedback>
         <View
           style={{
             width: 30,
