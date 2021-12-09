@@ -17,6 +17,7 @@ import {
 } from "../../actions/Moves/notificationAction";
 import styles from "./stylesNatives";
 import { handleNotificationPress } from "../../utils/navigation";
+import { getHourAMPM } from "../../utils/helperFunction";
 
 function Notifications(props) {
   const [notification, setNotifications] = useState([]);
@@ -52,7 +53,9 @@ function Notifications(props) {
           />
           <Text style={styles.title}>{item.move_name}</Text>
         </View>
-        <Text style={styles.title}>{item.time}</Text>
+        <Text style={styles.title}>
+          {getHourAMPM(item.time) + item.time?.slice(2)}
+        </Text>
       </View>
       <View style={styles.contentView}>
         {!image && (

@@ -23,6 +23,14 @@ export function formatAMPM(date) {
   const strTime = `${hours}:${minutes} ${ampm}`;
   return strTime;
 }
+export function getHourAMPM(hours) {
+  let PM = hours[5] + hours[6];
+  hours = hours[0] + hours[1];
+  if (PM == "PM" && hours == "12") return hours;
+  hours = hours % 12;
+  hours = hours.toString().length == 1 ? "0" + hours : hours;
+  return hours;
+}
 
 /**
  * receives a date and passes the start and stop time, and the occupation date
