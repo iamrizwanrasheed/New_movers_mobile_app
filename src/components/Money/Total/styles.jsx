@@ -7,42 +7,35 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "baseline"
   },
-  titleAndIcon: {
+  BottomContainer: {
+    marginTop: 2,
     flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "baseline"
-  },
-  title: {
-    fontSize: 15,
-    fontWeight: "bold"
-  },
-  icon: {
-    color: "gray",
-    paddingBottom: 2
   },
   amount: {
     fontSize: 15,
     fontWeight: "bold"
   },
   total: {
-    marginTop: 12
+    marginTop: 5
   },
   grayLine: {
     borderBottomColor: "#ccc",
     borderBottomWidth: 1,
-    marginTop: 5,
-    marginBottom: 5
-  },
-  input: {
-    width: "90%",
-    height: 55,
-    borderRadius: 5,
-    backgroundColor: "#ffffff"
+    marginTop: 2,
+    marginBottom: 1
   },
   label: {
     fontSize: 12,
     fontWeight: "bold",
     color: "gray"
-  }
+  },
+  title: {
+    marginLeft: 5,
+    fontSize: 15,
+    fontWeight: "bold"
+  },
 });
 
 export default styles;
