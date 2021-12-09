@@ -14,6 +14,12 @@ const styles = StyleSheet.create({
     color: "#888888",
     fontWeight: "600"
   },
+  titleName: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#888888",
+    fontFamily: "OpenSans-bold"
+  },
   iconHeader:{
     flexDirection:'row',
   },
@@ -37,7 +43,7 @@ const styles = StyleSheet.create({
   },
   message: {
     fontSize: 12,
-    color: "#888888"
+    color: "#888888",
   }
 });
 

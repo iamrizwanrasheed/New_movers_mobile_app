@@ -61,7 +61,7 @@ function Notifications(props) {
          {image && <Image source={{ uri: image }} style={styles.image} />}
          <TouchableWithoutFeedback onPress={()=>handleNotificationPress(item.move_id)}>
          <View style={{ width: "100%", paddingLeft: 10 }}>
-          <Text style={styles.title} >{item.move_name}</Text>
+          <Text style={styles.titleName} >{item.user_name}</Text>
           <Text style={styles.message}>{item.message}</Text>
          </View>
          </TouchableWithoutFeedback>
