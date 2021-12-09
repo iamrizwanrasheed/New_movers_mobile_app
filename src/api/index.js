@@ -996,10 +996,14 @@ export const subsource = async (
 export const WhatRooms = async (token, company_key, id) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  let apiKey = API_OOMOVERS_KEY;
 
+  if (company !== "oomovers") {
+    apiKey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
+  }
   return fetch(`${customUrl}${id}/get_move_record_rooms`, {
     method: "GET",
-    headers: getHeaders(token, API_OOMOVERS_KEY)
+    headers: getHeaders(token, apiKey)
   }).then(response => response.json());
 };
 export const specialCargoDetails = async token => {
@@ -1020,10 +1024,14 @@ export const specialCargoDetails = async token => {
 export const RoomDetails = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  let apiKey = API_OOMOVERS_KEY;
 
+  if (company !== "oomovers") {
+    apiKey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
+  }
   return fetch(`${customUrl}get_all_rooms`, {
     method: "GET",
-    headers: getHeaders(token, API_OOMOVERS_KEY)
+    headers: getHeaders(token, apiKey)
   }).then(response => response.json());
 };
 

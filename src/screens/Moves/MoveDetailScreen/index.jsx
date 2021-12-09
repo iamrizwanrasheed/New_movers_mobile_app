@@ -66,7 +66,8 @@ import {
   submitHow,
   submitWhere,
   submitLoadingDetails,
-  updateRooms
+  updateRooms,
+  updateRoomData
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
 import reactotron from "reactotron-react-native";
@@ -177,6 +178,7 @@ function MoveDetailScreen(props) {
           element.alreadySelected = true;
           element.count = whatRoomData[element.id][0].quantity;
           element.selectedId = whatRoomData[element.id][0].id;
+          whatRoomData[element.id][0].image=element.image;
           selectedRooms.push(whatRoomData[element.id][0]);
           // whatRooms.push(whatRoomData[element.id]);
           setWhatRooms(selectedRooms);
@@ -875,6 +877,7 @@ function MoveDetailScreen(props) {
                     whatRoomslist={whatRooms}
                     allRoomsList={whatRoomsList}
                     updateRoom={updateRooms}
+                    updateRoomData={updateRoomData}
                     loadingDetailsFunction={submitLoadingDetails}
                     stateData={stateData}
                     setLoadingfun={setLoadingfun}

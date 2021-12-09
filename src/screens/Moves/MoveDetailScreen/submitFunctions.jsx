@@ -482,14 +482,12 @@ async function submitWhere(
 
 async function updateRooms(setLoadingfun, stateData, items, whatRoomsDetails) {
   setLoadingfun(true);
-  // console.log(stateData);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
   const dataRequest = [];
-
   items.forEach((element, index) => {
-    if (element.count > 0 && element.alreadySelected === false) {
+    if (element.alreadySelected === false) {
       dataRequest.push(
         {
           fieldId: `move_record_room[new_${index + 1}][room_id]`,
@@ -500,7 +498,7 @@ async function updateRooms(setLoadingfun, stateData, items, whatRoomsDetails) {
           value: element.count
         }
       );
-    } else if (element.count > 0 && element.alreadySelected === true) {
+    } else if (element.alreadySelected === true) {
       dataRequest.push(
         {
           fieldId: `move_record_room[${element.selectedId}][room_id]`,
@@ -513,7 +511,6 @@ async function updateRooms(setLoadingfun, stateData, items, whatRoomsDetails) {
       );
     }
   });
-
   //  const data=[{
   //   fieldId: "move_record_room[new_1][room_id]",
   //   value: 4
@@ -533,6 +530,41 @@ async function updateRooms(setLoadingfun, stateData, items, whatRoomsDetails) {
   if (data) {
     whatRoomsDetails();
   }
+  setLoadingfun(false);
+}
+
+
+async function updateRoomData(setLoadingfun, stateData, items, whatRoomsDetails) {
+  setLoadingfun(true);
+  console.log(items)
+  const token = await AsyncStorage.getItem("access_token");
+  const company = await AsyncStorage.getItem("company");
+  const moveId = stateData.move.id;
+  const dataRequest=[]
+      dataRequest.push(
+        {
+          fieldId:`move_record_room[id]`,
+          value:items.id
+        },
+        {
+          fieldId: `move_record_room[how_full]`,
+          value: items.how_full
+        },
+        {
+          fieldId: `move_record_room[note]`,
+          value: items.note
+        }
+      ); 
+  const { data } = await updateMoveDetails(
+    token,
+    company,
+    moveId,
+    dataRequest,
+    []
+  );
+  if (data) {
+    whatRoomsDetails();
+  };
   setLoadingfun(false);
 }
 
@@ -898,5 +930,6 @@ export {
   submitHow,
   submitWhere,
   submitLoadingDetails,
-  updateRooms
+  updateRooms,
+  updateRoomData
 };
