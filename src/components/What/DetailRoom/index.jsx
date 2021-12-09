@@ -31,7 +31,8 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
       }, []);
 
     const handleRemove= uri =>{
-        setImageUris(imageUris.filter(imageUri=> imageUri!==uri));
+        // setImageUris(imageUris.filter(imageUri=> imageUri!==uri));
+        console.log(uri)
     }
 
       const requestPermission = async () => {

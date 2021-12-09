@@ -280,6 +280,7 @@ export default function WhatSection({
   }
 
   function roomUpdateList(itemsLocale) {
+    // console.log("data....",itemsLocale.how_full)
     updateRoomData(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
   }
 

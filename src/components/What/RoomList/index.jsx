@@ -20,16 +20,16 @@ export default function RoomList({ ItemList,roomUpdateList }) {
     const modalOpen=()=>{
       setRoomDetailModal(true);
     }
-    const HideModal=()=>{
-      setRoomDetailModal(false)
-    }
     useEffect(() => {
-        {setRoomDetailes(ItemList);
+      {setRoomDetailes(ItemList);
       }
     }, [ItemList]);
     useEffect(()=>setImages(ItemList.all_images),[ItemList])
-
-    useEffect(()=>{roomUpdateList(RoomDetailes)},[RoomDetailes])
+    
+    const HideModal=()=>{
+      setRoomDetailModal(false);
+      roomUpdateList(RoomDetailes);
+    }
 
     return (
       <TouchableOpacity onPress={modalOpen}>
