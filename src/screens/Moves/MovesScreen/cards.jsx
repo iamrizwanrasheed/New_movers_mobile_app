@@ -177,7 +177,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
             isStop: move.is_stop_app,
             invoiceSent: move.invoice_sent,
             invoiceAccepted: move.invoice_accepted,
-            payment: move.payment
+            payment: move.payment,
+            isOoMove:move.is_oo_move
           })
         }
       >
@@ -217,6 +218,9 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                 >
                   {showCrewNames()}
                 </Text>
+                {move.is_oo_move ===true? <FontAwesome name="heart"
+                  size={22}
+                  color="#e74c3c"/>:null}
               </View>
 
               <View style={{ flexDirection: "row", marginTop: 10,flexWrap: "wrap"}}>

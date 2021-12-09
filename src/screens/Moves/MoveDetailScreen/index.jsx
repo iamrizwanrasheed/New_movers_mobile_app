@@ -27,7 +27,7 @@ import {
   View
 } from "native-base";
 
-import { FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
@@ -275,7 +275,7 @@ function MoveDetailScreen(props) {
 
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
-      setStateData(data);
+      setStateData(data);   
       //getDataSuccess("MOVEDETAIL", data);
       const { stage, sub_stage } = data; // , color
       const { received } = data.move;
@@ -692,7 +692,8 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <View style={{ flexDirection: "row" }}>
+                  <View style={{ flexDirection: "row",justifyContent:"space-between" }}>
+                    <View style={{flexDirection:"row"}}>
                     <View style={{ justifyContent: "center", margin: 3 }}>
                       <Text
                         style={{
@@ -735,6 +736,14 @@ function MoveDetailScreen(props) {
                         {companyName}
                       </Text>
                     </View>
+                    </View>
+                      {route.params.isOoMove ===true? 
+                      <View style={{justifyContent:"center"}}>
+                      <FontAwesome name="heart"
+                           size={22}
+                          color="#e74c3c"/>
+                      </View>
+                        :null}
                   </View>
                 </View>
               ) : null}
