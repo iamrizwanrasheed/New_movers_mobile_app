@@ -39,7 +39,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 50,
-    backgroundColor:"#888888"
   },
   message: {
     fontSize: 12,

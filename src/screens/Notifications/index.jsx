@@ -47,13 +47,6 @@ function Notifications(props) {
             style={{paddingRight:5}}
           />
         <Text style={styles.title} >{item.move_name}</Text>
-        {item.is_oo_move === true ?
-        <FontAwesome 
-          name="heart" 
-          size={20} 
-          color="#e74c3c"
-        />
-        :null}
         </View>
         <Text style={styles.title}>{item.time}</Text>
       </View>
@@ -62,7 +55,7 @@ function Notifications(props) {
           <FontAwesome
             name="user-circle"
             size={40}
-            color="#fff"
+            color="#888888"
             style={styles.image}
           /> }
          {image && <Image source={{ uri: image }} style={styles.image} />}
