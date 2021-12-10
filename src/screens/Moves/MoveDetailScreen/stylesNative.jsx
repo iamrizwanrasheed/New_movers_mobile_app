@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
   badgeText: {
     fontSize: 12,
     fontWeight: "600",
+    fontFamily: "OpenSans-bold",
     textTransform: "uppercase",
     color: "#666"
   },
