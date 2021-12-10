@@ -76,9 +76,16 @@ function ScheduleScreen({
           ? `${fullNameSplitted[0]} ${fullNameSplitted[1][0]}.`
           : fullNameSplitted[0];
 
+      let fullNameDesciption = move.cargo_descriptor;
+      fullNameDesciption =
+      fullNameDesciption.length > 0
+          ? `${fullNameDesciption}`
+          :``;
+
       eventsEffect.push({
         id: move.id,
-        description: `${fullNameSplitted} - \n ${move.cargo_descriptor}`,
+        description: `${fullNameDesciption}`,
+        clientName:`${fullNameSplitted}`,
         startDate: startTime,
         endDate: stopTime,
         color: move.color,

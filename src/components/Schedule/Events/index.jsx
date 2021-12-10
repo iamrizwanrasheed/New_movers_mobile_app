@@ -335,7 +335,7 @@ const Events = ({
                                   key={`${Math.random()}`}
                                   onPress={() => onEventPressLocal(item.data)}
                                   style={{
-                                    width: 48.5,
+                                    width: 42,
                                     height: 40,
                                     backgroundColor: "#fff", // item.data.color,
                                     // flexWrap: "nowrap",
@@ -359,12 +359,17 @@ const Events = ({
                                   {hour === start ? (
                                     <View>
                                     <Text style={styles.textDescription}>
-                                      {item.data.description}
-                                    </Text>
+                                      {item.data.clientName}
+                                     </Text>
                                       {item.data.isOoMove === true ?
+                                     <View style={{marginLeft:5}}>
                                        <FontAwesome name="heart"
-                                        size={18}
-                                        color="#e74c3c" style={{marginLeft:5}}/>:null}
+                                        size={13}
+                                        color="#e74c3c"/>
+                                     </View>:null}
+                                     <Text style={styles.textDescription}>
+                                      {item.data.description}
+                                      </Text>
                                     </View>
                                   ) : null}
                                 </TouchableOpacity>

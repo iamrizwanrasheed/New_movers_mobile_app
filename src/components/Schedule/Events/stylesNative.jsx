@@ -76,7 +76,8 @@ const styles = StyleSheet.create({
   textDescription: {
     color: "#000",
     marginLeft: 5,
-    fontSize: 13
+    fontSize: 13,
+    width:100
   }
 });
 
