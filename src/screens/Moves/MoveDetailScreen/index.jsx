@@ -275,7 +275,7 @@ function MoveDetailScreen(props) {
 
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
-      setStateData(data);   
+      setStateData(data);
       //getDataSuccess("MOVEDETAIL", data);
       const { stage, sub_stage } = data; // , color
       const { received } = data.move;
@@ -692,58 +692,61 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <View style={{ flexDirection: "row",justifyContent:"space-between" }}>
-                    <View style={{flexDirection:"row"}}>
-                    <View style={{ justifyContent: "center", margin: 3 }}>
-                      <Text
-                        style={{
-                          fontFamily: "OpenSans-bold",
-                          textAlign: "left",
-                          fontWeight: "600",
-                          color: "#666666",
-                          fontSize: 14
-                        }}
-                      >
-                        {stateData.move.id}
-                      </Text>
-                    </View>
-                    <View style={{ justifyContent: "center", margin: 3 }}>
-                      <FontAwesome5
-                        solid
-                        name="circle"
-                        size={3}
-                        color="#666666"
-                      />
-                    </View>
-                    <View
-                      style={{
-                        justifyContent: "center",
-                        alignItems: "center",
-                        margin: 3
-                      }}
-                    >
-                      <Text
-                        style={{
-                          fontFamily: "OpenSans-bold",
-                          textAlign: "left",
-                          fontWeight: "600",
-                          color: "#666666",
-                          fontSize: 14,
-                          marginBottom: 3,
-                          textTransform: "uppercase"
-                        }}
-                      >
-                        {companyName}
-                      </Text>
-                    </View>
-                    </View>
-                      {route.params.isOoMove ===true? 
-                      <View style={{justifyContent:"center"}}>
-                      <FontAwesome name="heart"
-                           size={22}
-                          color="#e74c3c"/>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "space-between"
+                    }}
+                  >
+                    <View style={{ flexDirection: "row" }}>
+                      <View style={{ justifyContent: "center", margin: 3 }}>
+                        <Text
+                          style={{
+                            fontFamily: "OpenSans-bold",
+                            textAlign: "left",
+                            fontWeight: "600",
+                            color: "#666666",
+                            fontSize: 14
+                          }}
+                        >
+                          {stateData.move.id}
+                        </Text>
                       </View>
-                        :null}
+                      <View style={{ justifyContent: "center", margin: 3 }}>
+                        <FontAwesome5
+                          solid
+                          name="circle"
+                          size={3}
+                          color="#666666"
+                        />
+                      </View>
+                      <View
+                        style={{
+                          justifyContent: "center",
+                          alignItems: "center",
+                          margin: 3
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontFamily: "OpenSans-bold",
+                            textAlign: "left",
+                            fontWeight: "600",
+                            color: "#666666",
+                            fontSize: 14,
+                            marginBottom: 3,
+                            textTransform: "uppercase"
+                          }}
+                        >
+                          {companyName}
+                        </Text>
+                      </View>
+                    </View>
+                    {route.params.isOoMove && (
+                      <View style={{ justifyContent: "center" }}>
+                        <FontAwesome name="heart" size={22} color="#e74c3c" />
+                      </View>
+                    )}
                   </View>
                 </View>
               ) : null}

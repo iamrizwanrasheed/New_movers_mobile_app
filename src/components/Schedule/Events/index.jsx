@@ -358,17 +358,20 @@ const Events = ({
                                 >
                                   {hour === start ? (
                                     <View>
-                                    <Text style={styles.textDescription}>
-                                      {item.data.clientName}
-                                     </Text>
-                                      {item.data.isOoMove === true ?
-                                     <View style={{marginLeft:5}}>
-                                       <FontAwesome name="heart"
-                                        size={13}
-                                        color="#e74c3c"/>
-                                     </View>:null}
-                                     <Text style={styles.textDescription}>
-                                      {item.data.description}
+                                      <Text style={styles.textDescription}>
+                                        {item.data.clientName}
+                                      </Text>
+                                      {item.data.isOoMove && (
+                                        <View style={{ marginLeft: 5 }}>
+                                          <FontAwesome
+                                            name="heart"
+                                            size={13}
+                                            color="#e74c3c"
+                                          />
+                                        </View>
+                                      )}
+                                      <Text style={styles.textDescription}>
+                                        {item.data.description}
                                       </Text>
                                     </View>
                                   ) : null}
