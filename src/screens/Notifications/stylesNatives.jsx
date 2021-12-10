@@ -12,12 +12,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 14,
     color: "#888888",
-    fontWeight: "600"
+    fontWeight: "bold"
   },
   titleName: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#888888",
+    color: "#444444",
     fontFamily: "OpenSans-bold"
   },
   iconHeader:{
@@ -42,7 +42,15 @@ const styles = StyleSheet.create({
   },
   message: {
     fontSize: 12,
-    color: "#888888",
+    color: "#444444",
+  },
+  removeIcon:{
+    width: 35,
+    height: 35,
+    borderRadius: 20,
+    backgroundColor: "transparent",
+    justifyContent: "center",
+    alignItems: "center",
   }
 });
 

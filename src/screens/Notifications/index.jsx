@@ -6,7 +6,8 @@ import {
   SafeAreaView,
   FlatList,
   Image,
-  TouchableWithoutFeedback
+  TouchableWithoutFeedback,
+  TouchableOpacity
 } from "react-native";
 import { View, Text } from "native-base";
 import { AsyncStorage } from "react-native";
@@ -47,9 +48,9 @@ function Notifications(props) {
         <View style={styles.iconHeader}>
           <FontAwesome
             name="truck"
-            size={20}
+            size={16}
             color="#888888"
-            style={{ paddingRight: 5 }}
+            style={{ paddingRight:3,paddingTop:2 }}
           />
           <Text style={styles.title}>{item.move_name}</Text>
           {item.is_oo_move && (
@@ -61,13 +62,7 @@ function Notifications(props) {
         </Text>
       </View>
       <View style={styles.contentView}>
-        {!image && (
-          <FontAwesome
-            name="user-circle"
-            size={40}
-            color="#888888"
-            style={styles.image}
-          />
+        {!image && (<Image source={require("../../assets/images/default_profile.png")} style={styles.image}/>
         )}
         {image && <Image source={{ uri: image }} style={styles.image} />}
         <TouchableWithoutFeedback
@@ -78,23 +73,13 @@ function Notifications(props) {
             <Text style={styles.message}>{item.message}</Text>
           </View>
         </TouchableWithoutFeedback>
-        <View
-          style={{
-            width: 30,
-            height: 30,
-            borderRadius: 20,
-            backgroundColor: "#888888",
-            justifyContent: "center",
-            alignItems: "center"
-          }}
-        >
+        <TouchableOpacity style={styles.removeIcon} onPress={() => deleteItem(item)}>
           <FontAwesome
             name="times"
-            size={20}
-            color="#fff"
-            onPress={() => deleteItem(item)}
+            size={18}
+            color="#444444"
           />
-        </View>
+          </TouchableOpacity>
       </View>
     </View>
   );
