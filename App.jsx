@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Provider } from "react-redux";
 import * as Font from "expo-font";
-import { LogBox, View } from "react-native";
+import { LogBox } from "react-native";
 import AppLoading from "expo-app-loading";
 // import { Font } from "expo";
 import { Ionicons } from "@expo/vector-icons";
@@ -46,7 +46,7 @@ export default function App() {
   }, []);
 
   if (!is_ready) {
-    return <View />;
+    return <AppLoading />;
   }
 
   return (
