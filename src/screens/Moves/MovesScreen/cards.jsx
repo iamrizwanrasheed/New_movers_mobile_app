@@ -177,7 +177,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
             isStop: move.is_stop_app,
             invoiceSent: move.invoice_sent,
             invoiceAccepted: move.invoice_accepted,
-            payment: move.payment
+            payment: move.payment,
+            isOoMove: move.is_oo_move
           })
         }
       >
@@ -217,9 +218,18 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                 >
                   {showCrewNames()}
                 </Text>
+                {move.is_oo_move && (
+                  <FontAwesome name="heart" size={22} color="#e74c3c" />
+                )}
               </View>
 
-              <View style={{ flexDirection: "row", marginTop: 10,flexWrap: "wrap"}}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  marginTop: 10,
+                  flexWrap: "wrap"
+                }}
+              >
                 {move.unconfirmed && move.unconfirmed !== "" ? (
                   <View style={styles.confirmContainer}>
                     <FontAwesome
@@ -233,9 +243,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                         position: "absolute"
                       }}
                     />
-                    <Text style={styles.confirmAlert}>
-                      CONFIRM
-                    </Text>
+                    <Text style={styles.confirmAlert}>CONFIRM</Text>
                   </View>
                 ) : null}
 
@@ -322,15 +330,14 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </View>
                 ) : null}
 
-
                 {move.time_alert_id ? (
                   <View
-                  style={{
-                    ...styles.contentAlert,
-                    // backgroundColor: colorTimeAlert
-                    borderColor: colorTimeAlert,
-                    borderWidth: 2
-                  }}
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorTimeAlert
+                      borderColor: colorTimeAlert,
+                      borderWidth: 2
+                    }}
                   >
                     <Text style={styles.textAlert}>{move.time_alert_id}</Text>
                   </View>
@@ -338,17 +345,17 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
 
                 {move.equipment_alert_id ? (
                   <View
-                  style={{
-                    ...styles.contentAlert,
-                    // backgroundColor: colorEquipmentAlert
-                    borderColor: colorEquipmentAlert,
-                    borderWidth: 2
-                  }}
+                    style={{
+                      ...styles.contentAlert,
+                      // backgroundColor: colorEquipmentAlert
+                      borderColor: colorEquipmentAlert,
+                      borderWidth: 2
+                    }}
                   >
-                   <Text style={styles.textAlert}>
-                       {move.equipment_alert_id}
+                    <Text style={styles.textAlert}>
+                      {move.equipment_alert_id}
                     </Text>
-                    </View>
+                  </View>
                 ) : null}
 
                 {move.payment_alert_id ? (

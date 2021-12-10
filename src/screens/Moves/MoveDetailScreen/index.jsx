@@ -27,7 +27,7 @@ import {
   View
 } from "native-base";
 
-import { FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
@@ -692,49 +692,61 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <View style={{ flexDirection: "row" }}>
-                    <View style={{ justifyContent: "center", margin: 3 }}>
-                      <Text
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "space-between"
+                    }}
+                  >
+                    <View style={{ flexDirection: "row" }}>
+                      <View style={{ justifyContent: "center", margin: 3 }}>
+                        <Text
+                          style={{
+                            fontFamily: "OpenSans-bold",
+                            textAlign: "left",
+                            fontWeight: "600",
+                            color: "#666666",
+                            fontSize: 14
+                          }}
+                        >
+                          {stateData.move.id}
+                        </Text>
+                      </View>
+                      <View style={{ justifyContent: "center", margin: 3 }}>
+                        <FontAwesome5
+                          solid
+                          name="circle"
+                          size={3}
+                          color="#666666"
+                        />
+                      </View>
+                      <View
                         style={{
-                          fontFamily: "OpenSans-bold",
-                          textAlign: "left",
-                          fontWeight: "600",
-                          color: "#666666",
-                          fontSize: 14
+                          justifyContent: "center",
+                          alignItems: "center",
+                          margin: 3
                         }}
                       >
-                        {stateData.move.id}
-                      </Text>
+                        <Text
+                          style={{
+                            fontFamily: "OpenSans-bold",
+                            textAlign: "left",
+                            fontWeight: "600",
+                            color: "#666666",
+                            fontSize: 14,
+                            marginBottom: 3,
+                            textTransform: "uppercase"
+                          }}
+                        >
+                          {companyName}
+                        </Text>
+                      </View>
                     </View>
-                    <View style={{ justifyContent: "center", margin: 3 }}>
-                      <FontAwesome5
-                        solid
-                        name="circle"
-                        size={3}
-                        color="#666666"
-                      />
-                    </View>
-                    <View
-                      style={{
-                        justifyContent: "center",
-                        alignItems: "center",
-                        margin: 3
-                      }}
-                    >
-                      <Text
-                        style={{
-                          fontFamily: "OpenSans-bold",
-                          textAlign: "left",
-                          fontWeight: "600",
-                          color: "#666666",
-                          fontSize: 14,
-                          marginBottom: 3,
-                          textTransform: "uppercase"
-                        }}
-                      >
-                        {companyName}
-                      </Text>
-                    </View>
+                    {route.params.isOoMove && (
+                      <View style={{ justifyContent: "center" }}>
+                        <FontAwesome name="heart" size={22} color="#e74c3c" />
+                      </View>
+                    )}
                   </View>
                 </View>
               ) : null}
