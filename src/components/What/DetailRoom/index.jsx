@@ -5,6 +5,7 @@ import Modal from "react-native-modal";
 import styles from "./styles";
 import ImageInput from './imageInput';
 import WeightIcon from './weightIcon';
+import { deleteRoomImages, setRoomImages } from '../../../api';
 
 function DetailRoom({visible,hide,RoomDetailes,updateData}) {
     const[modal,setModal]=useState(false);
@@ -31,8 +32,12 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
       }, []);
 
     const handleRemove= uri =>{
-        setImageUris(imageUris.filter(imageUri=> imageUri!==uri));
-        // console.log(uri)
+        deleteRoomImages(uri.id)
+        .then(
+          setImages(images.filter(imageUri=>imageUri.id!==uri.id)))
+        .catch(e => {
+          console.log(e);
+        });
     }
 
       const requestPermission = async () => {
@@ -51,9 +56,10 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
             allowsEditing: true,
             quality: 1,
           });
-          if (!result.cancelled) 
-          setImages([...images, {image_url:result.uri}])
-          setModal(false)
+          if (!result.cancelled)
+          setRoomImages(roomData.id,result.uri).then(setImages([...images, {image_url:result.uri}]))
+          // setImages([...images, {image_url:result.uri}])
+          setModal(false);
       };   
       
       const pickImage = async () => {
@@ -141,9 +147,9 @@ function DetailRoom({visible,hide,RoomDetailes,updateData}) {
           >
           {images?.map(uri => (
                 <ImageInput
-                  imageUri={uri.image_url || uri}
+                  imageUri={uri.image_url}
                   key={uri.id}
-                  handleFilter={uri => handleRemove(uri.image_url)}
+                  handleFilter={() => handleRemove(uri)}
                 />
               ))}
           </ScrollView>
