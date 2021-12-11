@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Text, View, Image, TouchableOpacity, ScrollView, TouchableWithoutFeedback, TextInput, } from 'react-native';
+import { Text, View, Image, TouchableOpacity, ScrollView, TouchableWithoutFeedback, TextInput, Alert, ActivityIndicator, } from 'react-native';
 import * as ImagePicker from "expo-image-picker";
 import Modal from "react-native-modal";
 import styles from "./styles";
@@ -7,6 +7,8 @@ import ImageInput from './imageInput';
 import WeightIcon from './weightIcon';
 import { MultiImagePicker } from './Imagepicker';
 import RBSheet from "react-native-raw-bottom-sheet";
+import { RoomImages } from '../../../api';
+import { Icon } from 'react-native-elements';
 
 function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   const [modal, setModal] = useState(false);
@@ -15,7 +17,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   const [icon, setIcon] = useState(["Light", "Average", "Full"]);
   const [roomData, setRoomData] = useState(RoomDetailes);
   const scrollView = useRef();
-
+const [loading,setloading]=useState(false)
   const [text, setText] = useState('');
   const PhotoModal = () => {
     // setvisibl(pre=>!pre)
@@ -109,10 +111,44 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
     setText(text);
     setRoomData({ ...roomData, note: text });
   };
+  const FormImage=(params)=>{
+    images.forEach((item,index)=>{
+      params.append('move_record_room[avatar]', {
+        name: `move_record_room${index}.png`,
+        type: 'image/png',
+        uri:
+          Platform.OS !== 'android'
+            ? 'file://' + item?.image_url
+            : item?.image_url,
+      });
+    })
+  }
+  const UploadImage=async()=>{
+    setloading(true)
+    const formdata = new FormData()
+    FormImage(formdata)
+    formdata.append('move_room_id',roomData?.id)
+await RoomImages(formdata).then(res=>{
+  if (res?.status === "ok") {
+    console.log("snvcsnbdvhdvfd",res);
+    hide()
+  } else {
+    Alert.alert("Image is Not Uploaded","Plaese try again")
+  }
+}).finally(()=>{
+  setloading(false)
+})
+  }
   return (
     <>
       <Modal isVisible={visible} style={styles.modal}>
         <View style={{ flex: 1, justifyContent: "center", }}>
+        {loading && <View style={{zIndex:1,top:'40%', justifyContent:'center', alignSelf:'center',}}>
+          <ActivityIndicator size={'large'} color={'blue'} />
+          </View>}
+          <TouchableOpacity onPress={hide} style={{zIndex: 1,alignSelf:'flex-end', top:'3.5%'}}> 
+            <Icon name={'close'} type={'material_community'} />
+          </TouchableOpacity>
           <View style={styles.header}>
             <Image style={{ width: 100, height: 100 }} source={{ uri: roomData.image, }} />
             <Text style={styles.titleModal}>{roomData.room_icon_name}</Text>
@@ -163,7 +199,9 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
                 Add Photos
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.Btn} onPress={hide}>
+            <TouchableOpacity style={styles.Btn} onPress={()=>{
+              UploadImage()
+            }}>
               <Text style={styles.title}>
                 Done
               </Text>
@@ -200,6 +238,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
       >
         <MultiImagePicker onClose={refRBSheet?.current} setImages={setImages} />
       </RBSheet>
+      
     </>
   );
 }

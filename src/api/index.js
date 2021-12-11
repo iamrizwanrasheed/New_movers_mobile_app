@@ -651,6 +651,39 @@ export const bookedMovesForScroll = async (token, company, pageNumber) => {
   return Promise.reject(new Error("Invalid company"));
 };
 
+////// Upload Images Of Room
+export const RoomImages = async (formdata) => {
+  const token = await AsyncStorage.getItem("access_token");
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  var requestOptions = {
+    method: 'POST',
+    body: formdata,
+    redirect: 'follow'
+  };
+  if (company === "oomovers") {
+    requestOptions['headers'] = getHeaders(token, API_OOMOVERS_KEY)
+    return await fetch(`${customUrl}upload_room_images`,requestOptions).then(response => response.json());
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+    requestOptions['headers'] = getHeaders(token, other_company_key)
+    requestOptions['headers']['Content-Type'] = 'multipart/form-data'
+    try {
+      console.log("Baseurl and Formdata",`${customUrl}upload_room_images`,requestOptions);
+      return await fetch(`${customUrl}upload_room_images`,requestOptions).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
 // API for gets pasts moves records for specific token or user
 export const completeMoves = async ({
   token,
