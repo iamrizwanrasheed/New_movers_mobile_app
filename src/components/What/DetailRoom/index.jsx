@@ -22,6 +22,7 @@ import { deleteRoomImages, setRoomImages } from "../../../api";
 
 function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   const [modal, setModal] = useState(false);
+  const [textupdate, setTextUpdate] = useState(false);
   const [isvisible, setVisible] = useState(visible);
   const refRBSheet = React.useRef();
   const [images, setImages] = useState([]);
@@ -53,7 +54,9 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   useEffect(() => {
     setRoomData(RoomDetailes), setText(RoomDetailes.note);
   }, [RoomDetailes]);
-  useEffect(() => setImages(RoomDetailes?.all_images), [RoomDetailes]);
+  useEffect(() => {
+    if (textupdate == false) setImages(RoomDetailes?.all_images);
+  }, [RoomDetailes]);
   useEffect(() => {
     updateData(roomData);
   }, [roomData]);
@@ -133,7 +136,13 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
 
   const onChangeText = text => {
     setText(text);
+    setTextUpdate(true);
     setRoomData({ ...roomData, note: text });
+  };
+  const Done = () => {
+    console.log(text);
+    // setRoomData({ ...roomData, note: text });
+    hide(true);
   };
   const FormImage = params => {
     newUploadingimages.forEach((item, index) => {
@@ -251,7 +260,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
               ))}
             </ScrollView>
           </View>
-          <View style={styles.BtnView}>
+          <View style={[styles.BtnView]}>
             <TouchableOpacity
               style={[
                 {
@@ -273,12 +282,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
             >
               <Text style={[styles.title, { color: "#444" }]}>Add Photos</Text>
             </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.Btn}
-              onPress={() => {
-                hide(true);
-              }}
-            >
+            <TouchableOpacity style={styles.Btn} onPress={Done}>
               <Text style={[styles.title, { color: "#fff", width: 70 }]}>
                 Done
               </Text>
@@ -316,9 +320,10 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
         <MultiImagePicker
           onClose={refRBSheet?.current}
           closeActionSheet={closeActionSheet}
-          setImages={imges => {
-            setNewUploadingimages(imges);
-            setImages(imges);
+          images={images}
+          setImages={images => {
+            setNewUploadingimages(images);
+            setImages(images);
           }}
         />
       </RBSheet>

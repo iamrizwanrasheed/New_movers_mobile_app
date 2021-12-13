@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 10,
     borderBottomRightRadius: 10,
     alignItems: "center",
-    paddingBottom: 20
+    paddingBottom: 10
   },
   inputView: {
     borderColor: "#ccc",

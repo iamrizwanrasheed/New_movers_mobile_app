@@ -885,27 +885,39 @@ export default function WhatSection({
         <View>
           {selectedRoomList.map(
             (item, key) =>
-              item.quantity > 0 && <RoomList key={key} roomUpdateList={roomUpdateList} ItemList={item} />
+              item.quantity > 0 && (
+                <RoomList
+                  key={key}
+                  roomUpdateList={roomUpdateList}
+                  ItemList={item}
+                />
+              )
           )}
         </View>
       ) : null}
 
-      <View style={{ flexDirection: "row", justifyContent:"space-between",alignItems:"center" }}>
-          <Button
-            onPress={() => {
-              addItems();
-            }}
-            style={styles.modalBtn}
-          >
-            <TextAddress>Add Rooms</TextAddress>
-          </Button>
-          <TouchableOpacity
-            onPress={openCam}
-            style={{flexDirection:"row",alignItems:"center"}}
-          >
-            <MaterialIcons name="menu" size={19} color="#4285f4" />
-            <Text style={styles.BtnText}>Item List</Text>
-          </TouchableOpacity>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}
+      >
+        <Button
+          onPress={() => {
+            addItems();
+          }}
+          style={styles.modalBtn}
+        >
+          <TextAddress>Add Rooms</TextAddress>
+        </Button>
+        <TouchableOpacity
+          onPress={openCam}
+          style={{ flexDirection: "row", alignItems: "center" }}
+        >
+          <MaterialIcons name="menu" size={19} color="#4285f4" />
+          <Text style={styles.BtnText}>Item List</Text>
+        </TouchableOpacity>
       </View>
       {/* <Modal isVisible={showCamera} style={styles.modal}>
         <TouchableOpacity

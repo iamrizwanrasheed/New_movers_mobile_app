@@ -533,28 +533,31 @@ async function updateRooms(setLoadingfun, stateData, items, whatRoomsDetails) {
   setLoadingfun(false);
 }
 
-
-async function updateRoomData(setLoadingfun, stateData, items, whatRoomsDetails) {
+async function updateRoomData(
+  setLoadingfun,
+  stateData,
+  items,
+  whatRoomsDetails
+) {
   setLoadingfun(true);
-  console.log(items)
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;
-  const dataRequest=[]
-      dataRequest.push(
-        {
-          fieldId:`move_record_room[id]`,
-          value:items.id
-        },
-        {
-          fieldId: `move_record_room[how_full]`,
-          value: items.how_full
-        },
-        {
-          fieldId: `move_record_room[note]`,
-          value: items.note
-        }
-      ); 
+  const dataRequest = [];
+  dataRequest.push(
+    {
+      fieldId: `move_record_room[${items.id}][room_id]`,
+      value: items.room_id
+    },
+    {
+      fieldId: `move_record_room[${items.id}][how_full]`,
+      value: items.how_full
+    },
+    {
+      fieldId: `move_record_room[${items.id}][note]`,
+      value: items.note
+    }
+  );
   const { data } = await updateMoveDetails(
     token,
     company,
@@ -564,7 +567,7 @@ async function updateRoomData(setLoadingfun, stateData, items, whatRoomsDetails)
   );
   if (data) {
     whatRoomsDetails();
-  };
+  }
   setLoadingfun(false);
 }
 
