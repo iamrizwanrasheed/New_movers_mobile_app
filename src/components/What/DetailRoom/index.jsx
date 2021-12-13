@@ -1,53 +1,77 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Text, View, Image, TouchableOpacity, ScrollView, TouchableWithoutFeedback, TextInput, Alert, ActivityIndicator, } from 'react-native';
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  ScrollView,
+  TextInput,
+  Alert,
+  ActivityIndicator
+} from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import Modal from "react-native-modal";
 import styles from "./styles";
-import ImageInput from './imageInput';
-import WeightIcon from './weightIcon';
-import { MultiImagePicker } from './Imagepicker';
+import ImageInput from "./imageInput";
+import WeightIcon from "./weightIcon";
+import { MultiImagePicker } from "./Imagepicker";
 import RBSheet from "react-native-raw-bottom-sheet";
-import { RoomImages } from '../../../api';
-import { Icon } from 'react-native-elements';
+import { RoomImages } from "../../../api";
+import { Icon } from "react-native-elements";
+import { deleteRoomImages, setRoomImages } from "../../../api";
 
 function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   const [modal, setModal] = useState(false);
+  const [isvisible, setVisible] = useState(visible);
   const refRBSheet = React.useRef();
-  const [images, setImages] = useState([])
+  const [images, setImages] = useState([]);
+  const [newUploadingimages, setNewUploadingimages] = useState([]);
   const [icon, setIcon] = useState(["Light", "Average", "Full"]);
   const [roomData, setRoomData] = useState(RoomDetailes);
   const scrollView = useRef();
-const [loading,setloading]=useState(false)
-  const [text, setText] = useState('');
-  const PhotoModal = () => {
-    // setvisibl(pre=>!pre)
-    //  setTimeout(() => {
-    setModal(true)
-    //  }, 1000);
-  }
-
+  const [loading, setloading] = useState(false);
+  const [text, setText] = useState("");
+  useEffect(() => {
+    setVisible(visible);
+  }, [visible]);
+  const openActionSheet = () => {
+    setVisible(pre => !pre);
+    setTimeout(() => {
+      setModal(true);
+    }, 500);
+  };
+  const closeActionSheet = () => {
+    // setModal(false);
+    // setTimeout(() => {
+    //   setVisible(pre => !pre);
+    // }, 500);
+  };
   const cancelModal = () => {
-    setModal(false)
-    // setvisibl(pre=>!pre)
-  }
+    closeActionSheet();
+  };
 
-  useEffect(() => { setRoomData(RoomDetailes), setText(RoomDetailes.note) }, [RoomDetailes])
-  useEffect(() => setImages(RoomDetailes?.all_images), [RoomDetailes])
-  useEffect(() => { updateData(roomData) }, [roomData])
+  useEffect(() => {
+    setRoomData(RoomDetailes), setText(RoomDetailes.note);
+  }, [RoomDetailes]);
+  useEffect(() => setImages(RoomDetailes?.all_images), [RoomDetailes]);
+  useEffect(() => {
+    updateData(roomData);
+  }, [roomData]);
   useEffect(() => {
     requestPermission();
     requestPermissionLibrary();
   }, []);
 
-  const handleRemove = uri => {
-    setImages(images.filter(item=> item.image_url !== uri))
-    // setImageUris(imageUris.filter(imageUri => imageUri !== uri));
-    // console.log(uri,"gvgvcgh")
-  }
-
   const requestPermission = async () => {
     const { granted } = await ImagePicker.requestCameraPermissionsAsync();
     if (!granted) alert("You need to enable permission to access the Camera.");
+  };
+  const handleRemove = uri => {
+    deleteRoomImages(uri.id)
+      .then(setImages(images.filter(imageUri => imageUri.id !== uri.id)))
+      .catch(e => {
+        console.log(e);
+      });
   };
 
   const requestPermissionLibrary = async () => {
@@ -58,127 +82,161 @@ const [loading,setloading]=useState(false)
   const handlePress = async () => {
     const result = await ImagePicker.launchCameraAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      quality: 1,
+      //  allowsEditing: true,
+      quality: 1
     });
-    if (!result.cancelled)
-      setImages([...images, { image_url: result.uri }])
-    setModal(false)
+    if (!result.cancelled) {
+      setImages([...images, { image_url: result.uri }]);
+      setNewUploadingimages([{ image_url: result.uri }]);
+    }
+    closeActionSheet();
   };
 
   const pickImage = async () => {
-    refRBSheet.current.open()
-    setModal(false)
-    // let result = await ImagePicker.openPicker({
-    //   mediaTypes: ImagePicker.MediaTypeOptions.Images,
-    //   allowsEditing: true,
-    //   quality: 1,
-    //   allowsMultipleSelection: true
-    // });
-    // if (!result.cancelled)
-    //   setImages([...images, { image_url: result.uri }])
-    // setModal(false)
+    refRBSheet.current.open();
   };
 
-  const getIconColor = (i) => {
-    if (i == 0 && (roomData.how_full === "lessly" || roomData.how_full === "lightly" || roomData.how_full === "moderately")) {
+  const getIconColor = i => {
+    if (
+      i == 0 &&
+      (roomData.how_full === "lessly" ||
+        roomData.how_full === "lightly" ||
+        roomData.how_full === "moderately")
+    ) {
       return "#4285F4";
     }
-    if (i == 1 && (roomData.how_full === "lightly" || roomData.how_full === "moderately")) {
+    if (
+      i == 1 &&
+      (roomData.how_full === "lightly" || roomData.how_full === "moderately")
+    ) {
       return "#4285F4";
     }
     if (i == 2 && roomData.how_full === "moderately") {
       return "#4285F4";
     }
     return "#aaa";
-  }
+  };
 
-  const updateIcon = (i) => {
+  const updateIcon = i => {
     switch (i) {
       case 0:
-        setRoomData({ ...roomData, how_full: 'lessly' })
-        break
+        setRoomData({ ...roomData, how_full: "lessly" });
+        break;
       case 1:
-        setRoomData({ ...roomData, how_full: 'lightly' })
-        break
+        setRoomData({ ...roomData, how_full: "lightly" });
+        break;
       case 2:
-        setRoomData({ ...roomData, how_full: 'moderately' })
-        break
+        setRoomData({ ...roomData, how_full: "moderately" });
+        break;
     }
   };
 
-  const onChangeText = (text) => {
+  const onChangeText = text => {
     setText(text);
     setRoomData({ ...roomData, note: text });
   };
-  const FormImage=(params)=>{
-    images.forEach((item,index)=>{
-      params.append('move_record_room[avatar]', {
+  const FormImage = params => {
+    newUploadingimages.forEach((item, index) => {
+      params.append("move_record_room[avatar]", {
         name: `move_record_room${index}.png`,
-        type: 'image/png',
+        type: "image/png",
         uri:
-          Platform.OS !== 'android'
-            ? 'file://' + item?.image_url
-            : item?.image_url,
+          Platform.OS !== "android"
+            ? "file://" + item?.image_url
+            : item?.image_url
       });
-    })
-  }
-  const UploadImage=async()=>{
-    setloading(true)
-    const formdata = new FormData()
-    FormImage(formdata)
-    formdata.append('move_room_id',roomData?.id)
-await RoomImages(formdata).then(res=>{
-  if (res?.status === "ok") {
-    console.log("snvcsnbdvhdvfd",res);
-    hide()
-  } else {
-    Alert.alert("Image is Not Uploaded","Plaese try again")
-  }
-}).finally(()=>{
-  setloading(false)
-})
-  }
+    });
+    setNewUploadingimages([]);
+  };
+  const UploadImage = async () => {
+    const formdata = new FormData();
+    FormImage(formdata);
+    formdata.append("move_room_id", roomData?.id);
+    await RoomImages(formdata).then(res => {
+      if (res?.status === "ok") {
+      } else {
+        Alert.alert("Image is Not Uploaded", "Plaese try again");
+      }
+    });
+  };
+  useEffect(() => {
+    if (newUploadingimages.length > 0) UploadImage();
+  }, [newUploadingimages]);
   return (
     <>
-      <Modal isVisible={visible} style={styles.modal}>
-        <View style={{ flex: 1, justifyContent: "center", }}>
-        {loading && <View style={{zIndex:1,top:'40%', justifyContent:'center', alignSelf:'center',}}>
-          <ActivityIndicator size={'large'} color={'blue'} />
-          </View>}
-          <TouchableOpacity onPress={hide} style={{zIndex: 1,alignSelf:'flex-end', top:'3.5%'}}> 
-            <Icon name={'close'} type={'material_community'} />
-          </TouchableOpacity>
+      <Modal isVisible={isvisible} style={styles.modal}>
+        <View style={{ flex: 1, justifyContent: "center" }}>
+          {loading && (
+            <View
+              style={{
+                zIndex: 1,
+                top: "40%",
+                justifyContent: "center",
+                alignSelf: "center"
+              }}
+            >
+              <ActivityIndicator size={"large"} color={"blue"} />
+            </View>
+          )}
+          {/* <TouchableOpacity
+            onPress={hide}
+            style={{ zIndex: 1, alignSelf: "flex-end", top: "3.5%" }}
+          >
+            <Icon name={"close"} type={"material_community"} />
+          </TouchableOpacity> */}
           <View style={styles.header}>
-            <Image style={{ width: 100, height: 100 }} source={{ uri: roomData.image, }} />
+            <Image
+              style={{ width: 100, height: 100 }}
+              source={{ uri: roomData.image }}
+            />
             <Text style={styles.titleModal}>{roomData.room_icon_name}</Text>
           </View>
           <View style={{ backgroundColor: "#fff", paddingLeft: 10 }}>
-            <Text style={styles.textList}>
-              HOW FULL IS THIS ROOM?
-            </Text>
-            <View style={{ flexDirection: 'row', justifyContent: "space-around" }}>
-              {icon.map((key, i) => <WeightIcon key={key} color={getIconColor(i)} onPress={() => updateIcon(i)} />)}
+            {/* <Text style={styles.textList}>HOW FULL IS THIS ROOM?</Text>
+            <View
+              style={{ flexDirection: "row", justifyContent: "space-around" }}
+            >
+              {icon.map((key, i) => (
+                <WeightIcon
+                  key={key}
+                  color={getIconColor(i)}
+                  onPress={() => updateIcon(i)}
+                />
+              ))}
             </View>
-            <View style={{ flexDirection: 'row', justifyContent: "space-around", paddingRight: 8, paddingBottom: 10 }}>
-              <Text style={styles.textList}>
-                Light
-              </Text>
-              <Text style={styles.textList}>
-                Average
-              </Text>
-              <Text style={styles.textList}>
-                Full
-              </Text>
-            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-around",
+                paddingRight: 8,
+                paddingBottom: 10
+              }}
+            >
+              <Text style={styles.textList}>Light</Text>
+              <Text style={styles.textList}>Average</Text>
+              <Text style={styles.textList}>Full</Text>
+            </View> */}
+
             <View>
-              <Text style={styles.textList}>WHAT'S IN THIS ROOM?</Text>
+              {/* <Text style={styles.textList}>WHAT'S IN THIS ROOM?</Text> */}
               <ScrollView showsVerticalScrollIndicator style={styles.inputView}>
-                <TextInput value={text} multiline={true} onChangeText={(t) => onChangeText(t)} />
+                <TextInput
+                  value={text}
+                  multiline={true}
+                  style={{ color: "#444" }}
+                  onChangeText={t => onChangeText(t)}
+                />
               </ScrollView>
             </View>
           </View>
-          <View style={{ flexDirection: 'row', backgroundColor: "#fff", padding: 10 }}>
+
+          <View
+            style={{
+              flexDirection: "row",
+              backgroundColor: "#fff",
+              padding: 10
+            }}
+          >
             <ScrollView
               ref={scrollView}
               horizontal
@@ -186,23 +244,42 @@ await RoomImages(formdata).then(res=>{
             >
               {images?.map(uri => (
                 <ImageInput
-                  imageUri={uri.image_url || uri}
+                  imageUri={uri.image_url}
                   key={uri.id}
-                  handleFilter={uri => handleRemove(uri)}
+                  handleFilter={() => handleRemove(uri)}
                 />
               ))}
             </ScrollView>
           </View>
           <View style={styles.BtnView}>
-            <TouchableOpacity style={styles.Btn} onPress={PhotoModal}>
-              <Text style={styles.title}>
-                Add Photos
-              </Text>
+            <TouchableOpacity
+              style={[
+                {
+                  backgroundColor: "#EEE",
+                  borderRadius: 50,
+                  width: 45,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: 45
+                }
+              ]}
+              onPress={handlePress}
+            >
+              <Icon name={"camera"} type={"antdesign"} color={"#444"} />
             </TouchableOpacity>
-            <TouchableOpacity style={styles.Btn} onPress={()=>{
-              UploadImage()
-            }}>
-              <Text style={styles.title}>
+            <TouchableOpacity
+              style={[styles.Btn, { backgroundColor: "#EEE", marginLeft: -15 }]}
+              onPress={pickImage}
+            >
+              <Text style={[styles.title, { color: "#444" }]}>Add Photos</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.Btn}
+              onPress={() => {
+                hide(true);
+              }}
+            >
+              <Text style={[styles.title, { color: "#fff", width: 70 }]}>
                 Done
               </Text>
             </TouchableOpacity>
@@ -211,15 +288,15 @@ await RoomImages(formdata).then(res=>{
       </Modal>
       <Modal isVisible={modal} style={[styles.photoModal, { zIndex: 1 }]}>
         <TouchableOpacity style={styles.listItem} onPress={handlePress}>
-          <Text style={styles.list}>camera</Text>
+          <Text style={[styles.list, { color: "#444444" }]}>camera</Text>
         </TouchableOpacity>
         <View style={{ height: 2 }} />
         <TouchableOpacity style={styles.listItem} onPress={pickImage}>
-          <Text style={styles.list}>Gallery</Text>
+          <Text style={[styles.list, { color: "#444444" }]}>Gallery</Text>
         </TouchableOpacity>
         <View style={{ height: 2 }} />
         <TouchableOpacity style={styles.listItem} onPress={cancelModal}>
-          <Text style={styles.list}>Cancel</Text>
+          <Text style={[styles.list, { color: "#bf0a30" }]}>Cancel</Text>
         </TouchableOpacity>
       </Modal>
       <RBSheet
@@ -236,9 +313,15 @@ await RoomImages(formdata).then(res=>{
           }
         }}
       >
-        <MultiImagePicker onClose={refRBSheet?.current} setImages={setImages} />
+        <MultiImagePicker
+          onClose={refRBSheet?.current}
+          closeActionSheet={closeActionSheet}
+          setImages={imges => {
+            setNewUploadingimages(imges);
+            setImages(imges);
+          }}
+        />
       </RBSheet>
-      
     </>
   );
 }

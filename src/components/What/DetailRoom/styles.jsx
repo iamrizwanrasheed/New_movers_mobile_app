@@ -6,53 +6,55 @@ const styles = StyleSheet.create({
   modal: {
     alignSelf: "center",
     flex: 1,
-    width: "85%",
+    width: "85%"
   },
   photoModal: {
     alignSelf: "center",
     flex: 1,
-    width: '100%',
-    justifyContent:"flex-end"
+    width: "100%",
+    justifyContent: "flex-end"
   },
   title: {
-    fontSize: 20,
+    fontSize: 16,
     textAlign: "center",
     fontFamily: "OpenSans-bold",
-    fontWeight: "600",
-    textTransform: "capitalize",
+    fontWeight: "bold",
+    textTransform: "capitalize"
   },
   titleModal: {
     fontSize: 20,
-    paddingLeft:15,   
+    paddingLeft: 15,
     textAlign: "center",
     fontFamily: "OpenSans-bold",
     fontWeight: "600",
-    textTransform: "capitalize",
+    textTransform: "capitalize"
   },
-  header:{
-    justifyContent:'flex-start',
-    alignItems:'center',
-    flexDirection:'row',
-    padding:10,
-    backgroundColor:"#fff"
+  header: {
+    justifyContent: "flex-start",
+    alignItems: "center",
+    flexDirection: "row",
+    padding: 10,
+    backgroundColor: "#fff",
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10
   },
-  textList:{
-    fontWeight:'400',
-    fontSize:15,
+  textList: {
+    fontWeight: "400",
+    fontSize: 14
   },
-  listItem:{
-    backgroundColor:'#FFFFF7',
-    borderRadius:10,
-    borderBottomWidth:1,
-    height:45,
-    elevation:0.5,
-    justifyContent:'center',
+  listItem: {
+    backgroundColor: "#FFFFF7",
+    borderRadius: 10,
+    borderBottomWidth: 1,
+    height: 45,
+    elevation: 0.5,
+    justifyContent: "center"
   },
-  list:{
+  list: {
     fontSize: 20,
     textAlign: "center",
-    padding:15,
-    textTransform: "capitalize",
+    padding: 15,
+    textTransform: "capitalize"
   },
   container: {
     alignItems: "center",
@@ -63,36 +65,41 @@ const styles = StyleSheet.create({
     marginVertical: 10,
     overflow: "hidden",
     width: 150,
-    marginRight:10
+    marginRight: 10
   },
   image: {
     height: "100%",
-    width: "100%",
+    width: "100%"
   },
-  Btn:{
-    alignSelf:'flex-end',
+  Btn: {
+    alignSelf: "flex-end",
     height: 45,
     justifyContent: "center",
     borderRadius: 200,
-    padding:15,
-    marginTop: 10,
+    padding: 5,
+    paddingLeft: 15,
+    paddingRight: 15,
+    // marginTop: 10,
     backgroundColor: "#4285f4",
     elevation: 0.5
   },
-  BtnView:{
-    flexDirection:'row',
-    justifyContent:'space-around',
-    backgroundColor:"#fff",
-    paddingBottom:20
+  BtnView: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    backgroundColor: "#fff",
+    borderBottomLeftRadius: 10,
+    borderBottomRightRadius: 10,
+    alignItems: "center",
+    paddingBottom: 20
   },
-  inputView:{
-    borderColor:'gray',
-    borderWidth:1,
-    height:80,
-    marginRight:15,
-    padding:5
+  inputView: {
+    borderColor: "#ccc",
+    borderRadius: 5,
+    borderWidth: 1,
+    height: 80,
+    marginRight: 15,
+    padding: 5
   }
 });
 
 export default styles;
-
