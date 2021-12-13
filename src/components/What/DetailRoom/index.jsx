@@ -231,6 +231,8 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
               <ScrollView showsVerticalScrollIndicator style={styles.inputView}>
                 <TextInput
                   value={text}
+                  placeholder="What's in this room?"
+                  placeholderTextColor={'#CCC'}
                   multiline={true}
                   style={{ color: "#444" }}
                   onChangeText={t => onChangeText(t)}

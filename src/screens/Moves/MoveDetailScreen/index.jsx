@@ -175,7 +175,13 @@ function MoveDetailScreen(props) {
           element.count = whatRoomData[element.id][0].quantity;
           element.selectedId = whatRoomData[element.id][0].id;
           whatRoomData[element.id][0].image = element.image;
-          selectedRooms.push(whatRoomData[element.id][0]);
+          console.log("whatRoomData",whatRoomData[element.id][0].quantity);
+          for (let i = 0; i < whatRoomData[element.id][0].quantity; i++) {
+            console.log("whatRoomDatadfr",whatRoomData[element.id][0].quantity , i);
+              selectedRooms.push(whatRoomData[element.id][0]);
+              // selectedRooms.push(whatRoomData[element.id][0]);
+            }
+          console.log("msmdbnvcbnsdvmcsdfv",selectedRooms);
           //  whatRooms.push(whatRoomData[element.id]);
           setWhatRooms(selectedRooms);
           setWhatRoomsList(roomDetails);

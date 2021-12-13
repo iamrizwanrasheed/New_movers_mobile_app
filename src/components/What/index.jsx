@@ -890,6 +890,7 @@ export default function WhatSection({
                   key={key}
                   roomUpdateList={roomUpdateList}
                   ItemList={item}
+                  index={key}
                 />
               )
           )}

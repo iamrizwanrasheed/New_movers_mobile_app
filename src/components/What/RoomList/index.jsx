@@ -5,7 +5,7 @@ import DetailRoom from "../DetailRoom";
 import { Badge } from "react-native-elements";
 import BagQuantity from "./bagQuantity";
 
-export default function RoomList({ ItemList, roomUpdateList }) {
+export default function RoomList({ ItemList, roomUpdateList,index }) {
   const [RoomDetailes, setRoomDetailes] = useState({});
   const [roomDetailModal, setRoomDetailModal] = useState(false);
   const [images, setImages] = useState([]);
@@ -75,7 +75,7 @@ export default function RoomList({ ItemList, roomUpdateList }) {
         <View
           style={{ flex: 2, justifyContent: "center", alignItems: "center" }}
         >
-          <Text style={styles.title}>{RoomDetailes.room_icon_name}</Text>
+          <Text style={styles.title}>{RoomDetailes.room_icon_name} </Text>
           {RoomDetailes.note !== null && RoomDetailes.note !== "" ? (
             <Text numberOfLines={1} style={styles.titletext}>
               {RoomDetailes.note}
