@@ -110,13 +110,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center'
   },
   cardNameContainer: {
-    display: "flex",
+    // display: "flex",
     flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    color: "#444444",
-    fontFamily: "OpenSans-bold",
-    fontSize: 16,
+    // justifyContent: "space-between",
+    // alignItems: "center",
+    // color: "#444444",
+    // fontFamily: "OpenSans-bold",
+    // fontSize: 16,
     width: windowWidth - 20
   },
   crewNames: {

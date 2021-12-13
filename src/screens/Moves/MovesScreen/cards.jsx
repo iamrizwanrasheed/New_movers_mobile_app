@@ -219,7 +219,9 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   {showCrewNames()}
                 </Text>
                 {move.is_oo_move && (
-                  <FontAwesome name="heart" size={22} color="#e74c3c" />
+                  <View>
+                  <FontAwesome name="heart" size={14} color="#bf0a30"/>
+                  </View>
                 )}
               </View>
 
