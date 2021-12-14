@@ -1265,11 +1265,11 @@ export const getPaymentStateDataSuccess = (item, data = null) => ({
   data
 });
 
-export const setConfirmAction = (moveRecordId, moveRecordPending ) => async dispatch => {
+export const setConfirmAction = moveRecordId => async dispatch => {
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
-    await setConfirmAPI(token, company, moveRecordId, moveRecordPending);
+    await setConfirmAPI(token, company, moveRecordId);
 
     // if (response.status === "ok") {
     dispatch(setConfirmDataSuccess("MOVEDETAIL"));
@@ -2894,9 +2894,7 @@ export const setCostHourlyStartAction = (
   timeStart,
   subStage,
   timeDiff,
-  moveDiscountId,
-  moveFuelId,
-  moveInsuranceId
+  moveDiscountId
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
 
@@ -2925,11 +2923,11 @@ export const setCostHourlyStartAction = (
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveFuelId}][fuel_cost]`,
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `insurance[${moveInsuranceId}][insurance_cost]`,
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
         value: newInsuranceCost
       },
       {
@@ -3025,9 +3023,7 @@ export const setCostHourlyStopAction = (
   balanceDue,
   timeStop,
   timeDiff,
-  moveDiscountId,
-  moveFuelId,
-  moveInsuranceId
+  moveDiscountId
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
   try {
@@ -3056,11 +3052,11 @@ export const setCostHourlyStopAction = (
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveFuelId}][fuel_cost]`,
+        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `insurance[${moveInsuranceId}][insurance_cost]`,
+        fieldId: `insurance[${moveCostId}][insurance_cost]`,
         value: newInsuranceCost
       },
       {

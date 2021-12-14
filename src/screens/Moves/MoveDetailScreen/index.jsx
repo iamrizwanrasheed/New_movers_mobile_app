@@ -272,7 +272,6 @@ function MoveDetailScreen(props) {
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
-    const current_user_email = await AsyncStorage.getItem("current_email");
 
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
@@ -300,54 +299,16 @@ function MoveDetailScreen(props) {
         // <i class="fas fa-file-invoice-dollar"></i>
       } else if (
         (stage === "Book" || stage === null) &&
-        (unconfirmed_by !== "" && unconfirmed_by !== null) &&
+        !received &&
         sub_stage !== "Invoice"
       ) {
-        if (data?.how?.truck?.user?.email === current_user_email && !confirmed_by_truck){
-          // Move is Booked and need Confirm
-          actionColor = "#4285f4";
-          actionName = "confirm";
-          actionIcon = "check";
-        }
-        else if (data?.how?.truck?.mover2?.email === current_user_email && !confirmed_by_helper1){
-          // Move is Booked and need Confirm
-          actionColor = "#4285f4";
-          actionName = "confirm";
-          actionIcon = "check";
-        }
-        else if (data?.how?.truck?.mover3?.email === current_user_email && !confirmed_by_helper2){
-          // Move is Booked and need Confirm
-          actionColor = "#4285f4";
-          actionName = "confirm";
-          actionIcon = "check";
-        }
-        else if (data?.how?.truck?.mover4?.email === current_user_email && !confirmed_by_helper3){
-          // Move is Booked and need Confirm
-          actionColor = "#4285f4";
-          actionName = "confirm";
-          actionIcon = "check";
-        }
-        else if (data?.how?.truck?.mover5?.email === current_user_email && !confirmed_by_helper4){
-          // Move is Booked and need Confirm
-          actionColor = "#4285f4";
-          actionName = "confirm";
-          actionIcon = "check";
-        }
-        else if (data?.how?.truck?.mover6?.email === current_user_email && !confirmed_by_helper5){
-          // Move is Booked and need Confirm
-          actionColor = "#4285f4";
-          actionName = "confirm";
-          actionIcon = "check";
-        }
-        else if(!confirmed_by_customer){
-          // Move is Booked and need Confirm
-          actionColor = "#4285f4";
-          actionName = "confirm";
-          actionIcon = "check";
-        }
+        // Move is Booked and need Confirm
+        actionColor = "#4285f4";
+        actionName = "confirm";
+        actionIcon = "check";
       } else if (
         (stage === "Book" || stage === null) &&
-        (unconfirmed_by === "" || unconfirmed_by === null) &&
+        received &&
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and is confirmed
@@ -360,31 +321,8 @@ function MoveDetailScreen(props) {
         actionIcon = "cash-register";
       }
       // Show Unconfirmed by message if "unconfirmed" property has values
-      unconfirmed_list = []
-      if (data?.who?.name){
-        unconfirmed_list.push("Customer");
-      }
-      if (data?.how?.truck?.user){
-        unconfirmed_list.push(data.how.truck.user.name);
-      }
-      if (data?.how?.truck?.mover2){
-        unconfirmed_list.push(data.how.truck.mover2.name);
-      }
-      if (data?.how?.truck?.mover3){
-        unconfirmed_list.push(data.how.truck.mover3.name);
-      }
-      if (data?.how?.truck?.mover4){
-        unconfirmed_list.push(data.how.truck.mover4.name);
-      }
-      if (data?.how?.truck?.mover5){
-        unconfirmed_list.push(data.how.truck.mover5.name);
-      }
-      if (data?.how?.truck?.mover6){
-        unconfirmed_list.push(data.how.truck.mover6.name);
-      }
-
       if (data.unconfirmed) {
-        message = ` Unconfirmed by ${unconfirmed_list}`;
+        message = ` Unconfirmed by ${data.unconfirmed}`;
       }
       // Check for substage Payment and Post and overwrite all message built with the following
       if (sub_stage === "Payment") {
@@ -742,7 +680,7 @@ function MoveDetailScreen(props) {
 
             <Content padder refreshControl={refreshControl()}>
               {stateAlert ? (
-                <Text numberOfLines = { 1 } style={styles.cardConfirmationText}>
+                <Text style={styles.cardConfirmationText}>
                   <FontAwesome5
                     name="exclamation-triangle"
                     size={12}

@@ -10,9 +10,7 @@ import Break from "./Break";
 import Travel from "./Travel";
 import Stop from "./Stop";
 
-import { AsyncStorage } from "react-native";
-
-async function onPressOk(
+function onPressOk(
   action,
   date,
   data,
@@ -34,36 +32,10 @@ async function onPressOk(
   // setCostHourlyStopAction,
   // setSendInvoiceStage
 ) {
-  const current_user_email = await AsyncStorage.getItem("current_email");
-  const current_user_name = await AsyncStorage.getItem("current_username");
-  let pending;
-
   switch (action) {
     // When confirm, start action and update the response, with received_pending=true
     case "confirm":
-      if (data?.how?.truck?.user?.email === current_user_email && !data.move.received){
-        pending = "receive_pending";
-      }
-      else if (data?.how?.truck?.mover2?.email === current_user_email && !data.move.received_helper1){
-        pending = "receive_pending_helper1";
-      }
-      else if (data?.how?.truck?.mover3?.email === current_user_email && !data.move.received_helper2){
-        pending = "receive_pending_helper2";
-      }
-      else if (data?.how?.truck?.mover4?.email === current_user_email && !data.move.received_helper3){
-        pending = "receive_pending_helper3";
-      }
-      else if (data?.how?.truck?.mover5?.email === current_user_email && !data.move.received_helper4){
-        pending = "receive_pending_helper4";
-      }
-      else if (data?.how?.truck?.mover6?.email === current_user_email && !data.move.received_helper5){
-        pending = "receive_pending_helper5";
-      }
-      else{
-        pending = "confirm_pending";
-      }
-
-      props.setConfirmAction(data.move.id, pending);
+      props.setConfirmAction(data.move.id);
       break;
     // When confirm,   update_move action and update the sub_state manually because the API not return that value CHECK AGAIN
     case "start":
