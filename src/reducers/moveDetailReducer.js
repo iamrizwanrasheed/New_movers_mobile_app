@@ -1306,6 +1306,7 @@ export default function moveDetailsReducer(state = initialState, action) {
             packing_selected: action.packingSelected,
             other_cost_selected: action.otherCostSelected,
             surchage_selected: action.surchargeSelected,
+            piano_surcharge_selected: action.pianoSurchargeSelected,
             tip_selected: action.tipSelected,
             fuel_cost_selected: action.fuelSelected,
             ferries_selected: action.ferriesSelected,
@@ -1338,6 +1339,10 @@ export default function moveDetailsReducer(state = initialState, action) {
             surcharge: {
               ...state.data.money.surcharge,
               surcharge: action.surchargeAmount
+            },
+            piano_surcharge: {
+              ...state.data.money.piano_surcharge,
+              amount: action.pianoSurchargeAmount
             },
             tip: {
               ...state.data.money.tip,
@@ -1499,7 +1504,10 @@ export default function moveDetailsReducer(state = initialState, action) {
           ...state.data,
           money: {
             ...state.data.money,
-            piano_surcharge: action.data.newPianoSurchargeCost
+            piano_surcharge: {
+              ...state.data.money.piano_surcharge,
+              amount: action.newPianoSurchargeCost
+            }
           },
           move: {
             ...state.data.move,

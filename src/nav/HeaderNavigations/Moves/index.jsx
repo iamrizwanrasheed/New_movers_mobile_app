@@ -10,13 +10,14 @@ import {
   changeSearchType,
   estimatorIdsActions
 } from "../../../actions/Moves/headerAction";
+import { useNavigation } from "@react-navigation/core";
 
 const IconImage = require("../../../images/logo.png");
 
-function MovesHeaderTitle({ navigation, route }) {
+function MovesHeaderTitle({ route }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
   const moves = useSelector(state => state.leadsMoves);
-
+  const navigation = useNavigation();
   const dispatch = useDispatch();
 
   function searchItem() {

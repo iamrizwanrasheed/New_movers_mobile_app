@@ -6,7 +6,7 @@ import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { Form, Item, Label, Text } from "native-base";
 import { KeyboardAvoidingView, View } from "react-native";
-// import { OutlinedTextField } from "@anasmasood94/react-native-material-textfield";
+// import { OutlinedTextField } from "rn-material-ui-textfield";
 
 import { getFormattedDateWhenTime } from "../../utils/helperFunction";
 

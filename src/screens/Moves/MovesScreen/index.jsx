@@ -14,7 +14,7 @@ import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActio
 
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
-
+import reactotron from "reactotron-react-native";
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
@@ -27,13 +27,14 @@ function MovesScreen({
   isFocused,
   moves,
   navigation,
-  route
+  route,
+  screen
 }) {
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
-
+  reactotron.log("isFetchingStatus", moves.isFetching);
   const dispatch = useDispatch();
-
+  let onEndReachedCalledDuringMomentum = true;
   async function loadFont() {
     await Font.loadAsync({
       "roboto-regular": robotoRegular,
@@ -82,7 +83,7 @@ function MovesScreen({
 
     return (
       <RefreshControl
-        refreshing={moves.isFetching}
+        refreshing={statusRefresh}
         onRefresh={() => fetchMyMoves(navigate)}
       />
     );
@@ -90,6 +91,9 @@ function MovesScreen({
 
   function handleLoadMore(headerTypeLocale) {
     if (headerTypeLocale === "" && !moves.notCall) {
+      reactotron.log(
+        "ftch more in " + screen + " tab called:" + headerTypeLocale
+      );
       fetchMyMovesForScroll(navigate, moves.pageNumber + 1, [...moves.data]);
     }
   }
@@ -114,7 +118,7 @@ function MovesScreen({
       return (
         <FlatList
           data={moves.data.sort(
-            (a, b) => new Date(a.move_time) - new Date(b.move_time)
+            (a, b) => new Date(b.move_time) - new Date(a.move_time)
           )}
           renderItem={({ item }) => (
             <View>
@@ -129,7 +133,24 @@ function MovesScreen({
               />
             </View>
           )}
-          onEndReached={() => handleLoadMore(headerType)}
+          refreshControl={
+            headerSearchStatus
+              ? refreshControl(headerSearchStatus, "headerRefresh")
+              : refreshControl(moves.isFetching, "movesRefresh")
+          }
+          onMomentumScrollBegin={() => {
+            onEndReachedCalledDuringMomentum = false;
+          }}
+          onEndReached={() => {
+            if (!onEndReachedCalledDuringMomentum) {
+              {
+                moves.isFetching
+                  ? reactotron.log("*************already fetching**********")
+                  : handleLoadMore(headerType);
+                onEndReachedCalledDuringMomentum = true;
+              }
+            }
+          }}
           onEndReachedThreshold={0.5}
           initialNumToRender={20}
           keyExtractor={item => String(item?.move_id || "")}
@@ -140,6 +161,12 @@ function MovesScreen({
     return (
       <FlatList
         data={moves.data}
+        //contentContainerStyle={{borderWidth:2, borderColor:'red'}}
+        refreshControl={
+          headerSearchStatus
+            ? refreshControl(headerSearchStatus, "headerRefresh")
+            : refreshControl(moves.isFetching, "movesRefresh")
+        }
         renderItem={({ item }) => (
           <View>
             <Cards
@@ -153,7 +180,19 @@ function MovesScreen({
             />
           </View>
         )}
-        onEndReached={() => handleLoadMore(headerType)}
+        onMomentumScrollBegin={() => {
+          onEndReachedCalledDuringMomentum = false;
+        }}
+        onEndReached={() => {
+          if (!onEndReachedCalledDuringMomentum) {
+            {
+              moves.isFetching
+                ? reactotron.log("*************already fetching**********")
+                : handleLoadMore(headerType);
+              onEndReachedCalledDuringMomentum = true;
+            }
+          }
+        }}
         onEndReachedThreshold={0.5}
         initialNumToRender={20}
         keyExtractor={item => String(item?.move_id || "")}
@@ -167,22 +206,21 @@ function MovesScreen({
 
       {headerOpen ? returnHeader(headerType) : null}
 
-      <Content
+      {/* <Content
         padder
         refreshControl={
           headerSearchStatus
             ? refreshControl(headerSearchStatus, "headerRefresh")
             : refreshControl(moves.isFetching, "movesRefresh")
         }
-      >
-        {moves.data && !moves.isFetching && moves.data.length === 0 && (
-          <NoMoves />
-        )}
-
-        {!moves.isFetching && moves.data.length > 0 && fontLoaded && moves?.data
-          ? FlatListRender(route?.name)
-          : null}
-      </Content>
+      > */}
+      {moves.data && !moves.isFetching && moves.data.length === 0 && (
+        <NoMoves />
+      )}
+      <View style={{ padding: 5, flex: 1 }}>
+        {fontLoaded && moves?.data ? FlatListRender(route?.name) : null}
+      </View>
+      {/* </Content> */}
     </Container>
   );
 }

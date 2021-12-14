@@ -86,13 +86,15 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     justifyContent: "center",
     alignItems: "center",
-    height: 24
+    height: 24,
+    backgroundColor: "#fff"
   },
   badgeText: {
     fontSize: 12,
     fontWeight: "600",
+    fontFamily: "OpenSans-bold",
     textTransform: "uppercase",
-    color: "white"
+    color: "#666"
   },
   label: {
     fontSize: 14,

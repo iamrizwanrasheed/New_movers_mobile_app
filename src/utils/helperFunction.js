@@ -1,7 +1,7 @@
 /* eslint-disable operator-assignment */
 /* eslint-disable camelcase */
 /* eslint-disable one-var */
-import { Alert } from "react-native";
+import { Alert, Linking } from "react-native";
 import addHours from "date-fns/addHours";
 import addMinutes from "date-fns/addMinutes";
 // import getMinutes from "date-fns/getMinutes";
@@ -22,6 +22,14 @@ export function formatAMPM(date) {
   minutes = minutes <= 9 ? `0${minutes}` : minutes;
   const strTime = `${hours}:${minutes} ${ampm}`;
   return strTime;
+}
+export function getHourAMPM(hours) {
+  let PM = hours[5] + hours[6];
+  hours = hours[0] + hours[1];
+  if (PM == "PM" && hours == "12") return hours;
+  hours = hours % 12;
+  hours = hours.toString().length == 1 ? "0" + hours : hours;
+  return hours;
 }
 
 /**
@@ -474,3 +482,11 @@ export const getFormattedClientName = name => {
   // console.log(initials);
   return initials;
 };
+
+export async function goToCreateAccount(url) {
+  try {
+    await Linking.openURL(url);
+  } catch (error) {
+    // Alert.alert(`network error`, error)
+  }
+}

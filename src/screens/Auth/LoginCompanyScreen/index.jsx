@@ -10,6 +10,8 @@ import { useSelector } from "react-redux";
 
 import { Button, Content, Form, Item, Input, Text } from "native-base";
 import styles from "./stylesNative";
+import { goToCreateAccount } from "../../../utils/helperFunction";
+import { CREATE_ACCOUNT_KEY } from "../../../constants/ApiOomovers";
 
 const LogoIcon = require("../../../images/logo.png");
 
@@ -37,12 +39,24 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
     const { navigate } = navigation;
     // here validation if company exist
 
-    try {
-      await AsyncStorage.setItem("company", state_company);
-      validationCompany(state_company, navigate);
-    } catch (err) {
-      // console.log(err);
+    if (state_company !== "" && state_company !== null) {
+      try {
+        await AsyncStorage.setItem(
+          "company",
+          state_company.replace(/\s/g, "").toLocaleLowerCase()
+        );
+        validationCompany(
+          state_company.replace(/\s/g, "").toLocaleLowerCase(),
+          navigate
+        );
+      } catch (err) {
+        // console.log(err);
+      }
     }
+  }
+
+  const createAccountLink=()=>{
+    goToCreateAccount(CREATE_ACCOUNT_KEY)
   }
 
   return (
@@ -65,6 +79,14 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
             {errorCompany && errorCompany.message && (
               <Text style={styles.textError}>{errorCompany.message}</Text>
             )}
+          </Item>
+          <Item style={styles.customLinks}>
+            <Text
+              style={styles.customRightLink}
+              onPress={createAccountLink}
+            >
+              Create Account
+            </Text>
           </Item>
 
           <Button onPress={gotToNextStep} style={styles.goButton}>

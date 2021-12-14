@@ -10,33 +10,32 @@ import { Dimensions } from "react-native";
 import { getFormattedClientName } from "../../../utils/helperFunction";
 import debounce from "./debounce";
 
-function MovesDetailsHeaderTitle({ route }) {
+function MovesDetailsHeaderTitle({ route, navigation }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
   return (
     <View
       style={{
         height: 30,
-        marginLeft: -16,
         width: screenWidth,
         flexWrap: "nowrap",
-        flexDirection: "row"
+        flexDirection: "row",
+        alignItems: "center"
       }}
     >
       <View
         style={{
-          flex: 2,
-          justifyContent: "center",
-          alignItems: "center"
+          flexDirection: "row",
+          alignItems: "center",
+          marginLeft: 10
         }}
       >
-        {/* <Button transparent onPress={() => console.log("op")}> */}
-        {/** navigation.navigate("Moves") */}
-        {/* <Text style={{ marginLeft: 10 }}>
-              <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
-            </Text> */}
+        <Button transparent onPress={() => navigation.goBack()}>
+          <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
+        </Button>
+
         <Text
           style={{
-            marginLeft: -6,
+            marginLeft: 6,
             color: "#666666",
             fontWeight: "600",
             fontSize: 20,
@@ -46,22 +45,19 @@ function MovesDetailsHeaderTitle({ route }) {
         >
           {`${getFormattedClientName(route?.params?.clientName)}`}
         </Text>
-        {/* </Button> */}
       </View>
 
-      <View style={{ flex: 3, justifyContent: "center", alignItems: "center" }}>
-        <Text
-          style={{
-            color: "#888888",
-            fontWeight: "600",
-            marginRight: 10,
-            fontSize: 14,
-            fontFamily: "OpenSans-bold"
-          }}
-        >
-          {moment.utc(route?.params?.moveTime).format("MMM D h:mma")}
-        </Text>
-      </View>
+      <Text
+        style={{
+          color: "#888888",
+          fontWeight: "600",
+          marginLeft: 20,
+          fontSize: 14,
+          fontFamily: "OpenSans-bold"
+        }}
+      >
+        {moment.utc(route?.params?.moveTime).format("MMM D h:mma")}
+      </Text>
     </View>
   );
 }

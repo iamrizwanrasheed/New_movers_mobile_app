@@ -27,7 +27,7 @@ import {
   View
 } from "native-base";
 
-import { FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 
 import ExpandableCard from "../../../components/ExpandableCard";
 import FabTimePicker from "../../../components/FabTimePicker";
@@ -69,6 +69,7 @@ import {
   updateRooms
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
+import reactotron from "reactotron-react-native";
 
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
@@ -82,6 +83,7 @@ function MoveDetailScreen(props) {
     confirmAction,
     route,
     getMoveDetails,
+    getDataSuccess,
     updateCostsSelected,
     isFetching
   } = props;
@@ -127,7 +129,10 @@ function MoveDetailScreen(props) {
   const [showExpandReview, setShowExpandReview] = useState(true);
 
   const [pianoSurchargeAmountList, setPianoSurchargeAmountList] = useState([]);
-  const [pianoSurchargeDescriptionList, setPianoSurchargeDescriptionList] = useState([]);
+  const [
+    pianoSurchargeDescriptionList,
+    setPianoSurchargeDescriptionList
+  ] = useState([]);
 
   const [timeout, set_timeout] = useState(0);
 
@@ -135,7 +140,6 @@ function MoveDetailScreen(props) {
   const [whatRoomsList, setWhatRoomsList] = useState([]);
   const [specialCargosList, setspecialCargosList] = useState([]);
   // const [whatSectionOnly, setWhatSectionOnly] = useState(false);
-
   async function company() {
     const companyNameLocal = await AsyncStorage.getItem("company");
     setStateCompanyName(companyNameLocal);
@@ -224,16 +228,16 @@ function MoveDetailScreen(props) {
 
   async function loadSpecialCargoDetails() {
     const token = await AsyncStorage.getItem("access_token");
-    const { data: specialCargo} = await specialCargoDetails(token);
-
-    if (specialCargo && specialCargo.length > 0) {
-      const specialCargoData = specialCargo.map(cargo => (
-          {
-            value: cargo.id,
-            label: cargo.description
-          }
-        ));
-      setspecialCargosList(specialCargoData);
+    const res = await specialCargoDetails(token);
+    if (res.status === "ok") {
+      let specialCargo = res.data;
+      if (specialCargo && specialCargo.length > 0) {
+        const specialCargoData = specialCargo.map(cargo => ({
+          value: cargo.id,
+          label: cargo.description
+        }));
+        setspecialCargosList(specialCargoData);
+      }
     }
   }
 
@@ -242,32 +246,29 @@ function MoveDetailScreen(props) {
     const { data: pianoSurcharge } = await pianoSurchargeAmount(token);
 
     if (pianoSurcharge && pianoSurcharge.length > 0) {
-      const pianoSurchargeAmountData = pianoSurcharge.map(cargo => (
-          {
-            value: cargo.description,
-            label: cargo.description
-          }
-        ));
+      const pianoSurchargeAmountData = pianoSurcharge.map(cargo => ({
+        value: cargo.description,
+        label: cargo.description
+      }));
       setPianoSurchargeAmountList(pianoSurchargeAmountData);
     }
   }
 
   async function loadPianoSurchargeDescription() {
     const token = await AsyncStorage.getItem("access_token");
-    const { data: pianoSurcharge} = await pianoSurchargeDescription(token);
+    const { data: pianoSurcharge } = await pianoSurchargeDescription(token);
 
     if (pianoSurcharge && pianoSurcharge.length > 0) {
-      const pianoSurchargeDescriptionData = pianoSurcharge.map(cargo => (
-          {
-            value: cargo.description,
-            label: cargo.description
-          }
-        ));
+      const pianoSurchargeDescriptionData = pianoSurcharge.map(cargo => ({
+        value: cargo.description,
+        label: cargo.description
+      }));
       setPianoSurchargeDescriptionList(pianoSurchargeDescriptionData);
     }
   }
 
   async function moveRecordDetails() {
+    setLoading(true);
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
@@ -276,7 +277,8 @@ function MoveDetailScreen(props) {
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
-      const { stage, sub_stage, unconfirmed_by, confirmed_by_customer, confirmed_by_truck, confirmed_by_helper1, confirmed_by_helper2,confirmed_by_helper3, confirmed_by_helper4, confirmed_by_helper5 } = data; // , color
+      //getDataSuccess("MOVEDETAIL", data);
+      const { stage, sub_stage } = data; // , color
       const { received } = data.move;
 
       let message;
@@ -401,6 +403,12 @@ function MoveDetailScreen(props) {
     }
     setLoading(false);
   }
+  useLayoutEffect(() => {
+    // whatRoomsDetails();
+    loadFont();
+    company();
+    //  moveRecordDetails();
+  }, []);
 
   function confirmLocale(moveID) {
     confirmAction(moveID);
@@ -413,14 +421,15 @@ function MoveDetailScreen(props) {
     company();
     moveRecordDetails();
     loadSpecialCargoDetails();
-    loadPianoSurchargeAmount();
-    loadPianoSurchargeDescription();
+    //  loadPianoSurchargeAmount();
+    //  loadPianoSurchargeDescription();
   }, []);
 
   useEffect(() => {
     moveRecordDetails();
-    loadPianoSurchargeAmount();
-    loadPianoSurchargeDescription();
+    //console.log("move updated==============================>");
+    //  loadPianoSurchargeAmount();
+    // loadPianoSurchargeDescription();
   }, [move]);
 
   function toggleCompleteModal() {
@@ -635,7 +644,6 @@ function MoveDetailScreen(props) {
   }
 
   const isComplete = !!(stateData && stateData.stage === "Complete");
-
   return (
     <>
       <View
@@ -716,7 +724,7 @@ function MoveDetailScreen(props) {
       >
         {selectedIndex === 0 ? (
           <Container style={{ marginTop: 30 }}>
-            {loading === true ? (
+            {!move.updating && loading === true ? (
               <ActivityIndicator
                 animating
                 color="#000"
@@ -746,49 +754,61 @@ function MoveDetailScreen(props) {
 
               {stateData.move ? (
                 <View style={{ padding: 10 }}>
-                  <View style={{ flexDirection: "row" }}>
-                    <View style={{ justifyContent: "center", margin: 3 }}>
-                      <Text
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "space-between"
+                    }}
+                  >
+                    <View style={{ flexDirection: "row" }}>
+                      <View style={{ justifyContent: "center", margin: 3 }}>
+                        <Text
+                          style={{
+                            fontFamily: "OpenSans-bold",
+                            textAlign: "left",
+                            fontWeight: "600",
+                            color: "#666666",
+                            fontSize: 14
+                          }}
+                        >
+                          {stateData.move.id}
+                        </Text>
+                      </View>
+                      <View style={{ justifyContent: "center", margin: 3 }}>
+                        <FontAwesome5
+                          solid
+                          name="circle"
+                          size={3}
+                          color="#666666"
+                        />
+                      </View>
+                      <View
                         style={{
-                          fontFamily: "OpenSans-bold",
-                          textAlign: "left",
-                          fontWeight: "600",
-                          color: "#666666",
-                          fontSize: 14
+                          justifyContent: "center",
+                          alignItems: "center",
+                          margin: 3
                         }}
                       >
-                        {stateData.move.id}
-                      </Text>
+                        <Text
+                          style={{
+                            fontFamily: "OpenSans-bold",
+                            textAlign: "left",
+                            fontWeight: "600",
+                            color: "#666666",
+                            fontSize: 14,
+                            marginBottom: 3,
+                            textTransform: "uppercase"
+                          }}
+                        >
+                          {companyName}
+                        </Text>
+                      </View>
                     </View>
-                    <View style={{ justifyContent: "center", margin: 3 }}>
-                      <FontAwesome5
-                        solid
-                        name="circle"
-                        size={3}
-                        color="#666666"
-                      />
-                    </View>
-                    <View
-                      style={{
-                        justifyContent: "center",
-                        alignItems: "center",
-                        margin: 3
-                      }}
-                    >
-                      <Text
-                        style={{
-                          fontFamily: "OpenSans-bold",
-                          textAlign: "left",
-                          fontWeight: "600",
-                          color: "#666666",
-                          fontSize: 14,
-                          marginBottom: 3,
-                          textTransform: "uppercase"
-                        }}
-                      >
-                        {companyName}
-                      </Text>
-                    </View>
+                    {route.params.isOoMove && (
+                      <View style={{ justifyContent: "center" }}>
+                        <FontAwesome name="heart" size={22} color="#e74c3c" />
+                      </View>
+                    )}
                   </View>
                 </View>
               ) : null}
@@ -1168,7 +1188,7 @@ function MoveDetailScreen(props) {
 
               {stateData.money && stateData?.permissions?.can_view_money && (
                 <ExpandableCard
-                  clearData={() => setShowContentMoney("")}
+                  clearData={() => setShowContentMoney("money")}
                   currentConteShow={showContentMoney}
                   icon="dollar-sign"
                   info={`Balance Due: $${round(
@@ -1227,7 +1247,9 @@ function MoveDetailScreen(props) {
                     set_timeout={set_timeout}
                     updateCostsSelected={updateCostsSelected}
                     pianoSurchargeAmountList={pianoSurchargeAmountList}
-                    pianoSurchargeDescriptionList={pianoSurchargeDescriptionList}
+                    pianoSurchargeDescriptionList={
+                      pianoSurchargeDescriptionList
+                    }
                   />
                 </ExpandableCard>
               )}
@@ -1380,7 +1402,8 @@ function MoveDetailScreen(props) {
                   </View>
                 </Fab>
               </View>
-            ) : !move.isFetching &&
+            ) : stateData.current_user_assigned_to_move &&
+              !move.isFetching &&
               !isComplete &&
               (stateActionName === "confirm" ||
                 (stateData?.permissions?.can_edit_my_moves &&

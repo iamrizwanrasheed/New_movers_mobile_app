@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import {
@@ -13,7 +13,8 @@ import {
   getTotalHoursForShow
 } from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";
-
+import { Button } from "react-native";
+//import DatePicker from 'react-native-date-picker'
 import styles from "./stylesNatives";
 
 function MoveCost({
@@ -32,6 +33,8 @@ function MoveCost({
   timeout,
   set_timeout
 }) {
+  const [date, setDate] = useState(new Date());
+  const [open, setOpen] = useState(false);
   return (
     <View>
       {/** Header - Move cost and amount */}

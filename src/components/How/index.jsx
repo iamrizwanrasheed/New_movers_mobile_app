@@ -7,7 +7,7 @@ import { Dropdown } from "react-native-material-dropdown";
 
 import { Form, Label } from "native-base";
 import { Image, KeyboardAvoidingView, Text, View } from "react-native";
-// import { OutlinedTextField } from "@anasmasood94/react-native-material-textfield";
+// import { OutlinedTextField } from "rn-material-ui-textfield";
 
 import CustomInput from "../CustomInput";
 

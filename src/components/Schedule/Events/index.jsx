@@ -24,6 +24,7 @@ import ButtonTimePicker from "./ButtonTimePicker";
 import ModalOptions from "./ModalOptions";
 import Occupation from "./Occupation";
 import styles, { CONTENT_OFFSET } from "./stylesNative";
+import { FontAwesome } from "@expo/vector-icons";
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
 const TIME_LABELS_COUNT = 48;
@@ -334,7 +335,7 @@ const Events = ({
                                   key={`${Math.random()}`}
                                   onPress={() => onEventPressLocal(item.data)}
                                   style={{
-                                    width: 48.5,
+                                    width: 42,
                                     height: 40,
                                     backgroundColor: "#fff", // item.data.color,
                                     // flexWrap: "nowrap",
@@ -356,9 +357,23 @@ const Events = ({
                                   }}
                                 >
                                   {hour === start ? (
-                                    <Text style={styles.textDescription}>
-                                      {item.data.description}
-                                    </Text>
+                                    <View>
+                                      <Text style={styles.textDescription}>
+                                        {item.data.clientName}
+                                      </Text>
+                                      {item.data.isOoMove && (
+                                        <View style={{ marginLeft: 5 }}>
+                                          <FontAwesome
+                                            name="heart"
+                                            size={13}
+                                            color="#e74c3c"
+                                          />
+                                        </View>
+                                      )}
+                                      <Text style={styles.textDescription}>
+                                        {item.data.description}
+                                      </Text>
+                                    </View>
                                   ) : null}
                                 </TouchableOpacity>
                               );

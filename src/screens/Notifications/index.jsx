@@ -1,38 +1,85 @@
-import React, { useEffect } from "react";
-import { FontAwesome } from "@expo/vector-icons";
+import React, { useEffect, useState } from "react";
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { SafeAreaView, FlatList, Image } from "react-native";
+import {
+  SafeAreaView,
+  FlatList,
+  Image,
+  TouchableWithoutFeedback,
+  TouchableOpacity
+} from "react-native";
 import { View, Text } from "native-base";
-
-import { getNotificationsAction, removeNotificationAction } from "../../actions/Moves/notificationAction";
+import { AsyncStorage } from "react-native";
+import { getNotifications, deleteNotification } from "../../api";
+import {
+  getNotificationsAction,
+  removeNotificationAction
+} from "../../actions/Moves/notificationAction";
 import styles from "./stylesNatives";
+import { handleNotificationPress } from "../../utils/navigation";
+import { getHourAMPM } from "../../utils/helperFunction";
 
 function Notifications(props) {
+  const [notification, setNotifications] = useState([]);
+  const GetNotification = async () => {
+    const token = await AsyncStorage.getItem("access_token");
+    const response = await getNotifications(token);
+    if (response.status === "ok") setNotifications(response.data);
+    props.setRefreshing(false);
+  };
+
   useEffect(() => {
-    props.getNotifications()
+    GetNotification();
   }, []);
+  useEffect(() => {
+    GetNotification();
+  }, [props.refreshing]);
 
-  const deleteItem = (item) => {
-    props.removeNotification(item.id);
-  }
+  const deleteItem = async item => {
+    const token = await AsyncStorage.getItem("access_token");
+    const response = await deleteNotification(token, item.id);
+    if (response.status === "ok") GetNotification();
+  };
 
-  const Item = ({ title, image, item }) => (
+  const Item = ({ image, item }) => (
     <View style={styles.item}>
       <View style={styles.header}>
-        <Text style={styles.title}>{item.move_name}</Text>
-        <Text style={styles.title}>{item.time}</Text>
+        <View style={styles.iconHeader}>
+          <FontAwesome
+            name="truck"
+            size={16}
+            color="#888888"
+            style={{ paddingRight:3,paddingTop:2 }}
+          />
+          <Text style={styles.title}>{item.move_name}</Text>
+          {item.is_oo_move && (
+            <FontAwesome name="heart" size={18} color="#e74c3c" />
+          )}
+        </View>
+        <Text style={styles.title}>
+          {getHourAMPM(item.time) + item.time?.slice(2)}
+        </Text>
       </View>
       <View style={styles.contentView}>
-        <Image source={{uri: image}} style = {styles.image}/>
-        <Text style={styles.message}>{item.message}</Text>
-        <FontAwesome
-          name={'trash-o'}
-          size={20}
-          color={'gray'}
-          style={{ top: 3 }}
-          onPress={() => deleteItem(item)}
-        />
+        {!image && (<Image source={require("../../assets/images/default_profile.png")} style={styles.image}/>
+        )}
+        {image && <Image source={{ uri: image }} style={styles.image} />}
+        <TouchableWithoutFeedback
+          onPress={() => handleNotificationPress(item.move_id)}
+        >
+          <View style={{ width: "100%", paddingLeft: 10 }}>
+            <Text style={styles.titleName}>{item.user_name}</Text>
+            <Text style={styles.message}>{item.message}</Text>
+          </View>
+        </TouchableWithoutFeedback>
+        <TouchableOpacity style={styles.removeIcon} onPress={() => deleteItem(item)}>
+          <FontAwesome
+            name="times"
+            size={18}
+            color="#444444"
+          />
+          </TouchableOpacity>
       </View>
     </View>
   );
@@ -44,7 +91,7 @@ function Notifications(props) {
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
-        data={props.notifications}
+        data={notification}
         renderItem={renderItem}
         keyExtractor={item => item.id}
       />
@@ -52,14 +99,18 @@ function Notifications(props) {
   );
 }
 
-const mapStateToProps = state => ({ messages: state.chatMessages,
+const mapStateToProps = state => ({
+  messages: state.chatMessages,
   notifications: state.notifications
 });
 const mapDispatchToProps = dispatch => ({
   getNotifications: bindActionCreators(getNotificationsAction, dispatch),
-  removeNotification: bindActionCreators(removeNotificationAction, dispatch),
+  removeNotification: bindActionCreators(removeNotificationAction, dispatch)
 });
 
-const NotificationContainer = connect(mapStateToProps, mapDispatchToProps)(Notifications);
+const NotificationContainer = connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(Notifications);
 
 export default NotificationContainer;

@@ -1,6 +1,6 @@
 import { calculateTaxes } from "../../../../../utils/screens/Moves/MoveDetailHelper";
 
-function PianoSurchargeAmount(value, data, updateSurchargeCostAmount) {
+function PianoSurchargeAmount(value, data, updatePianoSurchargeCostAmount) {
   const totalTip =
     (data && data.money && data.money.tip && data.money.tip.amount) || 0;
 
@@ -70,7 +70,7 @@ function PianoSurchargeAmount(value, data, updateSurchargeCostAmount) {
     }
   ];
 
-  updateSurchargeCostAmount(
+  updatePianoSurchargeCostAmount(
     data.move.id,
     fieldsToUpdate,
     valueIn,

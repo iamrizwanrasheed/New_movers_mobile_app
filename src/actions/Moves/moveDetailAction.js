@@ -147,6 +147,8 @@ export const setCostsSelectedSuccess = (
   otherCostAmount,
   surchargeSelected,
   surchargeAmount,
+  pianoSurchargeSelected,
+  pianoSurchargeAmount,
   tipSelected,
   tipAmount,
   ferriesSelected,
@@ -216,6 +218,8 @@ export const setCostsSelectedSuccess = (
   otherCostAmount,
   surchargeSelected,
   surchargeAmount,
+  pianoSurchargeSelected,
+  pianoSurchargeAmount,
   tipSelected,
   tipAmount,
   ferriesSelected,
@@ -1361,7 +1365,6 @@ export const updateCostsSelected = (
       fieldsToUpdate,
       []
     );
-
     if (response.status === "ok") {
       dispatch(
         setCostsSelectedSuccess(

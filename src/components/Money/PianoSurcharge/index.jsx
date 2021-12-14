@@ -2,13 +2,12 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, { useEffect, useState } from "react";
 import { FontAwesome } from "@expo/vector-icons";
-import { View, Text, Label } from "native-base";
+import { View, Text, Item, Input } from "native-base";
 
 import { round } from "../../../utils/helperFunction";
 import styles from "./stylesNative";
-import { Dropdown } from "react-native-material-dropdown";
 
-const PianoSurcharge = ({
+const pianoSurcharge = ({
   isComplete,
   money,
   onChangeTextHandler,
@@ -21,16 +20,22 @@ const PianoSurcharge = ({
   pianoSurchargeAmountList,
   pianoSurchargeDescriptionList
 }) => {
-  const [amount, setAmount] = useState(money.piano_surcharge?.amount);
-  const [description, setDescription] = useState(money.piano_surcharge?.description);
-
+  const [state_surcharge, set_state_surcharge] = useState(
+    round(parseFloat(money.piano_surcharge?.amount || 0), 2)
+  );
   useEffect(() => {
-    setAmount(money.piano_surcharge?.amount);
-    setDescription(money.piano_surcharge?.description);
-  }, [money.piano_surcharge]);
+    set_state_surcharge(
+      round(parseFloat(money.piano_surcharge?.amount || 0), 2)
+    );
+  }, [money.piano_surcharge?.amount]);
 
-  function onChangeAmount(value) {
-    setAmount(value)
+  function onChangeSurcharge(value) {
+    set_state_surcharge(value.substring(1));
+  }
+
+  function onBlurSurcharge() {
+    const value = round(parseFloat(state_surcharge || 0), 2);
+
     onChangeTextHandler(
       timeout,
       set_timeout,
@@ -39,18 +44,8 @@ const PianoSurcharge = ({
       stateData,
       updatePianoSurchargeCostAmount
     );
-  }
 
-  function onChangeDescription(value) {
-    setDescription(value)
-    onChangeTextHandler(
-      timeout,
-      set_timeout,
-      value,
-      "piano_surcharge_description",
-      stateData,
-      updatePianoSurchargeCostAmount
-    );
+    set_state_surcharge(value);
   }
 
   return (
@@ -62,7 +57,7 @@ const PianoSurcharge = ({
           <Text style={styles.title}>Piano Surcharge</Text>
         </View>
         <Text style={styles.amount}>
-          ${round(parseFloat(money.surcharge.surcharge || 0), 2)}
+          ${round(parseFloat(money.piano_surcharge?.amount || 0), 2)}
         </Text>
       </View>
 
@@ -71,84 +66,43 @@ const PianoSurcharge = ({
 
       {/** Description and Amount */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 5 }}>
-          <Label numberOfLines={1} style={styles.lablenew}>
-            { amount ? "AMOUNT" : null }
-          </Label>
-          <Dropdown
-            value={amount || ""}
-            fontSize={14}
-            activeLineWidth={0}
-            lineWidth={0}
-            placeholder="Amount"
-            placeholderStyle={{
-              color: "#cccccc",
-              fontFamily: "OpenSans-bold",
-              fontSize: 14
-            }}
-            textColor="#444444"
-            data={pianoSurchargeAmountList}
-            inputContainerStyle={{ paddingLeft: 7 }}
-            labelHeight={15}
-            pickerStyle={{
-              borderBottomColor: "transparent",
-              paddingLeft: 8,
-              borderWidth: 0
-            }}
-            dropdownOffset={{ top: 0, left: 20 }}
-            containerStyle={{
-              width: "100%",
-              paddingLeft: 5,
-              height: 56.2,
-              backgroundColor: "white",
-              borderWidth: 1,
-              borderRadius: 4,
-              borderColor: "#cccccc"
-            }}
-            onChangeText={onChangeAmount}
-          />
+        <View style={{ flex: 2, marginRight: 8 }}>
+          <Text style={styles.label}>DESCRIPTION</Text>
+          <Item regular style={styles.input}>
+            <Input
+              placeholderTextColor="gray"
+              defaultValue={money.piano_surcharge?.description}
+              editable={!isComplete && permissions.can_edit_my_moves}
+              onChange={event =>
+                onChangeTextHandler(
+                  timeout,
+                  set_timeout,
+                  event.nativeEvent.text,
+                  "piano_surcharge_description",
+                  stateData,
+                  updateCharges
+                )
+              }
+            />
+          </Item>
         </View>
 
-        <View style={{ flex: 1, marginRight: 5 }}>
-          <Label numberOfLines={1} style={styles.lablenew}>
-            { description ? "DESCRIPTION" : null}
-          </Label>
-          <Dropdown
-            value={description || ""}
-            fontSize={14}
-            activeLineWidth={0}
-            lineWidth={0}
-            placeholder="Description"
-            placeholderStyle={{
-              color: "#cccccc",
-              fontFamily: "OpenSans-bold",
-              fontSize: 14
-            }}
-            textColor="#444444"
-            data={pianoSurchargeDescriptionList}
-            inputContainerStyle={{ paddingLeft: 7 }}
-            labelHeight={15}
-            pickerStyle={{
-              borderBottomColor: "transparent",
-              paddingLeft: 8,
-              borderWidth: 0
-            }}
-            dropdownOffset={{ top: 0, left: 20 }}
-            containerStyle={{
-              width: "100%",
-              paddingLeft: 5,
-              height: 56.2,
-              backgroundColor: "white",
-              borderWidth: 1,
-              borderRadius: 4,
-              borderColor: "#cccccc"
-            }}
-            onChangeText={onChangeDescription}
-          />
+        <View style={{ flex: 1 }}>
+          <Text style={styles.label}>AMOUNT</Text>
+          <Item regular style={styles.input}>
+            <Input
+              placeholderTextColor="gray"
+              defaultValue={`$${state_surcharge}`}
+              editable={!isComplete && permissions.can_edit_my_moves}
+              onChange={event => onChangeSurcharge(event.nativeEvent.text)}
+              onBlur={() => onBlurSurcharge()}
+              keyboardType="decimal-pad"
+            />
+          </Item>
         </View>
       </View>
     </View>
   );
 };
 
-export default PianoSurcharge;
+export default pianoSurcharge;

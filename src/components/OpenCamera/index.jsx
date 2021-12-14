@@ -2,7 +2,6 @@ import React from "react";
 import styles from "./styles";
 import { Camera } from "expo-camera";
 import { View, Text, Modal } from "react-native";
-import * as Permissions from "expo-permissions";
 import { Ionicons } from "@expo/vector-icons";
 import Toolbar from "./toolbar";
 class OpenCamera extends React.Component {

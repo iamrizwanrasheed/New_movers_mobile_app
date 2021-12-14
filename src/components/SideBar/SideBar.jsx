@@ -42,10 +42,7 @@ export default function SideBar({ navigation }) {
     <Container>
       <Content>
         <ContentDarkLogo>
-          <Image
-            style={{ width: "90%", height: "50%" }}
-            source={DarkLogo}
-           />
+          <Image style={{ width: "90%", height: "50%" }} source={DarkLogo} />
         </ContentDarkLogo>
 
         <ContentList>

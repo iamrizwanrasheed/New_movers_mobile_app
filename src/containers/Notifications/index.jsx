@@ -45,39 +45,49 @@ function NotificationContainer({ navigation }) {
     });
   }
 
-  const onRefresh = useCallback(async () => {
-    setRefreshing(true);
+  // const onRefresh = useCallback(async () => {
+  //   setRefreshing(true);
 
-    try {
-      const email = await AsyncStorage.getItem("current_email");
-      const password = await AsyncStorage.getItem("current_password");
+  //   try {
+  //     const email = await AsyncStorage.getItem("current_email");
+  //     const password = await AsyncStorage.getItem("current_password");
 
-      let company = await AsyncStorage.getItem("company");
-      company = company.trim();
+  //     let company = await AsyncStorage.getItem("company");
+  //     company = company.trim();
 
-      const credentials = {
-        email,
-        password
-      };
+  //     const credentials = {
+  //       email,
+  //       password
+  //     };
 
-      dispatch(loginAction(credentials, company, navigation.navigate, true));
+  //     dispatch(loginAction(credentials, company, navigation.navigate, true));
 
-      await wait(2000);
-      setRefreshing(false);
-    } catch (err) {
-      // console.log(err);
-    }
-  }, [refreshing]);
+  //     await wait(2000);
+  //     setRefreshing(false);
+  //   } catch (err) {
+  //     // console.log(err);
+  //   }
+  // }, [refreshing]);
 
   function refreshControl() {
-    return <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />;
+    return (
+      <RefreshControl
+        refreshing={refreshing}
+        onRefresh={() => setRefreshing(true)}
+      />
+    );
   }
 
   return (
     <ScrollView refreshControl={refreshControl()}>
       <StatusBar barStyle="default" />
 
-      <Notifications navigation={navigation} user={user_state} />
+      <Notifications
+        refreshing={refreshing}
+        setRefreshing={setRefreshing}
+        navigation={navigation}
+        user={user_state}
+      />
     </ScrollView>
   );
 }

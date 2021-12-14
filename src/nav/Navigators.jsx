@@ -20,7 +20,7 @@ import ScheduleContainer from "../containers/Moves/ScheduleContainer";
 import SideBar from "../components/SideBar/SideBar";
 import StatementContainer from "../containers/Statement/StatementContainer";
 import NotificationContainer from "../containers/Notifications";
-
+import { navigationRef } from "./RootNavigation";
 
 /**
  * auth import
@@ -48,7 +48,6 @@ import StatementHeaderTitle from "./HeaderNavigations/Statement";
 import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
 import { NotificationsHeaderTitle } from "./HeaderNavigations/Notifications";
 
-
 // import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
 // import { ProfileHeaderTitle } from "./HeaderNavigations/Profile";
@@ -71,6 +70,7 @@ function MovesTop() {
 
   return (
     <Tab.Navigator
+      lazy={true}
       screenOptions={{}}
       tabBarOptions={{
         activeTintColor: "#666666",
@@ -162,23 +162,23 @@ function TabNavigatorBottom() {
           }
         }}
       />
-        <TabBottom.Screen
-            name="Moves"
-            component={MovesTop}
-            options={{
-                tabBarIcon: ({ color }) => {
-                    const iconName = `truck`;
-                    return (
-                        <FontAwesome
-                            name={iconName}
-                            size={22}
-                            color={color}
-                            style={{ top: 1 }}
-                        />
-                    );
-                }
-            }}
-        />
+      <TabBottom.Screen
+        name="Moves"
+        component={MovesTop}
+        options={{
+          tabBarIcon: ({ color }) => {
+            const iconName = `truck`;
+            return (
+              <FontAwesome
+                name={iconName}
+                size={22}
+                color={color}
+                style={{ top: 1 }}
+              />
+            );
+          }
+        }}
+      />
       <TabBottom.Screen
         name="Notifications"
         component={NotificationContainer}
@@ -267,9 +267,9 @@ function AppNavigator() {
           color: "#aaa"
         },
         headerLeft: () => {
-          if (route?.name === "MoveDetail") {
-            return <HeaderLeftMoveDetails navigation={navigation} />;
-          }
+          // if (route?.name === "MoveDetail") {
+          //   return <HeaderLeftMoveDetails navigation={navigation} />;
+          // }
 
           return;
         },
@@ -337,13 +337,16 @@ function AppNavigator() {
 function LoginStack() {
   return (
     <Stack.Navigator initialRouteName="LoginCompany">
-      <Stack.Screen name="Login" component={LoginContainer} />
       <Stack.Screen
         name="LoginCompany"
         component={LoginCompanyContainer}
         options={{ headerShown: false }}
       />
-      <Stack.Screen name="Forgot Password" component = {ForgotPasswordContainer}/>
+      <Stack.Screen name="Login" component={LoginContainer} />
+      <Stack.Screen
+        name="Forgot Password"
+        component={ForgotPasswordContainer}
+      />
     </Stack.Navigator>
   );
 }
@@ -374,7 +377,7 @@ function LoggedOutRouter() {
 
 function RootLoggedOutRouter() {
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef}>
       <LoggedOutRouter />
     </NavigationContainer>
   );
@@ -382,7 +385,7 @@ function RootLoggedOutRouter() {
 
 function DriverRoute() {
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef}>
       <LoggedInRouter />
     </NavigationContainer>
   );

@@ -13,12 +13,9 @@ import styles from "./stylesNative";
 
 const LogoImage = require("../../../images/logo.png");
 
-function ForgotPasswordScreen({
-  navigation: { navigate },
-  passwordRecovery
-}) {
+function ForgotPasswordScreen({ navigation: { navigate }, passwordRecovery }) {
   const [email, setEmail] = useState("");
-  const [subDomain, setSubDomain ] = useState("");
+  const [subDomain, setSubDomain] = useState("");
 
   function onChangeEmail(text) {
     setEmail(text);
@@ -40,20 +37,24 @@ function ForgotPasswordScreen({
     getCredentials();
   }, []);
 
-  function reset_password() {
-    AsyncStorage.setItem("current_email", email);
-    AsyncStorage.setItem("current_subDomain", subDomain);
+  async function reset_password() {
+    if (subDomain !== "" && subDomain !== null) {
+      AsyncStorage.setItem("current_email", email);
+      AsyncStorage.setItem(
+        "current_subDomain",
+        subDomain.replace(/\s/g, "").toLocaleLowerCase()
+      );
+      const subDom = subDomain.replace(/\s/g, "").toLocaleLowerCase();
+      try {
+        const credentials = {
+          email,
+          account: subDom
+        };
 
-    try {
-      const credentials = {
-        email,
-        subDomain
-      };
-
-      passwordRecovery(credentials, navigate);
-
-    } catch (err) {
-      console.log(err);
+        passwordRecovery(credentials, navigate);
+      } catch (err) {
+        console.log(err);
+      }
     }
   }
 
@@ -90,10 +91,7 @@ function ForgotPasswordScreen({
             />
           </Item>
 
-          <Button
-            onPress={reset_password}
-            style={styles.goButton}
-          >
+          <Button onPress={reset_password} style={styles.goButton}>
             <Text uppercase={false} style={styles.goButtonText}>
               Send Email
             </Text>

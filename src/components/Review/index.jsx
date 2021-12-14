@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Dropdown } from "react-native-material-dropdown";
 import { KeyboardAvoidingView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-// import { OutlinedTextField } from "@anasmasood94/react-native-material-textfield";
+// import { OutlinedTextField } from "rn-material-ui-textfield";
 import { Form, Label } from "native-base";
 
 import CustomInput from "../CustomInput";

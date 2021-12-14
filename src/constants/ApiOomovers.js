@@ -1,8 +1,8 @@
 // production
-export const DOMAIN = "bookamove.com";
+//export const DOMAIN = "bookamove.com";
 
 // dev
-// export const DOMAIN = "mymoveonline.com";
+export const DOMAIN = "mymoveonline.com";
 
 // export const API_URL = 'http://oomovers.local.loc:3000/api/v1/';
 export const API_OOMOVERS_KEY = "ib9_zpmr_u5lDX8OjFrRXQ";
@@ -20,3 +20,6 @@ export const API_GLOBAL_OOMOVERS_CUSTOM_URL = customUrlOomovers =>
   `${
     DOMAIN === "bookamove.com" ? "https" : "http"
   }://${customUrlOomovers}.${DOMAIN}/api/v1/`;
+
+export const CREATE_ACCOUNT_KEY =
+  "https://bookamove.com/join-us/moving-company";

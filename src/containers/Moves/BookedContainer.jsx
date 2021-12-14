@@ -10,7 +10,8 @@ const mapStateToProps = state => ({
   moves: state.bookedMoves,
   headerType: "",
   headerSearchStatus: false,
-  headerOpen: false
+  headerOpen: false,
+  screen:"booked"
 });
 
 const mapDispatchToProps = dispatch => ({

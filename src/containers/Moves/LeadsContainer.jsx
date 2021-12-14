@@ -10,7 +10,8 @@ const mapStateToProps = state => ({
   moves: state.leadsMoves,
   headerType: "",
   headerSearchStatus: false,
-  headerOpen: false
+  headerOpen: false,
+  screen:"leads"
 });
 const mapDispatchToProps = dispatch => ({
   fetchMyMoves: bindActionCreators(leadsMovesAction, dispatch),

@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { Dropdown } from "react-native-material-dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { OutlinedTextField } from "react-native-material-textfield";
+import { OutlinedTextField } from "rn-material-ui-textfield";
 
 import CustomInput from "../../CustomInput";
 

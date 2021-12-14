@@ -1,7 +1,7 @@
 /* eslint-disable camelcase */
 import { AsyncStorage } from "react-native";
 import FormData from "form-data";
-import axios from 'axios';
+import axios from "axios";
 
 import {
   API_OOMOVERS_KEY,
@@ -32,7 +32,7 @@ const getHeadersForm = (token, API_KEY) => ({
 });
 
 //API for forgot password
-export const send_password_email = async (data) => {
+export const send_password_email = async data => {
   function testResult(result) {
     if (result.error && result.status && result.status === "fail") {
       if (result.error === "Invalid email or password") {
@@ -52,11 +52,14 @@ export const send_password_email = async (data) => {
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     try {
-      const resetPasswordResponse = await fetch(`${customUrl}send_password_email`, {
-        method: "POST",
-        headers: getHeaders(undefined, API_OOMOVERS_KEY),
-        body: JSON.stringify(data)
-      });
+      const resetPasswordResponse = await fetch(
+        `${customUrl}send_forgot_password_email`,
+        {
+          method: "POST",
+          headers: getHeaders(undefined, API_OOMOVERS_KEY),
+          body: JSON.stringify(data)
+        }
+      );
 
       const resetPasswordResponseJson = await resetPasswordResponse.json();
 
@@ -68,22 +71,25 @@ export const send_password_email = async (data) => {
     const other_company_key = await AsyncStorage.getItem(
       "API_OTHER_COMPANY_KEY"
     );
-
     try {
-      const resetPasswordResponse = await fetch(`${customUrl}send_password_email`, {
-        method: "POST",
-        headers: getHeaders(undefined, other_company_key),
-        body: JSON.stringify(data)
-      });
+      const resetPasswordResponse = await fetch(
+        `${customUrl}send_forgot_password_email`,
+        {
+          method: "POST",
+          headers: getHeaders(undefined, other_company_key),
+          body: JSON.stringify(data)
+        }
+      );
 
       const resetPasswordResponseJson = await resetPasswordResponse.json();
-
-      return testResult(resetPasswordResponseJson);
+      if (resetPasswordResponseJson.status === "ok")
+        alert(resetPasswordResponseJson.message);
+      else return testResult(resetPasswordResponseJson);
     } catch (err) {
       return Promise.reject(new Error(`An unexpected error has occurred`));
     }
   }
-}
+};
 
 // API for signin
 export const login = async (data, company) => {
@@ -816,8 +822,8 @@ export const movedetails = async (token, company, id) => {
 };
 
 // API for driver to save CONFIRM STATUS in database
-export const setConfirmAPI = async (token, company, id, pending) => {
-  const customUrl = API_OOMOVERS_CUSTOM_URL(company); 
+export const setConfirmAPI = async (token, company, id) => {
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
     return fetch(`${customUrl}set_confirm_move/${id}/${pending}`, {
       method: "GET",
@@ -996,23 +1002,20 @@ export const WhatRooms = async (token, company_key, id) => {
     headers: getHeaders(token, API_OOMOVERS_KEY)
   }).then(response => response.json());
 };
-
-export const specialCargoDetails = async (token) => {
+export const specialCargoDetails = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   let apiKey = API_OOMOVERS_KEY;
 
   if (company !== "oomovers") {
-    apiKey = await AsyncStorage.getItem(
-      "API_OTHER_COMPANY_KEY"
-    );
+    apiKey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
   }
 
   return fetch(`${customUrl}special_cargos`, {
     method: "GET",
     headers: getHeaders(token, apiKey)
-  }).then(response => response.json());  
-}
+  }).then(response => response.json());
+};
 
 export const RoomDetails = async token => {
   const company = await AsyncStorage.getItem("company");
@@ -1024,7 +1027,7 @@ export const RoomDetails = async token => {
   }).then(response => response.json());
 };
 
-export const getChatroomMessages = async (token, chatroomId)  => {
+export const getChatroomMessages = async (token, chatroomId) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const companyKey = await getApiKey(company);
@@ -1035,56 +1038,52 @@ export const getChatroomMessages = async (token, chatroomId)  => {
   }).then(response => response.json());
 };
 
-export const createChatroomMessages = async (token, data)  => {
+export const createChatroomMessages = async (token, data) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const companyKey = await getApiKey(company);
 
   return axios({
-    method: 'post',
+    method: "post",
     url: `${customUrl}messages`,
     data: {
       chatroom_id: data.chatroom_id,
-      chatroom_name: 'crew',
+      chatroom_name: "crew",
       body: data.body
     },
     headers: getHeaders(token, companyKey)
   });
 };
 
-export const pianoSurchargeAmount = async (token) => {
+export const pianoSurchargeAmount = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   let apiKey = API_OOMOVERS_KEY;
 
   if (company !== "oomovers") {
-    apiKey = await AsyncStorage.getItem(
-      "API_OTHER_COMPANY_KEY"
-    );
+    apiKey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
   }
 
   return fetch(`${customUrl}piano_surcharge/piano_surcharge_amount`, {
     method: "GET",
     headers: getHeaders(token, apiKey)
   }).then(response => response.json());
-}
+};
 
-export const pianoSurchargeDescription = async (token) => {
+export const pianoSurchargeDescription = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   let apiKey = API_OOMOVERS_KEY;
 
   if (company !== "oomovers") {
-    apiKey = await AsyncStorage.getItem(
-      "API_OTHER_COMPANY_KEY"
-    );
+    apiKey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
   }
 
   return fetch(`${customUrl}piano_surcharge/piano_surcharge_description`, {
     method: "GET",
     headers: getHeaders(token, apiKey)
   }).then(response => response.json());
-}
+};
 
 const getApiKey = async company => {
   var company_key = API_OOMOVERS_KEY;
@@ -1092,9 +1091,9 @@ const getApiKey = async company => {
     company_key = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
   }
   return company_key;
-}
+};
 
-export const getNotifications = async (token)  => {
+export const getNotifications = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const companyKey = await getApiKey(company);
@@ -1105,7 +1104,7 @@ export const getNotifications = async (token)  => {
   }).then(response => response.json());
 };
 
-export const deleteNotification = async (token, id)  => {
+export const deleteNotification = async (token, id) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   const companyKey = await getApiKey(company);
@@ -1113,5 +1112,17 @@ export const deleteNotification = async (token, id)  => {
   return fetch(`${customUrl}notifications/${id}`, {
     method: "DELETE",
     headers: getHeaders(token, companyKey)
+  }).then(response => response.json());
+};
+
+// get book details when booked notification recevied & user tap on them
+export const getMoveDetail = async moveId => {
+  const token = await AsyncStorage.getItem("access_token");
+  const other_company_key = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  return fetch(`${customUrl}/get_move?id=${moveId}`, {
+    method: "GET",
+    headers: getHeaders(token, other_company_key)
   }).then(response => response.json());
 };

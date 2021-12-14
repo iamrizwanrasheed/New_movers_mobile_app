@@ -4,7 +4,7 @@ import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
 
 import { Dropdown } from "react-native-material-dropdown";
 import { Form, Label } from "native-base";
-import { OutlinedTextField } from "react-native-material-textfield";
+import { OutlinedTextField } from "rn-material-ui-textfield";
 import CustomInput from "../CustomInput";
 
 import { subsource } from "../../api";

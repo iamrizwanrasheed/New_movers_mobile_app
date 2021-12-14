@@ -39,7 +39,7 @@ export default function WhatSection({
   actionsProps,
   timeout,
   set_timeout,
-  specialCargosList,
+  specialCargosList
 }) {
   // console.log(what,'what');
   const [stateWhat, setStateWhat] = useState({});
@@ -97,30 +97,24 @@ export default function WhatSection({
 
     // setrooms();
   }, [what, who, whatRoomslist]);
-
   useEffect(() => {
     const { special_cargo } = what;
     const selectedSpecialCargo = [];
     let special_cargo_list = special_cargo;
 
     try {
-      if ( typeof special_cargo === 'string' && special_cargo.includes("[")) {
-        special_cargo_list = JSON.parse(JSON.parse(special_cargo));
+      if (typeof special_cargo === "string" && special_cargo.includes("[")) {
+        special_cargo_list = JSON.parse(special_cargo);
       }
-    }
-    catch (err) {
-    }
-
-    if ( typeof special_cargo_list === 'object') {
+    } catch (err) {}
+    if (typeof special_cargo_list === "object") {
       special_cargo_list.forEach(cargo => {
         const item = specialCargosList.find(item => item.label === cargo);
         if (item) selectedSpecialCargo.push(item);
       });
     }
-
     setSpecialCargo(selectedSpecialCargo);
-  }, [what, specialCargosList])
-
+  }, [what, specialCargosList]);
   const all_cargo_descriptors = [];
 
   stateData.cargo_descriptors.forEach(element => {
@@ -197,24 +191,24 @@ export default function WhatSection({
   }
 
   function onChangeMoveWeight(val) {
+    const newWhat = { ...stateWhat, cargo_weight: val };
     setMoveWeight(val);
-    // setStateWhat({ ...stateWhat, cargo_weight: val });
-    onChangeTextHandler(
-      timeout,
-      set_timeout,
-      val,
-      "cargo_weight",
-      stateData,
-      actionsProps.updateMoveCargoWeight
-    );
+    setStateWhat(newWhat);
+    // onChangeTextHandler(
+    //   timeout,
+    //   set_timeout,
+    //   val,
+    //   "cargo_weight",
+    //   stateData,
+    //   actionsProps.updateMoveCargoWeight
+    // );
     // what.cargo_weight = val;
-    // editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function onChangeSpecialCargo(values) {
-    const specialCargoValues = values.map((value) => value.label);
+    const specialCargoValues = values.map(value => value.label);
     const newWhat = { ...stateWhat, special_cargo: specialCargoValues };
-
     setSpecialCargo(values);
     setStateWhat(newWhat);
     editWhat(newWhat);
@@ -228,12 +222,12 @@ export default function WhatSection({
     // what.cargo_cubic = val;
     editWhat(newWhat);
   }
-
   function onChangeWhatAlert(val) {
+    const newWhat = { ...stateWhat, cargo_alert_id: val };
     setMoveTypeAlert(val);
-    setStateWhat({ ...stateWhat, cargo_alert_id: val });
+    setStateWhat(newWhat);
     // what.cargo_alert_id = val;
-    editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function onChangeInfoAlert(val) {
@@ -250,7 +244,7 @@ export default function WhatSection({
     setWhatNotes(val);
     setStateWhat(newWhat);
     // what.cargo_note = val;
-    editWhat(stateWhat);
+    editWhat(newWhat);
   }
 
   function openCam() {
@@ -405,7 +399,8 @@ export default function WhatSection({
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
-                  borderWidth: 0
+                  borderWidth: 0,
+                  width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
@@ -443,7 +438,8 @@ export default function WhatSection({
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
-                  borderWidth: 0
+                  borderWidth: 0,
+                  width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
@@ -642,7 +638,6 @@ export default function WhatSection({
                   />
               </View>
            </View> */}
-
           <View
             style={{
               flexDirection: "row",
@@ -657,6 +652,8 @@ export default function WhatSection({
               </Label>
               <Dropdown
                 value={specialCargo}
+                data={specialCargosList}
+                onChangeText={onChangeSpecialCargo}
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
@@ -668,12 +665,12 @@ export default function WhatSection({
                   fontSize: 14
                 }}
                 textColor="#444444"
-                data={specialCargosList}
                 labelHeight={15}
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
-                  borderWidth: 0
+                  borderWidth: 0,
+                  width: "80%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
@@ -685,11 +682,9 @@ export default function WhatSection({
                   borderRadius: 4,
                   borderColor: "#cccccc"
                 }}
-                onChangeText={onChangeSpecialCargo}
               />
             </View>
           </View>
-
           <View style={{ flexDirection: "row" }}>
             <View
               style={{
@@ -725,7 +720,7 @@ export default function WhatSection({
               /> */}
               <CustomInput
                 activeLineWidth={0}
-                baseColor={moveVolume ? "#666666" : "#cccccc"}
+                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
                 borderColor="#cccccc"
                 borderRadius={4}
                 containerStyle={{
@@ -795,7 +790,8 @@ export default function WhatSection({
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
-                  borderWidth: 0
+                  borderWidth: 0,
+                  width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
