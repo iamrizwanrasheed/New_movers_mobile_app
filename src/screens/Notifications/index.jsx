@@ -46,9 +46,7 @@ function Notifications(props) {
     <View style={styles.item}>
       <View style={styles.header}>
         <View style={styles.iconHeader}>
-        {item.is_oo_move === true ? (
-            <FontAwesome name="heart" size={16} color="#bf0a30"/>
-          ):
+          {!item.is_oo_move &&
           <FontAwesome
             name="truck"
             size={16}
@@ -56,6 +54,9 @@ function Notifications(props) {
             style={{ paddingRight:3,paddingTop:2 }}
           />}
           <Text style={styles.title}>{item.move_name}</Text>
+          {item.is_oo_move && (
+            <FontAwesome name="heart" size={16} color="#bf0a30"/>
+          )}
         </View>
         <Text style={styles.title}>
           {getHourAMPM(item.time) + item.time?.slice(2)}
