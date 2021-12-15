@@ -55,7 +55,7 @@ function RenderBadge(item, importance) {
         { borderColor: "#cecece", borderWidth: 2 }
       ]}
     >
-      <Text style={[styles.badgeText, { color: "black" }]}>{item}</Text>
+      <Text style={styles.badgeText}>{item}</Text>
     </Badge>
   );
 }

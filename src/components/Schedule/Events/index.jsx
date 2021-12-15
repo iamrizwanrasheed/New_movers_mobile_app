@@ -366,7 +366,7 @@ const Events = ({
                                           <FontAwesome
                                             name="heart"
                                             size={13}
-                                            color="#e74c3c"
+                                            color="#bf0a30"
                                           />
                                         </View>
                                       )}

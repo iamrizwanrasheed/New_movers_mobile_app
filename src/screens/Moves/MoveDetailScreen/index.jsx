@@ -744,7 +744,7 @@ function MoveDetailScreen(props) {
                     </View>
                     {route.params.isOoMove && (
                       <View style={{ justifyContent: "center" }}>
-                        <FontAwesome name="heart" size={22} color="#e74c3c" />
+                        <FontAwesome name="heart" size={14} color="#bf0a30" />
                       </View>
                     )}
                   </View>
