@@ -154,13 +154,12 @@ function MoveDetailScreen(props) {
       "OpenSans-bold": openSansSemiBold
     });
   }
-
   async function whatRoomsDetails() {
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
 
     const moveId = route?.params?.id;
-    const selectedRooms = [];
+    // const selectedRooms = [];
 
     const { data: whatRoomData } = await WhatRooms(
       token,
@@ -168,22 +167,39 @@ function MoveDetailScreen(props) {
       moveId
     );
     const { data: roomDetails } = await RoomDetails(token);
+    ////selected room
+    let array = []
     if (whatRoomData && roomDetails) {
+      for(let char in whatRoomData ) {
+       const data = whatRoomData[char].map((item,index)=>{
+          return{
+            ...item,
+            room_icon_name : `${item?.room_icon_name} ${index+1}`,
+            image:roomDetails.find(elem=>elem.id === item?.room_id).image
+          }
+        })
+      array.push(...data)
+    }
+    setWhatRooms(array);
+    // setWhatRoomsList(roomDetails);
       roomDetails.forEach(element => {
         if (whatRoomData[element.id]) {
-          element.alreadySelected = true;
-          element.count = whatRoomData[element.id][0].quantity;
-          element.selectedId = whatRoomData[element.id][0].id;
-          whatRoomData[element.id][0].image = element.image;
-          console.log("whatRoomData",whatRoomData[element.id][0].quantity);
-          for (let i = 0; i < whatRoomData[element.id][0].quantity; i++) {
-            console.log("whatRoomDatadfr",whatRoomData[element.id][0].quantity , i);
-              selectedRooms.push(whatRoomData[element.id][0]);
-              // selectedRooms.push(whatRoomData[element.id][0]);
-            }
-          console.log("msmdbnvcbnsdvmcsdfv",selectedRooms);
-          //  whatRooms.push(whatRoomData[element.id]);
-          setWhatRooms(selectedRooms);
+          // console.log("sdbcamhjbmvdsfvdfcvxcbxfgbf",whatRoomData[element.id]);
+          // element.alreadySelected = true;
+          // element.count = whatRoomData[element.id][0].quantity;
+         
+          // console.log("whatRoomData",whatRoomData[element.id][0].quantity);
+          // for (let i = 0; i < whatRoomData[element.id][0].quantity; i++) {
+          //   element.selectedId = whatRoomData[element.id][i].id;
+          //   whatRoomData[element.id][i].image = element.image;
+          //   whatRoomData[element.id][i]['room_icon_name'] = `${whatRoomData[element.id][i]['room_icon_name']} ${i+1}`
+          //   console.log("mv bdmnvmdfhjvbfxgb",whatRoomData[element.id][i]);
+          //     selectedRooms.push(whatRoomData[element.id][0]);
+          //     // selectedRooms.push(whatRoomData[element.id][0]);
+          //   }
+          // console.log("msmdbnvcbnsdvmcsdfvdddd",selectedRooms);
+          // //  whatRooms.push(whatRoomData[element.id]);
+          // // setWhatRooms(selectedRooms);
           setWhatRoomsList(roomDetails);
         } else {
           element.alreadySelected = false;
