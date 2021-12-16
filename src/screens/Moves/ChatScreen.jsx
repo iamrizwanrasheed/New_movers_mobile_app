@@ -8,12 +8,14 @@ import { GiftedChat, Send, InputToolbar , Bubble} from "react-native-gifted-chat
 import { createConsumer } from '@rails/actioncable';
 import { DOMAIN } from '../../constants/ApiOomovers';
 import { Entypo } from '@expo/vector-icons'; 
+import * as ImagePicker from 'expo-image-picker';
 
 global.addEventListener = () => {};
 const consumer = createConsumer(`ws://${DOMAIN}/cable?api_only=true`);
 
 function ChatScreen(props) {
   const [userId, setUserId] = useState(null);
+  const [image, setImage] = useState(null);
 
   useLayoutEffect(() => {
     props.getMessages(props.chatroomId)
@@ -24,6 +26,28 @@ function ChatScreen(props) {
     props.getMessages(props.chatroomId)
     handleCurrentUser()
   }, []);
+
+  useEffect(() => {
+    (async () => {
+      if (Platform.OS !== 'web') {
+        const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (status !== 'granted') {
+          alert('Sorry, we need camera roll permissions to make this work!');
+        }
+      }
+    })();
+  }, []);
+
+  const pickImage = async () => {
+    let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.All,
+      aspect: [4, 3],
+      quality: 1,
+    });
+    if (!result.cancelled) {
+      setImage(result.uri);
+    }
+  };
 
   const handleCurrentUser = async () => {
     if (props.user.user == null) {
@@ -101,6 +125,15 @@ function ChatScreen(props) {
     );
   }
 
+  function renderActions(props) {
+    return (
+      <View style={{marginBottom:10,marginLeft:10}}>
+        <Entypo name={'attachment'} size={28} color={"#aaa"} 
+        onPress={()=>pickImage()}/>
+      </View>
+    )
+  }
+
   const renderBubble = (props) => {
     return (
       <Bubble
@@ -140,6 +173,7 @@ function ChatScreen(props) {
         alwaysShowSend={true}
         renderSend={renderSend}
         renderBubble={renderBubble}
+        renderActions={renderActions}
         messages={props.messages}
         onSend={messagesLocal => onSend(messagesLocal)}
         user={{
