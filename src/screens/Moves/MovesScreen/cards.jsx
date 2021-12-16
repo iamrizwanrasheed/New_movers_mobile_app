@@ -191,8 +191,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
           >
             <View>
               <View style={styles.cardNameContainer}>
-                <View>
-                  <Text style={styles.cardTextName}>
+                <View style={{flexDirection:"column",width:"45%"}}>
+                  <Text numberOfLines={1} style={styles.cardTextName}>
                     {move.confirmed === 0 && route?.name !== "BOOKED" ? (
                       <FontAwesome
                         name="exclamation-triangle"
@@ -211,15 +211,18 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </Text>
                 </View>
 
+                <View style={{justifyContent:"center",width:"50%",paddingLeft:10}}>
                 <Text
-                  style={styles.crewNames}
                   numberOfLines={1}
                   ellipsizeMode="tail"
                 >
                   {showCrewNames()}
                 </Text>
+                </View>
                 {move.is_oo_move && (
-                  <FontAwesome name="heart" size={22} color="#e74c3c" />
+                  <View style={{justifyContent:"center"}}>
+                  <FontAwesome name="heart" size={14} color="#bf0a30"/>
+                  </View>
                 )}
               </View>
 
