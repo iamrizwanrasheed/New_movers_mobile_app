@@ -905,7 +905,7 @@ export const updateMoveDetails = async (
     formData.append(obj.fieldId, obj.value);
   });
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-  console.log(fieldsToUpdate);
+  // console.log(fieldsToUpdate);
   if (company === "oomovers") {
     return fetch(`${customUrl}update_move_details/${moveId}?${params_func}`, {
       method: "PUT",

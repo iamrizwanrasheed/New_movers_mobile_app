@@ -482,6 +482,7 @@ async function submitWhere(
 
 async function updateRooms(setLoadingfun, stateData, items, whatRoomsDetails) {
   setLoadingfun(true);
+  // console.log(items) 
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
   const moveId = stateData.move.id;

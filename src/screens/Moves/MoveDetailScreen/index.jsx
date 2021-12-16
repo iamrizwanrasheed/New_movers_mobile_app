@@ -166,6 +166,7 @@ function MoveDetailScreen(props) {
       companyNameLocal,
       moveId
     );
+    console.log("whatroom data",whatRoomData)
     const { data: roomDetails } = await RoomDetails(token);
     ////selected room
     let array = []
@@ -185,12 +186,12 @@ function MoveDetailScreen(props) {
       roomDetails.forEach(element => {
         if (whatRoomData[element.id]) {
           // console.log("sdbcamhjbmvdsfvdfcvxcbxfgbf",whatRoomData[element.id]);
-          // element.alreadySelected = true;
-          // element.count = whatRoomData[element.id][0].quantity;
+          element.alreadySelected = true;
+          element.count = whatRoomData[element.id][0].quantity;
+          element.selectedId = whatRoomData[element.id][0].id;
          
-          // console.log("whatRoomData",whatRoomData[element.id][0].quantity);
+          // console.log("whatRoomData",roomDetails);
           // for (let i = 0; i < whatRoomData[element.id][0].quantity; i++) {
-          //   element.selectedId = whatRoomData[element.id][i].id;
           //   whatRoomData[element.id][i].image = element.image;
           //   whatRoomData[element.id][i]['room_icon_name'] = `${whatRoomData[element.id][i]['room_icon_name']} ${i+1}`
           //   console.log("mv bdmnvmdfhjvbfxgb",whatRoomData[element.id][i]);
