@@ -71,6 +71,7 @@ function MovesTop() {
   return (
     <Tab.Navigator
       lazy={true}
+      initialRouteName="BOOKED"
       screenOptions={{}}
       tabBarOptions={{
         activeTintColor: "#666666",
