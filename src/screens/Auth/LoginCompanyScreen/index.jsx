@@ -80,14 +80,14 @@ function LoginCompanyScreen({ navigation, validationCompany }) {
               <Text style={styles.textError}>{errorCompany.message}</Text>
             )}
           </Item>
-          <Item style={styles.customLinks}>
-            <Text
-              style={styles.customRightLink}
-              onPress={createAccountLink}
-            >
-              Create Account
-            </Text>
-          </Item>
+          // <Item style={styles.customLinks}>
+          //   <Text
+          //     style={styles.customRightLink}
+          //     onPress={createAccountLink}
+          //   >
+          //     Create Account
+          //   </Text>
+          // </Item>
 
           <Button onPress={gotToNextStep} style={styles.goButton}>
             <Text uppercase={false} style={styles.goButtonText}>
