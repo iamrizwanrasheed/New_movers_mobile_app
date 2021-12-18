@@ -31,6 +31,13 @@ export function getHourAMPM(hours) {
   hours = hours.toString().length == 1 ? "0" + hours : hours;
   return hours;
 }
+export function getDateTimeAMPM(date) {
+  var newDate = new Date(date);
+  var time = formatAMPM(newDate);
+  var dateAndYear = newDate.toDateString();
+  const strDate = `${time} ${dateAndYear}`;
+  return strDate;
+}
 
 /**
  * receives a date and passes the start and stop time, and the occupation date
