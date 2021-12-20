@@ -29,7 +29,7 @@ export default function RoomList({ ItemList, roomUpdateList,index }) {
       setRoomDetailes(ItemList);
     }
   }, [ItemList]);
-  useEffect(() => setImages(ItemList.all_images), [ItemList]);
+  useEffect(() => {setImages(ItemList.all_images)}, [ItemList]);
 
   const HideModal = (value = false) => {
     setRoomDetailModal(false);

@@ -5,8 +5,8 @@ import { AssetsSelector } from "expo-images-picker";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 // create a component
-const MultiImagePicker = ({ setImages, images, onClose, closeActionSheet }) => {
-  const onSuccess = (data: any) => {
+const MultiImagePicker = ({ setImages, onClose, closeActionSheet }) => {
+  const onSuccess = (data) => {
     let array = [];
     data?.map(item => {
       let obj = {
@@ -14,7 +14,7 @@ const MultiImagePicker = ({ setImages, images, onClose, closeActionSheet }) => {
       };
       array.push(obj);
     });
-    setImages([...images, ...array]);
+    setImages(array);
     onClose?.close();
     closeActionSheet();
   };
@@ -70,7 +70,7 @@ const MultiImagePicker = ({ setImages, images, onClose, closeActionSheet }) => {
         onClose?.close();
         closeActionSheet();
       },
-      onSuccess: (e: any) => onSuccess(e)
+      onSuccess: (e) => onSuccess(e)
     }),
     []
   );

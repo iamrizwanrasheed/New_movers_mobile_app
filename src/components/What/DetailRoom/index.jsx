@@ -52,10 +52,11 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   };
 
   useEffect(() => {
-    setRoomData(RoomDetailes), setText(RoomDetailes.note);
+    setRoomData(RoomDetailes), setText(RoomDetailes.note)
   }, [RoomDetailes]);
   useEffect(() => {
-    if (textupdate == false) setImages(RoomDetailes?.all_images);
+    if (textupdate == false) 
+    setImages(RoomDetailes?.all_images);
   }, [RoomDetailes]);
   useEffect(() => {
     updateData(roomData);
@@ -70,11 +71,13 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
     if (!granted) alert("You need to enable permission to access the Camera.");
   };
   const handleRemove = uri => {
+    setloading(true);
     deleteRoomImages(uri.id)
       .then(setImages(images.filter(imageUri => imageUri.id !== uri.id)))
       .catch(e => {
         console.log(e);
       });
+      setloading(false);
   };
 
   const requestPermissionLibrary = async () => {
@@ -85,7 +88,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   const handlePress = async () => {
     const result = await ImagePicker.launchCameraAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      //  allowsEditing: true,
       quality: 1
     });
     if (!result.cancelled) {
@@ -140,13 +142,12 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
     setRoomData({ ...roomData, note: text });
   };
   const Done = () => {
-    console.log(text);
     // setRoomData({ ...roomData, note: text });
     hide(true);
   };
   const FormImage = params => {
     newUploadingimages.forEach((item, index) => {
-      params.append("move_record_room[avatar]", {
+      params.append("move_record_room[avatar][]", {
         name: `move_record_room${index}.png`,
         type: "image/png",
         uri:
@@ -155,18 +156,22 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
             : item?.image_url
       });
     });
-    setNewUploadingimages([]);
+    // setNewUploadingimages([]);
   };
   const UploadImage = async () => {
+    setloading(true);
     const formdata = new FormData();
     FormImage(formdata);
     formdata.append("move_room_id", roomData?.id);
     await RoomImages(formdata).then(res => {
       if (res?.status === "ok") {
       } else {
+        setloading(false);
         Alert.alert("Image is Not Uploaded", "Plaese try again");
       }
     });
+    setloading(false);
+    setNewUploadingimages([]);
   };
   useEffect(() => {
     if (newUploadingimages.length > 0) UploadImage();
@@ -184,7 +189,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
                 alignSelf: "center"
               }}
             >
-              <ActivityIndicator size={"large"} color={"blue"} />
+              <ActivityIndicator size={"large"} color={"#000000"} />
             </View>
           )}
           {/* <TouchableOpacity
@@ -322,10 +327,9 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
         <MultiImagePicker
           onClose={refRBSheet?.current}
           closeActionSheet={closeActionSheet}
-          images={images}
-          setImages={images => {
-            setNewUploadingimages(images);
-            setImages(images);
+          setImages={multipleimages => {
+            setNewUploadingimages(multipleimages);
+            setImages([...images,...multipleimages]);
           }}
         />
       </RBSheet>

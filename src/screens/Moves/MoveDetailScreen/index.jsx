@@ -66,7 +66,6 @@ import {
   submitHow,
   submitWhere,
   submitLoadingDetails,
-  updateRooms,
   updateRoomData
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
@@ -166,7 +165,6 @@ function MoveDetailScreen(props) {
       companyNameLocal,
       moveId
     );
-    console.log("whatroom data",whatRoomData)
     const { data: roomDetails } = await RoomDetails(token);
     ////selected room
     let array = []
@@ -187,7 +185,12 @@ function MoveDetailScreen(props) {
         if (whatRoomData[element.id]) {
           // console.log("sdbcamhjbmvdsfvdfcvxcbxfgbf",whatRoomData[element.id]);
           element.alreadySelected = true;
-          element.count = whatRoomData[element.id][0].quantity;
+          if (whatRoomData[element.id][0].quantity>0){
+          element.count = whatRoomData[element.id].length;
+        }
+          else{ 
+            element.count = 0;
+          }
           element.selectedId = whatRoomData[element.id][0].id;
          
           // console.log("whatRoomData",roomDetails);
@@ -859,7 +862,6 @@ function MoveDetailScreen(props) {
                     who={stateData.who}
                     whatRoomslist={whatRooms}
                     allRoomsList={whatRoomsList}
-                    updateRoom={updateRooms}
                     updateRoomData={updateRoomData}
                     loadingDetailsFunction={submitLoadingDetails}
                     stateData={stateData}

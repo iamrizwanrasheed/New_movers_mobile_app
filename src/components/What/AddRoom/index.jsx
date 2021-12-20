@@ -36,6 +36,7 @@ import {
 } from "../../../constants/ApiOomovers";
 import styles from "./styles";
 import { ScrollView } from "react-native-gesture-handler";
+import { updateRooms } from "../../../screens/Moves/MoveDetailScreen/submitFunctions";
 
 class AddRoomDetails extends React.Component {
   constructor(props) {
@@ -43,7 +44,9 @@ class AddRoomDetails extends React.Component {
 
     this.state = {
       selectedData: [],
-      dataList: []
+      dataList: [],
+      stateData:[],
+      whatRoomsDetails:[],
     };
     // console.log(this.props.RoomList,'testroom');
   }
@@ -51,12 +54,16 @@ class AddRoomDetails extends React.Component {
     // console.log(this.props.RoomList,'testroom');
     // console.log('props', this.props)
     this.setState({ dataList: this.props.RoomList });
+    this.setState({ stateData: this.props.stateData });
+    this.setState({ whatRoomsDetails: this.props.whatRoomsDetails });
+
   }
   AddSelectRooms = (item, key) => {
-    // console.log(item,'key',key);
+    // console.log('key',key);
 
     this.state.dataList[key].count = this.state.dataList[key].count + 1;
     // console.log(this.state.dataList)
+    updateRooms({item,stateData:this.props.stateData,whatRoomsDetails: this.props.whatRoomsDetails})
     this.setState({ dataList: this.state.dataList });
   };
   MinusSelectRooms = (item, key) => {
@@ -99,7 +106,7 @@ class AddRoomDetails extends React.Component {
                   borderRadius: 40
                 }}
                 onPress={() => {
-                  this.props.Done(this.state.dataList);
+                  this.props.Done();
                 }}
               >
                 <Text
@@ -175,7 +182,7 @@ class AddRoomDetails extends React.Component {
                           alignItems: "center"
                         }}
                       >
-                        {item.count > 0 ? (
+                        {/* {item.count > 0 ? (
                           <TouchableOpacity
                             style={{
                               backgroundColor: "#aaaaaa",
@@ -185,7 +192,8 @@ class AddRoomDetails extends React.Component {
                               justifyContent: "space-around"
                             }}
                             onPress={() => {
-                              this.MinusSelectRooms(item, key);
+                              // this.MinusSelectRooms(item, key);
+                              console.log("items")
                             }}
                           >
                             <Icon
@@ -198,7 +206,7 @@ class AddRoomDetails extends React.Component {
                               name="minus"
                             />
                           </TouchableOpacity>
-                        ) : null}
+                        ) : null} */}
                       </View>
 
                       <View

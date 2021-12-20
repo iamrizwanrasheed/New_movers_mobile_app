@@ -33,7 +33,6 @@ export default function WhatSection({
   who,
   whatRoomslist,
   allRoomsList,
-  updateRoom,
   updateRoomData,
   // loadingDetailsFunction,
   stateData,
@@ -274,9 +273,9 @@ export default function WhatSection({
     setShowAddRooms(false);
   }
 
-  function done(itemsLocale) {
+  function done() {
     setShowAddRooms(false);
-    updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
+    // updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDetails); 
   }
 
   function roomUpdateList(itemsLocale) {
@@ -935,7 +934,7 @@ export default function WhatSection({
       </Modal> */}
       {/* {roomList.length > 0 && showAddRooms ? ( */}
       <Modal isVisible={showAddRooms} style={styles.modal}>
-        <AddRoomDetails back={back} Done={done} RoomList={roomList} />
+        <AddRoomDetails back={back} Done={done} RoomList={roomList} stateData={stateData} whatRoomsDetails={whatRoomsDetails}/>
       </Modal>
       {/* ) : null} */}
     </ContainerWhatSection>
