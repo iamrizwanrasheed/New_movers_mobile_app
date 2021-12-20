@@ -275,7 +275,7 @@ export default function WhatSection({
 
   function done() {
     setShowAddRooms(false);
-    // updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDetails); 
+    // updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
   }
 
   function roomUpdateList(itemsLocale) {
@@ -882,17 +882,14 @@ export default function WhatSection({
 
       {selectedRoomList.length > 0 ? (
         <View>
-          {selectedRoomList.map(
-            (item, key) =>
-              item.quantity > 0 && (
-                <RoomList
-                  key={key}
-                  roomUpdateList={roomUpdateList}
-                  ItemList={item}
-                  index={key}
-                />
-              )
-          )}
+          {selectedRoomList.map((item, key) => (
+            <RoomList
+              key={key}
+              roomUpdateList={roomUpdateList}
+              ItemList={item}
+              index={key}
+            />
+          ))}
         </View>
       ) : null}
 
@@ -934,7 +931,13 @@ export default function WhatSection({
       </Modal> */}
       {/* {roomList.length > 0 && showAddRooms ? ( */}
       <Modal isVisible={showAddRooms} style={styles.modal}>
-        <AddRoomDetails back={back} Done={done} RoomList={roomList} stateData={stateData} whatRoomsDetails={whatRoomsDetails}/>
+        <AddRoomDetails
+          back={back}
+          Done={done}
+          RoomList={roomList}
+          stateData={stateData}
+          whatRoomsDetails={whatRoomsDetails}
+        />
       </Modal>
       {/* ) : null} */}
     </ContainerWhatSection>

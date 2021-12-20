@@ -70,7 +70,6 @@ import {
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
 import reactotron from "reactotron-react-native";
-
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 const openSansRegular = require("../../../assets/fonts/OpenSans-Regular.ttf");
@@ -159,7 +158,6 @@ function MoveDetailScreen(props) {
 
     const moveId = route?.params?.id;
     // const selectedRooms = [];
-
     const { data: whatRoomData } = await WhatRooms(
       token,
       companyNameLocal,
@@ -167,32 +165,31 @@ function MoveDetailScreen(props) {
     );
     const { data: roomDetails } = await RoomDetails(token);
     ////selected room
-    let array = []
+    let array = [];
     if (whatRoomData && roomDetails) {
-      for(let char in whatRoomData ) {
-       const data = whatRoomData[char].map((item,index)=>{
-          return{
+      for (let char in whatRoomData) {
+        const data = whatRoomData[char].map((item, index) => {
+          return {
             ...item,
-            room_icon_name : `${item?.room_icon_name} ${index+1}`,
-            image:roomDetails.find(elem=>elem.id === item?.room_id).image
-          }
-        })
-      array.push(...data)
-    }
-    setWhatRooms(array);
-    // setWhatRoomsList(roomDetails);
+            room_icon_name: `${item?.room_icon_name} ${index + 1}`,
+            image: roomDetails.find(elem => elem.id === item?.room_id).image
+          };
+        });
+        array.push(...data);
+      }
+      setWhatRooms(array);
+      // setWhatRoomsList(roomDetails);
       roomDetails.forEach(element => {
         if (whatRoomData[element.id]) {
           // console.log("sdbcamhjbmvdsfvdfcvxcbxfgbf",whatRoomData[element.id]);
           element.alreadySelected = true;
-          if (whatRoomData[element.id][0].quantity>0){
+          //if (whatRoomData[element.id]) {
           element.count = whatRoomData[element.id].length;
-        }
-          else{ 
-            element.count = 0;
-          }
-          element.selectedId = whatRoomData[element.id][0].id;
-         
+          // } else {
+          //   element.count = 0;
+          // }
+          // element.selectedId = whatRoomData[element.id][0].id;
+
           // console.log("whatRoomData",roomDetails);
           // for (let i = 0; i < whatRoomData[element.id][0].quantity; i++) {
           //   whatRoomData[element.id][i].image = element.image;
