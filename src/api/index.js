@@ -1038,6 +1038,26 @@ export const getChatroomMessages = async (token, chatroomId) => {
   }).then(response => response.json());
 };
 
+////// Upload Images Of chat
+export const ChatImages = async formdata => {
+  const token = await AsyncStorage.getItem("access_token");
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  let apikey = API_OOMOVERS_KEY;
+  if (company !== "oomovers")
+    apikey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
+
+  var requestOptions = {
+    method: "POST",
+    body: formdata,
+    redirect: "follow"
+  };
+  requestOptions["headers"] = getHeadersForm(token, apikey);
+  return await fetch(`${customUrl}messages`, requestOptions).then(response =>
+    response.json()
+  );
+};
+
 export const createChatroomMessages = async (token, data) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
