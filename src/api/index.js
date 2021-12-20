@@ -651,6 +651,44 @@ export const bookedMovesForScroll = async (token, company, pageNumber) => {
   return Promise.reject(new Error("Invalid company"));
 };
 
+////// Upload Images Of Room
+export const RoomImages = async formdata => {
+  const token = await AsyncStorage.getItem("access_token");
+  const company = await AsyncStorage.getItem("company");
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  var requestOptions = {
+    method: "POST",
+    body: formdata,
+    redirect: "follow"
+  };
+  if (company === "oomovers") {
+    requestOptions["headers"] = getHeaders(token, API_OOMOVERS_KEY);
+    return await fetch(
+      `${customUrl}upload_room_images`,
+      requestOptions
+    ).then(response => response.json());
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+    requestOptions["headers"] = getHeaders(token, other_company_key);
+    requestOptions["headers"]["Content-Type"] = "multipart/form-data";
+    try {
+      return await fetch(
+        `${customUrl}upload_room_images`,
+        requestOptions
+      ).then(response => response.json());
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Invalid company"));
+};
+
 // API for gets pasts moves records for specific token or user
 export const completeMoves = async ({
   token,
@@ -867,7 +905,7 @@ export const updateMoveDetails = async (
     formData.append(obj.fieldId, obj.value);
   });
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-
+  // console.log(fieldsToUpdate);
   if (company === "oomovers") {
     return fetch(`${customUrl}update_move_details/${moveId}?${params_func}`, {
       method: "PUT",
@@ -996,10 +1034,14 @@ export const subsource = async (
 export const WhatRooms = async (token, company_key, id) => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  let apiKey = API_OOMOVERS_KEY;
 
+  if (company !== "oomovers") {
+    apiKey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
+  }
   return fetch(`${customUrl}${id}/get_move_record_rooms`, {
     method: "GET",
-    headers: getHeaders(token, API_OOMOVERS_KEY)
+    headers: getHeaders(token, apiKey)
   }).then(response => response.json());
 };
 export const specialCargoDetails = async token => {
@@ -1020,10 +1062,14 @@ export const specialCargoDetails = async token => {
 export const RoomDetails = async token => {
   const company = await AsyncStorage.getItem("company");
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  let apiKey = API_OOMOVERS_KEY;
 
+  if (company !== "oomovers") {
+    apiKey = await AsyncStorage.getItem("API_OTHER_COMPANY_KEY");
+  }
   return fetch(`${customUrl}get_all_rooms`, {
     method: "GET",
-    headers: getHeaders(token, API_OOMOVERS_KEY)
+    headers: getHeaders(token, apiKey)
   }).then(response => response.json());
 };
 
@@ -1145,4 +1191,44 @@ export const getMoveDetail = async moveId => {
     method: "GET",
     headers: getHeaders(token, other_company_key)
   }).then(response => response.json());
+};
+
+export const deleteRoomImages = async id => {
+  const company = await AsyncStorage.getItem("company");
+  const token = await AsyncStorage.getItem("access_token");
+
+  const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  if (company === "oomovers") {
+    try {
+      const response = await fetch(`${customUrl}delete_room_image/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(token, API_OOMOVERS_KEY)
+      });
+      const responseJson = await response.json();
+
+      return responseJson;
+      // eslint-disable-next-line no-empty
+    } catch (err) {}
+  }
+
+  if (company !== "oomovers") {
+    const other_company_key = await AsyncStorage.getItem(
+      "API_OTHER_COMPANY_KEY"
+    );
+
+    try {
+      const response = await fetch(`${customUrl}delete_room_image/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(token, other_company_key)
+      });
+      const responseJson = await response.json();
+
+      return responseJson;
+    } catch (err) {
+      // return invalid company if fails
+      // console.log(err);
+    }
+  }
+
+  return Promise.reject(new Error("Error in delete images"));
 };

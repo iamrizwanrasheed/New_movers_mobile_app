@@ -66,11 +66,10 @@ import {
   submitHow,
   submitWhere,
   submitLoadingDetails,
-  updateRooms
+  updateRoomData
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
 import reactotron from "reactotron-react-native";
-
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 const openSansRegular = require("../../../assets/fonts/OpenSans-Regular.ttf");
@@ -153,77 +152,63 @@ function MoveDetailScreen(props) {
       "OpenSans-bold": openSansSemiBold
     });
   }
-
   async function whatRoomsDetails() {
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
 
     const moveId = route?.params?.id;
-    const selectedRooms = [];
-
+    // const selectedRooms = [];
     const { data: whatRoomData } = await WhatRooms(
       token,
       companyNameLocal,
       moveId
     );
     const { data: roomDetails } = await RoomDetails(token);
+    ////selected room
+    let array = [];
     if (whatRoomData && roomDetails) {
-      let lengthofRooms = 0;
+      for (let char in whatRoomData) {
+        const data = whatRoomData[char].map((item, index) => {
+          return {
+            ...item,
+            room_icon_name: `${item?.room_icon_name} ${index + 1}`,
+            image: roomDetails.find(elem => elem.id === item?.room_id).image
+          };
+        });
+        array.push(...data);
+      }
+      setWhatRooms(array);
+      // setWhatRoomsList(roomDetails);
       roomDetails.forEach(element => {
-        lengthofRooms += 1;
-        // const elementLocal = { ...element };
-
         if (whatRoomData[element.id]) {
+          // console.log("sdbcamhjbmvdsfvdfcvxcbxfgbf",whatRoomData[element.id]);
           element.alreadySelected = true;
-          element.count = whatRoomData[element.id][0].quantity;
-          element.selectedId = whatRoomData[element.id][0].id;
-          selectedRooms.push(whatRoomData[element.id][0]);
-          // whatRooms.push(whatRoomData[element.id]);
-          setWhatRooms(selectedRooms);
+          //if (whatRoomData[element.id]) {
+          element.count = whatRoomData[element.id].length;
+          // } else {
+          //   element.count = 0;
+          // }
+          // element.selectedId = whatRoomData[element.id][0].id;
+
+          // console.log("whatRoomData",roomDetails);
+          // for (let i = 0; i < whatRoomData[element.id][0].quantity; i++) {
+          //   whatRoomData[element.id][i].image = element.image;
+          //   whatRoomData[element.id][i]['room_icon_name'] = `${whatRoomData[element.id][i]['room_icon_name']} ${i+1}`
+          //   console.log("mv bdmnvmdfhjvbfxgb",whatRoomData[element.id][i]);
+          //     selectedRooms.push(whatRoomData[element.id][0]);
+          //     // selectedRooms.push(whatRoomData[element.id][0]);
+          //   }
+          // console.log("msmdbnvcbnsdvmcsdfvdddd",selectedRooms);
+          // //  whatRooms.push(whatRoomData[element.id]);
+          // // setWhatRooms(selectedRooms);
           setWhatRoomsList(roomDetails);
         } else {
           element.alreadySelected = false;
           element.count = 0;
           setWhatRoomsList(roomDetails);
         }
-
-        if (roomDetails.length === lengthofRooms) {
-          // setLoading(false);
-          // SetWhatSectionOnly(false);
-          // showCardexpand('what');
-        }
       });
     }
-    // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
-
-    //   RoomDetails(token).then(response => {
-
-    //     let lengthofRooms = 0;
-    //     response.data.forEach(element => {
-    //       lengthofRooms += 1;
-    //       const elementLocal = { ...element };
-
-    //       if (responseJson.data[elementLocal.id]) {
-    //         elementLocal.alreadySelected = true;
-    //         elementLocal.count = responseJson.data[elementLocal.id][0].quantity;
-    //         elementLocal.selectedId = responseJson.data[elementLocal.id][0].id;
-    //         selectedRooms.push(responseJson.data[elementLocal.id][0]);
-    //         // whatRooms.push(responseJson.data[element.id]);
-    //         setWhatRooms(selectedRooms);
-    //         setWhatRoomsList(response.data);
-    //       } else {
-    //         elementLocal.alreadySelected = false;
-    //         elementLocal.count = 0;
-    //         setWhatRoomsList(response.data);
-    //       }
-    //       if (response.data.length === lengthofRooms) {
-    //         setLoading(false);
-    //         // SetWhatSectionOnly(false);
-    //         // showCardexpand('what');
-    //       }
-    //     });
-    //   });
-    // });
   }
 
   async function loadSpecialCargoDetails() {
@@ -886,7 +871,7 @@ function MoveDetailScreen(props) {
                     who={stateData.who}
                     whatRoomslist={whatRooms}
                     allRoomsList={whatRoomsList}
-                    updateRoom={updateRooms}
+                    updateRoomData={updateRoomData}
                     loadingDetailsFunction={submitLoadingDetails}
                     stateData={stateData}
                     setLoadingfun={setLoadingfun}
