@@ -47,6 +47,7 @@ import AdminScheduleHeader from "./HeaderNavigations/Schedule/AdminScheduleHeade
 import StatementHeaderTitle from "./HeaderNavigations/Statement";
 import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
 import { NotificationsHeaderTitle } from "./HeaderNavigations/Notifications";
+import { AsyncStorage } from "react-native";
 
 // import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
@@ -114,6 +115,17 @@ function MovesTop() {
 }
 
 function TabNavigatorBottom() {
+
+  const [user_state, set_user_state] = useState({});
+  async function loadUser() {
+    const userStorage = await AsyncStorage.getItem("user");
+    set_user_state(JSON.parse(userStorage));
+  }
+
+  useEffect(() => {
+      loadUser();
+  }, []);
+
   return (
     <TabBottom.Navigator
       initialRouteName="Moves"
@@ -197,7 +209,8 @@ function TabNavigatorBottom() {
           }
         }}
       />
-      <TabBottom.Screen
+      {(user_state?.role?.name==="Owner" || user_state?.role?.name==="Staff")
+      && <TabBottom.Screen
         name="Profile"
         component={ProfileContainer}
         options={{
@@ -213,7 +226,7 @@ function TabNavigatorBottom() {
             );
           }
         }}
-      />
+      />}
     </TabBottom.Navigator>
   );
 }
