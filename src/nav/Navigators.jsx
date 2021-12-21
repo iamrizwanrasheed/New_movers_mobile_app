@@ -1,13 +1,13 @@
 /* eslint-disable camelcase */
 /* eslint-disable no-unneeded-ternary */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import { FontAwesome5, FontAwesome } from "@expo/vector-icons";
 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { createStackNavigator } from "@react-navigation/stack";
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, useFocusEffect } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 
 import LeadsContainer from "../containers/Moves/LeadsContainer";
@@ -116,11 +116,19 @@ function MovesTop() {
 
 function TabNavigatorBottom() {
 
-  const [user_state, set_user_state] = useState({});
-  async function loadUser() {
+   const [user_state, set_user_state] = useState({});
+   async function loadUser() {
     const userStorage = await AsyncStorage.getItem("user");
     set_user_state(JSON.parse(userStorage));
   }
+  useFocusEffect(
+    React.useCallback(() => {
+        loadUser();
+      return () => {
+        // set_user_state({});
+      };
+    }, [])
+  );
 
   useEffect(() => {
       loadUser();
@@ -209,8 +217,7 @@ function TabNavigatorBottom() {
           }
         }}
       />
-      {(user_state?.role?.name==="Owner" || user_state?.role?.name==="Staff")
-      && <TabBottom.Screen
+      {(user_state?.role?.name !=="Driver" || user_state?.role?.name !=="Helper")&& <TabBottom.Screen
         name="Profile"
         component={ProfileContainer}
         options={{
