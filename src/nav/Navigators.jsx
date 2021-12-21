@@ -115,23 +115,23 @@ function MovesTop() {
 }
 
 function TabNavigatorBottom() {
-
-   const [user_state, set_user_state] = useState({});
-   async function loadUser() {
+  const [user_state, set_user_state] = useState({});
+  async function loadUser() {
     const userStorage = await AsyncStorage.getItem("user");
-    set_user_state(JSON.parse(userStorage));
+    const user = JSON.parse(userStorage);
+    set_user_state(user);
   }
   useFocusEffect(
     React.useCallback(() => {
-        loadUser();
+      loadUser();
       return () => {
-        // set_user_state({});
+        set_user_state({});
       };
     }, [])
   );
 
   useEffect(() => {
-      loadUser();
+    loadUser();
   }, []);
 
   return (
@@ -217,23 +217,27 @@ function TabNavigatorBottom() {
           }
         }}
       />
-      {(user_state?.role?.name !=="Driver" || user_state?.role?.name !=="Helper")&& <TabBottom.Screen
-        name="Profile"
-        component={ProfileContainer}
-        options={{
-          tabBarIcon: ({ color }) => {
-            const iconName = `user`;
-            return (
-              <FontAwesome
-                name={iconName}
-                size={20}
-                color={color}
-                style={{ top: 1 }}
-              />
-            );
-          }
-        }}
-      />}
+
+      {user_state?.role?.name !== "Driver" &&
+        user_state?.role?.name !== "Helper" && (
+          <TabBottom.Screen
+            name="Profile"
+            component={ProfileContainer}
+            options={{
+              tabBarIcon: ({ color }) => {
+                const iconName = `user`;
+                return (
+                  <FontAwesome
+                    name={iconName}
+                    size={20}
+                    color={color}
+                    style={{ top: 1 }}
+                  />
+                );
+              }
+            }}
+          />
+        )}
     </TabBottom.Navigator>
   );
 }
