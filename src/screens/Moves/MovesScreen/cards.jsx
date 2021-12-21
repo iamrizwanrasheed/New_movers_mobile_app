@@ -191,7 +191,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
           >
             <View>
               <View style={styles.cardNameContainer}>
-                <View style={{flexDirection:"column",width:"45%"}}>
+                <View style={{ flexDirection: "column", width: "45%" }}>
                   <Text numberOfLines={1} style={styles.cardTextName}>
                     {move.confirmed === 0 && route?.name !== "BOOKED" ? (
                       <FontAwesome
@@ -211,17 +211,20 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </Text>
                 </View>
 
-                <View style={{justifyContent:"center",width:"50%",paddingLeft:10}}>
-                <Text
-                  numberOfLines={1}
-                  ellipsizeMode="tail"
+                <View
+                  style={{
+                    justifyContent: "center",
+                    width: "50%",
+                    paddingLeft: 10
+                  }}
                 >
-                  {showCrewNames()}
-                </Text>
+                  <Text numberOfLines={1} ellipsizeMode="tail">
+                    {showCrewNames()}
+                  </Text>
                 </View>
                 {move.is_oo_move && (
-                  <View style={{justifyContent:"center"}}>
-                  <FontAwesome name="heart" size={14} color="#bf0a30"/>
+                  <View style={{ justifyContent: "center" }}>
+                    <FontAwesome name="heart" size={14} color="#bf0a30" />
                   </View>
                 )}
               </View>
@@ -233,7 +236,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   flexWrap: "wrap"
                 }}
               >
-                {move.unconfirmed && move.unconfirmed !== "" ? (
+                {move.current_user_assigned_to_move ? (
                   <View style={styles.confirmContainer}>
                     <FontAwesome
                       name="exclamation-triangle"

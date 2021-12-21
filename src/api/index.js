@@ -863,7 +863,7 @@ export const movedetails = async (token, company, id) => {
 export const setConfirmAPI = async (token, company, id) => {
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
   if (company === "oomovers") {
-    return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
+    return fetch(`${customUrl}set_confirm_move/${id}`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
     }).then(response => response.json());
@@ -875,7 +875,7 @@ export const setConfirmAPI = async (token, company, id) => {
     );
 
     try {
-      return fetch(`${customUrl}set_confirm_move/${id}/receive_pending`, {
+      return fetch(`${customUrl}set_confirm_move/${id}`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
       }).then(response => response.json());

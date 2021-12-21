@@ -158,6 +158,7 @@ function MoveDetailScreen(props) {
 
     const moveId = route?.params?.id;
     // const selectedRooms = [];
+    console.log(moveId, token);
     const { data: whatRoomData } = await WhatRooms(
       token,
       companyNameLocal,
@@ -251,13 +252,70 @@ function MoveDetailScreen(props) {
       setPianoSurchargeDescriptionList(pianoSurchargeDescriptionData);
     }
   }
+  const getCrewConfirm = (crew, move, owner) => {
+    if (owner == "Owner") return true;
+    switch (crew) {
+      case "crew_1":
+        if (
+          move.received_driver == true &&
+          move.receive_pending_driver == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_2":
+        if (
+          move.received_helper1 == true &&
+          move.receive_pending_helper1 == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_3":
+        if (
+          move.received_helper2 == true &&
+          move.receive_pending_helper2 == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_4":
+        if (
+          move.received_helper3 == true &&
+          move.receive_pending_helper3 == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_5":
+        if (
+          move.received_helper4 == true &&
+          move.receive_pending_helper4 == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_6":
+        if (
+          move.received_helper5 == true &&
+          move.receive_pending_helper5 == false
+        )
+          return true;
+        return false;
+        break;
+      default:
+        return false;
+        break;
+    }
+  };
 
   async function moveRecordDetails() {
     setLoading(true);
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
-
+    const userStorage = await AsyncStorage.getItem("user");
+    const Userdata = JSON.parse(userStorage);
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
@@ -284,7 +342,11 @@ function MoveDetailScreen(props) {
         // <i class="fas fa-file-invoice-dollar"></i>
       } else if (
         (stage === "Book" || stage === null) &&
-        !received &&
+        !getCrewConfirm(
+          data.assigned_crew_number,
+          data.move,
+          Userdata.role.name
+        ) &&
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and need Confirm
@@ -293,7 +355,11 @@ function MoveDetailScreen(props) {
         actionIcon = "check";
       } else if (
         (stage === "Book" || stage === null) &&
-        received &&
+        getCrewConfirm(
+          data.assigned_crew_number,
+          data.move,
+          Userdata.role.name
+        ) &&
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and is confirmed
