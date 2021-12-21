@@ -158,6 +158,7 @@ function MoveDetailScreen(props) {
 
     const moveId = route?.params?.id;
     // const selectedRooms = [];
+    console.log(moveId, token);
     const { data: whatRoomData } = await WhatRooms(
       token,
       companyNameLocal,
