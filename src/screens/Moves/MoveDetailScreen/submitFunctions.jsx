@@ -549,6 +549,75 @@ async function updateRooms( items) {
   // // setLoadingfun(false);
 }
 
+async function DeleteRooms(setLoadingfun,statedata, item,whatRoomsDetails) {
+  setLoadingfun(true);
+  const token = await AsyncStorage.getItem("access_token");
+  const company = await AsyncStorage.getItem("company");
+  const moveId = statedata.move.id;
+  const dataRequest = [];
+
+  dataRequest.push(
+    {
+      fieldId: `move_record_room[quantity]`,
+      value: 0
+    },
+    {
+      fieldId: `move_record_room[room_id]`,
+      value:item.room_id
+    },
+    {
+      fieldId: `move_record_room[move_record_room_id]`,
+      value:item.id
+    },
+
+  );
+  // items.forEach((element, index) => {
+  //   if (element.alreadySelected === false) {
+  //     dataRequest.push(
+  //       {
+  //         fieldId: `move_record_room[new_${index + 1}][room_id]`,
+  //         value: element.id
+  //       },
+  //       {
+  //         fieldId: `move_record_room[new_${index + 1}][quantity]`,
+  //         value: element.count
+  //       }
+  //     );
+  //   } else if (element.alreadySelected === true) {
+  //     dataRequest.push(
+  //       {
+  //         fieldId: `move_record_room[${element.selectedId}][room_id]`,
+  //         value: element.id
+  //       },
+  //       {
+  //         fieldId: `move_record_room[${element.selectedId}][quantity]`,
+  //         value: element.count
+  //       }
+  //     );
+  //   }
+  // });
+  //  const data=[{
+  //   fieldId: "move_record_room[new_1][room_id]",
+  //   value: 4
+  //  },
+  //  {
+  //   fieldId: "move_record_room[new_1][quantity]",
+  //   value : 1
+  //  }]
+
+  const { data } = await updateMoveDetails(
+    token,
+    company,
+    moveId,
+    dataRequest,
+    []
+  );
+  if (data) {
+    whatRoomsDetails();
+  }
+  setLoadingfun(false);
+}
+
 async function updateRoomData(
   setLoadingfun,
   stateData,
@@ -951,5 +1020,6 @@ export {
   submitWhere,
   submitLoadingDetails,
   updateRooms,
-  updateRoomData
+  updateRoomData,
+  DeleteRooms
 };
