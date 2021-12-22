@@ -34,6 +34,7 @@ export default function WhatSection({
   whatRoomslist,
   allRoomsList,
   updateRoomData,
+  deleteRoomData,
   // loadingDetailsFunction,
   stateData,
   setLoadingfun,
@@ -279,8 +280,12 @@ export default function WhatSection({
   }
 
   function roomUpdateList(itemsLocale) {
-    // console.log("data....",itemsLocale.how_full)
     updateRoomData(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
+  }
+
+  function deleteRoom(itemsLocale) {
+    deleteRoomData(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
+    // console.log("removing rooms",itemsLocale);
   }
 
   function handleSubmitEditing(test) {
@@ -888,6 +893,7 @@ export default function WhatSection({
               roomUpdateList={roomUpdateList}
               ItemList={item}
               index={key}
+              deleteRoom={deleteRoom}
             />
           ))}
         </View>

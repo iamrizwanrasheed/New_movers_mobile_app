@@ -4,8 +4,9 @@ import styles from "../stylesNative";
 import DetailRoom from "../DetailRoom";
 import { Badge } from "react-native-elements";
 import BagQuantity from "./bagQuantity";
+import { AntDesign } from "@expo/vector-icons";
 
-export default function RoomList({ ItemList, roomUpdateList,index }) {
+export default function RoomList({ ItemList, roomUpdateList, deleteRoom }) {
   const [RoomDetailes, setRoomDetailes] = useState({});
   const [roomDetailModal, setRoomDetailModal] = useState(false);
   const [images, setImages] = useState([]);
@@ -39,21 +40,40 @@ export default function RoomList({ ItemList, roomUpdateList,index }) {
     }
   };
 
+  const deleteRoooms=(item)=>{
+    deleteRoom(item);
+  } 
+
   return (
-    <TouchableOpacity onPress={modalOpen}>
+    <View>
+      <TouchableOpacity
+        style={{
+          position: "absolute",
+          zIndex: 1,
+          alignSelf: "flex-end",
+          padding: 10,
+          top: -5,
+          right: -5
+        }}
+        onPress={()=>deleteRoooms(RoomDetailes)}
+      >
+        <View style={{ borderRadius: 50, backgroundColor: "#444" }}>
+          <AntDesign color="#EEE" name="closecircle" size={20} />
+        </View>
+      </TouchableOpacity>
       <DetailRoom
         visible={roomDetailModal}
         hide={HideModal}
         RoomDetailes={RoomDetailes}
         updateData={setRoomDetailes}
       />
-      <View style={styles.item}>
+      <TouchableOpacity style={styles.item} onPress={modalOpen}>
         <View
           style={{
             flex: 1,
             justifyContent: "center",
             alignItems: "center",
-            flexDirection: "row"
+            flexDirection: "row",
           }}
         >
           <Image
@@ -121,7 +141,7 @@ export default function RoomList({ ItemList, roomUpdateList,index }) {
             </View>
           ) : null}
         </View>
-      </View>
-    </TouchableOpacity>
+      </TouchableOpacity>
+    </View>
   );
 }

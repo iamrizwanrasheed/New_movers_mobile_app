@@ -66,7 +66,8 @@ import {
   submitHow,
   submitWhere,
   submitLoadingDetails,
-  updateRoomData
+  updateRoomData,
+  DeleteRooms
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
 import reactotron from "reactotron-react-native";
@@ -938,6 +939,7 @@ function MoveDetailScreen(props) {
                     whatRoomslist={whatRooms}
                     allRoomsList={whatRoomsList}
                     updateRoomData={updateRoomData}
+                    deleteRoomData={DeleteRooms}
                     loadingDetailsFunction={submitLoadingDetails}
                     stateData={stateData}
                     setLoadingfun={setLoadingfun}
