@@ -34,7 +34,11 @@ export function getHourAMPM(hours) {
 export function getDateTimeAMPM(date) {
   var newDate = new Date(date);
   var time = formatAMPM(newDate);
-  var dateAndYear = newDate.toDateString();
+  var dateAndYear = newDate
+    .toDateString()
+    .split(" ")
+    .slice(1)
+    .join(" ");
   const strDate = `${time} ${dateAndYear}`;
   return strDate;
 }

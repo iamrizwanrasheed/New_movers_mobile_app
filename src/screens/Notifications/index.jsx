@@ -46,17 +46,17 @@ function Notifications(props) {
     <View style={styles.item}>
       <View style={styles.header}>
         <View style={styles.iconHeader}>
-          {!item.is_oo_move &&
+          {!item.is_oo_move ?
           <FontAwesome
             name="truck"
             size={16}
             color="#888888"
             style={{ paddingRight:3,paddingTop:2 }}
-          />}
+          />:(
+          <View style={{paddingRight:3,paddingTop:2}}>
+          <FontAwesome name="heart" size={16} color="#bf0a30"/>
+          </View>)}
           <Text style={styles.title}>{item.move_name}</Text>
-          {item.is_oo_move && (
-            <FontAwesome name="heart" size={16} color="#bf0a30"/>
-          )}
         </View>
         <Text style={styles.title}>
           {getDateTimeAMPM(item.time)}
@@ -78,7 +78,7 @@ function Notifications(props) {
           <FontAwesome
             name="times"
             size={18}
-            color="#444444"
+            color="#fff"
           />
           </TouchableOpacity>
       </View>
