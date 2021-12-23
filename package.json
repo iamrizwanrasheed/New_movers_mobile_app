@@ -58,7 +58,7 @@
     "date-fns": "^2.11.1",
     "enzyme-to-json": "^3.4.2",
     "expo": "^42.0.0",
-    "expo-app-loading": "^1.1.2",
+    "expo-app-loading": "1.1.2",
     "expo-font": "~9.2.1",
     "expo-image-picker": "~10.2.2",
     "expo-images-picker": "^2.2.3",
