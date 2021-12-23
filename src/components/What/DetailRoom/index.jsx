@@ -200,7 +200,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
           </TouchableOpacity> */}
           <View style={styles.header}>
             <Image
-              style={{ width: 100, height: 100 }}
+              style={{ width: 48, height: 48 }}
               source={{ uri: roomData.image }}
             />
             <Text style={styles.titleModal}>{roomData.room_icon_name}</Text>

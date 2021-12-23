@@ -23,8 +23,8 @@ const styles = StyleSheet.create({
   },
   titleModal: {
     fontSize: 20,
-    paddingLeft: 15,
-    textAlign: "center",
+    paddingLeft: 2,
+    textAlign: "left",
     fontFamily: "OpenSans-bold",
     fontWeight: "600",
     textTransform: "capitalize"
@@ -60,11 +60,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#fff",
     borderRadius: 15,
-    height: 150,
+    height: 85,
     justifyContent: "center",
     marginVertical: 10,
     overflow: "hidden",
-    width: 150,
+    width: 85,
     marginRight: 10
   },
   image: {

@@ -74,6 +74,8 @@ export default function RoomList({ ItemList, roomUpdateList, deleteRoom }) {
             justifyContent: "center",
             alignItems: "center",
             flexDirection: "row",
+            paddingRight:2,
+            paddingLeft:4
           }}
         >
           <Image
@@ -84,16 +86,20 @@ export default function RoomList({ ItemList, roomUpdateList, deleteRoom }) {
           Object.keys(images).length !== undefined ? (
             <Badge
               containerStyle={{
-                alignSelf: "flex-start",
-                alignItems: "flex-end"
+                position: "absolute",
+                zIndex: 1,
+                alignSelf: "flex-end",
+                padding: 10,
+                top: -11,
+                right: -2,
               }}
               badgeStyle={{ backgroundColor: "#e74c3c" }}
               value={Object.keys(images).length}
             />
-          ) : null}
+           ) : null} 
         </View>
         <View
-          style={{ flex: 2, justifyContent: "center", alignItems: "center" }}
+          style={{ flex: 3, justifyContent:"center" }}
         >
           <Text style={styles.title}>{RoomDetailes.room_icon_name} </Text>
           {RoomDetailes.note !== null && RoomDetailes.note !== "" ? (
@@ -106,7 +112,7 @@ export default function RoomList({ ItemList, roomUpdateList, deleteRoom }) {
             </Text>
           )}
         </View>
-        <View
+        {/* <View
           style={{
             flexDirection: "row-reverse",
             alignItems: "center",
@@ -140,7 +146,7 @@ export default function RoomList({ ItemList, roomUpdateList, deleteRoom }) {
               ))}
             </View>
           ) : null}
-        </View>
+        </View> */}
       </TouchableOpacity>
     </View>
   );
