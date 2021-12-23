@@ -76,7 +76,7 @@ function ProfileContainer({ navigation }) {
     <ScrollView refreshControl={refreshControl()}>
       <StatusBar barStyle="default" />
 
-      <Profile navigation={navigation} user={user_state} />
+      {/* <Profile navigation={navigation} user={user_state} /> */}
     </ScrollView>
   );
 }

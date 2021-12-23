@@ -55,11 +55,18 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderWidth: 1,
     borderRadius: 4,
-    borderColor: "#cccccc"
+    borderColor: "#cccccc",
+    padding:4
+  },
+  titletext:{
+    fontSize: 13,
   },
   title: {
-    fontSize: 16,
-    textAlign: "center"
+    fontSize: 15,
+    fontWeight: "900",
+    fontFamily: "OpenSans-bold",
+    textAlign: "center",
+    textTransform: "capitalize",
   },
   lablenew: {
     paddingLeft: 5,
@@ -73,17 +80,15 @@ const styles = StyleSheet.create({
   },
   modalBtn: {
     height: 45,
-    width: "60%",
+    width: "70%",
     maxWidth: 120,
     justifyContent: "center",
     borderRadius: 200,
     marginTop: 10,
+    backgroundColor: "#ccc",
 
     // backgroundColor: "#4285f4",
     elevation: 0
-  },
-  modalBtnSecondary: {
-    backgroundColor: "#ccc"
   },
   textBold: {
     fontWeight: "900"
@@ -126,6 +131,24 @@ const styles = StyleSheet.create({
   },
   coveredContent: {
     zIndex: -1
+  },
+  modal: {
+    backgroundColor: "gray",
+    alignSelf: "center",
+    flex: 1,
+    width: 344,
+    borderRadius: 8
+  },
+  buttonAlign:{
+    alignSelf:'flex-end'
+  },
+  BtnText:{
+    color:"#4285f4",
+    fontWeight:"800",
+    fontSize:16,
+    fontFamily:"OpenSans-bold",
+    paddingLeft:2,
+    paddingRight:10
   }
 });
 

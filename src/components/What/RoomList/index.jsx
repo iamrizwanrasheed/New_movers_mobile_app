@@ -1,30 +1,147 @@
-import React, { useEffect, useState }  from 'react';
-import {
-    View,Text,Image
-  } from "react-native";
-  import styles from '../styles';
-import { parseTwoDigitYear } from 'moment';
-export default function RoomList({ ItemList }) {
-    const [RoomDetailes, SetRoomDetailes] = useState({});
+import React, { useEffect, useState } from "react";
+import { View, Text, Image, TouchableOpacity } from "react-native";
+import styles from "../stylesNative";
+import DetailRoom from "../DetailRoom";
+import { Badge } from "react-native-elements";
+import BagQuantity from "./bagQuantity";
+import { AntDesign } from "@expo/vector-icons";
 
-    useEffect(() => {
-        SetRoomDetailes(ItemList);
-    }, [ItemList]);
-    return (
-      <View style={styles.item}>
-        <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-        <Image  style={{width:60,height:60,}} source={{uri: 'https://oomovers.bookamove.com'+RoomDetailes.image,}} />
-        </View>
-        <View style={{flex:2,justifyContent:'center',alignItems:'center'}}>
-            <Text style={styles.title}>{RoomDetailes.room_icon_name}</Text>
-            {/* <Text style={styles.title}>Queen bed,6boxes</Text> */}
-        </View>
-        <View style={{flex:1,justifyContent:'center',alignItems:'center',}}>
-        <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
-          {/* <Image  style={{width:20,height:20 ,margin:5,}} source={require('../../images/bag.png')} />
-          <Image style={{ width:20,height:20,margin:5,}} source={require('../../images/bag.png')} /> */}
-        </View>
-        </View>
-      </View>
-    );
+export default function RoomList({ ItemList, roomUpdateList, deleteRoom }) {
+  const [RoomDetailes, setRoomDetailes] = useState({});
+  const [roomDetailModal, setRoomDetailModal] = useState(false);
+  const [images, setImages] = useState([]);
+  let bagIcons = [];
+
+  if (RoomDetailes.how_full === "lessly") {
+    bagIcons = [1];
+  }
+  if (RoomDetailes.how_full === "lightly") {
+    bagIcons = [1, 2];
+  }
+  if (RoomDetailes.how_full === "moderately") {
+    bagIcons = [1, 2, 3];
+  }
+
+  const modalOpen = () => {
+    setRoomDetailModal(true);
   };
+  useEffect(() => {
+    {
+      setRoomDetailes(ItemList);
+    }
+  }, [ItemList]);
+  useEffect(() => {setImages(ItemList.all_images)}, [ItemList]);
+
+  const HideModal = (value = false) => {
+    setRoomDetailModal(false);
+    if (value == true) {
+      console.log("updating room");
+      roomUpdateList(RoomDetailes);
+    }
+  };
+
+  const deleteRoooms=(item)=>{
+    deleteRoom(item);
+  } 
+
+  return (
+    <View>
+      <TouchableOpacity
+        style={{
+          position: "absolute",
+          zIndex: 1,
+          alignSelf: "flex-end",
+          padding: 10,
+          top: -5,
+          right: -5
+        }}
+        onPress={()=>deleteRoooms(RoomDetailes)}
+      >
+        <View style={{ borderRadius: 50, backgroundColor: "#444" }}>
+          <AntDesign color="#EEE" name="closecircle" size={20} />
+        </View>
+      </TouchableOpacity>
+      <DetailRoom
+        visible={roomDetailModal}
+        hide={HideModal}
+        RoomDetailes={RoomDetailes}
+        updateData={setRoomDetailes}
+      />
+      <TouchableOpacity style={styles.item} onPress={modalOpen}>
+        <View
+          style={{
+            flex: 1,
+            justifyContent: "center",
+            alignItems: "center",
+            flexDirection: "row",
+          }}
+        >
+          <Image
+            style={{ width: 50, height: 50 }}
+            source={{ uri: RoomDetailes.image }}
+          />
+          {Object.keys(images).length > 0 &&
+          Object.keys(images).length !== undefined ? (
+            <Badge
+              containerStyle={{
+                alignSelf: "flex-start",
+                alignItems: "flex-end"
+              }}
+              badgeStyle={{ backgroundColor: "#e74c3c" }}
+              value={Object.keys(images).length}
+            />
+          ) : null}
+        </View>
+        <View
+          style={{ flex: 2, justifyContent: "center", alignItems: "center" }}
+        >
+          <Text style={styles.title}>{RoomDetailes.room_icon_name} </Text>
+          {RoomDetailes.note !== null && RoomDetailes.note !== "" ? (
+            <Text numberOfLines={1} style={styles.titletext}>
+              {RoomDetailes.note}
+            </Text>
+          ) : (
+            <Text numberOfLines={1} style={styles.titletext}>
+              Tap to add notes and photos
+            </Text>
+          )}
+        </View>
+        <View
+          style={{
+            flexDirection: "row-reverse",
+            alignItems: "center",
+            flex: 1
+          }}
+        >
+          {RoomDetailes.how_full === "lessly" ? (
+            <View
+              style={{ flexDirection: "row-reverse", alignItems: "center" }}
+            >
+              {bagIcons.map(key => (
+                <BagQuantity key={key} />
+              ))}
+            </View>
+          ) : null}
+          {RoomDetailes.how_full === "lightly" ? (
+            <View
+              style={{ flexDirection: "row-reverse", alignItems: "center" }}
+            >
+              {bagIcons.map((item, key) => (
+                <BagQuantity key={key} />
+              ))}
+            </View>
+          ) : null}
+          {RoomDetailes.how_full === "moderately" ? (
+            <View
+              style={{ flexDirection: "row-reverse", alignItems: "center" }}
+            >
+              {bagIcons.map((item, key) => (
+                <BagQuantity key={key} />
+              ))}
+            </View>
+          ) : null}
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+}

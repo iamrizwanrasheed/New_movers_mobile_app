@@ -1,18 +1,22 @@
 // /* eslint-disable camelcase */
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-import { KeyboardAvoidingView, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Text,
+  TouchableOpacity,
+  View
+} from "react-native";
+import Modal from "react-native-modal";
 
 import { Form, Label, Button } from "native-base";
 import { Dropdown } from "react-native-material-dropdown";
-import { FontAwesome5 } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 
 import AddRoomDetails from "./AddRoom";
 import CustomInput from "../CustomInput";
-import OpenCamera from "../OpenCamera";
+// import OpenCamera from "../OpenCamera";
 import RoomList from "./RoomList";
-
-import { RoomDetails } from "../../api";
 
 import styles from "./stylesNative";
 import {
@@ -21,6 +25,7 @@ import {
   TextAddress
   // TagValue
 } from "./styles";
+import AddPhoto from "./Photos";
 
 export default function WhatSection({
   // money,
@@ -28,7 +33,8 @@ export default function WhatSection({
   who,
   whatRoomslist,
   allRoomsList,
-  updateRoom,
+  updateRoomData,
+  deleteRoomData,
   // loadingDetailsFunction,
   stateData,
   setLoadingfun,
@@ -56,13 +62,13 @@ export default function WhatSection({
   const [specialCargo, setSpecialCargo] = useState([]);
   const [whatNotes, setWhatNotes] = useState(what.cargo_note);
   // const [disableInput, setDisableInput] = useState(false);
-  const [roomList] = useState(
+  const [roomList, setRoomList] = useState(
     // setRoomList
     allRoomsList.length > 0 ? allRoomsList : []
   );
-  // const [selectedRoomList, setSelectedRoomList] = useState(
-  //   whatRoomslist.length > 0 ? whatRoomslist : []
-  // );
+  const [selectedRoomList, setSelectedRoomList] = useState(
+    whatRoomslist.length > 0 ? whatRoomslist : []
+  );
 
   const [specialCargoSelected, setSpecialCargoSelected] = useState([]);
 
@@ -94,9 +100,10 @@ export default function WhatSection({
     setMoveWeight(what.cargo_weight);
     //  setSpecialCargo("");
     setWhatNotes(what.cargo_note);
-
+    setSelectedRoomList(whatRoomslist);
+    setRoomList(allRoomsList);
     // setrooms();
-  }, [what, who, whatRoomslist]);
+  }, [what, who, whatRoomslist, allRoomsList]);
   useEffect(() => {
     const { special_cargo } = what;
     const selectedSpecialCargo = [];
@@ -256,20 +263,29 @@ export default function WhatSection({
   }
 
   async function addItems() {
-    if (roomList.length > 0) {
-      // console.log(roomList);
-      // roomsopenCloseexpancard()
-      setShowAddRooms(true);
-    }
+    // if (roomList.length > 0) {
+    // console.log(roomList);
+    // roomsopenCloseexpancard()
+    setShowAddRooms(true);
+    // }
   }
 
   function back() {
     setShowAddRooms(false);
   }
 
-  function done(itemsLocale) {
+  function done() {
     setShowAddRooms(false);
-    updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
+    // updateRoom(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
+  }
+
+  function roomUpdateList(itemsLocale) {
+    updateRoomData(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
+  }
+
+  function deleteRoom(itemsLocale) {
+    deleteRoomData(setLoadingfun, stateData, itemsLocale, whatRoomsDetails);
+    // console.log("removing rooms",itemsLocale);
   }
 
   function handleSubmitEditing(test) {
@@ -297,7 +313,7 @@ export default function WhatSection({
 
   return (
     <ContainerWhatSection>
-      {roomList.length > 0 && showAddRooms ? (
+      {/* {roomList.length > 0 && showAddRooms ? (
         <AddRoomDetails
           show={showAddRooms}
           back={back}
@@ -305,7 +321,7 @@ export default function WhatSection({
           RoomList={roomList}
         />
       ) : null}
-      <OpenCamera show={showCamera} />
+      <OpenCamera show={showCamera} /> */}
       <KeyboardAvoidingView behavior="padding">
         <Form style={styles.form}>
           <View
@@ -869,39 +885,67 @@ export default function WhatSection({
         </Form>
       </KeyboardAvoidingView>
 
-      {whatRoomslist.length > 0 ? (
+      {selectedRoomList.length > 0 ? (
         <View>
-          {whatRoomslist.map((item, key) => {
-            return <RoomList key={key} ItemList={item} />;
-          })}
+          {selectedRoomList.map((item, key) => (
+            <RoomList
+              key={key}
+              roomUpdateList={roomUpdateList}
+              ItemList={item}
+              index={key}
+              deleteRoom={deleteRoom}
+            />
+          ))}
         </View>
       ) : null}
 
-      <View style={{ flexDirection: "row" }}>
-        <View style={{ flex: 1, alignItems: "flex-start" }}>
-          <Button
-            onPress={() => {
-              addItems();
-            }}
-            style={[styles.modalBtn, styles.modalBtnSecondary]}
-          >
-            <FontAwesome5 name="plus" size={14} color="#444" />
-            <TextAddress>Rooms</TextAddress>
-          </Button>
-        </View>
-
-        <View style={{ flex: 1, alignItems: "flex-end" }}>
-          <Button
-            onPress={() => {
-              openCam();
-            }}
-            style={[styles.modalBtn, styles.modalBtnSecondary]}
-          >
-            <FontAwesome5 name="image" size={14} color="#444" />
-            <TextAddress>Photos</TextAddress>
-          </Button>
-        </View>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}
+      >
+        <Button
+          onPress={() => {
+            addItems();
+          }}
+          style={styles.modalBtn}
+        >
+          <TextAddress>Add Rooms</TextAddress>
+        </Button>
+        <TouchableOpacity
+          onPress={openCam}
+          style={{ flexDirection: "row", alignItems: "center" }}
+        >
+          <MaterialIcons name="menu" size={19} color="#4285f4" />
+          <Text style={styles.BtnText}>Item List</Text>
+        </TouchableOpacity>
       </View>
+      {/* <Modal isVisible={showCamera} style={styles.modal}>
+        <TouchableOpacity
+          onPress={closeCam}
+          style={[
+            styles.modalBtn,
+            styles.modalBtnSecondary,
+            styles.buttonAlign
+          ]}
+        >
+          <TextAddress>Close Modal</TextAddress>
+        </TouchableOpacity>
+        <AddPhoto />
+      </Modal> */}
+      {/* {roomList.length > 0 && showAddRooms ? ( */}
+      <Modal isVisible={showAddRooms} style={styles.modal}>
+        <AddRoomDetails
+          back={back}
+          Done={done}
+          RoomList={roomList}
+          stateData={stateData}
+          whatRoomsDetails={whatRoomsDetails}
+        />
+      </Modal>
+      {/* ) : null} */}
     </ContainerWhatSection>
   );
 }

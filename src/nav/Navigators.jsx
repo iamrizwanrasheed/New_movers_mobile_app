@@ -1,13 +1,13 @@
 /* eslint-disable camelcase */
 /* eslint-disable no-unneeded-ternary */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import { FontAwesome5, FontAwesome } from "@expo/vector-icons";
 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { createStackNavigator } from "@react-navigation/stack";
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, useFocusEffect } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 
 import LeadsContainer from "../containers/Moves/LeadsContainer";
@@ -47,6 +47,7 @@ import AdminScheduleHeader from "./HeaderNavigations/Schedule/AdminScheduleHeade
 import StatementHeaderTitle from "./HeaderNavigations/Statement";
 import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
 import { NotificationsHeaderTitle } from "./HeaderNavigations/Notifications";
+import { AsyncStorage } from "react-native";
 
 // import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
@@ -114,6 +115,25 @@ function MovesTop() {
 }
 
 function TabNavigatorBottom() {
+  const [user_state, set_user_state] = useState({});
+  async function loadUser() {
+    const userStorage = await AsyncStorage.getItem("user");
+    const user = JSON.parse(userStorage);
+    set_user_state(user);
+  }
+  useFocusEffect(
+    React.useCallback(() => {
+      loadUser();
+      return () => {
+        set_user_state({});
+      };
+    }, [])
+  );
+
+  useEffect(() => {
+    loadUser();
+  }, []);
+
   return (
     <TabBottom.Navigator
       initialRouteName="Moves"
@@ -197,23 +217,27 @@ function TabNavigatorBottom() {
           }
         }}
       />
-      <TabBottom.Screen
-        name="Profile"
-        component={ProfileContainer}
-        options={{
-          tabBarIcon: ({ color }) => {
-            const iconName = `user`;
-            return (
-              <FontAwesome
-                name={iconName}
-                size={20}
-                color={color}
-                style={{ top: 1 }}
-              />
-            );
-          }
-        }}
-      />
+
+      {user_state?.role?.name !== "Driver" &&
+        user_state?.role?.name !== "Helper" && (
+          <TabBottom.Screen
+            name="Profile"
+            component={ProfileContainer}
+            options={{
+              tabBarIcon: ({ color }) => {
+                const iconName = `user`;
+                return (
+                  <FontAwesome
+                    name={iconName}
+                    size={20}
+                    color={color}
+                    style={{ top: 1 }}
+                  />
+                );
+              }
+            }}
+          />
+        )}
     </TabBottom.Navigator>
   );
 }

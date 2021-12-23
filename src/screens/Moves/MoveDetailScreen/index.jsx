@@ -66,11 +66,11 @@ import {
   submitHow,
   submitWhere,
   submitLoadingDetails,
-  updateRooms
+  updateRoomData,
+  DeleteRooms
 } from "./submitFunctions";
 import ChatScreen from "../ChatScreen";
 import reactotron from "reactotron-react-native";
-
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 const openSansRegular = require("../../../assets/fonts/OpenSans-Regular.ttf");
@@ -153,77 +153,64 @@ function MoveDetailScreen(props) {
       "OpenSans-bold": openSansSemiBold
     });
   }
-
   async function whatRoomsDetails() {
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
 
     const moveId = route?.params?.id;
-    const selectedRooms = [];
-
+    // const selectedRooms = [];
+    console.log(moveId, token);
     const { data: whatRoomData } = await WhatRooms(
       token,
       companyNameLocal,
       moveId
     );
     const { data: roomDetails } = await RoomDetails(token);
+    ////selected room
+    let array = [];
     if (whatRoomData && roomDetails) {
-      let lengthofRooms = 0;
+      for (let char in whatRoomData) {
+        const data = whatRoomData[char].map((item, index) => {
+          return {
+            ...item,
+            room_icon_name: `${item?.room_icon_name} ${index + 1}`,
+            image: roomDetails.find(elem => elem.id === item?.room_id).image
+          };
+        });
+        array.push(...data);
+      }
+      setWhatRooms(array);
+      // setWhatRoomsList(roomDetails);
       roomDetails.forEach(element => {
-        lengthofRooms += 1;
-        // const elementLocal = { ...element };
-
         if (whatRoomData[element.id]) {
+          // console.log("sdbcamhjbmvdsfvdfcvxcbxfgbf",whatRoomData[element.id]);
           element.alreadySelected = true;
-          element.count = whatRoomData[element.id][0].quantity;
-          element.selectedId = whatRoomData[element.id][0].id;
-          selectedRooms.push(whatRoomData[element.id][0]);
-          // whatRooms.push(whatRoomData[element.id]);
-          setWhatRooms(selectedRooms);
+          //if (whatRoomData[element.id]) {
+          element.count = whatRoomData[element.id].length;
+          // } else {
+          //   element.count = 0;
+          // }
+          // element.selectedId = whatRoomData[element.id][0].id;
+
+          // console.log("whatRoomData",roomDetails);
+          // for (let i = 0; i < whatRoomData[element.id][0].quantity; i++) {
+          //   whatRoomData[element.id][i].image = element.image;
+          //   whatRoomData[element.id][i]['room_icon_name'] = `${whatRoomData[element.id][i]['room_icon_name']} ${i+1}`
+          //   console.log("mv bdmnvmdfhjvbfxgb",whatRoomData[element.id][i]);
+          //     selectedRooms.push(whatRoomData[element.id][0]);
+          //     // selectedRooms.push(whatRoomData[element.id][0]);
+          //   }
+          // console.log("msmdbnvcbnsdvmcsdfvdddd",selectedRooms);
+          // //  whatRooms.push(whatRoomData[element.id]);
+          // // setWhatRooms(selectedRooms);
           setWhatRoomsList(roomDetails);
         } else {
           element.alreadySelected = false;
           element.count = 0;
           setWhatRoomsList(roomDetails);
         }
-
-        if (roomDetails.length === lengthofRooms) {
-          // setLoading(false);
-          // SetWhatSectionOnly(false);
-          // showCardexpand('what');
-        }
       });
     }
-    // WhatRooms(token, companyNameLocal, moveId).then(responseJson => {
-
-    //   RoomDetails(token).then(response => {
-
-    //     let lengthofRooms = 0;
-    //     response.data.forEach(element => {
-    //       lengthofRooms += 1;
-    //       const elementLocal = { ...element };
-
-    //       if (responseJson.data[elementLocal.id]) {
-    //         elementLocal.alreadySelected = true;
-    //         elementLocal.count = responseJson.data[elementLocal.id][0].quantity;
-    //         elementLocal.selectedId = responseJson.data[elementLocal.id][0].id;
-    //         selectedRooms.push(responseJson.data[elementLocal.id][0]);
-    //         // whatRooms.push(responseJson.data[element.id]);
-    //         setWhatRooms(selectedRooms);
-    //         setWhatRoomsList(response.data);
-    //       } else {
-    //         elementLocal.alreadySelected = false;
-    //         elementLocal.count = 0;
-    //         setWhatRoomsList(response.data);
-    //       }
-    //       if (response.data.length === lengthofRooms) {
-    //         setLoading(false);
-    //         // SetWhatSectionOnly(false);
-    //         // showCardexpand('what');
-    //       }
-    //     });
-    //   });
-    // });
   }
 
   async function loadSpecialCargoDetails() {
@@ -266,13 +253,70 @@ function MoveDetailScreen(props) {
       setPianoSurchargeDescriptionList(pianoSurchargeDescriptionData);
     }
   }
+  const getCrewConfirm = (crew, move, owner) => {
+    if (owner == "Owner") return true;
+    switch (crew) {
+      case "crew_1":
+        if (
+          move.received_driver == true &&
+          move.receive_pending_driver == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_2":
+        if (
+          move.received_helper1 == true &&
+          move.receive_pending_helper1 == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_3":
+        if (
+          move.received_helper2 == true &&
+          move.receive_pending_helper2 == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_4":
+        if (
+          move.received_helper3 == true &&
+          move.receive_pending_helper3 == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_5":
+        if (
+          move.received_helper4 == true &&
+          move.receive_pending_helper4 == false
+        )
+          return true;
+        return false;
+        break;
+      case "crew_6":
+        if (
+          move.received_helper5 == true &&
+          move.receive_pending_helper5 == false
+        )
+          return true;
+        return false;
+        break;
+      default:
+        return false;
+        break;
+    }
+  };
 
   async function moveRecordDetails() {
     setLoading(true);
     const moveRecordId = route?.params?.id;
     const token = await AsyncStorage.getItem("access_token");
     const companyNameLocal = await AsyncStorage.getItem("company");
-
+    const userStorage = await AsyncStorage.getItem("user");
+    const Userdata = JSON.parse(userStorage);
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
@@ -299,7 +343,11 @@ function MoveDetailScreen(props) {
         // <i class="fas fa-file-invoice-dollar"></i>
       } else if (
         (stage === "Book" || stage === null) &&
-        !received &&
+        !getCrewConfirm(
+          data.assigned_crew_number,
+          data.move,
+          Userdata.role.name
+        ) &&
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and need Confirm
@@ -308,7 +356,11 @@ function MoveDetailScreen(props) {
         actionIcon = "check";
       } else if (
         (stage === "Book" || stage === null) &&
-        received &&
+        getCrewConfirm(
+          data.assigned_crew_number,
+          data.move,
+          Userdata.role.name
+        ) &&
         sub_stage !== "Invoice"
       ) {
         // Move is Booked and is confirmed
@@ -886,7 +938,8 @@ function MoveDetailScreen(props) {
                     who={stateData.who}
                     whatRoomslist={whatRooms}
                     allRoomsList={whatRoomsList}
-                    updateRoom={updateRooms}
+                    updateRoomData={updateRoomData}
+                    deleteRoomData={DeleteRooms}
                     loadingDetailsFunction={submitLoadingDetails}
                     stateData={stateData}
                     setLoadingfun={setLoadingfun}
