@@ -7,7 +7,8 @@ import {
   ScrollView,
   TextInput,
   Alert,
-  ActivityIndicator
+  ActivityIndicator,
+  FlatList
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import Modal from "react-native-modal";
@@ -70,10 +71,12 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
     const { granted } = await ImagePicker.requestCameraPermissionsAsync();
     if (!granted) alert("You need to enable permission to access the Camera.");
   };
-  const handleRemove = uri => {
+  const handleRemove =async (uri) => {
     setloading(true);
-    deleteRoomImages(uri.id)
-      .then(setImages(images.filter(imageUri => imageUri.id !== uri.id)))
+    await deleteRoomImages(uri.id)
+      .then(setImages(images.filter(imageUri => imageUri.id !== uri.id)) 
+      // || setImages(images.filter(imageUri => imageUri.image_url !== uri.image_url))
+    )
       .catch(e => {
         console.log(e);
       });
@@ -179,12 +182,11 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   return (
     <>
       <Modal isVisible={isvisible} style={styles.modal}>
-        <View style={{ flex: 1, justifyContent: "center" }}>
           {loading && (
             <View
               style={{
                 zIndex: 1,
-                top: "40%",
+                top: "50%",
                 justifyContent: "center",
                 alignSelf: "center"
               }}
@@ -248,15 +250,27 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
 
           <View
             style={{
-              flexDirection: "row",
-              backgroundColor: "#fff",
-              padding: 10
+              // flexDirection: "row",
+              padding: 10,
+              flex:2,
             }}
           >
-            <ScrollView
+            <FlatList
+             data={images}
+            numColumns={3}
+             keyExtractor={(item) => item.id}
+             renderItem = {({ item }) =>(
+                 <ImageInput
+                 imageUri={item.image_url}
+                 handleFilter={() => handleRemove(item)}
+               />
+             )}
+           />
+            {/* <ScrollView
               ref={scrollView}
               horizontal
               onContentSizeChange={() => scrollView.current.scrollToEnd()}
+              style={{flexDirection:"row" }}
             >
               {images?.map(uri => (
                 <ImageInput
@@ -265,7 +279,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
                   handleFilter={() => handleRemove(uri)}
                 />
               ))}
-            </ScrollView>
+            </ScrollView> */}
           </View>
           <View style={[styles.BtnView]}>
             <TouchableOpacity
@@ -295,7 +309,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
               </Text>
             </TouchableOpacity>
           </View>
-        </View>
       </Modal>
       <Modal isVisible={modal} style={[styles.photoModal, { zIndex: 1 }]}>
         <TouchableOpacity style={styles.listItem} onPress={handlePress}>

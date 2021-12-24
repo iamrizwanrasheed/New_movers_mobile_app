@@ -6,7 +6,12 @@ const styles = StyleSheet.create({
   modal: {
     alignSelf: "center",
     flex: 1,
-    width: "85%"
+    width: "85%",
+    backgroundColor:"#fff",
+    marginTop:100,
+    marginBottom:160,
+    borderRadius:10,
+    justifyContent: "flex-start"
   },
   photoModal: {
     alignSelf: "center",
@@ -34,9 +39,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     padding: 10,
-    backgroundColor: "#fff",
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10
   },
   textList: {
     fontWeight: "400",
@@ -86,11 +88,8 @@ const styles = StyleSheet.create({
   BtnView: {
     flexDirection: "row",
     justifyContent: "space-around",
-    backgroundColor: "#fff",
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
     alignItems: "center",
-    paddingBottom: 10
+    paddingBottom: 15
   },
   inputView: {
     borderColor: "#ccc",
