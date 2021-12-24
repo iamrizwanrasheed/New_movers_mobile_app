@@ -1,5 +1,5 @@
-import React from "react";
-import { Image, AsyncStorage } from "react-native";
+import React, { useEffect, useState } from "react";
+import { Image, AsyncStorage, View, Text } from "react-native";
 import {
   Ionicons,
   FontAwesome,
@@ -29,6 +29,20 @@ const routes = [
 ];
 
 export default function SideBar({ navigation }) {
+
+  const [user_state, set_user_state] = useState("");
+  const [company_state, set_company_state] = useState("");
+  async function loadUser() {
+    const companyStorage = await AsyncStorage.getItem("company");
+    const userStorage = await AsyncStorage.getItem("current_username");
+    set_user_state(userStorage);
+    set_company_state(companyStorage);
+  }
+
+  useEffect(() => {
+      loadUser();
+  }, []);
+
   function logout() {
     try {
       AsyncStorage.clear();
@@ -44,7 +58,14 @@ export default function SideBar({ navigation }) {
         <ContentDarkLogo>
           <Image style={{ width: "90%", height: "50%" }} source={DarkLogo} />
         </ContentDarkLogo>
-
+        <View style={{marginLeft:19}}>
+          <Text style={{fontWeight:"bold",fontFamily: "OpenSans-bold",fontSize:16,paddingBottom:4,color:"#444"}}>
+            {company_state}
+          </Text>
+          <Text style={{fontWeight:"600",fontFamily: "OpenSans-bold",color:"#444"}}>
+            {user_state}
+          </Text>
+        </View>
         <ContentList>
           <List
             dataArray={routes}
