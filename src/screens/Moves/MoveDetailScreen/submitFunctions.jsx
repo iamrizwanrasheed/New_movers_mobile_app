@@ -624,7 +624,7 @@ async function updateRoomData(
   items,
   whatRoomsDetails
 ) {
-  console.log(items)
+  // console.log(items)
   setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");

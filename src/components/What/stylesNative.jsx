@@ -56,16 +56,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 4,
     borderColor: "#cccccc",
-    padding:4
   },
   titletext:{
     fontSize: 13,
+    textAlign: "left",
+    color:"#A9A9A9"
   },
   title: {
     fontSize: 15,
     fontWeight: "900",
     fontFamily: "OpenSans-bold",
-    textAlign: "center",
+    textAlign: "left",
     textTransform: "capitalize",
   },
   lablenew: {

@@ -6,7 +6,13 @@ const styles = StyleSheet.create({
   modal: {
     alignSelf: "center",
     flex: 1,
-    width: "85%"
+    width: "85%",
+    backgroundColor:"#fff",
+    marginTop:100,
+    marginBottom:160,
+    borderRadius:10,
+    justifyContent: "flex-start",
+    minHeight:300
   },
   photoModal: {
     alignSelf: "center",
@@ -23,8 +29,8 @@ const styles = StyleSheet.create({
   },
   titleModal: {
     fontSize: 20,
-    paddingLeft: 15,
-    textAlign: "center",
+    paddingLeft: 2,
+    textAlign: "left",
     fontFamily: "OpenSans-bold",
     fontWeight: "600",
     textTransform: "capitalize"
@@ -34,9 +40,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     padding: 10,
-    backgroundColor: "#fff",
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10
   },
   textList: {
     fontWeight: "400",
@@ -59,17 +62,19 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     backgroundColor: "#fff",
-    borderRadius: 15,
-    height: 150,
+    borderRadius: 5,
+    height: 85,
     justifyContent: "center",
     marginVertical: 10,
     overflow: "hidden",
-    width: 150,
-    marginRight: 10
+    width: 85,
+    marginRight: 10,
+    borderColor:"#CCC",
+    borderWidth:1
   },
   image: {
     height: "100%",
-    width: "100%"
+    width: "100%",
   },
   Btn: {
     alignSelf: "flex-end",
@@ -86,11 +91,8 @@ const styles = StyleSheet.create({
   BtnView: {
     flexDirection: "row",
     justifyContent: "space-around",
-    backgroundColor: "#fff",
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
     alignItems: "center",
-    paddingBottom: 10
+    paddingBottom: 15
   },
   inputView: {
     borderColor: "#ccc",

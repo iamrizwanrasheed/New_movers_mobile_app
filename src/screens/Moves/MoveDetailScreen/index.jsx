@@ -159,7 +159,7 @@ function MoveDetailScreen(props) {
 
     const moveId = route?.params?.id;
     // const selectedRooms = [];
-    console.log(moveId, token);
+    // console.log(moveId, token);
     const { data: whatRoomData } = await WhatRooms(
       token,
       companyNameLocal,
@@ -878,7 +878,7 @@ function MoveDetailScreen(props) {
               {stateData && stateData.what ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={() => setShowContentWhat("")}
+                  clearData={() => setShowContentWhat("what")}
                   currentConteShow={showContentWhat}
                   icon="suitcase"
                   info={
