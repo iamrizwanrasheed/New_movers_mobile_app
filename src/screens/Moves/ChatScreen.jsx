@@ -171,27 +171,12 @@ function ChatScreen(props) {
     return (
       <Actions
       {...props}
-      options={{
-          ['Image']: async (props) => {
-              try {
-                pickImage()
-                 console.log("image file",result)
-              } catch (e) {
-                  if (ImagePicker.isCancel(e)) {
-                      console.log("User cancelled!")
-                  } else {
-                      throw e;
-                  }
-              }
-
-          },
-          Cancel: (props) => { console.log("Cancel") }
-      }}
       icon={()=>(
            <Entypo
             name={"image"}
             size={22}
             color={"#aaa"}
+            onPress={pickImage}
           />)}
   />
     );
