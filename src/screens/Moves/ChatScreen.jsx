@@ -12,7 +12,8 @@ import {
   GiftedChat,
   Send,
   InputToolbar,
-  Bubble
+  Bubble,
+  Actions
 } from "react-native-gifted-chat";
 import { createConsumer } from "@rails/actioncable";
 import { DOMAIN } from "../../constants/ApiOomovers";
@@ -25,7 +26,6 @@ const consumer = createConsumer(`ws://${DOMAIN}/cable?api_only=true`);
 
 function ChatScreen(props) {
   const [userId, setUserId] = useState(null);
-  const [image, setImage] = useState(null);
 
   useLayoutEffect(() => {
     props.getMessages(props.chatroomId);
@@ -52,26 +52,20 @@ function ChatScreen(props) {
 
   const pickImage = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.All,
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
       aspect: [4, 3],
       quality: 1
     });
     if (!result.cancelled) {
-      setImage(result.uri);
-      let idimg =
-        Math.random()
-          .toString(36)
-          .substring(2, 15) +
-        Math.random()
-          .toString(36)
-          .substring(2, 15);
+      let localUri = result?.uri;
+      let filename = localUri.split('/').pop();
       const formdata = new FormData();
       formdata.append("chatroom_id", props.chatroomId);
       formdata.append("chatroom_name", "crew");
       formdata.append("avatar", {
-        name: `${idimg}.png`,
+        name: `${filename}.png`,
         type: "image/png",
-        uri: Platform.OS !== "android" ? "file://" + result?.uri : result?.uri
+        uri: Platform.OS !== "android" ? "file://" + localUri : localUri
       });
       await ChatImages(formdata).then(res => {
         if (res?.status === "ok") {
@@ -175,14 +169,16 @@ function ChatScreen(props) {
 
   function renderActions(props) {
     return (
-      <View style={{ marginBottom: 10, marginLeft: 10 }}>
-        <Entypo
-          name={"attachment"}
-          size={28}
-          color={"#aaa"}
-          onPress={() => pickImage()}
-        />
-      </View>
+      <Actions
+      {...props}
+      icon={()=>(
+           <Entypo
+            name={"image"}
+            size={22}
+            color={"#aaa"}
+            onPress={pickImage}
+          />)}
+  />
     );
   }
 
