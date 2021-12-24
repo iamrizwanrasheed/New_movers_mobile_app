@@ -58,11 +58,11 @@ export default function SideBar({ navigation }) {
         <ContentDarkLogo>
           <Image style={{ width: "90%", height: "50%" }} source={DarkLogo} />
         </ContentDarkLogo>
-        <View style={{marginLeft:10}}>
-          <Text>
+        <View style={{marginLeft:19}}>
+          <Text style={{fontWeight:"900",fontFamily: "OpenSans-bold",fontSize:16,paddingBottom:4}}>
             {company_state}
           </Text>
-          <Text>
+          <Text style={{fontWeight:"600",fontFamily: "OpenSans-bold",}}>
             {user_state}
           </Text>
         </View>
