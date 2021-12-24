@@ -94,7 +94,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
       quality: 1
     });
     if (!result.cancelled) {
-      setImages([...images, { image_url: result.uri }]);
       setNewUploadingimages([{ image_url: result.uri }]);
     }
     closeActionSheet();
@@ -159,7 +158,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
             : item?.image_url
       });
     });
-    // setNewUploadingimages([]);
   };
   const UploadImage = async () => {
     setloading(true);
@@ -168,6 +166,9 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
     formdata.append("move_room_id", roomData?.id);
     await RoomImages(formdata).then(res => {
       if (res?.status === "ok") {
+        setImages([]);
+        let data=res?.data[0]?.all_images;
+        setImages(data);
       } else {
         setloading(false);
         Alert.alert("Image is Not Uploaded", "Plaese try again");
@@ -257,7 +258,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
           >
             <FlatList
              data={images}
-            numColumns={3}
+             numColumns={3}
              keyExtractor={(item) => item.id}
              renderItem = {({ item }) =>(
                  <ImageInput
@@ -342,7 +343,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
           closeActionSheet={closeActionSheet}
           setImages={multipleimages => {
             setNewUploadingimages(multipleimages);
-            setImages([...images,...multipleimages]);
           }}
         />
       </RBSheet>
