@@ -878,7 +878,7 @@ function MoveDetailScreen(props) {
               {stateData && stateData.what ? (
                 <ExpandableCard
                   cardType={cardType}
-                  clearData={() => setShowContentWhat("")}
+                  clearData={() => setShowContentWhat("what")}
                   currentConteShow={showContentWhat}
                   icon="suitcase"
                   info={

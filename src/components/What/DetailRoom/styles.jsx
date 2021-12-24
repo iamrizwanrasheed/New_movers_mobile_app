@@ -11,7 +11,8 @@ const styles = StyleSheet.create({
     marginTop:100,
     marginBottom:160,
     borderRadius:10,
-    justifyContent: "flex-start"
+    justifyContent: "flex-start",
+    minHeight:300
   },
   photoModal: {
     alignSelf: "center",
@@ -61,17 +62,19 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     backgroundColor: "#fff",
-    borderRadius: 15,
+    borderRadius: 5,
     height: 85,
     justifyContent: "center",
     marginVertical: 10,
     overflow: "hidden",
     width: 85,
-    marginRight: 10
+    marginRight: 10,
+    borderColor:"#CCC",
+    borderWidth:1
   },
   image: {
     height: "100%",
-    width: "100%"
+    width: "100%",
   },
   Btn: {
     alignSelf: "flex-end",
