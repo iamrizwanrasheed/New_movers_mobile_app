@@ -6,13 +6,15 @@ const styles = StyleSheet.create({
   modal: {
     alignSelf: "center",
     flex: 1,
-    width: "85%",
+    width: "100%",
+    height:"100%",
     backgroundColor:"#fff",
     marginTop:100,
-    marginBottom:160,
-    borderRadius:10,
+    // marginBottom:160,
+    // borderRadius:10,
     justifyContent: "flex-start",
-    minHeight:300
+    minHeight:300,
+    margin:0
   },
   photoModal: {
     alignSelf: "center",
@@ -63,11 +65,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#fff",
     borderRadius: 5,
-    height: 85,
+    height: 105,
     justifyContent: "center",
     marginVertical: 10,
     overflow: "hidden",
-    width: 85,
+    width: 105,
     marginRight: 10,
     borderColor:"#CCC",
     borderWidth:1
@@ -92,7 +94,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
-    paddingBottom: 15
+    paddingBottom: 15,
   },
   inputView: {
     borderColor: "#ccc",

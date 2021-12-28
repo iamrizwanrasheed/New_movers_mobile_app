@@ -13,9 +13,11 @@ import {
 } from "../../../actions/Schedule/scheduleActions";
 
 import IconToggle from "./ButtonAvailable";
+import { useNavigation } from "@react-navigation/native";
 
-function ScheduleHeader({ navigation }) {
+function ScheduleHeader() {
   const screenWidth = Math.round(Dimensions.get("window").width);
+  const navigation = useNavigation();
 
   const { openMonthView, showMoverTimeAvailable } = useSelector(
     state => state.schedule

@@ -53,7 +53,9 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   };
 
   useEffect(() => {
-    setRoomData(RoomDetailes), setText(RoomDetailes.note)
+    setRoomData(RoomDetailes), 
+    setText(RoomDetailes.note),
+    setImages(RoomDetailes?.all_images)
   }, [RoomDetailes]);
   useEffect(() => {
     if (textupdate == false) 
@@ -75,7 +77,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
     setloading(true);
     await deleteRoomImages(uri.id)
       .then(setImages(images.filter(imageUri => imageUri.id !== uri.id)) 
-      // || setImages(images.filter(imageUri => imageUri.image_url !== uri.image_url))
     )
       .catch(e => {
         console.log(e);
@@ -183,18 +184,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   return (
     <>
       <Modal isVisible={isvisible} style={styles.modal}>
-          {loading && (
-            <View
-              style={{
-                zIndex: 1,
-                top: "50%",
-                justifyContent: "center",
-                alignSelf: "center"
-              }}
-            >
-              <ActivityIndicator size={"large"} color={"#000000"} />
-            </View>
-          )}
           {/* <TouchableOpacity
             onPress={hide}
             style={{ zIndex: 1, alignSelf: "flex-end", top: "3.5%" }}
@@ -256,6 +245,14 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
               flex:2,
             }}
           >
+            <ActivityIndicator size={"large"} 
+              style={{                
+                zIndex: 1,
+                top: "50%",
+                justifyContent: "center",
+                alignSelf: "center",
+                position:"absolute"}} 
+              animating={loading} color={"#000000"} />
             <FlatList
              data={images}
              numColumns={3}
