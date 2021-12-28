@@ -102,7 +102,9 @@ export default function RoomList({ ItemList, roomUpdateList, deleteRoom }) {
           style={{ flex: 3, justifyContent:"center" }}
         >
           <Text style={styles.title}>{RoomDetailes.room_icon_name} </Text>
-          {RoomDetailes.note !== "null" && RoomDetailes.note !== null ? (
+          {RoomDetailes.note !== "null" 
+          && RoomDetailes.note !== null 
+          && RoomDetailes.note !== "" ? (
             <Text numberOfLines={1} style={styles.titletext}>
               {RoomDetailes.note}
             </Text>
