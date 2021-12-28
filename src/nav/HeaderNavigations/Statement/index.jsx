@@ -3,11 +3,13 @@ import { Button, Text, View, Icon } from "native-base";
 
 import { Dimensions } from "react-native";
 import styles from "./stylesNative";
+import { useNavigation } from "@react-navigation/native";
 
 const app = require("../../../../app.json");
 
-function StatementHeaderTitle({ navigation }) {
+function StatementHeaderTitle() {
   const screenWidth = Math.round(Dimensions.get("window").width);
+  const navigation = useNavigation();
 
   return (
     <View
