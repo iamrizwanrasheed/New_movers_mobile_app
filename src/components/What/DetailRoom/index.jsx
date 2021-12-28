@@ -183,7 +183,12 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   }, [newUploadingimages]);
   return (
     <>
-      <Modal isVisible={isvisible} style={styles.modal}>
+      <Modal 
+      isVisible={isvisible} 
+      style={styles.modal} 
+      backdropColor="transparent"
+      onBackdropPress={()=>hide(true)}
+      onBackButtonPress={()=>hide(true)}>
           {/* <TouchableOpacity
             onPress={hide}
             style={{ zIndex: 1, alignSelf: "flex-end", top: "3.5%" }}
@@ -279,6 +284,8 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
               ))}
             </ScrollView> */}
           </View>
+          <View style={{height:0.3,backgroundColor:"#444"}}/>
+          <View style={{height:8}}/>
           <View style={[styles.BtnView]}>
             <TouchableOpacity
               style={[
