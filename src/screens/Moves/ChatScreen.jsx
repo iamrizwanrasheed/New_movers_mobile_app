@@ -216,6 +216,12 @@ function ChatScreen(props) {
     );
   };
 
+const seen = new Set();
+const filteredArr = props.messages.filter(el => {
+  const duplicate = seen.has(el._id);
+  seen.add(el._id);
+  return !duplicate;
+});
   return (
     <View style={{ flex: 1 }}>
       <Text>{props.messages.count}</Text>
@@ -226,7 +232,7 @@ function ChatScreen(props) {
         renderSend={renderSend}
         renderBubble={renderBubble}
         renderActions={renderActions}
-        messages={props.messages}
+        messages={filteredArr}
         onSend={messagesLocal => onSend(messagesLocal)}
         user={{
           _id: userId
