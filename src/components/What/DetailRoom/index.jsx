@@ -232,7 +232,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
               {/* <Text style={styles.textList}>WHAT'S IN THIS ROOM?</Text> */}
               <ScrollView showsVerticalScrollIndicator style={styles.inputView}>
                 <TextInput
-                  value={(text=="null"||text==null)?"":text}
+                  value={(text=="null"||text==null||text==undefined)?"":text}
                   placeholder="What's in this room?"
                   placeholderTextColor={'#CCC'}
                   multiline={true}

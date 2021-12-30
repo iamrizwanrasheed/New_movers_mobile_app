@@ -199,6 +199,7 @@ export const companyValidation = async company => {
   // here you should check in a url whether or not the company exists
 
   if (company === "oomovers") {
+    await AsyncStorage.setItem("Company_Name","oomovers");
     return Promise.resolve(true);
   }
 
@@ -214,7 +215,7 @@ export const companyValidation = async company => {
 
     if (companyResponse.status === 200 && companyResponse.ok) {
       const credentials = await companyResponse.json();
-
+      await AsyncStorage.setItem("Company_Name", credentials.name);
       await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
       return Promise.resolve(true);
     }

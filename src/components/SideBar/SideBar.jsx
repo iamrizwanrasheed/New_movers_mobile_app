@@ -33,7 +33,7 @@ export default function SideBar({ navigation }) {
   const [user_state, set_user_state] = useState("");
   const [company_state, set_company_state] = useState("");
   async function loadUser() {
-    const companyStorage = await AsyncStorage.getItem("company");
+    const companyStorage = await AsyncStorage.getItem("Company_Name");
     const userStorage = await AsyncStorage.getItem("current_username");
     set_user_state(userStorage);
     set_company_state(companyStorage);
