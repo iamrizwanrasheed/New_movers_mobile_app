@@ -395,7 +395,7 @@ function LoggedOutRouter() {
       initialRouteName="LoginStack"
     >
       <Stack.Screen name="LoginStack" component={LoginStack} />
-      <Stack.Screen name="Home" component={AppNavigator} />
+      <Stack.Screen name="Home" component={LoggedInRouter} />
     </Stack.Navigator>
   );
 }
