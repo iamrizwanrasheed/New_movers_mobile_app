@@ -105,7 +105,8 @@ export default function RoomList({ ItemList, roomUpdateList, deleteRoom }) {
           {RoomDetailes.note !== "null" 
           && RoomDetailes.note !== null 
           && RoomDetailes.note !== ""
-          && RoomDetailes.note !== undefined ? (
+          && RoomDetailes.note !== undefined
+          && RoomDetailes.note !== "undefined" ? (
             <Text numberOfLines={1} style={styles.titletext}>
               {RoomDetailes.note}
             </Text>
