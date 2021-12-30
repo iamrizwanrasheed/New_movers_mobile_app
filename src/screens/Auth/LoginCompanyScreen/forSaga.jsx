@@ -34,7 +34,7 @@ function LoginCompanyScreen({ navigation: { navigate } }) {
     // here validation if company exist
 
     try {
-      // await AsyncStorage.setItem("company", company);
+      await AsyncStorage.setItem("company", company);
       dispatch(companyActions.company_request({ company, navigate }));
     } catch (err) {
       // console.log(err);
