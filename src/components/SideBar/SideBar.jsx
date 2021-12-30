@@ -46,7 +46,7 @@ export default function SideBar({ navigation }) {
   function logout() {
     try {
       AsyncStorage.clear();
-      navigation.navigate("LoginStack", { screen: "LoginCompany" });
+      navigation.navigate("LoginStack", { screen: "CompanyMenu" });
     } catch (err) {
       // console.log(err);
     }
