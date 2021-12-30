@@ -45,8 +45,8 @@ const styles = StyleSheet.create({
     color: "#444444",
   },
   removeIcon:{
-    width: 35,
-    height: 35,
+    width: 30,
+    height: 30,
     borderRadius: 20,
     backgroundColor: "#888888",
     justifyContent: "center",

@@ -32,7 +32,7 @@ function ImageInput({ imageUri, handleFilter }) {
         onPress={handleRemove}
       >
         <View style={{ borderRadius: 50, backgroundColor: "#444" }}>
-          <AntDesign color="#EEE" name="closecircle" size={20} />
+          <AntDesign color="#EEE" name="closecircle" size={15} />
         </View>
       </TouchableOpacity>
       <TouchableOpacity

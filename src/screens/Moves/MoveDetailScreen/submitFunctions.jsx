@@ -624,7 +624,7 @@ async function updateRoomData(
   items,
   whatRoomsDetails
 ) {
-  console.log(items)
+  // console.log(typeof(items.note.trim()))
   setLoadingfun(true);
   const token = await AsyncStorage.getItem("access_token");
   const company = await AsyncStorage.getItem("company");
@@ -641,7 +641,7 @@ async function updateRoomData(
     // },
     {
       fieldId: `move_record_room[note]`,
-      value: items.note
+      value: items.note?.trim()
     }
   );
   const { data } = await updateMoveDetails(

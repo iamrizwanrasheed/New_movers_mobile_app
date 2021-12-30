@@ -20,7 +20,7 @@ export function formatAMPM(date) {
   hours = hours || 12; // the hour '0' should be '12'
   hours = hours <= 9 ? `0${hours}` : hours;
   minutes = minutes <= 9 ? `0${minutes}` : minutes;
-  const strTime = `${hours}:${minutes} ${ampm}`;
+  const strTime = `${hours}:${minutes}${ampm}`;
   return strTime;
 }
 export function getHourAMPM(hours) {
@@ -34,7 +34,11 @@ export function getHourAMPM(hours) {
 export function getDateTimeAMPM(date) {
   var newDate = new Date(date);
   var time = formatAMPM(newDate);
-  var dateAndYear = newDate.toDateString();
+  var dateAndYear = newDate
+    .toDateString()
+    .split(" ")
+    .slice(1)
+    .join(" ");
   const strDate = `${time} ${dateAndYear}`;
   return strDate;
 }

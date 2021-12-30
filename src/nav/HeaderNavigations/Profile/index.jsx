@@ -5,11 +5,13 @@ import React from "react";
 
 import { Text, View, Button, Icon } from "native-base";
 import { Dimensions, Platform } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 const app = require("../../../../app.json");
 
-function ProfileHeaderTitle({ navigation }) {
+function ProfileHeaderTitle() {
   const screenWidth = Math.round(Dimensions.get("window").width);
+  const navigation = useNavigation();
 
   // const [margin_for_title, set_margin_for_title] = useState(
   //   Platform.OS === "ios"
@@ -88,7 +90,9 @@ function ProfileHeaderTitle({ navigation }) {
   );
 }
 
-function ProfileHeaderLeft({ navigation }) {
+function ProfileHeaderLeft() {
+  const navigation = useNavigation();
+
   return (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <Button transparent onPress={() => navigation.openDrawer()}>

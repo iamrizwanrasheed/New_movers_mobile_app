@@ -7,7 +7,8 @@ import {
   ScrollView,
   TextInput,
   Alert,
-  ActivityIndicator
+  ActivityIndicator,
+  FlatList
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import Modal from "react-native-modal";
@@ -52,7 +53,9 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   };
 
   useEffect(() => {
-    setRoomData(RoomDetailes), setText(RoomDetailes.note)
+    setRoomData(RoomDetailes), 
+    setText(RoomDetailes.note),
+    setImages(RoomDetailes?.all_images)
   }, [RoomDetailes]);
   useEffect(() => {
     if (textupdate == false) 
@@ -70,10 +73,11 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
     const { granted } = await ImagePicker.requestCameraPermissionsAsync();
     if (!granted) alert("You need to enable permission to access the Camera.");
   };
-  const handleRemove = uri => {
+  const handleRemove =async (uri) => {
     setloading(true);
-    deleteRoomImages(uri.id)
-      .then(setImages(images.filter(imageUri => imageUri.id !== uri.id)))
+    await deleteRoomImages(uri.id)
+      .then(setImages(images.filter(imageUri => imageUri.id !== uri.id)) 
+    )
       .catch(e => {
         console.log(e);
       });
@@ -91,7 +95,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
       quality: 1
     });
     if (!result.cancelled) {
-      setImages([...images, { image_url: result.uri }]);
       setNewUploadingimages([{ image_url: result.uri }]);
     }
     closeActionSheet();
@@ -156,7 +159,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
             : item?.image_url
       });
     });
-    // setNewUploadingimages([]);
   };
   const UploadImage = async () => {
     setloading(true);
@@ -165,6 +167,9 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
     formdata.append("move_room_id", roomData?.id);
     await RoomImages(formdata).then(res => {
       if (res?.status === "ok") {
+        setImages([]);
+        let data=res?.data[0]?.all_images;
+        setImages(data);
       } else {
         setloading(false);
         Alert.alert("Image is Not Uploaded", "Plaese try again");
@@ -178,20 +183,12 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   }, [newUploadingimages]);
   return (
     <>
-      <Modal isVisible={isvisible} style={styles.modal}>
-        <View style={{ flex: 1, justifyContent: "center" }}>
-          {loading && (
-            <View
-              style={{
-                zIndex: 1,
-                top: "40%",
-                justifyContent: "center",
-                alignSelf: "center"
-              }}
-            >
-              <ActivityIndicator size={"large"} color={"#000000"} />
-            </View>
-          )}
+      <Modal 
+      isVisible={isvisible} 
+      style={styles.modal} 
+      backdropColor="transparent"
+      onBackdropPress={()=>hide(true)}
+      onBackButtonPress={()=>hide(true)}>
           {/* <TouchableOpacity
             onPress={hide}
             style={{ zIndex: 1, alignSelf: "flex-end", top: "3.5%" }}
@@ -200,7 +197,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
           </TouchableOpacity> */}
           <View style={styles.header}>
             <Image
-              style={{ width: 100, height: 100 }}
+              style={{ width: 48, height: 48 }}
               source={{ uri: roomData.image }}
             />
             <Text style={styles.titleModal}>{roomData.room_icon_name}</Text>
@@ -235,7 +232,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
               {/* <Text style={styles.textList}>WHAT'S IN THIS ROOM?</Text> */}
               <ScrollView showsVerticalScrollIndicator style={styles.inputView}>
                 <TextInput
-                  value={text}
+                  value={(text=="null"||text==null)?"":text}
                   placeholder="What's in this room?"
                   placeholderTextColor={'#CCC'}
                   multiline={true}
@@ -248,15 +245,35 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
 
           <View
             style={{
-              flexDirection: "row",
-              backgroundColor: "#fff",
-              padding: 10
+              // flexDirection: "row",
+              padding: 10,
+              flex:2,
             }}
           >
-            <ScrollView
+            <ActivityIndicator size={"large"} 
+              style={{                
+                zIndex: 1,
+                top: "50%",
+                justifyContent: "center",
+                alignSelf: "center",
+                position:"absolute"}} 
+              animating={loading} color={"#000000"} />
+            <FlatList
+             data={images}
+             numColumns={3}
+             keyExtractor={(item) => item.id}
+             renderItem = {({ item }) =>(
+                 <ImageInput
+                 imageUri={item.image_url}
+                 handleFilter={() => handleRemove(item)}
+               />
+             )}
+           />
+            {/* <ScrollView
               ref={scrollView}
               horizontal
               onContentSizeChange={() => scrollView.current.scrollToEnd()}
+              style={{flexDirection:"row" }}
             >
               {images?.map(uri => (
                 <ImageInput
@@ -265,8 +282,10 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
                   handleFilter={() => handleRemove(uri)}
                 />
               ))}
-            </ScrollView>
+            </ScrollView> */}
           </View>
+          <View style={{height:0.3,backgroundColor:"#444"}}/>
+          <View style={{height:8}}/>
           <View style={[styles.BtnView]}>
             <TouchableOpacity
               style={[
@@ -295,7 +314,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
               </Text>
             </TouchableOpacity>
           </View>
-        </View>
       </Modal>
       <Modal isVisible={modal} style={[styles.photoModal, { zIndex: 1 }]}>
         <TouchableOpacity style={styles.listItem} onPress={handlePress}>
@@ -329,7 +347,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
           closeActionSheet={closeActionSheet}
           setImages={multipleimages => {
             setNewUploadingimages(multipleimages);
-            setImages([...images,...multipleimages]);
           }}
         />
       </RBSheet>

@@ -4,9 +4,11 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { Icon, Button, Text, View } from "native-base";
 
 import styles from "./stylesNative";
+import { useNavigation } from "@react-navigation/native";
 
-function HeaderSchedule({ navigation, openModalTruck, profileInTruck }) {
+function HeaderSchedule({ openModalTruck, profileInTruck }) {
   const screenWidth = Math.round(Dimensions.get("window").width);
+  const navigation = useNavigation();
 
   return (
     <View
