@@ -9,6 +9,7 @@ import {
 import { Container, Content, List, ListItem } from "native-base";
 
 import { ContentDarkLogo, TextVersionApp, ContentList, Title } from "./styles";
+import { useSelector } from "react-redux";
 
 const app = require("../../../app.json");
 const DarkLogo = require("../../images/drawer-logo.png");
@@ -32,21 +33,26 @@ export default function SideBar({ navigation }) {
 
   const [user_state, set_user_state] = useState("");
   const [company_state, set_company_state] = useState("");
+  const { user } = useSelector(state => state.user);
+
+  async function loadCompany() {
+    const companyStorage = await AsyncStorage.getItem("Company_Name");
+    set_company_state(companyStorage);
+  }
   async function loadUser() {
-    const companyStorage = await AsyncStorage.getItem("company");
     const userStorage = await AsyncStorage.getItem("current_username");
     set_user_state(userStorage);
-    set_company_state(companyStorage);
   }
 
   useEffect(() => {
-      loadUser();
-  }, []);
+    loadCompany();
+    loadUser();
+  }, [user]);
 
   function logout() {
     try {
-      AsyncStorage.clear();
-      navigation.navigate("LoginStack", { screen: "LoginCompany" });
+       AsyncStorage.clear()
+      navigation.navigate("LoginStack", { screen: "LoginCompany" })
     } catch (err) {
       // console.log(err);
     }
