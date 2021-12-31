@@ -48,6 +48,7 @@ import StatementHeaderTitle from "./HeaderNavigations/Statement";
 import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
 import { NotificationsHeaderTitle } from "./HeaderNavigations/Notifications";
 import { AsyncStorage } from "react-native";
+import CompanyMenu from "../screens/Auth/CompanyPage";
 
 // import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
@@ -363,8 +364,13 @@ function LoginStack() {
   return (
     <Stack.Navigator initialRouteName="LoginCompany">
       <Stack.Screen
-        name="LoginCompany"
+        name="CompanyMenu"
         component={LoginCompanyContainer}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="LoginCompany"
+        component={CompanyMenu}
         options={{ headerShown: false }}
       />
       <Stack.Screen name="Login" component={LoginContainer} />
