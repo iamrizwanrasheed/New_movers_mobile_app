@@ -14,11 +14,11 @@ function AddPhoto() {
     }
     return (
         <View>
-            <ImagePicker
+            {/* <ImagePicker
             imageUris={imageUris}
             onAddImage={handleAdd}
             onRemoveImage={handleRemove}
-            />
+            /> */}
         </View>
     );
 }
