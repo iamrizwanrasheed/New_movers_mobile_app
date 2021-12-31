@@ -362,14 +362,14 @@ function AppNavigator() {
 
 function LoginStack() {
   return (
-    <Stack.Navigator initialRouteName="CompanyMenu">
+    <Stack.Navigator initialRouteName="LoginCompany">
       <Stack.Screen
-        name="LoginCompany"
+        name="CompanyMenu"
         component={LoginCompanyContainer}
         options={{ headerShown: false }}
       />
       <Stack.Screen
-        name="CompanyMenu"
+        name="LoginCompany"
         component={CompanyMenu}
         options={{ headerShown: false }}
       />

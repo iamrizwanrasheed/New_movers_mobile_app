@@ -1,7 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import { Button, Content } from 'native-base';
 import React, { useEffect, useState } from 'react';
-import { FlatList, Image, KeyboardAvoidingView, StatusBar, Text, View } from 'react-native';
+import { AsyncStorage, FlatList, Image, KeyboardAvoidingView, StatusBar, Text, View } from 'react-native';
 import { Dropdown } from "react-native-material-dropdown";
 import styles from './styles';
 
@@ -9,19 +9,19 @@ const LogoIcon = require("../../../images/logo.png");
 
 const DATA = [
   {
-    id: "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",
+    id: "1",
     title: "Company",
   },
   {
-    id: "3ac68afc-c605-48d3-a4f8-fbd91aa97f63",
+    id: "2",
     title: "Moving Crew",
   },
   {
-    id: "3ac68afc-bdjwbdjc605-48d3-a4f8-fbd91aa97f63",
+    id: "3",
     title: "Referral agent",
   },
   {
-    id: "58694a0f-3da1-471f-bd96-145571e29d72",
+    id: "4",
     title: "Customer",
   }
 ];
@@ -34,6 +34,8 @@ const Item = ({ item, onPress, backgroundColor, textColor }) => (
 
 function CompanyMenu() {
   const [selectedId, setSelectedId] = useState(null);
+  const [companyPage, setCompanyPage] = useState("");
+  const navigation= useNavigation();
 
   const renderItem = ({ item }) => {
     const backgroundColor = item.id === selectedId ? "#4285f4" : "#aaa";
@@ -42,45 +44,33 @@ function CompanyMenu() {
     return (
       <Item
         item={item}
-        onPress={() => {setSelectedId(item.id),console.log(item.id)}}
+        onPress={() => {setSelectedId(item.id),setCompanyPage(item.title)}}
         backgroundColor={{ backgroundColor }}
         textColor={{ color }}
       />
     );
   };
-
-  // const [btnPress, setBtnPress]=useState(false);
-
-
-  // let btnColour="#aaa"
-  // if(btnPress===true){
-  //   btnColour = "#4285f4";
-  // }
-  // else if(btnPress===false){
-  //   btnColour = "#aaa";
-  // }
-  // const BtnPrs=()=>{
-  //   if (btnPress===true){
-  //     setBtnPress(false)
-  //   }else {
-  //     setBtnPress(true)
-  //   }
-  // }
-  // if (cargo_alert_importance === "text_success") {
-  //   btnColour = "#4285f4";
-  // } else if (cargo_alert_importance === "text_warning") {
-  //   btnColour = "#aaa";
-  // }
-    // const[signin,setSignIn]=useState("");
-    // const navigation = useNavigation();
-    // const onChangeText=(text)=>{
-    //     setSignIn(text);
+  const NextMoveButton= async()=>{
+    if (companyPage==="Company"){
+        navigation.navigate("CompanyMenu")
+      }
+    // if (companyPage==="Moving Crew"){
+    //     await AsyncStorage.setItem("company","movingcrew");
+    //     navigation.navigate("Login")
+    //   }
+    //   if (companyPage==="Referral agent"){
+    //   await AsyncStorage.setItem("company","referralagent");
+    //   navigation.navigate("Login")
     // }
-    // useEffect(()=>{
-    //     if (signin==="Company"){
-    //         navigation.navigate("LoginCompany")
-    //     }
-    // },[signin])
+    // if (companyPage==="Customer"){
+    //   await AsyncStorage.setItem("company", movingcrew);
+    //   navigation.navigate("CompanyMenu")
+    //   }
+      // else{
+      //   alert("Please select a company for SignIn")
+      // }
+  }
+
     return (
       <KeyboardAvoidingView style={styles.container}>
           <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
@@ -139,29 +129,7 @@ function CompanyMenu() {
                 }}
                 onChangeText={text => onChangeText(text)}
               /> */}
-            {/* <View>
-            <Button onPress={BtnPrs} style={{...styles.goButton,backgroundColor:btnColour}}>
-            <Text uppercase={false} style={styles.goButtonText}>
-            Company
-            </Text>
-            </Button>
-            <Button onPress={BtnPrs} style={{...styles.goButton,backgroundColor:btnColour}}>
-            <Text uppercase={false} style={styles.goButtonText}>
-            Moving Crew
-            </Text>
-            </Button>
-            <Button onPress={BtnPrs} style={{...styles.goButton,backgroundColor:btnColour}}>
-            <Text uppercase={false} style={styles.goButtonText}>
-            Referral Agent
-            </Text>
-            </Button>
-            <Button onPress={BtnPrs} style={{...styles.goButton,backgroundColor:btnColour}}>
-            <Text uppercase={false} style={styles.goButtonText}>
-            Customer
-            </Text>
-            </Button>
-            </View> */}
-            <Button onPress={()=>console.log("presed")} style={styles.goButtonNext}>
+            <Button onPress={NextMoveButton} style={styles.goButtonNext}>
             <Text uppercase={false} style={styles.goButtonText}>
               Next
             </Text>
