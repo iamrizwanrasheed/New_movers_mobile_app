@@ -28,19 +28,17 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginBottom: 32
   },
-  textErrorContent: {
-    paddingTop: 16,
-    marginLeft: 0,
-    borderColor: "#ffff",
-    borderWidth: 0,
-    elevation: 0
-  },
-  textError: {
-    color: "red",
-    marginLeft: 32,
-    borderWidth: 0
-  },
   goButton: {
+    width: 0.97 * window.width,
+    height: 66,
+    backgroundColor: "#aaa",
+    borderRadius: 32,
+    marginTop: 15,
+    justifyContent: "center",
+    alignSelf: "center",
+    flexDirection: "row"
+  },
+  goButtonNext: {
     width: 0.4 * window.width,
     height: 56,
     backgroundColor: "#4285f4",
