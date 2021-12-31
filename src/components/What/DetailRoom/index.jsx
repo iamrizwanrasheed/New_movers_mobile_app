@@ -8,7 +8,8 @@ import {
   TextInput,
   Alert,
   ActivityIndicator,
-  FlatList
+  FlatList,
+  Linking
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import Modal from "react-native-modal";
@@ -64,15 +65,6 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
   useEffect(() => {
     updateData(roomData);
   }, [roomData]);
-  useEffect(() => {
-    requestPermission();
-    requestPermissionLibrary();
-  }, []);
-
-  const requestPermission = async () => {
-    const { granted } = await ImagePicker.requestCameraPermissionsAsync();
-    if (!granted) alert("You need to enable permission to access the Camera.");
-  };
   const handleRemove =async (uri) => {
     setloading(true);
     await deleteRoomImages(uri.id)
@@ -84,25 +76,41 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
       setloading(false);
   };
 
-  const requestPermissionLibrary = async () => {
-    const { granted } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!granted) alert("You need to enable permission to access the library.");
-  };
-
   const handlePress = async () => {
-    const result = await ImagePicker.launchCameraAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 1
-    });
-    if (!result.cancelled) {
-      setNewUploadingimages([{ image_url: result.uri }]);
+   const result = await ImagePicker.launchCameraAsync({
+    mediaTypes: ImagePicker.MediaTypeOptions.Images,
+    quality: 1
+   });
+   if (!result.cancelled) {
+    setNewUploadingimages([{ image_url: result.uri }]);
+   }
+   closeActionSheet();
+  }
+  const permissionImage=()=>{
+    Alert.alert("Open Settings","You need to enable permission to access the camera and library", [
+      { text: "Yes", onPress: () => Linking.openSettings() },
+      { text: "No" },
+    ]);
+  }
+  const requestPermissionLibrary = async () => {
+      try {
+        handlePress().catch(()=>permissionImage())
+    } catch (error) {
+      const { granted } = await ImagePicker.requestCameraPermissionsAsync();
+      if (!granted) alert("You need to enable permission to access the library.");
     }
-    closeActionSheet();
   };
 
   const pickImage = async () => {
-    refRBSheet.current.open();
-  };
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (!permission.canAskAgain || permission.status === "denied") {
+  permissionImage();
+  } else {
+  if (permission.status === "granted") {
+    refRBSheet.current.open() 
+  }
+ }
+};
 
   const getIconColor = i => {
     if (
@@ -298,7 +306,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
                   height: 45
                 }
               ]}
-              onPress={handlePress}
+              onPress={requestPermissionLibrary}
             >
               <Icon name={"camera"} type={"antdesign"} color={"#444"} />
             </TouchableOpacity>

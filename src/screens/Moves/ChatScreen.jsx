@@ -7,7 +7,7 @@ import {
   receivedChatroomMessageAction
 } from "../../actions/Moves/ChatAction";
 import { View, Text } from "native-base";
-import { AsyncStorage } from "react-native";
+import { Alert, AsyncStorage, Linking } from "react-native";
 import {
   GiftedChat,
   Send,
@@ -37,18 +37,12 @@ function ChatScreen(props) {
     handleCurrentUser();
   }, []);
 
-  useEffect(() => {
-    (async () => {
-      if (Platform.OS !== "web") {
-        const {
-          status
-        } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-        if (status !== "granted") {
-          alert("Sorry, we need camera roll permissions to make this work!");
-        }
-      }
-    })();
-  }, []);
+   const requestPermissionLibrary= async() => {
+    Alert.alert("Open Settings","You need to enable permission to access the camera and library", [
+      { text: "Yes", onPress: () => Linking.openSettings() },
+      { text: "No" },
+    ]);
+    }
 
   const pickImage = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
@@ -76,6 +70,10 @@ function ChatScreen(props) {
       });
     }
   };
+
+  const ChatImagePress=async ()=>{
+   await pickImage().catch(()=>requestPermissionLibrary())
+  }
 
   const handleCurrentUser = async () => {
     if (props.user.user == null) {
@@ -176,7 +174,7 @@ function ChatScreen(props) {
             name={"image"}
             size={22}
             color={"#aaa"}
-            onPress={pickImage}
+            onPress={ChatImagePress}
           />)}
   />
     );
