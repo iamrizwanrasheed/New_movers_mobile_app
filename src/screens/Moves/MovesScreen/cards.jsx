@@ -96,9 +96,9 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
 
   function showTextRight(routeName, valueForShow, isDue = false) {
     // in LEADS move.move_time
-    if (routeName === "LEADS") {
-      return getFormattedDateMoves(valueForShow);
-    }
+    // if (routeName === "LEADS") {
+    //   return getFormattedDateMoves(valueForShow);
+    // }
 
     // in BOOKED  move.truck_name
     if (routeName === "BOOKED") {
@@ -109,7 +109,10 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     }
 
     // in COMPLETE is move.total_cost
+    if (routeName === "COMPLETE") {
+
     return `${isDue ? "Due: " : ""}$${valueForShow}`;
+    }
   }
 
   let membersForBooked = "";
@@ -191,7 +194,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
           >
             <View>
               <View style={styles.cardNameContainer}>
-                <View style={{ flexDirection: "column", width: "45%" }}>
+                <View style={{ flexDirection: "column", width: "40%" }}>
                   <Text numberOfLines={1} style={styles.cardTextName}>
                     {move.confirmed === 0 && route?.name !== "BOOKED" ? (
                       <FontAwesome
@@ -207,10 +210,23 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     )}`}
                   </Text>
                   <Text style={styles.cardTextTime}>
-                    {`${getFormattedDateMoves(move.move_time)}`}
+                  {route?.name === "LEADS" ?
+                  (`${getFormattedDateMoves(move.created_at)}`):
+                  (`${getFormattedDateMoves(move.move_time)}`)}
                   </Text>
                 </View>
-
+            {route?.name === "LEADS" && (
+              <View style={{width:"25%"}}>
+                <Text numberOfLines={1}>{move.move_subsource_id}</Text>
+              </View>
+            )}
+            {route?.name === "LEADS" && (
+              <View style={{width:"35%"}}>
+                <Text>
+                {`${getFormattedDateMoves(move.move_time)}`}
+                  </Text>
+              </View>
+            )}
                 <View
                   style={{
                     justifyContent: "center",
@@ -381,11 +397,11 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
               </View>
             </View>
 
-            {route?.name === "LEADS" && (
+            {/* {route?.name === "LEADS" && (
               <View>
                 <Text>{move.move_subsource_id}</Text>
               </View>
-            )}
+            )} */}
             <View>
               <Text
                 style={
@@ -399,9 +415,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       }
                 }
               >
-                {route?.name === "LEADS"
-                  ? showTextRight(route?.name, move.created_at)
-                  : route?.name === "BOOKED"
+                {route?.name === "BOOKED"
                   ? showTextRight(route?.name, membersForBooked)
                   : showTextRight(
                       route?.name,

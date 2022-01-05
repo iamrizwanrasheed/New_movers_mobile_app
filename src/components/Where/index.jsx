@@ -687,7 +687,7 @@ export default function WhereSection({
 
         <View style={{ flex: 1, marginLeft: 4 }}>
           <Label style={styles.alertLabel}>
-            {stateWhere.access_alert_importance ? "ALERT STATUS" : null}
+            {stateWhere.location_from[0].access_alert_importance ? "ALERT STATUS" : null}
           </Label>
 
           <Dropdown
@@ -695,7 +695,7 @@ export default function WhereSection({
             fontSize={14}
             activeLineWidth={0}
             lineWidth={0}
-            placeholder="ALERT STATUS"
+            placeholder="Alert Status"
             placeholderStyle={{
               color: "#cccccc",
               fontFamily: "OpenSans-bold",

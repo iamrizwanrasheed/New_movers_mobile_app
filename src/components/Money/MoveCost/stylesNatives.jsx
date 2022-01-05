@@ -33,7 +33,8 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: "bold",
-    color: "gray"
+    color: "#666666",
+    fontFamily: "OpenSans-bold",
   },
   total: {
     marginTop: 12

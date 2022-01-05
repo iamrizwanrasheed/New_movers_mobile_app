@@ -73,11 +73,12 @@ const styles = StyleSheet.create({
     paddingLeft: 5,
     color: "#666666",
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: "bold",
     fontFamily: "OpenSans-bold",
     width: "100%",
     marginBottom: 3,
-    minHeight: 16
+    minHeight: 16,
+    textTransform:"uppercase"
   },
   modalBtn: {
     height: 45,

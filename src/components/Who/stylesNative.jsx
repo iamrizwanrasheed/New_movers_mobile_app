@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   },
   contentInput: {
     flex: 1,
-    marginRight: 5,
+    marginRight: 0,
     justifyContent: "center",
     alignItems: "center"
   },
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     paddingLeft: 5,
     color: "#666666",
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: "bold",
     fontFamily: "OpenSans-bold",
     width: "100%",
     marginBottom: 3,

@@ -93,7 +93,7 @@ export const send_password_email = async data => {
 
 // API for signin
 export const login = async (data, company) => {
-  function testResult(result) {
+  async function testResult(result) {
     if (result.error && result.status && result.status === "fail") {
       // console.log(result.error);
       if (result.error === "Invalid email or password") {
@@ -106,7 +106,7 @@ export const login = async (data, company) => {
     if (Array.isArray(result.errors) && result.errors.length === 1) {
       return Promise.reject(new Error(`${result.errors[0].detail}`));
     }
-
+    await AsyncStorage.setItem("current_username", result.user.name);
     return Promise.resolve(result);
   }
 
@@ -199,6 +199,8 @@ export const companyValidation = async company => {
   // here you should check in a url whether or not the company exists
 
   if (company === "oomovers") {
+    AsyncStorage.removeItem("Company_Name");
+    await AsyncStorage.setItem("Company_Name","oomovers");
     return Promise.resolve(true);
   }
 
@@ -213,8 +215,9 @@ export const companyValidation = async company => {
     });
 
     if (companyResponse.status === 200 && companyResponse.ok) {
+      AsyncStorage.removeItem("Company_Name");
       const credentials = await companyResponse.json();
-
+      await AsyncStorage.setItem("Company_Name", credentials.name);
       await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
       return Promise.resolve(true);
     }

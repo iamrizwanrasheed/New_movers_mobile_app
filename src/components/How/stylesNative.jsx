@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
   item: {
     flexDirection: "row",
     backgroundColor: "transparent",
-    margin: 5,
+    marginVertical: 5,
     padding: 10,
     borderBottomWidth: 1,
     borderBottomColor: "#ccc"

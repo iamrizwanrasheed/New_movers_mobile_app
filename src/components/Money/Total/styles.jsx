@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     color: "gray"
   },
   title: {
-    marginLeft: 5,
+    marginLeft: 0,
     fontSize: 15,
     fontWeight: "bold"
   },

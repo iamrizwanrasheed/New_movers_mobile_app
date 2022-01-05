@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   },
   cardNameContainer: {
     flexDirection: "row",
-    width: windowWidth - 20,
+    width: windowWidth - 14,
     justifyContent:"space-between"
   },
 });
