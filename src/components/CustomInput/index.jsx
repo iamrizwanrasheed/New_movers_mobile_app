@@ -123,10 +123,12 @@ function CustomInput({
             fontSize: fontSizeAnimation,
             color: colorLabelFont,
             zIndex: 10,
-            paddingLeft: marginLeftLabel ? 10 : 0
+            paddingLeft: marginLeftLabel ? 10 : 0,
+            textTransform:marginLeftLabel?'capitalize':'uppercase',
+            fontWeight:marginLeftLabel? "normal":"bold"
           }}
         >
-          {label.toUpperCase()}
+          {label}
         </Animated.Text>
 
         <TextInput

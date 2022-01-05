@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     paddingLeft: 5,
     color: "#666666",
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: "bold",
     fontFamily: "OpenSans-bold",
     width: "100%",
     marginBottom: 3,
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     marginBottom: 3,
     color: "#666666",
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: "bold",
     fontFamily: "OpenSans-bold",
     height: 17
   },
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     marginBottom: 3,
     color: "#666666",
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: "bold",
     fontFamily: "OpenSans-bold"
   },
   dateInputStyle: {
