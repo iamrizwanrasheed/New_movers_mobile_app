@@ -276,7 +276,7 @@ export default function WhenSection({ editShowSave, when }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="TIME OF DAY"
+                placeholder="Time Of Day"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -382,7 +382,7 @@ export default function WhenSection({ editShowSave, when }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="ALERT STATUS"
+                placeholder="Alert Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",

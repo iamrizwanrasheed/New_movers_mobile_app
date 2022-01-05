@@ -98,7 +98,6 @@ export default function WhatSection({
     setMoveSize(what.descriptor);
     setMoveVolume(what.cargo_cubic);
     setMoveWeight(what.cargo_weight);
-    //  setSpecialCargo("");
     setWhatNotes(what.cargo_note);
     setSelectedRoomList(whatRoomslist);
     setRoomList(allRoomsList);
@@ -662,9 +661,9 @@ export default function WhatSection({
               alignItems: "center"
             }}
           >
-            <View style={{ flex: 1, marginRight: 5 }}>
+            <View style={{ flex: 1, marginRight: 0 }}>
               <Label numberOfLines={1} style={styles.lablenew}>
-                Special Cargo
+                {specialCargo.length !==0?"Special Cargo":""}
               </Label>
               <Dropdown
                 value={specialCargo}

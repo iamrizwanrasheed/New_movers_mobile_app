@@ -1,5 +1,5 @@
 /* eslint-disable camelcase */
-import React, { useState, useLayoutEffect } from "react";
+import React, { useState, useLayoutEffect, useEffect } from "react";
 import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
 
 import { Dropdown } from "react-native-material-dropdown";
@@ -23,15 +23,15 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
   const [homePhone, setHomePhone] = useState(who?.home_phone || "");
   const [workPhone, setWorkPhone] = useState(who?.work_phone || "");
   // const [moveType, setMoveType] = useState(who?.move_type || "");
-  const [notes, setNotes] = useState(move?.who_note || "");
+  const [notes, setNotes] = useState("");
   const [moveTypeAlert, setMoveTypeAlert] = useState(
     who?.move_type_alert || ""
   );
   const [moveTypeAlertImportance, setMoveTypeAlertImportance] = useState(
     who?.move_type_alert_importance || ""
   );
-  const [source, setSource] = useState(move.move_source_id);
-  const [subSource, setSubSource] = useState(move.move_subsource_id);
+  const [source, setSource] = useState("");
+  const [subSource, setSubSource] = useState("");
   const [subSourceData, setSubSourceData] = useState([]);
 
   useLayoutEffect(() => {
@@ -43,8 +43,22 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
     setHomePhone(who?.home_phone || "");
     setWorkPhone(who?.work_phone || "");
     // setMoveType(who?.move_type || "");
-    setNotes(move?.who_note || "");
+
   }, [who, permissions]);
+  useEffect(()=>{
+    if(move?.who_note !== "undefined" && move?.who_note !== undefined && move?.who_note !== null )
+    {
+      setNotes(move?.who_note );
+    }
+    if(move?.move_source_id !== "undefined" && move?.move_source_id !== undefined && move?.move_source_id !==null )
+    {
+      setSource(move?.move_source_id );
+    }
+    if(move?.move_subsource_id !== "undefined" && move?.move_subsource_id !== undefined && move?.move_subsource_id !==null )
+    {
+      setSubSource(move?.move_subsource_id );
+    }
+  },[move])
 
   useLayoutEffect(() => {
     // return () => {

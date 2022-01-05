@@ -213,7 +213,7 @@ export default function HowSection({
                   paddingLeft: 5,
                   color: "#666666",
                   fontSize: 12,
-                  fontWeight: "600",
+                  fontWeight: "bold",
                   fontFamily: "OpenSans-bold",
                   width: "100%",
                   marginBottom: 3,
@@ -228,7 +228,7 @@ export default function HowSection({
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="WORK GROUP"
+                placeholder="Work Group"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -385,9 +385,10 @@ export default function HowSection({
                   paddingLeft: 5,
                   color: "#666666",
                   fontSize: 12,
-                  fontWeight: "600",
+                  fontWeight: "bold",
                   fontFamily: "OpenSans-bold",
                   width: "100%",
+                  marginBottom: 3,
                   minHeight: 16
                 }}
               >
@@ -399,7 +400,7 @@ export default function HowSection({
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="NO OF MOVERS"
+                placeholder="No of Movers"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -544,7 +545,7 @@ export default function HowSection({
                   paddingLeft: 5,
                   color: "#666666",
                   fontSize: 12,
-                  fontWeight: "600",
+                  fontWeight: "bold",
                   fontFamily: "OpenSans-bold",
                   width: "100%",
                   marginBottom: 3,
@@ -559,7 +560,7 @@ export default function HowSection({
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="ALERT STATUS"
+                placeholder="Alert Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -602,7 +603,7 @@ export default function HowSection({
             </View>
           </View>
           <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 2, marginRight: 5 }}>
+            <View style={{ flex: 2, marginRight: 0 }}>
               {/* <Label
                 style={{
                   paddingLeft: 5,

@@ -161,7 +161,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                   marginBottom: 3,
                   color: "#666666",
                   fontSize: 12,
-                  fontWeight: "600",
+                  fontWeight: "bold",
                   fontFamily: "OpenSans-bold",
                   width: "100%",
                   minHeight: 16
@@ -175,7 +175,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="STATUS"
+                placeholder="Status"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
@@ -231,7 +231,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                   marginBottom: 3,
                   color: "#666666",
                   fontSize: 12,
-                  fontWeight: "600",
+                  fontWeight: "bold",
                   fontFamily: "OpenSans-bold",
                   width: "100%",
                   minHeight: 16
@@ -245,7 +245,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 fontSize={14}
                 activeLineWidth={0}
                 lineWidth={0}
-                placeholder="RATING"
+                placeholder="Rating"
                 placeholderStyle={{
                   color: "#cccccc",
                   fontFamily: "OpenSans-bold",
