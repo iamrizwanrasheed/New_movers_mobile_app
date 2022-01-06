@@ -19,6 +19,7 @@ import {
 import styles from "./stylesNatives";
 import { handleNotificationPress } from "../../utils/navigation";
 import { getDateTimeAMPM } from "../../utils/helperFunction";
+import { useFocusEffect } from "@react-navigation/native";
 
 function Notifications(props) {
   const [notification, setNotifications] = useState([]);
@@ -28,6 +29,17 @@ function Notifications(props) {
     if (response.status === "ok") setNotifications(response.data);
     props.setRefreshing(false);
   };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      props.setRefreshing(true);
+      GetNotification()
+      return () => {
+        // Do something when the screen is unfocused
+        // Useful for cleanup functions
+      };
+    }, [])
+  );
 
   useEffect(() => {
     GetNotification();
