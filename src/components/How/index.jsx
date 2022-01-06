@@ -225,7 +225,12 @@ export default function HowSection({
 
               <Dropdown
                 value={workGroup || 0}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Work Group"
@@ -356,7 +361,7 @@ export default function HowSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 label="TRUCK"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{
@@ -397,7 +402,12 @@ export default function HowSection({
 
               <Dropdown
                 value={noofMovers || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="No of Movers"
@@ -523,7 +533,7 @@ export default function HowSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={styles.inputContainerStyle}
                 label="HOW ALERT"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -557,7 +567,12 @@ export default function HowSection({
 
               <Dropdown
                 value={moveTypeAlert || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Alert Status"
@@ -652,7 +667,7 @@ export default function HowSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={styles.inputContainerStyle}
                 label="NOTES"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}

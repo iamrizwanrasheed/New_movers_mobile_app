@@ -139,6 +139,8 @@ function CustomInput({
             fontSize: fontSizeInput,
             color: textColor || "#555",
             paddingLeft: 10,
+            fontFamily: "OpenSans-bold",
+            fontWeight:"normal",
             ...inputStyle
           }}
           onFocus={handleFocus}

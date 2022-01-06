@@ -107,7 +107,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 label="NOTES"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{
@@ -172,7 +172,12 @@ export default function ReviewComponent({ Review, editShowSave }) {
 
               <Dropdown
                 value={status || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Status"
@@ -242,7 +247,12 @@ export default function ReviewComponent({ Review, editShowSave }) {
 
               <Dropdown
                 value={rating || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Rating"
@@ -390,7 +400,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 label="REVIEW"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{
@@ -459,7 +469,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 label="REVIEW LINK"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{
