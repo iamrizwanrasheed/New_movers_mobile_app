@@ -518,7 +518,12 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
               <Dropdown
                 value={source || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Source"
@@ -590,7 +595,12 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
               <Dropdown
                 value={subSource || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Sub Source"
@@ -689,7 +699,12 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
 
               <Dropdown
                 value={moveTypeAlertImportance || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Alert Status"

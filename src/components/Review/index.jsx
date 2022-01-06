@@ -172,7 +172,12 @@ export default function ReviewComponent({ Review, editShowSave }) {
 
               <Dropdown
                 value={status || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Status"
@@ -242,7 +247,12 @@ export default function ReviewComponent({ Review, editShowSave }) {
 
               <Dropdown
                 value={rating || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Rating"

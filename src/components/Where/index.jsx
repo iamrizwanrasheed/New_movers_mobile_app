@@ -692,7 +692,12 @@ export default function WhereSection({
 
           <Dropdown
             value={stateWhere.location_from[0].access_alert_importance || ""}
-            fontSize={14}
+            fontSize={12}
+            style={{
+              fontWeight:"normal",
+              fontFamily: "OpenSans-bold"
+            }}
+            placeholderTextColor="#cccccc"
             activeLineWidth={0}
             lineWidth={0}
             placeholder="Alert Status"

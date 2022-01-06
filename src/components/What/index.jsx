@@ -337,7 +337,12 @@ export default function WhatSection({
               </Label>
               <Dropdown
                 value={moveType || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Move Type"
@@ -437,7 +442,12 @@ export default function WhatSection({
               </Label>
               <Dropdown
                 value={moveSize || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Move Size"
@@ -669,7 +679,12 @@ export default function WhatSection({
                 value={specialCargo}
                 data={specialCargosList}
                 onChangeText={onChangeSpecialCargo}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Special Cargo"
@@ -776,7 +791,12 @@ export default function WhatSection({
               </Label>
               <Dropdown
                 value={moveTypeInfo || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Alert Status"

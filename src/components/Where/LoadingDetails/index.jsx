@@ -207,7 +207,12 @@ export default function LoadingDetails({
 
                     <Dropdown
                       value={loadingDetails?.building_type || ""}
-                      fontSize={14}
+                      fontSize={12}
+                      style={{
+                        fontWeight:"normal",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      placeholderTextColor="#cccccc"
                       activeLineWidth={0}
                       lineWidth={0}
                       placeholder="BUILDING TYPE"
@@ -278,7 +283,12 @@ export default function LoadingDetails({
 
                     <Dropdown
                       value={loadingDetails?.floor_level || ""}
-                      fontSize={14}
+                      fontSize={12}
+                      style={{
+                        fontWeight:"normal",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      placeholderTextColor="#cccccc"
                       activeLineWidth={0}
                       lineWidth={0}
                       placeholder="FLOOR LEVEL"
@@ -343,7 +353,12 @@ export default function LoadingDetails({
 
                     <Dropdown
                       value={loadingDetails?.parking || ""}
-                      fontSize={14}
+                      fontSize={12}
+                      style={{
+                        fontWeight:"normal",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      placeholderTextColor="#cccccc"
                       activeLineWidth={0}
                       lineWidth={0}
                       placeholder="PARKING"
