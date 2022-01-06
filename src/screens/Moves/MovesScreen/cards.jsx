@@ -111,7 +111,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     // in COMPLETE is move.total_cost
     if (routeName === "COMPLETE") {
 
-    return `${isDue ? "Due: " : ""}$${valueForShow}`;
+    return `${isDue ? "Due: " : ""}${valueForShow}`;
     }
   }
 
@@ -205,7 +205,9 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     ) : null}
                     {`${getFormattedClientName(
                       (route?.name === "COMPLETE"
-                        ? move.name
+                        ? move.name: 
+                        route?.name === "LEADS"?
+                        move.move_contract_name
                         : move.client_name) || ""
                     )}`}
                   </Text>
@@ -227,6 +229,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </Text>
               </View>
             )}
+              {route?.name === "BOOKED" && (
                 <View
                   style={{
                     justifyContent: "center",
@@ -238,11 +241,40 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     {showCrewNames()}
                   </Text>
                 </View>
+                )}
+                {route?.name === "BOOKED" && (
+                <View style={{width:"5%"}}>
                 {move.is_oo_move && (
                   <View style={{ justifyContent: "center" }}>
                     <FontAwesome name="heart" size={14} color="#bf0a30" />
                   </View>
                 )}
+                </View>
+                )}
+                {route?.name === "COMPLETE" && (
+                <View>
+                 <Text
+                   style={
+                     route?.name === "COMPLETE" && parseInt(move.balance_due) !== 0
+                       ? {
+                           color: "red",
+                           fontWeight: "bold"
+                         }
+                       : {
+                           color: "#444"
+                         }
+                   }
+                 >
+                   {route?.name === "COMPLETE" &&
+                    showTextRight(
+                      route?.name,
+                      parseInt(move.balance_due) === 0
+                        ? "$" + move.total_cost
+                        : `Due: $${move.balance_due}`
+                    )}
+              </Text>
+              </View>
+              )}
               </View>
 
               <View
@@ -402,7 +434,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                 <Text>{move.move_subsource_id}</Text>
               </View>
             )} */}
-            <View>
+            {/* <View>
               <Text
                 style={
                   route?.name === "COMPLETE" && parseInt(move.balance_due) !== 0
@@ -424,7 +456,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                         : `Due: $${move.balance_due}`
                     )}
               </Text>
-            </View>
+            </View> */}
           </View>
 
           <View
