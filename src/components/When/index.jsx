@@ -362,7 +362,7 @@ export default function WhenSection({ editShowSave, when }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 label="TRUCK"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{
@@ -467,7 +467,7 @@ export default function WhenSection({ editShowSave, when }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 label="WHEN NOTES"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{

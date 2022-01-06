@@ -454,7 +454,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="ACCESS CODE"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{
@@ -526,7 +526,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="STAIRS"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{
@@ -585,7 +585,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="PACES"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{
@@ -670,7 +670,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="STAIRS"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{
@@ -730,7 +730,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="PACES"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{

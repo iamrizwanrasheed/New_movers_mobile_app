@@ -336,7 +336,7 @@ export default function WhereSection({
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="ADDRESS"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -371,7 +371,7 @@ export default function WhereSection({
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="CITY"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -502,7 +502,7 @@ export default function WhereSection({
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="ADDRESS"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -536,7 +536,7 @@ export default function WhereSection({
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="CITY"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -668,7 +668,7 @@ export default function WhereSection({
             }}
             focusColorLabel="#666666"
             fontSizeLabel={12}
-            fontSizeInput={14}
+            fontSizeInput={12}
             inputContainerStyle={styles.inputContainerStyle}
             label="WHERE ALERT"
             labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -773,7 +773,7 @@ export default function WhereSection({
             }}
             focusColorLabel="#666666"
             fontSizeLabel={12}
-            fontSizeInput={14}
+            fontSizeInput={12}
             inputContainerStyle={styles.inputContainerStyle}
             label="NOTES"
             labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}

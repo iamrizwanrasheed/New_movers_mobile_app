@@ -505,7 +505,7 @@ export default function WhatSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={{
                   width: "100%",
                   height: 56.2,
@@ -553,7 +553,7 @@ export default function WhatSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={{
                   width: "100%",
                   height: 56.2,
@@ -761,7 +761,7 @@ export default function WhatSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={{
                   width: "100%",
                   height: 56.2,
@@ -882,7 +882,7 @@ export default function WhatSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={styles.inputContainerStyle}
                 label="NOTES"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}

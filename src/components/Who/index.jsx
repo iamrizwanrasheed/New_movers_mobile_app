@@ -191,7 +191,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="NAME"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -245,7 +245,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="PHONE NUMBER"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -305,7 +305,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="PHONE"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -367,7 +367,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="WORK PHONE"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -424,7 +424,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   }}
                   focusColorLabel="#666666"
                   fontSizeLabel={12}
-                  fontSizeInput={14}
+                  fontSizeInput={12}
                   inputContainerStyle={styles.inputContainerStyle}
                   label="EMAIL"
                   labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -665,7 +665,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={styles.inputContainerStyle}
                 label="WHO ALERT"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
@@ -782,7 +782,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={styles.inputContainerStyle}
                 label="NOTES"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
