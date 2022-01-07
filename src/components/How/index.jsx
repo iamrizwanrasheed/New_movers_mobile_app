@@ -233,6 +233,7 @@ export default function HowSection({
                 placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
+                baseColor={'#cccccc'}
                 placeholder="Work Group"
                 placeholderStyle={{
                   color: "#cccccc",
@@ -457,6 +458,7 @@ export default function HowSection({
                 ]}
                 inputContainerStyle={{ paddingLeft: 7 }}
                 labelHeight={15}
+                baseColor={'#cccccc'}
                 pickerStyle={{
                   borderBottomColor: "transparent",
                   paddingLeft: 8,
@@ -603,6 +605,7 @@ export default function HowSection({
                   paddingLeft: 8,
                   borderWidth: 0
                 }}
+                baseColor={'#cccccc'}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
                   width: "100%",

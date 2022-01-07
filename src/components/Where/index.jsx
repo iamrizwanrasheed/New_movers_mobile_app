@@ -623,7 +623,7 @@ export default function WhereSection({
           </View>
         ))}
 
-      <View style={{ flexDirection: "row" }}>
+      <View style={{ flexDirection: "row",justifyContent:"center",alignItems:"center" }}>
         <View
           style={{
             flex: 1,
@@ -661,8 +661,7 @@ export default function WhereSection({
             borderColor="#cccccc"
             borderRadius={4}
             containerStyle={{
-              marginTop: 21.5,
-              marginBottom: 10,
+              marginTop: 20,
               borderColor: "#ccc",
               borderWidth: 1
             }}
@@ -693,6 +692,7 @@ export default function WhereSection({
           <Dropdown
             value={stateWhere.location_from[0].access_alert_importance || ""}
             fontSize={12}
+            baseColor={'#cccccc'}
             style={{
               fontWeight:"normal",
               fontFamily: "OpenSans-bold"

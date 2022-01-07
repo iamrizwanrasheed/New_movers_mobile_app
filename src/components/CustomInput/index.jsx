@@ -125,7 +125,8 @@ function CustomInput({
             zIndex: 10,
             paddingLeft: marginLeftLabel ? 10 : 0,
             textTransform:marginLeftLabel?'capitalize':'uppercase',
-            fontWeight:marginLeftLabel? "normal":"bold"
+            fontWeight:marginLeftLabel? "normal":"bold",
+            paddingTop:marginLeftLabel? 3:0,
           }}
         >
           {label}
@@ -135,7 +136,7 @@ function CustomInput({
           value={valueState}
           style={{
             width: "100%",
-            height: 54,
+            height: 56.2,
             fontSize: fontSizeInput,
             color: textColor || "#555",
             paddingLeft: 10,

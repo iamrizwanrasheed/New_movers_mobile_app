@@ -422,6 +422,7 @@ export default function WhatSection({
                   borderWidth: 0,
                   width: "35%"
                 }}
+                baseColor={'#cccccc'}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
                   width: "100%",
@@ -467,6 +468,7 @@ export default function WhatSection({
                   width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
+                baseColor={'#cccccc'}
                 containerStyle={{
                   width: "100%",
                   paddingLeft: 5,
@@ -546,8 +548,7 @@ export default function WhatSection({
                 borderColor="#cccccc"
                 borderRadius={4}
                 containerStyle={{
-                  marginTop: 20,
-                  marginBottom: 10,
+                  marginTop: 14,
                   borderColor: "#ccc",
                   borderWidth: 1
                 }}
@@ -688,6 +689,7 @@ export default function WhatSection({
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Special Cargo"
+                baseColor={'#cccccc'}
                 multiple={true}
                 placeholderStyle={{
                   color: "#cccccc",
@@ -703,6 +705,7 @@ export default function WhatSection({
                   width: "80%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
+                baseColor={'#cccccc'}
                 containerStyle={{
                   width: "100%",
                   paddingLeft: 5,
@@ -829,6 +832,7 @@ export default function WhatSection({
                   width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
+                baseColor={'#cccccc'}
                 containerStyle={{
                   width: "100%",
                   paddingLeft: 5,
