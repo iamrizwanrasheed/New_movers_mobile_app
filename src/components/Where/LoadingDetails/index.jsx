@@ -207,6 +207,7 @@ export default function LoadingDetails({
 
                     <Dropdown
                       value={loadingDetails?.building_type || ""}
+                      baseColor={'#cccccc'}
                       fontSize={12}
                       style={{
                         fontWeight:"normal",

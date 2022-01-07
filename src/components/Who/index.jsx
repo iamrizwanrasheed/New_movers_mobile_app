@@ -519,6 +519,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               <Dropdown
                 value={source || ""}
                 fontSize={12}
+                baseColor={'#cccccc'}
                 style={{
                   fontWeight:"normal",
                   fontFamily: "OpenSans-bold"
@@ -596,6 +597,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               <Dropdown
                 value={subSource || ""}
                 fontSize={12}
+                baseColor={'#cccccc'}
                 style={{
                   fontWeight:"normal",
                   fontFamily: "OpenSans-bold"
@@ -700,6 +702,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               <Dropdown
                 value={moveTypeAlertImportance || ""}
                 fontSize={12}
+                baseColor={'#cccccc'}
                 style={{
                   fontWeight:"normal",
                   fontFamily: "OpenSans-bold"

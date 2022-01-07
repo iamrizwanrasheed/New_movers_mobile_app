@@ -180,6 +180,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
+                baseColor={'#cccccc'}
                 placeholder="Status"
                 placeholderStyle={{
                   color: "#cccccc",
@@ -332,6 +333,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                   borderWidth: 0
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
+                baseColor={'#cccccc'}
                 containerStyle={{
                   width: "100%",
                   paddingLeft: 5,
