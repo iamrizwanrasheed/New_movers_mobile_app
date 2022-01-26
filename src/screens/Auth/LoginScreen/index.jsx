@@ -59,7 +59,9 @@ function LoginScreen({
         password,
         notification_token: token
       };
-      signIn(credentials, company, navigate);
+      if (credentials.notification_token!==null && credentials.notification_token!==undefined){
+        signIn(credentials, company, navigate);
+      }
     } catch (err) {
       console.log(err);
     }
