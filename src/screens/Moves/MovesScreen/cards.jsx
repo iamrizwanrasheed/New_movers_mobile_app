@@ -436,7 +436,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
               // marginTop: 5
             }}
           >
-            {route?.name === "BOOKED" ? null : (
+            {/* {route?.name === "BOOKED" ? null : (
               <View style={{ width: move.unconfirmed ? 100 : 0 }}>
                 {move.unconfirmed ? (
                   <View
@@ -469,8 +469,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </View>
                 ) : null}
               </View>
-            )}
-            {route?.name === "BOOKED" ? null : (
+            )} */}
+            {/* {route?.name === "BOOKED" ? null : (
               <TouchableOpacity
                 style={{
                   marginRight: 10,
@@ -616,7 +616,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </View>
                 ) : null}
               </TouchableOpacity>
-            )}
+            )} */}
           </View>
         </View>
       </TouchableOpacity>
