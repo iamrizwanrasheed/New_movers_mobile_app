@@ -255,7 +255,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                 <View>
                  <Text
                    style={
-                     route?.name === "COMPLETE" && parseInt(move.balance_due) !== 0
+                     route?.name === "COMPLETE" && (parseInt(move.balance_due) !== 0) && (move.balance_due !==null)
                        ? {
                            color: "red",
                            fontWeight: "bold"
@@ -268,7 +268,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                    {route?.name === "COMPLETE" &&
                     showTextRight(
                       route?.name,
-                      parseInt(move.balance_due) === 0
+                      (parseInt(move.balance_due) === 0) || (move.balance_due===null)
                         ? "$" + move.total_cost
                         : `Due: $${move.balance_due}`
                     )}
