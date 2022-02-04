@@ -24,7 +24,7 @@
       "buildNumber": "1",
       "icon": "./src/images/icon_ios.png"
     },
-    "version": "1.10.4",
+    "version": "1.10.5",
     "description": "",
     "platforms": [
       "android",
@@ -34,7 +34,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "The app accesses your photos to let you share them with your friends."
+          "photosPermission": "The app accesses your photos to let you upload them to move records."
         }
       ]
     ]
