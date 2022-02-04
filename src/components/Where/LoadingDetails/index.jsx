@@ -207,7 +207,13 @@ export default function LoadingDetails({
 
                     <Dropdown
                       value={loadingDetails?.building_type || ""}
-                      fontSize={14}
+                      baseColor={'#cccccc'}
+                      fontSize={12}
+                      style={{
+                        fontWeight:"normal",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      placeholderTextColor="#cccccc"
                       activeLineWidth={0}
                       lineWidth={0}
                       placeholder="BUILDING TYPE"
@@ -278,7 +284,12 @@ export default function LoadingDetails({
 
                     <Dropdown
                       value={loadingDetails?.floor_level || ""}
-                      fontSize={14}
+                      fontSize={12}
+                      style={{
+                        fontWeight:"normal",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      placeholderTextColor="#cccccc"
                       activeLineWidth={0}
                       lineWidth={0}
                       placeholder="FLOOR LEVEL"
@@ -343,7 +354,12 @@ export default function LoadingDetails({
 
                     <Dropdown
                       value={loadingDetails?.parking || ""}
-                      fontSize={14}
+                      fontSize={12}
+                      style={{
+                        fontWeight:"normal",
+                        fontFamily: "OpenSans-bold"
+                      }}
+                      placeholderTextColor="#cccccc"
                       activeLineWidth={0}
                       lineWidth={0}
                       placeholder="PARKING"
@@ -439,7 +455,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="ACCESS CODE"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{
@@ -511,7 +527,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="STAIRS"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{
@@ -570,7 +586,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="PACES"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{
@@ -655,7 +671,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="STAIRS"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{
@@ -715,7 +731,7 @@ export default function LoadingDetails({
                       }}
                       focusColorLabel="#666666"
                       fontSizeLabel={12}
-                      fontSizeInput={14}
+                      fontSizeInput={12}
                       label="PACES"
                       labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                       labelTextStyle={{

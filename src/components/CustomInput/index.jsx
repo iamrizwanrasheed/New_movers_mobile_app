@@ -124,8 +124,9 @@ function CustomInput({
             color: colorLabelFont,
             zIndex: 10,
             paddingLeft: marginLeftLabel ? 10 : 0,
-            textTransform:marginLeftLabel?'capitalize':'uppercase',
-            fontWeight:marginLeftLabel? "normal":"bold"
+            textTransform: marginLeftLabel ? "capitalize" : "uppercase",
+            fontWeight: marginLeftLabel ? "normal" : "bold",
+            paddingTop: marginLeftLabel ? 1.5 : 0
           }}
         >
           {label}
@@ -135,11 +136,14 @@ function CustomInput({
           value={valueState}
           style={{
             width: "100%",
-            height: 54,
+            height: 56.2,
             fontSize: fontSizeInput,
             color: textColor || "#555",
             paddingLeft: 10,
-            ...inputStyle
+            fontFamily: "OpenSans-bold",
+            fontWeight: "normal",
+            ...inputStyle,
+            paddingTop: 0.4
           }}
           onFocus={handleFocus}
           onBlur={handleBlur}

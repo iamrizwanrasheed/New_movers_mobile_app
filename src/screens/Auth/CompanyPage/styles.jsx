@@ -6,65 +6,39 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#ffff",
-    justifyContent: "center"
-  },
-  formItem: {
-    paddingTop: 16,
-    marginLeft: 32,
-    marginRight: 32
-  },
-  textInput: {
-    height: 56,
-    fontSize: 20,
-    paddingLeft: 16,
-    borderColor: "#BDBDBD",
-    borderWidth: 1,
-    color: "black",
-    backgroundColor: "white"
+    justifyContent: "center",
   },
   image: {
-    width: 230,
-    height: 27,
-    alignSelf: "center",
-    marginBottom: 32
+    width: 300,
+    height: 50,
+    alignSelf: "center"
   },
   goButton: {
-    width: 0.97 * window.width,
-    height: 66,
-    backgroundColor: "#aaa",
-    borderRadius: 32,
-    marginTop: 15,
-    justifyContent: "center",
-    alignSelf: "center",
-    flexDirection: "row"
-  },
-  goButtonNext: {
-    width: 0.4 * window.width,
+    width: 0.53 * window.width,
     height: 56,
     backgroundColor: "#4285f4",
     borderRadius: 100,
-    marginTop: 32,
+    marginTop: 55,
     justifyContent: "center",
     alignSelf: "center",
     flexDirection: "row"
   },
   goButtonText: {
     color: "white",
-    fontSize: 20
+    fontSize: 20,
+    fontWeight: "bold",
+    fontFamily: "OpenSans-bold"
   },
-  customLinks: {
-    display: 'flex',
-    flexDirection: 'row',
-    marginLeft: 32,
-    marginRight: 32,
-    borderBottomWidth: 0,
+  goButtonText1: {
+    color: "#4285f4",
+    fontSize: 20,
+    fontWeight: "bold",
+    fontFamily: "OpenSans-bold",
+    textAlign:'center',
+    marginTop:20
   },
-  customRightLink: {
-    display: "flex",
-    marginLeft: "auto",
-    color: '#4285f4',
-    fontFamily: 'Open Sans',
-    fontWeight: "bold"
+  btnTxtView:{
+    marginTop:40
   }
 });
 

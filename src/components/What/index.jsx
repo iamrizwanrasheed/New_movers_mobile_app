@@ -337,7 +337,12 @@ export default function WhatSection({
               </Label>
               <Dropdown
                 value={moveType || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Move Type"
@@ -417,6 +422,7 @@ export default function WhatSection({
                   borderWidth: 0,
                   width: "35%"
                 }}
+                baseColor={'#cccccc'}
                 dropdownOffset={{ top: 0, left: 20 }}
                 containerStyle={{
                   width: "100%",
@@ -437,7 +443,12 @@ export default function WhatSection({
               </Label>
               <Dropdown
                 value={moveSize || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Move Size"
@@ -457,6 +468,7 @@ export default function WhatSection({
                   width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
+                baseColor={'#cccccc'}
                 containerStyle={{
                   width: "100%",
                   paddingLeft: 5,
@@ -495,7 +507,7 @@ export default function WhatSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={{
                   width: "100%",
                   height: 56.2,
@@ -536,14 +548,13 @@ export default function WhatSection({
                 borderColor="#cccccc"
                 borderRadius={4}
                 containerStyle={{
-                  marginTop: 20,
-                  marginBottom: 10,
+                  marginTop: 14,
                   borderColor: "#ccc",
                   borderWidth: 1
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={{
                   width: "100%",
                   height: 56.2,
@@ -669,10 +680,16 @@ export default function WhatSection({
                 value={specialCargo}
                 data={specialCargosList}
                 onChangeText={onChangeSpecialCargo}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Special Cargo"
+                baseColor={'#cccccc'}
                 multiple={true}
                 placeholderStyle={{
                   color: "#cccccc",
@@ -688,6 +705,7 @@ export default function WhatSection({
                   width: "80%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
+                baseColor={'#cccccc'}
                 containerStyle={{
                   width: "100%",
                   paddingLeft: 5,
@@ -746,7 +764,7 @@ export default function WhatSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={{
                   width: "100%",
                   height: 56.2,
@@ -776,7 +794,12 @@ export default function WhatSection({
               </Label>
               <Dropdown
                 value={moveTypeInfo || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Alert Status"
@@ -809,6 +832,7 @@ export default function WhatSection({
                   width: "35%"
                 }}
                 dropdownOffset={{ top: 0, left: 20 }}
+                baseColor={'#cccccc'}
                 containerStyle={{
                   width: "100%",
                   paddingLeft: 5,
@@ -862,7 +886,7 @@ export default function WhatSection({
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 inputContainerStyle={styles.inputContainerStyle}
                 label="NOTES"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}

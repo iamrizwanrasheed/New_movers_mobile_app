@@ -226,7 +226,16 @@ export default function WhenSection({ editShowSave, when }) {
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: styles.dateInputStyle
+                    dateInput: styles.dateInputStyle,
+                    placeholderText:{
+                      fontSize:12,
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal"
+                    },
+                    dateText:{
+                      fontFamily: "OpenSans-bold",
+                      fontSize:12
+                    }
                   }}
                   date={moveDate}
                   mode="date"
@@ -250,7 +259,17 @@ export default function WhenSection({ editShowSave, when }) {
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: styles.dateInputStyle
+                    dateInput: styles.dateInputStyle,
+                    placeholderText:{
+                      fontSize:12,
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal"
+                    },
+                    dateText:{
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal",
+                      fontSize:12
+                    }
                   }}
                   date={estimatedTime}
                   is24Hour={false}
@@ -273,7 +292,13 @@ export default function WhenSection({ editShowSave, when }) {
 
               <Dropdown
                 value={timeOfDay || ""}
-                fontSize={14}
+                fontSize={12}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                baseColor={'#cccccc'}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Time Of Day"
@@ -357,7 +382,7 @@ export default function WhenSection({ editShowSave, when }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 label="TRUCK"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{
@@ -379,7 +404,13 @@ export default function WhenSection({ editShowSave, when }) {
 
               <Dropdown
                 value={moveTypeAlertImportance || ""}
-                fontSize={14}
+                fontSize={12}
+                baseColor={'#cccccc'}
+                style={{
+                  fontWeight:"normal",
+                  fontFamily: "OpenSans-bold"
+                }}
+                placeholderTextColor="#cccccc"
                 activeLineWidth={0}
                 lineWidth={0}
                 placeholder="Alert Status"
@@ -457,7 +488,7 @@ export default function WhenSection({ editShowSave, when }) {
                 }}
                 focusColorLabel="#666666"
                 fontSizeLabel={12}
-                fontSizeInput={14}
+                fontSizeInput={12}
                 label="WHEN NOTES"
                 labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
                 labelTextStyle={{
@@ -512,7 +543,16 @@ export default function WhenSection({ editShowSave, when }) {
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: styles.dateInputStyle
+                    dateInput: styles.dateInputStyle,
+                    placeholderText:{
+                      fontSize:12,
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal"
+                    },
+                    dateText:{
+                      fontFamily: "OpenSans-bold",
+                      fontSize:12
+                    }
                   }}
                   date={vacancyTime}
                   is24Hour={false}
@@ -538,7 +578,16 @@ export default function WhenSection({ editShowSave, when }) {
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: styles.dateInputStyle
+                    dateInput: styles.dateInputStyle,
+                    placeholderText:{
+                      fontSize:12,
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal"
+                    },
+                    dateText:{
+                      fontFamily: "OpenSans-bold",
+                      fontSize:12
+                    }
                   }}
                   date={elevatorBookingStart}
                   is24Hour={false}
@@ -564,7 +613,16 @@ export default function WhenSection({ editShowSave, when }) {
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: styles.dateInputStyle
+                    dateInput: styles.dateInputStyle,
+                    placeholderText:{
+                      fontSize:12,
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal",
+                    },
+                    dateText:{
+                      fontFamily: "OpenSans-bold",
+                      fontSize:12
+                    }
                   }}
                   date={elevatorBookingStop}
                   is24Hour={false}
@@ -616,7 +674,17 @@ export default function WhenSection({ editShowSave, when }) {
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: styles.dateInputStyle
+                    dateInput: styles.dateInputStyle,
+                    placeholderText:{
+                      fontSize:12,
+                      marginLeft:10,
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal",          
+                    },
+                    dateText:{
+                      fontFamily: "OpenSans-bold",
+                      fontSize:12
+                    }
                   }}
                   date={possessionTime}
                   is24Hour={false}
@@ -641,7 +709,16 @@ export default function WhenSection({ editShowSave, when }) {
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: styles.dateInputStyle
+                    dateInput: styles.dateInputStyle,
+                    placeholderText:{
+                      fontSize:12,
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal",
+                    },
+                    dateText:{
+                      fontFamily: "OpenSans-bold",
+                      fontSize:12
+                    }
                   }}
                   date={elevatorBookingStartsec}
                   is24Hour={false}
@@ -666,7 +743,16 @@ export default function WhenSection({ editShowSave, when }) {
                   // disabled={disableInput}
                   style={{ width: "100%" }}
                   customStyles={{
-                    dateInput: styles.dateInputStyle
+                    dateInput: styles.dateInputStyle,
+                    placeholderText:{
+                      fontSize:12,
+                      fontFamily: "OpenSans-bold",
+                      fontWeight:"normal"
+                    },
+                    dateText:{
+                      fontFamily: "OpenSans-bold",
+                      fontSize:12
+                    }
                   }}
                   date={elevatorBookingStopsec}
                   is24Hour={false}
