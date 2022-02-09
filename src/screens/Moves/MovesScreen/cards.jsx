@@ -9,7 +9,9 @@ import styles from "./stylesNative";
 
 import {
   getFormattedDateMoves,
-  getFormattedClientName
+  getFormattedClientName,
+  getDateForLeadMove,
+  getTimeForLeadMoves
 } from "../../../utils/helperFunction";
 
 function Cards({ move, navigation, navigate, route, staffAndMovers }) {
@@ -218,14 +220,14 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </Text>
                 </View>
             {route?.name === "LEADS" && (
-              <View style={{width:"25%"}}>
+              <View style={{width:"25%",justifyContent:'center'}}>
                 <Text numberOfLines={1}>{move.move_subsource_id}</Text>
               </View>
             )}
             {route?.name === "LEADS" && (
-              <View style={{width:"35%"}}>
-                <Text>
-                {`${getFormattedDateMoves(move.move_time)}`}
+              <View style={{width:"35%",justifyContent:'center'}}>
+                <Text style={{textAlign:'right'}}>
+                {`${getDateForLeadMove(move.move_record_date[0].move_date)}${getTimeForLeadMoves(move.move_record_date[0].move_time)}`}
                   </Text>
               </View>
             )}
