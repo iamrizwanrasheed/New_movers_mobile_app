@@ -151,6 +151,12 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
 
     return crewNames;
   };
+  const ChangeAmount=(num)=>{
+    // if(num =="0.0"){
+    //   return num
+    // }
+   return parseFloat(num).toFixed(2)
+  }
 
   return (
     <View
@@ -269,8 +275,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     showTextRight(
                       route?.name,
                       (parseInt(move.balance_due) === 0) || (move.balance_due===null)
-                        ? "$" + move.total_cost
-                        : `Due: $${move.balance_due}`
+                        ? "$" + ChangeAmount(move.total_cost)
+                        : `Due: $${ChangeAmount(move.balance_due)}`
                     )}
               </Text>
               </View>
