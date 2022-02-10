@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import {
@@ -35,6 +35,34 @@ function MoveCost({
 }) {
   const [date, setDate] = useState(new Date());
   const [open, setOpen] = useState(false);
+
+  const [state_move_cost, set_state_move_cost] = useState(
+    round(parseFloat(money.move_cost.hourly_rate || 0), 2)
+  );
+
+  function onChangeMoveCost(value) {
+    set_state_move_cost(value.substring(1));
+  }
+
+  useEffect(() => {
+    set_state_move_cost(round(parseFloat(money.move_cost.hourly_rate || 0), 2));
+  }, [money.move_cost.hourly_rate]);
+
+  function onBlurMoveCost() {
+    const value = round(parseFloat(state_move_cost || 0), 2);
+
+  onChangeTextHandler(
+    timeout,
+    set_timeout,
+    value,
+    "move_hourly_rate",
+    stateData,
+    updateMoveHourlyRate
+  )
+
+    set_state_move_cost(value);
+  }
+
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -88,22 +116,25 @@ function MoveCost({
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
-              defaultValue={`$${round(
-                parseFloat(money.move_cost.hourly_rate || 0),
-                2
-              )}`}
+              // defaultValue={`$${round(
+              //   parseFloat(money.move_cost.hourly_rate || 0),
+              //   2
+              // )}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               style={styles.input}
-              onChange={event =>
-                onChangeTextHandler(
-                  timeout,
-                  set_timeout,
-                  event.nativeEvent.text,
-                  "move_hourly_rate",
-                  stateData,
-                  updateMoveHourlyRate
-                )
-              }
+              defaultValue={`$${state_move_cost}`}
+              onChange={event => onChangeMoveCost(event.nativeEvent.text)}
+              onBlur={() => onBlurMoveCost()}
+              // onChange={event =>
+              //   onChangeTextHandler(
+              //     timeout,
+              //     set_timeout,
+              //     event.nativeEvent.text,
+              //     "move_hourly_rate",
+              //     stateData,
+              //     updateMoveHourlyRate
+              //   )
+              // }
               keyboardType="decimal-pad"
             />
           </Item>
