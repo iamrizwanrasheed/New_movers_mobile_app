@@ -106,7 +106,7 @@ export default function WhatSection({
   useEffect(() => {
     const { special_cargo } = what;
     const selectedSpecialCargo = [];
-    let special_cargo_list = special_cargo;
+    let special_cargo_list = special_cargo||"";
 
     try {
       if (typeof special_cargo === "string" && special_cargo.includes("[")) {
