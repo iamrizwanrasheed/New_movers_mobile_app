@@ -41,8 +41,8 @@ function MoveCost({
   );
 
   function onChangeMoveCost(value) {
-    let valueIn = value.replace("$", "");
-    set_state_move_cost(valueIn);
+    // let valueIn = value.replace("$", "");
+    set_state_move_cost(value);
   }
 
   useEffect(() => {
@@ -114,7 +114,8 @@ function MoveCost({
 
         <View style={{ flex: 1, marginRight: 6 }}>
           <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
+          <Item regular style={{...styles.input,flexDirection:'row'}}>
+            <Text style={{paddingLeft:10,paddingTop:3}}>$</Text>
             <Input
               placeholderTextColor="gray"
               // defaultValue={`$${round(
@@ -122,9 +123,9 @@ function MoveCost({
               //   2
               // )}`}
               editable={!isComplete && permissions.can_edit_my_moves}
-              style={styles.input}
+              style={{...styles.input,paddingLeft:0}}
               // defaultValue={`$${state_move_cost}`}
-              value={`$${state_move_cost}`}
+              value={`${state_move_cost}`}
               onChange={event => onChangeMoveCost(event.nativeEvent.text)}
               // onBlur={() => onBlurMoveCost()}
               onBlur={event =>
