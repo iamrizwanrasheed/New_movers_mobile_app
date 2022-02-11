@@ -41,7 +41,8 @@ function MoveCost({
   );
 
   function onChangeMoveCost(value) {
-    set_state_move_cost(value.substring(1));
+    let valueIn = value.replace("$", "");
+    set_state_move_cost(valueIn);
   }
 
   useEffect(() => {
@@ -122,19 +123,20 @@ function MoveCost({
               // )}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               style={styles.input}
-              defaultValue={`$${state_move_cost}`}
+              // defaultValue={`$${state_move_cost}`}
+              value={`$${state_move_cost}`}
               onChange={event => onChangeMoveCost(event.nativeEvent.text)}
-              onBlur={() => onBlurMoveCost()}
-              // onChange={event =>
-              //   onChangeTextHandler(
-              //     timeout,
-              //     set_timeout,
-              //     event.nativeEvent.text,
-              //     "move_hourly_rate",
-              //     stateData,
-              //     updateMoveHourlyRate
-              //   )
-              // }
+              // onBlur={() => onBlurMoveCost()}
+              onBlur={event =>
+                onChangeTextHandler(
+                  timeout,
+                  set_timeout,
+                  event.nativeEvent.text,
+                  "move_hourly_rate",
+                  stateData,
+                  updateMoveHourlyRate
+                )
+              }
               keyboardType="decimal-pad"
             />
           </Item>
