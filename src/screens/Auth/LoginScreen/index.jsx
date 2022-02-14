@@ -59,11 +59,11 @@ function LoginScreen({
         password,
         notification_token: token
       };
-      if (credentials.notification_token!==null && credentials.notification_token!==undefined){
+      // if (credentials.notification_token!==null && credentials.notification_token!==undefined){
         signIn(credentials, company, navigate);
-      }else{
-        alert('Unable to get notification token')
-      }
+      // }else{
+      //   alert('Unable to get notification token')
+      // }
     } catch (err) {
       console.log(err);
     }
