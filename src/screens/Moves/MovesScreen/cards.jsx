@@ -72,27 +72,27 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     colorStartCityAccessAlert = "#e74c3c";
   }
 
-  if (move.equipment_alert_importance === "text_success") {
+  if (move.move_record_truck.equipment_alert_importance === "text_success") {
     colorEquipmentAlert = "#27ae60";
-  } else if (move.equipment_alert_importance === "text_warning") {
+  } else if (move.move_record_truck.equipment_alert_importance === "text_warning") {
     colorEquipmentAlert = "#f1c40f";
-  } else if (move.equipment_alert_importance === "text_danger") {
+  } else if (move.move_record_truck.equipment_alert_importance === "text_danger") {
     colorEquipmentAlert = "#e74c3c";
   }
 
-  if (move.time_alert_importance === "text_success") {
+  if (move.move_record_date[0].time_alert_importance === "text_success") {
     colorTimeAlert = "#27ae60";
-  } else if (move.time_alert_importance === "text_warning") {
+  } else if (move.move_record_date[0].time_alert_importance === "text_warning") {
     colorTimeAlert = "#f1c40f";
-  } else if (move.time_alert_importance === "text_danger") {
+  } else if (move.move_record_date[0].time_alert_importance === "text_danger") {
     colorTimeAlert = "#e74c3c";
   }
 
-  if (move.payment_alert_importance === "text_success") {
+  if (move.move_record_payment?.payment_alert_importance === "text_success") {
     colorPaymentAlert = "#27ae60";
-  } else if (move.payment_alert_importance === "text_warning") {
+  } else if (move.move_record_payment?.payment_alert_importance === "text_warning") {
     colorPaymentAlert = "#f1c40f";
-  } else if (move.payment_alert_importance === "text_danger") {
+  } else if (move.move_record_payment?.payment_alert_importance === "text_danger") {
     colorPaymentAlert = "#e74c3c";
   }
 
@@ -178,9 +178,9 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
             id: move.id,
             contractName: move.contract_name,
             color: move.color,
-            clientName: move.client_name,
+            clientName: move.move_contract_name,
             unconfirmed: move.unconfirmed,
-            moveTime: move.move_time,
+            moveTime: move.move_record_date[0].move_time,
             received: move.received,
             stage: move.stage,
             subStage: move.sub_stage,
@@ -212,17 +212,19 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       />
                     ) : null}
                     {`${getFormattedClientName(
-                      (route?.name === "COMPLETE"
-                        ? move.name: 
-                        route?.name === "LEADS"?
-                        move.move_contract_name
-                        : move.client_name) || ""
+                      // (route?.name === "COMPLETE"
+                        // ?
+                         move.move_contract_name
+                        //  : 
+                        // route?.name === "LEADS"?
+                        // move.move_contract_name
+                        // : move.client_name) || ""
                     )}`}
                   </Text>
                   <Text style={styles.cardTextTime}>
                   {route?.name === "LEADS" ?
                   (`${getFormattedDateMoves(move.created_at)}`):
-                  (`${getFormattedDateMoves(move.move_time)}`)}
+                  (`${getFormattedDateMoves(move.move_record_date[0].move_time)}`)}
                   </Text>
                 </View>
             {route?.name === "LEADS" && (
@@ -392,7 +394,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </View>
                 ) : null}
 
-                {move.time_alert_id ? (
+                {move.move_record_date[0].time_alert_id ? (
                   <View
                     style={{
                       ...styles.contentAlert,
@@ -401,11 +403,11 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       borderWidth: 2
                     }}
                   >
-                    <Text style={styles.textAlert}>{move.time_alert_id}</Text>
+                    <Text style={styles.textAlert}>{move.move_record_date[0].time_alert_id}</Text>
                   </View>
                 ) : null}
 
-                {move.equipment_alert_id ? (
+                {move.move_record_truck.equipment_alert_id ? (
                   <View
                     style={{
                       ...styles.contentAlert,
@@ -415,12 +417,12 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     }}
                   >
                     <Text style={styles.textAlert}>
-                      {move.equipment_alert_id}
+                      {move.move_record_truck.equipment_alert_id}
                     </Text>
                   </View>
                 ) : null}
 
-                {move.payment_alert_id ? (
+                {move.move_record_payment?.payment_alert_id ? (
                   <View
                     style={{
                       ...styles.contentAlert,
@@ -430,7 +432,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     }}
                   >
                     <Text style={styles.textAlert}>
-                      {move.payment_alert_id}
+                      {move.move_record_payment?.payment_alert_id}
                     </Text>
                   </View>
                 ) : null}
