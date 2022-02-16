@@ -33,7 +33,7 @@ function CompanyMenu() {
       <KeyboardAvoidingView style={styles.container}>
           <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
           <Content contentContainerStyle={styles.container}>
-            <Image style={styles.image} source={LogoIcon} />
+              <Image style={styles.image} source={LogoIcon} />
             <Button style={styles.goButton}>
             <Text style={styles.goButtonText}>
               Customer Login
@@ -41,12 +41,12 @@ function CompanyMenu() {
           </Button>
           <View style={styles.btnTxtView}>
           <Text style={styles.goButtonText1}>
-              Refreal Agent Login
+            Referral Agent Login
             </Text>
           <Text style={styles.goButtonText1} onPress={NextMoveButton}>
               Company Login
             </Text>
-          </View>
+            </View>
             </Content>
         </KeyboardAvoidingView>
     );

@@ -6,19 +6,18 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#ffff",
-    justifyContent: "center",
   },
   image: {
     width: 300,
     height: 50,
-    alignSelf: "center"
+    alignSelf: "center",
+    marginVertical:150
   },
   goButton: {
     width: 0.53 * window.width,
     height: 56,
     backgroundColor: "#4285f4",
     borderRadius: 100,
-    marginTop: 55,
     justifyContent: "center",
     alignSelf: "center",
     flexDirection: "row"
