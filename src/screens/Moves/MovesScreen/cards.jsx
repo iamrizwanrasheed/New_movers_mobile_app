@@ -294,7 +294,23 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   flexWrap: "wrap"
                 }}
               >
-                {move.current_user_assigned_to_move ? (
+                {move.unconfirmed.toLowerCase() == "company" ? (
+                  <View style={styles.confirmContainer}>
+                    <FontAwesome
+                      name="exclamation-triangle"
+                      size={14}
+                      style={{
+                        color: "#fff",
+                        marginLeft: 10,
+                        marginRight: 10,
+                        justifyContent: "center",
+                        position: "absolute"
+                      }}
+                    />
+                    <Text style={styles.confirmAlert}>Confirm Company</Text>
+                  </View>
+                ) : 
+                move.current_user_assigned_to_move ? (
                   <View style={styles.confirmContainer}>
                     <FontAwesome
                       name="exclamation-triangle"
