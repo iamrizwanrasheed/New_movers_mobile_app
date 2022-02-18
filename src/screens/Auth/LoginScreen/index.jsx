@@ -52,7 +52,7 @@ function LoginScreen({
 
     try {
       let company = await AsyncStorage.getItem("company");
-      company = company.trim();
+      company = company?.trim() || "";
       const { token } = userState;
       const credentials = {
         email,
