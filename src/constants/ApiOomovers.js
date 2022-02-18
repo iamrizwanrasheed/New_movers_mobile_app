@@ -15,7 +15,11 @@ export const API_OOMOVERS_CUSTOM_URL = customUrlOomovers =>
   `${
     DOMAIN === "bookamove.com" ? "https" : "http"
   }://${customUrlOomovers}.${DOMAIN}/api/v1/`;
-
+export const API_CUSTOMER_CUSTOM_URL =() =>{
+return`${
+    DOMAIN === "bookamove.com" ? "https" : "http"
+  }://${DOMAIN}/api/v1/`;
+}
 export const API_GLOBAL_OOMOVERS_CUSTOM_URL = customUrlOomovers =>
   `${
     DOMAIN === "bookamove.com" ? "https" : "http"
