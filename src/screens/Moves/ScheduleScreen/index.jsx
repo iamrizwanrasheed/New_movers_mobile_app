@@ -42,10 +42,10 @@ function ScheduleScreen({
   useEffect(() => {
     const eventsEffect = [];
     bookedMoves.data.forEach(move => {
-      const estimationTimeSplitted = move.estimation_time.split(":");
+      const estimationTimeSplitted = move.move_record_date[0].estimation_time.split(":");
       const estimationTimeHours = estimationTimeSplitted[0];
       const estimationTimeMinutes = estimationTimeSplitted[1];
-      const moveTime = new Date(move.move_time);
+      const moveTime = new Date(move.move_record_date[0].move_time);
 
       moveTime.setHours(
         moveTime.getHours() + parseInt(estimationTimeHours || 0)
@@ -56,7 +56,7 @@ function ScheduleScreen({
       );
 
       // Remove timezone from date string
-      let startTime = new Date(move.move_time);
+      let startTime = new Date(move.move_record_date[0].move_time);
       const dTimezone = new Date();
       const offset = dTimezone.getTimezoneOffset() / 60;
       const dateStart = new Date(Date.parse(startTime));
@@ -70,7 +70,7 @@ function ScheduleScreen({
       dateStop.setHours(dateStop.getHours() + offset);
       stopTime = dateStop;
 
-      let fullNameSplitted = move.client_name.split(" ");
+      let fullNameSplitted = move.move_contract_name.split(" ");
       fullNameSplitted =
         fullNameSplitted.length > 1
           ? `${fullNameSplitted[0]} ${fullNameSplitted[1][0]}.`
@@ -126,9 +126,9 @@ function ScheduleScreen({
             id: event.move.id,
             contractName: event.move.contract_name,
             color: event.move.color,
-            clientName: event.move.client_name,
+            clientName: event.move.move_contract_name,
             unconfirmed: event.move.unconfirmed,
-            moveTime: event.move.move_time,
+            moveTime: event.move.move_record_date[0].move_time,
             received: event.move.received,
             stage: event.move.stage,
             subStage: event.move.sub_stage,
@@ -137,6 +137,7 @@ function ScheduleScreen({
             invoiceSent: event.move.invoice_sent,
             invoiceAccepted: event.move.invoice_accepted,
             payment: event.move.payment,
+            isOoMove: event.move.is_oo_move,
             refresh: () => dispatch(bookedMovesAction(navigation.navigate))
           })
         }

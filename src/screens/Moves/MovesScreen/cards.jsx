@@ -228,12 +228,12 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </Text>
                 </View>
             {route?.name === "LEADS" && (
-              <View style={{width:"25%",justifyContent:'center'}}>
+              <View style={{width:"22%",justifyContent:'center'}}>
                 <Text numberOfLines={1}>{move.move_subsource_id}</Text>
               </View>
             )}
             {route?.name === "LEADS" && (
-              <View style={{width:"35%",justifyContent:'center'}}>
+              <View style={{width:"38%",justifyContent:'center'}}>
                 <Text style={{textAlign:'right'}}>
                 {`${getDateForLeadMove(move.move_record_date[0].move_date)}${getTimeForLeadMoves(move.move_record_date[0].move_time)}`}
                   </Text>
