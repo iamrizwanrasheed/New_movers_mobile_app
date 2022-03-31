@@ -9,7 +9,9 @@ import styles from "./stylesNative";
 
 import {
   getFormattedDateMoves,
-  getFormattedClientName
+  getFormattedClientName,
+  getDateForLeadMove,
+  getTimeForLeadMoves
 } from "../../../utils/helperFunction";
 
 function Cards({ move, navigation, navigate, route, staffAndMovers }) {
@@ -70,27 +72,27 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     colorStartCityAccessAlert = "#e74c3c";
   }
 
-  if (move.equipment_alert_importance === "text_success") {
+  if (move.move_record_truck.equipment_alert_importance === "text_success") {
     colorEquipmentAlert = "#27ae60";
-  } else if (move.equipment_alert_importance === "text_warning") {
+  } else if (move.move_record_truck.equipment_alert_importance === "text_warning") {
     colorEquipmentAlert = "#f1c40f";
-  } else if (move.equipment_alert_importance === "text_danger") {
+  } else if (move.move_record_truck.equipment_alert_importance === "text_danger") {
     colorEquipmentAlert = "#e74c3c";
   }
 
-  if (move.time_alert_importance === "text_success") {
+  if (move.move_record_date[0].time_alert_importance === "text_success") {
     colorTimeAlert = "#27ae60";
-  } else if (move.time_alert_importance === "text_warning") {
+  } else if (move.move_record_date[0].time_alert_importance === "text_warning") {
     colorTimeAlert = "#f1c40f";
-  } else if (move.time_alert_importance === "text_danger") {
+  } else if (move.move_record_date[0].time_alert_importance === "text_danger") {
     colorTimeAlert = "#e74c3c";
   }
 
-  if (move.payment_alert_importance === "text_success") {
+  if (move.move_record_payment?.payment_alert_importance === "text_success") {
     colorPaymentAlert = "#27ae60";
-  } else if (move.payment_alert_importance === "text_warning") {
+  } else if (move.move_record_payment?.payment_alert_importance === "text_warning") {
     colorPaymentAlert = "#f1c40f";
-  } else if (move.payment_alert_importance === "text_danger") {
+  } else if (move.move_record_payment?.payment_alert_importance === "text_danger") {
     colorPaymentAlert = "#e74c3c";
   }
 
@@ -151,6 +153,12 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
 
     return crewNames;
   };
+  const ChangeAmount=(num)=>{
+    // if(num =="0.0"){
+    //   return num
+    // }
+   return parseFloat(num).toFixed(2)
+  }
 
   return (
     <View
@@ -170,9 +178,9 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
             id: move.id,
             contractName: move.contract_name,
             color: move.color,
-            clientName: move.client_name,
+            clientName: move.move_contract_name,
             unconfirmed: move.unconfirmed,
-            moveTime: move.move_time,
+            moveTime: move.move_record_date[0].move_time,
             received: move.received,
             stage: move.stage,
             subStage: move.sub_stage,
@@ -204,28 +212,30 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       />
                     ) : null}
                     {`${getFormattedClientName(
-                      (route?.name === "COMPLETE"
-                        ? move.name: 
-                        route?.name === "LEADS"?
-                        move.move_contract_name
-                        : move.client_name) || ""
+                      // (route?.name === "COMPLETE"
+                        // ?
+                         move.move_contract_name
+                        //  : 
+                        // route?.name === "LEADS"?
+                        // move.move_contract_name
+                        // : move.client_name) || ""
                     )}`}
                   </Text>
                   <Text style={styles.cardTextTime}>
                   {route?.name === "LEADS" ?
                   (`${getFormattedDateMoves(move.created_at)}`):
-                  (`${getFormattedDateMoves(move.move_time)}`)}
+                  (`${getFormattedDateMoves(move.move_record_date[0].move_time)}`)}
                   </Text>
                 </View>
             {route?.name === "LEADS" && (
-              <View style={{width:"25%"}}>
+              <View style={{width:"22%",justifyContent:'center'}}>
                 <Text numberOfLines={1}>{move.move_subsource_id}</Text>
               </View>
             )}
             {route?.name === "LEADS" && (
-              <View style={{width:"35%"}}>
-                <Text>
-                {`${getFormattedDateMoves(move.move_time)}`}
+              <View style={{width:"38%",justifyContent:'center'}}>
+                <Text style={{textAlign:'right'}}>
+                {`${getDateForLeadMove(move.move_record_date[0].move_date)}${getTimeForLeadMoves(move.move_record_date[0].move_time)}`}
                   </Text>
               </View>
             )}
@@ -269,8 +279,8 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     showTextRight(
                       route?.name,
                       (parseInt(move.balance_due) === 0) || (move.balance_due===null)
-                        ? "$" + move.total_cost
-                        : `Due: $${move.balance_due}`
+                        ? "$" + ChangeAmount(move.total_cost)
+                        : `Due: $${ChangeAmount(move.balance_due)}`
                     )}
               </Text>
               </View>
@@ -284,7 +294,23 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   flexWrap: "wrap"
                 }}
               >
-                {move.current_user_assigned_to_move ? (
+                {move.unconfirmed.toLowerCase() == "company" ? (
+                  <View style={styles.confirmContainer}>
+                    <FontAwesome
+                      name="exclamation-triangle"
+                      size={14}
+                      style={{
+                        color: "#fff",
+                        marginLeft: 10,
+                        marginRight: 10,
+                        justifyContent: "center",
+                        position: "absolute"
+                      }}
+                    />
+                    <Text style={styles.confirmAlert}>Confirm Company</Text>
+                  </View>
+                ) : 
+                move.current_user_assigned_to_move ? (
                   <View style={styles.confirmContainer}>
                     <FontAwesome
                       name="exclamation-triangle"
@@ -384,7 +410,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                   </View>
                 ) : null}
 
-                {move.time_alert_id ? (
+                {move.move_record_date[0].time_alert_id ? (
                   <View
                     style={{
                       ...styles.contentAlert,
@@ -393,11 +419,11 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       borderWidth: 2
                     }}
                   >
-                    <Text style={styles.textAlert}>{move.time_alert_id}</Text>
+                    <Text style={styles.textAlert}>{move.move_record_date[0].time_alert_id}</Text>
                   </View>
                 ) : null}
 
-                {move.equipment_alert_id ? (
+                {move.move_record_truck.equipment_alert_id ? (
                   <View
                     style={{
                       ...styles.contentAlert,
@@ -407,12 +433,12 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     }}
                   >
                     <Text style={styles.textAlert}>
-                      {move.equipment_alert_id}
+                      {move.move_record_truck.equipment_alert_id}
                     </Text>
                   </View>
                 ) : null}
 
-                {move.payment_alert_id ? (
+                {move.move_record_payment?.payment_alert_id ? (
                   <View
                     style={{
                       ...styles.contentAlert,
@@ -422,7 +448,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                     }}
                   >
                     <Text style={styles.textAlert}>
-                      {move.payment_alert_id}
+                      {move.move_record_payment?.payment_alert_id}
                     </Text>
                   </View>
                 ) : null}

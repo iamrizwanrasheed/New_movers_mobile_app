@@ -316,6 +316,23 @@ export const getFormattedDateMoves = date => {
     date
   )}${getHour(date) >= 12 ? "pm" : "am"}`;
 };
+export const getDateForLeadMove = (date) => {
+  if (!date) {
+    return "";
+  }
+
+  return `  ${getDay(date)} ${getMonth(date)}`;
+};
+
+export const getTimeForLeadMoves = (date) => {
+  if (!date) {
+    return "";
+  }
+
+  return ` ${getHour(date)}:${getMinute(
+    date
+  )}${getHour(date) >= 12 ? "pm" : "am"}`;
+};
 
 export const getFormattedDateWhenTime = date =>
   ` ${getDay(date)}-${getMonthInNumber(date)}-${getYear(date)}`;

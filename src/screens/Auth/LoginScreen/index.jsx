@@ -52,14 +52,18 @@ function LoginScreen({
 
     try {
       let company = await AsyncStorage.getItem("company");
-      company = company.trim();
+      company = company?.trim() || "";
       const { token } = userState;
       const credentials = {
         email,
         password,
         notification_token: token
       };
-      signIn(credentials, company, navigate);
+      if (credentials.notification_token!==null && credentials.notification_token!==undefined){
+        signIn(credentials, company, navigate);
+      }else{
+        alert('Unable to get notification token')
+      }
     } catch (err) {
       console.log(err);
     }

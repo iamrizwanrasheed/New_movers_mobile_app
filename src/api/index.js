@@ -6,7 +6,8 @@ import axios from "axios";
 import {
   API_OOMOVERS_KEY,
   API_OOMOVERS_CUSTOM_URL,
-  DOMAIN
+  DOMAIN,
+  API_CUSTOMER_CUSTOM_URL
 } from "../constants/ApiOomovers";
 
 import cities from "./city_locations.json";
@@ -128,6 +129,41 @@ export const login = async (data, company) => {
 
       return testResult(loginResponseJson);
     } catch (err) {
+      return Promise.reject(new Error(`An unexpected error has occurred`));
+    }
+  }else if (company === "referralagent") {
+    try {
+      const loginResponse = await fetch(`${customUrl}login_referral_agent_and_customer`, {
+        method: "POST",
+        headers: getHeaders(),
+        body: JSON.stringify({   
+          "account": "referralagent",
+          ...data})
+      });
+
+      const loginResponseJson = await loginResponse.json();
+
+      return testResult(loginResponseJson);
+    } catch (err) {
+      return Promise.reject(new Error(`An unexpected error has occurred`));
+    }
+  }else if (company === "") {
+    const customerUrl=API_CUSTOMER_CUSTOM_URL()
+    try {
+      const loginResponse = await fetch(`${customerUrl}login_referral_agent_and_customer`, {
+        method: "POST",
+        headers: getHeaders(),
+        body:JSON.stringify({
+          ...data,
+        "customer_login": true
+      })})
+
+      const loginResponseJson = await loginResponse.json();
+      console.log("loginResponseJson==>>",loginResponseJson)
+
+      return testResult(loginResponseJson);
+    } catch (err) {
+      console.log(err)
       return Promise.reject(new Error(`An unexpected error has occurred`));
     }
   } else {
