@@ -13,6 +13,7 @@ import store from "./src/store/store";
 // import store from "./src/store/store.saga";
 import AppNavigator from "./src/nav/AppNavigator";
 import NotificatoinHandler from "./src/utils/notificationHandler";
+import { useCallback } from 'react';
 
 // const Ionicons = require("native-base/Fonts/Ionicons.ttf");
 const Roboto = require("native-base/Fonts/Roboto.ttf");
@@ -22,7 +23,7 @@ const robotoBold = require("./src/assets/fonts/Roboto-Bold.ttf");
 const openSansRegular = require("./src/assets/fonts/OpenSans-Regular.ttf");
 const openSansSemiBold = require("./src/assets/fonts/OpenSans-SemiBold.ttf");
 
-LogBox.ignoreAllLogs(true);
+// LogBox.ignoreAllLogs(true);
 console.error = error => error.apply;
 
 
