@@ -30,13 +30,11 @@
       "android",
       "ios"
     ],
-    "plugins": [
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "The app accesses your photos to let you upload them to move records."
-        }
-      ]
-    ]
+    "plugins": [],
+    "extra": {
+      "eas": {
+        "projectId": "e23c1270-6608-11e9-86d7-979604998793"
+      }
+    }
   }
 }

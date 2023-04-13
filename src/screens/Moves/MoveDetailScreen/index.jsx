@@ -8,10 +8,10 @@ import * as Font from "expo-font";
 import Modal from "react-native-modal";
 import SegmentedControlTab from "react-native-segmented-control-tab";
 import Spinner from "react-native-loading-spinner-overlay";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
 
 import {
   ActivityIndicator,
-  AsyncStorage,
   KeyboardAvoidingView,
   Platform,
   RefreshControl,

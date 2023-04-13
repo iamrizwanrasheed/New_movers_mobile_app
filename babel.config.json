@@ -1,0 +1,10 @@
+{
+	"presets": [],
+	"plugins":[
+		["react-native-reanimated/plugin", 
+			{
+	            relativeSourceLocation: true,
+	        },
+        ]
+	],
+}

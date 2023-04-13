@@ -1,5 +1,6 @@
 /* eslint-disable no-unused-vars */
-import { AsyncStorage } from "react-native";
+// import { AsyncStorage } from "react-native";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
 import {
   FETCHING_DATA,
   FETCHING_DATA_SUCCESS,

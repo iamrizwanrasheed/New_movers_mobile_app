@@ -2,8 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { Provider } from "react-redux";
 import * as Font from "expo-font";
-import { LogBox } from "react-native";
-import AppLoading from "expo-app-loading";
+// import { LogBox } from "react-native";
+import * as SplashScreen from 'expo-splash-screen';
 // import { Font } from "expo";
 import { Ionicons } from "@expo/vector-icons";
 import "react-native-gesture-handler";
@@ -25,28 +25,86 @@ const openSansSemiBold = require("./src/assets/fonts/OpenSans-SemiBold.ttf");
 LogBox.ignoreAllLogs(true);
 console.error = error => error.apply;
 
-export default function App() {
-  const [is_ready, set_is_ready] = useState(false);
 
-  async function loadFont() {
-    await Font.loadAsync({
-      Roboto,
-      Roboto_medium,
-      "roboto-regular": robotoRegular,
-      "roboto-bold": robotoBold,
-      "OpenSans-regular": openSansRegular,
-      "OpenSans-bold": openSansSemiBold,
-      ...Ionicons.font
-    });
-    set_is_ready(true);
-  }
+// export default function App() {
+//   const [is_ready, set_is_ready] = useState(false);
+
+//   async function loadFont() {
+//     await Font.loadAsync({
+//       Roboto,
+//       Roboto_medium,
+//       "roboto-regular": robotoRegular,
+//       "roboto-bold": robotoBold,
+//       "OpenSans-regular": openSansRegular,
+//       "OpenSans-bold": openSansSemiBold,
+//       ...Ionicons.font
+//     });
+//     set_is_ready(true);
+//   }
+
+//   useEffect(() => {
+//     loadFont();
+//   }, []);
+
+//   if (!is_ready) {
+//     // return <AppLoading />;
+//     return null;
+//   }
+
+//   return (
+//     <Provider store={store}>
+//       <NotificatoinHandler />
+//       <AppNavigator />
+//     </Provider>
+//   );
+// }
+
+
+
+
+// Keep the splash screen visible while we fetch resources
+SplashScreen.preventAutoHideAsync();
+
+export default function App() {
+  const [appIsReady, setAppIsReady] = useState(false);
 
   useEffect(() => {
-    loadFont();
+    async function prepare() {
+      try {
+        // Pre-load fonts, make any API calls you need to do here
+        await Font.loadAsync({
+          Roboto,
+          Roboto_medium,
+          "roboto-regular": robotoRegular,
+          "roboto-bold": robotoBold,
+          "OpenSans-regular": openSansRegular,
+          "OpenSans-bold": openSansSemiBold,
+          ...Ionicons.font
+        });
+      } catch (e) {
+        console.warn(e);
+      } finally {
+        // Tell the application to render
+        setAppIsReady(true);
+      }
+    }
+
+    prepare();
   }, []);
 
-  if (!is_ready) {
-    return <AppLoading />;
+  const onLayoutRootView = useCallback(async () => {
+    if (appIsReady) {
+      // This tells the splash screen to hide immediately! If we call this after
+      // `setAppIsReady`, then we may see a blank screen while the app is
+      // loading its initial state and rendering its first pixels. So instead,
+      // we hide the splash screen once we know the root view has already
+      // performed layout.
+      await SplashScreen.hideAsync();
+    }
+  }, [appIsReady]);
+
+  if (!appIsReady) {
+    return null;
   }
 
   return (

@@ -7,7 +7,8 @@ import {
   receivedChatroomMessageAction
 } from "../../actions/Moves/ChatAction";
 import { View, Text } from "native-base";
-import { Alert, AsyncStorage, Linking } from "react-native";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import { Alert, Linking } from "react-native";
 import {
   GiftedChat,
   Send,

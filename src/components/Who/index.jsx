@@ -1,6 +1,7 @@
 /* eslint-disable camelcase */
 import React, { useState, useLayoutEffect, useEffect } from "react";
-import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import { KeyboardAvoidingView, View } from "react-native";
 
 import { Dropdown } from "react-native-material-dropdown";
 import { Form, Label } from "native-base";

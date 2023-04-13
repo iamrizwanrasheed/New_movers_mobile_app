@@ -3,7 +3,8 @@ import { reactotronRedux } from "reactotron-redux";
 import reactotronSaga from "reactotron-redux-saga";
 import { NativeModules } from "react-native";
 import url from "url";
-import { AsyncStorage } from "react-native";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
+// import { AsyncStorage } from "react-native";
 
 const { hostname } = url.parse(NativeModules.SourceCode.scriptURL);
 

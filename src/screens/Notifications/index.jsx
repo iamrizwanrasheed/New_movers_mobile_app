@@ -10,7 +10,8 @@ import {
   TouchableOpacity
 } from "react-native";
 import { View, Text } from "native-base";
-import { AsyncStorage } from "react-native";
+// import { AsyncStorage } from "react-native";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
 import { getNotifications, deleteNotification } from "../../api";
 import {
   getNotificationsAction,

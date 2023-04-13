@@ -1,5 +1,6 @@
 /* eslint-disable camelcase */
-import { AsyncStorage } from "react-native";
+// import { AsyncStorage } from "react-native";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
 import FormData from "form-data";
 import axios from "axios";
 

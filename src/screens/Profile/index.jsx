@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { CommonActions } from "@react-navigation/native";
 
-import { AsyncStorage, StatusBar } from "react-native";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import { StatusBar } from "react-native";
 import { Root, Container, View, Text } from "native-base";
 
 import { useDispatch, useSelector } from "react-redux";

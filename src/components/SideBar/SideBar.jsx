@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Image, AsyncStorage, View, Text } from "react-native";
+import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import { Image, View, Text } from "react-native";
 import {
   Ionicons,
   FontAwesome,
