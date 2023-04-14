@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
-import { FlatList, RefreshControl, StatusBar } from "react-native";
+import { RefreshControl, StatusBar } from "react-native";
+import FlatList from "@shopify/flash-list";
 
 import BookedFilter from "./Filters/booked";
 import CompleteFilter from "./Filters/complete";

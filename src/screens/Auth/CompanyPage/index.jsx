@@ -2,7 +2,8 @@ import { useNavigation } from '@react-navigation/native';
 import { Button, Content } from 'native-base';
 import React, { useEffect, useState } from 'react';
 import { AsyncStorage } from "@react-native-async-storage/async-storage";
-import { FlatList, Image, KeyboardAvoidingView, StatusBar, Text, View } from 'react-native';
+import { Image, KeyboardAvoidingView, StatusBar, Text, View } from 'react-native';
+import FlatList from "@shopify/flash-list";
 import { Dropdown } from "react-native-material-dropdown";
 import styles from './styles';
 

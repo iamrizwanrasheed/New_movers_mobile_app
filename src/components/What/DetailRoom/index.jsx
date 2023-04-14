@@ -8,9 +8,9 @@ import {
   TextInput,
   Alert,
   ActivityIndicator,
-  FlatList,
   Linking
 } from "react-native";
+import FlatList from "@shopify/flash-list";
 import * as ImagePicker from "expo-image-picker";
 import Modal from "react-native-modal";
 import styles from "./styles";

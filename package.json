@@ -115,7 +115,8 @@
     "expo-media-library": "~15.2.3",
     "expo-image-manipulator": "~11.1.1",
     "@react-native-async-storage/async-storage": "1.17.11",
-    "@react-native-picker/picker": "2.4.8"
+    "@react-native-picker/picker": "2.4.8",
+    "@shopify/flash-list": "1.4.0"
   },
   "devDependencies": {
     "babel-eslint": "^10.0.3",
