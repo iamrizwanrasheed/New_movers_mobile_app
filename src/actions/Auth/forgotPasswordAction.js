@@ -1,5 +1,5 @@
 // import { AsyncStorage } from "react-native";
-import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { send_password_email } from "../../api";
 import { View, StyleSheet, Button, Alert } from "react-native";
 import {

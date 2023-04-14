@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 // import { AsyncStorage } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 

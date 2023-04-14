@@ -1,5 +1,5 @@
 // import { AsyncStorage } from "react-native";
-import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getStatement } from "../../api";
 import {
   FETCHING_DATA,

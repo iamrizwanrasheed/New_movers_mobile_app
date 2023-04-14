@@ -47,7 +47,7 @@ import AdminScheduleHeader from "./HeaderNavigations/Schedule/AdminScheduleHeade
 import StatementHeaderTitle from "./HeaderNavigations/Statement";
 import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
 import { NotificationsHeaderTitle } from "./HeaderNavigations/Notifications";
-import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 // import { AsyncStorage } from "react-native";
 import CompanyMenu from "../screens/Auth/CompanyPage";
 
