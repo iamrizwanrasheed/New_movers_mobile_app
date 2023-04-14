@@ -1,6 +1,7 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 // import { AsyncStorage } from "react-native";
 
 import { RootLoggedOutRouter, DriverRoute } from "./Navigators";
