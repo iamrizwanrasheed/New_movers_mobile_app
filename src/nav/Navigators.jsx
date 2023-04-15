@@ -362,6 +362,7 @@ function AppNavigator() {
 }
 
 function LoginStack() {
+  console.log("LoginStack");
   return (
     <Stack.Navigator initialRouteName="LoginCompany">
       <Stack.Screen
@@ -370,6 +371,7 @@ function LoginStack() {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+
         name="LoginCompany"
         component={CompanyMenu}
         options={{ headerShown: false }}

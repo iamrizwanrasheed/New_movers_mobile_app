@@ -2,12 +2,11 @@
   "name": "movers_mobile",
   "version": "0.1.0",
   "private": true,
-  "main": "./node_modules/expo/AppEntry.js",
   "scripts": {
-    "start": "react-native-scripts start",
+    "start": "expo start --dev-client",
     "eject": "react-native-scripts eject",
-    "android": "react-native-scripts android",
-    "ios": "react-native-scripts ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "test": "jest",
     "lint": "eslint '**/*.{js,jsx}' --quiet",
     "format": "prettier --write '**/*.{js,jsx}'"
@@ -46,24 +45,28 @@
   "dependencies": {
     "@expo/vector-icons": "^13.0.0",
     "@rails/actioncable": "^6.1.0",
+    "@react-native-async-storage/async-storage": "1.17.11",
     "@react-native-community/checkbox": "^0.4.2",
     "@react-native-community/datetimepicker": "6.7.3",
     "@react-native-community/masked-view": "0.1.10",
+    "@react-native-picker/picker": "2.4.8",
     "@react-navigation/bottom-tabs": "^5.5.1",
     "@react-navigation/drawer": "^5.8.1",
     "@react-navigation/material-top-tabs": "^5.2.9",
     "@react-navigation/native": "^6.0.6",
     "@react-navigation/stack": "^5.4.1",
+    "@shopify/flash-list": "1.4.0",
     "axios": "^0.21.0",
     "date-fns": "^2.11.1",
     "enzyme-to-json": "^3.4.2",
-    "expo": "^48.0.0",
+    "expo": "~48.0.11",
     "expo-font": "~11.1.1",
+    "expo-image-manipulator": "~11.1.1",
     "expo-image-picker": "~14.1.1",
     "expo-images-picker": "^2.2.3",
+    "expo-media-library": "~15.2.3",
     "expo-modules-core": "~1.2.6",
     "expo-notifications": "~0.18.1",
-    "expo-react-native-adapter": "^3.0.1",
     "expo-splash-screen": "~0.18.1",
     "form-data": "^3.0.0",
     "immer": "^5.3.2",
@@ -112,11 +115,7 @@
     "styled-components": "^5.0.0",
     "url": "^0.11.0",
     "uuid": "^8.3.0",
-    "expo-media-library": "~15.2.3",
-    "expo-image-manipulator": "~11.1.1",
-    "@react-native-async-storage/async-storage": "1.17.11",
-    "@react-native-picker/picker": "2.4.8",
-    "@shopify/flash-list": "1.4.0"
+    "expo-status-bar": "~1.4.4"
   },
   "devDependencies": {
     "babel-eslint": "^10.0.3",
@@ -138,6 +137,7 @@
     "schedule": "0.4.0",
     "stylelint": "^13.0.0",
     "stylelint-react-native": "^2.1.1",
-    "typescript": "^4.9.4"
+    "typescript": "^4.9.4",
+    "@babel/core": "^7.20.0"
   }
 }

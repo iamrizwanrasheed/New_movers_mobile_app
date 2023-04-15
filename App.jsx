@@ -1,19 +1,22 @@
 /* eslint-disable camelcase */
-import React, { useEffect, useState } from "react";
+// import React, { useEffect, useState } from "react";
+// import "react-native-gesture-handler";
+import React, { useCallback, useEffect, useState } from 'react';
+import { View } from 'react-native';
 import { Provider } from "react-redux";
 import * as Font from "expo-font";
 // import { LogBox } from "react-native";
 import * as SplashScreen from 'expo-splash-screen';
 // import { Font } from "expo";
 import { Ionicons } from "@expo/vector-icons";
-import "react-native-gesture-handler";
+
 import "./src/config/ReactotronConfig";
 
 import store from "./src/store/store";
 // import store from "./src/store/store.saga";
 import AppNavigator from "./src/nav/AppNavigator";
-import NotificatoinHandler from "./src/utils/notificationHandler";
-import { useCallback } from 'react';
+import NotificationHandler from "./src/utils/notificationHandler";
+
 
 // const Ionicons = require("native-base/Fonts/Ionicons.ttf");
 const Roboto = require("native-base/Fonts/Roboto.ttf");
@@ -26,51 +29,13 @@ const openSansSemiBold = require("./src/assets/fonts/OpenSans-SemiBold.ttf");
 // LogBox.ignoreAllLogs(true);
 console.error = error => error.apply;
 
-
-// export default function App() {
-//   const [is_ready, set_is_ready] = useState(false);
-
-//   async function loadFont() {
-//     await Font.loadAsync({
-//       Roboto,
-//       Roboto_medium,
-//       "roboto-regular": robotoRegular,
-//       "roboto-bold": robotoBold,
-//       "OpenSans-regular": openSansRegular,
-//       "OpenSans-bold": openSansSemiBold,
-//       ...Ionicons.font
-//     });
-//     set_is_ready(true);
-//   }
-
-//   useEffect(() => {
-//     loadFont();
-//   }, []);
-
-//   if (!is_ready) {
-//     // return <AppLoading />;
-//     return null;
-//   }
-
-//   return (
-//     <Provider store={store}>
-//       <NotificatoinHandler />
-//       <AppNavigator />
-//     </Provider>
-//   );
-// }
-
-
-
-
-// Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
-  const [appIsReady, setAppIsReady] = useState(false);
-
+  const [is_ready, set_is_ready] = useState(false);
   useEffect(() => {
     async function prepare() {
+      // Keep the splash screen visible while we fetch resources
       try {
         // Pre-load fonts, make any API calls you need to do here
         await Font.loadAsync({
@@ -86,32 +51,36 @@ export default function App() {
         console.warn(e);
       } finally {
         // Tell the application to render
-        setAppIsReady(true);
+        set_is_ready(true);
       }
     }
-
+    console.log("Calling prepare()");
     prepare();
   }, []);
 
   const onLayoutRootView = useCallback(async () => {
-    if (appIsReady) {
+    if (is_ready) {
       // This tells the splash screen to hide immediately! If we call this after
       // `setAppIsReady`, then we may see a blank screen while the app is
       // loading its initial state and rendering its first pixels. So instead,
       // we hide the splash screen once we know the root view has already
       // performed layout.
+
       await SplashScreen.hideAsync();
     }
-  }, [appIsReady]);
+  }, [is_ready]);
 
-  if (!appIsReady) {
+  if (!is_ready) {
     return null;
+    // <AppLoading />;
   }
 
   return (
     <Provider store={store}>
-      <NotificatoinHandler />
+      <NotificationHandler />
       <AppNavigator />
+      <View onLayout={onLayoutRootView}></View>
     </Provider>
+
   );
 }

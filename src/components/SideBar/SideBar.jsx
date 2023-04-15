@@ -55,7 +55,7 @@ export default function SideBar({ navigation }) {
        AsyncStorage.clear()
       navigation.navigate("LoginStack", { screen: "LoginCompany" })
     } catch (err) {
-      // console.log(err);
+      console.log(err);
     }
   }
 

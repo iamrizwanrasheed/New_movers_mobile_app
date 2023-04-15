@@ -8,6 +8,7 @@ import { RootLoggedOutRouter, DriverRoute } from "./Navigators";
 // import { RootLoggedOutRouter, DriverRoute } from "./NavForSagaTest";
 
 export default function AppNavigator() {
+
   const [token, set_token] = useState("");
 
   async function getToken() {
@@ -22,6 +23,5 @@ export default function AppNavigator() {
   if (token) {
     return <DriverRoute />;
   }
-
   return <RootLoggedOutRouter />;
 }
