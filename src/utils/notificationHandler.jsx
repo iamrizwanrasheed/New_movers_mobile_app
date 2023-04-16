@@ -32,6 +32,7 @@ async function registerForPushNotificationsAsync() {
     token = (await Notifications.getExpoPushTokenAsync()).data;
   } else {
     alert("Must use physical device for Push Notifications");
+    token = "Must use physical device for Push Notifications";
   }
 
   if (Platform.OS === "android") {

@@ -42,7 +42,6 @@ function LoginScreen({
   }
 
   useEffect(() => {
-    console.log("in login screen");
     getCredentials();
   }, []);
 

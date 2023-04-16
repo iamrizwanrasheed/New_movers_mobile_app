@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
   Linking
 } from "react-native";
-import FlatList from "@shopify/flash-list";
+import { FlashList } from "@shopify/flash-list";
 import * as ImagePicker from "expo-image-picker";
 import Modal from "react-native-modal";
 import styles from "./styles";
@@ -266,7 +266,7 @@ function DetailRoom({ visible, hide, RoomDetailes, updateData }) {
                 alignSelf: "center",
                 position:"absolute"}} 
               animating={loading} color={"#000000"} />
-            <FlatList
+            <FlashList
              data={images}
              numColumns={3}
              keyExtractor={(item) => item.id}

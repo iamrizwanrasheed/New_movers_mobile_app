@@ -230,7 +230,7 @@ export const confirm = async ({ token, company, moveId }) => {
 // API for company validation
 export const companyValidation = async company => {
   if (!company || company === "") {
-    return Promise.reject(new Error("Do not leave empty field"));
+    return Promise.reject(new Error("Company Name must not be blank"));
   }
 
   // here you should check in a url whether or not the company exists
@@ -250,16 +250,20 @@ export const companyValidation = async company => {
       method: "GET",
       headers: getHeaders("", API_OOMOVERS_KEY)
     });
+    const txt_check = await fetch(url, {
+      method: "GET",
+      headers: getHeaders("", API_OOMOVERS_KEY)
+    });
+    txt_out = await txt_check.text()
 
-    if (companyResponse.status === 200 && companyResponse.ok) {
+    if (companyResponse.status === 200 && companyResponse.ok && txt_out != "Account not found") {
       AsyncStorage.removeItem("Company_Name");
       const credentials = await companyResponse.json();
       await AsyncStorage.setItem("Company_Name", credentials.name);
       await AsyncStorage.setItem("API_OTHER_COMPANY_KEY", credentials.api_key);
       return Promise.resolve(true);
     }
-
-    return Promise.reject(new Error("Invalid company"));
+    return Promise.reject(new Error("Company not found"));
   } catch (err) {
     console.log(err);
     return Promise.reject(new Error("An unexpected error has occurred"));
