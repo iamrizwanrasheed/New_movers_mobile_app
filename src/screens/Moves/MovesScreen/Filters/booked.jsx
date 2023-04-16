@@ -4,6 +4,7 @@ import { Dropdown } from "react-native-material-dropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { TouchableOpacity, View } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
+import {Colors} from '../../../../constants/colors.js';
 
 import {
   filterBooked,

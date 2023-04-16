@@ -16,6 +16,7 @@ import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActio
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
 import reactotron from "reactotron-react-native";
+import {Colors} from '../../../constants/colors.js';
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
@@ -118,6 +119,7 @@ function MovesScreen({
           data={moves.data.sort(
             (a, b) => new Date(b.move_time) - new Date(a.move_time)
           )}
+          
           renderItem={({ item }) => (
             <View>
               <Cards
@@ -159,7 +161,7 @@ function MovesScreen({
     return (
       <FlashList
         data={moves.data}
-        //contentContainerStyle={{borderWidth:2, borderColor:'red'}}
+        // contentContainerStyle={{borderWidth:2, borderColor: Colors.blue2}}
         refreshControl={
           headerSearchStatus
             ? refreshControl(headerSearchStatus, "headerRefresh")
@@ -198,8 +200,8 @@ function MovesScreen({
     );
   }
   return (
-    <Container style={{ backgroundColor: "#fff" }}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
+    <Container style={{ backgroundColor: Colors.white }}>
+      <StatusBar barStyle="light-content" backgroundColor= {Colors.blue6} translucent />
 
       {headerOpen ? returnHeader(headerType) : null}
 
@@ -214,7 +216,7 @@ function MovesScreen({
       {moves.data && !moves.isFetching && moves.data.length === 0 && (
         <NoMoves />
       )}
-      <View style={{ padding: 5, flex: 1 }}>
+      <View style={{ padding: 8, flex: 1 }}>
         {fontLoaded && moves?.data ? FlashListRender(route?.name) : null}
       </View>
       {/* </Content> */}

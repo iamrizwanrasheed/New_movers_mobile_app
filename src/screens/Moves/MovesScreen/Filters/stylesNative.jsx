@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import {Colors} from '../../../../constants/colors.js';
 
 const styles = StyleSheet.create({
   containerLead: {
@@ -8,7 +9,7 @@ const styles = StyleSheet.create({
     flexDirection: "row"
   },
   containerBooked: {
-    backgroundColor: "#eee",
+    backgroundColor: Colors.blue6,
     width: "100%",
     padding: 10,
     height: 200

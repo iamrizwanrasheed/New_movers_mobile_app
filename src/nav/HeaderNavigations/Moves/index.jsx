@@ -11,6 +11,7 @@ import {
   estimatorIdsActions
 } from "../../../actions/Moves/headerAction";
 import { useNavigation } from "@react-navigation/core";
+import {Colors} from '../../../constants/colors.js';
 
 const IconImage = require("../../../images/logo.png");
 
@@ -55,7 +56,7 @@ function MovesHeaderTitle({ route }) {
         marginLeft: -16,
         width: screenWidth,
         flexWrap: "nowrap",
-        flexDirection: "row"
+        flexDirection: "row",
       }}
     >
       <View
@@ -66,7 +67,7 @@ function MovesHeaderTitle({ route }) {
         }}
       >
         <Button transparent onPress={() => navigation.openDrawer()}>
-          <Icon name="md-menu" size={26} style={{ color: "gray" }} />
+          <Icon name="md-menu" size={26} style={{ color: Colors.blue2 }} />
         </Button>
       </View>
 
@@ -89,7 +90,7 @@ function MovesHeaderTitle({ route }) {
         }}
       >
         <Button transparent onPress={() => searchItem()}>
-          <FontAwesome5 name="search" size={20} color="#aaaaaa" />
+          <FontAwesome5 name="search" size={20} color= {Colors.blue2} />
         </Button>
       </View>
     </View>
