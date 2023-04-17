@@ -58,7 +58,8 @@ function ExpandableCard({
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,
-      friction: 10
+      friction: 10,
+      useNativeDriver: false,
     }).start();
 
     clearData("who");
@@ -71,7 +72,8 @@ function ExpandableCard({
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,
-      friction: 10
+      friction: 10,
+      useNativeDriver: false,
     }).start();
 
     clearData("what");
@@ -84,6 +86,7 @@ function ExpandableCard({
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,
+      useNativeDriver: false,
       friction: 10
     }).start();
 
@@ -97,6 +100,7 @@ function ExpandableCard({
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,
+      useNativeDriver: false,
       friction: 10
     }).start();
 
@@ -110,6 +114,7 @@ function ExpandableCard({
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,
+      useNativeDriver: false,
       friction: 10
     }).start();
 
@@ -123,6 +128,7 @@ function ExpandableCard({
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,
+      useNativeDriver: false,
       friction: 10
     }).start();
 
@@ -136,6 +142,7 @@ function ExpandableCard({
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,
+      useNativeDriver: false,
       friction: 10
     }).start();
 
@@ -150,6 +157,7 @@ function ExpandableCard({
     animation.setValue(initialValue);
     Animated.spring(animation, {
       toValue: finalValue,
+      useNativeDriver: false,
       friction: 10
     }).start();
   }

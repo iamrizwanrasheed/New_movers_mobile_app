@@ -77,7 +77,6 @@ function MovesTop() {
     state => state.headerReducer
   );
   const totalWidth = Dimensions.get("screen").width;
-  console.log(totalWidth)
 
   return (
     <Tab.Navigator

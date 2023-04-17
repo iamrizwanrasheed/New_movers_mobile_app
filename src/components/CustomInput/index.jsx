@@ -43,10 +43,12 @@ function CustomInput({
     Animated.parallel([
       Animated.timing(top, {
         toValue: -20,
+        useNativeDriver: false,
         duration: 250
       }),
       Animated.timing(fontSizeAnimation, {
         toValue: 12,
+        useNativeDriver: false,
         duration: 250
       })
     ]).start();
@@ -59,10 +61,12 @@ function CustomInput({
       Animated.parallel([
         Animated.timing(top, {
           toValue: 17,
+          useNativeDriver: false,
           duration: 250
         }),
         Animated.timing(fontSizeAnimation, {
           toValue: fontSizeLabel,
+          useNativeDriver: false,
           duration: 250
         })
       ]).start();
@@ -80,16 +84,19 @@ function CustomInput({
       Animated.parallel([
         Animated.timing(top, {
           toValue: -20,
+          useNativeDriver: false,
           duration: 250
         }),
         Animated.timing(fontSizeAnimation, {
           toValue: 12,
+          useNativeDriver: false,
           duration: 250
         })
       ]).start();
     } else {
       Animated.timing(top, {
         toValue: 17,
+        useNativeDriver: false,
         duration: 250
       }).start();
     }
