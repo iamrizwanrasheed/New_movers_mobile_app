@@ -119,7 +119,7 @@ function MovesScreen({
           data={moves.data.sort(
             (a, b) => new Date(b.move_time) - new Date(a.move_time)
           )}
-          
+          estimatedItemSize={100}
           renderItem={({ item }) => (
             <View>
               <Cards
@@ -153,7 +153,7 @@ function MovesScreen({
           }}
           onEndReachedThreshold={0.5}
           initialNumToRender={20}
-          keyExtractor={item => String(item?.move_id || "")}
+          keyExtractor={item => String(item?.id || "")}
         />
       );
     }
@@ -161,12 +161,12 @@ function MovesScreen({
     return (
       <FlashList
         data={moves.data}
-        // contentContainerStyle={{borderWidth:2, borderColor: Colors.blue2}}
         refreshControl={
           headerSearchStatus
             ? refreshControl(headerSearchStatus, "headerRefresh")
             : refreshControl(moves.isFetching, "movesRefresh")
         }
+        estimatedItemSize={100}
         renderItem={({ item }) => (
           <View>
             <Cards
@@ -205,21 +205,12 @@ function MovesScreen({
 
       {headerOpen ? returnHeader(headerType) : null}
 
-      {/* <Content
-        padder
-        refreshControl={
-          headerSearchStatus
-            ? refreshControl(headerSearchStatus, "headerRefresh")
-            : refreshControl(moves.isFetching, "movesRefresh")
-        }
-      > */}
       {moves.data && !moves.isFetching && moves.data.length === 0 && (
         <NoMoves />
       )}
-      <View style={{ padding: 8, flex: 1 }}>
+      <View style={{ paddingHorizontal: 12, flex: 1 }}>
         {fontLoaded && moves?.data ? FlashListRender(route?.name) : null}
       </View>
-      {/* </Content> */}
     </Container>
   );
 }

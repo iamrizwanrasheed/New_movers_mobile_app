@@ -334,14 +334,13 @@ function AppNavigator() {
         }
       })}
     >
-      <Stack.Screen name="Home" component={TabNavigatorBottom} />
+      <Stack.Screen name="StackHome" component={TabNavigatorBottom} />
       <Stack.Screen name="MoveDetail" component={MoveDetailContainer} />
     </Stack.Navigator>
   );
 }
 
 function LoginStack() {
-  console.log("LoginStack");
   return (
     <Stack.Navigator initialRouteName="LoginCompany">
       <Stack.Screen
@@ -370,7 +369,7 @@ function LoggedInRouter() {
       drawerContent={props => <SideBar {...props} />}
       screenOptions={{ headerShown: false }}
     >
-      <Drawer.Screen name="Home" component={AppNavigator} />
+      <Drawer.Screen name="DrawerHome" component={AppNavigator} />
       <Drawer.Screen name="LoginStack" component={LoginStack} />
     </Drawer.Navigator>
   );
@@ -383,7 +382,7 @@ function LoggedOutRouter() {
       initialRouteName="LoginStack"
     >
       <Stack.Screen name="LoginStack" component={LoginStack} />
-      <Stack.Screen name="Home" component={LoggedInRouter} />
+      <Stack.Screen name="StackHome" component={LoggedInRouter} />
     </Stack.Navigator>
   );
 }

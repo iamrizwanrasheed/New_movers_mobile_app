@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     width: windowWidth - 16,
     justifyContent:"space-between",
-    padding: 8,
+    padding: 12,
   },
 });
 

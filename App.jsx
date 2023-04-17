@@ -54,7 +54,6 @@ export default function App() {
         set_is_ready(true);
       }
     }
-    console.log("Calling prepare()");
     prepare();
   }, []);
 

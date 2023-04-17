@@ -168,9 +168,9 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
         justifyContent: "center",
         backgroundColor: Colors.blue1,
         borderRadius: 4,
-        marginBottom: 8,
+        marginTop: 8,
         borderColor: Colors.blue2,
-        borderWidth: 0.8,
+        borderWidth: 1,
       }}
     >
       <TouchableOpacity
