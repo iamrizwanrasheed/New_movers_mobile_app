@@ -73,7 +73,6 @@ const Tab = createMaterialTopTabNavigator();
 const TabBottom = createMaterialBottomTabNavigator();
 
 function MovesTop() {
-  console.log("MovesTop");
   const { isLead, isBooked, isComplete } = useSelector(
     state => state.headerReducer
   );
@@ -132,7 +131,6 @@ function MovesTop() {
 }
 
 function TabNavigatorBottom() {
-  console.log("TabNavigatorBottom");
   const [user_state, set_user_state] = useState({});
   async function loadUser() {
     const userStorage = await AsyncStorage.getItem("user");
@@ -157,7 +155,6 @@ function TabNavigatorBottom() {
   theme.colors.secondaryContainer = "transparent"
 
 
-  console.log("returning TNB");
 
   return (
     <TabBottom.Navigator
@@ -169,7 +166,6 @@ function TabNavigatorBottom() {
       screenOptions={{}}
 
     >
-    {console.log("rendering")}
       <TabBottom.Screen
 
         name="Statement"
@@ -190,7 +186,6 @@ function TabNavigatorBottom() {
           
         }}
       />
-      {console.log("rendering 2")}
       <TabBottom.Screen
         name="Moves"
         component={MovesTop}
@@ -200,7 +195,6 @@ function TabNavigatorBottom() {
           )
         }}
       />
-      {console.log("rendering 3")}
       <TabBottom.Screen
         name="Notifications"
         component={NotificationContainer}
@@ -223,9 +217,7 @@ function TabNavigatorBottom() {
             }}
           />
         )}
-        {console.log("rendering 4")}
     </TabBottom.Navigator>
-
   );
 }
 
@@ -247,7 +239,6 @@ function TabNavigatorBottom() {
  * ]
  */
 function AppNavigator() {
-  console.log("AppNavigator");
   const { isLead, isBooked, isComplete } = useSelector(
     state => state.headerReducer
   );
@@ -350,7 +341,6 @@ function AppNavigator() {
 }
 
 function LoginStack() {
-  console.log("LoginStack");
   return (
     <Stack.Navigator initialRouteName="LoginCompany">
       <Stack.Screen
@@ -374,8 +364,6 @@ function LoginStack() {
 }
 
 function LoggedInRouter() {
-  console.log("LoggInRouter");
-
   return (
     <Drawer.Navigator
       drawerContent={props => <SideBar {...props} />}
@@ -388,7 +376,6 @@ function LoggedInRouter() {
 }
 
 function LoggedOutRouter() {
-  console.log("LoggedOutRouter");
   return (
     <Stack.Navigator
       screenOptions={{ headerShown: false }}
@@ -401,7 +388,6 @@ function LoggedOutRouter() {
 }
 
 function RootLoggedOutRouter() {
-  console.log("RootLoggedOutRouter");
   return (
     <NavigationContainer ref={navigationRef}>
       <LoggedOutRouter />
@@ -410,7 +396,6 @@ function RootLoggedOutRouter() {
 }
 
 function DriverRoute() {
-  console.log("DriverRoute");
   return (
     <NavigationContainer ref={navigationRef}>
       <LoggedInRouter />

@@ -160,7 +160,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
     // }
    return parseFloat(num).toFixed(2)
   }
-  console.log("rendering list");
+
   return (
     <View
       style={{
