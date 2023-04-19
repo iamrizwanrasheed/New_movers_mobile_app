@@ -32,6 +32,7 @@ function MovesScreen({
   route,
   screen
 }) {
+  console.log("MovesScreen");
   const [fontLoaded, setFontLoaded] = useState(false);
   const { navigate } = navigation;
   reactotron.log("isFetchingStatus", moves.isFetching);

@@ -1,4 +1,4 @@
-import { STAFF_AND_MEMBERS, TRUCK_BOOKED } from "../../constants/headersInput";
+import { STAFF_AND_MEMBERS, TRUCK_BOOKED } from "../../constants/moves";
 
 import {
   FETCHING_DATA,
@@ -75,6 +75,11 @@ export const fetchNotifications = (data, type) => ({
 });
 
 export const removeNotification = (data, type) => ({
+  type,
+  data
+});
+
+export const estimatorIdsActions = (data, type) => ({
   type,
   data
 });
