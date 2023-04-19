@@ -161,7 +161,7 @@ function TabNavigatorBottom() {
       initialRouteName="Moves"
       shifting={true}
       activeColor={Colors.blue1}
-      inactiveColor={Colors.blue2}
+      inactiveColor={Colors.blue3}
       barStyle={{ backgroundColor: Colors.blue5}}
       screenOptions={{}}
 
