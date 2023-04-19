@@ -1,10 +1,11 @@
 /* eslint-disable camelcase */
 /* eslint-disable radix */
 import React from "react";
-import { Icon, View, Button } from "native-base";
+import { Icon, View, Button, Text } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { useDispatch, useSelector } from "react-redux";
-import { Image, Dimensions } from "react-native";
+import { Image, Dimensions, Pressable } from "react-native";
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 
 import {
   changeSearchType,
@@ -22,27 +23,48 @@ function MovesHeaderTitle({ route }) {
   const dispatch = useDispatch();
 
   function searchItem() {
+    const parentRouteName = getFocusedRouteNameFromRoute(route) ?? "Moves";
+    const childRouteName = getFocusedRouteNameFromRoute(parentRouteName) ?? "blank";
+    console.log("routeName:" + parentRouteName + childRouteName);
+
     let headerType = "";
     let estimatorIds = [];
 
-    if (route?.state?.routes[1]?.state?.index === 0) {
-      headerType = "lead";
-      estimatorIds = moves.data
+    switch (childRouteName) {
+      case "lead":
+        headerType = "lead";
+        estimatorIds = moves.data
         .map(move => move.estimator_id)
         .filter(move => move);
-      dispatch(estimatorIdsActions(estimatorIds));
-    } else if (route?.state?.routes[1]?.state?.index === 1) {
-      headerType = "booked";
-    } else if (route?.state?.routes[1]?.state?.index === 2) {
-      headerType = "complete";
-    } else {
-      headerType = "lead";
-      estimatorIds = moves.data
-        .map(move => move.estimator_id)
-        .filter(move => move);
-      // console.log("estimatorIds", estimatorIds);
-      dispatch(estimatorIdsActions(estimatorIds));
+        dispatch(estimatorIdsActions(estimatorIds));
+        return (console.log("Leads"))
+      case "booked":
+        headerType = "booked";
+        return (console.log("Booked"))
+      case "Complete":
+        headerType = "complete";
+        return (console.log("Complete"))
     }
+
+
+    // if (route?.state?.routes[1]?.state?.index === 0) {
+    //   headerType = "lead";
+    //   estimatorIds = moves.data
+    //     .map(move => move.estimator_id)
+    //     .filter(move => move);
+    //   dispatch(estimatorIdsActions(estimatorIds));
+    // } else if (route?.state?.routes[1]?.state?.index === 1) {
+    //   headerType = "booked";
+    // } else if (route?.state?.routes[1]?.state?.index === 2) {
+    //   headerType = "complete";
+    // } else {
+
+    //   headerType = "lead";
+    //   estimatorIds = moves.data
+    //     .map(move => move.estimator_id)
+    //     .filter(move => move);
+    //   dispatch(estimatorIdsActions(estimatorIds));
+    // }
 
     dispatch(changeSearchType(headerType));
 
@@ -52,46 +74,79 @@ function MovesHeaderTitle({ route }) {
   return (
     <View
       style={{
-        height: 30,
+        height: 56,
         marginLeft: -16,
         width: screenWidth,
         flexWrap: "nowrap",
         flexDirection: "row",
+        justifyContent: "flex-start",
+        alignItems: "center"
       }}
     >
       <View
         style={{
           flex: 1,
           justifyContent: "center",
-          alignItems: "center"
+          alignItems: "center",
+          height: 56,
+          width: 56,
+          maxWidth: 56
         }}
       >
-        <Button transparent onPress={() => navigation.openDrawer()}>
+        <Pressable style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          width: 56,
+          height: 56
+        }}
+        onPress={() => navigation.openDrawer()}>
+          <Icon name="md-menu" size={26} style={{ color: Colors.white }} />
+        </Pressable>
+        {/*<Button transparent onPress={() => navigation.openDrawer()}>
           <Icon name="md-menu" size={26} style={{ color: Colors.blue2 }} />
-        </Button>
-      </View>
-
-      <View style={{ flex: 5, justifyContent: "center", alignItems: "center" }}>
-        <Image
-          source={IconImage}
-          style={{
-            width: 138,
-            height: 30,
-            resizeMode: "contain"
-          }}
-        />
+        </Button>*/}
       </View>
 
       <View
         style={{
           flex: 1,
           justifyContent: "center",
-          alignItems: "center"
+          alignItems: "center",
+        }}>
+        <Text
+          style={{
+            color: Colors.white,
+            fontWeight: "600",
+            fontSize: 20,
+            fontFamily: "OpenSans-bold",
+            textTransform: "capitalize"
+          }}
+        >
+          Moves
+        </Text>
+      </View>
+
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          height: 56,
+          width: 56,
+          maxWidth: 56
         }}
       >
-        <Button transparent onPress={() => searchItem()}>
-          <FontAwesome5 name="search" size={20} color= {Colors.blue2} />
-        </Button>
+        <Pressable style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          width: 56,
+          height: 56
+        }}
+        onPress={() => searchItem()}>
+          <FontAwesome5 name="search" size={20} color= {Colors.white} />
+        </Pressable>
       </View>
     </View>
   );

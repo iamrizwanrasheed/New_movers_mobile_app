@@ -85,7 +85,7 @@ function MovesTop() {
       screenOptions={{}}
       tabBarOptions={{
         activeTintColor: Colors.white,
-        inactiveTintColor: Colors.blue2,
+        inactiveTintColor: Colors.blue3,
         indicatorStyle: {
           backgroundColor: Colors.white,
           borderBottomWidth: 0,
@@ -152,7 +152,7 @@ function TabNavigatorBottom() {
 
   // Gets rid of light blue oval on active tab icon
   const theme = useTheme();
-  theme.colors.secondaryContainer = "transparent"
+  theme.colors.secondaryContainer = Colors.blue4
 
 
 
