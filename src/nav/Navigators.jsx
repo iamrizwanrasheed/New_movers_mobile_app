@@ -368,6 +368,7 @@ function LoggedInRouter() {
     <Drawer.Navigator
       drawerContent={props => <SideBar {...props} />}
       screenOptions={{ headerShown: false }}
+      overlayColor={"rgba(3,26,65,0.8)"}
     >
       <Drawer.Screen name="DrawerHome" component={AppNavigator} />
       <Drawer.Screen name="LoginStack" component={LoginStack} />

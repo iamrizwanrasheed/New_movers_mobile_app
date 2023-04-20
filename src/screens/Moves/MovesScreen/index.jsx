@@ -16,7 +16,7 @@ import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActio
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
 import reactotron from "reactotron-react-native";
-import {Colors} from '../../../constants/colors.js';
+import {Colors} from '../../../constants/colors';
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
