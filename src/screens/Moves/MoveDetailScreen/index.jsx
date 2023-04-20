@@ -9,6 +9,7 @@ import Modal from "react-native-modal";
 import SegmentedControlTab from "react-native-segmented-control-tab";
 import Spinner from "react-native-loading-spinner-overlay";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Colors } from "../../../constants/colors";
 
 import {
   ActivityIndicator,
@@ -638,8 +639,8 @@ function MoveDetailScreen(props) {
     <>
       <View
         style={{
-          backgroundColor: "white",
-          height: 45,
+          backgroundColor: Colors.bluebam,
+          height: 40,
           zIndex: 99999,
           position: "absolute",
           width: "100%",
@@ -648,8 +649,7 @@ function MoveDetailScreen(props) {
       >
         <View
           style={{
-            marginTop: -5,
-            shadowColor: "#666666",
+            shadowColor: Colors.blue5,
             shadowOffset: { width: 0, height: 1 },
             shadowOpacity: 0.8,
             shadowRadius: 4,
@@ -662,7 +662,7 @@ function MoveDetailScreen(props) {
                 overflow: "hidden"
               }
             }),
-            backgroundColor: "white"
+            backgroundColor: Colors.blue5
           }}
         >
           <SegmentedControlTab
@@ -670,54 +670,56 @@ function MoveDetailScreen(props) {
             selectedIndex={selectedIndex}
             tabsContainerStyle={{
               height: 40,
-              backgroundColor: "white",
-              borderBottomColor: "white",
-              borderColor: "white",
-              borderWidth: 0
+              backgroundColor: Colors.blue5,
             }}
             tabStyle={{
-              backgroundColor: "white",
+              backgroundColor: Colors.blue5,
               borderRadius: 0,
-              borderColor: "white",
-              borderWidth: 0
+              borderColor: Colors.white,
+              borderWidth: 0,
+              borderBottomWidth: 0
             }}
             onTabPress={handleSingleIndexSelect}
             borderRadius={0}
             activeTabStyle={{
-              backgroundColor: "white",
-              borderBottomWidth: 2,
-              borderBottomColor: "#4285f4",
-              borderBottomStyle: "ridge"
+              backgroundColor: Colors.white,
+              borderBottomWidth: 0,
+              borderColor: Colors.blue5,
+              borderBottomStyle: "ridge",
+              borderTopRightRadius: 8,
+              borderTopLeftRadius: 8,
+              marginHorizontal: 16
             }}
             activeTabTextStyle={{
               fontFamily: "OpenSans-bold",
-              color: "#666666",
-              fontWeight: "bold",
+              color: Colors.blue4,
+              fontWeight: "600",
+              fontSize: 12,
               opacity: 1
             }}
             tabTextStyle={{
               fontFamily: "OpenSans-bold",
-              fontWeight: "bold",
+              fontWeight: "600",
               fontSize: 12,
-              color: "#aaaaaa",
+              color: Colors.blue3,
               opacity: 1
             }}
           />
         </View>
       </View>
 
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
+      <StatusBar barStyle="light-content" backgroundColor={Colors.blue6} translucent />
 
       <KeyboardAvoidingView
         style={styles.container}
         keyboardVerticalOffset={80}
       >
         {selectedIndex === 0 ? (
-          <Container style={{ marginTop: 30 }}>
+          <Container style={{ marginTop: 32 }}>
             {!move.updating && loading === true ? (
               <ActivityIndicator
                 animating
-                color="#000"
+                color={Colors.blue4}
                 size="large"
                 style={{
                   backgroundColor: "transparent",
@@ -736,14 +738,14 @@ function MoveDetailScreen(props) {
                   <FontAwesome5
                     name="exclamation-triangle"
                     size={12}
-                    color="#e74c3c"
+                    color={Colors.redbam}
                   />
                   {stateAlert}
                 </Text>
               ) : null}
 
               {stateData.move ? (
-                <View style={{ padding: 10 }}>
+                <View style={{ padding: 8 }}>
                   <View
                     style={{
                       flexDirection: "row",
@@ -751,42 +753,40 @@ function MoveDetailScreen(props) {
                     }}
                   >
                     <View style={{ flexDirection: "row" }}>
-                      <View style={{ justifyContent: "center", margin: 3 }}>
+                      <View style={{ justifyContent: "center" }}>
                         <Text
                           style={{
                             fontFamily: "OpenSans-bold",
                             textAlign: "left",
-                            fontWeight: "600",
-                            color: "#666666",
-                            fontSize: 14
+                            fontWeight: "800",
+                            color: Colors.blue5,
+                            fontSize: 12
                           }}
                         >
                           {stateData.move.id}
                         </Text>
                       </View>
-                      <View style={{ justifyContent: "center", margin: 3 }}>
+                      <View style={{ justifyContent: "center", margin: 4 }}>
                         <FontAwesome5
                           solid
                           name="circle"
-                          size={3}
-                          color="#666666"
+                          size={4}
+                          color= {Colors.blue6}
                         />
                       </View>
                       <View
                         style={{
                           justifyContent: "center",
-                          alignItems: "center",
-                          margin: 3
+                          alignItems: "center"
                         }}
                       >
                         <Text
                           style={{
                             fontFamily: "OpenSans-bold",
                             textAlign: "left",
-                            fontWeight: "600",
-                            color: "#666666",
-                            fontSize: 14,
-                            marginBottom: 3,
+                            fontWeight: "800",
+                            color: Colors.blue5,
+                            fontSize: 12,
                             textTransform: "uppercase"
                           }}
                         >
@@ -796,7 +796,7 @@ function MoveDetailScreen(props) {
                     </View>
                     {route.params.isOoMove && (
                       <View style={{ justifyContent: "center" }}>
-                        <FontAwesome name="heart" size={14} color="#bf0a30" />
+                        <FontAwesome name="heart" size={14} color={Colors.redoo} />
                       </View>
                     )}
                   </View>
@@ -1343,7 +1343,7 @@ function MoveDetailScreen(props) {
               (stateActionName === "start" || stateActionName === "stop") && (
                 <FabTimePicker
                   type={stateActionName}
-                  backgroundColor={stateActionColor}
+                  backgroundColor={Colors.blue4}
                   icon={stateActionIcon}
                   handleActionButton={handleActionButton}
                   ActionName={stateActionName}
@@ -1366,7 +1366,7 @@ function MoveDetailScreen(props) {
                     flexDirection: "row",
                     justifyContent: "flex-end"
                   }}
-                  style={{ minWidth: 200, backgroundColor: "#4285f4" }}
+                  style={{ backgroundColor: Colors.blue4 }}
                   position="bottomRight"
                   onPress={() => confirmLocale(stateData.move.id)}
                 >
@@ -1412,7 +1412,7 @@ function MoveDetailScreen(props) {
                     flexDirection: "row",
                     justifyContent: "flex-end"
                   }}
-                  style={{ minWidth: 150, backgroundColor: stateActionColor }}
+                  style={{ minWidth: 150, backgroundColor: Colors.blue4 }}
                   position="bottomRight"
                   onPress={() => handleActionButton(stateActionName)}
                 >

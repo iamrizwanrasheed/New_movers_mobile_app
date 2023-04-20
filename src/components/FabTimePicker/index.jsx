@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Fab, Text, View } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import DateTimePicker from "react-native-modal-datetime-picker";
+import { Colors } from "../../constants/colors";
 
 function FabTimePicker({
   type,
@@ -42,7 +43,7 @@ function FabTimePicker({
           flexDirection: "row",
           justifyContent: "flex-end"
         }}
-        style={{ minWidth: 150, backgroundColor }}
+        style={{ backgroundColor: Colors.blue4, borderRadius: 4, minWidth: 128}}
         position="bottomRight"
         onPress={showDateTimePicker}
       >
@@ -53,7 +54,7 @@ function FabTimePicker({
             alignItems: "center"
           }}
         >
-          <FontAwesome5 color="white" name={icon || "spinner"} size={15} />
+          <FontAwesome5 color="white" name={icon || "spinner"} size={20} />
           <Text
             style={{
               marginLeft: 10,
