@@ -5,9 +5,10 @@ import { Text, View, Button } from "native-base";
 import moment from "moment";
 import { FontAwesome5 } from "@expo/vector-icons";
 
-import { Dimensions } from "react-native";
+import { Dimensions, Pressable } from "react-native";
 
 import { getFormattedClientName } from "../../../utils/helperFunction";
+import { Colors } from "../../../constants/colors";
 import debounce from "./debounce";
 
 function MovesDetailsHeaderTitle({ route, navigation }) {
@@ -15,28 +16,38 @@ function MovesDetailsHeaderTitle({ route, navigation }) {
   return (
     <View
       style={{
-        height: 30,
         width: screenWidth,
         flexWrap: "nowrap",
         flexDirection: "row",
-        alignItems: "center"
+        alignItems: "center",
+        marginLeft: -16
       }}
     >
-      <View
+      <Pressable style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        maxWidth: 56,
+        height: 56
+      }}
+      onPress={() => navigation.goBack()}>
+        <FontAwesome5 name="arrow-left" size={20} color= {Colors.blue2} />
+      </Pressable>
+      {/*<View
         style={{
           flexDirection: "row",
           alignItems: "center",
           marginLeft: 10
         }}
-      >
-        <Button transparent onPress={() => navigation.goBack()}>
-          <FontAwesome5 solid name="arrow-left" size={20} color="#aaaaaa" />
-        </Button>
-
+      >*/}
+        
+        {/*<Button transparent onPress={() => navigation.goBack()}>
+          <FontAwesome5 solid name="arrow-left" size={20} color={Colors.blue3} />
+        </Button>*/}
+      <View style={{flexDirection: "column", alignItems: "flex-start"}}>
         <Text
           style={{
-            marginLeft: 6,
-            color: "#666666",
+            color: Colors.white,
             fontWeight: "600",
             fontSize: 20,
             fontFamily: "OpenSans-bold",
@@ -45,19 +56,17 @@ function MovesDetailsHeaderTitle({ route, navigation }) {
         >
           {`${getFormattedClientName(route?.params?.clientName)}`}
         </Text>
+        <Text
+          style={{
+            color: Colors.blue2,
+            fontWeight: "600",
+            fontSize: 14,
+            fontFamily: "OpenSans-bold"
+          }}
+        >
+          {moment.utc(route?.params?.moveTime).format("MMM D h:mma")}
+        </Text>
       </View>
-
-      <Text
-        style={{
-          color: "#888888",
-          fontWeight: "600",
-          marginLeft: 20,
-          fontSize: 14,
-          fontFamily: "OpenSans-bold"
-        }}
-      >
-        {moment.utc(route?.params?.moveTime).format("MMM D h:mma")}
-      </Text>
     </View>
   );
 }

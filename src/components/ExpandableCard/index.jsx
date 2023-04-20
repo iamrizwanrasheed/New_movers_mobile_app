@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { Card, CardItem, View, Icon } from "native-base";
 import { Text, TouchableOpacity, Animated } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
+import {Colors} from "../../constants/colors";
 
 import styles from "./stylesNatives";
 
@@ -46,9 +47,9 @@ function ExpandableCard({
   const [stateIcon, setStateIcon] = useState("");
   const [stateInfo, setStateInfo] = useState("");
   const [expanded, setExpanded] = useState(false);
-  const [animation, setAnimation] = useState(new Animated.Value(50));
+  const [animation, setAnimation] = useState(new Animated.Value(64));
   const [maxHeight, setMaxHeight] = useState(0);
-  const [minHeight, setMinHeight] = useState(0);
+  const [minHeight, setMinHeight] = useState(64);
   const [stateMove, setStateMove] = useState({});
 
   if (showContent === "who" && currentConteShow === "who") {
@@ -224,17 +225,19 @@ function ExpandableCard({
               showCardExpand(showContent);
             }}
           >
-            <CardItem
+            <View
               style={styles.cardHeaderContainer}
               onLayout={_setMin_height}
             >
               {/* Title container */}
               <View style={styles.titleContainer}>
-                <FontAwesome5
-                  name={stateIcon || "question"}
-                  size={20}
-                  color="#aaaaaa"
-                />
+                <View style={styles.cardIcon}>
+                  <FontAwesome5
+                    name={stateIcon || "question"}
+                    size={20}
+                    color= {Colors.blue4}
+                  />
+                </View>
                 <Text style={styles.title}>{stateTitle}</Text>
                 {/* {stateInfo && !expanded ? (
                   <Text style={{ fontWeight: "bold" }}>{stateInfo}</Text>
@@ -449,7 +452,7 @@ function ExpandableCard({
                   </TouchableOpacity>
                 ) : null}
               </View>
-            </CardItem>
+            </View>
           </TouchableOpacity>
 
           {/* Card Body */}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Animated, View, TextInput } from "react-native";
+import { Colors } from "../../constants/colors";
 
 import styles from "./stylesNative";
 
@@ -9,7 +10,7 @@ function CustomInput({
   // borderColor,
   borderRadius = 0,
   containerStyle = {},
-  focusColorLabel = "#000",
+  focusColorLabel = Colors.blue4,
   fontSizeLabel = 14,
   fontSizeInput = 14,
   label,
@@ -29,7 +30,7 @@ function CustomInput({
 
   const top = useRef(new Animated.Value(17)).current;
   const fontSizeAnimation = useRef(new Animated.Value(fontSizeLabel)).current;
-  const [colorLabelFont, setColorLabelFont] = useState(baseColor || "#666666");
+  const [colorLabelFont, setColorLabelFont] = useState(baseColor || Colors.blue4);
   const [marginLeftLabel, setMarginLeftLabel] = useState(true);
 
   function onChangeTextLocal(val) {
@@ -116,9 +117,9 @@ function CustomInput({
       <View
         style={{
           width: "100%",
-          backgroundColor: "#fff",
+          backgroundColor: Colors.white,
           shadowColor: "#000",
-          borderRadius
+          borderRadius: 4
         }}
       >
         <Animated.Text
@@ -143,14 +144,13 @@ function CustomInput({
           value={valueState}
           style={{
             width: "100%",
-            height: 56.2,
+            height: 56,
             fontSize: fontSizeInput,
-            color: textColor || "#555",
-            paddingLeft: 10,
+            color: textColor || Colors.blue6,
+            paddingLeft: 16,
             fontFamily: "OpenSans-bold",
             fontWeight: "normal",
             ...inputStyle,
-            paddingTop: 0.4
           }}
           onFocus={handleFocus}
           onBlur={handleBlur}

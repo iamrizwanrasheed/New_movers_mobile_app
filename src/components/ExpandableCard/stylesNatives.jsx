@@ -1,45 +1,49 @@
 import { StyleSheet } from "react-native";
+import {Colors} from "../../constants/colors";
 
 const styles = StyleSheet.create({
   container: {
     position: "relative",
     marginBottom: 8,
-    marginTop: 8,
+    marginTop: 0,
     flexDirection: "column",
-    backgroundColor: "transparent"
+    backgroundColor: "transparent",
   },
   cardWrapper: {
     overflow: "hidden",
     borderRadius: 8,
-    backgroundColor: "#fff",
-    borderColor: "#ccc",
+    backgroundColor: Colors.white,
+    borderColor: Colors.blue2,
     borderWidth: 1,
     height: "100%",
-    marginLeft: 0,
-    marginRight: 0
+    margin: 0,
+    padding: 0
   },
   modifiedCard: {
     backgroundColor: "transparent",
     borderColor: "transparent",
-    borderRadius: 8,
-    marginTop: 0,
-    marginBottom: 0,
-    marginRight: 0,
-    marginLeft: 0,
+    margin: 0,
     padding: 0,
     shadowColor: null,
     shadowOffset: null,
     shadowOpacity: null,
     shadowRadius: null,
-    elevation: null
+    elevation: null,
+    top: -5,
+    left: -2,
+    marginRight: -2,
+
   },
+  // Contorls most Collapsed card spacing
   cardHeaderContainer: {
-    padding: 16,
+    padding: 0,
     flexDirection: "column",
-    paddingTop: 24,
-    paddingBottom: 24,
     backgroundColor: "transparent",
-    top: -1
+    top: 0,
+    height: 66,
+    minHeight: 66,
+    paddingVertical: 16,
+    paddingHorizontal: 16
   },
   titleContainer: {
     flexDirection: "row",
@@ -61,8 +65,8 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    paddingLeft: 10,
-    color: "#666666",
+    paddingLeft: 16,
+    color: Colors.blue6,
     fontWeight: "600",
     fontSize: 20,
     fontFamily: "OpenSans-bold"
@@ -73,14 +77,23 @@ const styles = StyleSheet.create({
     height: 25
   },
   body: {
-    padding: 16,
-    borderBottomLeftRadius: 4,
-    borderBottomRightRadius: 4,
-    backgroundColor: "#eee",
-    borderColor: "#ccc",
+    paddingHorizontal: 8,
+    paddingVertical: 16,
+    borderRadius:0,
+    backgroundColor: Colors.blue1,
+    borderColor: Colors.blue2,
     borderTopWidth: 1
   },
-  textBold: { fontWeight: "bold" }
+  textBold: { fontWeight: "bold" },
+  cardIcon: { 
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: Colors.blue2,
+    height: 32,
+    maxWidth: 32,
+    borderRadius: 4,
+  }
 });
 
 export default styles;

@@ -83,36 +83,22 @@ function MovesHeaderTitle({ route }) {
         alignItems: "center"
       }}
     >
+      <Pressable style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        width: 56,
+        maxWidth: 56,
+        height: 56,
+      }}
+      onPress={() => navigation.openDrawer()}>
+        <Icon name="md-menu" size={26} style={{ color: Colors.blue2 }} />
+      </Pressable>
       <View
         style={{
           flex: 1,
           justifyContent: "center",
-          alignItems: "center",
-          height: 56,
-          width: 56,
-          maxWidth: 56
-        }}
-      >
-        <Pressable style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          width: 56,
-          height: 56
-        }}
-        onPress={() => navigation.openDrawer()}>
-          <Icon name="md-menu" size={26} style={{ color: Colors.white }} />
-        </Pressable>
-        {/*<Button transparent onPress={() => navigation.openDrawer()}>
-          <Icon name="md-menu" size={26} style={{ color: Colors.blue2 }} />
-        </Button>*/}
-      </View>
-
-      <View
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
+          alignItems: "flex-start",
         }}>
         <Text
           style={{
@@ -126,28 +112,17 @@ function MovesHeaderTitle({ route }) {
           Moves
         </Text>
       </View>
-
-      <View
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          height: 56,
-          width: 56,
-          maxWidth: 56
-        }}
-      >
-        <Pressable style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          width: 56,
-          height: 56
-        }}
-        onPress={() => searchItem()}>
-          <FontAwesome5 name="search" size={20} color= {Colors.white} />
-        </Pressable>
-      </View>
+      <Pressable style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        width: 56,
+        maxWidth: 56,
+        height: 56
+      }}
+      onPress={() => searchItem()}>
+        <FontAwesome5 name="search" size={20} color= {Colors.blue2} />
+      </Pressable>
     </View>
   );
 }

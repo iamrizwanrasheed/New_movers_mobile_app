@@ -16,7 +16,8 @@ import {
   KeyboardAvoidingView,
   Platform,
   RefreshControl,
-  StatusBar
+  StatusBar,
+  Dimensions
 } from "react-native";
 
 import {
@@ -635,12 +636,11 @@ function MoveDetailScreen(props) {
   }
 
   const isComplete = !!(stateData && stateData.stage === "Complete");
+  const screenWidth = Dimensions.get("screen").width;
   return (
     <>
       <View
         style={{
-          backgroundColor: Colors.bluebam,
-          height: 40,
           zIndex: 99999,
           position: "absolute",
           width: "100%",
@@ -668,42 +668,39 @@ function MoveDetailScreen(props) {
           <SegmentedControlTab
             values={["DETAILS", "CHAT"]}
             selectedIndex={selectedIndex}
-            tabsContainerStyle={{
-              height: 40,
-              backgroundColor: Colors.blue5,
-            }}
-            tabStyle={{
-              backgroundColor: Colors.blue5,
-              borderRadius: 0,
-              borderColor: Colors.white,
-              borderWidth: 0,
-              borderBottomWidth: 0
-            }}
             onTabPress={handleSingleIndexSelect}
-            borderRadius={0}
-            activeTabStyle={{
-              backgroundColor: Colors.white,
-              borderBottomWidth: 0,
-              borderColor: Colors.blue5,
-              borderBottomStyle: "ridge",
+            tabsContainerStyle={{
+              marginHorizontal: screenWidth * 0.1,
+              backgroundColor: Colors.blue5,
+              borderWidth: 0,
               borderTopRightRadius: 8,
               borderTopLeftRadius: 8,
-              marginHorizontal: 16
             }}
-            activeTabTextStyle={{
-              fontFamily: "OpenSans-bold",
-              color: Colors.blue4,
-              fontWeight: "600",
-              fontSize: 12,
-              opacity: 1
+            tabStyle={{
+              marginHorizontal: screenWidth * 0.1,
+              borderColor: Colors.blue5,
+              borderWidth: 0,
+              borderRadius: 300,
+              marginBottom: 8,
+              marginTop: 12,
+              backgroundColor: Colors.blue5,
             }}
             tabTextStyle={{
               fontFamily: "OpenSans-bold",
               fontWeight: "600",
-              fontSize: 12,
-              color: Colors.blue3,
-              opacity: 1
+              fontSize: 14,
+              color: Colors.blue3
             }}
+            activeTabStyle={{
+              backgroundColor: Colors.blue4
+            }}
+            activeTabTextStyle={{
+              fontFamily: "OpenSans-bold",
+              color: Colors.white,
+              fontWeight: "600",
+            }}
+            borderRadius={300}
+            
           />
         </View>
       </View>
@@ -745,7 +742,7 @@ function MoveDetailScreen(props) {
               ) : null}
 
               {stateData.move ? (
-                <View style={{ padding: 8 }}>
+                <View style={{ padding: 12 }}>
                   <View
                     style={{
                       flexDirection: "row",

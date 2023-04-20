@@ -1,4 +1,5 @@
 import { StyleSheet, Dimensions } from "react-native";
+import {Colors} from "../../../constants/colors";
 
 const styles = StyleSheet.create({
   grayLine: {
@@ -6,6 +7,12 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     marginTop: 5,
     marginBottom: 5
+  },
+  blueLine: {
+    borderBottomColor: Colors.blue3,
+    borderBottomWidth: 1,
+    marginTop: 8,
+    marginBottom: 8
   },
   modifiedRadio: {},
   noBottomMargin: {
@@ -43,12 +50,12 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.white,
     padding: 0
     // marginTop: -8
   },
   modal: {
-    backgroundColor: "white",
+    backgroundColor: Colors.white,
     alignSelf: "center",
     flex: 1,
     width: 344,
@@ -71,16 +78,19 @@ const styles = StyleSheet.create({
   cardConfirmationText: {
     fontFamily: "roboto-bold",
     fontSize: 12,
-    color: "#7a7a7a",
+    color: Colors.blue5,
     fontWeight: "bold",
-    marginTop: 8,
-    alignSelf: "center"
+    marginTop: 12,
+    alignSelf: "center",
+    backgroundColor: Colors.blue1,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 200
   },
   rowContainer: {
     flexDirection: "column",
     justifyContent: "flex-start",
-    paddingLeft: 16,
-    paddingRight: 16
+    paddingLeft: 0,
   },
   badgeContainer: {
     marginLeft: 8,
@@ -111,9 +121,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontWeight: "bold",
-    color: "#444",
+    color: Colors.blue6,
     fontSize: 16,
-    marginTop: 32,
+    marginTop: 0,
     marginBottom: 8
   },
   value: {
@@ -253,7 +263,7 @@ const styles = StyleSheet.create({
   },
   confirmName: {
     fontSize: 12,
-    color: "#ffffff",
+    color: Colors.white,
     marginLeft: -7
   },
   startmoveButton: {
@@ -301,7 +311,7 @@ const styles = StyleSheet.create({
     flexDirection: "row"
   },
   spinnerTextStyle: {
-    color: "#FFF"
+    color: Colors.white
   },
   circle: {
     height: 20,
@@ -318,14 +328,7 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: "#4285f4"
   },
-  tabStyle: {
-    // // borderColor: '#D52C43',
-    // height:50,
-    // backgroundColor:navigation.getParam("color")
-  },
-  activeTabStyle: {
-    borderColor: "#D52C43"
-  }
+
 });
 
 export default styles;

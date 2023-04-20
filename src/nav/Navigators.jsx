@@ -192,7 +192,7 @@ function TabNavigatorBottom() {
         options={{
           tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons name="home" color={color} size={26} />
-          )
+          ),
         }}
       />
       <TabBottom.Screen
