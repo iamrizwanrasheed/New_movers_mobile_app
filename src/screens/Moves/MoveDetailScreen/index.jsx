@@ -805,7 +805,7 @@ function MoveDetailScreen(props) {
                   cardType={cardType}
                   clearData={() => setShowContentWho("")}
                   currentConteShow={showContentWho}
-                  icon="user"
+                  icon="account"
                   info={
                     stateData.who.name !== "" &&
                     stateData.permissions.can_view_customer_contact
@@ -877,7 +877,7 @@ function MoveDetailScreen(props) {
                   cardType={cardType}
                   clearData={() => setShowContentWhat("what")}
                   currentConteShow={showContentWhat}
-                  icon="suitcase"
+                  icon="bag-suitcase"
                   info={
                     (stateData.what.cargo_type !== ""
                       ? stateData.what.cargo_type
@@ -962,7 +962,7 @@ function MoveDetailScreen(props) {
                   cardType={cardType}
                   clearData={() => setShowContentWhere("")}
                   currentConteShow={showContentWhere}
-                  icon="location-arrow"
+                  icon="navigation-variant"
                   info={
                     (stateData.where.location_from.length > 0 &&
                     stateData.where.location_from[0].locale !== ""
@@ -1178,7 +1178,7 @@ function MoveDetailScreen(props) {
                 <ExpandableCard
                   clearData={() => setShowContentMoney("money")}
                   currentConteShow={showContentMoney}
-                  icon="dollar-sign"
+                  icon="currency-usd"
                   info={`Balance Due: $${round(
                     parseFloat(stateData.move.balance_due || 0),
                     2
@@ -1247,7 +1247,7 @@ function MoveDetailScreen(props) {
                   cardType={cardType}
                   clearData={() => setShowContentReview("")}
                   currentConteShow={showContentReview}
-                  icon="thumbs-up"
+                  icon="thumb-up"
                   info=""
                   move={stateData.move}
                   saveData={stateData.move}

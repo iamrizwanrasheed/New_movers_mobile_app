@@ -84,7 +84,10 @@ const styles = StyleSheet.create({
     borderColor: Colors.blue2,
     borderTopWidth: 1
   },
-  textBold: { fontWeight: "bold" },
+  textBold: { 
+    fontWeight: "bold",
+    color: Colors.blue4,
+  },
   cardIcon: { 
     flex: 1,
     justifyContent: "center",
@@ -93,6 +96,15 @@ const styles = StyleSheet.create({
     height: 32,
     maxWidth: 32,
     borderRadius: 4,
+  },
+  infoWrapper: {
+    backgroundColor: Colors.blue1,
+    minHeight: 32,
+    borderRadius: 4,
+    paddingHorizontal: 16,
+    // flex: 1,
+    justifyContent: "center",
+    alignItems: "center"
   }
 });
 

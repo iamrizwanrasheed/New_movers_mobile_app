@@ -6,6 +6,7 @@ import { Card, CardItem, View, Icon } from "native-base";
 import { Text, TouchableOpacity, Animated } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 import {Colors} from "../../constants/colors";
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import styles from "./stylesNatives";
 
@@ -232,9 +233,10 @@ function ExpandableCard({
               {/* Title container */}
               <View style={styles.titleContainer}>
                 <View style={styles.cardIcon}>
-                  <FontAwesome5
+
+                  <MaterialCommunityIcons 
                     name={stateIcon || "question"}
-                    size={20}
+                    size={24}
                     color= {Colors.blue4}
                   />
                 </View>
@@ -243,39 +245,53 @@ function ExpandableCard({
                   <Text style={{ fontWeight: "bold" }}>{stateInfo}</Text>
                 ) : null} */}
                 {stateInfo && showContent === "who" && showSaveWho === false ? (
-                  <Text style={styles.textBold}>{stateInfo}</Text>
+                  <View style={styles.infoWrapper}>
+                    <Text style={styles.textBold}>{stateInfo}</Text>
+                  </View>
                 ) : null}
 
                 {stateInfo &&
                 showContent === "where" &&
                 showSaveWhere === false ? (
-                  <Text style={styles.textBold}>{stateInfo}</Text>
+                  <View style={styles.infoWrapper}>
+                    <Text style={styles.textBold}>{stateInfo}</Text>
+                  </View>
                 ) : null}
 
                 {stateInfo &&
                 showContent === "when" &&
                 showSaveWhen === false ? (
-                  <Text style={styles.textBold}>{stateInfo}</Text>
+                  <View style={styles.infoWrapper}>
+                    <Text style={styles.textBold}>{stateInfo}</Text>
+                  </View>
                 ) : null}
 
                 {stateInfo &&
                 showContent === "what" &&
                 showSaveWhat === false ? (
-                  <Text style={styles.textBold}>{stateInfo}</Text>
+                  <View style={styles.infoWrapper}>
+                    <Text style={styles.textBold}>{stateInfo}</Text>
+                  </View>
                 ) : null}
 
                 {stateInfo && showContent === "how" && showSaveHow === false ? (
-                  <Text style={styles.textBold}>{stateInfo}</Text>
+                  <View style={styles.infoWrapper}>
+                    <Text style={styles.textBold}>{stateInfo}</Text>
+                  </View>
                 ) : null}
 
                 {stateInfo && showContent === "money" ? (
-                  <Text style={styles.textBold}>{stateInfo}</Text>
+                  <View style={styles.infoWrapper}>
+                    <Text style={styles.textBold}>{stateInfo}</Text>
+                  </View>
                 ) : null}
 
                 {stateInfo &&
                 showContent === "review" &&
                 showSaveReview === false ? (
-                  <Text style={styles.textBold}>{stateInfo}</Text>
+                  <View style={styles.infoWrapper}>
+                    <Text style={styles.textBold}>{stateInfo}</Text>
+                  </View>
                 ) : null}
 
                 {cardType === "who" && showSaveWho === true ? (
