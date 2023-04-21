@@ -234,7 +234,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               </View>
             ) : null}
           </View>
-
           <View>
             {stateWho.email && statePermissions.can_view_customer_contact ? (
               <View style={styles.formRow}>
@@ -249,38 +248,9 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                     value={email}
                     containerStyle={{flex: 1}}
                   />
-                {/*<CustomInput
-                  activeLineWidth={0}
-                  baseColor={name ? Colors.blue6 : Colors.blue3}
-                  borderColor={Colors.blue3}
-                  borderRadius={4}
-                  containerStyle={{
-                    marginTop: 20,
-                    marginBottom: 10,
-                    borderColor: Colors.blue3,
-                    borderWidth: 1
-                  }}
-                  focusColorLabel= {Colors.blue5}
-                  fontSizeLabel={12}
-                  fontSizeInput={16}
-                  inputContainerStyle={styles.inputContainerStyle}
-                  label="EMAIL"
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  lineWidth={0}
-                  onChangeText={text => onChangeEmail(text)}
-                  inputStyle={{ height: 56 }}
-                  textColor= {Colors.blue6}
-                  styleContainer={{ height: 56 }}
-                  value={email}
-                />*/}
               </View>
             ) : null}
           </View>
-
           <View style={styles.formRow}>
             <View style={{ flex: 1, marginRight: 4 }}>
               <DropdownField
@@ -322,7 +292,6 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 action={text => onChangeSource(text)}
               />
             </View>
-
             <View style={{ flex: 1, marginLeft: 4 }}>
               <DropdownField
                 label="Subsource"
@@ -332,29 +301,8 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               />
             </View>
           </View>
-
-          <View
-            style={styles.formRow}
-          >
+          <View style={styles.formRow}>
             <View style={{flex: 1, marginRight: 4}}>
-              {/* <Label style={styles.labelSubSource}>
-                {moveTypeAlert ? "WHO ALERT" : null}
-              </Label>
-              <OutlinedTextField
-                tintColor="#666666"
-                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
-                fontSize={14}
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                activeLineWidth={0}
-                lineWidth={0}
-                textColor="#444444"
-                inputContainerStyle={styles.inputContainerStyle}
-                style={{ height: 25 }}
-                placeholder="Who Alert"
-                value={moveTypeAlert}
-                onChangeText={text => onChangeAlert(text)}
-              /> */}
-
               <OutlinedTextField
                 label="Who Alert"
                 keyboardType="default"
@@ -365,51 +313,8 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 onChangeText={text => onChangeAlert(text)}
                 value={moveTypeAlert}
               />
-              {/*<CustomInput
-                activeLineWidth={0}
-                baseColor={notes ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  marginBottom: 10,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={styles.inputContainerStyle}
-                label="WHO ALERT"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeAlert(text)}
-                // onBlur={() => {
-                //   setStateCitiesStop([]);
-                //   setStateStopIndex(-1);
-                // }}
-                inputStyle={{ height: 54 }}
-                textColor="#444444"
-                styleContainer={{ height: 54 }}
-                value={moveTypeAlert}
-              />*/}
             </View>
-
             <View style={{ flex: 1, marginLeft: 4 }}>
-              {/*{moveTypeAlertImportance !== null &&
-              moveTypeAlertImportance !== "" &&
-              moveTypeAlertImportance !== undefined ? (
-                <Label numberOfLines={1} style={styles.labelSubSource}>
-                  ALERT STATUS
-                </Label>
-              ) : (
-                <Label numberOfLines={1} style={styles.labelSubSource} />
-              )}*/}
-
               <DropdownField
               label="Alert Status"
                 value={moveTypeAlertImportance || ""}
@@ -431,62 +336,20 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
               />
             </View>
           </View>
-
-          <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 1 }}>
-              {/* <Label style={styles.labelSubSource}>
-                {notes ? "NOTES" : null}
-              </Label> */}
-              {/* <OutlinedTextField
-                labelFontSize={12}
-                tintColor="#666666"
-                baseColor={notes ? "#666666" : "#cccccc"}
-                fontSize={14}
-                labelOffset={{ y0: 20, y1: -20, x0: 0, x1: -10 }}
-                activeLineWidth={0}
-                lineWidth={0}
-                textColor="#444444"
-                multiline
-                inputContainerStyle={{
-                  ...styles.inputContainerStyle,
-                  height: 100
-                }}
-                style={{ height: 100 }}
-                placeholder="Notes"
-                value={notes}
-                onChangeText={text => onChangeNotes(text)}
-              /> */}
-
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={notes ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={styles.inputContainerStyle}
-                label="NOTES"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeNotes(text)}
-                inputStyle={{ height: 100, paddingTop: 10 }}
-                textColor="#444444"
-                styleContainer={{ height: 100 }}
-                value={notes}
-                multiline
-                textAlignVertical="top"
-              />
-            </View>
+          <View style={styles.formRow}>
+            <OutlinedTextField
+              label="Notes"
+              keyboardType="default"
+              onSubmitEditing={this.onSubmit}
+              textColor={Colors.formtext}
+              tintColor={Colors.formhighlight}
+              baseColor={Colors.formoutline}
+              onChangeText={text => onChangeNotes(text)}
+              value={notes}
+              containerStyle={{flex: 1}}
+              multiline={true}
+              numberOfLines={50}
+            />
           </View>
         </Form>
       </KeyboardAvoidingView>

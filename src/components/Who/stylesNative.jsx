@@ -54,7 +54,8 @@ const styles = StyleSheet.create({
     marginBottom: 3,
     minHeight: 16
   },
-  formRow: {    flexDirection: "row",
+  formRow: {
+    flexDirection: "row",
     minwidth: "100%",
     marginBottom: 16,
   },
