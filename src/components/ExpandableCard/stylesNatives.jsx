@@ -12,8 +12,8 @@ const styles = StyleSheet.create({
   cardWrapper: {
     overflow: "hidden",
     borderRadius: 8,
-    backgroundColor: Colors.white,
-    borderColor: Colors.blue2,
+    backgroundColor: Colors.blue1,
+    borderColor: Colors.blue3,
     borderWidth: 1,
     height: "100%",
     margin: 0,
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 16,
     borderRadius:0,
-    backgroundColor: Colors.blue1,
+    backgroundColor: Colors.white,
     borderColor: Colors.blue2,
     borderTopWidth: 1
   },

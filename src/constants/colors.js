@@ -9,4 +9,8 @@ export const Colors = {
   white: '#fff',
   redbam: '#e74c3c',
   redoo: '#bf0a30',
+  formtext: '#031a3f',
+  formhighlight: '#1559c6',
+  formoutline: '#0d3980',
+  formplaceholder: '#0d3980',
 }
