@@ -252,7 +252,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             ) : null}
           </View>
           <View style={styles.formRow}>
-            <View style={{ flex: 1, marginRight: 4 }}>
+            <View style={{ flex: 1, marginRight: 6 }}>
               <DropdownField
                 label="Source"
                 data={[
@@ -292,7 +292,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 action={text => onChangeSource(text)}
               />
             </View>
-            <View style={{ flex: 1, marginLeft: 4 }}>
+            <View style={{ flex: 1, marginLeft: 6 }}>
               <DropdownField
                 label="Subsource"
                 value={subSource || ""}
@@ -302,7 +302,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
             </View>
           </View>
           <View style={styles.formRow}>
-            <View style={{flex: 1, marginRight: 4}}>
+            <View style={{flex: 1, marginRight: 6}}>
               <OutlinedTextField
                 label="Who Alert"
                 keyboardType="default"
@@ -314,7 +314,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                 value={moveTypeAlert}
               />
             </View>
-            <View style={{ flex: 1, marginLeft: 4 }}>
+            <View style={{ flex: 1, marginLeft: 6 }}>
               <DropdownField
               label="Alert Status"
                 value={moveTypeAlertImportance || ""}

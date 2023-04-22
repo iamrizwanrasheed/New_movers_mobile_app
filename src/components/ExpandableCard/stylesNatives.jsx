@@ -78,7 +78,8 @@ const styles = StyleSheet.create({
   },
   body: {
     paddingHorizontal: 8,
-    paddingVertical: 16,
+    paddingTop: 24,
+    paddingBottom: 0,
     borderRadius:0,
     backgroundColor: Colors.white,
     borderColor: Colors.blue2,
