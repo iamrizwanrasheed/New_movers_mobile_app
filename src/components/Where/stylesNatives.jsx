@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { Colors } from "../../constants/colors";
 
 const styles = StyleSheet.create({
   label: {
@@ -13,18 +14,17 @@ const styles = StyleSheet.create({
     fontSize: 14
   },
   modalBtn: {
-    height: 45,
-    minWidth: 120,
+    height: 40,
+    minWidth: 80,
     justifyContent: "center",
     borderRadius: 200,
-    marginTop: 10,
-    // backgroundColor: "#4285f4",
+    marginTop: 0,
     elevation: 0
   },
   modalBtnSecondary: {
-    backgroundColor: "#ccc",
-    paddingLeft: 15,
-    paddingRight: 15
+    backgroundColor: Colors.blue3,
+    paddingLeft: 16,
+    paddingRight: 16
   },
   textBold: {
     fontWeight: "bold"
@@ -40,18 +40,18 @@ const styles = StyleSheet.create({
   whereLocationContent: {
     flexDirection: "row",
     borderBottomWidth: 1,
-    borderBottomColor: "#ccc",
-    paddingBottom: 10,
-    paddingTop: 10,
-    marginBottom: 5,
+    borderBottomColor: Colors.blue3,
+    paddingBottom: 8,
+    paddingTop: 0,
+    marginBottom: 16,
     alignItems: "center"
   },
   locationContent: {
-    paddingLeft: 10,
+    paddingLeft: 4,
     fontSize: 16,
     fontFamily: "OpenSans-bold",
     fontWeight: "600",
-    color: "#666666"
+    color: Colors.blue6
   },
   contentInput: {
     flex: 2,
@@ -78,6 +78,27 @@ const styles = StyleSheet.create({
     marginBottom: 3,
     minHeight: 16
   },
+  formRow: {
+    flexDirection: "row",
+    // minwidth: "100%",
+    marginBottom: 16,
+  },
+  btnText: {
+    color: Colors.blue5
+  },
+  btnText2: {
+    fontFamily: "OpenSans-bold",
+    fontWeight: "600",
+    color: Colors.blue4
+  },
+  btnRow: {
+    flexDirection: "row",
+    marginBottom: 24, 
+    marginTop: 0,
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: Colors.redbam
+  }
   
 });
 

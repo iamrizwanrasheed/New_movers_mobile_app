@@ -13,7 +13,16 @@ import {
   View
   // TextInput
 } from "react-native";
-
+import {
+  TextField,
+  FilledTextField,
+  OutlinedTextField,
+} from 'rn-material-ui-textfield';
+import DropdownField from "../Dropdown";
+import MultiSelectField from "../MultiSelect";
+import Btn from "../Button";
+import { Colors } from "../../constants/colors";
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { getCitySuggestion } from "../../api";
 
 import CustomInput from "../CustomInput";
@@ -286,42 +295,53 @@ export default function WhereSection({
         loadingDetailsData={loadingDetailsData}
         done={submitLoadingDetails}
       />
-
       {stateWhere.location_from.length > 0 &&
         stateWhere.location_from.map((whereLocationFrom, index) => (
           <View key={whereLocationFrom.id}>
             <View style={styles.whereLocationContent}>
-              <Image style={{ width: 15, height: 15 }} source={homeImage} />
+              <MaterialCommunityIcons 
+                name={"map-marker"}
+                size={24}
+                color= {Colors.blue4}
+              />
               <Text style={styles.locationContent}>Location 1</Text>
             </View>
+            <View style={styles.formRow}>
+              <View style={{ flex: 1, marginRight: 6, }}>
+                <OutlinedTextField
+                  label="Address"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => startLocation(text)}
+                  value={whereLocationFrom.start_address}
+                />
+              </View>
+            </View>
+          </View>
+        ))}
+
+
+
+
+
+
+
+
+
+
+      {stateWhere.location_from.length > 0 &&
+        stateWhere.location_from.map((whereLocationFrom, index) => (
+          <View key={whereLocationFrom.id}>
+            {/*<View style={styles.whereLocationContent}>
+              <Image style={{ width: 15, height: 15 }} source={homeImage} />
+              <Text style={styles.locationContent}>Location 1</Text>
+            </View>*/}
 
             <View style={{ flexDirection: "row" }}>
               <View style={{ flex: 2, marginRight: 4 }}>
-                {/* <Label style={styles.alertLabel}>
-                  {whereLocationFrom.start_address ? "ADDRESS" : null}
-                </Label>
-                <OutlinedTextField
-                  tintColor="#666666"
-                  baseColor={
-                    whereLocationFrom.start_address ? "#666666" : "#cccccc"
-                  }
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={styles.inputContainerStyle}
-                  style={{ height: 25 }}
-                  placeholder="Address"
-                  onChangeText={text => startLocation(text)}
-                  value={
-                    !statePermissions.can_view_name_street_no
-                      ? !whereLocationFrom.start_address
-                        ? whereLocationFrom.start_address
-                        : whereLocationFrom.start_address.substring(4)
-                      : whereLocationFrom.start_address
-                  }
-                /> */}
                 <CustomInput
                   activeLineWidth={0}
                   baseColor={

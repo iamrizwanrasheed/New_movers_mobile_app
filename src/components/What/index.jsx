@@ -10,14 +10,21 @@ import {
 import Modal from "react-native-modal";
 
 import { Form, Label, Button } from "native-base";
-import { Dropdown } from "react-native-material-dropdown";
+// import { Dropdown, MultiSelect } from "react-native-material-dropdown";
 import { MaterialIcons } from "@expo/vector-icons";
+import {
+  TextField,
+  FilledTextField,
+  OutlinedTextField,
+} from 'rn-material-ui-textfield';
 
 import AddRoomDetails from "./AddRoom";
 import CustomInput from "../CustomInput";
 // import OpenCamera from "../OpenCamera";
 import RoomList from "./RoomList";
-
+import DropdownField from "../Dropdown";
+import MultiSelectField from "../MultiSelect";
+import { Colors } from "../../constants/colors";
 import styles from "./stylesNative";
 import {
   ContainerWhatSection,
@@ -323,35 +330,11 @@ export default function WhatSection({
       <OpenCamera show={showCamera} /> */}
       <KeyboardAvoidingView behavior="padding">
         <Form style={styles.form}>
-          <View
-            style={{
-              flexDirection: "row",
-              marginBottom: 5,
-              justifyContent: "center",
-              alignItems: "center"
-            }}
-          >
-            <View style={{ flex: 1, marginRight: 5 }}>
-              <Label numberOfLines={1} style={styles.lablenew}>
-                {moveType ? "MOVE TYPE" : null}
-              </Label>
-              <Dropdown
+          <View style={styles.formRow}>
+            <View style={{ flex: 1, marginRight: 6 }}>
+              <DropdownField
+                label="Move Type"
                 value={moveType || ""}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Move Type"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={[
                   {
                     value: "Local Residential", // 1
@@ -414,401 +397,75 @@ export default function WhatSection({
                     label: "Internal Moves"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0,
-                  width: "35%"
-                }}
-                baseColor={'#cccccc'}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => selectMoveType(text)}
+                action={text => selectMoveType(text)}
               />
             </View>
 
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              <Label numberOfLines={1} style={styles.lablenew}>
-                {moveSize ? "MOVE SIZE" : null}
-              </Label>
-              <Dropdown
+            <View style={{ flex: 1, marginLeft: 6 }}>
+              <DropdownField
+                label="Move Size"
                 value={moveSize || ""}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Move Size"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={all_cargo_descriptors}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0,
-                  width: "35%"
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                baseColor={'#cccccc'}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => selectMovesize(text)}
+                action={text => selectMovesize(text)}
               />
             </View>
           </View>
 
-          <View style={{ flexDirection: "row" }}>
-            <View
-              style={{
-                flex: 1,
-                marginRight: 4,
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              {/* <Label numberOfLines={1} style={styles.lablenew}>
-                {moveWeight ? "WEIGHT" : null}
-              </Label> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={moveWeight ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 14,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={{
-                  width: "100%",
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                label="WEIGHT"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
+          <View style={styles.formRow}>
+            <View style={{ flex: 1, marginRight: 6, }}>
+              <OutlinedTextField
+                label="Weight"
+                keyboardType="default"
+                onSubmitEditing={this.onSubmit}
+                textColor={Colors.formtext}
+                tintColor={Colors.formhighlight}
+                baseColor={Colors.formoutline}
                 onChangeText={text => onChangeMoveWeight(text)}
-                inputStyle={{ height: 54 }}
-                textColor="#444444"
-                styleContainer={{ height: 54 }}
                 value={`${moveWeight}`}
               />
             </View>
 
-            <View
-              style={{
-                flex: 1,
-                marginLeft: 4,
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              {/* <Label numberOfLines={1} style={styles.lablenew}>
-                {moveVolume || moveWeight ? "VOLUME" : null}
-              </Label> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={moveVolume ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 14,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={{
-                  width: "100%",
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                label="VOLUME"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
+            <View style={{ flex: 1, marginLeft: 6, }}>
+              <OutlinedTextField
+                label="Volume"
+                keyboardType="default"
+                onSubmitEditing={this.onSubmit}
+                textColor={Colors.formtext}
+                tintColor={Colors.formhighlight}
+                baseColor={Colors.formoutline}
                 onChangeText={text => onChangemoveVolume(text)}
-                inputStyle={{ height: 54 }}
-                textColor="#444444"
-                styleContainer={{ height: 54 }}
                 value={`${moveVolume}`}
               />
-              {/* <OutlinedTextField
-                tintColor="#666666"
-                baseColor={moveVolume ? "#666666" : "#cccccc"}
-                fontSize={14}
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                activeLineWidth={0}
-                lineWidth={0}
-                textColor="#444444"
-                inputContainerStyle={{
-                  width: "100%",
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                style={{ height: 25 }}
-                placeholder="Volume"
-                onChangeText={text => onChangemoveVolume(text)}
-                value={moveVolume}
-              /> */}
             </View>
           </View>
-          {/* <View style={{flexDirection:'row',zIndex:9999}}>
-         <View style={{flex:1,marginRight:5,}}>
-               <Selectize
-                    chipStyle={styles.chip}
-                    chipIconStyle={styles.chipIcon}
-                    // error={error}
-                    itemId='id'
-                    items={items}
-                    textColor='#444444'
-                    label={specialCargoSelected.length>0?"SPECIAL CARGO":''}
-                    selectedItems={specialCargoSelected}
-                    labelTextStyle={{fontWeight:'600',fontFamily:'OpenSans-bold'}}
-                    labelFontSize={12}
-                    tintColor={'#666666'}
-                    baseColor={specialCargoSelected.length>0?'#666666':'#cccccc'}
-                    fontSize={8}
-                    containerStyle={{width:'100%',zIndex:9999}}
-                    inputContainerStyle={{width:'100%',height:56.2,backgroundColor:'white',
-                    borderWidth: 1,paddingTop:13,paddingLeft:12,paddingBottom:13,
-                    borderRadius:4,
-                    borderColor: "#cccccc",
-                    zIndex:1,
-                  }}
-                  
-                    listStyle={{ backgroundColor: '#fff', position: 'absolute',width:'100%'}}
-                    textInputProps={{
-                      placeholder:"SPECIAL CARGO",
-                      // onSubmitEditing={text => onChangeWhatAlert(text)}
-                      onSubmitEditing: handleSubmitEditing,
-                      keyboardType: 'email-address',
-                      style:{fontSize:14,fontWeight:'600',}
-                      
-                    }}
-                    renderRow={(id, onPress, items) => (
-                      <TouchableOpacity
-                        activeOpacity={0.6}
-                        key={id}
-                        onPress={onPress}
-                        style={styles.listRow}>
-                        <View style={styles.listWrapper}>
-                          <View>
-                            <Text style={styles.listNameText}>{items.value}</Text>
-                          </View>
-                        </View>
-                      </TouchableOpacity>
-                    )}
-                    renderChip={(
-                      id,
-                      onClose,
-                      items,
-                      style,
-                      iconStyle
-                    ) => (
-                      <Chip
-                        key={id}
-                        iconStyle={iconStyle}
-                        onClose={() => handleChipClose(onClose,items,id)}
-                        text={id}
-                        style={style}
-                      />
-                    )}
-            
-                  />
-              </View>
-           </View> */}
-          <View
-            style={{
-              flexDirection: "row",
-              marginBottom: 5,
-              justifyContent: "center",
-              alignItems: "center"
-            }}
-          >
-            <View style={{ flex: 1, marginRight: 0 }}>
-              <Label numberOfLines={1} style={styles.lablenew}>
-                {specialCargo.length !==0?"Special Cargo":""}
-              </Label>
-              <Dropdown
-                value={specialCargo}
-                data={specialCargosList}
-                onChangeText={onChangeSpecialCargo}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Special Cargo"
-                baseColor={'#cccccc'}
-                multiple={true}
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0,
-                  width: "80%"
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                baseColor={'#cccccc'}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-              />
-            </View>
+         
+          <View style={styles.formRow}> 
+            <MultiSelectField
+              label="Special Cargo"
+              value={specialCargo}
+              data={specialCargosList}
+              onChangeText={onChangeSpecialCargo}
+              search="label"
+              style={{flex: 1}}
+            />
           </View>
-          <View style={{ flexDirection: "row" }}>
-            <View
-              style={{
-                flex: 1,
-                marginRight: 4,
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              {/* <Label numberOfLines={1} style={styles.lablenew}>
-                {moveTypeAlert ? "WHAT ALERT" : null}
-              </Label>
+          <View style={styles.formRow}>
+            <View style={{ flex: 1, marginRight: 6, }}>
               <OutlinedTextField
-                tintColor="#666666"
-                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
-                fontSize={14}
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                activeLineWidth={0}
-                lineWidth={0}
-                textColor="#444444"
-                inputContainerStyle={{
-                  width: "100%",
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                style={{ height: 25 }}
-                placeholder="What Alert"
+                label="What Alert"
+                keyboardType="default"
+                onSubmitEditing={this.onSubmit}
+                textColor={Colors.formtext}
+                tintColor={Colors.formhighlight}
+                baseColor={Colors.formoutline}
                 onChangeText={text => onChangeWhatAlert(text)}
-                value={moveTypeAlert}
-              /> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  marginBottom: 10,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={{
-                  width: "100%",
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                label="WHAT ALERT"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeWhatAlert(text)}
-                inputStyle={{ height: 54 }}
-                textColor="#444444"
-                styleContainer={{ height: 54 }}
                 value={`${moveTypeAlert}`}
               />
             </View>
-
-            <View style={{ flex: 1, marginLeft: 4 }}>
-              <Label numberOfLines={1} style={styles.lablenew}>
-                {moveTypeInfo ? "ALERT STATUS" : null}
-              </Label>
-              <Dropdown
-                value={moveTypeInfo || ""}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Alert Status"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
+            <View style={{ flex: 1, marginLeft: 6, }}>
+              <DropdownField
+                label="Alert Status"
+                value={moveSize || ""}
                 data={[
                   {
                     value: "text_success",
@@ -823,87 +480,24 @@ export default function WhatSection({
                     label: "Warning"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0,
-                  width: "35%"
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                baseColor={'#cccccc'}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => onChangeInfoAlert(text)}
+                action={text => onChangeInfoAlert(text)}
               />
             </View>
           </View>
-
-          <View style={{ flexDirection: "row", marginBottom: 5 }}>
-            <View style={{ flex: 1 }}>
-              {/* <Label numberOfLines={1} style={styles.lablenew}>
-                {whatNotes ? "NOTES" : null}
-              </Label>
-              <OutlinedTextField
-                tintColor="#666666"
-                baseColor={whatNotes ? "#666666" : "#cccccc"}
-                fontSize={14}
-                labelOffset={{ y0: 20, y1: -20, x0: 0, x1: -10 }}
-                activeLineWidth={0}
-                lineWidth={0}
-                textColor="#444444"
-                multiline
-                inputContainerStyle={{
-                  width: "100%",
-                  height: 100,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                style={{ height: 100 }}
-                placeholder="Notes"
-                onChangeText={text => onChangewhatNotes(text)}
-                value={whatNotes}
-              /> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={whatNotes ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={styles.inputContainerStyle}
-                label="NOTES"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangewhatNotes(text)}
-                inputStyle={{ height: 100, paddingTop: 10 }}
-                textColor="#444444"
-                styleContainer={{ height: 100 }}
-                value={whatNotes}
-                multiline
-                textAlignVertical="top"
-              />
-            </View>
+          <View style={styles.formRow}>
+            <OutlinedTextField
+              label="Notes"
+              keyboardType="default"
+              onSubmitEditing={this.onSubmit}
+              textColor={Colors.formtext}
+              tintColor={Colors.formhighlight}
+              baseColor={Colors.formoutline}
+              onChangeText={text => onChangewhatNotes(text)}
+              value={whatNotes}
+              containerStyle={{flex: 1}}
+              multiline={true}
+              numberOfLines={50}
+            />
           </View>
         </Form>
       </KeyboardAvoidingView>
@@ -922,11 +516,13 @@ export default function WhatSection({
         </View>
       ) : null}
 
+      {/*Hidden for now as rooms feature is unused and not working*/}
       <View
         style={{
           flexDirection: "row",
           justifyContent: "space-between",
-          alignItems: "center"
+          alignItems: "center",
+          display: "none"
         }}
       >
         <Button
@@ -935,30 +531,16 @@ export default function WhatSection({
           }}
           style={styles.modalBtn}
         >
-          <TextAddress>Add Rooms</TextAddress>
+          <Text style={styles.btnText2}>Add Rooms</Text>
         </Button>
         <TouchableOpacity
           onPress={openCam}
           style={{ flexDirection: "row", alignItems: "center" }}
         >
-          <MaterialIcons name="menu" size={19} color="#4285f4" />
+          <MaterialIcons name="menu" size={20} color={Colors.blue4} />
           <Text style={styles.BtnText}>Item List</Text>
         </TouchableOpacity>
       </View>
-      {/* <Modal isVisible={showCamera} style={styles.modal}>
-        <TouchableOpacity
-          onPress={closeCam}
-          style={[
-            styles.modalBtn,
-            styles.modalBtnSecondary,
-            styles.buttonAlign
-          ]}
-        >
-          <TextAddress>Close Modal</TextAddress>
-        </TouchableOpacity>
-        <AddPhoto />
-      </Modal> */}
-      {/* {roomList.length > 0 && showAddRooms ? ( */}
       <Modal isVisible={showAddRooms} style={styles.modal}>
         <AddRoomDetails
           back={back}

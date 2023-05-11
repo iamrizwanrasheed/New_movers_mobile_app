@@ -3,7 +3,6 @@ import styled from "styled-components";
 const ContainerWhatSection = styled.View`
   flex: 1;
   flex-direction: column;
-  padding-bottom: 8px;
 `;
 
 const ContentValuesWhatSection = styled.View`

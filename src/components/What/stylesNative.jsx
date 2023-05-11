@@ -1,5 +1,5 @@
 import { StyleSheet, Dimensions } from "react-native";
-
+import {Colors} from "../../constants/colors";
 const window = Dimensions.get("window");
 
 const styles = StyleSheet.create({
@@ -81,16 +81,20 @@ const styles = StyleSheet.create({
     textTransform:"uppercase"
   },
   modalBtn: {
-    height: 45,
-    width: "70%",
-    maxWidth: 120,
+    height: 40,
     justifyContent: "center",
     borderRadius: 200,
     marginTop: 10,
-    backgroundColor: "#ccc",
-
-    // backgroundColor: "#4285f4",
-    elevation: 0
+    backgroundColor: Colors.blue3,
+    paddingLeft: 24,
+    paddingRight: 24,
+    elevation: 0,
+  },
+  btnText2: {
+    color: Colors.blue6,
+    fontWeight: "700",
+    fontSize:16,
+    fontFamily:"OpenSans-bold",
   },
   textBold: {
     fontWeight: "900"
@@ -145,13 +149,18 @@ const styles = StyleSheet.create({
     alignSelf:'flex-end'
   },
   BtnText:{
-    color:"#4285f4",
-    fontWeight:"800",
+    color: Colors.blue4,
+    fontWeight:"700",
     fontSize:16,
     fontFamily:"OpenSans-bold",
-    paddingLeft:2,
-    paddingRight:10
-  }
+    paddingLeft:8,
+    paddingRight:16
+  },
+  formRow: {
+    flexDirection: "row",
+    // minwidth: "100%",
+    marginBottom: 16,
+  },
 });
 
 export default styles;
