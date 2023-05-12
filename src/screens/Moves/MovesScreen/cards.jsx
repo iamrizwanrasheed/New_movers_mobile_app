@@ -6,6 +6,7 @@ import { FontAwesome } from "@expo/vector-icons";
 import { TouchableOpacity } from "react-native";
 
 import styles from "./stylesNative";
+import {Colors} from '../../../constants/colors.js';
 
 import {
   getFormattedDateMoves,
@@ -153,7 +154,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
 
     return crewNames;
   };
-  const ChangeAmount=(num)=>{
+  const ChangeAmount=(num) => {
     // if(num =="0.0"){
     //   return num
     // }
@@ -163,12 +164,13 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
   return (
     <View
       style={{
-        paddingTop: route?.name === "BOOKED" ? 20 : 20,
-        paddingBottom: route?.name === "BOOKED" ? 20 : 15,
-        borderBottomColor: "#eeeeee",
-        borderBottomWidth: 1,
-        minHeight: 64,
-        justifyContent: "center"
+        minHeight: 56,
+        justifyContent: "center",
+        backgroundColor: Colors.blue1,
+        borderRadius: 4,
+        marginTop: 8,
+        borderColor: Colors.blue2,
+        borderWidth: 1,
       }}
     >
       <TouchableOpacity
@@ -208,7 +210,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       <FontAwesome
                         name="exclamation-triangle"
                         size={16}
-                        style={{ color: "#e74c3c" }}
+                        style={{ color: Colors.redbam }}
                       />
                     ) : null}
                     {`${getFormattedClientName(
@@ -256,7 +258,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                 <View style={{width:"5%"}}>
                 {move.is_oo_move && (
                   <View style={{ justifyContent: "center" }}>
-                    <FontAwesome name="heart" size={14} color="#bf0a30" />
+                    <FontAwesome name="heart" size={14} color= {Colors.redoo} />
                   </View>
                 )}
                 </View>
@@ -267,11 +269,11 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                    style={
                      route?.name === "COMPLETE" && (parseInt(move.balance_due) !== 0) && (move.balance_due !==null)
                        ? {
-                           color: "red",
+                           color: Colors.redbam,
                            fontWeight: "bold"
                          }
                        : {
-                           color: "#444"
+                           color: Colors.blue6
                          }
                    }
                  >
@@ -290,7 +292,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
               <View
                 style={{
                   flexDirection: "row",
-                  marginTop: 10,
+                  marginTop: 0,
                   flexWrap: "wrap"
                 }}
               >
@@ -300,7 +302,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       name="exclamation-triangle"
                       size={14}
                       style={{
-                        color: "#fff",
+                        color: Colors.white,
                         marginLeft: 10,
                         marginRight: 10,
                         justifyContent: "center",
@@ -316,7 +318,7 @@ function Cards({ move, navigation, navigate, route, staffAndMovers }) {
                       name="exclamation-triangle"
                       size={14}
                       style={{
-                        color: "#fff",
+                        color: Colors.white,
                         marginLeft: 10,
                         marginRight: 10,
                         justifyContent: "center",

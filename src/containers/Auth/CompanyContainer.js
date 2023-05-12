@@ -7,10 +7,10 @@ const mapStateToProps = state => ({ company: state.company });
 const mapDispatchToProps = dispatch => ({
   validationCompany: bindActionCreators(companyAction, dispatch)
 });
-
 const LoginCompanyContainer = connect(
   mapStateToProps,
   mapDispatchToProps
 )(LoginCompanyScreen);
 
 export default LoginCompanyContainer;
+

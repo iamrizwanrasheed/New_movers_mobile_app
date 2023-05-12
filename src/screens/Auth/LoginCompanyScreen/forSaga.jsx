@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
-import { Image, AsyncStorage, KeyboardAvoidingView } from "react-native";
+import { Image, KeyboardAvoidingView } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { Content, Form, Item, Input, Button, Text } from "native-base";
 

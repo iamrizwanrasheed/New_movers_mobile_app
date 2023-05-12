@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { Image, AsyncStorage, View, Text } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Image, View, Text } from "react-native";
 import {
   Ionicons,
   FontAwesome,
-  FontAwesome5,
-  MaterialCommunityIcons
+  FontAwesome5
 } from "@expo/vector-icons";
 import { Container, Content, List, ListItem } from "native-base";
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import { ContentDarkLogo, TextVersionApp, ContentList, Title } from "./styles";
+// import { ContentDarkLogo, TextVersionApp, ContentList, Title } from "./styles";
+import styles from "./styles";
 import { useSelector } from "react-redux";
+import { Colors } from "../../constants/colors";
 
 const app = require("../../../app.json");
 const DarkLogo = require("../../images/drawer-logo.png");
@@ -17,15 +20,15 @@ const DarkLogo = require("../../images/drawer-logo.png");
 const routes = [
   {
     route: "Moves",
-    title: "Home",
-    icon: "md-home",
-    iconType: "Ionicons"
+    title: "Moves",
+    icon: "home",
+    iconType: "MaterialCommunityIcons"
   },
   {
     route: "Logout",
     title: "Logout",
-    icon: "md-log-out",
-    iconType: "Ionicons"
+    icon: "logout",
+    iconType: "MaterialCommunityIcons"
   }
 ];
 
@@ -54,27 +57,29 @@ export default function SideBar({ navigation }) {
        AsyncStorage.clear()
       navigation.navigate("LoginStack", { screen: "LoginCompany" })
     } catch (err) {
-      // console.log(err);
+      console.log(err);
     }
   }
 
+
   return (
     <Container>
-      <Content>
-        <ContentDarkLogo>
-          <Image style={{ width: "90%", height: "50%" }} source={DarkLogo} />
-        </ContentDarkLogo>
-        <View style={{marginLeft:19}}>
-          <Text style={{fontWeight:"bold",fontFamily: "OpenSans-bold",fontSize:16,paddingBottom:4,color:"#444"}}>
+      <Content style={{backgroundColor: Colors.white}}>
+        <View style={styles.ContentDarkLogo}>
+          <Image style={{ width: "100%", height: 39}} source={DarkLogo} />
+        
+          <Text style={styles.CompanyName}>
             {company_state}
           </Text>
-          <Text style={{fontWeight:"600",fontFamily: "OpenSans-bold",color:"#444"}}>
+          <Text style={{fontWeight:"600",fontFamily: "OpenSans-bold", color: Colors.blue5}}>
             {user_state}
           </Text>
         </View>
-        <ContentList>
+        <View style={styles.ContentList}>
           <List
             dataArray={routes}
+            noIndent={true}
+            itemDivider={false}
             renderRow={data => (
               <ListItem
                 button
@@ -85,30 +90,30 @@ export default function SideBar({ navigation }) {
                 }
               >
                 {data.iconType === "Ionicons" && (
-                  <Ionicons name={data.icon} size={20} color="gray" />
+                  <Ionicons name={data.icon} size={20} color={Colors.blue4} />
                 )}
 
                 {data.iconType === "MaterialCommunityIcons" && (
                   <MaterialCommunityIcons
                     name={data.icon}
-                    size={20}
-                    color="gray"
+                    size={26}
+                    color={Colors.blue4}
                   />
                 )}
 
                 {data.iconType === "FontAwesome" && (
-                  <FontAwesome name={data.icon} size={18} color="gray" />
+                  <FontAwesome name={data.icon} size={18} color={Colors.blue6} />
                 )}
 
                 {data.iconType === "FontAwesome5" && (
                   <FontAwesome5 name={data.icon} size={18} color="gray" />
                 )}
-                <Title>{data.title}</Title>
+                <Text style={styles.Title}>{data.title}</Text>
               </ListItem>
             )}
           />
-        </ContentList>
-        <TextVersionApp>{`Version ${app.expo.version}`}</TextVersionApp>
+        </View>
+        <Text style={styles.TextVersionApp}>{`v${app.expo.version}`}</Text>
       </Content>
     </Container>
   );

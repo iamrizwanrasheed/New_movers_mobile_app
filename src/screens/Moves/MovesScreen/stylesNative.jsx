@@ -1,4 +1,5 @@
 import { StyleSheet, Dimensions } from "react-native";
+import {Colors} from '../../../constants/colors.js';
 
 const windowWidth = Dimensions.get('window').width;
 
@@ -11,11 +12,11 @@ const styles = StyleSheet.create({
     // paddingLeft: 10,
     marginLeft: -2,
     fontWeight: "600",
-    color: "#666",
+    color: Colors.blue5,
     textTransform: "uppercase"
   },
   cardTextName: {
-    color: "#444444",
+    color: Colors.blue6,
     fontFamily: "OpenSans-bold",
     fontSize: 16,
     fontWeight: "600",
@@ -34,7 +35,7 @@ const styles = StyleSheet.create({
     height: 24
   },
   cardBasicInfo: {
-    color: "black",
+    color: Colors.blue6,
     fontFamily: "roboto-regular"
   },
   cardCollaborators: {
@@ -71,13 +72,13 @@ const styles = StyleSheet.create({
     marginLeft:0
   },
   confirmContainer: {
-    backgroundColor: "#e74c3c",
+    backgroundColor: Colors.redbam,
     borderRadius: 50,
     paddingLeft: 10,
     paddingRight: 12,
     height: 24,
     borderWidth: 2,
-    borderColor:"#e74c3c",
+    borderColor:Colors.redbam,
     justifyContent: 'center',
     textAlign: 'center',
     paddingLeft: 30,
@@ -111,8 +112,9 @@ const styles = StyleSheet.create({
   },
   cardNameContainer: {
     flexDirection: "row",
-    width: windowWidth - 14,
-    justifyContent:"space-between"
+    width: windowWidth - 16,
+    justifyContent:"space-between",
+    padding: 12,
   },
 });
 

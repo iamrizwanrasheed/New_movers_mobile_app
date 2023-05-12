@@ -1,8 +1,8 @@
 /* eslint-disable no-underscore-dangle */
 import React, { useRef, useState, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ActivityIndicator,
-  AsyncStorage,
   Image,
   KeyboardAvoidingView,
   StatusBar
@@ -42,7 +42,6 @@ function LoginScreen({
   }
 
   useEffect(() => {
-    console.log("in login screen");
     getCredentials();
   }, []);
 

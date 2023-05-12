@@ -2,8 +2,8 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
-  AsyncStorage,
   ScrollView,
   RefreshControl,
   StatusBar

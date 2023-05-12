@@ -1,6 +1,10 @@
-import { applyMiddleware, combineReducers, createStore } from "redux";
+import { applyMiddleware, combineReducers, createStore, compose } from "redux";
 // import logger from "redux-logger";
 import thunk from "redux-thunk";
+// import tron from "../config/ReactotronConfig"
+// import { composeWithDevTools } from 'redux-devtools-extension';
+import Reactotron from 'reactotron-react-native';
+
 
 // Navigation
 import companyReducer from "../reducers/companyReducer";
@@ -18,10 +22,22 @@ import chatMessagesReducer from '../reducers/chatMessagesReducer';
 import notificationsReducer from '../reducers/notificationsReducer';
 
 // Middleware
-const middleware = () => applyMiddleware(thunk); // logger
+// const middleware = () => applyMiddleware(thunk); // logger
 
-export default createStore(
-  combineReducers({
+
+const middleware = [thunk];
+let composed = applyMiddleware(...middleware);
+const createdEnhancer = Reactotron.createEnhancer();
+
+if (__DEV__) {  
+    // middleware.push(createLogger());
+    composed = compose(
+        applyMiddleware(...middleware),
+        createdEnhancer
+    );
+}
+
+const reducers = combineReducers({
     company: companyReducer,
     headerReducer,
     login: loginReducer,
@@ -35,6 +51,10 @@ export default createStore(
     profile: profileReducer,
     chatMessages: chatMessagesReducer,
     notifications: notificationsReducer
-  }),
-  middleware()
-);
+})
+export default store = createStore(reducers, composed);
+
+
+
+// export default createStore(reducers, composed)
+

@@ -1,16 +1,25 @@
 /* eslint-disable camelcase */
 import React, { useState, useLayoutEffect, useEffect } from "react";
-import { AsyncStorage, KeyboardAvoidingView, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { KeyboardAvoidingView, View } from "react-native";
 
 import { Dropdown } from "react-native-material-dropdown";
+// import { Dropdown } from 'react-native-element-dropdown';
+import DropdownField from "../Dropdown"
+
 import { Form, Label } from "native-base";
-import { OutlinedTextField } from "rn-material-ui-textfield";
+import {
+  TextField,
+  FilledTextField,
+  OutlinedTextField,
+} from 'rn-material-ui-textfield';
 import CustomInput from "../CustomInput";
 
 import { subsource } from "../../api";
 
 import ContainerWhoSection from "./styles";
 import styles from "./stylesNative";
+import { Colors } from "../../constants/colors";
 
 export default function WhoSection({ who, permissions, move, editShowSave }) {
   const [stateWho, setStateWho] = useState({});
@@ -45,7 +54,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
     // setMoveType(who?.move_type || "");
 
   }, [who, permissions]);
-  useEffect(()=>{
+  useEffect(() => {
     if(move?.who_note !== "undefined" && move?.who_note !== undefined && move?.who_note !== null )
     {
       setNotes(move?.who_note );
@@ -127,7 +136,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
     editWho({ ...who, move_type_alert_importance: val });
   }
 
-  async function onChangSource(val) {
+  async function onChangeSource(val) {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
 
@@ -157,107 +166,32 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
     <ContainerWhoSection>
       <KeyboardAvoidingView behavior="padding">
         <Form style={styles.form}>
-          <View style={{ flexDirection: "row" }}>
+          <View  style={styles.formRow}>
             {stateWho?.name && statePermissions?.can_view_customer_contact ? (
-              <View style={styles.contentInput}>
-                {/* <Label style={styles.labelSubSource}>
-                  {name ? "NAME" : null}
-                </Label>
-                <OutlinedTextField
-                  labelFontSize={12}
-                  tintColor="#666666"
-                  baseColor={name ? "#666666" : "#cccccc"}
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={styles.inputContainerStyle}
-                  style={{ height: 25 }}
-                  placeholder="Name"
-                  value={name}
-                  onChangeText={text => onChangeName(text)}
-                /> */}
-                <CustomInput
-                  activeLineWidth={0}
-                  baseColor={name ? "#666666" : "#cccccc"}
-                  borderColor="#cccccc"
-                  borderRadius={4}
-                  containerStyle={{
-                    marginTop: 20,
-                    marginBottom: 10,
-                    borderColor: "#ccc",
-                    borderWidth: 1
-                  }}
-                  focusColorLabel="#666666"
-                  fontSizeLabel={12}
-                  fontSizeInput={12}
-                  inputContainerStyle={styles.inputContainerStyle}
-                  label="NAME"
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  lineWidth={0}
-                  onChangeText={text => onChangeName(text)}
-                  // onBlur={() => {
-                  //   setStateCitiesStop([]);
-                  //   setStateStopIndex(-1);
-                  // }}
-                  inputStyle={{ height: 54 }}
-                  textColor="#444444"
-                  styleContainer={{ height: 54 }}
-                  value={name}
-                />
-              </View>
+              <OutlinedTextField
+                label="Name"
+                keyboardType="default"
+                onSubmitEditing={this.onSubmit}
+                textColor={Colors.formtext}
+                tintColor={Colors.formhighlight}
+                baseColor={Colors.formoutline}
+                onChangeText={text => onChangeName(text)}
+                value={name}
+                containerStyle={{flex: 1}}
+              />
             ) : null}
 
             {stateWho?.home_phone &&
             statePermissions.can_view_customer_contact ? (
-              <View style={styles.contentInput}>
-                {/* <Label style={styles.labelSubSource}>
-                  {homePhone ? "PHONE NUMBER" : null}
-                </Label>
+              <View>
                 <OutlinedTextField
-                  tintColor="#666666"
-                  baseColor={homePhone ? "#666666" : "#cccccc"}
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={styles.inputContainerStyle}
-                  style={{ height: 25 }}
-                  placeholder="Phone Number"
-                  value={homePhone}
+                  label="Home Phone"
+                  keyboardType="phone-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
                   onChangeText={text => onChangeHomePhone(text)}
-                /> */}
-                <CustomInput
-                  activeLineWidth={0}
-                  baseColor={homePhone ? "#666666" : "#cccccc"}
-                  borderColor="#cccccc"
-                  borderRadius={4}
-                  containerStyle={{
-                    marginTop: 20,
-                    borderColor: "#ccc",
-                    borderWidth: 1
-                  }}
-                  focusColorLabel="#666666"
-                  fontSizeLabel={12}
-                  fontSizeInput={12}
-                  inputContainerStyle={styles.inputContainerStyle}
-                  label="PHONE NUMBER"
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  lineWidth={0}
-                  onChangeText={text => onChangeHomePhone(text)}
-                  inputStyle={{ height: 54, paddingRight: 10 }}
-                  textColor="#444444"
-                  styleContainer={{ height: 54 }}
                   value={homePhone}
                 />
               </View>
@@ -267,273 +201,60 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
           <View style={{ flexDirection: "row" }}>
             {stateWho?.cell_phone &&
             statePermissions.can_view_customer_contact ? (
-              <View style={styles.contentInput}>
-                {/* <Label style={styles.labelSubSource}>
-                  {cellPhone ? "PHONE" : null}
-                </Label>
+              <View style={styles.formRow}>
                 <OutlinedTextField
-                  tintColor="#666666"
-                  baseColor={cellPhone ? "#666666" : "#cccccc"}
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={{
-                    width: "100%",
-                    height: 56.2,
-                    backgroundColor: "white",
-                    borderWidth: 1,
-                    borderRadius: 4,
-                    borderColor: "#cccccc"
-                  }}
-                  style={{ height: 25 }}
-                  placeholder="Phone"
-                  value={cellPhone}
-                  onChangeText={text => onChangePhone(text)}
-                /> */}
-                <CustomInput
-                  activeLineWidth={0}
-                  baseColor={cellPhone ? "#666666" : "#cccccc"}
-                  borderColor="#cccccc"
-                  borderRadius={4}
-                  containerStyle={{
-                    marginTop: 20,
-                    marginBottom: 10,
-                    borderColor: "#ccc",
-                    borderWidth: 1
-                  }}
-                  focusColorLabel="#666666"
-                  fontSizeLabel={12}
-                  fontSizeInput={12}
-                  inputContainerStyle={styles.inputContainerStyle}
-                  label="PHONE"
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  lineWidth={0}
+                  label="Phone"
+                  keyboardType="phone-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
                   onChangeText={text => onChangeWorkPhone(text)}
-                  // onBlur={() => {
-                  //   setStateCitiesStop([]);
-                  //   setStateStopIndex(-1);
-                  // }}
-                  inputStyle={{ height: 54 }}
-                  textColor="#444444"
-                  styleContainer={{ height: 54 }}
-                  value={cellPhone}
+                  value={Cellphone}
+                  containerStyle={{flex: 1}}
                 />
+                
               </View>
             ) : null}
 
             {stateWho?.work_phone &&
             statePermissions.can_view_customer_contact ? (
-              <View style={styles.contentInput}>
-                {/* <Label style={styles.labelSubSource}>
-                  {workPhone ? "WORK PHONE" : null}
-                </Label>
+              <View style={styles.formRow}>
                 <OutlinedTextField
-                  tintColor="#666666"
-                  baseColor={workPhone ? "#666666" : "#cccccc"}
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={{
-                    width: "100%",
-                    height: 56.2,
-                    backgroundColor: "white",
-                    borderWidth: 1,
-                    borderRadius: 4,
-                    borderColor: "#cccccc"
-                  }}
-                  style={{ height: 25 }}
-                  placeholder="Work Phone"
-                  value={workPhone}
+                  label="Work Phone"
+                  keyboardType="phone-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
                   onChangeText={text => onChangeWorkPhone(text)}
-                /> */}
-                <CustomInput
-                  activeLineWidth={0}
-                  baseColor={workPhone ? "#666666" : "#cccccc"}
-                  borderColor="#cccccc"
-                  borderRadius={4}
-                  containerStyle={{
-                    marginTop: 20,
-                    marginBottom: 10,
-                    borderColor: "#ccc",
-                    borderWidth: 1
-                  }}
-                  focusColorLabel="#666666"
-                  fontSizeLabel={12}
-                  fontSizeInput={12}
-                  inputContainerStyle={styles.inputContainerStyle}
-                  label="WORK PHONE"
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  lineWidth={0}
-                  onChangeText={text => onChangeWorkPhone(text)}
-                  // onBlur={() => {
-                  //   setStateCitiesStop([]);
-                  //   setStateStopIndex(-1);
-                  // }}
-                  inputStyle={{ height: 54 }}
-                  textColor="#444444"
-                  styleContainer={{ height: 54 }}
                   value={workPhone}
+                  containerStyle={{flex: 1}}
                 />
               </View>
             ) : null}
           </View>
-
-          <View style={{ flexDirection: "row" }}>
+          <View>
             {stateWho.email && statePermissions.can_view_customer_contact ? (
-              <View style={styles.contentInput}>
-                {/* <Label style={styles.labelSubSource}>
-                  {email ? "EMAIL" : null}
-                </Label>
+              <View style={styles.formRow}>
                 <OutlinedTextField
-                  tintColor="#666666"
-                  baseColor={email ? "#666666" : "#cccccc"}
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={styles.inputContainerStyle}
-                  style={{ height: 25 }}
-                  placeholder="Email"
-                  value={email}
-                  onChangeText={text => onChangeEmail(text)}
-                />
-                */}
-                <CustomInput
-                  activeLineWidth={0}
-                  baseColor={email ? "#666666" : "#cccccc"}
-                  borderColor="#cccccc"
-                  borderRadius={4}
-                  containerStyle={{
-                    marginTop: 20,
-                    marginBottom: 10,
-                    borderColor: "#ccc",
-                    borderWidth: 1
-                  }}
-                  focusColorLabel="#666666"
-                  fontSizeLabel={12}
-                  fontSizeInput={12}
-                  inputContainerStyle={styles.inputContainerStyle}
-                  label="EMAIL"
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  lineWidth={0}
-                  onChangeText={text => onChangeEmail(text)}
-                  // onBlur={() => {
-                  //   setStateCitiesStop([]);
-                  //   setStateStopIndex(-1);
-                  // }}
-                  inputStyle={{ height: 54 }}
-                  textColor="#444444"
-                  styleContainer={{ height: 54 }}
-                  value={email}
-                />
+                    label="Email"
+                    keyboardType="email-address"
+                    onSubmitEditing={this.onSubmit}
+                    textColor={Colors.formtext}
+                    tintColor={Colors.formhighlight}
+                    baseColor={Colors.formoutline}
+                    onChangeText={text => onChangeEmail(text)}
+                    value={email}
+                    containerStyle={{flex: 1}}
+                  />
               </View>
             ) : null}
           </View>
-
-          {/* <View style={{ flexDirection: "row" }}>
-            {stateWho?.move_type ? (
-              <View style={styles.contentInput}> */}
-          {/* <Label style={styles.labelSubSource}>
-                  {moveType ? "MOVE TYPE" : null}
-                </Label> */}
-          {/* <CustomInput
-                  activeLineWidth={0}
-                  baseColor={moveType ? "#666666" : "#cccccc"}
-                  borderColor="#cccccc"
-                  borderRadius={4}
-                  containerStyle={{
-                    marginTop: 20,
-                    marginBottom: 10,
-                    borderColor: "#ccc",
-                    borderWidth: 1
-                  }}
-                  focusColorLabel="#666666"
-                  fontSizeLabel={12}
-                  fontSizeInput={14}
-                  inputContainerStyle={styles.inputContainerStyle}
-                  label="MOVE TYPE"
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  labelTextStyle={{
-                    fontWeight: "600",
-                    fontFamily: "OpenSans-bold"
-                  }}
-                  lineWidth={0}
-                  onChangeText={text => onChangeMoveType(text)}
-                  // onBlur={() => {
-                  //   setStateCitiesStop([]);
-                  //   setStateStopIndex(-1);
-                  // }}
-                  inputStyle={{ height: 54 }}
-                  textColor="#444444"
-                  styleContainer={{ height: 54 }}
-                  value={moveType}
-                /> */}
-          {/* <OutlinedTextField
-                  tintColor="#666666"
-                  baseColor={moveType ? "#666666" : "#cccccc"}
-                  fontSize={14}
-                  labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                  activeLineWidth={0}
-                  lineWidth={0}
-                  textColor="#444444"
-                  inputContainerStyle={{
-                    width: "100%",
-                    height: 56.2,
-                    backgroundColor: "white",
-                    borderWidth: 1,
-                    borderRadius: 4,
-                    borderColor: "#cccccc"
-                  }}
-                  style={{ height: 25 }}
-                  placeholder="Move Type"
-                  value={moveType}
-                  onChangeText={text => onChangeMoveType(text)}
-                /> */}
-          {/* </View>
-            ) : null}
-          </View> */}
-
-          <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 1, marginRight: 5 }}>
-              <Label style={styles.labelSubSource}>
-                {source ? "SOURCE" : null}
-              </Label>
-
-              <Dropdown
-                value={source || ""}
-                fontSize={12}
-                baseColor={'#cccccc'}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Source"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
+          <View style={styles.formRow}>
+            <View style={{ flex: 1, marginRight: 6 }}>
+              <DropdownField
+                label="Source"
                 data={[
                   {
                     value: "Referrals",
@@ -568,155 +289,35 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                     label: "Repeat Customer"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => onChangSource(text)}
+                action={text => onChangeSource(text)}
               />
             </View>
-
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              <Label style={styles.labelSubSource}>
-                {subSource ? "SUB SOURCE" : null}
-              </Label>
-
-              <Dropdown
+            <View style={{ flex: 1, marginLeft: 6 }}>
+              <DropdownField
+                label="Subsource"
                 value={subSource || ""}
-                fontSize={12}
-                baseColor={'#cccccc'}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Sub Source"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={subSourceData}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  ...styles.inputContainerStyle,
-                  paddingLeft: 5
-                }}
-                onChangeText={text => onChangeSubSource(text)}
+                action={text => onChangeSubSource(text)}
               />
             </View>
           </View>
-
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 6
-            }}
-          >
-            <View style={styles.contentInput}>
-              {/* <Label style={styles.labelSubSource}>
-                {moveTypeAlert ? "WHO ALERT" : null}
-              </Label>
+          <View style={styles.formRow}>
+            <View style={{flex: 1, marginRight: 6}}>
               <OutlinedTextField
-                tintColor="#666666"
-                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
-                fontSize={14}
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                activeLineWidth={0}
-                lineWidth={0}
-                textColor="#444444"
-                inputContainerStyle={styles.inputContainerStyle}
-                style={{ height: 25 }}
-                placeholder="Who Alert"
-                value={moveTypeAlert}
+                label="Who Alert"
+                keyboardType="default"
+                onSubmitEditing={this.onSubmit}
+                textColor={Colors.formtext}
+                tintColor={Colors.formhighlight}
+                baseColor={Colors.formoutline}
                 onChangeText={text => onChangeAlert(text)}
-              /> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={notes ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  marginBottom: 10,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={styles.inputContainerStyle}
-                label="WHO ALERT"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeAlert(text)}
-                // onBlur={() => {
-                //   setStateCitiesStop([]);
-                //   setStateStopIndex(-1);
-                // }}
-                inputStyle={{ height: 54 }}
-                textColor="#444444"
-                styleContainer={{ height: 54 }}
                 value={moveTypeAlert}
               />
             </View>
-
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              {moveTypeAlertImportance !== null &&
-              moveTypeAlertImportance !== "" &&
-              moveTypeAlertImportance !== undefined ? (
-                <Label numberOfLines={1} style={styles.labelSubSource}>
-                  ALERT STATUS
-                </Label>
-              ) : (
-                <Label numberOfLines={1} style={styles.labelSubSource} />
-              )}
-
-              <Dropdown
+            <View style={{ flex: 1, marginLeft: 6 }}>
+              <DropdownField
+              label="Alert Status"
                 value={moveTypeAlertImportance || ""}
-                fontSize={12}
-                baseColor={'#cccccc'}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Alert Status"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={[
                   {
                     value: "text_success",
@@ -731,78 +332,24 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                     label: "Warning"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  ...styles.inputContainerStyle,
-                  paddingLeft: 5
-                }}
-                onChangeText={text => alertType(text)}
+                action={text => alertType(text)}
               />
             </View>
           </View>
-
-          <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 1 }}>
-              {/* <Label style={styles.labelSubSource}>
-                {notes ? "NOTES" : null}
-              </Label> */}
-              {/* <OutlinedTextField
-                labelFontSize={12}
-                tintColor="#666666"
-                baseColor={notes ? "#666666" : "#cccccc"}
-                fontSize={14}
-                labelOffset={{ y0: 20, y1: -20, x0: 0, x1: -10 }}
-                activeLineWidth={0}
-                lineWidth={0}
-                textColor="#444444"
-                multiline
-                inputContainerStyle={{
-                  ...styles.inputContainerStyle,
-                  height: 100
-                }}
-                style={{ height: 100 }}
-                placeholder="Notes"
-                value={notes}
-                onChangeText={text => onChangeNotes(text)}
-              /> */}
-
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={notes ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={styles.inputContainerStyle}
-                label="NOTES"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeNotes(text)}
-                inputStyle={{ height: 100, paddingTop: 10 }}
-                textColor="#444444"
-                styleContainer={{ height: 100 }}
-                value={notes}
-                multiline
-                textAlignVertical="top"
-              />
-            </View>
+          <View style={styles.formRow}>
+            <OutlinedTextField
+              label="Notes"
+              keyboardType="default"
+              onSubmitEditing={this.onSubmit}
+              textColor={Colors.formtext}
+              tintColor={Colors.formhighlight}
+              baseColor={Colors.formoutline}
+              onChangeText={text => onChangeNotes(text)}
+              value={notes}
+              containerStyle={{flex: 1}}
+              multiline={true}
+              numberOfLines={50}
+            />
           </View>
         </Form>
       </KeyboardAvoidingView>

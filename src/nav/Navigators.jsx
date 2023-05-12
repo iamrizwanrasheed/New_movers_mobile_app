@@ -3,12 +3,17 @@
 import React, { useEffect, useLayoutEffect, useState } from "react";
 import { FontAwesome5, FontAwesome } from "@expo/vector-icons";
 
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+// import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 import { createStackNavigator } from "@react-navigation/stack";
 import { NavigationContainer, useFocusEffect } from "@react-navigation/native";
 import { useSelector } from "react-redux";
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useTheme } from 'react-native-paper';
+
+
 
 import LeadsContainer from "../containers/Moves/LeadsContainer";
 import MoveDetailContainer from "../containers/Moves/MoveDetailContainer";
@@ -47,8 +52,10 @@ import AdminScheduleHeader from "./HeaderNavigations/Schedule/AdminScheduleHeade
 import StatementHeaderTitle from "./HeaderNavigations/Statement";
 import AdminStatementHeader from "./HeaderNavigations/Statement/AdminStatementHeader";
 import { NotificationsHeaderTitle } from "./HeaderNavigations/Notifications";
-import { AsyncStorage } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Dimensions } from "react-native";
 import CompanyMenu from "../screens/Auth/CompanyPage";
+import {Colors} from '../constants/colors.js';
 
 // import { MovesHeaderTitle } from "./HeaderNavigations/Moves";
 
@@ -63,12 +70,13 @@ import CompanyMenu from "../screens/Auth/CompanyPage";
 const Drawer = createDrawerNavigator();
 const Stack = createStackNavigator();
 const Tab = createMaterialTopTabNavigator();
-const TabBottom = createBottomTabNavigator();
+const TabBottom = createMaterialBottomTabNavigator();
 
 function MovesTop() {
   const { isLead, isBooked, isComplete } = useSelector(
     state => state.headerReducer
   );
+  const totalWidth = Dimensions.get("screen").width;
 
   return (
     <Tab.Navigator
@@ -76,12 +84,16 @@ function MovesTop() {
       initialRouteName="BOOKED"
       screenOptions={{}}
       tabBarOptions={{
-        activeTintColor: "#666666",
-        inactiveTintColor: "#aaa",
+        activeTintColor: Colors.white,
+        inactiveTintColor: Colors.blue3,
         indicatorStyle: {
-          backgroundColor: "#4285f4",
-          borderBottomWidth: 2,
-          borderBottomColor: "#4285f4"
+          backgroundColor: Colors.white,
+          borderBottomWidth: 0,
+          borderRadius: 100,
+          width: totalWidth / 12,
+          left: totalWidth / 8,
+          height: 4,
+          marginBottom: 8
         },
         labelStyle: {
           fontSize: 12,
@@ -89,14 +101,17 @@ function MovesTop() {
           fontWeight: "bold"
         },
         style: {
-          backgroundColor: "white",
-          borderRadius: 4,
-          shadowColor: "#666666",
+          backgroundColor: Colors.blue5,
+          borderRadius: 0,
+          shadowColor: Colors.blue5,
           shadowOffset: { width: 0, height: 1 },
           shadowOpacity: 0.8,
           shadowRadius: 4,
           elevation: 6
-        }
+        },
+        pressColor: "#0f3f8c"
+        
+
       }}
     >
       <Tab.Screen
@@ -135,87 +150,58 @@ function TabNavigatorBottom() {
     loadUser();
   }, []);
 
+  // Gets rid of light blue oval on active tab icon
+  const theme = useTheme();
+  theme.colors.secondaryContainer = Colors.blue4
+
+
+
   return (
     <TabBottom.Navigator
       initialRouteName="Moves"
-      activeColor="#4285f4"
-      inactiveColor="#5f6368"
-      barStyle={{
-        backgroundColor: "#ffffff",
-        height: 56,
-        borderTopColor: "#ccc"
-      }}
-      screenOptions={{
-        headerShown: false,
-        headerTintColor: "#5f6368"
-      }}
+      shifting={true}
+      activeColor={Colors.blue1}
+      inactiveColor={Colors.blue3}
+      barStyle={{ backgroundColor: Colors.blue5}}
+      screenOptions={{}}
+
     >
       <TabBottom.Screen
+
         name="Statement"
         component={StatementContainer}
         options={{
-          tabBarIcon: ({ color }) => {
-            const iconName = `file-invoice-dollar`;
-            return (
-              <FontAwesome5
-                name={iconName}
-                size={20}
-                color={color}
-                style={{ top: 1 }}
-              />
-            );
-          }
+          tabBarIcon: ({ color }) => (
+            <MaterialCommunityIcons name="scale-balance" color={color} size={26} />
+          )
         }}
       />
       <TabBottom.Screen
         name="Schedule"
         component={ScheduleContainer}
         options={{
-          tabBarIcon: ({ color }) => {
-            const iconName = `calendar`;
-            return (
-              <FontAwesome
-                name={iconName}
-                size={20}
-                color={color}
-                style={{ top: 1 }}
-              />
-            );
-          }
+          tabBarIcon: ({ color }) => (
+            <MaterialCommunityIcons name="calendar" color={color} size={26} />
+          )
+          
         }}
       />
       <TabBottom.Screen
         name="Moves"
         component={MovesTop}
         options={{
-          tabBarIcon: ({ color }) => {
-            const iconName = `truck`;
-            return (
-              <FontAwesome
-                name={iconName}
-                size={22}
-                color={color}
-                style={{ top: 1 }}
-              />
-            );
-          }
+          tabBarIcon: ({ color }) => (
+            <MaterialCommunityIcons name="home" color={color} size={26} />
+          ),
         }}
       />
       <TabBottom.Screen
         name="Notifications"
         component={NotificationContainer}
         options={{
-          tabBarIcon: ({ color }) => {
-            const iconName = `bell`;
-            return (
-              <FontAwesome
-                name={iconName}
-                size={20}
-                color={color}
-                style={{ top: 1 }}
-              />
-            );
-          }
+          tabBarIcon: ({ color }) => (
+            <MaterialCommunityIcons name="bell" color={color} size={26} />
+          )
         }}
       />
 
@@ -225,17 +211,9 @@ function TabNavigatorBottom() {
             name="Profile"
             component={ProfileContainer}
             options={{
-              tabBarIcon: ({ color }) => {
-                const iconName = `user`;
-                return (
-                  <FontAwesome
-                    name={iconName}
-                    size={20}
-                    color={color}
-                    style={{ top: 1 }}
-                  />
-                );
-              }
+              tabBarIcon: ({ color }) => (
+                <MaterialCommunityIcons name="account" color={color} size={26} />
+              )
             }}
           />
         )}
@@ -283,11 +261,13 @@ function AppNavigator() {
 
   return (
     <Stack.Navigator
+      initialRouteName="StackHome"
       screenOptions={({ navigation, route }) => ({
         headerStyle: {
           elevation: 0,
           shadowOpacity: 0,
-          borderBottomColor: "white"
+          borderBottomColor: "white",
+          backgroundColor: Colors.blue5
         },
         headerLeftContainerStyle: {
           color: "#aaa"
@@ -354,7 +334,7 @@ function AppNavigator() {
         }
       })}
     >
-      <Stack.Screen name="Home" component={TabNavigatorBottom} />
+      <Stack.Screen name="StackHome" component={TabNavigatorBottom} />
       <Stack.Screen name="MoveDetail" component={MoveDetailContainer} />
     </Stack.Navigator>
   );
@@ -369,6 +349,7 @@ function LoginStack() {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+
         name="LoginCompany"
         component={CompanyMenu}
         options={{ headerShown: false }}
@@ -387,8 +368,9 @@ function LoggedInRouter() {
     <Drawer.Navigator
       drawerContent={props => <SideBar {...props} />}
       screenOptions={{ headerShown: false }}
+      overlayColor={"rgba(3,26,65,0.8)"}
     >
-      <Drawer.Screen name="Home" component={AppNavigator} />
+      <Drawer.Screen name="DrawerHome" component={AppNavigator} />
       <Drawer.Screen name="LoginStack" component={LoginStack} />
     </Drawer.Navigator>
   );
@@ -401,7 +383,7 @@ function LoggedOutRouter() {
       initialRouteName="LoginStack"
     >
       <Stack.Screen name="LoginStack" component={LoginStack} />
-      <Stack.Screen name="Home" component={LoggedInRouter} />
+      <Stack.Screen name="StackHome" component={LoggedInRouter} />
     </Stack.Navigator>
   );
 }

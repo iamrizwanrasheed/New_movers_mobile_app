@@ -1,9 +1,9 @@
 /* eslint-disable no-unused-expressions */
 import React, { useState } from "react";
 import { Text, View } from "native-base";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ScrollView,
-  AsyncStorage,
   ActivityIndicator,
   RefreshControl,
   Platform,

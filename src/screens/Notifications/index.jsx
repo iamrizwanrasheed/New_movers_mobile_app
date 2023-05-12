@@ -4,13 +4,14 @@ import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import {
   SafeAreaView,
-  FlatList,
   Image,
   TouchableWithoutFeedback,
   TouchableOpacity
 } from "react-native";
+import { FlashList } from "@shopify/flash-list";
 import { View, Text } from "native-base";
-import { AsyncStorage } from "react-native";
+// import { AsyncStorage } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getNotifications, deleteNotification } from "../../api";
 import {
   getNotificationsAction,
@@ -103,7 +104,7 @@ function Notifications(props) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <FlatList
+      <FlashList
         data={notification}
         renderItem={renderItem}
         keyExtractor={item => item.id}

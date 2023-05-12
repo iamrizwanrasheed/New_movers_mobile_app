@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 import * as Font from "expo-font";
 import { Container, Content, View } from "native-base";
 import { useDispatch } from "react-redux";
-import { FlatList, RefreshControl, StatusBar } from "react-native";
+import { RefreshControl, StatusBar } from "react-native";
+import { FlashList } from "@shopify/flash-list";
 
 import BookedFilter from "./Filters/booked";
 import CompleteFilter from "./Filters/complete";
@@ -15,6 +16,7 @@ import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActio
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
 import reactotron from "reactotron-react-native";
+import {Colors} from '../../../constants/colors';
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
@@ -43,7 +45,6 @@ function MovesScreen({
     // Set fontLoaded to true when Fonts is loaded
     setFontLoaded(true);
   }
-
   useEffect(() => {
     loadFont();
     // Fetch moves from action, dispatching Actions
@@ -70,7 +71,6 @@ function MovesScreen({
       }
     }
   }, [isFocused]);
-
   function refreshControl(statusRefresh, typeRefresh) {
     if (typeRefresh === "headerRefresh") {
       return (
@@ -80,7 +80,6 @@ function MovesScreen({
         />
       );
     }
-
     return (
       <RefreshControl
         refreshing={statusRefresh}
@@ -113,13 +112,14 @@ function MovesScreen({
     return null;
   }
 
-  function FlatListRender(routeName) {
+  function FlashListRender(routeName) {
     if (routeName === "BOOKED") {
       return (
-        <FlatList
+        <FlashList
           data={moves.data.sort(
             (a, b) => new Date(b.move_time) - new Date(a.move_time)
           )}
+          estimatedItemSize={100}
           renderItem={({ item }) => (
             <View>
               <Cards
@@ -153,20 +153,20 @@ function MovesScreen({
           }}
           onEndReachedThreshold={0.5}
           initialNumToRender={20}
-          keyExtractor={item => String(item?.move_id || "")}
+          keyExtractor={item => String(item?.id || "")}
         />
       );
     }
 
     return (
-      <FlatList
+      <FlashList
         data={moves.data}
-        //contentContainerStyle={{borderWidth:2, borderColor:'red'}}
         refreshControl={
           headerSearchStatus
             ? refreshControl(headerSearchStatus, "headerRefresh")
             : refreshControl(moves.isFetching, "movesRefresh")
         }
+        estimatedItemSize={100}
         renderItem={({ item }) => (
           <View>
             <Cards
@@ -199,28 +199,18 @@ function MovesScreen({
       />
     );
   }
-
   return (
-    <Container style={{ backgroundColor: "#fff" }}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent />
+    <Container style={{ backgroundColor: Colors.white }}>
+      <StatusBar barStyle="light-content" backgroundColor= {Colors.blue6} translucent />
 
       {headerOpen ? returnHeader(headerType) : null}
 
-      {/* <Content
-        padder
-        refreshControl={
-          headerSearchStatus
-            ? refreshControl(headerSearchStatus, "headerRefresh")
-            : refreshControl(moves.isFetching, "movesRefresh")
-        }
-      > */}
       {moves.data && !moves.isFetching && moves.data.length === 0 && (
         <NoMoves />
       )}
-      <View style={{ padding: 5, flex: 1 }}>
-        {fontLoaded && moves?.data ? FlatListRender(route?.name) : null}
+      <View style={{ paddingHorizontal: 12, flex: 1 }}>
+        {fontLoaded && moves?.data ? FlashListRender(route?.name) : null}
       </View>
-      {/* </Content> */}
     </Container>
   );
 }

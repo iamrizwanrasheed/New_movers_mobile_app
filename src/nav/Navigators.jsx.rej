@@ -1,0 +1,9 @@
+diff a/src/nav/Navigators.jsx b/src/nav/Navigators.jsx	(rejected hunks)
+@@ -73,6 +73,7 @@
+ const TabBottom = createMaterialBottomTabNavigator();
+ 
+ function MovesTop() {
++  console.log("MovesTop");
+   const { isLead, isBooked, isComplete } = useSelector(
+     state => state.headerReducer
+   );

@@ -1,11 +1,14 @@
 /* eslint-disable camelcase */
 import React, { useEffect, useState } from "react";
-import { AsyncStorage } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+// import { AsyncStorage } from "react-native";
 
 import { RootLoggedOutRouter, DriverRoute } from "./Navigators";
 // import { RootLoggedOutRouter, DriverRoute } from "./NavForSagaTest";
 
 export default function AppNavigator() {
+
   const [token, set_token] = useState("");
 
   async function getToken() {
@@ -20,6 +23,5 @@ export default function AppNavigator() {
   if (token) {
     return <DriverRoute />;
   }
-
   return <RootLoggedOutRouter />;
 }
