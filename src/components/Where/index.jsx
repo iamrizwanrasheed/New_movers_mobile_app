@@ -319,6 +319,18 @@ export default function WhereSection({
                   value={whereLocationFrom.start_address}
                 />
               </View>
+              <View style={{ flex: 1, marginLeft: 6, }}>
+                <OutlinedTextField
+                  label="City"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => startLocation(text)}
+                  value={whereLocationFrom.start_address}
+                />
+              </View>
             </View>
           </View>
         ))}
