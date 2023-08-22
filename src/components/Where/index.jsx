@@ -16,13 +16,13 @@ import {
 import {
   TextField,
   FilledTextField,
-  OutlinedTextField,
-} from 'rn-material-ui-textfield';
+  OutlinedTextField
+} from "rn-material-ui-textfield";
 import DropdownField from "../Dropdown";
-import MultiSelectField from "../MultiSelect";
-import Btn from "../Button";
+// import MultiSelectField from "../MultiSelect";
+// import Btn from "../Button";
 import { Colors } from "../../constants/colors";
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 import { getCitySuggestion } from "../../api";
 
 import CustomInput from "../CustomInput";
@@ -299,15 +299,15 @@ export default function WhereSection({
         stateWhere.location_from.map((whereLocationFrom, index) => (
           <View key={whereLocationFrom.id}>
             <View style={styles.whereLocationContent}>
-              <MaterialCommunityIcons 
+              <MaterialCommunityIcons
                 name={"map-marker"}
                 size={24}
-                color= {Colors.blue4}
+                color={Colors.blue4}
               />
               <Text style={styles.locationContent}>Location 1</Text>
             </View>
             <View style={styles.formRow}>
-              <View style={{ flex: 1, marginRight: 6, }}>
+              <View style={{ flex: 1, marginRight: 6 }}>
                 <OutlinedTextField
                   label="Address"
                   keyboardType="default"
@@ -319,7 +319,7 @@ export default function WhereSection({
                   value={whereLocationFrom.start_address}
                 />
               </View>
-              <View style={{ flex: 1, marginLeft: 6, }}>
+              <View style={{ flex: 1, marginLeft: 6 }}>
                 <OutlinedTextField
                   label="City"
                   keyboardType="default"
@@ -334,15 +334,6 @@ export default function WhereSection({
             </View>
           </View>
         ))}
-
-
-
-
-
-
-
-
-
 
       {stateWhere.location_from.length > 0 &&
         stateWhere.location_from.map((whereLocationFrom, index) => (
@@ -655,7 +646,13 @@ export default function WhereSection({
           </View>
         ))}
 
-      <View style={{ flexDirection: "row",justifyContent:"center",alignItems:"center" }}>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "center",
+          alignItems: "center"
+        }}
+      >
         <View
           style={{
             flex: 1,
@@ -718,15 +715,17 @@ export default function WhereSection({
 
         <View style={{ flex: 1, marginLeft: 4 }}>
           <Label style={styles.alertLabel}>
-            {stateWhere.location_from[0].access_alert_importance ? "ALERT STATUS" : null}
+            {stateWhere.location_from[0].access_alert_importance
+              ? "ALERT STATUS"
+              : null}
           </Label>
 
           <Dropdown
             value={stateWhere.location_from[0].access_alert_importance || ""}
             fontSize={12}
-            baseColor={'#cccccc'}
+            baseColor={"#cccccc"}
             style={{
-              fontWeight:"normal",
+              fontWeight: "normal",
               fontFamily: "OpenSans-bold"
             }}
             placeholderTextColor="#cccccc"

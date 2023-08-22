@@ -12,6 +12,7 @@ import {
 } from "../constants/ApiOomovers";
 
 import cities from "./city_locations.json";
+import { navigate } from "../nav/RootNavigation";
 
 const getHeaders = (token, API_KEY) => ({
   Accept: "application/json",
@@ -94,7 +95,7 @@ export const send_password_email = async data => {
 };
 
 // API for signin
-export const login = async (data, company) => {
+export const login = async (data, company, nav) => {
   async function testResult(result) {
     if (result.error && result.status && result.status === "fail") {
       // console.log(result.error);
@@ -132,15 +133,19 @@ export const login = async (data, company) => {
     } catch (err) {
       return Promise.reject(new Error(`An unexpected error has occurred`));
     }
-  }else if (company === "referralagent") {
+  } else if (company === "referralagent") {
     try {
-      const loginResponse = await fetch(`${customUrl}login_referral_agent_and_customer`, {
-        method: "POST",
-        headers: getHeaders(),
-        body: JSON.stringify({   
-          "account": "referralagent",
-          ...data})
-      });
+      const loginResponse = await fetch(
+        `${customUrl}login_referral_agent_and_customer`,
+        {
+          method: "POST",
+          headers: getHeaders(),
+          body: JSON.stringify({
+            account: "referralagent",
+            ...data
+          })
+        }
+      );
 
       const loginResponseJson = await loginResponse.json();
 
@@ -148,23 +153,27 @@ export const login = async (data, company) => {
     } catch (err) {
       return Promise.reject(new Error(`An unexpected error has occurred`));
     }
-  }else if (company === "") {
-    const customerUrl=API_CUSTOMER_CUSTOM_URL()
+  } else if (company === "") {
+    const customerUrl = API_CUSTOMER_CUSTOM_URL();
     try {
-      const loginResponse = await fetch(`${customerUrl}login_referral_agent_and_customer`, {
-        method: "POST",
-        headers: getHeaders(),
-        body:JSON.stringify({
-          ...data,
-        "customer_login": true
-      })})
+      const loginResponse = await fetch(
+        `${customerUrl}login_referral_agent_and_customer`,
+        {
+          method: "POST",
+          headers: getHeaders(),
+          body: JSON.stringify({
+            ...data,
+            customer_login: true
+          })
+        }
+      );
 
       const loginResponseJson = await loginResponse.json();
-      console.log("loginResponseJson==>>",loginResponseJson)
+      console.log("hello loginResponseJson==>>", loginResponseJson);
 
       return testResult(loginResponseJson);
     } catch (err) {
-      console.log(err)
+      console.log(err);
       return Promise.reject(new Error(`An unexpected error has occurred`));
     }
   } else {
@@ -237,7 +246,7 @@ export const companyValidation = async company => {
 
   if (company === "oomovers") {
     AsyncStorage.removeItem("Company_Name");
-    await AsyncStorage.setItem("Company_Name","oomovers");
+    await AsyncStorage.setItem("Company_Name", "oomovers");
     return Promise.resolve(true);
   }
 
@@ -254,9 +263,13 @@ export const companyValidation = async company => {
       method: "GET",
       headers: getHeaders("", API_OOMOVERS_KEY)
     });
-    txt_out = await txt_check.text()
+    txt_out = await txt_check.text();
 
-    if (companyResponse.status === 200 && companyResponse.ok && txt_out != "Account not found") {
+    if (
+      companyResponse.status === 200 &&
+      companyResponse.ok &&
+      txt_out != "Account not found"
+    ) {
       AsyncStorage.removeItem("Company_Name");
       const credentials = await companyResponse.json();
       await AsyncStorage.setItem("Company_Name", credentials.name);

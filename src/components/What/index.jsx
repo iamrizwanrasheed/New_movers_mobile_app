@@ -15,15 +15,15 @@ import { MaterialIcons } from "@expo/vector-icons";
 import {
   TextField,
   FilledTextField,
-  OutlinedTextField,
-} from 'rn-material-ui-textfield';
+  OutlinedTextField
+} from "rn-material-ui-textfield";
 
 import AddRoomDetails from "./AddRoom";
 import CustomInput from "../CustomInput";
 // import OpenCamera from "../OpenCamera";
 import RoomList from "./RoomList";
 import DropdownField from "../Dropdown";
-import MultiSelectField from "../MultiSelect";
+// import MultiSelectField from "../MultiSelect";
 import { Colors } from "../../constants/colors";
 import styles from "./stylesNative";
 import {
@@ -113,7 +113,7 @@ export default function WhatSection({
   useEffect(() => {
     const { special_cargo } = what;
     const selectedSpecialCargo = [];
-    let special_cargo_list = special_cargo||"";
+    let special_cargo_list = special_cargo || "";
 
     try {
       if (typeof special_cargo === "string" && special_cargo.includes("[")) {
@@ -412,7 +412,7 @@ export default function WhatSection({
           </View>
 
           <View style={styles.formRow}>
-            <View style={{ flex: 1, marginRight: 6, }}>
+            <View style={{ flex: 1, marginRight: 6 }}>
               <OutlinedTextField
                 label="Weight"
                 keyboardType="default"
@@ -425,7 +425,7 @@ export default function WhatSection({
               />
             </View>
 
-            <View style={{ flex: 1, marginLeft: 6, }}>
+            <View style={{ flex: 1, marginLeft: 6 }}>
               <OutlinedTextField
                 label="Volume"
                 keyboardType="default"
@@ -438,19 +438,19 @@ export default function WhatSection({
               />
             </View>
           </View>
-         
-          <View style={styles.formRow}> 
-            <MultiSelectField
+
+          <View style={styles.formRow}>
+            {/* <MultiSelectField
               label="Special Cargo"
               value={specialCargo}
               data={specialCargosList}
               onChangeText={onChangeSpecialCargo}
               search="label"
               style={{flex: 1}}
-            />
+            /> */}
           </View>
           <View style={styles.formRow}>
-            <View style={{ flex: 1, marginRight: 6, }}>
+            <View style={{ flex: 1, marginRight: 6 }}>
               <OutlinedTextField
                 label="What Alert"
                 keyboardType="default"
@@ -462,7 +462,7 @@ export default function WhatSection({
                 value={`${moveTypeAlert}`}
               />
             </View>
-            <View style={{ flex: 1, marginLeft: 6, }}>
+            <View style={{ flex: 1, marginLeft: 6 }}>
               <DropdownField
                 label="Alert Status"
                 value={moveSize || ""}
@@ -494,7 +494,7 @@ export default function WhatSection({
               baseColor={Colors.formoutline}
               onChangeText={text => onChangewhatNotes(text)}
               value={whatNotes}
-              containerStyle={{flex: 1}}
+              containerStyle={{ flex: 1 }}
               multiline={true}
               numberOfLines={50}
             />

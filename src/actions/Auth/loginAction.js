@@ -57,7 +57,7 @@ export const loginAction = (
 ) => async dispatch => {
   dispatch(getData("LOGIN"));
   try {
-    const response = await login(credentials, company);
+    const response = await login(credentials, company, navigate);
 
     if (response.status === "ok") {
       const user = {
@@ -98,8 +98,8 @@ export const loginAction = (
       await AsyncStorage.setItem("current_password", credentials.password);
       // await AsyncStorage.setItem("current_username", user.name);
       await AsyncStorage.setItem("user", JSON.stringify(user));
-
-      navigate("Home", { screen: "Moves" });
+      console.log("user", user);
+      navigate("StackHome", { screen: "Moves" });
     } else {
       dispatch(getDataError("LOGIN", response.error));
     }

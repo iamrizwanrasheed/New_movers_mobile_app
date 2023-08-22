@@ -16,7 +16,7 @@ import { scheduleAvailableAction } from "../../../actions/Schedule/scheduleActio
 import NoMoves from "./NoMoves";
 import Cards from "./cards";
 import reactotron from "reactotron-react-native";
-import {Colors} from '../../../constants/colors';
+import { Colors } from "../../../constants/colors";
 const robotoRegular = require("../../../assets/fonts/Roboto-Regular.ttf");
 const robotoBold = require("../../../assets/fonts/Roboto-Bold.ttf");
 
@@ -201,7 +201,11 @@ function MovesScreen({
   }
   return (
     <Container style={{ backgroundColor: Colors.white }}>
-      <StatusBar barStyle="light-content" backgroundColor= {Colors.blue6} translucent />
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor={Colors.blue6}
+        translucent
+      />
 
       {headerOpen ? returnHeader(headerType) : null}
 
