@@ -4,8 +4,10 @@ import { KeyboardAvoidingView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 // import { OutlinedTextField } from "rn-material-ui-textfield";
 import { Form, Label } from "native-base";
-
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import { Colors } from "../../constants/colors";
 import CustomInput from "../CustomInput";
+import DropdownField from "../Dropdown";
 
 import ContainerReviewSection from "./styles";
 
@@ -95,7 +97,17 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 value={notes}
                 onChangeText={text => onChangenotes(text)}
               /> */}
-              <CustomInput
+               <OutlinedTextField
+                  label="Notes"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangenotes(text)}
+                  value={notes}
+                />
+              {/* <CustomInput
                 activeLineWidth={0}
                 baseColor={notes ? "#666666" : "#cccccc"}
                 borderColor="#cccccc"
@@ -122,7 +134,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 value={notes}
                 multiline
                 textAlignVertical="top"
-              />
+              /> */}
             </View>
           </View>
           <View
@@ -154,40 +166,11 @@ export default function ReviewComponent({ Review, editShowSave }) {
             </Text>
           </View>
           <View style={{ flexDirection: "row", marginBottom: 5 }}>
-            <View style={{ flex: 1, marginRight: 4 }}>
-              <Label
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "bold",
-                  fontFamily: "OpenSans-bold",
-                  width: "100%",
-                  minHeight: 16
-                }}
-              >
-                {status ? "STATUS" : null}
-              </Label>
+            <View style={{ flex: 1, marginRight: 6, marginTop: 18 }}>
 
-              <Dropdown
+              <DropdownField
+                label="Status"
                 value={status || ""}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                baseColor={'#cccccc'}
-                placeholder="Status"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={[
                   {
                     value: "Positive",
@@ -210,59 +193,13 @@ export default function ReviewComponent({ Review, editShowSave }) {
                     label: "Complaint"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => onChangeStatus(text)}
+                action={text => onChangeStatus(text)}
               />
             </View>
-            <View style={{ flex: 1, marginLeft: 4 }}>
-              <Label
-                style={{
-                  paddingLeft: 5,
-                  marginBottom: 3,
-                  color: "#666666",
-                  fontSize: 12,
-                  fontWeight: "bold",
-                  fontFamily: "OpenSans-bold",
-                  width: "100%",
-                  minHeight: 16
-                }}
-              >
-                {rating ? "RATING" : null}
-              </Label>
-
-              <Dropdown
+            <View style={{ flex: 1, marginLeft: 4, marginTop: 18 }}>
+              <DropdownField
+                label="Rating"
                 value={rating || ""}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Rating"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={[
                   {
                     value: "1 Star",
@@ -325,26 +262,9 @@ export default function ReviewComponent({ Review, editShowSave }) {
                     label: "10/10"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                baseColor={'#cccccc'}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => onChangeRating(text)}
+                action={text => onChangeRating(text)}
               />
+
             </View>
           </View>
 
@@ -352,7 +272,8 @@ export default function ReviewComponent({ Review, editShowSave }) {
             <View
               style={{
                 flex: 1,
-                marginRight: 4
+                marginRight: 4,
+                marginTop: 20
               }}
             >
               {/* <Label
@@ -390,7 +311,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 value={review}
                 onChangeText={text => onChangeReview(text)}
               /> */}
-              <CustomInput
+              {/* <CustomInput
                 activeLineWidth={0}
                 baseColor={review ? "#666666" : "#cccccc"}
                 borderColor="#cccccc"
@@ -415,13 +336,24 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 textColor="#444444"
                 styleContainer={{ height: 54 }}
                 value={review}
-              />
+              /> */}
+              <OutlinedTextField
+                  label="Review"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeReview(text)}
+                  value={review}
+                />
             </View>
 
             <View
               style={{
                 flex: 1,
-                marginLeft: 4
+                marginLeft: 6,
+                marginTop: 20
               }}
             >
               {/* <Label
@@ -459,7 +391,7 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 value={reviewLink}
                 onChangeText={text => onChangeReviewLink(text)}
               /> */}
-              <CustomInput
+              {/* <CustomInput
                 activeLineWidth={0}
                 baseColor={reviewLink ? "#666666" : "#cccccc"}
                 borderColor="#cccccc"
@@ -484,7 +416,17 @@ export default function ReviewComponent({ Review, editShowSave }) {
                 textColor="#444444"
                 styleContainer={{ height: 54 }}
                 value={reviewLink}
-              />
+              /> */}
+              <OutlinedTextField
+                  label="Review Link"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeReviewLink(text)}
+                  value={reviewLink}
+                />
             </View>
           </View>
         </Form>

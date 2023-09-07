@@ -14,6 +14,7 @@ const mapStateToProps = state => ({
   screen:"booked"
 });
 
+
 const mapDispatchToProps = dispatch => ({
   fetchMyMoves: bindActionCreators(bookedMovesAction, dispatch),
   fetchMyMovesForScroll: bindActionCreators(

@@ -64,7 +64,6 @@ const styles = StyleSheet.create({
     height: 45,
     minWidth: 120,
     justifyContent: "center",
-    marginTop: 10,
     borderWidth: 0,
     elevation: 0
   },

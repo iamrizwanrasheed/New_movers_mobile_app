@@ -3,16 +3,18 @@ import React, { useState } from "react";
 import DatePicker from "react-native-datepicker";
 
 import { Dropdown } from "react-native-material-dropdown";
+import DropdownField from "../Dropdown";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { Form, Item, Label, Text } from "native-base";
 import { KeyboardAvoidingView, View } from "react-native";
-// import { OutlinedTextField } from "rn-material-ui-textfield";
+import { OutlinedTextField } from "rn-material-ui-textfield";
 
 import { getFormattedDateWhenTime } from "../../utils/helperFunction";
 
 import CustomInput from "../CustomInput";
 
 import styles from "./stylesNatives";
+import { Colors } from "../../constants/colors";
 import { ContainerWhenSection } from "./styles";
 
 export default function WhenSection({ editShowSave, when }) {
@@ -285,29 +287,10 @@ export default function WhenSection({ editShowSave, when }) {
                 />
               </Item>
             </View>
-            <View style={{ flex: 1, marginLeft: 4 }}>
-              <Label numberOfLines={1} style={styles.labelsWhen}>
-                {timeOfDay ? "TIME OF DAY" : null}
-              </Label>
-
-              <Dropdown
+            <View style={{ flex: 1, marginLeft: 4, marginTop: 18 }}>
+              <DropdownField
+                label="Time Of Day"
                 value={timeOfDay || ""}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                baseColor={'#cccccc'}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Time Of Day"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={[
                   {
                     value: "Morning",
@@ -322,30 +305,14 @@ export default function WhenSection({ editShowSave, when }) {
                     label: "Evening"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => onChangetimeOfDay(text)}
+                action={text => onChangetimeOfDay(text)}
               />
             </View>
           </View>
-
-          <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 1, marginRight: 5 }}>
+          
+          
+          <View style={{ flexDirection: "row", marginTop: 15 }}>
+            <View style={{ flex: 1, marginRight: 6 }}>
               {/* <Label numberOfLines={1} style={styles.labelsWhen}>
                 {moveTypeAlert ? "WHEN ALERT" : null}
               </Label>
@@ -370,56 +337,27 @@ export default function WhenSection({ editShowSave, when }) {
                 onChangeText={text => onChangeAlert(text)}
                 value={moveTypeAlert}
               /> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={moveTypeAlert ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                label="TRUCK"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeAlert(text)}
-                inputStyle={{ height: 54, paddingRight: 10 }}
-                textColor="#444444"
-                styleContainer={{ height: 54 }}
-                value={moveTypeAlert}
-              />
+              <OutlinedTextField
+                  label="Truck"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeAlert(text)}
+                  value={moveTypeAlert}
+                />
             </View>
-            <View style={{ flex: 1, marginLeft: 5 }}>
-              <Label numberOfLines={1} style={styles.labelsWhen}>
+            
+            
+            <View style={{ flex: 1, marginLeft: 6 }}>
+              {/* <Label numberOfLines={1} style={styles.labelsWhen}>
                 {moveTypeAlertImportance ? "ALERT STATUS" : null}
-              </Label>
+              </Label> */}
 
-              <Dropdown
+              <DropdownField
+                label="Alert Status"
                 value={moveTypeAlertImportance || ""}
-                fontSize={12}
-                baseColor={'#cccccc'}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Alert Status"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={[
                   {
                     value: "text_success",
@@ -434,30 +372,14 @@ export default function WhenSection({ editShowSave, when }) {
                     label: "Warning"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => alertType(text)}
+                action={text => alertType(text)}
               />
             </View>
           </View>
-
+          
+          
           <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 1 }}>
+            <View style={{ flex: 1, marginTop: 10 }}>
               {/* <Label numberOfLines={1} style={styles.labelsWhen}>
                 {notes ? "WHEN NOTES" : null}
               </Label>
@@ -476,37 +398,20 @@ export default function WhenSection({ editShowSave, when }) {
                 onChangeText={text => onChangeNotes(text)}
                 value={notes}
               /> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={notes ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                label="WHEN NOTES"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeNotes(text)}
-                inputStyle={{ height: 100, paddingTop: 10 }}
-                textColor="#444444"
-                styleContainer={{ height: 100 }}
-                value={notes}
-                multiline
-                textAlignVertical="top"
-              />
+              <OutlinedTextField
+                  label="When Notes"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeNotes(text)}
+                  value={notes}
+                />
             </View>
           </View>
-
+          
+          
           <View
             style={{
               flexDirection: "row",

@@ -16,6 +16,7 @@ import ButtonTimePicker from "../../ButtonTimePicker";
 import { Button } from "react-native";
 //import DatePicker from 'react-native-date-picker'
 import styles from "./stylesNatives";
+import DropdownField from "../../Dropdown";
 
 function MoveCost({
   money,
@@ -63,7 +64,7 @@ function MoveCost({
 
     set_state_move_cost(value);
   }
-
+console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_moves));
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -82,8 +83,44 @@ function MoveCost({
 
       {/** Type, Amount and Estimated Time */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 6 }}>
-          <Text style={styles.label}>TYPE</Text>
+        <View style={{ flex: 1, marginRight: 6, marginTop: 15 }}>
+        <DropdownField
+                label="TYPE"
+                value={money.move_cost.cost_type || "Hourly"}       
+                data={[
+                  {
+                    label:"1 Mover Hourly", value:"1 Mover Hourly"
+                  },
+                  {
+                    label:"2 Mover Hourly", value:"2 Mover Hourly"
+                  },
+                  {
+                    label:"3 Mover Hourly", value:"3 Mover Hourly"
+                  },
+                  {
+                    label:"3+ Mover Hourly", value:"3+ Mover Hourly"
+                  },
+                  {
+                    label:"Hourly", value:"Hourly"
+                  },
+                  {
+                    label:"Flat", value:"Flat"
+                  },
+                  {
+                    label:"$ Per Pound", value:"$ Per Pound"
+                  }
+                ]}
+                 disable={!(!isComplete && permissions.can_edit_my_moves)}
+                action={value => onChangeTextHandler(
+                  timeout,
+                  set_timeout,
+                  value,
+                  "move_cost_type",
+                  stateData,
+                  updateMoveCostType
+                )}
+              />
+          {/* <Text style={styles.label}>TYPE</Text>
           <View style={styles.pickerWrapper}>
             <Picker
               mode="dropdown"
@@ -109,7 +146,7 @@ function MoveCost({
               <Item label="Flat" value="Flat" />
               <Item label="$ Per Pound" value="$ Per Pound" />
             </Picker>
-          </View>
+          </View> */}
         </View>
 
         <View style={{ flex: 1, marginRight: 6 }}>

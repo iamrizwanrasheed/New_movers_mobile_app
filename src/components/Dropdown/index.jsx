@@ -48,6 +48,7 @@ const DropdownField = (props) => {
         }}
         dropdownPosition = "auto"
         autoScroll={false}
+        {...props}
       />
     </View>
   );

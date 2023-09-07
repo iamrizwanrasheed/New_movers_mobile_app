@@ -7,7 +7,9 @@ import { Dropdown } from "react-native-material-dropdown";
 
 import { Form, Label } from "native-base";
 import { Image, KeyboardAvoidingView, Text, View } from "react-native";
-// import { OutlinedTextField } from "rn-material-ui-textfield";
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import DropdownField from "../Dropdown";
+import { Colors } from "../../constants/colors";
 
 import CustomInput from "../CustomInput";
 
@@ -207,8 +209,8 @@ export default function HowSection({
         <Form style={styles.form}>
           {/* <ContentWhoValues > */}
           <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 1, marginRight: 5 }}>
-              <Label
+            <View style={{ flex: 1, marginRight: 6 }}>
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   color: "#666666",
@@ -221,26 +223,11 @@ export default function HowSection({
                 }}
               >
                 {workGroup ? "WORK GROUP" : null}
-              </Label>
+              </Label> */}
 
-              <Dropdown
+              <DropdownField
+                label="Work Group"
                 value={workGroup || 0}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                baseColor={'#cccccc'}
-                placeholder="Work Group"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
                 data={[
                   {
                     value: 14,
@@ -287,32 +274,16 @@ export default function HowSection({
                     label: "Vancouver Owner Operators"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => onChangeWorkGroup(text)}
+                action={text => onChangeWorkGroup(text)}
               />
             </View>
+            
+            
+
             <View
               style={{
                 flex: 1,
-                marginright: 5,
-                justifyContent: "center",
-                alignItems: "center"
+                marginright: 6,
               }}
             >
               {/* <Label
@@ -350,43 +321,27 @@ export default function HowSection({
                 onChangeText={text => onChangeTruck(text)}
                 value={truck}
               /> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={truck ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                label="TRUCK"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeTruck(text)}
-                inputStyle={{ height: 54, paddingRight: 10 }}
-                textColor="#444444"
-                styleContainer={{ height: 54 }}
-                value={truck}
-              />
+              <OutlinedTextField
+                  label="Truck"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeTruck(text)}
+                  value={truck}
+                />
             </View>
-
+            
+            
+            
             <View
               style={{
                 flex: 1,
-                marginLeft: 5,
-                justifyContent: "center",
-                alignItems: "center"
+                marginLeft: 6,
               }}
             >
-              <Label
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   color: "#666666",
@@ -399,93 +354,59 @@ export default function HowSection({
                 }}
               >
                 {noofMovers ? "NO OF MOVERS" : ""}
-              </Label>
+              </Label> */}
 
-              <Dropdown
-                value={noofMovers || ""}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="No of Movers"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
+              <DropdownField
+                label="No of Movers"
+                value={noofMovers || ""}       
                 data={[
                   {
                     value: 1,
-                    label: 1
+                    label: "1"
                   },
                   {
                     value: 2,
-                    label: 2
+                    label: "2"
                   },
                   {
                     value: 3,
-                    label: 3
+                    label: "3"
                   },
                   {
                     value: 4,
-                    label: 4
+                    label: "4"
                   },
                   {
                     value: 5,
-                    label: 5
+                    label: "5"
                   },
                   {
                     value: 6,
-                    label: 6
+                    label: "6"
                   },
                   {
                     value: 7,
-                    label: 7
+                    label: "7"
                   },
                   {
                     value: 8,
-                    label: 8
+                    label: "8"
                   },
                   {
                     value: 9,
-                    label: 9
+                    label: "9"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                baseColor={'#cccccc'}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => onChangeNoofMovers(text)}
+                action={text => onChangeNoofMovers(text)}
               />
             </View>
           </View>
-
-          <View style={{ flexDirection: "row" }}>
+          
+          <View style={{ flexDirection: "row", marginTop: 15 }}>
             <View
               style={{
                 flex: 1,
-                marginRight: 5,
-                justifyContent: "center",
-                alignItems: "center"
+                marginRight: 6,
               }}
             >
               {/* <Label
@@ -523,36 +444,21 @@ export default function HowSection({
                 onChangeText={text => onChangeAlert(text)}
                 value={moveType}
               /> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={moveType ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={styles.inputContainerStyle}
-                label="HOW ALERT"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeAlert(text)}
-                inputStyle={{ height: 54, paddingRight: 10 }}
-                textColor="#444444"
-                styleContainer={{ height: 54 }}
-                value={moveType}
-              />
+              <OutlinedTextField
+                  label="How Alert"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeAlert(text)}
+                  value={moveType}
+                />
             </View>
+           
+            
             <View style={{ flex: 1, marginLeft: 5 }}>
-              <Label
+              {/* <Label
                 style={{
                   paddingLeft: 5,
                   color: "#666666",
@@ -565,25 +471,11 @@ export default function HowSection({
                 }}
               >
                 {moveTypeAlert ? "ALERT STATUS" : null}
-              </Label>
+              </Label> */}
 
-              <Dropdown
-                value={moveTypeAlert || ""}
-                fontSize={12}
-                style={{
-                  fontWeight:"normal",
-                  fontFamily: "OpenSans-bold"
-                }}
-                placeholderTextColor="#cccccc"
-                activeLineWidth={0}
-                lineWidth={0}
-                placeholder="Alert Status"
-                placeholderStyle={{
-                  color: "#cccccc",
-                  fontFamily: "OpenSans-bold",
-                  fontSize: 14
-                }}
-                textColor="#444444"
+              <DropdownField
+                label="No of Movers"
+                value={moveTypeAlert || ""}       
                 data={[
                   {
                     value: "text_success",
@@ -598,30 +490,14 @@ export default function HowSection({
                     label: "Warning"
                   }
                 ]}
-                inputContainerStyle={{ paddingLeft: 7 }}
-                labelHeight={15}
-                pickerStyle={{
-                  borderBottomColor: "transparent",
-                  paddingLeft: 8,
-                  borderWidth: 0
-                }}
-                baseColor={'#cccccc'}
-                dropdownOffset={{ top: 0, left: 20 }}
-                containerStyle={{
-                  width: "100%",
-                  paddingLeft: 5,
-                  height: 56.2,
-                  backgroundColor: "white",
-                  borderWidth: 1,
-                  borderRadius: 4,
-                  borderColor: "#cccccc"
-                }}
-                onChangeText={text => onChangeAlertImportant(text)}
+                action={text => onChangeAlertImportant(text)}
               />
             </View>
           </View>
+          
+          
           <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 2, marginRight: 0 }}>
+            <View style={{ flex: 2, marginTop: 12 }}>
               {/* <Label
                 style={{
                   paddingLeft: 5,
@@ -658,38 +534,21 @@ export default function HowSection({
                 onChangeText={text => onChangeNotes(text)}
                 value={notes}
               /> */}
-              <CustomInput
-                activeLineWidth={0}
-                baseColor={notes ? "#666666" : "#cccccc"}
-                borderColor="#cccccc"
-                borderRadius={4}
-                containerStyle={{
-                  marginTop: 20,
-                  borderColor: "#ccc",
-                  borderWidth: 1
-                }}
-                focusColorLabel="#666666"
-                fontSizeLabel={12}
-                fontSizeInput={12}
-                inputContainerStyle={styles.inputContainerStyle}
-                label="NOTES"
-                labelOffset={{ y0: 3, y1: -20, x0: 0, x1: -10 }}
-                labelTextStyle={{
-                  fontWeight: "600",
-                  fontFamily: "OpenSans-bold"
-                }}
-                lineWidth={0}
-                onChangeText={text => onChangeNotes(text)}
-                inputStyle={{ height: 100, paddingTop: 10 }}
-                textColor="#444444"
-                styleContainer={{ height: 100 }}
-                value={notes}
-                multiline
-                textAlignVertical="top"
-              />
+              <OutlinedTextField
+                  label="NOTES"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeNotes(text)}
+                  value={notes}
+                />
             </View>
           </View>
-
+          
+         
+          
           <View
             style={{
               flexDirection: "row",

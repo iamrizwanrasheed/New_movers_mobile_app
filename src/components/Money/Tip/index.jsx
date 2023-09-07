@@ -3,9 +3,10 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-
+import { OutlinedTextField } from "rn-material-ui-textfield";
 import { round } from "../../../utils/helperFunction";
 import styles from "./stylesNatives";
+import { Colors } from "../../../constants/colors";
 
 function Tip({
   money,
@@ -62,18 +63,28 @@ function Tip({
 
       {/** Amount */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, width: "90%" }}>
-          <Text style={styles.label}>TIP</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 1, marginTop: 10 }}>
+          {/* <Text style={styles.label}>TIP</Text> */}
+          {/* <Item regular style={styles.input}> */}
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={`$${state_tip_amount}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={event => onChangeTip(event.nativeEvent.text)}
               onBlur={() => onBlurTip()}
               keyboardType="decimal-pad"
-            />
-          </Item>
+            /> */}
+            <OutlinedTextField
+                  label="TIP"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChange={event => onChangeTip(event.nativeEvent.text)}
+                  value={state_tip_amount}
+                />
+          {/* </Item> */}
         </View>
       </View>
     </View>

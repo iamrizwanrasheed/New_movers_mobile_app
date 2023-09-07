@@ -651,6 +651,7 @@ export const bookedMoves = async ({
   }
 
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
+  console.log("RIZWAN :: getHeaders ", getHeaders(token, API_OOMOVERS_KEY));
   if (company === "oomovers") {
     return fetch(`${customUrl}${urlFilters}&page=1`, {
       method: "GET",
