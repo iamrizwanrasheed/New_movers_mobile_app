@@ -1,4 +1,5 @@
 import { StyleSheet, Dimensions } from "react-native";
+import { Colors } from "../../constants/colors";
 
 const window = Dimensions.get("window");
 
@@ -9,7 +10,7 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     padding: 10,
     borderBottomWidth: 1,
-    borderBottomColor: "#ccc"
+    borderBottomColor: Colors.blue3
   },
   formItem: {
     // paddingTop: 16,
@@ -97,7 +98,24 @@ const styles = StyleSheet.create({
   },
   coveredContent: {
     zIndex: -1
-  }
+  },
+  howLocationContent: {
+    flexDirection: "row",
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.blue3,
+    paddingBottom: 8,
+    paddingTop: 0,
+    marginBottom: 16,
+    marginTop: 24,
+    alignItems: "center"
+  },
+  locationContent: {
+    paddingLeft: 4,
+    fontSize: 16,
+    fontFamily: "OpenSans-bold",
+    fontWeight: "600",
+    color: Colors.blue6
+  },
 });
 
 export default styles;

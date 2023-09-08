@@ -1,4 +1,5 @@
 import { StyleSheet, Dimensions } from "react-native";
+import { Colors } from "../../constants/colors";
 
 const window = Dimensions.get("window");
 
@@ -90,12 +91,29 @@ const styles = StyleSheet.create({
     height: 56.2,
     backgroundColor: "white"
   },
+  locationContent: {
+    paddingLeft: 4,
+    fontSize: 16,
+    fontFamily: "OpenSans-bold",
+    fontWeight: "600",
+    color: Colors.blue6
+  },
   contentDatePicker: {
     marginLeft: 0,
     height: 56.2,
     borderWidth: 0,
     borderBottomWidth: 0
-  }
+  },
+  whenLocationContent: {
+    flexDirection: "row",
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.blue3,
+    paddingBottom: 8,
+    paddingTop: 0,
+    marginBottom: 16,
+    marginTop: 24,
+    alignItems: "center"
+  },
 });
 
 export default styles;

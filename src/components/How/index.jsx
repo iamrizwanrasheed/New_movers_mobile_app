@@ -16,6 +16,7 @@ import CustomInput from "../CustomInput";
 import ContainerHowSection from "./styles";
 import CrewList from "./crewLIst";
 import styles from "./stylesNative";
+import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 
 const groupImage = require("../../images/group.png");
 
@@ -535,7 +536,7 @@ export default function HowSection({
                 value={notes}
               /> */}
               <OutlinedTextField
-                  label="NOTES"
+                  label="How Notes"
                   keyboardType="default"
                   onSubmitEditing={this.onSubmit}
                   textColor={Colors.formtext}
@@ -548,21 +549,16 @@ export default function HowSection({
           </View>
           
          
-          
           <View
-            style={{
-              flexDirection: "row",
-              borderBottomWidth: 1,
-              borderBottomColor: "#ccc",
-              paddingBottom: 10,
-              paddingTop: 10,
-              marginBottom: 5
-            }}
+            style={styles.howLocationContent}
           >
-            <Image style={{ width: 15, height: 15 }} source={groupImage} />
-            <Text style={{ paddingLeft: 10, fontSize: 14, fontWeight: "600" }}>
-              HELPERS
-            </Text>
+            {/* <Image style={{width:15,height:15}} source={require('../../images/home.png')} /> */}
+            <MaterialCommunityIcons
+              name={"account-group"}
+              size={24}
+              color={Colors.blue4}
+            />
+            <Text style={styles.locationContent}>Crew</Text>
           </View>
           <CrewList ItemList={how?.truck?.truck?.mover_display_name} />
         </Form>

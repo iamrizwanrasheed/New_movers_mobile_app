@@ -16,6 +16,7 @@ import CustomInput from "../CustomInput";
 import styles from "./stylesNatives";
 import { Colors } from "../../constants/colors";
 import { ContainerWhenSection } from "./styles";
+import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 
 export default function WhenSection({ editShowSave, when }) {
   const [moveDate, setMoveDate] = useState(
@@ -413,28 +414,14 @@ export default function WhenSection({ editShowSave, when }) {
           
           
           <View
-            style={{
-              flexDirection: "row",
-              borderBottomWidth: 1,
-              borderBottomColor: "#ccc",
-              paddingBottom: 10,
-              paddingTop: 10,
-              marginBottom: 5,
-              alignItems: "center"
-            }}
+            style={styles.whenLocationContent}
           >
-            <FontAwesome5 name="map-marker-alt" color="#666666" size={14} />
-            <Text
-              style={{
-                paddingLeft: 10,
-                fontSize: 16,
-                fontFamily: "OpenSans-bold",
-                fontWeight: "600",
-                color: "#666666"
-              }}
-            >
-              Start Location
-            </Text>
+            <MaterialCommunityIcons
+              name={"map-marker"}
+              size={24}
+              color={Colors.blue4}
+            />
+            <Text style={styles.locationContent}>Pick Up Location</Text>
           </View>
 
           <View style={{ flexDirection: "row", marginBottom: 10 }}>
@@ -545,29 +532,15 @@ export default function WhenSection({ editShowSave, when }) {
             </View>
           </View>
           <View
-            style={{
-              flexDirection: "row",
-              borderBottomWidth: 1,
-              borderBottomColor: "#ccc",
-              paddingBottom: 10,
-              paddingTop: 10,
-              marginBottom: 5,
-              alignItems: "center"
-            }}
+            style={styles.whenLocationContent}
           >
             {/* <Image style={{width:15,height:15}} source={require('../../images/home.png')} /> */}
-            <FontAwesome5 name="map-marker-alt" color="#666666" size={14} />
-            <Text
-              style={{
-                paddingLeft: 10,
-                fontSize: 16,
-                fontFamily: "OpenSans-bold",
-                fontWeight: "600",
-                color: "#666666"
-              }}
-            >
-              Stop Location
-            </Text>
+            <MaterialCommunityIcons
+              name={"map-marker"}
+              size={24}
+              color={Colors.blue4}
+            />
+            <Text style={styles.locationContent}>Drop Off Location</Text>
           </View>
           <View style={{ flexDirection: "row", marginBottom: 10 }}>
             <View style={{ flex: 1, marginRight: 4 }}>

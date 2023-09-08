@@ -85,7 +85,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 6, marginTop: 15 }}>
         <DropdownField
-                label="TYPE"
+                label="Type"
                 value={money.move_cost.cost_type || "Hourly"}       
                 data={[
                   {
@@ -150,7 +150,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
         </View>
 
         <View style={{ flex: 1, marginRight: 6 }}>
-          <Text style={styles.label}>AMOUNT</Text>
+          <Text style={styles.label}>Amount</Text>
           <Item regular style={{...styles.input,flexDirection:'row'}}>
             <Text style={{paddingLeft:10,paddingTop:3}}>$</Text>
             <Input
@@ -232,7 +232,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
       {/** Travel, Break and Total Time */}
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>TRAVEL</Text>
+          <Text style={styles.label}>Travel</Text>
 
           <ButtonTimePicker
             title="Travel"
@@ -253,7 +253,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
         </View>
 
         <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>BREAK</Text>
+          <Text style={styles.label}>Break</Text>
           <ButtonTimePicker
             title="Break"
             type="break"
@@ -275,7 +275,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
         {/* this edition */}
 
         <View style={{ flex: 1 }}>
-          <Text style={styles.label}>TOTAL TIME</Text>
+          <Text style={styles.label}>Total Time</Text>
           <Text style={styles.total}>
             {/* {getFormattedHours(
               getTotalHours(
@@ -300,7 +300,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
       {/** Start, Stop and Work time */}
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>START</Text>
+          <Text style={styles.label}>Start</Text>
           <ButtonTimePicker
             title="Start"
             type="start"
@@ -320,7 +320,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
         </View>
 
         <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>STOP</Text>
+          <Text style={styles.label}>Stop</Text>
           <ButtonTimePicker
             title="Stop"
             type="stop"
@@ -341,7 +341,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
         </View>
 
         <View style={{ flex: 1 }}>
-          <Text style={styles.label}>WORK TIME</Text>
+          <Text style={styles.label}>Work Time</Text>
           <Text style={styles.total}>
             {money.move_cost.hours &&
             money.move_cost.hours !== 0 &&
@@ -355,7 +355,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
       {/** Estimated Work time */}
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.label}>ESTIMATED WORK TIME</Text>
+          <Text style={styles.label}>Estimated Work Time</Text>
           <ButtonTimePicker
             title="Estimated Work Time"
             type="estimated_work_time"

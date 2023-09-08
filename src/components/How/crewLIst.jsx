@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Image } from "react-native";
+import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 
 import styles from "./stylesNative";
+import { Colors } from "../../constants/colors";
 
 const manImage = require("../../images/man.png");
 
@@ -17,10 +19,13 @@ export default function CrewList({ ItemList }) {
     <View style={styles.item}>
       <View style={{ flex: 1 }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start" }}>
-          <Image
-            style={{ width: 25, height: 25, borderRadius: 50 }}
-            source={manImage}
-          />
+          <View style={{backgroundColor: Colors.blue2, height: 24, width: 24, borderRadius: 2}}>
+            <MaterialCommunityIcons
+              name={"account"}
+              size={24}
+              color={Colors.blue4}
+            />
+          </View>
           <Text style={styles.title}>{ItemList}</Text>
         </View>
       </View>
