@@ -444,39 +444,42 @@ export default function WhereSection({
               </View>
             </View>
 
-            <View style={{ flexDirection: "row", marginBottom: 10 }}>
-              <View style={{ flex: 1, alignItems: "flex-start" }}>
-                <Button
-                  style={[styles.modalBtn, styles.modalBtnSecondary]}
-                  onPress={() =>
-                    openMap(stateWhere.location_from[0].start_address)
-                  }
-                  disabled={!statePermissions.can_view_name_street_no}
-                >
-                  <FontAwesome5
-                    name="map-marker-alt"
-                    color="#666666"
-                    size={12}
-                  />
+            <View style={{ flexDirection: "row", marginBottom: 24, justifyContent: "flex-start"}}>
+              <Button
+                style={[styles.modalBtn, styles.modalBtnSecondary]}
+                onPress={() =>
+                  openMap(stateWhere.location_from[0].start_address)
+                }
+                disabled={!statePermissions.can_view_name_street_no}
+              >
+                <FontAwesome5
+                  name="directions"
+                  color={Colors.blue5}
+                  size={16}
+                />
+                <Text style={[styles.modalBtnText, styles.modalBtnTextSecondary]}>
+                  Directions
+                </Text>
 
-                  <TextAddress>{` Directions`}</TextAddress>
-                </Button>
-              </View>
-              <View style={{ flex: 1, alignItems: "flex-end" }}>
-                <Button
-                  style={styles.loadingButton}
-                  onPress={() =>
-                    loadingDetailsFunctionLocal(
-                      index,
-                      "start",
-                      whereLocationFrom
-                    )
-                  }
-                >
-                  <FontAwesome5 name="pencil-alt" size={12} color="#4285f4" />
-                  <TextAddressLink> Loading Details</TextAddressLink>
-                </Button>
-              </View>
+                {/*<TextAddress>{` Directions`}</TextAddress>*/}
+              </Button>
+
+              <Button
+                style={[styles.modalBtn, styles.modalBtnTertiary]}
+                onPress={() =>
+                  loadingDetailsFunctionLocal(
+                    index,
+                    "start",
+                    whereLocationFrom
+                  )
+                }
+              >
+                <FontAwesome5 
+                  name="clipboard-list"
+                  color={Colors.blue4}
+                  size={16} />
+                <Text style={[styles.modalBtnText, styles.modalBtnTextTertiary]}>Loading Details</Text>
+              </Button>
             </View>
           </View>
         ))}
@@ -484,8 +487,22 @@ export default function WhereSection({
       {stateWhere.location_to.length > 0 &&
         stateWhere.location_to.map((whereLocationTo, index) => (
           <View key={whereLocationTo.id}>
-            <View style={[styles.whereLocationContent, {marginTop: 10}]}>
-              <Image style={{ width: 15, height: 15 }} source={homeImage} />
+
+            {/*<View style={styles.whereLocationContent}>
+              <MaterialCommunityIcons
+                name={"map-marker"}
+                size={24}
+                color={Colors.blue4}
+              />
+              <Text style={styles.locationContent}>Location 1</Text>
+            </View>*/}
+
+            <View style={[styles.whereLocationContent, {marginTop: 8}]}>
+              <MaterialCommunityIcons
+                name={"map-marker"}
+                size={24}
+                color={Colors.blue4}
+              />
               <Text style={styles.locationContent}>
                 {`Location ${index + 2}`}
               </Text>
@@ -575,33 +592,33 @@ export default function WhereSection({
               </View>
             </View>
 
-            <View style={{ flexDirection: "row", marginBottom: 10 }}>
-              <View style={{ flex: 1, alignItems: "flex-start" }}>
+            <View style={{ flexDirection: "row", marginBottom: 24, justifyContent: "flex-start"}}>
                 <Button
                   style={[styles.modalBtn, styles.modalBtnSecondary]}
                   onPress={() => openMap(whereLocationTo.stop_address)}
                   disabled={!statePermissions.can_view_name_street_no}
                 >
                   <FontAwesome5
-                    name="map-marker-alt"
-                    color="#666666"
-                    size={12}
-                  />
-                  <TextAddress>{` Directions`}</TextAddress>
+                  name="directions"
+                  color={Colors.blue5}
+                  size={16}
+                />
+                <Text style={[styles.modalBtnText, styles.modalBtnTextSecondary]}>
+                  Directions
+                </Text>
                 </Button>
-              </View>
-
-              <View style={{ flex: 1, alignItems: "flex-end" }}>
                 <Button
-                  style={styles.loadingButton}
+                  style={[styles.modalBtn, styles.modalBtnTertiary]}
                   onPress={() =>
                     loadingDetailsFunctionLocal(index, "stop", whereLocationTo)
                   }
                 >
-                  <FontAwesome5 name="pencil-alt" size={12} color="#4285f4" />
-                  <TextAddressLink> Loading Details</TextAddressLink>
+                  <FontAwesome5 
+                  name="clipboard-list"
+                  color={Colors.blue4}
+                  size={16} />
+                <Text style={[styles.modalBtnText, styles.modalBtnTextTertiary]}>Loading Details</Text>
                 </Button>
-              </View>
             </View>
           </View>
         ))}
@@ -717,28 +734,24 @@ export default function WhereSection({
                 />
         </View>
       </View>
-      
-      <View style={{ flexDirection: "row", marginBottom: 20}}>
+      {/*DO NOT DELETE. NEED TO UNCOMMENT AND FIX IN FUTURE*/}
+      {/*<View style={{ flexDirection: "row", marginBottom: 20}}>
         <View style={{ flex: 1, alignItems: "flex-start" }}>
           <Button
             onPress={() => addLocation()}
-            style={[styles.modalBtn, styles.modalBtnSecondary]}
+            style= {styles.modalBtn}
           >
-            {/* <Icon
-              style={{
-                fontSize: 15,
-                marginLeft: 0,
-                marginRight: 5,
-                color: "black"
-              }}
-              type="FontAwesome5"
-              name="plus"
-            /> */}
-            <FontAwesome5 name="plus" size={12} color="#666666" />
-            <TextAddress> Add Stop</TextAddress>
+            <FontAwesome5
+              name="map-marker"
+              color={Colors.white}
+              size={16}
+            />
+            <Text style={styles.modalBtnText}>
+              Add Location
+            </Text>
           </Button>
         </View>
-      </View>
+      </View>*/}
     </ContainerWhereSection>
   );
 }

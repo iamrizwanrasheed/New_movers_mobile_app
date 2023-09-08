@@ -110,7 +110,7 @@ export const bookedMovesAction = navigate => async dispatch => {
 
 
     const response = await bookedMoves({ token, company });
-    console.log("RIZWAN :: TRY response", JSON.parse(response))
+    // console.log("RIZWAN :: TRY response", JSON.parse(response))
 
     if (response.status === "ok") {
       const firstTodayIndex = response.move_records.findIndex(

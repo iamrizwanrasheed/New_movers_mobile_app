@@ -1363,7 +1363,7 @@ function MoveDetailScreen(props) {
                     flexDirection: "row",
                     justifyContent: "flex-end"
                   }}
-                  style={{ backgroundColor: Colors.blue4 }}
+                  style={{ backgroundColor: Colors.blue4, borderRadius: 4, minWidth: 200}}
                   position="bottomRight"
                   onPress={() => confirmLocale(stateData.move.id)}
                 >
@@ -1371,22 +1371,23 @@ function MoveDetailScreen(props) {
                     style={{
                       flexDirection: "row",
                       justifyContent: "center",
-                      alignItems: "center",
-                      backgroundColor: "#4285f4"
+                      alignItems: "center"
                     }}
                   >
-                    <FontAwesome5 color="white" name="check" size={15} />
-                    <Text
-                      style={{
-                        marginLeft: 10,
-                        color: "white",
-                        fontSize: 15,
-                        fontWeight: "700",
-                        textTransform: "capitalize"
-                      }}
-                    >
-                      Confirm Company
-                    </Text>
+                    <FontAwesome5 color="white" name="check" size={20} />
+                    <View style={styles.btnTextWrapper}>
+                      <Text
+                        style={{
+                          marginLeft: 10,
+                          color: "white",
+                          fontSize: 15,
+                          fontWeight: "700",
+                          textTransform: "capitalize"
+                        }}
+                      >
+                        Confirm Company
+                      </Text>
+                    </View>
                   </View>
                 </Fab>
               </View>

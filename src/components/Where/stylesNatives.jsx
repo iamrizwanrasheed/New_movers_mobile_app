@@ -17,14 +17,31 @@ const styles = StyleSheet.create({
     height: 40,
     minWidth: 80,
     justifyContent: "center",
-    borderRadius: 200,
+    borderRadius: 4,
     marginTop: 0,
-    elevation: 0
+    elevation: 0,
+    marginRight: 16,
+    paddingLeft: 10,
+    paddingRight: 16,
   },
   modalBtnSecondary: {
     backgroundColor: Colors.blue3,
-    paddingLeft: 16,
-    paddingRight: 16
+  },
+  modalBtnTertiary: {
+    backgroundColor: Colors.blue1,
+  },
+  modalBtnText: {
+    color: Colors.white,
+    textTransform: "capitalize",
+    marginRight: 0,
+    paddingRight: 0,
+    paddingLeft: 10
+  },
+  modalBtnTextSecondary: {
+    color: Colors.blue5
+  },
+  modalBtnTextTertiary: {
+    color: Colors.blue4
   },
   textBold: {
     fontWeight: "bold"

@@ -410,7 +410,6 @@ export default function WhatSection({
               />
             </View>
           </View>
-
           <View style={styles.formRow}>
             <View style={{ flex: 1, marginRight: 6 }}>
               <OutlinedTextField
@@ -438,17 +437,16 @@ export default function WhatSection({
               />
             </View>
           </View>
-
-          <View style={styles.formRow}>
-            {/* <MultiSelectField
+          {/*<View style={styles.formRow}>
+             <MultiSelectField
               label="Special Cargo"
               value={specialCargo}
               data={specialCargosList}
               onChangeText={onChangeSpecialCargo}
               search="label"
               style={{flex: 1}}
-            /> */}
-          </View>
+            /> 
+          </View>*/}
           <View style={styles.formRow}>
             <View style={{ flex: 1, marginRight: 6 }}>
               <OutlinedTextField
