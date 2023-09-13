@@ -17,6 +17,9 @@ import { Button } from "react-native";
 //import DatePicker from 'react-native-date-picker'
 import styles from "./stylesNatives";
 import DropdownField from "../../Dropdown";
+import DateTimePicker from "../../DateTimePicker";
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import { Colors } from "../../../constants/colors";
 
 function MoveCost({
   money,
@@ -64,7 +67,7 @@ function MoveCost({
 
     set_state_move_cost(value);
   }
-console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_moves));
+  
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -83,7 +86,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
 
       {/** Type, Amount and Estimated Time */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 6, marginTop: 15 }}>
+        <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
         <DropdownField
                 label="Type"
                 value={money.move_cost.cost_type || "Hourly"}       
@@ -149,8 +152,29 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
           </View> */}
         </View>
 
-        <View style={{ flex: 1, marginRight: 6 }}>
-          <Text style={styles.label}>Amount</Text>
+        <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
+          <OutlinedTextField
+            label="AMOUNT"
+            keyboardType="default"
+            onSubmitEditing={this.onSubmit}
+            textColor={Colors.formtext}
+            tintColor={Colors.formhighlight}
+            baseColor={Colors.formoutline}
+            editable={!isComplete && permissions.can_edit_my_moves}
+            onChangeText={text => onChangeMoveCost(text)}
+            value={"$"+state_move_cost}
+            onBlur={event => {
+              onChangeTextHandler(
+                timeout,
+                set_timeout,
+                event.nativeEvent.text,
+                "move_hourly_rate",
+                stateData,
+                updateMoveHourlyRate
+              )
+            }}
+          />
+          {/* <Text style={styles.label}>AMOUNT</Text>
           <Item regular style={{...styles.input,flexDirection:'row'}}>
             <Text style={{paddingLeft:10,paddingTop:3}}>$</Text>
             <Input
@@ -177,43 +201,72 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
               }
               keyboardType="decimal-pad"
             />
-          </Item>
+          </Item> */}
         </View>
 
-        <View style={{ flex: 1 }}>
-          <Text style={styles.label}>
+        <View style={{ flex: 1, marginTop: 15 }}>
+          {/* <Text style={styles.label}>
             {money.move_cost.cost_type === "$ Per Pound"
               ? "WEIGHT (LBS)"
               : "MIN TOTAL TIME"}
-          </Text>
+          </Text> */}
 
           {money.move_cost.cost_type === "$ Per Pound" ? (
-            <Item regular style={styles.input}>
-              <Input
-                placeholderTextColor="gray"
-                defaultValue={`${what.cargo_weight || 0}`}
-                editable={!isComplete && permissions.can_edit_my_moves}
-                style={styles.input}
-                onChange={event =>
-                  onChangeTextHandler(
-                    timeout,
-                    set_timeout,
-                    event.nativeEvent.text,
-                    "cargo_weight",
-                    stateData,
-                    updateMoveCargoWeight
-                  )
-                }
-                keyboardType="decimal-pad"
-              />
-            </Item>
+            <OutlinedTextField
+              label="Amount"
+              keyboardType="default"
+              onSubmitEditing={this.onSubmit}
+              textColor={Colors.formtext}
+              tintColor={Colors.formhighlight}
+              baseColor={Colors.formoutline}
+              editable={!isComplete && permissions.can_edit_my_moves}
+              onChangeText={event =>
+                      onChangeTextHandler(
+                        timeout,
+                        set_timeout,
+                        event.nativeEvent.text,
+                        "cargo_weight",
+                        stateData,
+                        updateMoveCargoWeight
+                      )
+                    }
+              value={`$${what.cargo_weight || 0}`}
+              onBlur={event => {
+                onChangeTextHandler(
+                  timeout,
+                  set_timeout,
+                  event.nativeEvent.text,
+                  "move_hourly_rate",
+                  stateData,
+                  updateMoveHourlyRate
+                )
+              }}
+            />
+            // <Item regular style={styles.input}>
+            //   <Input
+            //     placeholderTextColor="gray"
+            //     defaultValue={`${what.cargo_weight || 0}`}
+            //     editable={!isComplete && permissions.can_edit_my_moves}
+            //     style={styles.input}
+            //     onChange={event =>
+            //       onChangeTextHandler(
+            //         timeout,
+            //         set_timeout,
+            //         event.nativeEvent.text,
+            //         "cargo_weight",
+            //         stateData,
+            //         updateMoveCargoWeight
+            //       )
+            //     }
+            //     keyboardType="decimal-pad"
+            //   />
+            // </Item>
           ) : (
-            <ButtonTimePicker
-              style={styles.input}
-              title="Min Total Time"
+            <DateTimePicker
+              label="Min Total Time"
               type="min_total_time"
-              isEditable={
-                !!(
+              disabled={
+                !(
                   (actionName === "start" ||
                     actionName === "stop" ||
                     actionName === "Send Invoice" ||
@@ -221,9 +274,10 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
                   permissions.can_edit_my_moves
                 )
               }
-              is24Hour={false}
+              textPosition="flex-start"
+              mode="time"
               value={money.move_cost.minimum_time}
-              handleActionButton={handleActionButton}
+              onChange={handleActionButton}
             />
           )}
         </View>
@@ -231,14 +285,14 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
 
       {/** Travel, Break and Total Time */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>Travel</Text>
+        <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
+          {/* <Text style={styles.label}>TRAVEL</Text> */}
 
-          <ButtonTimePicker
-            title="Travel"
+          <DateTimePicker
+            label="Travel"
             type="travel"
-            isEditable={
-              !!(
+            disabled={
+              !(
                 (actionName === "start" ||
                   actionName === "stop" ||
                   actionName === "Send Invoice" ||
@@ -246,14 +300,32 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
                 permissions.can_edit_my_moves
               )
             }
-            is24Hour={false}
+            mode="time"
+            textPosition="flex-start"
             value={money.move_cost.travel}
-            handleActionButton={handleActionButton}
+            onChange={handleActionButton}
           />
         </View>
 
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>Break</Text>
+        <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
+          <DateTimePicker
+            label="Break"
+            type="break"
+            disabled={
+              !(
+                (actionName === "start" ||
+                  actionName === "stop" ||
+                  actionName === "Send Invoice" ||
+                  actionName === "submit") &&
+                permissions.can_edit_my_moves
+              )
+            }
+            textPosition="flex-start"
+            mode="time"
+            value={money.move_cost.breaks}
+            onChange={handleActionButton}
+          />
+          {/* <Text style={styles.label}>BREAK</Text>
           <ButtonTimePicker
             title="Break"
             type="break"
@@ -269,7 +341,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
             is24Hour={false}
             value={money.move_cost.breaks}
             handleActionButton={handleActionButton}
-          />
+          /> */}
         </View>
 
         {/* this edition */}
@@ -299,8 +371,25 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
 
       {/** Start, Stop and Work time */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>Start</Text>
+        <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
+          <DateTimePicker 
+            label="Start"
+            type="start"
+            mode="time"
+            textPosition="flex-start"
+            disabled={
+              !(
+                (actionName === "start" ||
+                  actionName === "stop" ||
+                  actionName === "Send Invoice" ||
+                  actionName === "submit") &&
+                permissions.can_edit_my_moves
+              )
+            }
+            value={money.start_time}
+            onChange={handleActionButton}
+          />
+          {/* <Text style={styles.label}>START</Text>
           <ButtonTimePicker
             title="Start"
             type="start"
@@ -316,11 +405,29 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
             is24Hour={false}
             value={money.start_time}
             handleActionButton={handleActionButton}
-          />
+          /> */}
         </View>
 
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>Stop</Text>
+        <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
+          <DateTimePicker 
+            label="Stop"
+            value={money.start_time}
+            disabled={
+              !(
+                (actionName === "start" ||
+                  actionName === "stop" ||
+                  actionName === "Send Invoice" ||
+                  actionName === "submit") &&
+                permissions.can_edit_my_moves &&
+                money.start_time
+              )
+            }
+            mode="time"
+            textPosition="flex-start"
+            onChange={handleActionButton}
+            type="stop"
+          />
+          {/* <Text style={styles.label}>STOP</Text>
           <ButtonTimePicker
             title="Stop"
             type="stop"
@@ -337,7 +444,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
             is24Hour={false}
             value={money.stop_time}
             handleActionButton={handleActionButton}
-          />
+          /> */}
         </View>
 
         <View style={{ flex: 1 }}>
@@ -354,8 +461,22 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
 
       {/** Estimated Work time */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.label}>Estimated Work Time</Text>
+        <View style={{ flex: 1, marginTop: 10 }}>
+          <DateTimePicker 
+            label="ESTIMATED WORK TIME"
+            disabled={!(
+              (actionName === "start" ||
+                actionName === "stop" ||
+                actionName === "Send Invoice" ||
+                actionName === "submit") &&
+              permissions.can_edit_my_moves
+            )}
+            value={when.details.estimation_time}
+            onChange={handleActionButton}
+            textPosition="flex-start"
+            type="estimated_work_time"
+          />
+          {/* <Text style={styles.label}>ESTIMATED WORK TIME</Text>
           <ButtonTimePicker
             title="Estimated Work Time"
             type="estimated_work_time"
@@ -371,7 +492,7 @@ console.log("RIZWAN : isComplete : ", !(!isComplete && permissions.can_edit_my_m
             is24Hour
             value={when.details.estimation_time}
             handleActionButton={handleActionButton}
-          />
+          /> */}
         </View>
       </View>
     </View>

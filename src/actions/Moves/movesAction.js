@@ -97,21 +97,16 @@ export const leadsMovesActionForScroll = (
 export const bookedMovesAction = navigate => async dispatch => {
   dispatch(getData(BOOKED_MOVES));
 
-  console.log("RIZWAN : getData(BOOKED_MOVES)")
 
 
   try {
 
     const token = await AsyncStorage.getItem("access_token");
-    console.log("RIZWAN :: TRY token", token)
 
     const company = await AsyncStorage.getItem("company");
-    console.log("RIZWAN :: TRY company", company)
 
 
     const response = await bookedMoves({ token, company });
-    // console.log("RIZWAN :: TRY response", JSON.parse(response))
-
     if (response.status === "ok") {
       const firstTodayIndex = response.move_records.findIndex(
         getFirstTodayIndex
@@ -144,7 +139,6 @@ export const bookedMovesAction = navigate => async dispatch => {
       });
     }
   } catch (err) {
-    console.log("RIZWAN err:: ", err);
     dispatch(getDataFailure(BOOKED_MOVES));
   }
 };

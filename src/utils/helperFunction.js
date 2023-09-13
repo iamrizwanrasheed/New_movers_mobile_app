@@ -334,6 +334,48 @@ export const getTimeForLeadMoves = (date) => {
   )}${getHour(date) >= 12 ? "pm" : "am"}`;
 };
 
+export const getDateFormat = (date) => {
+  const format = new Date(date);
+  return `${format?.getDate()}-${format?.getMonth()+1}-${format?.getFullYear()}`;
+}
+
+export const getTimeFormat = (time) => {
+
+  if(typeof time !== "string"){
+    const format = new Date(time);
+    let hours = format.getHours();
+    let minutes = format.getMinutes();
+
+    if (hours >= 12){
+      hours -= 12;
+      return `${hours}:${minutes} pm`;
+
+    }else if(hours == 0){
+      hours = 12;
+      return `${hours}:${minutes} am`;
+    } else{
+      return `${hours}:${minutes} am`;  
+    }
+
+  } else {
+
+    const format = time.split(":");
+    let [hours, minutes] = format;
+
+    if (hours >= 12){
+      hours -= 12;
+      return `${hours}:${minutes} pm`;
+    }else if (hours == "00" || hours == "0"){
+      hours = 12;
+      return `${hours}:${minutes} am`;  
+    }else {
+      return `${hours}:${minutes} am`;
+    }
+  }
+  
+}
+
+
 export const getFormattedDateWhenTime = date =>
   ` ${getDay(date)}-${getMonthInNumber(date)}-${getYear(date)}`;
 
@@ -429,8 +471,8 @@ const getDay = date => {
   if (date === null) {
     return "";
   }
-
-  return date.split("T")[0].split("-")[2];
+  
+  return date?.split("T")?.[0]?.split("-")?.[2];
 };
 
 /**
