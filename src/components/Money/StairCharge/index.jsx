@@ -3,11 +3,12 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, { useEffect, useState } from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
-
+import DropdownField from "../../Dropdown";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { round } from "../../../utils/helperFunction";
-
+import { OutlinedTextField } from "rn-material-ui-textfield";
 import styles from "./stylesNatives";
+import { Colors } from "../../../constants/colors";
 
 const StairCharge = ({
   isComplete,
@@ -101,10 +102,30 @@ const StairCharge = ({
       <View style={styles.grayLine} />
       {/** Type, Amount and kilometers */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>TYPE</Text>
-          <View style={styles.pickerWrapper}>
-            <Picker
+        <View style={{ flex: 1, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>TYPE</Text> */}
+          {/* <View style={[styles.pickerWrapper, {height: 60}]}> */}
+          <DropdownField
+                label="TYPE"
+                value={
+                  money.stair_charge.type_stair
+                    ? money.stair_charge.type_stair
+                    : "Per Stair"
+                }
+                data={[
+                  {
+                    label:"Per Stair", 
+                    value:"Per Stair"
+                  },
+                  {
+                    label:"Per Flight", 
+                    value:"Per Flight"
+                  }
+                ]}
+                disable={!isComplete && permissions.can_edit_my_moves}
+                action={text => onChangeTypeStair(text)}
+              />
+            {/* <Picker
               mode="dropdown"
               selectedValue={
                 money.stair_charge.type_stair
@@ -117,14 +138,26 @@ const StairCharge = ({
             >
               <Item label="Per Stair" value="Per Stair" />
               <Item label="Per Flight" value="Per Flight" />
-            </Picker>
-          </View>
+            </Picker> */}
+          {/* </View> */}
         </View>
 
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 1, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>AMOUNT</Text>
+          <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Amount"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeStairChargeAmount(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={"$" +state_stair_charge_amount}
+                  onBlu={() => onBlurStairChargeAmount()}	
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={`$ ${state_stair_charge_amount}`}
               editable={!isComplete && permissions.can_edit_my_moves}
@@ -133,14 +166,25 @@ const StairCharge = ({
               }
               onBlur={() => onBlurStairChargeAmount()}
               keyboardType="decimal-pad"
-            />
-          </Item>
+            /> */}
+          {/* </Item> */}
         </View>
 
-        <View style={{ flex: 1, width: "90%" }}>
-          <Text style={styles.label}>STAIRS</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 1, width: "90%", paddingTop: 16 }}>
+          {/* <Text style={styles.label}>STAIRS</Text> */}
+          {/* <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Stairs"
+                  keyboardType="number-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeStairChangeStairs(text)}
+                  value={`${state_stair_charge_stairs}`}
+                  onBlu={() => onBlurStairChangeStairs()}	
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={`${state_stair_charge_stairs}`}
               editable={!isComplete && permissions.can_edit_my_moves}
@@ -149,8 +193,8 @@ const StairCharge = ({
               }
               onBlur={() => onBlurStairChangeStairs()}
               keyboardType="number-pad"
-            />
-          </Item>
+            /> */}
+          {/* </Item> */}
         </View>
       </View>
     </View>

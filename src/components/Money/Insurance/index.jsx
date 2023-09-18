@@ -6,8 +6,11 @@ import { View, Text, Item, Input, Picker } from "native-base";
 
 import { FontAwesome } from "@expo/vector-icons";
 import { round } from "../../../utils/helperFunction";
-
+import { OutlinedTextField } from "rn-material-ui-textfield";
 import styles from "./stylesNatives";
+import DropdownField from "../../Dropdown";
+import { Colors } from "../../../constants/colors";
+
 
 const Insurance = ({
   isComplete,
@@ -104,10 +107,34 @@ const Insurance = ({
 
       {/** Type, Amount and kilometers */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>TYPE</Text>
-          <View style={styles.pickerWrapper}>
-            <Picker
+        <View style={{ flex: 1, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>TYPE</Text>
+          <View style={styles.pickerWrapper}> */}
+          <DropdownField
+                label="TYPE"
+                value={
+                  money.insurance.insurance_type
+                  ? money.insurance.insurance_type
+                  : "Fixed"
+                }
+                data={[
+                  {
+                    label:"Fixed", value:"Fixed"
+                  },
+                  {
+                    label:"Rate/K", value:"Rate/K"
+                  },
+                  {
+                    label:"¢60/lb", value:"¢60/lb"
+                  },
+                  {
+                    label:"% of Move Cost", value:"% of Move Cost"
+                  }
+                ]}
+                disabled={!isComplete && permissions.can_edit_my_moves}
+                action={text => onChangeInsuranceType(text)}
+              />
+            {/* <Picker
               mode="dropdown"
               selectedValue={
                 money.insurance.insurance_type
@@ -123,13 +150,27 @@ const Insurance = ({
               <Item label="¢60/lb" value="¢60/lb" />
               <Item label="% of Move Cost" value="% of Move Cost" />
             </Picker>
-          </View>
+          </View> */}
         </View>
 
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 1, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>AMOUNT</Text>
+          <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Amount"
+                  keyboardType="number-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeInsuranceAmount(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  onBlur={() => onBlurInsuranceAmount()}
+                  value={(money.insurance.insurance_type === "% of Move Cost"
+                  ? "%"
+                  : "$") + state_insurance_amount}	
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={
                 (money.insurance.insurance_type === "% of Move Cost"
@@ -143,13 +184,31 @@ const Insurance = ({
               onBlur={() => onBlurInsuranceAmount()}
               keyboardType="decimal-pad"
             />
-          </Item>
+          </Item> */}
         </View>
 
-        <View style={{ flex: 1 }}>
-          <Text style={styles.label}>VALUATION</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 1, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>VALUATION</Text>
+          <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Valuation"
+                  keyboardType="number-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeTextHandler(
+                    timeout,
+                    set_timeout,
+                    text,
+                    "insurance_valuation",
+                    stateData,
+                    updateInsuranceValuation
+                  )}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={money.insurance.valuation || "0"}	
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={money.insurance.valuation || 0}
               editable={!isComplete && permissions.can_edit_my_moves}
@@ -165,7 +224,7 @@ const Insurance = ({
                 )
               }
             />
-          </Item>
+          </Item> */}
         </View>
       </View>
     </View>

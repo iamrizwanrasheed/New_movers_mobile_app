@@ -6,6 +6,9 @@ import { View, Text, Item, Input, Picker } from "native-base";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { round } from "../../../utils/helperFunction";
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import DropdownField from "../../Dropdown";
+import { Colors } from "../../../constants/colors";
 
 import styles from "./stylesNatives";
 
@@ -112,10 +115,29 @@ const Fuel = ({
 
       {/** Type, Amount and kilometers */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>TYPE</Text>
-          <View style={styles.pickerWrapper}>
-            <Picker
+        <View style={{ flex: 1, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>TYPE</Text>
+          <View style={styles.pickerWrapper}> */}
+          <DropdownField
+                label="TYPE"
+                value={
+                  money.fuel.fuel_type ? money.fuel.fuel_type : "Percent"
+                }
+                data={[
+                  {
+                    label:"Fixed", value:"Fixed"
+                  },
+                  {
+                    label:"$/Km", value:"$/Km"
+                  },
+                  {
+                    label:"% of Move Cost", value:"% of Move Cost"
+                  }
+                ]}
+                disabled={!isComplete && permissions.can_edit_my_moves}
+                action={text => onChangeFuelType(text)}
+              />
+            {/* <Picker
               mode="dropdown"
               selectedValue={
                 money.fuel.fuel_type ? money.fuel.fuel_type : "Percent"
@@ -127,13 +149,26 @@ const Fuel = ({
               <Item label="Fixed" value="Fixed" />
               <Item label="$/Km" value="$/Km" />
               <Item label="% of Move Cost" value="% of Move Cost" />
-            </Picker>
-          </View>
+            </Picker> */}
+          {/* </View> */}
         </View>
 
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
+        <View style={{ flex: 1, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>AMOUNT</Text> */}
+          <OutlinedTextField
+                  label="Amount"
+                  keyboardType="number-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeFuelAmount(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  onBlur={() => onBlurFuelAmount()}
+                  value={(money.fuel.fuel_type === "% of Move Cost" ? "%" : "$") +
+                  state_fuel_amount}	
+                />
+          {/* <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
               defaultValue={
@@ -145,12 +180,24 @@ const Fuel = ({
               onBlur={() => onBlurFuelAmount()}
               keyboardType="decimal-pad"
             />
-          </Item>
+          </Item> */}
         </View>
 
-        <View style={{ flex: 1, width: "90%" }}>
-          <Text style={styles.label}>KILOMETERS</Text>
-          <Item regular style={styles.input}>
+        <View style={{ flex: 1, width: "90%", paddingTop: 16 }}>
+          {/* <Text style={styles.label}>KILOMETERS</Text> */}
+          <OutlinedTextField
+                  label="Kilometers"
+                  keyboardType="number-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeKilometers(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  onBlur={() => onBlurKilometers()}
+                  value={state_fuel_kilometers + " km"}	
+                />
+          {/* <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
               defaultValue={`${state_fuel_kilometers} km`}
@@ -159,7 +206,7 @@ const Fuel = ({
               onBlur={() => onBlurKilometers()}
               keyboardType="number-pad"
             />
-          </Item>
+          </Item> */}
         </View>
       </View>
     </View>

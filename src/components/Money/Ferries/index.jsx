@@ -5,7 +5,9 @@ import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 import { round } from "../../../utils/helperFunction";
+import { OutlinedTextField } from "rn-material-ui-textfield";
 import styles from "./stylesNatives";
+import { Colors } from "../../../constants/colors";
 
 export default function Ferries({
   money,
@@ -62,10 +64,22 @@ export default function Ferries({
 
       {/** Amount */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, width: "90%" }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 1, width: "90%", paddingTop: 16 }}>
+          {/* <Text style={styles.label}>AMOUNT</Text>
+          <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Amount"
+                  keyboardType="number-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeFerries(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={"$" +state_ferries}
+                  onBlu={() => onBlurFerries()}	
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={`$${state_ferries}`}
               editable={!isComplete && permissions.can_edit_my_moves}
@@ -73,7 +87,7 @@ export default function Ferries({
               onBlur={() => onBlurFerries()}
               keyboardType="decimal-pad"
             />
-          </Item>
+          </Item> */}
         </View>
       </View>
     </View>

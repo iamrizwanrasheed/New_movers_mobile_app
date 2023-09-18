@@ -6,6 +6,8 @@ import { View, Text, Item, Input } from "native-base";
 
 import { round } from "../../../utils/helperFunction";
 import styles from "./stylesNatives";
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import { Colors } from "../../../constants/colors";
 
 const OtherCost = ({
   isComplete,
@@ -72,10 +74,21 @@ const OtherCost = ({
 
       {/** Description and Amount */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 2, marginRight: 8 }}>
-          <Text style={styles.label}>DESCRIPTION</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 2, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>DESCRIPTION</Text>
+          <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Description"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => set_state_description(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={state_description}	
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={state_description}
               editable={!isComplete && permissions.can_edit_my_moves}
@@ -90,14 +103,26 @@ const OtherCost = ({
                   updateCharges
                 )
               }
-            />
-          </Item>
+            /> */}
+          {/* </Item> */}
         </View>
 
-        <View style={{ flex: 1 }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 1, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>AMOUNT</Text>
+          <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Amount"
+                  onSubmitEditing={this.onSubmit}
+                  keyboardType="number-pad"
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeOtherCostAmount(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={"$"+ state_other_cost_amount}	
+                  onBlur={() => onBlurOtherCostAmount()}
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={`$${state_other_cost_amount}`}
               editable={!isComplete && permissions.can_edit_my_moves}
@@ -107,7 +132,7 @@ const OtherCost = ({
               }
               onBlur={() => onBlurOtherCostAmount()}
             />
-          </Item>
+          </Item> */}
         </View>
       </View>
     </View>

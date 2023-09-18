@@ -5,6 +5,8 @@ import { FontAwesome } from "@expo/vector-icons";
 import { View, Text, Item, Input } from "native-base";
 
 import { round } from "../../../utils/helperFunction";
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import { Colors } from "../../../constants/colors";
 import styles from "./stylesNative";
 
 const pianoSurcharge = ({
@@ -66,9 +68,27 @@ const pianoSurcharge = ({
 
       {/** Description and Amount */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 2, marginRight: 8 }}>
-          <Text style={styles.label}>DESCRIPTION</Text>
-          <Item regular style={styles.input}>
+        <View style={{ flex: 2, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>DESCRIPTION</Text> */}
+          <OutlinedTextField
+                  label="Description"
+                  keyboardType="default"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeTextHandler(
+                    timeout,
+                    set_timeout,
+                    text,
+                    "piano_surcharge_description",
+                    stateData,
+                    updateCharges
+                  )}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={money.piano_surcharge?.description}	
+                />
+          {/* <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
               defaultValue={money.piano_surcharge?.description}
@@ -84,21 +104,33 @@ const pianoSurcharge = ({
                 )
               }
             />
-          </Item>
+          </Item> */}
         </View>
 
-        <View style={{ flex: 1 }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
-            <Input
+        <View style={{ flex: 1, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>AMOUNT</Text>
+          <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Amount"
+                  keyboardType="number-pad"
+                  onSubmitEditing={this.onSubmit}
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeSurcharge(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  onBlur={() => onBlurSurcharge()}
+                  value={"$"+state_surcharge}	
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={`$${state_surcharge}`}
               editable={!isComplete && permissions.can_edit_my_moves}
               onChange={event => onChangeSurcharge(event.nativeEvent.text)}
               onBlur={() => onBlurSurcharge()}
               keyboardType="decimal-pad"
-            />
-          </Item>
+            /> */}
+          {/* </Item> */}
         </View>
       </View>
     </View>
