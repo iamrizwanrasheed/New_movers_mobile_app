@@ -117,6 +117,7 @@ const Surcharge = ({
                   onChangeText={text => onChangeSurcharge(text)}
                   editable={!isComplete && permissions.can_edit_my_moves}
                   value={"$"+state_surcharge}	
+                  onBlur={onBlurSurcharge}
                 />
             {/* <Input
               placeholderTextColor="gray"

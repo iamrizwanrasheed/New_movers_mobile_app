@@ -16,13 +16,14 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
   // let valueIn = value.replace("$", "");
   // valueIn = valueIn.replace("%", "");
   // valueIn = valueIn || 0;
-
+  
   const timeStart = data.money.start_time;
   const timeBreak = data.money.move_cost.breaks;
   const timeStop = data.money.stop_time;
   const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
   const timeDiffDecimal = timeDiff.diffInDecimal || 0;
   // const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
+  
   const allCost = recalculateAllCosts(
     data.money.move_cost.cost_type,
     timeStop,
@@ -141,7 +142,7 @@ function DiscountAmount(value, data, updateDiscount1Amount) {
     //   value: allCost.pstTax
     // }
   ];
-
+  
   updateDiscount1Amount(
     data.move.id,
     fieldsToUpdate,

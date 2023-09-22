@@ -48,6 +48,13 @@ function MoveCost({
     // let valueIn = value.replace("$", "");
     set_state_move_cost(value);
   }
+const setDollarSign = (value) => {
+  if (value.includes("$")){
+    return value;
+  }else {
+    return "$"+value;
+  }
+}
 
   useEffect(() => {
     set_state_move_cost(round(parseFloat(money.move_cost.hourly_rate || 0), 2));
@@ -154,7 +161,7 @@ function MoveCost({
 
         <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
           <OutlinedTextField
-            label="AMOUNT"
+            label="Amount"
             keyboardType="default"
             onSubmitEditing={this.onSubmit}
             textColor={Colors.formtext}
@@ -162,12 +169,12 @@ function MoveCost({
             baseColor={Colors.formoutline}
             editable={!isComplete && permissions.can_edit_my_moves}
             onChangeText={text => onChangeMoveCost(text)}
-            value={"$"+state_move_cost}
+            value={setDollarSign(state_move_cost)}
             onBlur={event => {
               onChangeTextHandler(
                 timeout,
                 set_timeout,
-                event.nativeEvent.text,
+                event._dispatchInstances?.memoizedProps?.value,
                 "move_hourly_rate",
                 stateData,
                 updateMoveHourlyRate
@@ -265,6 +272,7 @@ function MoveCost({
             <DateTimePicker
               label="Min Total Time"
               type="min_total_time"
+              format={false}
               disabled={
                 !(
                   (actionName === "start" ||
@@ -291,6 +299,7 @@ function MoveCost({
           <DateTimePicker
             label="Travel"
             type="travel"
+            format={false}
             disabled={
               !(
                 (actionName === "start" ||
@@ -311,6 +320,7 @@ function MoveCost({
           <DateTimePicker
             label="Break"
             type="break"
+            format={false}
             disabled={
               !(
                 (actionName === "start" ||
@@ -375,6 +385,7 @@ function MoveCost({
           <DateTimePicker 
             label="Start"
             type="start"
+            format={false}
             mode="time"
             textPosition="flex-start"
             disabled={
@@ -411,7 +422,8 @@ function MoveCost({
         <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
           <DateTimePicker 
             label="Stop"
-            value={money.start_time}
+            value={money.stop_time}
+            format={false}
             disabled={
               !(
                 (actionName === "start" ||

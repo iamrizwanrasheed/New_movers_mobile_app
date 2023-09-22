@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { Feather } from "@expo/vector-icons";
 import { View, Text, Item, Input } from "native-base";
-
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import { Colors } from "../../../constants/colors";
 import { round } from "../../../utils/helperFunction";
 import styles from "./stylesNatives";
 
@@ -68,9 +69,28 @@ const Packing = ({
       {/** Description and Amount */}
       <View style={styles.sectionContainer}>
         <View style={{ flex: 2, marginRight: 8 }}>
-          <Text style={styles.label}>DESCRIPTION</Text>
-          <Item regular style={styles.input}>
-            <Input
+          {/* <Text style={styles.label}>DESCRIPTION</Text>
+          <Item regular style={styles.input}> */}
+          <OutlinedTextField
+                  label="Description"
+                  onSubmitEditing={this.onSubmit}
+                  keyboardType="default"
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeTextHandler(
+                    timeout,
+                    set_timeout,
+                    text,
+                    "packing_description",
+                    stateData,
+                    updateCharges
+                  )}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={money.packing_supplies.packing_details}	
+                  
+                />
+            {/* <Input
               placeholderTextColor="gray"
               defaultValue={money.packing_supplies.packing_details}
               editable={!isComplete && permissions.can_edit_my_moves}
@@ -85,12 +105,24 @@ const Packing = ({
                 )
               }
             />
-          </Item>
+          </Item> */}
         </View>
 
         <View style={{ flex: 1 }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
+          {/* <Text style={styles.label}>AMOUNT</Text> */}
+          <OutlinedTextField
+                  label="Amount"
+                  onSubmitEditing={this.onSubmit}
+                  keyboardType="number-pad"
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangePacking(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={"$"+ state_packing_supplies_other}	
+                  onBlur={() => onBlurPacking()}
+                />
+          {/* <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
               defaultValue={`$${state_packing_supplies_other}`}
@@ -99,7 +131,7 @@ const Packing = ({
               onBlur={() => onBlurPacking()}
               keyboardType="decimal-pad"
             />
-          </Item>
+          </Item> */}
         </View>
       </View>
     </View>

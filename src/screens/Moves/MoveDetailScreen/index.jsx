@@ -3,7 +3,7 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable no-case-declarations */
 /* eslint-disable camelcase */
-import React, { useEffect, useState, useLayoutEffect, Fragment } from "react";
+import React, { useEffect, useState, useLayoutEffect, Fragment, useRef } from "react";
 import * as Font from "expo-font";
 import Modal from "react-native-modal";
 import SegmentedControlTab from "react-native-segmented-control-tab";
@@ -17,7 +17,9 @@ import {
   Platform,
   RefreshControl,
   StatusBar,
-  Dimensions
+  Dimensions,
+  PanResponder,
+  ScrollView
 } from "react-native";
 
 import {
@@ -422,6 +424,7 @@ function MoveDetailScreen(props) {
     //console.log("move updated==============================>");
     //  loadPianoSurchargeAmount();
     // loadPianoSurchargeDescription();
+    
   }, [move]);
 
   function toggleCompleteModal() {
@@ -706,14 +709,15 @@ function MoveDetailScreen(props) {
       </View>
 
       <StatusBar barStyle="light-content" backgroundColor={Colors.blue6} translucent />
-
-      <KeyboardAvoidingView
+            {/* <ScrollView style={styles.container}> */}
+            <KeyboardAvoidingView
         style={styles.container}
         keyboardVerticalOffset={80}
       >
         {selectedIndex === 0 ? (
           <Container style={{ marginTop: 32 }}>
-            {!move.updating && loading === true ? (
+            {/* RIZWAN COMMENTS */}
+            {/* {!move.updating && loading === true ? (
               <ActivityIndicator
                 animating
                 color={Colors.blue4}
@@ -727,7 +731,7 @@ function MoveDetailScreen(props) {
                   zIndex: 99999
                 }}
               />
-            ) : null}
+            ) : null} */}
 
             <Content padder refreshControl={refreshControl()}>
               {stateAlert ? (
@@ -799,7 +803,7 @@ function MoveDetailScreen(props) {
                   </View>
                 </View>
               ) : null}
-
+                  
               {stateData && stateData.who ? (
                 <ExpandableCard
                   cardType={cardType}
@@ -964,17 +968,17 @@ function MoveDetailScreen(props) {
                   currentConteShow={showContentWhere}
                   icon="navigation-variant"
                   info={
-                    (stateData.where.location_from.length > 0 &&
-                    stateData.where.location_from[0].locale !== ""
-                      ? stateData.where.location_from[0].locale
+                    (stateData?.where?.location_from.length > 0 &&
+                    stateData?.where?.location_from?.[0]?.locale !== ""
+                      ? stateData?.where?.location_from?.[0]?.locale
                       : "") +
-                    (stateData.where.location_to.length > 0 &&
-                    stateData.where.location_to[0].locale !== ""
-                      ? ` | ${stateData.where.location_to[0].locale}`
+                    (stateData?.where?.location_to?.length > 0 &&
+                    stateData?.where?.location_to?.[0]?.locale !== ""
+                      ? ` | ${stateData?.where?.location_to?.[0]?.locale}`
                       : "")
                   }
-                  move={stateData.move}
-                  saveData={stateData.where}
+                  move={stateData?.move}
+                  saveData={stateData?.where}
                   showCardExpand={card =>
                     showCardExpand(
                       card,
@@ -1015,24 +1019,24 @@ function MoveDetailScreen(props) {
                   title="Where"
                 >
                   <WhereSection
-                    where={stateData.where}
-                    permissions={stateData.permissions}
+                    where={stateData?.where}
+                    permissions={stateData?.permissions}
                     loadingDetailsFunction={submitLoadingDetails}
                     stateData={stateData}
                     setLoadingfun={setLoadingfun}
                     editShowSave={editShowSave}
                     setStateDatafun={setStateDatafun}
                   />
-                  {stateData.where.location_from.map(where =>
+                  {stateData?.where?.location_from?.map(where =>
                     renderAlerts(
-                      where.access_alert_id,
-                      where.access_alert_importance
+                      where?.access_alert_id,
+                      where?.access_alert_importance
                     )
                   )}
-                  {stateData.where.location_to.map(where =>
+                  {stateData?.where?.location_to?.map(where =>
                     renderAlerts(
-                      where.access_alert_id,
-                      where.access_alert_importance
+                      where?.access_alert_id,
+                      where?.access_alert_importance
                     )
                   )}
                 </ExpandableCard>
@@ -1184,6 +1188,7 @@ function MoveDetailScreen(props) {
                     2
                   )}`}
                   move={stateData.move}
+                  visible={move.updating}
                   showCardExpand={card =>
                     showCardExpand(
                       card,
@@ -1296,11 +1301,11 @@ function MoveDetailScreen(props) {
 
               {/* Empty space to prevent overlap FAB button with the last card */}
               <View style={{ height: 100 }} />
-              <Spinner
+              {/* <Spinner
                 visible={move.updating}
                 textContent="Updating costs..."
                 textStyle={styles.spinnerTextStyle}
-              />
+              /> */}
 
               {!move.isFetching && (
                 <Modal
@@ -1493,7 +1498,9 @@ function MoveDetailScreen(props) {
             </Fab>
           </View>
         ) : null} */}
-      </KeyboardAvoidingView>
+            </KeyboardAvoidingView>
+            {/* </ScrollView> */}
+      
     </>
   );
 }

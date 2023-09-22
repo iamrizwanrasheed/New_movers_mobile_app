@@ -18,6 +18,7 @@ export default function Discount1({
   set_timeout
 }) {
   function handleOnChangeTextHandler(value, type) {
+    
     if (type === "type") {
       onChangeTextHandler(
         timeout,

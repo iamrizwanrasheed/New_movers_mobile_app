@@ -56,6 +56,17 @@ const OtherCost = ({
     set_state_other_cost_amount(value);
   }
 
+  const onBlurOtherCostDescription = () => {
+    onChangeTextHandler(
+      timeout,
+      set_timeout,
+      state_description,
+      "other_cost_description",
+      stateData,
+      updateOtherCostAmount
+    )
+  }
+
   return (
     <View>
       {/** Header - Packing supplies amount */}
@@ -87,6 +98,7 @@ const OtherCost = ({
                   onChangeText={text => set_state_description(text)}
                   editable={!isComplete && permissions.can_edit_my_moves}
                   value={state_description}	
+                  onBlur={onBlurOtherCostDescription}
                 />
             {/* <Input
               placeholderTextColor="gray"

@@ -60,21 +60,21 @@ export default function WhatSection({
   // const [pickerInput, setPickerInput] = useState(false);
   const [showAddRooms, setShowAddRooms] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
-  const [moveTypeAlert, setMoveTypeAlert] = useState(what.cargo_alert_id);
-  const [moveTypeInfo, setMoveTypeInfo] = useState(what.cargo_alert_importance);
-  const [moveType, setMoveType] = useState(who.move_type); // what.cargo_type
-  const [moveSize, setMoveSize] = useState(what.descriptor);
-  const [moveVolume, setMoveVolume] = useState(what.cargo_cubic);
-  const [moveWeight, setMoveWeight] = useState(what.cargo_weight);
+  const [moveTypeAlert, setMoveTypeAlert] = useState(what?.cargo_alert_id);
+  const [moveTypeInfo, setMoveTypeInfo] = useState(what?.cargo_alert_importance);
+  const [moveType, setMoveType] = useState(who?.move_type); // what.cargo_type
+  const [moveSize, setMoveSize] = useState(what?.descriptor);
+  const [moveVolume, setMoveVolume] = useState(what?.cargo_cubic);
+  const [moveWeight, setMoveWeight] = useState(what?.cargo_weight);
   const [specialCargo, setSpecialCargo] = useState([]);
-  const [whatNotes, setWhatNotes] = useState(what.cargo_note);
+  const [whatNotes, setWhatNotes] = useState(what?.cargo_note);
   // const [disableInput, setDisableInput] = useState(false);
   const [roomList, setRoomList] = useState(
     // setRoomList
-    allRoomsList.length > 0 ? allRoomsList : []
+    allRoomsList?.length > 0 ? allRoomsList : []
   );
   const [selectedRoomList, setSelectedRoomList] = useState(
-    whatRoomslist.length > 0 ? whatRoomslist : []
+    whatRoomslist?.length > 0 ? whatRoomslist : []
   );
 
   const [specialCargoSelected, setSpecialCargoSelected] = useState([]);
@@ -99,13 +99,13 @@ export default function WhatSection({
     setMoveWeight(cargo_weight);
     setWhatNotes(cargo_note);
 
-    setMoveTypeAlert(what.cargo_alert_id);
-    setMoveTypeInfo(what.cargo_alert_importance);
-    setMoveType(who.move_type); // what.cargo_type
-    setMoveSize(what.descriptor);
-    setMoveVolume(what.cargo_cubic);
-    setMoveWeight(what.cargo_weight);
-    setWhatNotes(what.cargo_note);
+    setMoveTypeAlert(what?.cargo_alert_id);
+    setMoveTypeInfo(what?.cargo_alert_importance);
+    setMoveType(who?.move_type); // what.cargo_type
+    setMoveSize(what?.descriptor);
+    setMoveVolume(what?.cargo_cubic);
+    setMoveWeight(what?.cargo_weight);
+    setWhatNotes(what?.cargo_note);
     setSelectedRoomList(whatRoomslist);
     setRoomList(allRoomsList);
     // setrooms();
@@ -130,7 +130,7 @@ export default function WhatSection({
   }, [what, specialCargosList]);
   const all_cargo_descriptors = [];
 
-  stateData.cargo_descriptors.forEach(element => {
+  stateData?.cargo_descriptors?.forEach(element => {
     all_cargo_descriptors.push({
       value: element.description,
       label: element.description

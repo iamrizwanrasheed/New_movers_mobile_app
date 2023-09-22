@@ -147,7 +147,7 @@ const StairCharge = ({
           <Item regular style={styles.input}> */}
           <OutlinedTextField
                   label="Amount"
-                  keyboardType="default"
+                  keyboardType="number-pad"
                   onSubmitEditing={this.onSubmit}
                   textColor={Colors.formtext}
                   tintColor={Colors.formhighlight}
@@ -155,7 +155,7 @@ const StairCharge = ({
                   onChangeText={text => onChangeStairChargeAmount(text)}
                   editable={!isComplete && permissions.can_edit_my_moves}
                   value={"$" +state_stair_charge_amount}
-                  onBlu={() => onBlurStairChargeAmount()}	
+                  onBlur={onBlurStairChargeAmount}	
                 />
             {/* <Input
               placeholderTextColor="gray"
@@ -182,7 +182,7 @@ const StairCharge = ({
                   baseColor={Colors.formoutline}
                   onChangeText={text => onChangeStairChangeStairs(text)}
                   value={`${state_stair_charge_stairs}`}
-                  onBlu={() => onBlurStairChangeStairs()}	
+                  onBlur={onBlurStairChangeStairs}	
                 />
             {/* <Input
               placeholderTextColor="gray"

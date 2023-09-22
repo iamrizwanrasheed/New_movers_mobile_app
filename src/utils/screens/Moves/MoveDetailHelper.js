@@ -461,6 +461,8 @@ export const recalculateAllCosts = (
     moveCost,
     totalHours
   );
+
+
   // console.log(`Discount 1: ${discount1Cost}`);
 
   // Discount 1 cost calculation

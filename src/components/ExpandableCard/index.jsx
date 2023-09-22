@@ -3,7 +3,7 @@
 /* eslint-disable no-underscore-dangle */
 import React, { useEffect, useState } from "react";
 import { Card, CardItem, View, Icon } from "native-base";
-import { Text, TouchableOpacity, Animated } from "react-native";
+import { Text, TouchableOpacity, Animated, ActivityIndicator } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 import {Colors} from "../../constants/colors";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -42,7 +42,8 @@ function ExpandableCard({
   setCardTypefun,
   setStateDatafun,
   setShowSavefun,
-  stateData
+  stateData,
+  visible
 }) {
   const [stateTitle, setStateTitle] = useState("");
   const [stateIcon, setStateIcon] = useState("");
@@ -177,24 +178,24 @@ function ExpandableCard({
     }
 
     if (
-      (move.packing_selected !== stateMove.packing_selected ||
-        move.other_cost_selected !== stateMove.other_cost_selected ||
-        move.surchage_selected !== stateMove.surchage_selected ||
-        move.tip_selected !== stateMove.tip_selected ||
-        move.fuel_cost_selected !== stateMove.fuel_cost_selected ||
-        move.ferries_selected !== stateMove.ferries_selected ||
-        move.settlement_selected !== stateMove.settlement_selected ||
-        move.insurance_selected !== stateMove.insurance_selected ||
-        move.stair_charge_selected !== stateMove.stair_charge_selected ||
-        move.discount_selected !== stateMove.discount_selected ||
-        move.discount2_selected !== stateMove.discount2_selected ||
-        move.discount3_selected !== stateMove.discount3_selected ||
-        move.three_p_cash_discount_selected !==
-          stateMove.three_p_cash_discount_selected ||
-        move.amountthree_p_cash_discount !==
-          stateMove.amountthree_p_cash_discount ||
-        move.five_p_seniors_discount_selected !==
-          stateMove.five_p_seniors_discount_selected) &&
+      (move?.packing_selected !== stateMove?.packing_selected ||
+        move?.other_cost_selected !== stateMove?.other_cost_selected ||
+        move?.surchage_selected !== stateMove?.surchage_selected ||
+        move?.tip_selected !== stateMove?.tip_selected ||
+        move?.fuel_cost_selected !== stateMove?.fuel_cost_selected ||
+        move?.ferries_selected !== stateMove?.ferries_selected ||
+        move?.settlement_selected !== stateMove?.settlement_selected ||
+        move?.insurance_selected !== stateMove?.insurance_selected ||
+        move?.stair_charge_selected !== stateMove?.stair_charge_selected ||
+        move?.discount_selected !== stateMove?.discount_selected ||
+        move?.discount2_selected !== stateMove?.discount2_selected ||
+        move?.discount3_selected !== stateMove?.discount3_selected ||
+        move?.three_p_cash_discount_selected !==
+          stateMove?.three_p_cash_discount_selected ||
+        move?.amountthree_p_cash_discount !==
+          stateMove?.amountthree_p_cash_discount ||
+        move?.five_p_seniors_discount_selected !==
+          stateMove?.five_p_seniors_discount_selected) &&
       title === "Money"
     ) {
       setStateMove(move);
@@ -210,7 +211,6 @@ function ExpandableCard({
     setMinHeight(event.nativeEvent.layout.height);
     setAnimation(new Animated.Value(event.nativeEvent.layout.height));
   }
-
   return (
     <Animated.View
       style={[
@@ -281,9 +281,9 @@ function ExpandableCard({
                 ) : null}
 
                 {stateInfo && showContent === "money" ? (
-                  <View style={styles.infoWrapper}>
+                  !visible ? <View style={styles.infoWrapper}>
                     <Text style={styles.textBold}>{stateInfo}</Text>
-                  </View>
+                  </View> : <ActivityIndicator size={26} color={Colors.blue4}></ActivityIndicator>
                 ) : null}
 
                 {stateInfo &&

@@ -77,7 +77,7 @@ export default function Ferries({
                   onChangeText={text => onChangeFerries(text)}
                   editable={!isComplete && permissions.can_edit_my_moves}
                   value={"$" +state_ferries}
-                  onBlu={() => onBlurFerries()}	
+                  onBlur={() => onBlurFerries()}	
                 />
             {/* <Input
               placeholderTextColor="gray"

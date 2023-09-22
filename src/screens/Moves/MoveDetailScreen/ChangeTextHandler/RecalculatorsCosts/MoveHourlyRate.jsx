@@ -2,7 +2,7 @@ import { recalculateAllCosts } from "../../../../../utils/screens/Moves/MoveDeta
 import { getTimeDiff } from "../../../../../utils/helperFunction";
 
 function MoveHourlyRate(value, data, updateMoveHourlyRate) {
-  let valueIn = value.replace("$", "");
+  let valueIn = value?.replace("$", "");
   // console.log("valueIn", valueIn);
   valueIn = valueIn || 0;
 

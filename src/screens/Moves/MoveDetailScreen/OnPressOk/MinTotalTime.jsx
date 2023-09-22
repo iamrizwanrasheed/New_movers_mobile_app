@@ -1,7 +1,8 @@
 import { getTimeDiff } from "../../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../../utils/screens/Moves/MoveDetailHelper";
 
-function MinTotalTime(data, date, setMinimumTotalTimeAction) {
+function MinTotalTime(data, date = "2023-09-20T10:34:59.516Z", setMinimumTotalTimeAction) {
+
   const time = `${(date.getHours() < 10 ? "0" : "") +
     date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
     date.getMinutes()}`;

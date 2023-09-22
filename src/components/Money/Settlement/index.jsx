@@ -5,7 +5,8 @@ import React, { useState } from "react";
 import { View, Text, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { showAlert, round } from "../../../utils/helperFunction";
-
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import { Colors } from "../../../constants/colors";
 import styles from "./stylesNatives";
 
 export default function Settlement({
@@ -68,9 +69,24 @@ export default function Settlement({
 
       {/** Amount */}
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, width: "90%" }}>
-          <Text style={styles.label}>AMOUNT</Text>
-          <Item regular style={styles.input}>
+        <View style={{ flex: 1, width: "90%" , paddingTop: 19}}>
+          {/* <Text style={styles.label}>AMOUNT</Text> */}
+          <OutlinedTextField
+                  label="Amount"
+                  onSubmitEditing={this.onSubmit}
+                  keyboardType="number-pad"
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => openSettlementConfirmationModal(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={`$${round(
+                    parseFloat(money.settlement.amount || 0),
+                    2
+                  )}`}	
+                  
+                />
+          {/* <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
               defaultValue={`$${round(
@@ -83,7 +99,7 @@ export default function Settlement({
               }
               keyboardType="decimal-pad"
             />
-          </Item>
+          </Item> */}
         </View>
       </View>
     </View>

@@ -931,7 +931,7 @@ function showCardExpand(
       setShowExpandReview(true);
     }
   }
-
+  
   if (card === "money") {
     setShowExpandMoney(!showExpandMoney);
     setShowContentMoney("money");

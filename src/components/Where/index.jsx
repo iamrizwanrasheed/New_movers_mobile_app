@@ -295,8 +295,8 @@ export default function WhereSection({
         loadingDetailsData={loadingDetailsData}
         done={submitLoadingDetails}
       />
-      {stateWhere.location_from.length > 0 &&
-        stateWhere.location_from.map((whereLocationFrom, index) => (
+      {stateWhere?.location_from.length > 0 &&
+        stateWhere?.location_from.map((whereLocationFrom, index) => (
           <View key={whereLocationFrom.id}>
             <View style={styles.whereLocationContent}>
               <MaterialCommunityIcons
@@ -335,8 +335,8 @@ export default function WhereSection({
           </View>
         ))}
 
-      {stateWhere.location_from.length > 0 &&
-        stateWhere.location_from.map((whereLocationFrom, index) => (
+      {stateWhere?.location_from.length > 0 &&
+        stateWhere?.location_from.map((whereLocationFrom, index) => (
           <View key={whereLocationFrom.id}>
             {/*<View style={styles.whereLocationContent}>
               <Image style={{ width: 15, height: 15 }} source={homeImage} />
@@ -484,8 +484,8 @@ export default function WhereSection({
           </View>
         ))}
 
-      {stateWhere.location_to.length > 0 &&
-        stateWhere.location_to.map((whereLocationTo, index) => (
+      {stateWhere?.location_to?.length > 0 &&
+        stateWhere?.location_to?.map((whereLocationTo, index) => (
           <View key={whereLocationTo.id}>
 
             {/*<View style={styles.whereLocationContent}>
@@ -666,7 +666,7 @@ export default function WhereSection({
                   tintColor={Colors.formhighlight}
                   baseColor={Colors.formoutline}
                   onChangeText={text => onChangeAlert(text)}
-                  value={stateWhere.location_from[0].access_alert_id}
+                  value={stateWhere?.location_from?.[0]?.access_alert_id}
                 />
         </View>
         
@@ -679,7 +679,7 @@ export default function WhereSection({
 
           <DropdownField
                 label="Alert Status"
-                value={stateWhere.location_from[0].access_alert_importance || ""}
+                value={stateWhere?.location_from?.[0]?.access_alert_importance || ""}
                 data={[
                   {
                     value: "text_success",
@@ -730,7 +730,7 @@ export default function WhereSection({
                   tintColor={Colors.formhighlight}
                   baseColor={Colors.formoutline}
                   onChangeText={text => locationNotes(text)}
-                  value={stateWhere.location_notes}
+                  value={stateWhere?.location_notes}
                 />
         </View>
       </View>

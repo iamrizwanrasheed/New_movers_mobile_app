@@ -4,7 +4,9 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Picker, Input, Item } from "native-base";
 import { FontAwesome5 } from "@expo/vector-icons";
-
+import { OutlinedTextField } from "rn-material-ui-textfield";
+import DropdownField from "../../Dropdown";
+import { Colors } from "../../../constants/colors";
 import { round } from "../../../utils/helperFunction";
 import styles from "./stylesNatives";
 
@@ -36,7 +38,7 @@ const Discount = ({
     set_state_amount(cleanValue);
   }
 
-  function onBlurMount() {
+  function onBlurAmount() {
     const value =
       discountType === "Percent"
         ? parseInt(state_amount)
@@ -55,6 +57,7 @@ const Discount = ({
         : round(parseFloat(state_amount || 0), 2)
     );
   }
+
 
   return (
     <View>
@@ -75,10 +78,29 @@ const Discount = ({
       {/** Type and Amount */}
 
       <View style={styles.sectionContainer}>
-        <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={styles.label}>TYPE</Text>
-          <View style={styles.pickerWrapper}>
-            <Picker
+        <View style={{ flex: 1, marginRight: 8, paddingTop: 16 }}>
+          {/* <Text style={styles.label}>TYPE</Text> */}
+          {/* <View style={styles.pickerWrapper}> */}
+          <DropdownField
+                label="TYPE"
+                value={
+                  discountType || "Percent"
+                }
+                data={[
+                  {
+                    label:"Percent", value:"Percent"
+                  },
+                  {
+                    label:"Hourly", value:"Hourly"
+                  },
+                  {
+                    label:"Flat", value:"Flat"
+                  }
+                ]}
+                disable={!isComplete && permissions.can_edit_my_moves}
+                action={text => onChangeDropdown(text)}
+              />
+            {/* <Picker
               mode="dropdown"
               selectedValue={discountType || "Percent"}
               enabled={!isComplete && permissions.can_edit_my_moves}
@@ -88,12 +110,24 @@ const Discount = ({
               <Item label="Percent" value="Percent" />
               <Item label="Hourly" value="Hourly" />
               <Item label="Flat" value="Flat" />
-            </Picker>
-          </View>
+            </Picker> */}
+          {/* </View> */}
         </View>
 
-        <View style={{ flex: 1, width: "90%" }}>
-          <Text style={styles.label}>AMOUNT</Text>
+        <View style={{ flex: 1, width: "90%", paddingTop: 16 }}>
+        <OutlinedTextField
+                  label="Amount"
+                  onSubmitEditing={this.onSubmit}
+                  keyboardType="number-pad"
+                  textColor={Colors.formtext}
+                  tintColor={Colors.formhighlight}
+                  baseColor={Colors.formoutline}
+                  onChangeText={text => onChangeAmount(text)}
+                  editable={!isComplete && permissions.can_edit_my_moves}
+                  value={(discountType === "Percent" ? "%" : "$") + state_amount}	
+                  onBlur={onBlurAmount}  
+                />
+          {/* <Text style={styles.label}>AMOUNT</Text>
           <Item regular style={styles.input}>
             <Input
               placeholderTextColor="gray"
@@ -105,14 +139,33 @@ const Discount = ({
               onBlur={() => onBlurMount()}
               keyboardType="decimal-pad"
             />
-          </Item>
+          </Item> */}
         </View>
       </View>
 
       {/** Description */}
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, width: "90%" }}>
-          <Text style={styles.label}>DESCRIPTION</Text>
+        <DropdownField
+                label="Description"
+                value={
+                  notes || "Cash"
+                }
+                data={[
+                  {
+                    label:"Cash", value:"Cash"
+                  },
+                  {
+                    label:"Mid Month", value:"Mid Month"
+                  },
+                  {
+                    label:"Settlement", value:"Settlement"
+                  }
+                ]}
+                disable={!isComplete && permissions.can_edit_my_moves}
+                action={text => handleOnChangeTextHandler(text, "notes")}
+              />
+          {/* <Text style={styles.label}>DESCRIPTION</Text>
           <View style={styles.pickerWrapper}>
             <Picker
               mode="dropdown"
@@ -125,7 +178,7 @@ const Discount = ({
               <Item label="Mid Month" value="Mid Month" />
               <Item label="Settlement" value="Settlement" />
             </Picker>
-          </View>
+          </View> */}
         </View>
       </View>
     </View>

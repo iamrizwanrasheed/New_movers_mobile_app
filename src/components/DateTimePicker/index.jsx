@@ -3,7 +3,7 @@ import { useState } from "react";
 import {View,Text, TouchableWithoutFeedback} from "react-native";
 import { getDateFormat, getTimeFormat } from "../../utils/helperFunction";
 
-const DateTimePicker = ({label= "Move Date",type= "", textPosition="center", value, onChange, mode = "date", disabled=false}) => {
+const DateTimePicker = ({label= "Move Date",type= "", textPosition="center", value, onChange, mode = "date", disabled=false, format = true}) => {
     const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
 
   const toggleDatePicker = () => {
@@ -12,8 +12,10 @@ const DateTimePicker = ({label= "Move Date",type= "", textPosition="center", val
 
   const handleDateChange = (event, selectedDate) => {
     toggleDatePicker();
-
-    if (mode == "time" && selectedDate !== undefined && event.type !== "dismissed"){
+    
+    if(mode == "time" && selectedDate !== undefined && event.type !== "dismissed" && !format){
+        onChange(type, selectedDate);
+    }else if (mode == "time" && selectedDate !== undefined && event.type !== "dismissed"){
         onChange(type,getTimeFormat(selectedDate));
     } else if (selectedDate !== undefined && event.type !== "dismissed") {
       onChange(type,getDateFormat(selectedDate));
