@@ -483,6 +483,7 @@ const setDollarSign = (value) => {
                 actionName === "submit") &&
               permissions.can_edit_my_moves
             )}
+            mode="time"
             value={when.details.estimation_time}
             onChange={handleActionButton}
             textPosition="flex-start"

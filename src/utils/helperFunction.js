@@ -348,20 +348,19 @@ export const getTimeFormat = (time) => {
 
     if (hours >= 12){
       hours -= 12;
-      return `${hours}:${minutes} pm`;
+      return `${hours}:${minutesFormat(minutes)} pm`;
 
     }else if(hours == 0){
       hours = 12;
-      return `${hours}:${minutes} am`;
+      return `${hours}:${minutesFormat(minutes)} am`;
     } else{
-      return `${hours}:${minutes} am`;  
+      return `${hours}:${minutesFormat(minutes)} am`;  
     }
-
   } else {
 
     const format = time.split(":");
     let [hours, minutes] = format;
-
+    
     if (hours >= 12){
       hours -= 12;
       return `${hours}:${minutes} pm`;
@@ -375,6 +374,12 @@ export const getTimeFormat = (time) => {
   
 }
 
+const minutesFormat = (min) => {
+  if (min < 10){
+    return "0"+min;
+  } 
+  return min;
+}
 
 export const getFormattedDateWhenTime = date =>
   ` ${getDay(date)}-${getMonthInNumber(date)}-${getYear(date)}`;

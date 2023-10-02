@@ -210,7 +210,7 @@ export default function HowSection({
         <Form style={styles.form}>
           {/* <ContentWhoValues > */}
           <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 1, marginRight: 6 }}>
+            {/* <View style={{ flex: 1, marginRight: 6 }}> */}
               {/* <Label
                 style={{
                   paddingLeft: 5,
@@ -226,7 +226,7 @@ export default function HowSection({
                 {workGroup ? "WORK GROUP" : null}
               </Label> */}
 
-              <DropdownField
+              {/* <DropdownField
                 label="Work Group"
                 value={workGroup || 0}
                 data={[
@@ -276,15 +276,15 @@ export default function HowSection({
                   }
                 ]}
                 action={text => onChangeWorkGroup(text)}
-              />
-            </View>
+              /> */}
+            {/* </View> */}
             
             
 
             <View
               style={{
                 flex: 1,
-                marginright: 6,
+                marginRight: 6,
               }}
             >
               {/* <Label
