@@ -210,7 +210,7 @@ export default function WhoSection({ who, permissions, move, editShowSave }) {
                   tintColor={Colors.formhighlight}
                   baseColor={Colors.formoutline}
                   onChangeText={text => onChangeWorkPhone(text)}
-                  value={Cellphone}
+                  value={cellPhone || ""}
                   containerStyle={{flex: 1}}
                 />
                 

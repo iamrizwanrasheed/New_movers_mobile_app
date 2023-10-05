@@ -74,6 +74,68 @@ const setDollarSign = (value) => {
 
     set_state_move_cost(value);
   }
+
+  const getTimeDifference = () => {
+    const [d, m, y] = when?.date?.split("/");
+    
+    const dateString1 = `20${y}-${m}-${d}T${getFormat(money?.start_time)}`;
+    const dateString2 = `20${y}-${m}-${d}T${getFormat(money?.stop_time)}`;
+
+    // Convert date strings to Date objects
+    const date1 = new Date(dateString1 + "Z");
+    const date2 = new Date(dateString2 + "Z");
+
+    // Calculate the time difference in milliseconds
+    const timeDifference = date2 - date1;
+    // Convert the time difference to minutes
+
+    const minutesDifference = timeDifference / (1000 * 60);
+    if (when?.date && money?.start_time && money?.stop_time){
+      return minutesDifference;
+    }
+
+    return "0"
+  }
+
+  const getFormat = (time) => {
+    if (time?.includes("PM")){
+      const time1 = time?.replace(" PM","")?.split(":");
+      if (+time1?.[0] !== 12) {
+        return (+time1?.[0] + 12) + ":" + time1?.[1] ;
+      }
+     return time1?.[0] + ":" + time1?.[1] ;
+    }
+    return time?.replace(" AM", "");
+  }
+  
+  const getEstimatedTime = (time1, time2) => {
+    const estTime = +time1 + time2;
+    const hours = Math.floor(estTime / 60);
+    const remainingMinutes = estTime % 60;
+
+    return `${hours > 10 ? hours : "0"+ hours}:${remainingMinutes > 10 ? remainingMinutes : "0"+ remainingMinutes}`;
+  }
+
+  const getTravelBreakDifference = () => {
+    const [d, m, y] = when?.date?.split("/");
+    const dateString1 = `20${y}-${m}-${d}T${getFormat(money?.move_cost?.travel)}`;
+    const dateString2 = `20${y}-${m}-${d}T${getFormat(money?.move_cost?.breaks)}`;
+
+    // Convert date strings to Date objects
+    const date1 = new Date(dateString1 + "Z");
+    const date2 = new Date(dateString2 + "Z");
+
+    // Calculate the time difference in milliseconds
+    const timeDifference = date2 - date1;
+    // Convert the time difference to minutes
+
+    const minutesDifference = timeDifference / (1000 * 60);
+    if (when?.date && money?.move_cost?.travel && money?.move_cost?.breaks){
+      return minutesDifference;
+    }
+
+    return "0"
+  }
   
   return (
     <View>
@@ -368,13 +430,7 @@ const setDollarSign = (value) => {
                 getTimeDiff(money.start_time, money.stop_time).diffInDecimal
               )
             )} */}
-            {getTotalHoursForShow(
-              money.move_cost.breaks,
-              money.move_cost.travel,
-              when.details.estimation_time,
-              "0:00",
-              getTimeDiff(money.start_time, money.stop_time).diffFormatted
-            )}
+            {getEstimatedTime(getTimeDifference(), getTravelBreakDifference())}
           </Text>
         </View>
       </View>
@@ -462,11 +518,7 @@ const setDollarSign = (value) => {
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>Work Time</Text>
           <Text style={styles.total}>
-            {money.move_cost.hours &&
-            money.move_cost.hours !== 0 &&
-            money.move_cost.hours !== "0"
-              ? money.move_cost.hours
-              : "00:00"}
+            {getEstimatedTime(getTimeDifference(), 0)}
           </Text>
         </View>
       </View>

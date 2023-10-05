@@ -12,7 +12,7 @@ const DateTimePicker = ({label= "Move Date",type= "", textPosition="center", val
 
   const handleDateChange = (event, selectedDate) => {
     toggleDatePicker();
-    
+
     if(mode == "time" && selectedDate !== undefined && event.type !== "dismissed" && !format){
         onChange(type, selectedDate);
     }else if (mode == "time" && selectedDate !== undefined && event.type !== "dismissed"){
