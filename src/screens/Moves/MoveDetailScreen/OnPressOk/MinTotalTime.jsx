@@ -84,6 +84,7 @@ function MinTotalTime(data, date = "2023-09-20T10:34:59.516Z", setMinimumTotalTi
   );
 
   setMinimumTotalTimeAction(
+    data,
     data.move.id,
     data.money.move_cost.id,
     allCost.newMoveCost,

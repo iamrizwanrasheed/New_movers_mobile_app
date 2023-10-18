@@ -23,7 +23,7 @@ function Tip({
   );
 
   function onChangeTip(value) {
-    set_state_tip_amount(value.substring(1));
+    set_state_tip_amount(value.substring(0,3));
   }
 
   useEffect(() => {
@@ -76,13 +76,14 @@ function Tip({
             /> */}
             <OutlinedTextField
                   label="TIP"
-                  keyboardType="default"
+                  keyboardType="numeric"
                   onSubmitEditing={this.onSubmit}
                   textColor={Colors.formtext}
                   tintColor={Colors.formhighlight}
                   baseColor={Colors.formoutline}
-                  onChange={event => onChangeTip(event.nativeEvent.text)}
+                  onChangeText={text => onChangeTip(text)}
                   value={state_tip_amount}
+                  onBlur={() => onBlurTip()}
                 />
           {/* </Item> */}
         </View>

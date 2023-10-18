@@ -13,7 +13,6 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
   const timeDiffDecimal = timeDiff.diffInDecimal || 0;
   const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
 
-  // console.log("data.money.move_cost.cost_type", data.money.move_cost.cost_type);
 
   const allCost = recalculateAllCosts(
     data.money.move_cost.cost_type,
@@ -93,19 +92,19 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
       value: allCost.newMoveCost
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discount]`,
+      fieldId: `discount[${data.money.discount.id}][discount]`,
       value: allCost.newDiscount1Cost
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+      fieldId: `discount[${data.money.discount.id}][discount2]`,
       value: allCost.newDiscount2Cost
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+      fieldId: `discount[${data.money.discount.id}][discount3]`,
       value: allCost.newDiscount3Cost
     },
     {
-      fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+      fieldId: `fuel_cost[${data.money.fuel.id}][fuel_cost]`,
       value: allCost.newFuelCost
     },
     {
@@ -113,19 +112,19 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
       value: allCost.newStairChargeCost
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discountthree_p_cash_discount]`,
+      fieldId: `discount[${data.money.discount.id}][discountthree_p_cash_discount]`,
       value: allCost.newTotalCostCalculateThreePercent
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discountfive_p_seniors_discount]`,
+      fieldId: `discount[${data.money.discount.id}][discountfive_p_seniors_discount]`,
       value: allCost.newTotalCostCalculateFiveSeniorsPercent
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discountten_p_mid_month_discount]`,
+      fieldId: `discount[${data.money.discount.id}][discountten_p_mid_month_discount]`,
       value: allCost.newTotalCostCalculateTenMidMonthPercent
     },
     {
-      fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+      fieldId: `insurance[${data.money.insurance.id}][insurance_cost]`,
       value: allCost.newInsuranceCost
     },
     {
@@ -146,7 +145,6 @@ function MoveHourlyRate(value, data, updateMoveHourlyRate) {
     // }
   ];
 
-  // console.log("newMoveCost", allCost.newMoveCost);
 
   updateMoveHourlyRate(
     data.move.id,

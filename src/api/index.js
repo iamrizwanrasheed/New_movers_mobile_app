@@ -906,7 +906,9 @@ export const movedetails = async (token, company, id) => {
       return fetch(`${customUrl}get_move_details/${id}?env=test`, {
         method: "GET",
         headers: getHeaders(token, other_company_key)
-      }).then(response => response.json());
+      }).then(response => {
+        return response.json()
+      } );
     } catch (err) {
       // return invalid company if fails
       // console.log(err);
@@ -962,7 +964,7 @@ export const updateMoveDetails = async (
     formData.append(obj.fieldId, obj.value);
   });
   const customUrl = API_OOMOVERS_CUSTOM_URL(company);
-  // console.log(fieldsToUpdate);
+
   if (company === "oomovers") {
     return fetch(`${customUrl}update_move_details/${moveId}?${params_func}`, {
       method: "PUT",

@@ -324,6 +324,7 @@ function MoveDetailScreen(props) {
     const { data } = await movedetails(token, companyNameLocal, moveRecordId);
     if (data) {
       setStateData(data);
+      // console.log("RIZWAN :: MOVE DETAILS", data);
       //getDataSuccess("MOVEDETAIL", data);
       const { stage, sub_stage } = data; // , color
       const { received } = data.move;

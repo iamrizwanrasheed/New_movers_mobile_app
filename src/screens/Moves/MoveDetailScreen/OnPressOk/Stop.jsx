@@ -82,6 +82,7 @@ function Stop(data, date, setCostHourlyStopAction) {
   );
 
   setCostHourlyStopAction(
+    data,
     data.move.id,
     data.money.move_cost.id,
     allCost.newMoveCost,

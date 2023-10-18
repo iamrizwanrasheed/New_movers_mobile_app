@@ -2,13 +2,13 @@ import { getTimeDiff } from "../../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../../utils/screens/Moves/MoveDetailHelper";
 
 function Travel(data, date, setCostHourlyTravelAction) {
-  const time = `${(date.getHours() < 10 ? "0" : "") +
-    date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
-    date.getMinutes()}`;
-
+  // const time = `${(date.getHours() < 10 ? "0" : "") +
+  //   date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+  //   date.getMinutes()}`;
+// const time = date;
   const timeStart = data.money.start_time;
   const timeStop = data.money.stop_time;
-  const timeTravel = time;
+  const timeTravel = date;
 
   const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
   const timeDiffDecimal = timeDiff.diffInDecimal || 0;
@@ -83,6 +83,7 @@ function Travel(data, date, setCostHourlyTravelAction) {
   );
 
   setCostHourlyTravelAction(
+    data,
     data.move.id,
     data.money.move_cost.id,
     allCost.newMoveCost,

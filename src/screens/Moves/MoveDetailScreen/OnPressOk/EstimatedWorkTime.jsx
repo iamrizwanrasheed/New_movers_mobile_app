@@ -2,14 +2,13 @@ import { getTimeDiff } from "../../../../utils/helperFunction";
 import { recalculateAllCosts } from "../../../../utils/screens/Moves/MoveDetailHelper";
 
 function EstimatedWorkTime(data, date, setEstimatedWorkTimeAction) {
-  const time = `${(date.getHours() < 10 ? "0" : "") +
-    date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
-    date.getMinutes()}`;
-
+  // const time = `${(date.getHours() < 10 ? "0" : "") +
+  //   date.getHours()}:${(date.getMinutes() < 10 ? "0" : "") +
+  //   date.getMinutes()}`;
   const timeStart = data.money.start_time;
   const timeStop = data.money.stop_time;
   const timeTravel = data.money.move_cost.travel;
-  const estimatedWorkTime = time;
+  const estimatedWorkTime = date;
   const timeDiff = timeStop ? getTimeDiff(timeStart, timeStop) : 0;
   const timeDiffDecimal = timeDiff.diffInDecimal || 0;
   const timeDiffFormatted = timeDiff.diffFormatted || "00:00";
@@ -81,8 +80,9 @@ function EstimatedWorkTime(data, date, setEstimatedWorkTimeAction) {
     data.move.five_p_seniors_discount_selected,
     data.move.ten_p_mid_month_discount_selected
   );
-
+  
   setEstimatedWorkTimeAction(
+    data,
     data.move.id,
     data.money.move_cost.id,
     allCost.newMoveCost,

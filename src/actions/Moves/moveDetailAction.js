@@ -2876,6 +2876,7 @@ export const updatePaymentAmount = (
 };
 
 export const setCostHourlyStartAction = (
+  data,
   moveId,
   moveCostId,
   newMoveCost,
@@ -2898,7 +2899,7 @@ export const setCostHourlyStartAction = (
   moveDiscountId
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
-
+  const {discount, fuel, insurance} = data?.money;
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
@@ -2912,35 +2913,35 @@ export const setCostHourlyStartAction = (
         value: newMoveCost
       },
       {
-        fieldId: `discount[${moveDiscountId}][discount]`,
+        fieldId: `discount[${discount?.id}][discount]`,
         value: newDiscount1Cost
       },
       {
-        fieldId: `discount[${moveDiscountId}][discount2]`,
+        fieldId: `discount[${discount?.id}][discount2]`,
         value: newDiscount2Cost
       },
       {
-        fieldId: `discount[${moveDiscountId}][discount3]`,
+        fieldId: `discount[${discount?.id}][discount3]`,
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        fieldId: `fuel_cost[${fuel?.id}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        fieldId: `insurance[${insurance?.id}][insurance_cost]`,
         value: newInsuranceCost
       },
       {
-        fieldId: `discount[${moveDiscountId}][discountthree_p_cash_discount]`,
+        fieldId: `discount[${discount?.id}][discountthree_p_cash_discount]`,
         value: newTotalCostCalculateThreePercent
       },
       {
-        fieldId: `discount[${moveDiscountId}][discountfive_p_seniors_discount]`,
+        fieldId: `discount[${discount?.id}][discountfive_p_seniors_discount]`,
         value: newTotalCostCalculateFiveSeniorsPercent
       },
       {
-        fieldId: `discount[${moveDiscountId}][discountten_p_mid_month_discount]`,
+        fieldId: `discount[${discount?.id}][discountten_p_mid_month_discount]`,
         value: newTotalCostCalculateTenMidMonthPercent
       },
       {
@@ -3006,6 +3007,7 @@ export const setCostHourlyStartAction = (
 };
 
 export const setCostHourlyStopAction = (
+  data,
   moveId,
   moveCostId,
   newMoveCost,
@@ -3027,6 +3029,7 @@ export const setCostHourlyStopAction = (
   moveDiscountId
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
+  const {discount, fuel, insurance} = data?.money;
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
@@ -3041,35 +3044,35 @@ export const setCostHourlyStopAction = (
         value: newMoveCost
       },
       {
-        fieldId: `discount[${moveDiscountId}][discount]`,
+        fieldId: `discount[${discount?.id}][discount]`,
         value: newDiscount1Cost
       },
       {
-        fieldId: `discount[${moveDiscountId}][discount2]`,
+        fieldId: `discount[${discount?.id}][discount2]`,
         value: newDiscount2Cost
       },
       {
-        fieldId: `discount[${moveDiscountId}][discount3]`,
+        fieldId: `discount[${discount?.id}][discount3]`,
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        fieldId: `fuel_cost[${fuel?.id}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        fieldId: `insurance[${insurance?.id}][insurance_cost]`,
         value: newInsuranceCost
       },
       {
-        fieldId: `discount[${moveDiscountId}][discountthree_p_cash_discount]`,
+        fieldId: `discount[${discount?.id}][discountthree_p_cash_discount]`,
         value: newTotalCostCalculateThreePercent
       },
       {
-        fieldId: `discount[${moveDiscountId}][discountfive_p_seniors_discount]`,
+        fieldId: `discount[${discount?.id}][discountfive_p_seniors_discount]`,
         value: newTotalCostCalculateFiveSeniorsPercent
       },
       {
-        fieldId: `discount[${moveDiscountId}][discountten_p_mid_month_discount]`,
+        fieldId: `discount[${discount?.id}][discountten_p_mid_month_discount]`,
         value: newTotalCostCalculateTenMidMonthPercent
       },
       {
@@ -3135,6 +3138,7 @@ export const setCostHourlyStopAction = (
 };
 
 export const setCostHourlyBreakAction = (
+  data,
   moveId,
   moveCostId,
   newMoveCost,
@@ -3170,35 +3174,35 @@ export const setCostHourlyBreakAction = (
         value: newMoveCost
       },
       {
-        fieldId: `discount[${moveCostId}][discount]`,
+        fieldId: `discount[${data?.money?.discount.id}][discount]`,
         value: newDiscount1Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount2]`,
+        fieldId: `discount[${data?.money?.discount.id}][discount2]`,
         value: newDiscount2Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount3]`,
+        fieldId: `discount[${data?.money?.discount.id}][discount3]`,
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        fieldId: `fuel_cost[${data?.money?.fuel?.id}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        fieldId: `insurance[${data?.money?.insurance?.id}][insurance_cost]`,
         value: newInsuranceCost
       },
       {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        fieldId: `discount[${data?.money?.discount.id}][discountthree_p_cash_discount]`,
         value: newTotalCostCalculateThreePercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        fieldId: `discount[${data?.money?.discount.id}][discountfive_p_seniors_discount]`,
         value: newTotalCostCalculateFiveSeniorsPercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        fieldId: `discount[${data?.money?.discount.id}][discountten_p_mid_month_discount]`,
         value: newTotalCostCalculateTenMidMonthPercent
       },
       {
@@ -3222,7 +3226,7 @@ export const setCostHourlyBreakAction = (
         value: timeDiff
       }
     ];
-
+    
     const response = await updateMoveDetails(
       token,
       company,
@@ -3230,6 +3234,7 @@ export const setCostHourlyBreakAction = (
       fieldsToUpdate,
       []
     );
+
     if (response.status === "ok") {
       dispatch(
         setCostHourlyBreakDataSuccess(
@@ -3262,6 +3267,7 @@ export const setCostHourlyBreakAction = (
 };
 
 export const setCostHourlyTravelAction = (
+  data,
   moveId,
   moveCostId,
   newMoveCost,
@@ -3282,6 +3288,7 @@ export const setCostHourlyTravelAction = (
   timeDiff
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
+  const {discount, insurance, fuel} = data?.money;
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
@@ -3296,35 +3303,35 @@ export const setCostHourlyTravelAction = (
         value: newMoveCost
       },
       {
-        fieldId: `discount[${moveCostId}][discount]`,
+        fieldId: `discount[${discount?.id}][discount]`,
         value: newDiscount1Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount2]`,
+        fieldId: `discount[${discount?.id}][discount2]`,
         value: newDiscount2Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount3]`,
+        fieldId: `discount[${discount?.id}][discount3]`,
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        fieldId: `fuel_cost[${fuel?.id}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        fieldId: `discount[${discount?.id}][discountthree_p_cash_discount]`,
         value: newTotalCostCalculateThreePercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        fieldId: `discount[${discount?.id}][discountfive_p_seniors_discount]`,
         value: newTotalCostCalculateFiveSeniorsPercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        fieldId: `discount[${discount?.id}][discountten_p_mid_month_discount]`,
         value: newTotalCostCalculateTenMidMonthPercent
       },
       {
-        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        fieldId: `insurance[${insurance?.id}][insurance_cost]`,
         value: newInsuranceCost
       },
       {
@@ -3389,6 +3396,7 @@ export const setCostHourlyTravelAction = (
 };
 
 export const setMinimumTotalTimeAction = (
+  data,
   moveId,
   moveCostId,
   newMoveCost,
@@ -3409,6 +3417,7 @@ export const setMinimumTotalTimeAction = (
   timeDiff
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
+  const {discount, fuel, insurance} = data?.money;
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
@@ -3423,35 +3432,35 @@ export const setMinimumTotalTimeAction = (
         value: newMoveCost
       },
       {
-        fieldId: `discount[${moveCostId}][discount]`,
+        fieldId: `discount[${discount?.id}][discount]`,
         value: newDiscount1Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount2]`,
+        fieldId: `discount[${discount?.id}][discount2]`,
         value: newDiscount2Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount3]`,
+        fieldId: `discount[${discount?.id}][discount3]`,
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        fieldId: `fuel_cost[${fuel?.id}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        fieldId: `insurance[${insurance?.id}][insurance_cost]`,
         value: newInsuranceCost
       },
       {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        fieldId: `discount[${discount?.id}][discountthree_p_cash_discount]`,
         value: newTotalCostCalculateThreePercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        fieldId: `discount[${discount?.id}][discountfive_p_seniors_discount]`,
         value: newTotalCostCalculateFiveSeniorsPercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        fieldId: `discount[${discount?.id}][discountten_p_mid_month_discount]`,
         value: newTotalCostCalculateTenMidMonthPercent
       },
       {
@@ -3515,6 +3524,7 @@ export const setMinimumTotalTimeAction = (
 };
 
 export const setEstimatedWorkTimeAction = (
+  data,
   moveId,
   moveCostId,
   newMoveCost,
@@ -3535,13 +3545,15 @@ export const setEstimatedWorkTimeAction = (
   timeDiff
 ) => async dispatch => {
   dispatch(updateData("MOVEDETAIL"));
+  const {discount, insurance, fuel} = data?.money;
+  const { id: whenId } = data?.when?.details
 
   try {
     const token = await AsyncStorage.getItem("access_token");
     const company = await AsyncStorage.getItem("company");
     const fieldsToUpdate = [
       {
-        fieldId: `move_record_date[${moveCostId}][estimation_time]`,
+        fieldId: `move_record_date[${whenId}][estimation_time]`,
         value: estimatedWorkTime
       },
       {
@@ -3549,35 +3561,35 @@ export const setEstimatedWorkTimeAction = (
         value: newMoveCost
       },
       {
-        fieldId: `discount[${moveCostId}][discount]`,
+        fieldId: `discount[${discount?.id}][discount]`,
         value: newDiscount1Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount2]`,
+        fieldId: `discount[${discount?.id}][discount2]`,
         value: newDiscount2Cost
       },
       {
-        fieldId: `discount[${moveCostId}][discount3]`,
+        fieldId: `discount[${discount?.id}][discount3]`,
         value: newDiscount3Cost
       },
       {
-        fieldId: `fuel_cost[${moveCostId}][fuel_cost]`,
+        fieldId: `fuel_cost[${fuel?.id}][fuel_cost]`,
         value: newFuelCost
       },
       {
-        fieldId: `insurance[${moveCostId}][insurance_cost]`,
+        fieldId: `insurance[${insurance?.id}][insurance_cost]`,
         value: newInsuranceCost
       },
       {
-        fieldId: `discount[${moveCostId}][discountthree_p_cash_discount]`,
+        fieldId: `discount[${discount?.id}][discountthree_p_cash_discount]`,
         value: newTotalCostCalculateThreePercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountfive_p_seniors_discount]`,
+        fieldId: `discount[${discount?.id}][discountfive_p_seniors_discount]`,
         value: newTotalCostCalculateFiveSeniorsPercent
       },
       {
-        fieldId: `discount[${moveCostId}][discountten_p_mid_month_discount]`,
+        fieldId: `discount[${discount?.id}][discountten_p_mid_month_discount]`,
         value: newTotalCostCalculateTenMidMonthPercent
       },
       {
@@ -3609,7 +3621,7 @@ export const setEstimatedWorkTimeAction = (
       fieldsToUpdate,
       []
     );
-
+  
     if (response.status === "ok") {
       dispatch(
         setEstimationTimeDataSuccess(

@@ -84,6 +84,7 @@ function Start(data, date, setCostHourlyStartAction) {
   );
 
   setCostHourlyStartAction(
+    data,
     data.move.id,
     data.money.move_cost.id,
     allCost.newMoveCost,

@@ -2,7 +2,7 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, { useEffect, useState } from "react";
 import { View, Text, Item, Input, Picker } from "native-base";
-import { FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome5, AntDesign } from "@expo/vector-icons";
 import {
   getTimeDiff,
   // getFormattedHours,
@@ -13,13 +13,16 @@ import {
   getTotalHoursForShow
 } from "../../../utils/screens/Moves/MoveDetailHelper";
 import ButtonTimePicker from "../../ButtonTimePicker";
-import { Button } from "react-native";
+import { Button, Modal, TouchableOpacity } from "react-native";
 //import DatePicker from 'react-native-date-picker'
 import styles from "./stylesNatives";
 import DropdownField from "../../Dropdown";
 import DateTimePicker from "../../DateTimePicker";
 import { OutlinedTextField } from "rn-material-ui-textfield";
 import { Colors } from "../../../constants/colors";
+import TimeModal from "../../TimeModal";
+import TimeInput from "../../TimeInput";
+
 
 function MoveCost({
   money,
@@ -37,8 +40,10 @@ function MoveCost({
   timeout,
   set_timeout
 }) {
-  const [date, setDate] = useState(new Date());
-  const [open, setOpen] = useState(false);
+  
+  const [isEstiModalVisible, setEstiModalVisible] = useState(false);
+  const [isTravelModalVisible, setTravelModalVisible] = useState(false);
+  const [isBreakModalVisible, setBreakModalVisible] = useState(false);
 
   const [state_move_cost, set_state_move_cost] = useState(
     round(parseFloat(money.move_cost.hourly_rate || 0), 2)
@@ -105,38 +110,32 @@ const setDollarSign = (value) => {
       }
      return time1?.[0] + ":" + time1?.[1] ;
     }
+
     return time?.replace(" AM", "");
   }
   
   const getEstimatedTime = (time1, time2) => {
-    const estTime = +time1 + time2;
-    const hours = Math.floor(estTime / 60);
-    const remainingMinutes = estTime % 60;
 
-    return `${hours > 10 ? hours : "0"+ hours}:${remainingMinutes > 10 ? remainingMinutes : "0"+ remainingMinutes}`;
+    const estTime = +time1 + +time2;
+    const hours = (estTime / 60)?.toString()?.split(".")[0];
+    const remainingMinutes = (estTime % 60)?.toString();
+
+    if (hours?.includes("-") && remainingMinutes?.includes("-")) {
+      return `${hours}:${remainingMinutes?.replace("-", "")}`
+    }
+
+    return `${hours}:${remainingMinutes}`;
   }
 
   const getTravelBreakDifference = () => {
-    const [d, m, y] = when?.date?.split("/");
-    const dateString1 = `20${y}-${m}-${d}T${getFormat(money?.move_cost?.travel)}`;
-    const dateString2 = `20${y}-${m}-${d}T${getFormat(money?.move_cost?.breaks)}`;
+    const [travelHours, travelMinutes] = money?.move_cost?.travel?.split(":");
+    const [breakHours, breakMinutes] = money?.move_cost?.breaks?.split(":");
+    const calHour = travelHours - breakHours;
+    const calMinutes = travelMinutes - breakMinutes;
 
-    // Convert date strings to Date objects
-    const date1 = new Date(dateString1 + "Z");
-    const date2 = new Date(dateString2 + "Z");
-
-    // Calculate the time difference in milliseconds
-    const timeDifference = date2 - date1;
-    // Convert the time difference to minutes
-
-    const minutesDifference = timeDifference / (1000 * 60);
-    if (when?.date && money?.move_cost?.travel && money?.move_cost?.breaks){
-      return minutesDifference;
-    }
-
-    return "0"
+    return (calHour*60)+calMinutes;
   }
-  
+
   return (
     <View>
       {/** Header - Move cost and amount */}
@@ -358,7 +357,7 @@ const setDollarSign = (value) => {
         <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
           {/* <Text style={styles.label}>TRAVEL</Text> */}
 
-          <DateTimePicker
+          {/* <DateTimePicker
             label="Travel"
             type="travel"
             format={false}
@@ -375,11 +374,27 @@ const setDollarSign = (value) => {
             textPosition="flex-start"
             value={money.move_cost.travel}
             onChange={handleActionButton}
+          /> */}
+
+          <TimeInput 
+            label="Travel"
+            disabled={
+              !(
+                (actionName === "start" ||
+                  actionName === "stop" ||
+                  actionName === "Send Invoice" ||
+                  actionName === "submit") &&
+                permissions.can_edit_my_moves
+              )
+            }
+            onPress={() => setTravelModalVisible(!isBreakModalVisible)}
+            value={money.move_cost.travel}
+            textPosition="flex-start"
           />
         </View>
 
         <View style={{ flex: 1, marginRight: 8, marginTop: 15 }}>
-          <DateTimePicker
+          {/* <DateTimePicker
             label="Break"
             type="break"
             format={false}
@@ -396,6 +411,22 @@ const setDollarSign = (value) => {
             mode="time"
             value={money.move_cost.breaks}
             onChange={handleActionButton}
+          /> */}
+
+          <TimeInput 
+            label="Break"
+            disabled={
+              !(
+                (actionName === "start" ||
+                  actionName === "stop" ||
+                  actionName === "Send Invoice" ||
+                  actionName === "submit") &&
+                permissions.can_edit_my_moves
+              )
+            }
+            onPress={() => setBreakModalVisible(!isBreakModalVisible)}
+            value={money.move_cost.breaks}
+            textPosition="flex-start"
           />
           {/* <Text style={styles.label}>BREAK</Text>
           <ButtonTimePicker
@@ -526,7 +557,7 @@ const setDollarSign = (value) => {
       {/** Estimated Work time */}
       <View style={styles.sectionContainer}>
         <View style={{ flex: 1, marginTop: 10 }}>
-          <DateTimePicker 
+          {/* <DateTimePicker 
             label="ESTIMATED WORK TIME"
             disabled={!(
               (actionName === "start" ||
@@ -540,6 +571,19 @@ const setDollarSign = (value) => {
             onChange={handleActionButton}
             textPosition="flex-start"
             type="estimated_work_time"
+          /> */}
+          <TimeInput 
+            label="ESTIMATED WORK TIME" 
+            disabled={!(
+              (actionName === "start" ||
+                actionName === "stop" ||
+                actionName === "Send Invoice" ||
+                actionName === "submit") &&
+              permissions.can_edit_my_moves
+            )}
+            onPress={() => setEstiModalVisible(!isEstiModalVisible)}
+            value={when.details.estimation_time} 
+            textPosition="flex-start"
           />
           {/* <Text style={styles.label}>ESTIMATED WORK TIME</Text>
           <ButtonTimePicker
@@ -560,6 +604,48 @@ const setDollarSign = (value) => {
           /> */}
         </View>
       </View>
+
+      {isTravelModalVisible &&
+        <TimeModal
+          animationType="fade"
+          onOkPress={(hours, minutes) => {
+            handleActionButton("travel", `${hours}:${minutes}`)
+            setTravelModalVisible(!isTravelModalVisible)
+          }}
+          value={money.move_cost.travel}
+          transparent={true}
+          visible={isTravelModalVisible}
+          onRequestClose={()=> setTravelModalVisible(!isTravelModalVisible)}
+        />
+      }
+      
+      {isBreakModalVisible &&
+        <TimeModal
+          animationType="fade"
+          onOkPress={(hours, minutes) => {
+            handleActionButton("break", `${hours}:${minutes}`)
+            setBreakModalVisible(!isBreakModalVisible)
+          }}
+          value={money?.move_cost?.breaks}
+          transparent={true}
+          visible={isBreakModalVisible}
+          onRequestClose={()=> setBreakModalVisible(!isBreakModalVisible)}
+        />
+      }
+
+      {isEstiModalVisible &&
+        <TimeModal
+          animationType="fade"
+          onOkPress={(hours, minutes) => {
+            handleActionButton("estimated_work_time", `${hours}:${minutes}`)
+            setEstiModalVisible(!isEstiModalVisible)
+          }}
+          value={when.details.estimation_time}
+          transparent={true}
+          visible={isEstiModalVisible}
+          onRequestClose={()=> setEstiModalVisible(!isEstiModalVisible)}
+        />
+      }
     </View>
   );
 }
