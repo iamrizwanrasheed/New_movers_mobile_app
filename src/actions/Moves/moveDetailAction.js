@@ -1287,7 +1287,7 @@ export const updateCostsSelected = (
   moveId,
   fieldsToUpdate,
   gstHst,
-  pst,
+  // pst,
   packingSelected,
   packingAmount,
   otherCostSelected,
@@ -1366,6 +1366,7 @@ export const updateCostsSelected = (
       fieldsToUpdate,
       []
     );
+
     if (response.status === "ok") {
       dispatch(
         setCostsSelectedSuccess(

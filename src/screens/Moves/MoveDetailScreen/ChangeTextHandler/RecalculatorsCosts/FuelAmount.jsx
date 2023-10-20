@@ -82,7 +82,7 @@ function FuelAmount(value, data, updateFuelAmount) {
 
   const fieldsToUpdate = [
     {
-      fieldId: `fuel_cost[${data.money.move_cost.id}][amount]`,
+      fieldId: `fuel_cost[${data.money.fuel.id}][amount]`,
       value
     },
     {
@@ -90,19 +90,19 @@ function FuelAmount(value, data, updateFuelAmount) {
       value: allCost.newMoveCost
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discount]`,
+      fieldId: `discount[${data.money.discount.id}][discount]`,
       value: allCost.newDiscount1Cost
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discount2]`,
+      fieldId: `discount[${data.money.discount.id}][discount2]`,
       value: allCost.newDiscount2Cost
     },
     {
-      fieldId: `discount[${data.money.move_cost.id}][discount3]`,
+      fieldId: `discount[${data.money.discount.id}][discount3]`,
       value: allCost.newDiscount3Cost
     },
     {
-      fieldId: `fuel_cost[${data.money.move_cost.id}][fuel_cost]`,
+      fieldId: `fuel_cost[${data.money.fuel.id}][fuel_cost]`,
       value: allCost.newFuelCost
     },
     {
@@ -110,7 +110,7 @@ function FuelAmount(value, data, updateFuelAmount) {
       value: allCost.newStairChargeCost
     },
     {
-      fieldId: `insurance[${data.money.move_cost.id}][insurance_cost]`,
+      fieldId: `insurance[${data.money.insurance.id}][insurance_cost]`,
       value: allCost.newInsuranceCost
     },
     {

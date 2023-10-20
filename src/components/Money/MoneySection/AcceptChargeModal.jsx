@@ -315,19 +315,19 @@ export default function AcceptChargeModal(
       value: threePCashDiscountSelected || false
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discountthree_p_cash_discount]`,
+      fieldId: `discount[${money.discount.id}][discountthree_p_cash_discount]`,
       value: allCost.newTotalCostCalculateThreePercent
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount_typethree_p_cash_discount]`,
+      fieldId: `discount[${money.discount.id}][discount_typethree_p_cash_discount]`,
       value: discountTypethreePCashDiscount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][amountthree_p_cash_discount]`,
+      fieldId: `discount[${money.discount.id}][amountthree_p_cash_discount]`,
       value: amountThreePCashDiscount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][notesthree_p_cash_discount]`,
+      fieldId: `discount[${money.discount.id}][notesthree_p_cash_discount]`,
       value: notesthreePCashDiscount
     },
     // end 3% discount
@@ -338,19 +338,19 @@ export default function AcceptChargeModal(
       value: fivePSeniorsDiscountSelected || false
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discountfive_p_seniors_discount]`,
+      fieldId: `discount[${money.discount.id}][discountfive_p_seniors_discount]`,
       value: allCost.newTotalCostCalculateFiveSeniorsPercent
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount_typefive_p_seniors_discount]`,
+      fieldId: `discount[${money.discount.id}][discount_typefive_p_seniors_discount]`,
       value: discountTypeFivePSeniorsDiscount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][amountfive_p_seniors_discount]`,
+      fieldId: `discount[${money.discount.id}][amountfive_p_seniors_discount]`,
       value: amountFivePSeniorsDiscount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][notesfive_p_seniors_discount]`,
+      fieldId: `discount[${money.discount.id}][notesfive_p_seniors_discount]`,
       value: notesFivePSeniorsDiscount
     },
     // end 5% discount
@@ -361,19 +361,19 @@ export default function AcceptChargeModal(
       value: tenPMidMonthDiscountSelected || false
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discountten_p_mid_month_discount]`,
+      fieldId: `discount[${money.discount.id}][discountten_p_mid_month_discount]`,
       value: allCost.newTotalCostCalculateTenMidMonthPercent
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount_typeten_p_mid_month_discount]`,
+      fieldId: `discount[${money.discount.id}][discount_typeten_p_mid_month_discount]`,
       value: discountTypeTenPMidMonthDiscount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][amountten_p_mid_month_discount]`,
+      fieldId: `discount[${money.discount.id}][amountten_p_mid_month_discount]`,
       value: amountPMidMonthDiscount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][notesten_p_mid_month_discount]`,
+      fieldId: `discount[${money.discount.id}][notesten_p_mid_month_discount]`,
       value: notesPMidMonthDiscount
     },
     // end 10% discount
@@ -418,19 +418,19 @@ export default function AcceptChargeModal(
       value: tipAmount
     },
     {
-      fieldId: `fuel_cost[${money.move_cost.id}][amount]`,
+      fieldId: `fuel_cost[${money.fuel.id}][amount]`,
       value: fuelAmount
     },
     {
-      fieldId: `fuel_cost[${money.move_cost.id}][kilometers]`,
+      fieldId: `fuel_cost[${money.fuel.id}][kilometers]`,
       value: fuelKilometers
     },
     {
-      fieldId: `fuel_cost[${money.move_cost.id}][fuel_type]`,
+      fieldId: `fuel_cost[${money.fuel.id}][fuel_type]`,
       value: fuelType
     },
     {
-      fieldId: `fuel_cost[${money.move_cost.id}][fuel_cost]`,
+      fieldId: `fuel_cost[${money.fuel.id}][fuel_cost]`,
       value: allCost.newFuelCost
     },
     {
@@ -450,19 +450,19 @@ export default function AcceptChargeModal(
       value: allCost.newStairChargeCost
     },
     {
-      fieldId: `insurance[${money.move_cost.id}][insurance_type]`,
+      fieldId: `insurance[${money.insurance.id}][insurance_type]`,
       value: insuranceType
     },
     {
-      fieldId: `insurance[${money.move_cost.id}][amount]`,
+      fieldId: `insurance[${money.insurance.id}][amount]`,
       value: insuranceAmount
     },
     {
-      fieldId: `insurance[${money.move_cost.id}][valuation]`,
+      fieldId: `insurance[${money.insurance.id}][valuation]`,
       value: insuranceValuation
     },
     {
-      fieldId: `insurance[${money.move_cost.id}][insurance_cost]`,
+      fieldId: `insurance[${money.insurance.id}][insurance_cost]`,
       value: allCost.newInsuranceCost
     },
     {
@@ -478,39 +478,39 @@ export default function AcceptChargeModal(
       value: settlementAmount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount_type]`,
+      fieldId: `discount[${money.discount.id}][discount_type]`,
       value: discount1Type
     },
     {
-      fieldId: `discount[${money.move_cost.id}][amount]`,
+      fieldId: `discount[${money.discount.id}][amount]`,
       value: discount1Amount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount]`,
+      fieldId: `discount[${money.discount.id}][discount]`,
       value: allCost.newDiscount1Cost
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount_type2]`,
+      fieldId: `discount[${money.discount.id}][discount_type2]`,
       value: discount2Type
     },
     {
-      fieldId: `discount[${money.move_cost.id}][amount2]`,
+      fieldId: `discount[${money.discount.id}][amount2]`,
       value: discount2Amount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount2]`,
+      fieldId: `discount[${money.discount.id}][discount2]`,
       value: allCost.newDiscount2Cost
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount_type3]`,
+      fieldId: `discount[${money.discount.id}][discount_type3]`,
       value: discount3Type
     },
     {
-      fieldId: `discount[${money.move_cost.id}][amount3]`,
+      fieldId: `discount[${money.discount.id}][amount3]`,
       value: discount3Amount
     },
     {
-      fieldId: `discount[${money.move_cost.id}][discount3]`,
+      fieldId: `discount[${money.discount.id}][discount3]`,
       value: allCost.newDiscount3Cost
     },
     {
@@ -525,17 +525,17 @@ export default function AcceptChargeModal(
       fieldId: "move_record[gst_hst]",
       value: allCost.hstTax
     },
-    {
-      fieldId: "move_record[pst]",
-      value: allCost.pstTax
-    }
+    // {
+    //   fieldId: "move_record[pst]",
+    //   value: allCost.pstTax
+    // }
   ];
 
   updateCostsSelected(
     move.id,
     fieldsToUpdate,
     allCost.hstTax,
-    allCost.pstTax,
+    // allCost.pstTax,
     packingSelected,
     packingAmount,
     otherCostSelected,

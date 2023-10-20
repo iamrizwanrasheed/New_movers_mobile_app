@@ -44,7 +44,7 @@ const DropdownField = (props) => {
         onChange={item => {
           setValue(item.value);
           setIsFocus(false);
-          props.action;
+          props.action(item?.value);
         }}
         dropdownPosition = "auto"
         autoScroll={false}

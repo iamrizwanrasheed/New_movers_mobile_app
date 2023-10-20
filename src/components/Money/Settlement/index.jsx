@@ -20,8 +20,12 @@ export default function Settlement({
   state_set_timeout
 }) {
   const [timeout, set_timeout] = useState(0);
-
+  const [amount, setAmount] = useState(round(
+    parseFloat(money.settlement.amount || 0),
+    2
+  ) || "0.00")
   function openSettlementConfirmationModal(value) {
+    setAmount(value)
     if (timeout) clearTimeout(timeout);
     set_timeout(
       setTimeout(() => {
@@ -80,11 +84,7 @@ export default function Settlement({
                   baseColor={Colors.formoutline}
                   onChangeText={text => openSettlementConfirmationModal(text)}
                   editable={!isComplete && permissions.can_edit_my_moves}
-                  value={`$${round(
-                    parseFloat(money.settlement.amount || 0),
-                    2
-                  )}`}	
-                  
+                  value={amount}
                 />
           {/* <Item regular style={styles.input}>
             <Input

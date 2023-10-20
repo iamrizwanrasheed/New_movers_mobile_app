@@ -29,10 +29,13 @@ const Insurance = ({
       ? parseInt(money.insurance.amount) || 0
       : round(parseFloat(money.insurance.amount || 0), 2)
   );
+  const [valuation, setValuation] = useState(money.insurance.valuation || 0);
 
   function onChangeInsuranceAmount(value) {
     set_state_insurance_amount(value.substring(1));
   }
+
+
 
   function onBlurInsuranceAmount() {
     const value =
@@ -88,6 +91,18 @@ const Insurance = ({
 
     updateInsuranceAmountInType(value);
   }
+
+  const onBlurValuation = () => {
+    onChangeTextHandler(
+      timeout,
+      set_timeout,
+      valuation,
+      "insurance_valuation",
+      stateData,
+      updateInsuranceValuation
+    )
+  }
+
 
   return (
     <View>
@@ -197,16 +212,10 @@ const Insurance = ({
                   textColor={Colors.formtext}
                   tintColor={Colors.formhighlight}
                   baseColor={Colors.formoutline}
-                  onChangeText={text => onChangeTextHandler(
-                    timeout,
-                    set_timeout,
-                    text,
-                    "insurance_valuation",
-                    stateData,
-                    updateInsuranceValuation
-                  )}
+                  onChangeText={text => setValuation(text)}
                   editable={!isComplete && permissions.can_edit_my_moves}
-                  value={money.insurance.valuation || "0"}	
+                  value={valuation}	
+                  onBlur={onBlurValuation}
                 />
             {/* <Input
               placeholderTextColor="gray"
