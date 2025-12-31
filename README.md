@@ -37,4 +37,4 @@ If you want to run the integration tests too, type from the terminal:
 
 ```
 npm test -- --coverage --no-cache
-```
+```# New_movers_mobile_app
