@@ -37,6 +37,7 @@ function MovesScreen({
   reactotron.log("isFetchingStatus", moves.isFetching);
   const dispatch = useDispatch();
   let onEndReachedCalledDuringMomentum = true;
+  console.log("RIZWAN :MOVES RENDERED: ", moves)
   async function loadFont() {
     await Font.loadAsync({
       "roboto-regular": robotoRegular,

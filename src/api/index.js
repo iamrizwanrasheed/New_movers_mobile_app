@@ -655,7 +655,10 @@ export const bookedMoves = async ({
     return fetch(`${customUrl}${urlFilters}&page=1`, {
       method: "GET",
       headers: getHeaders(token, API_OOMOVERS_KEY)
-    }).then(response => response.json());
+    }).then(response => {
+      console.log("RIZWAN RESPONSE PRINT :: ", response);
+      return response.json()
+    });
   }
 
   if (company !== "oomovers") {
